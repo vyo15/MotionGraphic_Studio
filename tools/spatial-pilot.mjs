@@ -26,7 +26,7 @@ export function instrumentPilot(dir){
  blueprint.nativeVisualTargets.push({name,source:'src/scenes/Scene02.tsx'});
  sound.cues.push({id:'pilot-click-omit',scene:'S02',action:'Diagnostic focus input',startFrame:206,impactFrame:206,endFrame:206,status:'omit',reason:'Pilot focus only; no approved recorded mouse cue'});
  m.defaultProps.qaPilotFault='none';write(p,plan);write(mfile,m);write(bfile,blueprint);write(sfile,sound);
- fs.writeFileSync(path.join(dir,'PILOT-QA.md'),'# Spatial QA pilot — DRAFT / not for publication\n\n20s, 4 starter scenes, 5 fault scenarios. Use menu 17 to capture baseline, then faults. No real VO or ACC. Native Save/reload must be tested manually in dev. Do not mark this diagnostic draft review/final.\n');
+ fs.writeFileSync(path.join(dir,'PILOT-QA.md'),'# Spatial QA pilot — DRAFT / not for publication\n\n20s, 4 starter scenes, 5 fault scenarios. Use auto-spatial CLI to capture baseline, then spatial-pilot --fault for fault variants. No real VO or ACC. Native Save/reload must be tested manually in dev. Do not mark this diagnostic draft review/final.\n');
  return dir;
 }
 const faults={overflow:{segment:0,codes:['TEXT_OVERFLOW','TEXT_CLIP','TEXT_LINE_CLIP']},cursor:{segment:1,codes:['CURSOR_TARGET_MISS']},guide:{segment:2,codes:['DESIGN_CLIP','VO_GUIDE_GAP','OVERLAP']},anchor:{segment:3,codes:['OBJECT_ANCHOR_DRIFT']},occlusion:{segment:3,codes:['OVERLAP','TEXT_OCCLUSION_CANDIDATE','PAINT_ORDER_UNRESOLVED','TEXT_FULL_COVER_GEOMETRY','OBJECT_HEADLINE_GAP']}};

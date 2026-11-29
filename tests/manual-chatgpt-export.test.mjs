@@ -57,7 +57,7 @@ test('startup-ready import refuses a partially copied ZIP', () => {
         fs.rmSync(root, { recursive: true, force: true });
     }
 });
-test('real manual handoff updates only dedicated latest ZIP, protects previous ZIP on invalid source and does not edit projects', async () => {
+test('real manual handoff creates dated backups, protects previous ZIP on invalid source and does not edit projects', async () => {
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mg-auto-zip-'));
     try {
         const root = path.join(temp, 'master'), out = path.join(temp, 'exports');
@@ -82,7 +82,10 @@ test('real manual handoff updates only dedicated latest ZIP, protects previous Z
         try {
             let r = run();
             assert.equal(r.status, 0, r.stderr + '\n' + r.stdout);
-            const latest = path.join(out, 'Master', 'CHATGPT-LATEST.zip');
+            const folder=path.join(out,'Master');
+            const names=()=>fs.readdirSync(folder).filter(n=>/^MotionGraphic-Studio-Backup-v2\.0\.0-\d{8}-\d{6}(?:-\d+)?\.zip$/.test(n));
+            assert.equal(names().length,1);
+            const latest=path.join(folder,names()[0]);
             const first = sha(latest);
             const paths = inspectZip(latest).paths;
             assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HISTORY.md'));
@@ -93,15 +96,19 @@ test('real manual handoff updates only dedicated latest ZIP, protects previous Z
             fs.appendFileSync(path.join(root, 'README.md'), '\nHandoff test update\n');
             r = run();
             assert.equal(r.status, 0, r.stderr + '\n' + r.stdout);
-            assert.notEqual(sha(latest), first);
+            assert.equal(sha(latest),first);
+            assert.equal(names().length,2);
+            const newer=path.join(folder,names().find(n=>n!==path.basename(latest)));
+            assert.notEqual(sha(newer),first);
             assert.equal(fs.readFileSync(backup, 'utf8'), 'manual backup untouched');
-            const last = sha(latest);
+            const last = sha(newer);
             fs.writeFileSync(path.join(root, 'src', 'Root.tsx'), 'broken source');
             r = run();
             assert.notEqual(r.status, 0);
-            assert.equal(sha(latest), last);
+            assert.equal(sha(newer), last);
+            assert.equal(sha(latest),first);
             assert.notEqual(entrySignature(await masterEntries(root)), before);
-            assert.deepEqual(fs.readdirSync(path.join(out, 'Master')).sort(), ['CHATGPT-LATEST.zip', 'manual-backup.zip']);
+            assert.deepEqual(fs.readdirSync(path.join(out, 'Master')).sort(), [...names(),'manual-backup.zip'].sort());
         }
         finally {
             if (old === undefined)

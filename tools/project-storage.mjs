@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, readCatalog } from './menu-helper.mjs';
 import { ensureExportDirs, timestamp } from './export-paths.mjs';
 import { acquireProductionLock } from './production-lock.mjs';
+import { completionStatus } from './project-completion.mjs';
+import { tryQaLease } from './spatial-queue.mjs';
 import { inspectAudio, hashAudio } from './audio-inventory.mjs';
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const digest = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
@@ -71,11 +73,14 @@ export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.
 function sync(root) { const r = spawnSync(process.execPath, [path.join(root, 'tools/sync-projects.mjs')], { cwd: root, stdio: 'inherit', timeout: 120000, windowsHide: true }); if (r.status !== 0)
     throw Error('Sync failed: ' + (r.error?.message ?? r.status)); }
 function checkRegistered(root, slug, id, present) { const v = read(path.join(root, 'library/catalog.json')).videos; need(v.some(x => x.slug === slug && x.id === id) === present, 'Catalog not updated'); }
-function operation(root, fn) { const unlock = acquireProductionLock(root, 'workspace'); let audio; try {
+function operation(root, fn) { const unlock = acquireProductionLock(root, 'workspace'); let audio, qa; try {
     audio = acquireProductionLock(root, 'vo-asr');
+    qa = tryQaLease(root, 'storage');
+    need(qa, 'QA/render busy; close Studio and wait for completion');
     return fn();
 }
 finally {
+    qa?.release();
     audio?.();
     unlock();
 } }
@@ -91,6 +96,11 @@ export function archiveProject({ root, store, slug, confirmed = false, syncFn = 
         syncFn(root);
         m = manifest(source);
         checkRegistered(root, slug, m.id, true);
+        const state = read(path.join(source, 'PRODUCTION-STATE.json'));
+        const completion = completionStatus(root, store, slug);
+        need(finalClaim(source), 'FINAL ACC changed during sync');
+        need(state.finalCompletion ? completion.status === 'COMPLETED' : completion.status === 'FINAL ACC LEGACY', 'Archive blocked: ' + completion.status + ' ' + (completion.reason ?? 'review current HQ first'));
+
         const proof = regularTree(source), engineId = storeCore(root, store), base = path.join(store, 'ArchivedProjects');
         fs.mkdirSync(base, { recursive: true });
         const name = slug + '-' + timestamp() + '-' + randomUUID().slice(0, 8), target = path.join(base, name), stage = fs.mkdtempSync(path.join(base, '.stage-'));
@@ -112,6 +122,7 @@ export function archiveProject({ root, store, slug, confirmed = false, syncFn = 
         let committed = false;
         try {
             need(same(regularTree(source), proof), 'Source changed after backup');
+            if (state.finalCompletion) need(completionStatus(root, store, slug).status === 'COMPLETED', 'Completion became stale after backup');
             json(path.join(pending, 'restore.json'), { type: 'folder', video: { id: m.id, slug, title: m.title }, projectDir: 'projects/' + slug });
             fs.renameSync(source, moved);
             syncFn(root);

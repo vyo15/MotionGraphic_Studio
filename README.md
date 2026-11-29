@@ -14,9 +14,9 @@ Setiap `npm run dev`/`npm run sync`, Master membangun ulang `projects/<slug>/pro
 
 Backup Master sebelum memasang patch. Untuk pekerjaan harian cukup `npm run dev`. Untuk melihat project yang sudah disinkronkan, gunakan `npm run prod` (preview cepat, tanpa regression, backup, sync atau watcher Master). Setelah patch/Save/perubahan aset, gunakan dev kembali. Prod bukan mode read-only native Studio dan bukan final QA. Instalasi dependency yang belum tersedia, sync, static gate, snapshot dan regression test sebelum sesi berjalan otomatis. Ekstrak FILE CHANGE ONLY di luar Master, backup dan cek base, lalu salin ke root Master. Untuk perubahan multi-file, tutup Studio dahulu agar tidak membaca source setengah tersalin. Jalankan kembali dev; watcher menangani perubahan source normal, registrasi, VO Guide dan mirror aset. Inbox lama hanya kompatibilitas arsip, bukan flow harian. Edit layer TSX biasa tetap hot reload.
 
-Setelah source stabil, jalankan `npm run zip` bila ingin handoff: `../MotionGraphic-Studio-Backups/Master/CHATGPT-LATEST.zip` dibuat manual (Master + project tanpa backup historis). Dev tidak membuat ZIP. Jika source/ASR sedang berubah atau gate gagal, ZIP sebelumnya dipertahankan. Upload ke ChatGPT setelah pesan **ZIP terbaru siap**; ASR_FAILED tetap dicatat sebagai belum tertranskripsi. Lihat [Panduan Operasional](docs/OPERASIONAL-STUDIO.md).
+Setelah source stabil, jalankan `npm run zip` bila ingin handoff: `../MotionGraphic-Studio-Backups/Master/MotionGraphic-Studio-Backup-v<versi>-YYYYMMDD-HHmmss.zip` dibuat manual (Master + project tanpa backup historis). Dev tidak membuat ZIP. Jika source/ASR sedang berubah atau gate gagal, ZIP sebelumnya dipertahankan. Upload ke ChatGPT setelah pesan **ZIP siap upload ke ChatGPT**; ASR_FAILED tetap dicatat sebagai belum tertranskripsi. Lihat [Panduan Operasional](docs/OPERASIONAL-STUDIO.md).
 
-Render dari Studio atau menu. Untuk pekerjaan khusus (render Final Social HQ, arsip/pulihkan, ZIP historis, maintenance) gunakan `npm run menu`. CLI diagnostik tetap tersedia di package.json, bukan daftar perintah yang harus dihafal. Regression test dijalankan saat dev; render MP4, Save/reload dan listening QA tidak diklaim oleh startup.
+Render dari Studio atau menu. Untuk pekerjaan khusus (render Final Social HQ, arsip/pulihkan, backup, maintenance) gunakan `npm run menu`. CLI diagnostik tetap tersedia di package.json, bukan daftar perintah yang harus dihafal. Regression test dijalankan saat dev; render MP4, Save/reload dan listening QA tidak diklaim oleh startup.
 
 ## Struktur Master folder-first
 
@@ -41,7 +41,7 @@ MotionGraphic-Studio/
 
 ## Audio, editability, dan batas yang benar
 
-**Sound Direction v2.3:** semua video baru menggunakan [`docs/SOUND-DIRECTION-RULES.md`](docs/SOUND-DIRECTION-RULES.md) untuk sound planning, efek relevan per aksi/transisi, kontinuitas antar-scene, voice-first mixing, SFX berlisensi, dan QA mendengar. Template baru memuat `templates/addon-starter/production/SOUND-PLAN.md`; ini tidak mengganti sound pada video ACC. Menu 21 menyediakan Sound Audition Library dan Interactive Sound Review (MP4 normal + SFX-OFF + HTML offline); hasil pilihan JSON kembali ke ChatGPT untuk FILE CHANGE ONLY.
+**Sound Direction v2.3:** semua video baru menggunakan [`docs/SOUND-DIRECTION-RULES.md`](docs/SOUND-DIRECTION-RULES.md) untuk sound planning, efek relevan per aksi/transisi, kontinuitas antar-scene, voice-first mixing, SFX berlisensi, dan QA mendengar. Template baru memuat `templates/addon-starter/production/SOUND-PLAN.md`; ini tidak mengganti sound pada video ACC. Render & Review > Interactive Sound Review menyediakan Sound Audition Library dan Interactive Sound Review (MP4 normal + SFX-OFF + HTML offline); hasil pilihan JSON kembali ke ChatGPT untuk FILE CHANGE ONLY.
 
 Audio sumber dipertahankan di masing-masing `projects/<slug>/public/`. Untuk mengatur voice-over dan musik, lihat [Panduan Operasional](docs/OPERASIONAL-STUDIO.md). Aturan produksi ada di [PRODUCTION-RULES.md](PRODUCTION-RULES.md).
 
@@ -57,13 +57,13 @@ Catatan batas uji: UI Remotion di Windows, drag/edit manual, dan render MP4 aktu
 - Operasional dan editing: [docs/OPERASIONAL-STUDIO.md](docs/OPERASIONAL-STUDIO.md), [docs/EDITABLE-CONTRACT.md](docs/EDITABLE-CONTRACT.md), [docs/WORKFLOW-VO-UNIVERSAL.md](docs/WORKFLOW-VO-UNIVERSAL.md).
 - Semua paket ChatGPT: FILE CHANGE ONLY, copy–paste–Replace setelah cek base hash dan backup. Tool import/patch lama hanya recovery kompatibilitas, tidak digunakan untuk produksi harian.
 - QA bundle/satu frame: `npm run qa:smoke -- --still <IDVideo>` membutuhkan dependency dan Chromium Remotion. Render dan listening tetap perlu uji aktual.
-- Project ChatGPT: ganti seluruh instruksi dengan [docs/CHATGPT-PROJECT-INSTRUCTIONS.md](docs/CHATGPT-PROJECT-INSTRUCTIONS.md). Unggah `CHATGPT-LATEST.zip` untuk sumber aktual, terutama jika edit Studio belum di-push. GitHub menyimpan riwayat dan source yang sudah di-push, bukan mirror live PC. Jangan unggah prompt/snapshot lama bersamaan.
+- Project ChatGPT: ganti seluruh instruksi dengan [docs/CHATGPT-PROJECT-INSTRUCTIONS.md](docs/CHATGPT-PROJECT-INSTRUCTIONS.md). Unggah Backup Master bertanggal terbaru untuk sumber aktual, terutama jika edit Studio belum di-push. GitHub menyimpan riwayat dan source yang sudah di-push, bukan mirror live PC. Jangan unggah prompt/snapshot lama bersamaan.
 
-**Setup komputer baru:** clone source yang sudah di-push, pastikan Git dan Node.js LTS 22+ tersedia, jalankan `npm install` lalu `npm run dev`. Runtime, browser, model dan font dipersiapkan otomatis bila diizinkan; menu 24 untuk repair. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md). Poppins utama, Inter VO Guide, Manrope alternatif. Font pack lokal dan OFL/hash diprovision hanya ke project compact-balanced-v1; project lama tidak berubah. Jika unduhan gagal, Studio lama tetap bisa dijalankan; project baru tanpa font valid hanya draft. Rujuk [Design System](docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md).
+**Setup komputer baru:** clone source yang sudah di-push, pastikan Git dan Node.js LTS 22+ tersedia, jalankan `npm install` lalu `npm run dev`. Runtime, browser, model dan font dipersiapkan otomatis bila diizinkan; Smart Maintenance untuk repair. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md). Poppins utama, Inter VO Guide, Manrope alternatif. Font pack lokal dan OFL/hash diprovision hanya ke project compact-balanced-v1; project lama tidak berubah. Jika unduhan gagal, Studio lama tetap bisa dijalankan; project baru tanpa font valid hanya draft. Rujuk [Design System](docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md).
 
 ### QA otomatis
-Workflow harian: `npm run dev` (sync, gate statis, backup, regression test, Studio dan event sampling otomatis untuk project terinstrumentasi). Untuk full preview / full final / declared spatial, tutup Studio lalu `npm run menu` → 17 → pilih video dan mode. Lihat `docs/PRODUCTION-TOOLKIT.md` untuk batas bukti, hasil dan diagnosis.
+Workflow harian: `npm run dev` (sync, gate statis, backup, regression test, Studio dan event sampling otomatis untuk project terinstrumentasi). Untuk full preview / full final / declared spatial, tutup Studio lalu render sesuai profil atau CLI diagnosis `node tools/auto-spatial.mjs <slug> sample|full|social`. Lihat `docs/PRODUCTION-TOOLKIT.md` untuk batas bukti, hasil dan diagnosis.
 
 ## Final Caption — word-caption-v1
 
-Final Caption/Local ASR optional: [workflow](docs/WORKFLOW-FINAL-CAPTION.md). Menu22, native caption + social; menu21 Sound Review. Setup cache lokal; project lama legacy.
+Final Caption/Local ASR optional: [workflow](docs/WORKFLOW-FINAL-CAPTION.md). ChatGPT + ASR otomatis, native caption + social; Sound Review dalam Render & Review. Setup cache lokal; project lama legacy.

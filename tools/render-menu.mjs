@@ -13,6 +13,7 @@ import {ROOT,readCatalog} from './menu-helper.mjs';
 import {chooseInteractiveRenderScope,resolveMode,printSceneList,makeRenderPlan} from './render-plan.mjs';
 import {removeAnsi,duration,progressBar,parseRenderUpdate,newProgressTracker} from './render-progress.mjs';
 import {ensureExportDirs,exportPaths,availableFile,timestamp} from './export-paths.mjs';
+import {completionFingerprint,recordHqRender} from './project-completion.mjs';
 import {RENDER_PROFILES,resolveRenderProfile,chooseInteractiveRenderProfile,encoderFlags,capcutOverrides,finalGuideOverrides,renderVisualProps,defaultRenderProfile} from './render-profiles.mjs';
 
 const MAX_LOG_LINES=16;
@@ -265,6 +266,10 @@ async function main(){
   if(!gate.allowed)throw Error('Render blocked: '+(gate.reason??gate.status));
   const lease=await quality.acquireQaLease(ROOT,'render');
   try{quality.assertRenderFresh(ROOT,project,gate);
+  let completionBefore=null;
+  if(!project.missing&&job.kind==='full'&&['high','social'].includes(profile)){
+   try{const sync=await (await import('./check-sync-state.mjs')).inspectSyncState(ROOT);if(!sync.ok)throw Error('Registration stale: '+sync.issues.join('; '));completionBefore=completionFingerprint(ROOT,video.slug,{catalogVideo:video,mirror:true});}catch(e){console.warn('[COMPLETION] HQ evidence unavailable: '+e.message);}
+  }
   let review=null,baseHash=null;
   if(args.soundReview){
    review=await import('./sound-review.mjs');
@@ -283,6 +288,7 @@ async function main(){
   const post=await quality.postRenderSpatial(ROOT,project,video,job,profile,result.output,gate);
   console.log('[POST-RENDER QA]',post.status,post.out??'');
   if(!post.allowed){console.error('[QUALITY GATE] MP4 retained for diagnosis, NOT final verified: '+result.output);process.exitCode=1;return;}
+  if(completionBefore){try{const sync=await (await import('./check-sync-state.mjs')).inspectSyncState(ROOT);if(!sync.ok)throw Error('Registration changed during HQ: '+sync.issues.join('; '));const receipt=recordHqRender({root:ROOT,store:folders.root,video,job,profile,output:result.output,post,before:completionBefore});console.log(receipt?'[COMPLETION] HQ REVIEW | '+receipt.id:'[COMPLETION] HQ not eligible for completion; review QA report.');}catch(e){console.warn('[COMPLETION] No completion receipt: '+e.message);}}
   if(review){
    if(review.projectFingerprint(project.dir)!==baseHash)throw Error('Source changed during preview; regenerate');
    const bed=availableFile(outputDir,stem+'-SFX-OFF','.mp4');

@@ -124,7 +124,7 @@ function runTool(tool, args) {
 }
 function readFrames(W, H) {
   return new Promise((resolve, reject) => {
-    const p = spawnTool(FFMPEG, ['-v', 'error', '-xerror', '-i', video, '-map', '0:v:0', '-an', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-vsync', '0', '-f', 'rawvideo', '-'],
+    const p = spawnTool(FFMPEG, ['-v', 'error', '-xerror', '-i', video, '-map', '0:v:0', '-an', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'],
       {stdio: ['ignore', 'pipe', 'pipe']});
     const size = W * H, frames = []; let carry = Buffer.alloc(0), err = '';
     p.stdout.on('data', (c) => {
@@ -178,7 +178,9 @@ if (!expect && opt.src) {
 
 // ---------- 2. Analisis frame ----------
 const W = 108, H = 192, N_PIX = W * H;
-const frames = await readFrames(W, H);
+let frames;
+try { frames = await readFrames(W, H); }
+catch (e) { add('FAIL', 'decode', 'FFmpeg gagal membaca frame: ' + e.message); finish(); }
 n = frames.length;
 if (n < 2) { add('FAIL', 'frames', 'Frame tidak terbaca.'); finish(); }
 if (expect) add(Math.abs(n - expect) <= 1 ? 'OK' : 'FAIL', 'format', `Jumlah frame ${n} (diharapkan ${expect})`);

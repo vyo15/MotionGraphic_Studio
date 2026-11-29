@@ -95,7 +95,7 @@
       "dailyWorkflow": "npm run dev (automatic event sampling after source and registry stable; instrumented projects only)",
       "manualWorkflow": "npm run menu → 17 → project → sample / full / full Social / declared; optional staged diagnostic pilot/faults",
       "reports": "qa-out/<slug>/spatial-*/trace.json, report.json, review.html, selected original PNG and annotated SVG; layout-advice.json; qa-out/evidence-index/; quality-gate.json; precision-review.json; performance.json",
-      "scope": "Final A–E: object-centered read-only advice, bounded reflow and pixel contribution candidates, shared browser per job, timing metrics, existing exclusive queue and exact-scope gate; diagnostic source ZIP via menu 7; actual runtime PC verification pending."
+      "scope": "Final A–E: object-centered read-only advice, bounded reflow and pixel contribution candidates, shared browser per job, timing metrics, existing exclusive queue and exact-scope gate; diagnostic source ZIP via menu 4; actual runtime PC verification pending."
     },
     "soundAudition": {
       "policy": "audition-v1",
@@ -183,8 +183,8 @@
   "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance",
   "operations": {
     "handoff": "npm run zip (manual only)",
-    "archive": "menu 8/9, external verified folders and compatible core snapshots",
-    "storage": "menu 23, inventory and conservative ASR history archive",
-    "environment": "dev auto setup / menu 24 repair / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; actual runtime test separate"
+    "archive": "menu 5/6, external verified folders and compatible core snapshots",
+    "storage": "menu 10, inventory and conservative ASR history archive",
+    "environment": "dev auto setup / menu 11 repair / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; actual runtime test separate"
   }
 }

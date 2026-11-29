@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {ROOT,readCatalog} from './menu-helper.mjs';
-import {ensureExportDirs,availableFile,timestamp} from './export-paths.mjs';
+import {ensureExportDirs,availableFile,timestamp,backupTimestamp} from './export-paths.mjs';
 import {collectEntries,createZip,progressLogger} from './zip-core.mjs';
 import {inspectRelease} from './check-release.mjs';
 import {createPreflightLog} from './studio-preflight.mjs';
@@ -22,9 +22,12 @@ const report=progressLogger();
 const assert=(ok,message)=>{if(!ok)throw Error(message)};
 const exportDirs=()=>ensureExportDirs();
 async function pack(sources,out,{lean=false}={}){
-  const entries=await collectEntries(sources,{ignoreNames:IGNORE,ignoreRelative:name=>ignoreRelative(name,lean)});
+  const collect=()=>collectEntries(sources,{ignoreNames:IGNORE,ignoreRelative:name=>ignoreRelative(name,lean)});
+  const entries=await collect(),before=entrySignature(entries);
   console.log(`[ZIP] Menyiapkan ${entries.length} entri tanpa memuat seluruh file ke RAM.`);
-  const result=await createZip(entries,out,{signal:controller.signal,onProgress:report});
+  const pending=path.join(path.dirname(out),`.backup-${randomUUID()}.zip`);
+  let result;
+  try{result=await createZip(entries,pending,{signal:controller.signal,onProgress:report});inspectZip(pending);assert(before===entrySignature(await collect()),'Source changed during backup');fs.linkSync(pending,out);result.out=out;}finally{fs.rmSync(pending,{force:true});}
   console.log(`\n[ZIP BERHASIL] ${result.out} (${(result.compressedBytes/1048576).toFixed(2)} MB)`);
   console.log(`[ZIP] ${result.files} entri | Hasil dapat diekstrak sebagai folder utuh.`);
   return result;
@@ -35,7 +38,7 @@ async function videoZip(video){
   const projectRoot=path.join(ROOT,'projects')+path.sep;
   assert(origin.startsWith(projectRoot),'Path project di luar projects/: '+video.projectDir);
   assert(fs.existsSync(path.join(origin,'motiongraphic-video.json')),'Manifest video tidak ditemukan: '+video.slug);
-  const out=availableFile(exportDirs().videos,`${video.slug}-editable-${timestamp()}`,'.zip');
+  const out=availableFile(exportDirs().videos,`${video.slug}-Backup-${backupTimestamp()}`,'.zip');
   console.log(`\n[ZIP VIDEO] ${video.title} (${video.id})`);
   return pack([{absolute:origin,name:video.slug}],out);
 }
@@ -88,28 +91,31 @@ async function studioZip({full=false}={}){
   console.log(`\n[ZIP MASTER] Seluruh project disertakan. Backup historis ${full?'disertakan':'dikecualikan'} dari ZIP.`);
   return pack(sources,out,{lean:!full});
 }
-// Dedicated generated handoff only: prior manual/dated backups are never overwritten.
+// Dated Master backup doubles as manual ChatGPT handoff; never replace previous backups.
 async function chatgptZip(){
  const log=createPreflightLog('ChatGPT-export.log');
- log.run('Versi Master','check-release.mjs');log.staticChecks();
+ log.run('Versi Master','check-release.mjs');
+ const initial=entrySignature(await masterEntries(ROOT));
+ log.staticChecks();
+ assert(initial===entrySignature(await masterEntries(ROOT)),'Source changed during initial static gate');
  await refreshAutoVoAsr(ROOT);
  const release=acquireProductionLock(ROOT,'vo-asr');
  try{
  const before=entrySignature(await masterEntries(ROOT));
  validateHandoffAsr(ROOT);
- log.staticChecks();
+ if(before!==initial)log.staticChecks();
  const entries=await masterEntries(ROOT);
  assert(before===entrySignature(entries),'Source berubah selama validasi; ekspor ditunda.');
- const out=path.join(exportDirs().master,'CHATGPT-LATEST.zip');
+ const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
+ const out=availableFile(exportDirs().master,`MotionGraphic-Studio-Backup-v${pkg.version}-${backupTimestamp()}`,'.zip');
  const pending=path.join(path.dirname(out),`.chatgpt-${randomUUID()}.zip`);
  try{
   await createZip(entries,pending,{signal:controller.signal});
   inspectZip(pending);
   validateHandoffAsr(ROOT);
   assert(before===entrySignature(await masterEntries(ROOT)),'Source berubah saat ekspor; ZIP lama dipertahankan.');
-  if(fs.existsSync(out))assert(fs.lstatSync(out).isFile()&&!fs.lstatSync(out).isSymbolicLink(),'CHATGPT-LATEST.zip bukan file biasa.');
-  try{fs.renameSync(pending,out)}catch(e){if(['EPERM','EBUSY','EACCES'].includes(e.code))e.transientHandoff=true;throw e;}
-  console.log('[CHATGPT] ZIP terbaru siap: '+out);
+  fs.linkSync(pending,out);
+  console.log('[BACKUP MASTER] ZIP siap upload ke ChatGPT: '+out);
  }finally{fs.rmSync(pending,{force:true});}
  }finally{release();}
 }

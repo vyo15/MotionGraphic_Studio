@@ -53,3 +53,9 @@ Catat hanya perubahan Master yang penting, kesalahan lintas video dan status buk
 - 2026-11-29: pengguna memilih karakter Shutdown D (Living Editorial + motion micro-SFX) dan meminta penerapan ke Shutdown/Master. Sound Direction v2.4: coverage per gerak bermakna, bed terpisah, sourcing CC0 on demand saat authoring, tidak auto-promote. Bukti review D bukan native render/per-cue ACC; ketikan dan mix perlu QA aktual. Refinement: inventaris gerak per objek, motionSound hint, gain skala/intensitas/RMS provisional, tie-break variasi legal, required no-fit tidak auto-omit, starter reveal/cover dengan 3 WAV eksternal; cover tanpa VO/subtitle, SFX/bed outro boleh. Tidak retrofit project. Listening/native belum diuji.
 
 - 2026-11-29: menu render disederhanakan menjadi tiga scope dan dua kualitas; HQ memilih jalur Social/diagnostik dari kontrak source sebelum render, bukan fallback saat gate gagal. CLI historis, encoder, QA, Props dan project/ACC tetap.
+
+- Completion lifecycle: Full HQ receipt eksternal terikat source/MP4, review operator dan FINAL ACC di state/decisionLog, arsip existing tetap eksplisit dengan freshness check; tidak mengubah source video atau auto-publish.
+
+- Completion UX: menu 2 langsung Full HQ jika belum siap, review receipt yang valid tanpa render ulang, satu pilihan FINAL ACC & arsip melalui storage existing. Menu 5 read-only; QA FFmpeg menggunakan fps_mode passthrough (log Windows 9.1 menolak vsync), kegagalan decode menjadi laporan FAIL. Tidak retrofit project/ACC; receipt lama tanpa hash source valid tidak diadopsi. Uji fixture Linux dan decode FFmpeg 7.1.5; Windows native belum diuji.
+
+- 2026-11-29: konsolidasi operasional lima menu; FINAL ACC/arsip di Kelola Project, backup bertanggal non-overwrite, VO/caption via ChatGPT dengan ASR existing, Smart Maintenance dan persiapan render tanpa snapshot editing. CLI recovery tetap kompatibel; tidak mengubah project/ACC.
