@@ -8,7 +8,7 @@ export function instrumentPilot(dir){
  const p=path.join(dir,'production/spatial-plan.json'),plan=read(p),mfile=path.join(dir,'motiongraphic-video.json'),m=read(mfile),bfile=path.join(dir,'production/editable-blueprint.json'),blueprint=read(bfile),sfile=path.join(dir,'production/sound-cues.json'),sound=read(sfile);
  if(m.productionStage!=='draft'||plan.tracks.some(t=>t.id==='Pilot — Cursor'))throw Error('Pilot requires fresh starter draft');
  const scene=i=>path.join(dir,'src/scenes/Scene0'+i+'.tsx');
- for(const f of ['Video.tsx','SegmentVideo.tsx']){const q=path.join(dir,'src',f);replace(q,'qaSpatialCapture?:boolean;','qaPilotFault?:string;qaSpatialCapture?:boolean;');for(let i=1;i<=4;i++)replace(q,`<Scene0${i} showSubtitles={p.showSubtitles}/>`,`<Scene0${i} showSubtitles={p.showSubtitles} fault={p.qaPilotFault}/>`);}
+ for(const f of ['Video.tsx','SegmentVideo.tsx']){const q=path.join(dir,'src',f);replace(q,'qaSpatialCapture?:boolean;','qaPilotFault?:string;qaSpatialCapture?:boolean;');for(let i=1;i<=4;i++)replace(q,`<Scene0${i} showSubtitles={p.showFinalCaptions?false:p.showSubtitles}/>`,`<Scene0${i} showSubtitles={p.showFinalCaptions?false:p.showSubtitles} fault={p.qaPilotFault}/>`);}
  for(let i=1;i<=4;i++)replace(scene(i),'React.FC<{showSubtitles?:boolean}> = ({showSubtitles=true})','React.FC<{showSubtitles?:boolean;fault?:string}> = ({showSubtitles=true,fault=\'none\'})');
  replace(scene(1),'top:565,width:800,height:210','top:565,width:fault===\'overflow\'?160:800,height:210,whiteSpace:fault===\'overflow\'?\'nowrap\':\'normal\'');
  replace(scene(3),'top:570,width:800,height:310','top:fault===\'guide\'?1380:570,width:800,height:310');
@@ -17,7 +17,7 @@ export function instrumentPilot(dir){
  replace(scene(2),'name="S02 — Run input" data-qa-track="S02 — Run input"','name="S02 — Run input" data-qa-track="S02 — Run input" data-qa-state={frame<118?\'idle\':\'focused\'}');
  replace(scene(2),"border:'2px solid #888888'","border:frame>=118?'3px solid #202020':'2px solid #888888'");
  const cursor=`    {frame>=100&&frame<132?<Interactive.Div name="Pilot — Cursor" data-qa-track="Pilot — Cursor" data-qa-action={frame===116?'PilotClickInput':undefined} style={{position:'absolute',left:450,top:893,width:34,height:44,translate:fault==='cursor'?'410px 0px':\`0px \${interpolate(frame,[100,116],[47,0],CLAMP)}px\`,scale:1,rotate:'0deg',pointerEvents:'none'}}><CursorGlyph/><span data-qa-hotspot="1" style={{position:'absolute',left:1,top:1,width:2,height:2,opacity:0}}/></Interactive.Div>:null}\n`;
- replace(scene(2),'    {showSubtitles && frame>=0',cursor+'    {showSubtitles && frame>=0');
+ replace(scene(2),'    {showSubtitles && captionVisibleAt(narration,frame+90) && frame>=0',cursor+'    {showSubtitles && captionVisibleAt(narration,frame+90) && frame>=0');
  const name='Pilot — Cursor',parent='S02 — Run window',target='S02 — Run input',r=(frame,y)=>({frame,value:{x:450,y,w:34,h:44}});
  plan.tracks.push({id:name,nativeName:name,native:true,role:'cursor',space:'screen',protected:false,visibility:'visible',parentId:parent,containment:'inside',source:'src/scenes/Scene02.tsx',start:190,end:222,keys:[r(190,940),r(206,893),r(221,893)]});
  plan.allowedOverlaps.push({a:parent,b:name,type:'containment',startFrame:190,endFrame:222,reason:'Pilot cursor inside Run window'},{a:target,b:name,type:'interaction',startFrame:190,endFrame:222,reason:'Pilot focus input'});

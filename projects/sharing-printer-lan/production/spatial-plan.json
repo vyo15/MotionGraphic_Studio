@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "narrationHash": "395ff9d49353e34e1c02ba35bf56c1f8bde101ca588e8c8cacc6ec9aef5ce99a",
+  "narrationHash": "69a34e5e252f20c2b521a68f19caabe5dde637040c8748f7dca8e2bc029fd2f3",
   "safeRect": {
     "x": 120,
     "y": 280,
@@ -18,52 +18,7 @@
       },
       "keys": [
         {
-          "frame": 1044,
-          "value": {
-            "cx": 540,
-            "cy": 774,
-            "zoom": 0.8
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1063,
-          "value": {
-            "cx": 540,
-            "cy": 774,
-            "zoom": 0.8
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1084,
-          "value": {
-            "cx": 392,
-            "cy": 740,
-            "zoom": 1.1199999999999999
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1103,
-          "value": {
-            "cx": 392,
-            "cy": 740,
-            "zoom": 1.1199999999999999
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1114,
-          "value": {
-            "cx": 392,
-            "cy": 740,
-            "zoom": 1.1199999999999999
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1131,
+          "frame": 987,
           "value": {
             "cx": 615,
             "cy": 716,
@@ -72,25 +27,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1148,
-          "value": {
-            "cx": 615,
-            "cy": 716,
-            "zoom": 1.024
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1185,
-          "value": {
-            "cx": 615,
-            "cy": 716,
-            "zoom": 1.024
-          },
-          "ease": "smooth"
-        },
-        {
-          "frame": 1204,
+          "frame": 1006,
           "value": {
             "cx": 440,
             "cy": 710,
@@ -99,7 +36,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1217,
+          "frame": 1019,
           "value": {
             "cx": 440,
             "cy": 710,
@@ -108,7 +45,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1274,
+          "frame": 1102,
           "value": {
             "cx": 440,
             "cy": 710,
@@ -117,7 +54,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1295,
+          "frame": 1118,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -126,7 +63,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1306,
+          "frame": 1126,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -135,7 +72,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1330,
+          "frame": 1143,
           "value": {
             "cx": 392,
             "cy": 800,
@@ -144,7 +81,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1466,
+          "frame": 1230,
           "value": {
             "cx": 392,
             "cy": 800,
@@ -153,7 +90,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1488,
+          "frame": 1237,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -162,7 +99,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1522,
+          "frame": 1284,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -171,7 +108,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 1598,
+          "frame": 1328,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -191,7 +128,7 @@
       },
       "keys": [
         {
-          "frame": 1598,
+          "frame": 1328,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -200,7 +137,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 2587,
+          "frame": 2317,
           "value": {
             "cx": 540,
             "cy": 774,
@@ -216,25 +153,25 @@
       "id": "subtitle",
       "space": "screen",
       "protected": true,
-      "start": 270,
-      "end": 377,
+      "start": 102,
+      "end": 266,
       "keys": [
         {
-          "frame": 270,
+          "frame": 102,
           "value": {
-            "x": 120,
-            "y": 1483.4,
-            "w": 800,
-            "h": 43.2
+            "x": 124,
+            "y": 1472,
+            "w": 792,
+            "h": 66
           }
         },
         {
-          "frame": 376,
+          "frame": 265,
           "value": {
-            "x": 120,
-            "y": 1483.4,
-            "w": 800,
-            "h": 43.2
+            "x": 124,
+            "y": 1472,
+            "w": 792,
+            "h": 66
           }
         }
       ],
@@ -244,11 +181,11 @@
       "id": "topology-safe-region",
       "space": "screen",
       "protected": true,
-      "start": 270,
-      "end": 878,
+      "start": 158,
+      "end": 638,
       "keys": [
         {
-          "frame": 270,
+          "frame": 158,
           "value": {
             "x": 128,
             "y": 390,
@@ -257,7 +194,7 @@
           }
         },
         {
-          "frame": 548,
+          "frame": 308,
           "value": {
             "x": 128,
             "y": 390,
@@ -267,7 +204,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 626,
+          "frame": 386,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -277,7 +214,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 877,
+          "frame": 637,
           "value": {
             "x": 128,
             "y": 357,
@@ -292,11 +229,11 @@
       "id": "ui-viewport",
       "space": "screen",
       "protected": true,
-      "start": 1045,
-      "end": 1598,
+      "start": 987,
+      "end": 1328,
       "keys": [
         {
-          "frame": 1045,
+          "frame": 987,
           "value": {
             "x": 128,
             "y": 485,
@@ -305,7 +242,7 @@
           }
         },
         {
-          "frame": 1574,
+          "frame": 1305,
           "value": {
             "x": 128,
             "y": 485,
@@ -314,7 +251,7 @@
           }
         },
         {
-          "frame": 1597,
+          "frame": 1327,
           "value": {
             "x": 128,
             "y": 357,
@@ -327,34 +264,14 @@
       "role": "visual"
     },
     {
-      "id": "focus-10",
-      "space": "world",
-      "protected": true,
-      "start": 1185,
-      "end": 1186,
-      "keys": [
-        {
-          "frame": 1185,
-          "value": {
-            "x": 360,
-            "y": 490,
-            "w": 250,
-            "h": 60
-          }
-        }
-      ],
-      "worldId": "control-panel",
-      "role": "visual"
-    },
-    {
       "id": "focus-11",
       "space": "world",
       "protected": true,
-      "start": 1274,
-      "end": 1275,
+      "start": 1102,
+      "end": 1103,
       "keys": [
         {
-          "frame": 1274,
+          "frame": 1102,
           "value": {
             "x": 74,
             "y": 605,
@@ -370,11 +287,11 @@
       "id": "focus-12",
       "space": "world",
       "protected": true,
-      "start": 1361,
-      "end": 1362,
+      "start": 1166,
+      "end": 1167,
       "keys": [
         {
-          "frame": 1361,
+          "frame": 1166,
           "value": {
             "x": 142,
             "y": 715,
@@ -390,11 +307,11 @@
       "id": "focus-13",
       "space": "world",
       "protected": true,
-      "start": 1447,
-      "end": 1448,
+      "start": 1225,
+      "end": 1226,
       "keys": [
         {
-          "frame": 1447,
+          "frame": 1225,
           "value": {
             "x": 142,
             "y": 924,
@@ -410,11 +327,11 @@
       "id": "focus-14",
       "space": "world",
       "protected": true,
-      "start": 1521,
-      "end": 1522,
+      "start": 1282,
+      "end": 1283,
       "keys": [
         {
-          "frame": 1521,
+          "frame": 1282,
           "value": {
             "x": 706,
             "y": 1105,
@@ -430,11 +347,11 @@
       "id": "s04-s05-ui",
       "space": "screen",
       "protected": true,
-      "start": 1598,
-      "end": 2588,
+      "start": 1328,
+      "end": 2318,
       "keys": [
         {
-          "frame": 1598,
+          "frame": 1328,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -443,7 +360,7 @@
           }
         },
         {
-          "frame": 2587,
+          "frame": 2317,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -458,11 +375,11 @@
       "id": "focus-s04-s05-1",
       "space": "world",
       "protected": true,
-      "start": 1657,
-      "end": 1658,
+      "start": 1387,
+      "end": 1388,
       "keys": [
         {
-          "frame": 1657,
+          "frame": 1387,
           "value": {
             "x": 74,
             "y": 503,
@@ -478,11 +395,11 @@
       "id": "focus-s04-s05-2",
       "space": "world",
       "protected": true,
-      "start": 1717,
-      "end": 1718,
+      "start": 1447,
+      "end": 1448,
       "keys": [
         {
-          "frame": 1717,
+          "frame": 1447,
           "value": {
             "x": 141,
             "y": 848,
@@ -498,11 +415,11 @@
       "id": "focus-s04-s05-3",
       "space": "world",
       "protected": true,
-      "start": 1777,
-      "end": 1778,
+      "start": 1507,
+      "end": 1508,
       "keys": [
         {
-          "frame": 1777,
+          "frame": 1507,
           "value": {
             "x": 74,
             "y": 738,
@@ -518,11 +435,11 @@
       "id": "focus-s04-s05-4",
       "space": "world",
       "protected": true,
-      "start": 1837,
-      "end": 1838,
+      "start": 1567,
+      "end": 1568,
       "keys": [
         {
-          "frame": 1837,
+          "frame": 1567,
           "value": {
             "x": 166,
             "y": 902,
@@ -538,11 +455,11 @@
       "id": "focus-s04-s05-5",
       "space": "world",
       "protected": true,
-      "start": 1897,
-      "end": 1898,
+      "start": 1627,
+      "end": 1628,
       "keys": [
         {
-          "frame": 1897,
+          "frame": 1627,
           "value": {
             "x": 354,
             "y": 445,
@@ -558,11 +475,11 @@
       "id": "focus-s04-s05-6",
       "space": "world",
       "protected": true,
-      "start": 1957,
-      "end": 1958,
+      "start": 1687,
+      "end": 1688,
       "keys": [
         {
-          "frame": 1957,
+          "frame": 1687,
           "value": {
             "x": 263,
             "y": 669,
@@ -578,11 +495,11 @@
       "id": "focus-s04-s05-7",
       "space": "world",
       "protected": true,
-      "start": 2077,
-      "end": 2078,
+      "start": 1807,
+      "end": 1808,
       "keys": [
         {
-          "frame": 2077,
+          "frame": 1807,
           "value": {
             "x": 526,
             "y": 1072,
@@ -598,11 +515,11 @@
       "id": "focus-s04-s05-8",
       "space": "world",
       "protected": true,
-      "start": 2347,
-      "end": 2348,
+      "start": 2077,
+      "end": 2078,
       "keys": [
         {
-          "frame": 2347,
+          "frame": 2077,
           "value": {
             "x": 472,
             "y": 934,
@@ -618,11 +535,11 @@
       "id": "focus-s04-s05-9",
       "space": "world",
       "protected": true,
-      "start": 2461,
-      "end": 2462,
+      "start": 2191,
+      "end": 2192,
       "keys": [
         {
-          "frame": 2461,
+          "frame": 2191,
           "value": {
             "x": 443,
             "y": 613,
@@ -638,11 +555,11 @@
       "id": "s06-subtitle",
       "space": "screen",
       "protected": true,
-      "start": 2588,
-      "end": 2978,
+      "start": 2318,
+      "end": 2708,
       "keys": [
         {
-          "frame": 2588,
+          "frame": 2318,
           "value": {
             "x": 120,
             "y": 1483.4,
@@ -651,7 +568,7 @@
           }
         },
         {
-          "frame": 2977,
+          "frame": 2707,
           "value": {
             "x": 120,
             "y": 1483.4,
@@ -666,11 +583,11 @@
       "id": "s07-subtitle",
       "space": "screen",
       "protected": true,
-      "start": 2978,
-      "end": 3203,
+      "start": 2708,
+      "end": 2933,
       "keys": [
         {
-          "frame": 2978,
+          "frame": 2708,
           "value": {
             "x": 120,
             "y": 1483.4,
@@ -679,7 +596,7 @@
           }
         },
         {
-          "frame": 3202,
+          "frame": 2932,
           "value": {
             "x": 120,
             "y": 1483.4,
@@ -694,11 +611,11 @@
       "id": "s06-print-ui",
       "space": "screen",
       "protected": true,
-      "start": 2588,
-      "end": 2762,
+      "start": 2318,
+      "end": 2492,
       "keys": [
         {
-          "frame": 2588,
+          "frame": 2318,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -707,7 +624,7 @@
           }
         },
         {
-          "frame": 2761,
+          "frame": 2491,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -722,11 +639,11 @@
       "id": "s06-host",
       "space": "screen",
       "protected": true,
-      "start": 2762,
-      "end": 2978,
+      "start": 2492,
+      "end": 2708,
       "keys": [
         {
-          "frame": 2762,
+          "frame": 2492,
           "value": {
             "x": 174.39999999999998,
             "y": 523.4,
@@ -735,7 +652,7 @@
           }
         },
         {
-          "frame": 2977,
+          "frame": 2707,
           "value": {
             "x": 174.39999999999998,
             "y": 523.4,
@@ -750,11 +667,11 @@
       "id": "s06-client",
       "space": "screen",
       "protected": true,
-      "start": 2762,
-      "end": 2978,
+      "start": 2492,
+      "end": 2708,
       "keys": [
         {
-          "frame": 2762,
+          "frame": 2492,
           "value": {
             "x": 606.4,
             "y": 523.4,
@@ -763,7 +680,7 @@
           }
         },
         {
-          "frame": 2977,
+          "frame": 2707,
           "value": {
             "x": 606.4,
             "y": 523.4,
@@ -778,11 +695,11 @@
       "id": "s06-printer",
       "space": "screen",
       "protected": true,
-      "start": 2762,
-      "end": 2978,
+      "start": 2492,
+      "end": 2708,
       "keys": [
         {
-          "frame": 2762,
+          "frame": 2492,
           "value": {
             "x": 360.0,
             "y": 797.0,
@@ -791,7 +708,7 @@
           }
         },
         {
-          "frame": 2977,
+          "frame": 2707,
           "value": {
             "x": 360.0,
             "y": 797.0,
@@ -806,11 +723,11 @@
       "id": "s06-host-label",
       "space": "screen",
       "protected": true,
-      "start": 2858,
-      "end": 2978,
+      "start": 2588,
+      "end": 2708,
       "keys": [
         {
-          "frame": 2858,
+          "frame": 2588,
           "value": {
             "x": 240.0,
             "y": 736.2,
@@ -819,7 +736,7 @@
           }
         },
         {
-          "frame": 2977,
+          "frame": 2707,
           "value": {
             "x": 240.0,
             "y": 736.2,
@@ -834,11 +751,11 @@
       "id": "s07-fade-composition",
       "space": "screen",
       "protected": true,
-      "start": 2978,
-      "end": 2995,
+      "start": 2708,
+      "end": 2725,
       "keys": [
         {
-          "frame": 2978,
+          "frame": 2708,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -847,7 +764,7 @@
           }
         },
         {
-          "frame": 2994,
+          "frame": 2724,
           "value": {
             "x": 128.0,
             "y": 357.0,
@@ -862,11 +779,11 @@
       "id": "s07-first-bubble",
       "space": "screen",
       "protected": true,
-      "start": 2995,
-      "end": 3104,
+      "start": 2725,
+      "end": 2834,
       "keys": [
         {
-          "frame": 2995,
+          "frame": 2725,
           "value": {
             "x": 185.59999999999997,
             "y": 477.0,
@@ -875,7 +792,7 @@
           }
         },
         {
-          "frame": 3103,
+          "frame": 2833,
           "value": {
             "x": 185.59999999999997,
             "y": 477.0,
@@ -890,11 +807,11 @@
       "id": "s07-comment-bubble",
       "space": "screen",
       "protected": true,
-      "start": 2995,
-      "end": 3203,
+      "start": 2725,
+      "end": 2933,
       "keys": [
         {
-          "frame": 2995,
+          "frame": 2725,
           "value": {
             "x": 542.4,
             "y": 531.4,
@@ -903,7 +820,7 @@
           }
         },
         {
-          "frame": 3097,
+          "frame": 2827,
           "value": {
             "x": 542.4,
             "y": 531.4,
@@ -912,7 +829,7 @@
           }
         },
         {
-          "frame": 3121,
+          "frame": 2851,
           "value": {
             "x": 184.79999999999995,
             "y": 494.59999999999997,
@@ -922,7 +839,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 3202,
+          "frame": 2932,
           "value": {
             "x": 184.79999999999995,
             "y": 494.59999999999997,
@@ -937,11 +854,11 @@
       "id": "s07-printer",
       "space": "screen",
       "protected": true,
-      "start": 3021,
-      "end": 3203,
+      "start": 2751,
+      "end": 2933,
       "keys": [
         {
-          "frame": 3021,
+          "frame": 2751,
           "value": {
             "x": 315.2,
             "y": 722.6,
@@ -950,7 +867,7 @@
           }
         },
         {
-          "frame": 3202,
+          "frame": 2932,
           "value": {
             "x": 315.2,
             "y": 722.6,
@@ -965,11 +882,11 @@
       "id": "s08-fade-composition",
       "space": "screen",
       "protected": true,
-      "start": 3203,
-      "end": 3220,
+      "start": 2933,
+      "end": 2950,
       "keys": [
         {
-          "frame": 3203,
+          "frame": 2933,
           "value": {
             "x": 127.99999999999994,
             "y": 356.99999999999994,
@@ -978,7 +895,7 @@
           }
         },
         {
-          "frame": 3219,
+          "frame": 2949,
           "value": {
             "x": 127.99999999999994,
             "y": 356.99999999999994,
@@ -993,11 +910,11 @@
       "id": "s08-monitors",
       "space": "screen",
       "protected": true,
-      "start": 3220,
-      "end": 3383,
+      "start": 2950,
+      "end": 3113,
       "keys": [
         {
-          "frame": 3220,
+          "frame": 2950,
           "value": {
             "x": 214.39999999999998,
             "y": 781.8000000000001,
@@ -1006,7 +923,7 @@
           }
         },
         {
-          "frame": 3382,
+          "frame": 3112,
           "value": {
             "x": 214.39999999999998,
             "y": 781.8000000000001,
@@ -1021,11 +938,11 @@
       "id": "s08-printer",
       "space": "screen",
       "protected": true,
-      "start": 3220,
-      "end": 3383,
+      "start": 2950,
+      "end": 3113,
       "keys": [
         {
-          "frame": 3220,
+          "frame": 2950,
           "value": {
             "x": 387.2,
             "y": 989.0,
@@ -1034,7 +951,7 @@
           }
         },
         {
-          "frame": 3382,
+          "frame": 3112,
           "value": {
             "x": 387.2,
             "y": 989.0,
@@ -1049,11 +966,11 @@
       "id": "s08-title",
       "space": "screen",
       "protected": true,
-      "start": 3283,
-      "end": 3383,
+      "start": 3013,
+      "end": 3113,
       "keys": [
         {
-          "frame": 3283,
+          "frame": 3013,
           "value": {
             "x": 203.2,
             "y": 540.2,
@@ -1062,7 +979,7 @@
           }
         },
         {
-          "frame": 3382,
+          "frame": 3112,
           "value": {
             "x": 203.2,
             "y": 540.2,
@@ -1078,7 +995,7 @@
       "space": "screen",
       "protected": true,
       "start": 0,
-      "end": 186,
+      "end": 100,
       "keys": [
         {
           "frame": 0,
@@ -1090,7 +1007,7 @@
           }
         },
         {
-          "frame": 185,
+          "frame": 99,
           "value": {
             "x": 120,
             "y": 560,
@@ -1105,11 +1022,11 @@
       "id": "hook-response",
       "space": "screen",
       "protected": true,
-      "start": 186,
-      "end": 270,
+      "start": 100,
+      "end": 158,
       "keys": [
         {
-          "frame": 186,
+          "frame": 100,
           "value": {
             "x": 120,
             "y": 790,
@@ -1118,7 +1035,7 @@
           }
         },
         {
-          "frame": 269,
+          "frame": 157,
           "value": {
             "x": 120,
             "y": 790,
@@ -1130,43 +1047,15 @@
       "role": "visual"
     },
     {
-      "id": "subtitle-after-hook",
-      "space": "screen",
-      "protected": true,
-      "start": 548,
-      "end": 2588,
-      "keys": [
-        {
-          "frame": 548,
-          "value": {
-            "x": 120,
-            "y": 1483.4,
-            "w": 800,
-            "h": 43.2
-          }
-        },
-        {
-          "frame": 2587,
-          "value": {
-            "x": 120,
-            "y": 1483.4,
-            "w": 800,
-            "h": 43.2
-          }
-        }
-      ],
-      "role": "vo-guide"
-    },
-    {
       "id": "s03-host-viewport",
       "space": "screen",
       "protected": true,
-      "start": 878,
-      "end": 962,
+      "start": 638,
+      "end": 722,
       "role": "visual",
       "keys": [
         {
-          "frame": 878,
+          "frame": 638,
           "value": {
             "x": 128,
             "y": 357,
@@ -1175,7 +1064,7 @@
           }
         },
         {
-          "frame": 926,
+          "frame": 686,
           "value": {
             "x": 128,
             "y": 453,
@@ -1185,7 +1074,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 961,
+          "frame": 721,
           "value": {
             "x": 128,
             "y": 453,
@@ -1199,12 +1088,12 @@
       "id": "s03-run-visual",
       "space": "screen",
       "protected": true,
-      "start": 962,
-      "end": 1045,
+      "start": 767,
+      "end": 987,
       "role": "visual",
       "keys": [
         {
-          "frame": 962,
+          "frame": 767,
           "value": {
             "x": 200,
             "y": 785,
@@ -1213,7 +1102,7 @@
           }
         },
         {
-          "frame": 1044,
+          "frame": 986,
           "value": {
             "x": 200,
             "y": 785,
@@ -1227,12 +1116,12 @@
       "id": "s02-headline-sharing",
       "space": "screen",
       "protected": true,
-      "start": 626,
-      "end": 716,
+      "start": 371,
+      "end": 459,
       "role": "visual",
       "keys": [
         {
-          "frame": 626,
+          "frame": 371,
           "value": {
             "x": 120,
             "y": 381,
@@ -1241,7 +1130,7 @@
           }
         },
         {
-          "frame": 715,
+          "frame": 458,
           "value": {
             "x": 120,
             "y": 381,
@@ -1255,12 +1144,12 @@
       "id": "s02-headline-network",
       "space": "screen",
       "protected": true,
-      "start": 716,
-      "end": 878,
+      "start": 459,
+      "end": 637,
       "role": "visual",
       "keys": [
         {
-          "frame": 716,
+          "frame": 459,
           "value": {
             "x": 120,
             "y": 381,
@@ -1269,7 +1158,7 @@
           }
         },
         {
-          "frame": 877,
+          "frame": 636,
           "value": {
             "x": 120,
             "y": 381,
@@ -1283,12 +1172,12 @@
       "id": "s03-headline-host",
       "space": "screen",
       "protected": true,
-      "start": 883,
-      "end": 957,
+      "start": 643,
+      "end": 717,
       "role": "visual",
       "keys": [
         {
-          "frame": 878,
+          "frame": 638,
           "value": {
             "x": 120,
             "y": 369,
@@ -1298,7 +1187,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 890,
+          "frame": 650,
           "value": {
             "x": 120,
             "y": 391,
@@ -1308,7 +1197,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 902,
+          "frame": 662,
           "value": {
             "x": 120,
             "y": 427,
@@ -1318,7 +1207,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 914,
+          "frame": 674,
           "value": {
             "x": 120,
             "y": 463,
@@ -1328,7 +1217,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 920,
+          "frame": 680,
           "value": {
             "x": 120,
             "y": 472,
@@ -1338,7 +1227,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 926,
+          "frame": 686,
           "value": {
             "x": 120,
             "y": 467,
@@ -1348,7 +1237,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 938,
+          "frame": 698,
           "value": {
             "x": 120,
             "y": 423,
@@ -1358,7 +1247,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 950,
+          "frame": 710,
           "value": {
             "x": 120,
             "y": 376,
@@ -1368,7 +1257,7 @@
           "ease": "smooth"
         },
         {
-          "frame": 956,
+          "frame": 716,
           "value": {
             "x": 120,
             "y": 363,
@@ -1380,40 +1269,203 @@
       ]
     },
     {
-      "id": "s03-headline-run",
+      "id": "s03-keycap-group",
       "space": "screen",
       "protected": true,
-      "start": 964,
-      "end": 1045,
+      "start": 722,
+      "end": 767,
       "role": "visual",
       "keys": [
         {
-          "frame": 964,
+          "frame": 722,
           "value": {
-            "x": 120,
-            "y": 646,
-            "w": 800,
-            "h": 74
+            "x": 285,
+            "y": 800,
+            "w": 460,
+            "h": 175
           }
         },
         {
-          "frame": 1044,
+          "frame": 766,
           "value": {
-            "x": 120,
-            "y": 646,
-            "w": 800,
-            "h": 74
+            "x": 285,
+            "y": 800,
+            "w": 460,
+            "h": 175
           }
         }
       ]
+    },
+    {
+      "id": "s03-command-guide",
+      "space": "screen",
+      "protected": true,
+      "start": 768,
+      "end": 987,
+      "role": "visual",
+      "keys": [
+        {
+          "frame": 768,
+          "value": {
+            "x": 121.6,
+            "y": 1120,
+            "w": 796.8,
+            "h": 55
+          }
+        },
+        {
+          "frame": 986,
+          "value": {
+            "x": 121.6,
+            "y": 1120,
+            "w": 796.8,
+            "h": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02-vo-guide",
+      "space": "screen",
+      "protected": true,
+      "start": 311,
+      "end": 615,
+      "keys": [
+        {
+          "frame": 311,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        },
+        {
+          "frame": 614,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        }
+      ],
+      "role": "vo-guide"
+    },
+    {
+      "id": "s03-vo-intro-first-phrases",
+      "space": "screen",
+      "protected": true,
+      "start": 644,
+      "end": 732,
+      "keys": [
+        {
+          "frame": 644,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        },
+        {
+          "frame": 731,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        }
+      ],
+      "role": "vo-guide"
+    },
+    {
+      "id": "s03-vo-intro-single",
+      "space": "screen",
+      "protected": true,
+      "start": 732,
+      "end": 828,
+      "keys": [
+        {
+          "frame": 732,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        },
+        {
+          "frame": 827,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        }
+      ],
+      "role": "vo-guide"
+    },
+    {
+      "id": "s03-vo-tail",
+      "space": "screen",
+      "protected": true,
+      "start": 1039,
+      "end": 1295,
+      "keys": [
+        {
+          "frame": 1039,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        },
+        {
+          "frame": 1294,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        }
+      ],
+      "role": "vo-guide"
+    },
+    {
+      "id": "subtitle-after-hook",
+      "space": "screen",
+      "protected": true,
+      "start": 1328,
+      "end": 2318,
+      "keys": [
+        {
+          "frame": 1328,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        },
+        {
+          "frame": 2317,
+          "value": {
+            "x": 120,
+            "y": 1483.4,
+            "w": 800,
+            "h": 43.2
+          }
+        }
+      ],
+      "role": "vo-guide"
     }
   ],
   "allowedOverlaps": [
-    {
-      "a": "ui-viewport",
-      "b": "focus-10",
-      "reason": "Target adalah child dari viewport UI; containment asli, bukan tabrakan."
-    },
     {
       "a": "ui-viewport",
       "b": "focus-11",
@@ -1495,5 +1547,5 @@
       "reason": "Legacy viewport envelope includes empty background above monitor; headline occupies that empty region (reference preview sampled); no intentional text/object collision. Native pixel verification pending."
     }
   ],
-  "notes": "Deklarasi viewport dan focus samples; tidak mengukur DOM glyph/ikon atau lintasan semua objek. Audit render wajib. S04–05: envelope viewport saja; modal Windows sengaja overlap parent, collision internal/UI/cursor belum diuji. Sampel kontrol pada frame sebelum aksi: S04 dan S05. Kamera fixed untuk UI; topology zoom masih envelope saja. S06–08: protected scene envelopes and subtitle bounds; CTA fade reuses frozen prior scene. Envelope does not prove each vector sublayer collision or actual DOM glyph. Cover group scale 0.87963 / 0.8802083; visual review still required. New protected groups: S06 UI and topology, S07 bubble body reflow (same smoothstep keys; text intentionally within bubble), S08 title/monitors/printer. Cables and print packet intentional path, detailed inner geometry not declared; fade treated as composite envelope while old art dissolves. V4: new typography safe envelopes; demo and existing global tracks shifted. Bounds are declarations, not native glyph measurement. Explicit legacy style migration: visual wrapper scale 0.8, cover 0.8; guide separate. Typography is its own spoken text (no duplicate guide). V10: envelope hook diperluas untuk tanda tanya dan coral; demo +112 screen px, headline di atas, S02 smooth kembali selama 78f (36f awal mengikuti referensi). Bounds deklaratif; verifikasi native glyph/gap pending. S02 V13 headline envelopes; S03 translated host/Run/UI viewport and source world targets; world sample viewport +128px during all existing focus samples, final 24f UI settles to original S04 pose; no camera retime. Legacy envelopes contain blank pixels, not DOM bounds. Six outlines are child controls of original UI, not page borders. Native visual verification pending."
+  "notes": "Deklarasi viewport dan focus samples; tidak mengukur DOM glyph/ikon atau lintasan semua objek. Audit render wajib. S04–05: envelope viewport saja; modal Windows sengaja overlap parent, collision internal/UI/cursor belum diuji. Sampel kontrol pada frame sebelum aksi: S04 dan S05. Kamera fixed untuk UI; topology zoom masih envelope saja. S06–08: protected scene envelopes and subtitle bounds; CTA fade reuses frozen prior scene. Envelope does not prove each vector sublayer collision or actual DOM glyph. Cover group scale 0.87963 / 0.8802083; visual review still required. New protected groups: S06 UI and topology, S07 bubble body reflow (same smoothstep keys; text intentionally within bubble), S08 title/monitors/printer. Cables and print packet intentional path, detailed inner geometry not declared; fade treated as composite envelope while old art dissolves. V4: new typography safe envelopes; demo and existing global tracks shifted. Bounds are declarations, not native glyph measurement. Explicit legacy style migration: visual wrapper scale 0.8, cover 0.8; guide separate. Typography is its own spoken text (no duplicate guide). V10: envelope hook diperluas untuk tanda tanya dan coral; demo +112 screen px, headline di atas, S02 smooth kembali selama 78f (36f awal mengikuti referensi). Bounds deklaratif; verifikasi native glyph/gap pending. S02 V13 headline envelopes; S03 translated host/Run/UI viewport and source world targets; world sample viewport +128px during all existing focus samples, final 24f UI settles to original S04 pose; no camera retime. Legacy envelopes contain blank pixels, not DOM bounds. Six outlines are child controls of original UI, not page borders. Native visual verification pending. S02 VO integration: headline and guide visibility ranges updated; actual geometry/render unverified. | S03 tail VO: retimed menu after local 401f; same camera target geometry, guide ranges reflect intro exception and command silent hold. Native trace pending. | Opening compact: hook ranges 0–100/100–158f, subsequent geometry globally shifted -112f; native trace pending. | S01 preview ACC duration 150f, S02 onward -128f. Pilot envelope includes 7% accent; S03 intro sequential guide and tail limited to active VO. Declarative only; native trace pending."
 }

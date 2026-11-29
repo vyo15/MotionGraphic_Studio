@@ -6,10 +6,6 @@
       "source": "src/scenes/Scene01.tsx"
     },
     {
-      "name": "S01 — Subtitle 01",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
       "name": "S02 — Tombol R",
       "source": "src/scenes/Scene02.tsx"
     },
@@ -47,10 +43,6 @@
     },
     {
       "name": "S03 — Judul",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Subtitle 01",
       "source": "src/scenes/Scene03.tsx"
     },
     {

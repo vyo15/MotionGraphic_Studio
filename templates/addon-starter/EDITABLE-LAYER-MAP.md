@@ -4,7 +4,6 @@ Setiap nama di production/editable-blueprint.json adalah satu target literal pad
 | Layer | Source |
 |---|---|
 | S01 — Judul | `src/scenes/Scene01.tsx` |
-| S01 — Subtitle 01 | `src/scenes/Scene01.tsx` |
 | S02 — Tombol R | `src/scenes/Scene02.tsx` |
 | S02 — Run title | `src/scenes/Scene02.tsx` |
 | S02 — Run instruction | `src/scenes/Scene02.tsx` |
@@ -15,7 +14,6 @@ Setiap nama di production/editable-blueprint.json adalah satu target literal pad
 | S02 — Subtitle 01 | `src/scenes/Scene02.tsx` |
 | S02 — Subtitle 02 | `src/scenes/Scene02.tsx` |
 | S03 — Judul | `src/scenes/Scene03.tsx` |
-| S03 — Subtitle 01 | `src/scenes/Scene03.tsx` |
 | S04 — Judul | `src/scenes/Scene04.tsx` |
 | S04 — Hero | `src/scenes/Scene04.tsx` |
 | S02 — Tombol Win | `src/scenes/Scene02.tsx` |

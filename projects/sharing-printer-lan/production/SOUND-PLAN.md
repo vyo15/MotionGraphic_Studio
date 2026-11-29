@@ -32,3 +32,17 @@ Opening 560f: Question 198f, Response 84f, Demo 278f; full 3395f (113,17s), 10 s
 VO asli diproses satu kali, clean PCM 48k/24-bit mono, target -17 LUFS. Full video memakai satu track WAV utuh mulai global 224f, melewati batas 282f tanpa gap. Segment editor saja memakai clip lokal 26f/0f, full comp mematikan dua clip lokal; SFX asli dan gain tetap. Pemisahan dan cue frasa kandidat dari VAD/energi, belum ASR/listening ACC.
 
 **Update continuous VO ACC:** question 186f, opening 548f, full 3383f; VO kontinu mulai 212f hingga 382f (batas demo 270f); gap buatan 0f. Seluruh cue global setelah question -12f; local timing, WAV, gain, typing dan scene lain tetap. Angka sebelumnya riwayat. Hold question -12f review.
+
+## S03 shortcut direct command — ACC referensi
+VO intro clean 48k/24-bit (frame lokal 6–189), WAV asli dipertahankan. Typing cue mengikuti round scheduler 144–264f; klik Run OK 349f, klik menu lama dihapus. Keycaps omit (preview ACC tanpa chord SFX). Tail click dan handoff +86f, S04–S08 global +86f. Tidak menambahkan musik/track ganda. Listening native belum diuji.
+
+
+## VO S02 — 2026-11-29
+S02 VO 20261129: WAV 48k/24bit mono, local 3–307f exclusive, -17 LUFS, static gain only. Existing soft cue-04 moves +48f to global 619f (local 71f); other cues and assets unchanged. S03 original MP3 identical, existing playback unchanged. No Sound ACC.
+
+## S03 VO tail — 2026-11-29
+Original MP3 + 48k/24bit mono WAV gain-only (-3.79dB), local 401–657f. Existing clicks follow 464/528/587/646; gain/assets/tail lengths unchanged. Later cue global times -116f. No new SFX or Sound ACC.
+
+**Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
+
+**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.

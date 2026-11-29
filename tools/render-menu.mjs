@@ -13,20 +13,21 @@ import {ROOT,readCatalog} from './menu-helper.mjs';
 import {renderChoices,resolveMode,printSceneList,makeRenderPlan} from './render-plan.mjs';
 import {removeAnsi,duration,progressBar,parseRenderUpdate,newProgressTracker} from './render-progress.mjs';
 import {ensureExportDirs,exportPaths,availableFile,timestamp} from './export-paths.mjs';
-import {RENDER_PROFILES,resolveRenderProfile,renderProfileChoices,encoderFlags,capcutOverrides,finalGuideOverrides,renderVisualProps} from './render-profiles.mjs';
+import {RENDER_PROFILES,resolveRenderProfile,renderProfileChoices,encoderFlags,capcutOverrides,finalGuideOverrides,renderVisualProps,defaultRenderProfile} from './render-profiles.mjs';
 
 const MAX_LOG_LINES=16;
 const now=()=>Date.now();
 const usage=()=>{
- console.log(`\nRENDER MP4 — MotionGraphic Studio\n\n  npm run render                          Pilih project & mode interaktif\n  npm run render -- IDVideo               Full video high quality (guide OFF pada compact)
-  npm run render -- IDVideo --profile capcut   Motion + SFX untuk CapCut\n  npm run render -- IDVideo --mode scene --scene 3\n  npm run render -- IDVideo --mode selected --scenes 1,3,5\n  npm run render -- IDVideo --mode all\n  node tools/render-menu.mjs IDVideo --mode all --dry-run\n\nMode: full | scene | selected | all. Profil: capcut | high | preview.
-Default CLI tanpa --profile = high (guide OFF pada compact, Props asli pada legacy). Menu dapat memilih CapCut HQ.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
+ console.log(`\nRENDER MP4 — MotionGraphic Studio\n\n  npm run render                          Pilih project & mode interaktif\n  npm run render -- IDVideo               Full Final Social HQ (gate wajib)
+  npm run render -- IDVideo --profile capcut   Legacy compatibility (diagnostik, bukan publikasi)\n  npm run render -- IDVideo --mode scene --scene 3\n  npm run render -- IDVideo --mode selected --scenes 1,3,5\n  npm run render -- IDVideo --mode all\n  node tools/render-menu.mjs IDVideo --mode all --dry-run\n\nSound review: npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review\nMode: full | scene | selected | all. Profil: capcut | high | preview | caption-review | social.
+Default menu/CLI: social untuk full, preview untuk scene. High dan capcut eksplisit = diagnostik. Tidak ada fallback otomatis saat final ditolak.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
 };
 function parseArgs(args){
- const o={video:null,mode:null,scene:null,scenes:null,profile:null,dryRun:false,help:false};
+ const o={video:null,mode:null,scene:null,scenes:null,profile:null,dryRun:false,help:false,soundReview:false};
  for(let i=0;i<args.length;i++){
   const arg=args[i];
   if(arg==='--help'||arg==='-h'){o.help=true;continue}
+  if(arg==='--sound-review'){o.soundReview=true;continue}
   if(arg==='--dry-run'){o.dryRun=true;continue}
   if(['--mode','--scene','--scenes','--profile'].includes(arg)){
    const key=arg.slice(2);
@@ -94,11 +95,11 @@ async function choosePlan(args){
   const plan=makeRenderPlan(video,mode,selection);
   let profile=args.profile?resolveRenderProfile(args.profile):null;
   if(!profile){
-   if(!interactive)profile='high'; // compatible dengan otomasi lama
+   if(!interactive)profile=defaultRenderProfile(mode);
    else{
     console.log('\nPROFIL KUALITAS:');
     renderProfileChoices().forEach(([num,,label])=>console.log(`  ${num}. ${label}`));
-    profile=resolveRenderProfile((await ask('Pilih 1/2/3 (Enter = CapCut HQ): '))||'capcut');
+    profile=resolveRenderProfile((await ask(`Pilih 1/2/3/4 (Enter = ${defaultRenderProfile(mode)}): `))||defaultRenderProfile(mode));
    }
   }
   return {video,mode,plan,profile};
@@ -231,6 +232,8 @@ async function main(){
  const chosen=await choosePlan(args);
  if(!chosen){console.log('[RENDER] Dibatalkan tanpa perubahan.');return}
  const {video,mode,plan,profile}=chosen;
+ if(profile==='social'&&mode!=='full')throw Error('Final Social HQ hanya full video; gunakan caption-review/preview untuk scene.');
+ if(args.soundReview&&(mode!=='scene'||profile!=='preview'))throw Error('Sound review requires --mode scene --profile preview');
  const dest=targetDir(exportPaths(),video,mode);
  printPlan(chosen,dest);
  if(args.dryRun){console.log('[DRY RUN] Tidak menjalankan Remotion dan tidak membuat file.');return}
@@ -248,10 +251,10 @@ async function main(){
  const quality=await import('./spatial-render-gate.mjs');
  const project=quality.classifyRenderProject(ROOT,video);
  const designContract=profile==='high'&&fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath,'utf8')).designContract:undefined;
- if(!project.legacy||profile==='capcut'||(profile==='high'&&designContract==='compact-balanced-v1')){
+ if(args.soundReview||!project.legacy||profile==='capcut'||(profile==='high'&&designContract==='compact-balanced-v1')){
   // Gunakan props sementara, bukan mengedit manifest/Root.tsx/ACC.
-  const {props,changed}=!project.legacy?{props:renderVisualProps(video.defaultProps??{},project.m.designContract,profile,{instrumented:true}),changed:['showSafeZone','qaSpatialCapture']}:profile==='capcut'?capcutOverrides(video.defaultProps):finalGuideOverrides(video.defaultProps,designContract);
-  propsDir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-capcut-render-'));
+  const {props,changed}=args.soundReview?{props:{...renderVisualProps(video.defaultProps??{},project.m?.designContract,'preview',{instrumented:true}),showSfx:true,sfxGain:1},changed:['showSafeZone','qaSpatialCapture','showSfx','sfxGain']}:!project.legacy?{props:renderVisualProps(video.defaultProps??{},project.m.designContract,profile,{instrumented:true}),changed:['showSafeZone','qaSpatialCapture']}:profile==='capcut'?capcutOverrides(video.defaultProps):finalGuideOverrides(video.defaultProps,designContract);
+  propsDir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-render-props-'));
   propsPath=path.join(propsDir,'props.json');
   fs.writeFileSync(propsPath,JSON.stringify(props),'utf8');
   console.log(`[${profile.toUpperCase()}] Override sementara: ${changed.length?changed.join(', '):'(sudah sesuai)'}`);
@@ -264,6 +267,13 @@ async function main(){
   if(!gate.allowed)throw Error('Render blocked: '+(gate.reason??gate.status));
   const lease=await quality.acquireQaLease(ROOT,'render');
   try{quality.assertRenderFresh(ROOT,project,gate);
+  let review=null,baseHash=null;
+  if(args.soundReview){
+   review=await import('./sound-review.mjs');
+   const {model}=review.sceneReview(project.dir,job.id);baseHash=model.context.projectHash;
+   const {canonical}=await import('./spatial-evidence.mjs');
+   if(canonical(project.m?.defaultProps)!==canonical(video.defaultProps)||canonical(project.m?.segments)!==canonical(video.segments))throw Error('Catalog props/segments stale; sync first');
+  }
   const stem=`${job.id}-${profile}-${timestamp()}`;
   const output=availableFile(outputDir,stem,'.mp4');
   const logPath=availableFile(logsDir,stem,'.log');
@@ -275,12 +285,28 @@ async function main(){
   const post=await quality.postRenderSpatial(ROOT,project,video,job,profile,result.output,gate);
   console.log('[POST-RENDER QA]',post.status,post.out??'');
   if(!post.allowed){console.error('[QUALITY GATE] MP4 retained for diagnosis, NOT final verified: '+result.output);process.exitCode=1;return;}
+  if(review){
+   if(review.projectFingerprint(project.dir)!==baseHash)throw Error('Source changed during preview; regenerate');
+   const bed=availableFile(outputDir,stem+'-SFX-OFF','.mp4');
+   const bedLog=availableFile(logsDir,stem+'-SFX-OFF','.log');
+   const bedProps=path.join(propsDir,'review-bed.json');
+   fs.writeFileSync(bedProps,JSON.stringify({...JSON.parse(fs.readFileSync(propsPath,'utf8')),showSfx:false}));
+   quality.assertRenderFresh(ROOT,project,gate);
+   const dry=await renderOne({video,job,output:bed,logPath:bedLog,cli,concurrency,index:i+1,count:plan.length,profile,propsPath:bedProps});
+   if(!dry.ok)throw Error('Render SFX-OFF failed; normal preview retained');
+   if(review.projectFingerprint(project.dir)!==baseHash)throw Error('Source changed during review render; regenerate');
+   quality.assertRenderFresh(ROOT,project,gate);
+   const html=availableFile(outputDir,stem+'-Sound-Review','.html');
+   review.generateSceneReview(project.dir,job.id,bed,html);
+   console.log('[SOUND REVIEW] '+html+' | playback & listening still required');
+  }
   completed++;outputs.push(result.output);
   }finally{lease.release();}
  }
  console.log(`\n========= RENDER SELESAI (${completed}/${plan.length}) =========`);
  for(const file of outputs)console.log('  '+file);
  console.log('\n[INFO] MP4 tersimpan di luar folder Master, tidak ikut ZIP source.');
+ console.log(profile==='social'?'[PUBLICATION] Technical gate passed; review MP4 di HP, listening dan FINAL ACC masih wajib.':'[DIAGNOSTIC] Bukan Final Social / FINAL ACC.');
  }finally{if(propsDir)fs.rmSync(propsDir,{recursive:true,force:true})}
 }
 main().catch(error=>{console.error('\n[ERROR RENDER] '+error.message);process.exitCode=1});

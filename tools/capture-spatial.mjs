@@ -3,6 +3,7 @@
  * Requires synced project, installed dependencies, and explicit instrumentation. */
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';
 import {reviewPngFiles} from './spatial-pixel-review.mjs';
+import {inspectCaptionProject} from './caption-contract.mjs';
 import {spatialCaptureProps} from './render-profiles.mjs';import {writeSpatialDiagnostics} from './spatial-diagnostics.mjs';
 import {acquireQaLease} from './spatial-queue.mjs';import {publishEvidence,publishCaptureFailure} from './spatial-evidence-index.mjs';import {adviseLayout} from './spatial-layout-advisor.mjs';
 import {spatialEvidence} from './spatial-evidence.mjs';import {selectSpatialFrames,spatialReviewFrames} from './spatial-sampling.mjs';import {fingerprint} from './qa-motion-plan.mjs';import {inspectSpatialTrace} from './qa-spatial-trace.mjs';import {validateSpatial} from './qa-spatial.mjs';
@@ -10,7 +11,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let temp,outputDir,lease,attempt,browser;
 const abort=new AbortController();const stop=()=>abort.abort();process.once('SIGINT',stop);process.once('SIGTERM',stop);
 try{
- const [arg,...args]=process.argv.slice(2);if(!arg||arg==='--help'){console.log('node tools/capture-spatial.mjs projects/<slug> [--full] [--segment <id>] [--mode preview|final] [--profile preview|high|capcut] [--props file.json] [--out directory] [--browser executable]');process.exit(arg?0:2);}
+ const [arg,...args]=process.argv.slice(2);if(!arg||arg==='--help'){console.log('node tools/capture-spatial.mjs projects/<slug> [--full] [--segment <id>] [--mode preview|final] [--profile preview|high|capcut|caption-review|social] [--props file.json] [--out directory] [--browser executable]');process.exit(arg?0:2);}
  const opt={mode:'preview'};for(let i=0;i<args.length;i++){const a=args[i];if(a==='--full')opt.full=true;else if(a==='--no-wait')opt.noWait=true;else if(['--segment','--mode','--profile','--props','--out','--browser'].includes(a)&&args[i+1]&&!args[i+1].startsWith('--'))opt[a.slice(2)]=args[++i];else throw Error('Unknown/missing option '+a);}
  if(!['preview','final'].includes(opt.mode))throw Error('Invalid mode');
  const dir=path.resolve(arg),read=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')),m=read('motiongraphic-video.json'),n=read('src/config/narration.json'),p=read('production/spatial-plan.json'),motion=read('production/motion-plan.json');
@@ -21,6 +22,7 @@ try{
  const start=segment?.startFrame??0,end=start+(segment?.durationInFrames??m.durationInFrames),compositionId=segment?.id??m.id;
  const overrides=opt.props?JSON.parse(fs.readFileSync(opt.props,'utf8')):{};if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))throw Error('Invalid props JSON');
  const renderProfile=opt.profile??(opt.mode==='final'?'high':'preview');const props=spatialCaptureProps({...m.defaultProps,...overrides},m.designContract,{mode:opt.mode,profile:renderProfile});
+ const captionQa=props.showFinalCaptions?inspectCaptionProject(dir,{final:renderProfile==='social'}):null;if(captionQa&&(!captionQa.ok||!captionQa.words))throw Error('Caption QA failed: '+JSON.stringify(captionQa.errors??captionQa.status));const captionWords=captionQa?.words;
  // Only real project assets may be rendered; sync mirror must match source bytes.
  const mirror=path.join(root,'public','videos',m.slug);const walk=(a,b)=>{if(!fs.existsSync(a))return;for(const e of fs.readdirSync(a,{withFileTypes:true})){const x=path.join(a,e.name),y=path.join(b,e.name);if(e.isSymbolicLink())throw Error('Symlink asset '+x);if(e.isDirectory())walk(x,y);else if(e.isFile()&&(!fs.existsSync(y)||!fs.readFileSync(x).equals(fs.readFileSync(y))))throw Error('Asset mirror stale; npm run sync: '+e.name);}};walk(path.join(dir,'public'),mirror);
  const inputEvidence=spatialEvidence(dir,{props,compositionId,mode:opt.mode,renderProfile});
@@ -47,7 +49,7 @@ try{
  const cancelRender=()=>cancel?.cancel();abort.signal.addEventListener('abort',cancelRender,{once:true});if(abort.signal.aborted)cancelRender();
  if(composition.width!==m.width||composition.height!==m.height||composition.fps!==m.fps||composition.durationInFrames!==end-start)throw Error('Registered composition stale; npm run sync');
  const soundFile=path.join(dir,'production/sound-cues.json'),sound=fs.existsSync(soundFile)?read('production/sound-cues.json'):null;
- const frames=selectSpatialFrames(m,n,motion,p,{full:!!opt.full,start,end,sound}),rows=[],eventFrames=new Set(spatialReviewFrames(m,n,motion,p,sound,42,{start,end}));
+ const frames=selectSpatialFrames(m,n,motion,p,{full:!!opt.full,start,end,sound,captionWords}),rows=[],eventFrames=new Set(spatialReviewFrames(m,n,motion,p,sound,42,{start,end}));
  const scope={start,end,compositionId,requestMode:opt.full?'full':'sample'};let environment,evidence,savedProblemFrames=0;const precision=[],testedPairs=new Set();
  const still=async(f,png,isolate=[])=>{const found=[];const stillStart=Date.now();if(abort.signal.aborted)throw Error('INCOMPLETE: capture cancelled');
   await renderer.renderStill({serveUrl,composition,inputProps:isolate.length?{...props,qaSpatialIsolation:isolate}:props,frame:f-start,output:png,imageFormat:'png',...browserOptions,...(cancel?{cancelSignal:cancel.cancelSignal}:{}),timeoutInMilliseconds:30000,onBrowserLog:log=>{const prefix='MG_SPATIAL_FRAME:';if(log.text?.startsWith(prefix)){try{const r=JSON.parse(log.text.slice(prefix.length));if(r.frame===f)found.push(r);}catch{}}}});
@@ -57,7 +59,7 @@ try{
  const buildTrace=(rr,requestedFrames)=>({schemaVersion:3,narrationHash:fingerprint(n.beats),width:m.width,height:m.height,fps:m.fps,source:'Remotion renderStill browser log',evidence,environment,requestedFrames,scope,frames:rr});
  for(const f of frames){if(abort.signal.aborted)throw Error('INCOMPLETE: capture cancelled');const png=path.join(temp,'frame.png');const row=await still(f,png);
   if(!environment){environment={node:process.version,platform:process.platform,remotion:'4.0.538',browserExecutable:browserExecutable??'Remotion default',browserUserAgent:row.browserUserAgent,probeVersion:3};evidence=spatialEvidence(dir,{props,compositionId,mode:opt.mode,renderProfile,environment});}
-  rows.push(row);const result=inspectSpatialTrace(m,n,p,buildTrace([row],[f]),{partial:true});
+  rows.push(row);const result=inspectSpatialTrace(m,n,p,buildTrace([row],[f]),{partial:true,captionWords});
   if(eventFrames.has(f)||!result.ok&&savedProblemFrames<120){fs.copyFileSync(png,path.join(out,'frame-'+String(f).padStart(6,'0')+'.png'));if(!result.ok&&!eventFrames.has(f))savedProblemFrames++;}
   // Manual capture only: up to three distinct suspected text/cover pairs, 4 extra stills each.
   // Diagnostic isolation is render-only, never used for the actual trace or final MP4.
@@ -76,5 +78,5 @@ try{
  const trace=buildTrace(rows,frames);
  const performanceReport={browserReuse:!!browser,frames:rows.length,elapsedMs:Date.now()-started,captureMs:Date.now()-captureStarted,stillCount,meanStillMs:stillMs/stillCount,processRssBytes:process.memoryUsage().rss,verification:'Node process RSS only, excludes Chromium child processes'};
  fs.writeFileSync(path.join(out,'performance.json'),JSON.stringify(performanceReport,null,2));
- const report=inspectSpatialTrace(m,n,p,trace);report.precisionReview=precision;report.precisionPolicy='Advisory only; never waives geometry/visibility findings';fs.writeFileSync(path.join(out,'precision-review.json'),JSON.stringify({results:precision,automaticSampling:!!opt.noWait},null,2));fs.writeFileSync(path.join(out,'trace.json'),JSON.stringify(trace));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({...report,freshness:'CURRENT',scope:trace.scope,evidenceDigest:evidence.digest,renderProfile,environment},null,2));writeSpatialDiagnostics(out,report,trace,m);const advisor=adviseLayout(m,p,trace,report,{narration:n});fs.writeFileSync(path.join(out,'layout-advice.json'),JSON.stringify(advisor,null,2));publishEvidence(root,dir,out,trace,report,advisor);console.log('[CAPTURE]',report.status,report.checkedFrames+'/'+m.durationInFrames, out);process.exitCode=report.ok?0:1;
+ const report=inspectSpatialTrace(m,n,p,trace,{captionWords});report.precisionReview=precision;report.precisionPolicy='Advisory only; never waives geometry/visibility findings';fs.writeFileSync(path.join(out,'precision-review.json'),JSON.stringify({results:precision,automaticSampling:!!opt.noWait},null,2));fs.writeFileSync(path.join(out,'trace.json'),JSON.stringify(trace));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({...report,freshness:'CURRENT',scope:trace.scope,evidenceDigest:evidence.digest,renderProfile,environment},null,2));writeSpatialDiagnostics(out,report,trace,m);const advisor=adviseLayout(m,p,trace,report,{narration:n});fs.writeFileSync(path.join(out,'layout-advice.json'),JSON.stringify(advisor,null,2));publishEvidence(root,dir,out,trace,report,advisor);console.log('[CAPTURE]',report.status,report.checkedFrames+'/'+m.durationInFrames, out);process.exitCode=report.ok?0:1;
 }catch(e){if(outputDir){const status=e.message.startsWith('STALE:')?'STALE':'INCOMPLETE';fs.writeFileSync(path.join(outputDir,'report.json'),JSON.stringify({ok:false,status,errors:[e.message],verification:'capture not completed'},null,2));try{if(attempt)publishCaptureFailure(root,attempt.dir,outputDir,attempt.inputEvidence,attempt.scope,status,e.message);}catch(indexError){console.error('[QA INDEX]',indexError.message);}}console.error('[SPATIAL CAPTURE]',e.message);process.exitCode=e.code==='QA_BUSY'?75:2;}finally{try{if(browser){try{await browser.close({silent:true});}catch(e){console.warn('[BROWSER CLOSE]',e.message);}}if(temp)fs.rmSync(temp,{recursive:true,force:true});}finally{lease?.release();process.off('SIGINT',stop);process.off('SIGTERM',stop);}}

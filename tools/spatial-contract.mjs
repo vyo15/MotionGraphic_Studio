@@ -1,5 +1,15 @@
 export const visualRoles=new Set(['visual','background','container','headline','text','primary-object','secondary-object','ui-control','dialog','cursor','connector','subtitle','transition']);
 export const isVisual=t=>visualRoles.has(t.role)&&t.role!=='background'&&t.role!=='subtitle';
+// All tracked foreground content, including labels, cursor, connectors and text inside UI.
+// Background paint is exempt. An intentional overlap does not waive caption isolation.
+export const isContent=t=>isVisual(t);
+export function contentBounds(rect){
+ const base=rect.visibleBounds??rect;
+ const bounds=[base,rect.textVisibleBounds??rect.textBounds].filter(r=>r&&['x','y','w','h'].every(k=>Number.isFinite(r[k]))&&r.w>0&&r.h>0);
+ if(!bounds.length)return null;
+ const x=Math.min(...bounds.map(r=>r.x)),y=Math.min(...bounds.map(r=>r.y));
+ return {x,y,w:Math.max(...bounds.map(r=>r.x+r.w))-x,h:Math.max(...bounds.map(r=>r.y+r.h))-y};
+}
 export const active=(t,f)=>f>=t.start&&f<t.end;
 export function validateLayerContract(plan,duration){
  if(!Array.isArray(plan.tracks)||!plan.tracks.length||!Array.isArray(plan.allowedOverlaps??[]))throw Error('Invalid layer contract');

@@ -33,6 +33,7 @@ export function initialProductionState(m){
   fullVideoApproval:'pending',
   scenes:segments.map(sceneOf),
   decisionLog:[],
+  ...(m.designContract==='compact-balanced-v1'?{soundApprovals:{}}:{}),
   notes:'Dokumen dibuat otomatis saat sync. Status approval tidak boleh diubah menjadi approved tanpa persetujuan pengguna.'
  };
 }

@@ -8,7 +8,7 @@
  * dan membuat contact sheet + frame bermasalah untuk di-review / dikirim ke ChatGPT.
  *
  * Tanpa dependensi npm. Butuh ffmpeg + ffprobe: dari PATH, atau otomatis lewat
- * `npx remotion ffmpeg` / `npx remotion ffprobe` (bawaan Remotion v4).
+ * instalasi WinGet atau CLI Remotion lokal (tanpa npx/download).
  *
  * Pakai (dari root Master):
  *   node tools/qa-render.mjs out/Easy2Boot.mp4
@@ -27,7 +27,8 @@
  * hanya menangkap pola makro. Ini TIDAK membuktikan teks terpotong, kursor tepat
  * sasaran, atau lip-sync. Selalu lihat contact sheet dan frame yang ditandai.
  */
-import {spawn, spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
+import {discoverMediaTool,mediaToolError} from './media-executables.mjs';
 import fs from 'node:fs';
 import {spatialReviewFrames} from './spatial-sampling.mjs';
 import {resolveSpatialProfile,spatialProfiles} from './spatial-profiles.mjs';
@@ -36,7 +37,6 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const isWin = process.platform === 'win32';
 
 // ---------- Ambang batas (ubah di sini bila standar berubah) ----------
 const T = {
@@ -104,24 +104,14 @@ const outDir = path.resolve(opt.out || path.join(ROOT, 'qa-out', path.basename(v
 fs.mkdirSync(path.join(outDir, 'frames'), {recursive: true});
 
 // ---------- ffmpeg / ffprobe ----------
-const q = (s) => `"${String(s).replaceAll('"', '\\"')}"`;
-function resolveTool(name) {
-  const direct = spawnSync(name, ['-version'], {encoding: 'utf8'});
-  if (direct.status === 0) return {name, via: 'PATH', pre: [], shell: false, cmd: name};
-  const cmdline = `npx remotion ${name} -version`;
-  const viaRemotion = spawnSync(cmdline, {encoding: 'utf8', shell: true, cwd: ROOT});
-  if (viaRemotion.status === 0) return {name, via: `npx remotion ${name}`, pre: [], shell: true, cmd: `npx remotion ${name}`};
-  return null;
-}
-const FFMPEG = resolveTool('ffmpeg');
-const FFPROBE = resolveTool('ffprobe');
-if (!FFMPEG || !FFPROBE) {
-  console.error('ffmpeg/ffprobe tidak ditemukan di PATH maupun lewat "npx remotion ffmpeg". Jalankan "npm ci" dulu di root Master.');
+const FFMPEG = discoverMediaTool('ffmpeg',{allowRemotion:true});
+const FFPROBE = discoverMediaTool('ffprobe',{allowRemotion:true});
+if (!FFMPEG.ok || !FFPROBE.ok) {
+  for(const tool of [FFMPEG,FFPROBE])if(!tool.ok)console.error(mediaToolError(tool));
   process.exit(2);
 }
 function spawnTool(tool, args, o = {}) {
-  if (tool.shell) return spawn(`${tool.cmd} ${args.map(q).join(' ')}`, {shell: true, cwd: ROOT, ...o});
-  return spawn(tool.cmd, args, o);
+  return spawn(tool.cmd, [...tool.pre,...args], {cwd:ROOT,windowsHide:true,...o,shell:false});
 }
 function runTool(tool, args) {
   return new Promise((resolve) => {
@@ -134,7 +124,7 @@ function runTool(tool, args) {
 }
 function readFrames(W, H) {
   return new Promise((resolve, reject) => {
-    const p = spawnTool(FFMPEG, ['-v', 'error', '-i', video, '-an', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-f', 'rawvideo', '-'],
+    const p = spawnTool(FFMPEG, ['-v', 'error', '-xerror', '-i', video, '-map', '0:v:0', '-an', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-vsync', '0', '-f', 'rawvideo', '-'],
       {stdio: ['ignore', 'pipe', 'pipe']});
     const size = W * H, frames = []; let carry = Buffer.alloc(0), err = '';
     p.stdout.on('data', (c) => {
@@ -160,12 +150,14 @@ const sec = (f, fps) => fmt(f / fps, 2) + 's';
 // ---------- 1. Probe ----------
 const probe = await runTool(FFPROBE, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video]);
 let info = {};
+if(probe.code!==0){console.error('[QA ERROR] ffprobe gagal: '+probe.err);process.exit(2);}
 try { info = JSON.parse(probe.out); } catch { add('FAIL', 'probe', 'ffprobe tidak bisa membaca file: ' + probe.err.slice(0, 200)); }
 const vs = (info.streams || []).find((s) => s.codec_type === 'video');
 const as = (info.streams || []).find((s) => s.codec_type === 'audio');
 if (!vs) { add('FAIL', 'probe', 'Tidak ada stream video.'); finish(); }
-const [fn, fd] = String(vs.avg_frame_rate || vs.r_frame_rate || '30/1').split('/').map(Number);
-fps = fd ? fn / fd : 30;
+const [fn, fd] = String(vs.avg_frame_rate || vs.r_frame_rate || '').split('/').map(Number);
+fps = fd ? fn / fd : NaN;
+if(!Number.isFinite(fps)||fps<=0){add('FAIL','probe','FPS metadata invalid');finish();}
 W0 = vs.width; H0 = vs.height;
 duration = Number(info.format?.duration || vs.duration || 0);
 
@@ -306,10 +298,12 @@ if (inkFrac.all[0] <= 0.003) add('INFO', 'hook', 'Frame ke-0 kosong (wajar bila 
 
 // ---------- 3. Audio ----------
 if (as) {
-  const r = await runTool(FFMPEG, ['-hide_banner', '-nostats', '-i', video, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+  const r = await runTool(FFMPEG, ['-hide_banner', '-nostats', '-xerror', '-i', video, '-map', '0:a:0', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
   const text = r.err + r.out;
   if (/Unknown filter|No such filter|Filter ebur128/i.test(text) && !/Summary/.test(text)) {
     add('INFO', 'audio', 'Filter ebur128 tidak tersedia di build ffmpeg ini; loudness dilewati (pakai ffmpeg lengkap dari PATH).');
+  } else if(r.code!==0||!text.includes('Summary:')) {
+    add('FAIL','audio','Loudness decode failed or summary missing');
   } else {
     const sum = text.slice(text.lastIndexOf('Summary:'));
     const I = Number((sum.match(/I:\s+(-?[\d.]+)\s+LUFS/) || [])[1]);
@@ -322,7 +316,8 @@ if (as) {
       if (Number.isFinite(TP)) add(TP > T.truePeakMax ? 'WARN' : 'OK', 'audio', `True peak ${fmt(TP)} dBFS (batas ${T.truePeakMax})`);
     }
   }
-  const s = await runTool(FFMPEG, ['-hide_banner', '-nostats', '-i', video, '-vn', '-af', 'silencedetect=noise=-50dB:d=1', '-f', 'null', '-']);
+  const s = await runTool(FFMPEG, ['-hide_banner', '-nostats', '-xerror', '-i', video, '-map', '0:a:0', '-vn', '-af', 'silencedetect=noise=-50dB:d=1', '-f', 'null', '-']);
+  if(s.code!==0)add('FAIL','audio','Silence analysis/decode failed');
   const starts = [...(s.err + s.out).matchAll(/silence_start:\s*([\d.]+)/g)].map((m) => Number(m[1]));
   const ends = [...(s.err + s.out).matchAll(/silence_end:\s*([\d.]+)/g)].map((m) => Number(m[1]));
   let silent = 0; starts.forEach((st, i) => { silent += (ends[i] ?? duration) - st; });
@@ -409,7 +404,7 @@ function finish() {
   const text = lines.join('\n');
   console.log(text);
   fs.writeFileSync(path.join(outDir, 'report.md'), '```\n' + text + '\n```\n');
-  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, results: all, marks, zoneEvidence}, null, 2));
+  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, media:{videoCodec:vs?.codec_name??null,pixelFormat:vs?.pix_fmt??null,colorSpace:vs?.color_space??null,colorPrimaries:vs?.color_primaries??null,colorTransfer:vs?.color_transfer??null,audioCodec:as?.codec_name??null,audioSampleRate:Number(as?.sample_rate)||null,videoDuration:vs?.duration!=null?Number(vs.duration):null,audioDuration:as?.duration!=null?Number(as.duration):null,videoStart:vs?.start_time!=null?Number(vs.start_time):null,audioStart:as?.start_time!=null?Number(as.start_time):null,videoStreams:(info.streams??[]).filter(s=>s.codec_type==='video').length,audioStreams:(info.streams??[]).filter(s=>s.codec_type==='audio').length}, results: all, marks, zoneEvidence}, null, 2));
   const bad = count('FAIL') || (opt.strict && count('WARN'));
   process.exit(bad ? 1 : 0);
 }

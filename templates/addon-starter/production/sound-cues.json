@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "SFX asli sintetis lokal; listening QA belum dilakukan.",
+  "notes": "Draft: audition-v1, omit until a matching external CC0 asset is available; listening QA pending.",
   "cues": [
     {
       "id": "omit-s01",
@@ -19,17 +19,18 @@
       "action": "Win + R ditekan",
       "startFrame": 130,
       "impactFrame": 130,
-      "endFrame": 133,
-      "status": "ready",
-      "file": "audio/sfx/editorial-shortcut.wav",
-      "source": {
-        "kind": "own",
-        "title": "editorial-shortcut.wav",
-        "creator": "MotionGraphic Studio original procedural editorial design (not physical recording)",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-      },
-      "gainDb": -22
+      "endFrame": 130,
+      "status": "omit",
+      "reason": "Shortcut membutuhkan rekaman key tap asli; koleksi typing panjang bukan pengganti.",
+      "auditionIntent": {
+        "role": "key-tap",
+        "character": "recorded",
+        "tags": [
+          "keyboard",
+          "key-tap"
+        ],
+        "maxDurationFrames": 8
+      }
     },
     {
       "id": "omit-s03",

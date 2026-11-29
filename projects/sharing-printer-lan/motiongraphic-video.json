@@ -8,17 +8,18 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 3383,
+  "durationInFrames": 3113,
   "defaultProps": {
     "showSubtitles": true,
     "backgroundColor": "#F7F7F5",
-    "runCommand": "control",
+    "runCommand": "control /name Microsoft.NetworkAndSharingCenter",
     "hostAddress": "\\\\192.168.10.1",
     "ctaComment": "Aku juga pernah pakai cara ini.",
     "showSfx": true,
     "sfxGain": 1,
     "showVoiceover": true,
-    "voiceoverGain": 1
+    "voiceoverGain": 1,
+    "showWordCaptionPilot": true
   },
   "editableContract": "studio-direct-v4",
   "motionPlanContract": "focus-driven-v1",
@@ -27,60 +28,60 @@
       "id": "SharingPrinterLan-S01-Question",
       "title": "Hook — Pertanyaan",
       "startFrame": 0,
-      "durationInFrames": 186
+      "durationInFrames": 100
     },
     {
       "id": "SharingPrinterLan-S01-Response",
       "title": "Hook — Tenang, ternyata ada cara",
-      "startFrame": 186,
-      "durationInFrames": 84
+      "startFrame": 100,
+      "durationInFrames": 58
     },
     {
       "id": "SharingPrinterLan-S01",
       "title": "Hook — Demonstrasi printer",
-      "startFrame": 270,
-      "durationInFrames": 278
+      "startFrame": 158,
+      "durationInFrames": 150
     },
     {
       "id": "SharingPrinterLan-S02",
       "title": "Koneksi jaringan",
-      "startFrame": 548,
+      "startFrame": 308,
       "durationInFrames": 330
     },
     {
       "id": "SharingPrinterLan-S03",
       "title": "Network Sharing",
-      "startFrame": 878,
-      "durationInFrames": 720
+      "startFrame": 638,
+      "durationInFrames": 690
     },
     {
       "id": "SharingPrinterLan-S04",
       "title": "Sharing Printer",
-      "startFrame": 1598,
+      "startFrame": 1328,
       "durationInFrames": 540
     },
     {
       "id": "SharingPrinterLan-S05",
       "title": "Menghubungkan printer",
-      "startFrame": 2138,
+      "startFrame": 1868,
       "durationInFrames": 450
     },
     {
       "id": "SharingPrinterLan-S06",
       "title": "Hasil cetak",
-      "startFrame": 2588,
+      "startFrame": 2318,
       "durationInFrames": 390
     },
     {
       "id": "SharingPrinterLan-S07",
       "title": "CTA",
-      "startFrame": 2978,
+      "startFrame": 2708,
       "durationInFrames": 225
     },
     {
       "id": "SharingPrinterLan-S08",
       "title": "Cover Reels",
-      "startFrame": 3203,
+      "startFrame": 2933,
       "durationInFrames": 180
     }
   ],

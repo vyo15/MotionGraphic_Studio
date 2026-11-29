@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "395ff9d49353e34e1c02ba35bf56c1f8bde101ca588e8c8cacc6ec9aef5ce99a",
+  "narrationHash": "69a34e5e252f20c2b521a68f19caabe5dde637040c8748f7dca8e2bc029fd2f3",
   "beats": [
     {
       "beatIndex": 0,
       "intent": "introduce",
       "motion": "selective-emphasis",
       "focusTarget": "Wi-Fi?",
-      "reason": "V10 ACC: normal bold uppercase, highlight dan gerak Wi-Fi, tiga tanda tanya menyatu kembali, jeda natural. User ACC continuous VO; final Wi-Fi hold reduced 12f, reveal and resolve unchanged; revised timing review.",
+      "reason": "V10 layout retained; shortened question hold and eased Focus & Resolve around actual VO end. Provisional timing, review requested.",
       "stateIn": "Latar polos",
       "stateOut": "Pertanyaan Wi-Fi?",
       "handoff": {
@@ -18,7 +18,7 @@
       "phases": {
         "action": 4,
         "reaction": 70,
-        "holdStart": 169
+        "holdStart": 90
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -37,17 +37,17 @@
       "intent": "bridge",
       "motion": "progressive-build",
       "focusTarget": "Tenang, ternyata ada cara",
-      "reason": "Ritme V4 ACC, ruang baca dan hold; tidak mengejar durasi. VO kontinu dimulai lokal 26f, batas demo tanpa gap tambahan.",
+      "reason": "Start continuous response audio at local 0; eased typography entrance and second phrase reveal near existing ASR anchor; no new audio gap.",
       "stateIn": "Pertanyaan selesai",
       "stateOut": "Respons solusi",
       "handoff": {
         "type": "cut",
-        "reason": "V4: fade terarah antar slide; demo membawa hasil ke S02."
+        "reason": "Soft eased fade from Wi-Fi to Tenang; same background, no added silent hold."
       },
       "phases": {
-        "action": 1,
-        "reaction": 26,
-        "holdStart": 41
+        "action": 0,
+        "reaction": 13,
+        "holdStart": 24
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -61,7 +61,7 @@
       "intent": "sequence",
       "motion": "spatial-reflow",
       "focusTarget": "Dua komputer dan LAN",
-      "reason": "VO recording: provisional first phrase alignment; original topology and camera unchanged. Cue boundary 329f is a provisional acoustic trough, not ASR.",
+      "reason": "ACC preview: initial two-computer reflow begins local 5f, LAN starts 34f; sound at global 192f.",
       "stateIn": "Respons solusi",
       "stateOut": "Dua komputer terhubung",
       "handoff": {
@@ -69,9 +69,9 @@
         "reason": "V4: fade terarah antar slide; demo membawa hasil ke S02."
       },
       "phases": {
-        "action": 0,
-        "reaction": 33,
-        "holdStart": 50
+        "action": 5,
+        "reaction": 34,
+        "holdStart": 48
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -86,7 +86,7 @@
       "intent": "sequence",
       "motion": "progressive-build",
       "focusTarget": "Headline banyak komputer dan aliran data",
-      "reason": "VO recording: headline timing advances to provisional second phrase; topology unchanged. Reveal maju 5f mengikuti pergeseran audio demo. Subtitle hold through 377f; original approved headline reveal and topology retained.",
+      "reason": "ACC preview: second headline reveal local 65–77f, packet travel and paper feed local 83f (global 241f).",
       "stateIn": "Dua komputer dan LAN",
       "stateOut": "Headline lengkap; demonstrasi berlanjut",
       "handoff": {
@@ -94,9 +94,9 @@
         "reason": "V4: fade terarah antar slide; demo membawa hasil ke S02."
       },
       "phases": {
-        "action": 0,
-        "reaction": 18,
-        "holdStart": 45
+        "action": 6,
+        "reaction": 24,
+        "holdStart": 46
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -111,7 +111,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Hasil cetak",
-      "reason": "Setelah VO selesai, demonstrasi data dan kertas berlanjut dengan SFX asli lalu hold hasil. Tidak mempercepat topology. Silence after caption end 377f; playback sequence continues unchanged through 382f.",
+      "reason": "ACC preview: paper completes local 105f, success settles local 120f; exit headline 136–150f. Short result hold before S02.",
       "stateIn": "Headline lengkap; demonstrasi berlanjut",
       "stateOut": "Kertas hasil cetak",
       "handoff": {
@@ -119,9 +119,9 @@
         "reason": "V4: fade terarah antar slide; demo membawa hasil ke S02."
       },
       "phases": {
-        "action": 8,
-        "reaction": 60,
-        "holdStart": 118
+        "action": 2,
+        "reaction": 13,
+        "holdStart": 29
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -135,7 +135,7 @@
       "intent": "sequence",
       "motion": "shared-element",
       "focusTarget": "Host printer",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle.",
+      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle. S02 VO 20261129: phrase anchors provisional from energy/VAD; topic action/reaction retimed, handoff pose and duration retained.",
       "stateIn": "Kertas hasil cetak",
       "stateOut": "Host printer",
       "handoff": {
@@ -145,7 +145,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 60
+        "holdStart": 55
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -158,7 +158,7 @@
       "intent": "sequence",
       "motion": "state-transform",
       "focusTarget": "Ikon fitur",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle.",
+      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle. S02 VO 20261129: phrase anchors provisional from energy/VAD; topic action/reaction retimed, handoff pose and duration retained.",
       "stateIn": "Host printer",
       "stateOut": "Ikon fitur",
       "handoff": {
@@ -166,9 +166,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 72
+        "action": 0,
+        "reaction": 15,
+        "holdStart": 15
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -183,7 +183,7 @@
       "intent": "sequence",
       "motion": "focus-handoff",
       "focusTarget": "Koneksi kedua komputer",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle.",
+      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle. S02 VO 20261129: phrase anchors provisional from energy/VAD; topic action/reaction retimed, handoff pose and duration retained.",
       "stateIn": "Ikon fitur",
       "stateOut": "Koneksi kedua komputer",
       "handoff": {
@@ -191,9 +191,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": 2,
-        "reaction": 2,
-        "holdStart": 14
+        "action": 0,
+        "reaction": 16,
+        "holdStart": 56
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -207,7 +207,7 @@
       "intent": "sequence",
       "motion": "progressive-build",
       "focusTarget": "Contoh IP",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle.",
+      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S02 V13: topik hold, bukan subtitle. S02 VO 20261129: phrase anchors provisional from energy/VAD; topic action/reaction retimed, handoff pose and duration retained.",
       "stateIn": "Koneksi kedua komputer",
       "stateOut": "Contoh IP",
       "handoff": {
@@ -215,9 +215,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 78
+        "action": 0,
+        "reaction": 20,
+        "holdStart": 20
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -230,10 +230,10 @@
       "beatIndex": 9,
       "intent": "sequence",
       "motion": "focus-zoom",
-      "focusTarget": "Host menuju Run",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
+      "focusTarget": "Komputer terhubung printer",
+      "reason": "ACC zoom host tetap; subtitle baru mulai 6f dan 2 baris. Subtitle intro now sequential single-line, not stacked; visual/action timing unchanged.",
       "stateIn": "Contoh IP",
-      "stateOut": "Host menuju Run",
+      "stateOut": "Host terfokus",
       "handoff": {
         "type": "match",
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
@@ -252,108 +252,94 @@
       ]
     },
     {
-      "beatIndex": 10,
+      "reason": "ACC referensi keyboard 2D → Run → command Style 13, frame deterministic.",
+      "camera": null,
+      "collisionPolicy": "Satu fokus visual; subtitle screen-space terpisah.",
       "intent": "sequence",
-      "motion": "natural-typing",
-      "focusTarget": "Run dan Control Panel",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
-      "stateIn": "Host menuju Run",
-      "stateOut": "Run dan Control Panel",
+      "motion": "state-transform",
+      "focusTarget": "Windows dan R keycaps → Run",
+      "stateIn": "Host terfokus",
+      "stateOut": "Run terbuka",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
+        "reason": "Tombol ditekan sebelum Run muncul."
       },
       "phases": {
-        "action": 65,
-        "reaction": 65,
-        "holdStart": 77
+        "action": 15,
+        "reaction": 35,
+        "holdStart": 45
       },
+      "editableTargets": [
+        "S03 — Windows key face",
+        "S03 — R key face",
+        "S03 — Subtitle 02"
+      ],
+      "beatIndex": 10
+    },
+    {
+      "reason": "ACC referensi keyboard 2D → Run → command Style 13, frame deterministic.",
       "camera": null,
-      "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
-      "editableTargets": [
-        "S03 — Subtitle 02",
-        "S03 — Highlight Win R"
-      ]
-    },
-    {
-      "beatIndex": 11,
-      "intent": "click",
-      "motion": "cursor-action",
-      "focusTarget": "Network and Internet → Network and Sharing Center",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
-      "stateIn": "Run dan Control Panel",
-      "stateOut": "Network and Internet → Network and Sharing Center",
+      "collisionPolicy": "Satu fokus visual; subtitle screen-space terpisah.",
+      "intent": "type",
+      "motion": "natural-typing",
+      "focusTarget": "Command satu baris di bawah Run",
+      "stateIn": "Run terbuka",
+      "stateOut": "Typing sedang berjalan",
       "handoff": {
-        "type": "match",
-        "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
+        "type": "carry",
+        "reason": "Command lengkap sejak Run terbuka; input mengikuti typing."
       },
       "phases": {
-        "action": 54,
-        "reaction": 54,
-        "holdStart": 66
+        "action": 1,
+        "reaction": 2,
+        "holdStart": 47
       },
-      "camera": {
-        "worldId": "control-panel",
-        "world": {
-          "w": 1080,
-          "h": 1385
-        },
-        "viewport": {
-          "x": 128.0,
-          "y": 485,
-          "w": 784.0,
-          "h": 856.0
-        },
-        "start": {
-          "cx": 540.0,
-          "cy": 774.0,
-          "zoom": 0.8
-        },
-        "end": {
-          "cx": 548.0514652281673,
-          "cy": 713.7046216649658,
-          "zoom": 1.014818486659863
-        },
-        "focusSamples": [
-          {
-            "offset": 125,
-            "pose": {
-              "cx": 615.0,
-              "cy": 716.0,
-              "zoom": 1.024
-            },
-            "target": {
-              "x": 360,
-              "y": 490,
-              "w": 250,
-              "h": 60
-            }
-          }
-        ]
-      },
-      "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
       "editableTargets": [
-        "S03 — Subtitle 03",
-        "S03 — Highlight Network and Internet",
-        "S03 — Highlight Network and Sharing Center"
-      ]
+        "S03 — Command guide Style 13",
+        "S03 — Subtitle 03"
+      ],
+      "beatIndex": 11
     },
     {
-      "beatIndex": 12,
+      "reason": "ACC referensi keyboard 2D → Run → command Style 13, frame deterministic.",
+      "camera": null,
+      "collisionPolicy": "Satu fokus visual; subtitle screen-space terpisah.",
+      "intent": "pause",
+      "motion": "result-hold",
+      "focusTarget": "Command selesai → klik OK → Network and Sharing Center",
+      "stateIn": "Typing sedang berjalan",
+      "stateOut": "Network and Sharing Center",
+      "handoff": {
+        "type": "carry",
+        "reason": "Hold baca sebelum klik OK, direct page."
+      },
+      "phases": {
+        "action": 159,
+        "reaction": 159,
+        "holdStart": 174
+      },
+      "editableTargets": [
+        "S03 — Command guide Style 13",
+        "S03 — Run — OK"
+      ],
+      "beatIndex": 12
+    },
+    {
+      "beatIndex": 13,
       "intent": "click",
       "motion": "cursor-action",
       "focusTarget": "Change advanced sharing settings",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
-      "stateIn": "Network and Internet → Network and Sharing Center",
+      "reason": "VO tail installed; provisional phrase anchor, preserved UI/cursor geometry and action sequence; retimed only menu instruction beats.",
+      "stateIn": "Network and Sharing Center",
       "stateOut": "Change advanced sharing settings",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
+        "type": "match",
+        "reason": "Direct Run opens Network Center; ACC arrival camera moves to menu, then holds before preserved click."
       },
       "phases": {
-        "action": 81,
-        "reaction": 81,
-        "holdStart": 87
+        "action": 63,
+        "reaction": 63,
+        "holdStart": 68
       },
       "camera": {
         "worldId": "control-panel",
@@ -368,18 +354,18 @@
           "h": 856.0
         },
         "start": {
-          "cx": 548.0514652281673,
-          "cy": 713.7046216649658,
-          "zoom": 1.014818486659863
+          "cx": 440.0,
+          "cy": 710.0,
+          "zoom": 1.0
         },
         "end": {
-          "cx": 459.8250728862974,
-          "cy": 722.6880466472303,
-          "zoom": 0.9603498542274054
+          "cx": 463.193359375,
+          "cy": 724.84375,
+          "zoom": 0.95361328125
         },
         "focusSamples": [
           {
-            "offset": 81,
+            "offset": 63,
             "pose": {
               "cx": 440.0,
               "cy": 710.0,
@@ -401,11 +387,11 @@
       ]
     },
     {
-      "beatIndex": 13,
+      "beatIndex": 14,
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "Network discovery",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
+      "reason": "VO tail installed; provisional phrase anchor, preserved UI/cursor geometry and action sequence; retimed only menu instruction beats.",
       "stateIn": "Change advanced sharing settings",
       "stateOut": "Network discovery",
       "handoff": {
@@ -413,9 +399,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": 81,
-        "reaction": 81,
-        "holdStart": 93
+        "action": 59,
+        "reaction": 59,
+        "holdStart": 64
       },
       "camera": {
         "worldId": "control-panel",
@@ -430,9 +416,9 @@
           "h": 856.0
         },
         "start": {
-          "cx": 459.8250728862974,
-          "cy": 722.6880466472303,
-          "zoom": 0.9603498542274054
+          "cx": 463.193359375,
+          "cy": 724.84375,
+          "zoom": 0.95361328125
         },
         "end": {
           "cx": 392.0,
@@ -441,7 +427,7 @@
         },
         "focusSamples": [
           {
-            "offset": 81,
+            "offset": 59,
             "pose": {
               "cx": 392.0,
               "cy": 800.0,
@@ -463,11 +449,11 @@
       ]
     },
     {
-      "beatIndex": 14,
+      "beatIndex": 15,
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "File and printer sharing",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
+      "reason": "VO tail installed; provisional phrase anchor, preserved UI/cursor geometry and action sequence; retimed only menu instruction beats.",
       "stateIn": "Network discovery",
       "stateOut": "File and printer sharing",
       "handoff": {
@@ -475,9 +461,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": 51,
-        "reaction": 51,
-        "holdStart": 63
+        "action": 45,
+        "reaction": 45,
+        "holdStart": 48
       },
       "camera": {
         "worldId": "control-panel",
@@ -503,7 +489,7 @@
         },
         "focusSamples": [
           {
-            "offset": 51,
+            "offset": 45,
             "pose": {
               "cx": 392.0,
               "cy": 800.0,
@@ -525,11 +511,11 @@
       ]
     },
     {
-      "beatIndex": 15,
+      "beatIndex": 16,
       "intent": "click",
       "motion": "result-hold",
       "focusTarget": "Save changes → Network and Sharing Center",
-      "reason": "Gerak mendukung VO dan tindakan, hold sebelum transisi. S03 Hybrid ACC: contextual headline atau outline UI tunggal; world dan cursor ditranslasi bersama, keyframe aksi tidak berubah.",
+      "reason": "VO tail installed; provisional phrase anchor, preserved UI/cursor geometry and action sequence; retimed only menu instruction beats. Guide stops at local 657f (end of recorded sequence); result hold silent.",
       "stateIn": "File and printer sharing",
       "stateOut": "Save changes → Network and Sharing Center",
       "handoff": {
@@ -537,9 +523,9 @@
         "reason": "Pertahankan objek/jendela; match komposisi saat pindah ke world UI."
       },
       "phases": {
-        "action": 26,
-        "reaction": 26,
-        "holdStart": 38
+        "action": 45,
+        "reaction": 45,
+        "holdStart": 50
       },
       "camera": {
         "worldId": "control-panel",
@@ -565,7 +551,7 @@
         },
         "focusSamples": [
           {
-            "offset": 25,
+            "offset": 43,
             "pose": {
               "cx": 540.0,
               "cy": 774.0,
@@ -587,7 +573,7 @@
       ]
     },
     {
-      "beatIndex": 16,
+      "beatIndex": 17,
       "intent": "sequence",
       "motion": "cursor-action",
       "focusTarget": "Control Panel → Devices and Printers",
@@ -610,7 +596,7 @@
       ]
     },
     {
-      "beatIndex": 17,
+      "beatIndex": 18,
       "intent": "click",
       "motion": "cursor-action",
       "focusTarget": "Printer properties",
@@ -634,7 +620,7 @@
       ]
     },
     {
-      "beatIndex": 18,
+      "beatIndex": 19,
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "Sharing tab",
@@ -657,7 +643,7 @@
       ]
     },
     {
-      "beatIndex": 19,
+      "beatIndex": 20,
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "Share this printer",
@@ -680,7 +666,7 @@
       ]
     },
     {
-      "beatIndex": 20,
+      "beatIndex": 21,
       "intent": "click",
       "motion": "result-hold",
       "focusTarget": "OK",
@@ -703,7 +689,7 @@
       ]
     },
     {
-      "beatIndex": 21,
+      "beatIndex": 22,
       "intent": "shift-focus",
       "motion": "focus-handoff",
       "focusTarget": "Komputer kedua",
@@ -726,7 +712,7 @@
       ]
     },
     {
-      "beatIndex": 22,
+      "beatIndex": 23,
       "intent": "click",
       "motion": "cursor-action",
       "focusTarget": "Win + R",
@@ -749,7 +735,7 @@
       ]
     },
     {
-      "beatIndex": 23,
+      "beatIndex": 24,
       "intent": "type",
       "motion": "natural-typing",
       "focusTarget": "UNC address",
@@ -772,7 +758,7 @@
       ]
     },
     {
-      "beatIndex": 24,
+      "beatIndex": 25,
       "intent": "point",
       "motion": "hold",
       "focusTarget": "Printer terlihat",
@@ -795,7 +781,7 @@
       ]
     },
     {
-      "beatIndex": 25,
+      "beatIndex": 26,
       "intent": "click",
       "motion": "result-hold",
       "focusTarget": "Connect → instalasi selesai",
@@ -818,7 +804,7 @@
       ]
     },
     {
-      "beatIndex": 26,
+      "beatIndex": 27,
       "intent": "result",
       "motion": "cursor-action",
       "focusTarget": "Dokumen dan dialog Print",
@@ -841,7 +827,7 @@
       ]
     },
     {
-      "beatIndex": 27,
+      "beatIndex": 28,
       "intent": "flow",
       "motion": "path-motion",
       "focusTarget": "Print → LAN → USB → kertas",
@@ -864,7 +850,7 @@
       ]
     },
     {
-      "beatIndex": 28,
+      "beatIndex": 29,
       "intent": "point",
       "motion": "selective-emphasis",
       "focusTarget": "Komputer host tetap menyala",
@@ -888,7 +874,7 @@
       ]
     },
     {
-      "beatIndex": 29,
+      "beatIndex": 30,
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Host dan hasil cetak",
@@ -911,7 +897,7 @@
       ]
     },
     {
-      "beatIndex": 30,
+      "beatIndex": 31,
       "intent": "bridge",
       "motion": "motivated-cut",
       "focusTarget": "Bubble percakapan",
@@ -934,7 +920,7 @@
       ]
     },
     {
-      "beatIndex": 31,
+      "beatIndex": 32,
       "intent": "detail",
       "motion": "progressive-build",
       "focusTarget": "Printer mengeluarkan kertas",
@@ -957,7 +943,7 @@
       ]
     },
     {
-      "beatIndex": 32,
+      "beatIndex": 33,
       "intent": "type",
       "motion": "natural-typing",
       "focusTarget": "Komentar di dalam bubble",
@@ -980,7 +966,7 @@
       ]
     },
     {
-      "beatIndex": 33,
+      "beatIndex": 34,
       "intent": "recap",
       "motion": "progressive-build",
       "focusTarget": "Mini-demo dan cover hero",

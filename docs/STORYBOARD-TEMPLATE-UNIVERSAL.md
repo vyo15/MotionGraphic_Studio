@@ -39,7 +39,7 @@
 | Scene, fase, status | Nomor/nama scene, tahap cerita, `DRAFT / REVISI / ACC / LOCKED` |
 | Rentang waktu/frame | Start–end detik dan frame eksklusif, durasi, FPS |
 | VO / beat | Teks VO persis yang diketahui, jeda, penekanan; tandai draft bila belum ACC |
-| Cue subtitle (bawah) | Seluruh VO dalam frasa natural satu baris, Inter 36, transparan, start/end eksklusif, draft; silent/cover kosong; final OFF |
+| Cue subtitle (bawah) / policy show–omit–none | Seluruh VO dalam frasa natural satu baris, Inter 36, transparan, start/end eksklusif, draft; silent/cover kosong; final OFF |
 | Supporting text (atas/dekat objek) | Maksimal satu penegasan tambahan per beat: isi, fungsi, waktu muncul/hilang, atau `omit` jika UI + subtitle cukup |
 | Objek/layout | Nama objek dan X/Y/skala/z-index, safe zone, hirarki perhatian |
 | Pemicu/aksi | Apa pemicu gerak, apa yang dilakukan objek atau kursor |
@@ -112,3 +112,5 @@ Lengkapi tabel scene dengan: beatIndex (narration), intent, focusTarget, motion 
 
 ## Production Toolkit v1.0 — Master 2.0.0
 See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment and approval QA; production flow and gate are owned by `PRODUCTION-RULES.md`.
+
+Gunakan adaptive subtitle policy dari Design System §5A: catat visualMode, captionPolicy, captionReason, serta captionTarget pada omit. VO Guide dan ASR tetap lengkap; typography yang menggantikan caption harus mencakup seluruh ucapan.

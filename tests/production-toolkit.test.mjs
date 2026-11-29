@@ -23,7 +23,7 @@ test('new project gate accepts complete starter-derived review and rejects geome
   const mf='motiongraphic-video.json',manifest=read(mf);manifest.productionStage='review';write(mf,manifest);
   const missingFont=validateAddon(d,{root,strict:true,production:true});assert.equal(missingFont.ok,false);assert.match(missingFont.errors.join(' '),/Font lokal belum tersedia/);
   // Legacy production contract remains supported; no font binaries in isolated fixture.
-  delete manifest.designContract;write(mf,manifest);
+  delete manifest.designContract;delete manifest.captionContract;write(mf,manifest);
   const good=validateAddon(d,{root,strict:true,production:true});assert.equal(good.ok,true,good.errors.join('\n'));
   const sf='production/spatial-plan.json',sp=read(sf);sp.tracks[0].keys[0].value.x=2000;write(sf,sp);
   const bad=validateAddon(d,{root,sourceCheck:false});assert.equal(bad.ok,false);assert.match(bad.errors.join(' '),/CLIP/);

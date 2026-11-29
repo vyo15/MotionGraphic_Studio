@@ -6,6 +6,8 @@
  * `--write` updates ONLY production/SCENE-VO-ACC-BOARD.md, not source/approval.
  */
 import fs from 'node:fs';
+import {inspectCaptionProject} from './caption-contract.mjs';
+import {soundApprovalRows} from './sfx-audition-policy.mjs';
 import {resolveStateRows} from './approval-identity.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -107,7 +109,8 @@ function analyze(projectDir) {
   const coverage=beats.length ? beats.at(-1).endFrame : 0;
   if(coverage!==m.durationInFrames)warnings.push(`VO beats menutup ${coverage} frame; manifest ${m.durationInFrames} frame.`);
   if (rows.some(s=>s.visual.includes('DIPILIH'))) warnings.push('Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.');
-  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
+  const soundRows=soundApprovalRows(projectDir,state);
+  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,...(m.captionContract?{captionStatus:inspectCaptionProject(projectDir).status}:{}),...(soundRows!==null?{soundRows}:{}),narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
 }
 
 function markdown(board) {
@@ -141,6 +144,8 @@ function markdown(board) {
     if(r.notes)out.push('',`**Catatan dari state:** ${safeMarkdown(r.notes)}`);
     if(r.bridge)out.push('',`**Perhatian:** beat BRIDGE berada di dalam segmen manifest \`${r.parentId}\`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.`);
   }
+  if(board.soundRows){out.push('','## SOUND ACC (terpisah dari visual, VO dan final)','','| Scene | Cue | Aksi | Sound ACC |','|---|---|---|---|',...board.soundRows.map(c=>`| ${label(c.scene)} | ${label(c.id)} | ${label(c.action)} | ${label(c.status)} |`),'','Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktual; perubahan cue membuat ACC stale.');}
+  if(board.captionStatus)out.push('','## FINAL CAPTION / TRANSCRIPT ACC','',`- Status: ${label(board.captionStatus)} (terpisah dari FINAL ACC; receipt terikat checksum source dan rekaman).`);
   out.push('','## PEMERIKSAAN DAN KONFLIK SUMBER','',...(board.warnings.length?board.warnings.map(w=>`- PERIKSA: ${safeMarkdown(w)}`):['- Tidak ditemukan konflik dasar timing atau ketersediaan data.']),
     '', '## ATURAN SAAT DISKUSI DI CHATGPT', '',
     '1. Tampilkan **seluruh VO asli + status** semua scene dahulu, lalu detail scene yang sedang dibahas. Jangan ringkas VO menjadi parafrasa.',

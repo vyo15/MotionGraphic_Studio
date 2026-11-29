@@ -20,7 +20,7 @@ function fixture(t){
  put('src/index.ts','');const rootText='<Composition id="Demo" />';put('src/Root.tsx',rootText);json('library/.studio-generated-state.json',{rootText});
  put('node_modules/@remotion/cli/remotion-cli.js',"console.log('MOCK CLI '+JSON.stringify(process.argv.slice(2)));process.exit(0)");
  // These must never even be imported by prod.
- for(const f of ['auto-sync-watch','auto-chatgpt-export','auto-spatial'])put('tools/'+f+'.mjs',"throw Error('Watcher must not run in prod')");
+ for(const f of ['auto-sync-watch','auto-chatgpt-export','auto-spatial','auto-vo-asr'])put('tools/'+f+'.mjs',"throw Error('Watcher must not run in prod')");
  const run=()=>spawnSync(process.execPath,['tools/start-studio.mjs','--prod'],{cwd:root,encoding:'utf8',timeout:10000});
  return {root,put,json,manifest,run};
 }
@@ -41,8 +41,8 @@ for(const [name,change] of [
  ['changed Props',f=>f.json('projects/demo/motiongraphic-video.json',{...f.manifest,defaultProps:{title:'changed'}})],
  ['wrong root',f=>f.json('motiongraphic-video.json',{})],
 ])test('prod blocks '+name+' without launching or repairing',t=>{const f=fixture(t);change(f);const r=f.run();assert.equal(r.status,1,r.stdout+r.stderr);assert.match(r.stderr,/npm run dev/);assert.doesNotMatch(r.stdout,/MOCK CLI/);});
-test('dev retains all three watchers and same Studio launch',t=>{
- const f=fixture(t);for(const [file,fn] of [['auto-sync-watch','startAutoSync'],['auto-chatgpt-export','startAutoChatgptExport'],['auto-spatial','startAutoSpatial']])f.put('tools/'+file+'.mjs',`export function ${fn}(){console.log('${fn} started');return {isIdle:()=>true,close(){console.log('${fn} closed')}}}`);
+test('dev retains all four watchers and same Studio launch',t=>{
+ const f=fixture(t);for(const [file,fn] of [['auto-sync-watch','startAutoSync'],['auto-chatgpt-export','startAutoChatgptExport'],['auto-spatial','startAutoSpatial'],['auto-vo-asr','startAutoVoAsr']])f.put('tools/'+file+'.mjs',`export function ${fn}(){console.log('${fn} started');return {isIdle:()=>true,close(){console.log('${fn} closed')}}}`);
  const r=spawnSync(process.execPath,['tools/start-studio.mjs'],{cwd:f.root,encoding:'utf8',timeout:10000,env:{...process.env,MOTION_STUDIO_AUTO_CHATGPT:'1',MOTION_STUDIO_AUTO_SPATIAL:'1'}});
- assert.equal(r.status,0,r.stdout+r.stderr);for(const fn of ['startAutoSync','startAutoChatgptExport','startAutoSpatial']){assert.match(r.stdout,new RegExp(fn+' started'));assert.match(r.stdout,new RegExp(fn+' closed'));}assert.match(r.stdout,/MOCK CLI/);
+ assert.equal(r.status,0,r.stdout+r.stderr);for(const fn of ['startAutoSync','startAutoChatgptExport','startAutoSpatial','startAutoVoAsr']){assert.match(r.stdout,new RegExp(fn+' started'));assert.match(r.stdout,new RegExp(fn+' closed'));}assert.match(r.stdout,/MOCK CLI/);
 });

@@ -1,2 +1,2 @@
 # Sound plan — contoh draft
-S01 hook: omit; S02 shortcut: cue lokal pada frame 130; hasil hold tanpa cue tambahan. S03 CTA dan transisi CTA→COVER: omit karena tanpa aksi bunyi; cover silent. Tidak ada musik/VO rekaman. planned hanya storyboard, listening QA masih wajib.
+S01 hook: omit; S02 shortcut: omit karena belum ada rekaman key tap yang sesuai (bukan typing panjang); hasil hold tanpa cue tambahan. S03 CTA dan transisi CTA→COVER: omit karena tanpa aksi bunyi; cover silent. Tidak ada musik/VO rekaman. planned hanya storyboard, listening QA masih wajib. Gunakan audition-v1 untuk produksi baru; isi intent, assetId dan assetSha256 saat cue ready.

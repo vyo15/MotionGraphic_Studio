@@ -107,6 +107,12 @@
     },
     "designContract": {
       "const": "compact-balanced-v1"
+    },
+    "captionContract": {
+      "type": "string",
+      "enum": [
+        "word-caption-v1"
+      ]
     }
   },
   "additionalProperties": true

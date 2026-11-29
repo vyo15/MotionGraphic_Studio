@@ -28,15 +28,36 @@ test('adaptive round emits at most one tap per frame and follows final reveal',(
  assert.deepEqual(typingFrames(r,'',30),[]);assert.equal(typingFrames(r,'a'.repeat(100),30).length,10);
 });
 test('printer rules reproduce existing visual formulas and default/edited/empty Props; full vs segment timing', {skip:!installed},()=>{
+ // Identify the action by its editable prop, not by mode: S03 and CTA both use round.
  assert.equal(rules.length,3);
+ assert.deepEqual(rules.map(c=>c.typing.prop).sort(),['ctaComment','hostAddress','runCommand']);
+ const t3=json(project,'src/config/scene03-timing.json').actions;
  const t5=json(project,'src/config/scene05-timing.json'),t7=json(project,'src/config/scene07-timing.json');
- assert.deepEqual(rules.find(c=>c.typing.mode==='offsets').typing.offsets,t5.typingOffsets);
- const r7=rules.find(c=>c.typing.mode==='round').typing;assert.equal(r7.localStart,t7.typeStart);assert.equal(r7.localEnd,t7.typeEnd);
- for(const c of rules){const r=c.typing;for(const text of [manifest.defaultProps[r.prop],'x','', '1234567890'.repeat(10)]){
-   const count=f=>f<r.localStart?0:r.mode==='rate'?text.slice(0,Math.max(0,Math.floor((f/30-3.27)*9))).length:r.mode==='offsets'?text.slice(0,Math.floor(text.length*t5.typingOffsets.filter(n=>f>=t5.actions.type+n).length/t5.typingOffsets.length)).length:text.slice(0,Math.round(text.length*Math.min(1,Math.max(0,(f-t7.typeStart)/(t7.typeEnd-t7.typeStart))))).length;
-   const expected=[];for(let f=r.localStart;f<=r.localEnd;f++)if(count(f)>count(f-1))expected.push(f+r.originFrame);
-   const actual=typingFrames(r,text,30);assert.deepEqual(actual,expected);assert.ok(actual.every(f=>f>=c.startFrame&&f<=c.endFrame));assert.deepEqual(actual.map(f=>f-r.originFrame).map(f=>f+r.originFrame),actual);
- }}
+ const byProp=Object.fromEntries(rules.map(c=>[c.typing.prop,c]));
+ const r3=byProp.runCommand.typing,r5=byProp.hostAddress.typing,r7=byProp.ctaComment.typing;
+ // Keep compatibility with the original rate-based S03 and the new direct-command S03.
+ const direct=Number.isInteger(t3.typingStart)&&Number.isInteger(t3.typingEnd);
+ if(direct){assert.equal(r3.mode,'round');assert.equal(r3.localStart,t3.typingStart);assert.equal(r3.localEnd,t3.typingEnd);}
+ else{assert.equal(r3.mode,'rate');assert.equal(r3.startSeconds,3.27);assert.equal(r3.charsPerSecond,9);}
+ assert.equal(r5.mode,'offsets');assert.equal(r5.localStart,t5.actions.type);assert.deepEqual(r5.offsets,t5.typingOffsets);
+ assert.equal(r7.mode,'round');assert.equal(r7.localStart,t7.typeStart);assert.equal(r7.localEnd,t7.typeEnd);
+ const segmentIds={runCommand:'S03',hostAddress:'S05',ctaComment:'S07'};
+ for(const c of rules){const r=c.typing;
+   const seg=manifest.segments.find(s=>s.id===manifest.id+'-'+segmentIds[r.prop]);assert.ok(seg,r.prop+': segment missing');
+   assert.equal(r.originFrame,seg.startFrame);assert.equal(c.startFrame,seg.startFrame+r.localStart);assert.equal(c.endFrame,seg.startFrame+r.localEnd);
+   assert.ok(r.localEnd<seg.durationInFrames);
+   for(const text of [manifest.defaultProps[r.prop],'x','', '1234567890'.repeat(10)]){
+     // Independent reference: reproduce the corresponding visual source expression.
+     const count=f=>f<r.localStart?0:r.prop==='runCommand'?(direct?text.slice(0,Math.round(text.length*Math.min(1,Math.max(0,(f-t3.typingStart)/(t3.typingEnd-t3.typingStart))))).length:text.slice(0,Math.max(0,Math.floor((f/manifest.fps-3.27)*9))).length):r.prop==='hostAddress'?text.slice(0,Math.floor(text.length*t5.typingOffsets.filter(n=>f>=t5.actions.type+n).length/t5.typingOffsets.length)).length:text.slice(0,Math.round(text.length*Math.min(1,Math.max(0,(f-t7.typeStart)/(t7.typeEnd-t7.typeStart))))).length;
+     const expected=[];for(let f=r.localStart;f<=r.localEnd;f++)if(count(f)>count(f-1))expected.push(f+seg.startFrame);
+     const actual=typingFrames(r,text,manifest.fps);assert.deepEqual(actual,expected,r.prop+': visual reveal mismatch');
+     assert.ok(actual.every(f=>f>=c.startFrame&&f<=c.endFrame));
+     // Match the canonical track's full and segment frame offsets independently.
+     const localActual=actual.map(f=>f-seg.startFrame),localExpected=[];
+     for(let f=r.localStart;f<=r.localEnd;f++)if(count(f)>count(f-1))localExpected.push(f);
+     assert.deepEqual(localActual,localExpected,r.prop+': segment reveal mismatch');
+   }
+ }
 });
 test('validator accepts opt-in variant and rejects invalid prop, mode, canonical source and long sample',{skip:!installed},()=>{
  const d=fs.mkdtempSync(path.join(os.tmpdir(),'sfx-adaptive-'));try{fs.cpSync(project,d,{recursive:true});assert.equal(checkSoundCues(d,{strict:true}).ok,true);

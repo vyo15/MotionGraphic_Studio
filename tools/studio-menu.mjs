@@ -11,7 +11,7 @@ import {createInterface} from 'node:readline/promises';
 import {spawnSync} from 'node:child_process';
 import {ROOT,readCatalog} from './menu-helper.mjs';
 import {renderChoices,resolveMode,printSceneList,makeRenderPlan} from './render-plan.mjs';
-import {renderProfileChoices,resolveRenderProfile,RENDER_PROFILES} from './render-profiles.mjs';
+import {renderProfileChoices,resolveRenderProfile,RENDER_PROFILES,defaultRenderProfile} from './render-profiles.mjs';
 
 if(!process.stdin.isTTY){
   console.error('[MENU] Gunakan terminal interaktif untuk npm run menu. Untuk otomatisasi gunakan npm run zip -- --all / --studio / IDVideo.');
@@ -37,6 +37,8 @@ const menuItems=[
  ['17','QA Spatial — pilih video, sample / full / final'],
  ['18','QA Approval & timeline metadata (read-only)'],
  ['19','VO alignment proposal (timestamp JSON, read-only)'],
+ ['21','Sound Audition / Interactive Sound Review'],
+ ['22','VO ASR / Caption Review / QA'],
 ];
 // Satu sesi input untuk semua menu: tidak berganti readline antar proses.
 const rl=createInterface({input:process.stdin,output:process.stdout});
@@ -128,9 +130,9 @@ async function doRender(){
   try{plan=makeRenderPlan(video,mode,selection)}catch(e){return console.log('[MENU] '+e.message)}
   console.log('\n=== PILIH KUALITAS VIDEO ===');
   renderProfileChoices().forEach(([num,,label])=>console.log(`  ${num}. ${label}`));
-  const picked=await ask('Pilih 1/2/3 (Enter = 1 CapCut HQ): ');
+  const picked=await ask(`Pilih 1/2/3/4 (Enter = ${defaultRenderProfile(mode)}): `);
   let profile;
-  try{profile=resolveRenderProfile(picked||'capcut')}catch(e){return console.log('[MENU] '+e.message)}
+  try{profile=resolveRenderProfile(picked||defaultRenderProfile(mode))}catch(e){return console.log('[MENU] '+e.message)}
   console.log(`\n[RENDER] ${video.title} | ${mode.toUpperCase()} | ${plan.length} MP4 | ${RENDER_PROFILES[profile].label}`);
   for(const job of plan)console.log(`  • ${job.title} [${job.id}]`);
   runScript('render-menu.mjs',[video.id,'--mode',mode,'--profile',profile,...(selection?[mode==='scene'?'--scene':'--scenes',selection]:[])]);
@@ -233,13 +235,42 @@ async function handle(choice){
       const choices=[...catalogVideos(),{id:'PILOT-STAGE',slug:'PILOT-STAGE',title:'Buat paket Spatial QA Pilot (draft staging, tidak mengubah video aktif)'}];
       const v=await choose(choices,'VIDEO / PILOT QA:',v=>`${v.title} [${v.id}]`,v=>[v.id,v.slug]);if(!v)break;
       if(v.id==='PILOT-STAGE'){runScript('spatial-pilot.mjs',['--stage']);break;}
-      console.log(' 1. Sample preview (frame penting)\n 2. Full preview (semua frame)\n 3. Full final (tanpa VO Guide compact)\n 4. Spatial plan deklaratif saja\n 5. Full CapCut HQ');
+      console.log(' 1. Sample preview (frame penting)\n 2. Full preview (semua frame)\n 3. Full Social HQ (caption ACC diperlukan)\n 4. Spatial plan deklaratif saja');
       if(v.slug==='spatial-qa-pilot')console.log(' 6. Uji fault pilot (diagnostik)');
       const a=await ask('Pilih (Enter = kembali): ');
       if(a==='6'&&v.slug==='spatial-qa-pilot'){const fault=await ask('Fault overflow / cursor / guide / anchor / occlusion: ');if(['overflow','cursor','guide','anchor','occlusion'].includes(fault))runScript('spatial-pilot.mjs',['--fault',fault]);}
       else if(a==='4')runScript('qa-spatial.mjs',[path.join(ROOT,v.projectDir)]);
-      else if(['1','2','3','5'].includes(a))runScript('auto-spatial.mjs',[v.slug,({1:'sample',2:'full',3:'final',5:'capcut'})[a]]);
+      else if(['1','2','3'].includes(a))runScript('auto-spatial.mjs',[v.slug,({1:'sample',2:'full',3:'social'})[a]]);
       break;}
+    case '22': {
+      console.log('1. Transkripsi lokal (candidate di luar project)\n2. QA caption project (read-only)\n3. Review HTML offline: templates/caption-review/player.html\n4. Setup: npm run caption:setup -- small\nRender review/final: kembali ke menu Render MP4.\n7. Apply candidate + review JSON (project baru)\n8. Export literal caption Studio untuk review ulang\n9. Catat Caption ACC (setelah review pengguna)');
+      const a=await ask('Pilih (Enter = kembali): ');
+      const clean=s=>s.replace(/^["']|["']$/g,'');
+      if(a==='1'){const audio=clean(await ask('Path audio asli: ')),out=clean(await ask('Folder candidate baru (di luar Master): '));if(audio&&out)runScript('vo-caption.mjs',['transcribe',audio,out,'small']);}
+      else if(a==='2'){const v=await chooseVideo();if(v)runScript('qa-captions.mjs',[path.join(ROOT,v.projectDir)]);}
+      else if(a==='7'){const v=await chooseVideo();if(v){const candidate=clean(await ask('Folder candidate: ')),review=clean(await ask('Path review JSON: '));if(candidate&&review)runScript('vo-caption.mjs',['apply',path.join(ROOT,v.projectDir),candidate,review]);}}
+      else if(a==='8'){const v=await chooseVideo();if(v){const out=clean(await ask('File JSON baru untuk export: '));if(out)runScript('vo-caption.mjs',['export',path.join(ROOT,v.projectDir),out]);}}
+      else if(a==='9'){const v=await chooseVideo();if(v){console.log('Catat ACC hanya jika pengguna telah menyetujui teks/timing VO, style, motion dan uji native Save/reload. Bukan FINAL ACC.');const yes=await ask('Ketik ACC CAPTION jika semua sudah diperiksa dan disetujui: ');if(yes==='ACC CAPTION'){const mismatch=await ask('Jika perbedaan terhadap naskah sudah disetujui pengguna, ketik ACC MISMATCH; selain itu Enter: ');runScript('vo-caption.mjs',['approve',path.join(ROOT,v.projectDir),'--listened','--style-reviewed','--motion-reviewed','--studio-reviewed',...(mismatch==='ACC MISMATCH'?['--mismatch-accepted']:[])]);}}}
+      else if(a==='3')console.log(path.join(ROOT,'templates/caption-review/player.html'));
+      else if(a==='4')console.log('Jalankan sekali di terminal: npm run caption:setup -- small');
+      break;}
+    case '21': {
+      console.log(' 1. Library SFX eksternal (HTML offline)\n 2. Preview scene + Interactive Sound Review (render Remotion)\n 3. Validasi JSON pilihan (read-only)');
+      const a=await ask('Pilih (Enter = kembali): ');
+      if(a==='1'){
+        const {ensureExportDirs,availableFile,timestamp}=await import('./export-paths.mjs');
+        const dir=path.join(ensureExportDirs().root,'Sound-Review');fs.mkdirSync(dir,{recursive:true});
+        runScript('sound-review.mjs',['library',availableFile(dir,'Sound-Audition-'+timestamp(),'.html')]);
+      }else if(a==='2'){
+        if(!runScript('prepare-studio.mjs',['--skip-regression']))break;
+        const v=await chooseVideo();if(!v)break;printSceneList(v);
+        const scene=await ask('Nomor / ID scene (Enter = kembali): ');if(scene)runScript('render-menu.mjs',[v.id,'--mode','scene','--scene',scene,'--profile','preview','--sound-review']);
+      }else if(a==='3'){
+        const f=await ask('Path Sound-Selection.json (Enter = kembali): ');if(!f)break;
+        const file=f.replace(/^["']|["']$/g,'');const doc=JSON.parse(fs.readFileSync(file,'utf8'));
+        if(doc.context?.kind==='library')runScript('sound-review.mjs',['check',file]);
+        else{const v=await chooseVideo();if(v)runScript('sound-review.mjs',['check',file,path.join(ROOT,v.projectDir)]);}
+      }break;}
     case '18': runScript('production-scope.mjs');break;
     case '19': {const v=await chooseVideo();if(!v)break;const f=await ask('Path phrases.json (Enter = kembali): ');if(f)runScript('vo-align.mjs',[path.join(ROOT,v.projectDir),f.replace(/^[\"']|[\"']$/g,'')]);break;}
     case '14': {
@@ -255,14 +286,14 @@ async function handle(choice){
 try{
   while(true){
     console.log('\n======== MOTIONGRAPHIC STUDIO — MENU ========');
-    for(const [num,label] of menuItems.filter(([n])=>['1','4','6','7','8','9','17'].includes(n)))console.log(` ${num.padStart(2)}. ${label}`);
+    for(const [num,label] of menuItems.filter(([n])=>['1','4','6','7','8','9','17','21','22'].includes(n)))console.log(` ${num.padStart(2)}. ${label}`);
     console.log('  M. Maintenance / opsi lanjutan');
     console.log('  0. Keluar');
     const choice=await ask('\nPilih menu: ');
     if(!choice||choice==='0'){console.log('Selesai.');break}
     try{if(choice.toLowerCase()==='m'){
       console.log('\n=== MAINTENANCE (bukan workflow harian) ===');
-      for(const [num,label] of menuItems.filter(([n])=>!['1','4','6','7','8','9','17'].includes(n)))console.log(` ${num.padStart(2)}. ${label}`);
+      for(const [num,label] of menuItems.filter(([n])=>!['1','4','6','7','8','9','17','21','22'].includes(n)))console.log(` ${num.padStart(2)}. ${label}`);
       console.log(' 20. Audit statis lengkap + test regresi');
       const selected=await ask('Pilih (Enter = kembali): ');
       if(selected==='20'){const ok=runScript('studio-check.mjs');const testsOk=runScript('run-regression.mjs');console.log(ok&&testsOk?'[MAINTENANCE] Lulus':'[MAINTENANCE] Ada temuan; baca hasil, jangan reset project.');}

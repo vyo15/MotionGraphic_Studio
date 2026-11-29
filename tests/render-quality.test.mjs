@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {ROOT} from '../tools/menu-helper.mjs';
-import {RENDER_PROFILES,encoderFlags,capcutOverrides,resolveRenderProfile} from '../tools/render-profiles.mjs';
+import {RENDER_PROFILES,encoderFlags,capcutOverrides,resolveRenderProfile,renderProfileChoices,defaultRenderProfile,renderVisualProps} from '../tools/render-profiles.mjs';
 
 test('High quality CapCut uses H264 CRF 16, PNG frames, BT709, 48k AAC and no contradictory bitrate',()=>{
  const flags=encoderFlags('capcut');
@@ -13,10 +13,11 @@ test('High quality CapCut uses H264 CRF 16, PNG frames, BT709, 48k AAC and no co
  assert.ok(!flags.some(flag=>flag.startsWith('--video-bitrate=')));
  assert.deepEqual(encoderFlags('capcut'),encoderFlags('high'));
  assert.ok(encoderFlags('preview').includes('--crf=23'));
- assert.equal(resolveRenderProfile('1'),'capcut');
- assert.equal(resolveRenderProfile('2'),'high');
+ assert.equal(resolveRenderProfile('1'),'social');
+ assert.equal(resolveRenderProfile('2'),'caption-review');
  assert.equal(resolveRenderProfile('3'),'preview');
- assert.throws(()=>resolveRenderProfile('4'));
+ assert.equal(resolveRenderProfile('4'),'high');assert.throws(()=>resolveRenderProfile('5'));
+ assert.equal(resolveRenderProfile('capcut'),'capcut');assert.ok(!renderProfileChoices().some(r=>r[1]==='capcut'));assert.equal(defaultRenderProfile('full'),'social');assert.equal(defaultRenderProfile('scene'),'preview');
  assert.ok(RENDER_PROFILES.capcut.label.includes('SFX'));
 });
 
@@ -39,7 +40,7 @@ test('CapCut temporary props keep every edit and SFX, hide VO, music, guide; nev
  assert.throws(()=>capcutOverrides(null));
 });
 
-test('Existing menu route offers CapCut HQ while retaining all 4 render modes',()=>{
+test('Existing menu route offers native Social while retaining all 4 render modes',()=>{
  const source=fs.readFileSync(path.join(ROOT,'tools/studio-menu.mjs'),'utf8');
  assert.match(source,/renderProfileChoices\(\)/);
  assert.match(source,/--profile',profile/);

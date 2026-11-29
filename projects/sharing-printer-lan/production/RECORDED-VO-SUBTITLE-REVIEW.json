@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "PHRASE_REVIEW_PARTIAL_ASR_EXISTING_PILOT",
+  "fps": 30,
+  "source": "approved preview + existing recording records and narration; no new ASR",
+  "preview": "Sharing-Printer-S01-S02-Preview-Motion-VO.mp4",
+  "opening": {
+    "question": "Existing animated typography serves as VO text; no duplicate subtitle.",
+    "responseDemo": "Existing word-caption pilot unchanged, actual ASR evidence remains unverified."
+  },
+  "scenes": [
+    {
+      "sceneId": "SharingPrinterLan-S02",
+      "asset": "public/audio/voiceover/s02-network-clean.wav",
+      "sha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc",
+      "globalStart": 308,
+      "cues": [
+        {
+          "startFrame": 3,
+          "endFrameExclusive": 63,
+          "text": "Caranya, kita cukup manfaatin"
+        },
+        {
+          "startFrame": 63,
+          "endFrameExclusive": 99,
+          "text": "fitur Printer Sharing"
+        },
+        {
+          "startFrame": 99,
+          "endFrameExclusive": 151,
+          "text": "yang udah ada di Windows."
+        },
+        {
+          "startFrame": 151,
+          "endFrameExclusive": 234,
+          "text": "Pertama, pastikan kedua komputer ini"
+        },
+        {
+          "startFrame": 234,
+          "endFrameExclusive": 307,
+          "text": "udah terhubung ke jaringan yang sama."
+        }
+      ]
+    },
+    {
+      "sceneId": "SharingPrinterLan-S03",
+      "asset": "public/audio/voiceover/s03-direct-intro-clean.wav",
+      "sha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd",
+      "globalStart": 638,
+      "cues": [
+        {
+          "startFrame": 6,
+          "endFrameExclusive": 48,
+          "text": "Selanjutnya, di komputer"
+        },
+        {
+          "startFrame": 48,
+          "endFrameExclusive": 94,
+          "text": "yang terhubung ke printer,"
+        },
+        {
+          "startFrame": 94,
+          "endFrameExclusive": 143,
+          "text": "tekan Windows plus R,"
+        },
+        {
+          "startFrame": 143,
+          "endFrameExclusive": 190,
+          "text": "lalu masukkan perintah ini."
+        }
+      ]
+    },
+    {
+      "sceneId": "SharingPrinterLan-S03",
+      "asset": "public/audio/voiceover/s03-sharing-tail-clean.wav",
+      "sha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076",
+      "globalStart": 638,
+      "cues": [
+        {
+          "startFrame": 401,
+          "endFrameExclusive": 469,
+          "text": "Pilih Change advanced sharing settings,"
+        },
+        {
+          "startFrame": 469,
+          "endFrameExclusive": 542,
+          "text": "kemudian aktifkan Network Discovery"
+        },
+        {
+          "startFrame": 542,
+          "endFrameExclusive": 601,
+          "text": "dan File and Printer Sharing."
+        },
+        {
+          "startFrame": 601,
+          "endFrameExclusive": 657,
+          "text": "Kalau udah, klik Save changes."
+        }
+      ]
+    }
+  ]
+}

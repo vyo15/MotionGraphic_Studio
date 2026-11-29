@@ -45,3 +45,6 @@ exports/file-change-only/
 /.agents/
 /.claude/
 /skills-lock.json
+
+# Scratch transkripsi dev; bukan rekaman sumber atau kandidat review
+/tmp/auto-vo-asr/

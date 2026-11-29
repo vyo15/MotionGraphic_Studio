@@ -2,7 +2,7 @@
 /** Read-only timestamp alignment proposal. Not ASR; never updates source/ACC. */
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';import {fingerprint} from './qa-motion-plan.mjs';
 const norm=s=>String(s).normalize('NFKC').toLocaleLowerCase('id').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const silent=s=>!String(s??'').trim()||/^\s*\([^)]*(?:tidak ada vo|tanpa vo|visual hold|silent cover)[^)]*\)\s*$/i.test(String(s));
+import {isSilentNarration as silent} from './narration-silence.mjs';
 export function proposeAlignment(m,n,input){
  if(!Number.isInteger(m.fps)||m.fps<=0||!Array.isArray(n.beats)||!n.beats.length||input?.schemaVersion!==1||input.narrationHash!==fingerprint(n.beats)||(!Array.isArray(input.phrases)&&!Array.isArray(input.words))||!Number.isFinite(input.audioDurationMs)||input.audioDurationMs<=0)throw Error('Alignment input/schema/hash invalid');
  // Optional external word timestamps: automatically map exact ordered tokens to beats.

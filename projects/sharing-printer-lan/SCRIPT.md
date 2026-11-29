@@ -20,9 +20,11 @@ Caranya, kita cukup manfaatin fitur Printer Sharing yang udah ada di Windows.
 
 Pertama, pastikan kedua komputer ini udah terhubung ke jaringan yang sama.
 
-## S03 — Network Sharing (Draft revisi / plan ACC)
+## S03 — Network Sharing (Intro ACC; tail rekaman sync review)
 
-Selanjutnya, di komputer yang terhubung langsung ke printer, buka Control Panel, lalu masuk ke Network and Sharing Center.
+Selanjutnya, di komputer yang terhubung ke printer, tekan Windows plus R, lalu masukkan perintah ini.
+
+*(Hold baca command, tanpa VO.)*
 
 Pilih Change advanced sharing settings, kemudian aktifkan Network Discovery dan File and Printer Sharing.
 

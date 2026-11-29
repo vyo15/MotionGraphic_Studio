@@ -3,7 +3,7 @@
   "projectId": "SharingPrinterLan",
   "slug": "sharing-printer-lan",
   "workflow": "guided-approval-first-scene",
-  "phase": "opening-continuous-vo-reference-approved-question-hold-review",
+  "phase": "opening-motion-approved-recorded-subtitle-review",
   "scriptApproval": "partial",
   "storyboardApproval": "partial",
   "referenceSceneId": "SharingPrinterLan-S01",
@@ -15,78 +15,81 @@
       "id": "SharingPrinterLan-S01-Question",
       "sceneId": "SharingPrinterLan-S01-Question",
       "startFrame": 0,
-      "endFrameExclusive": 186,
+      "endFrameExclusive": 100,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
       "voText": "ACC",
-      "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "RECORDED_REFERENCE_APPROVED",
+      "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
+      "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "ACC preview V10: Poppins Bold uppercase, Wi-Fi ExtraBold coral, Focus & Resolve Style 04 + gerak Wi-Fi; 198f. Native reconstruction belum diuji. Rekaman S01-Q diterima 2026-11-28; WAV clean diputar lokal frame 9–91; alignment frasa belum terverifikasi per kata. Scene 198f dan seluruh keyframe visual tetap. User menyukai hasil preview VO S01-Q; native dan timestamp per kata tetap belum teruji. User requests shorter Wi-Fi hold; now 186f, final fade -12f, voice and reveal unchanged; new timing pending review."
+      "notes": "ACC preview V10: Poppins Bold uppercase, Wi-Fi ExtraBold coral, Focus & Resolve Style 04 + gerak Wi-Fi; 198f. Native reconstruction belum diuji. Rekaman S01-Q diterima 2026-11-28; WAV clean diputar lokal frame 9–91; alignment frasa belum terverifikasi per kata. Scene 198f dan seluruh keyframe visual tetap. User menyukai hasil preview VO S01-Q; native dan timestamp per kata tetap belum teruji. User requests shorter Wi-Fi hold; now 186f, final fade -12f, voice and reveal unchanged; new timing pending review. User reports delayed Tenang and abrupt transition; previous layout/audio reference ACC preserved, timing and transition revised for review; no new ACC. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending."
     },
     {
       "id": "SharingPrinterLan-S01-Response",
       "sceneId": "SharingPrinterLan-S01-Response",
-      "startFrame": 186,
-      "endFrameExclusive": 270,
+      "startFrame": 100,
+      "endFrameExclusive": 158,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
       "voText": "ACC",
-      "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "RECORDED_REFERENCE_APPROVED",
+      "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
+      "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "ACC preview V4: Tenang, ternyata ada cara; native QA pending. V10 mempertahankan source respons; global +78f. Rekaman gabungan diterima; VO full kontinu global 224f; segment lokal 26–83f, cut kandidat 58f sumber. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending."
+      "notes": "ACC preview V4: Tenang, ternyata ada cara; native QA pending. V10 mempertahankan source respons; global +78f. Rekaman gabungan diterima; VO full kontinu global 224f; segment lokal 26–83f, cut kandidat 58f sumber. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending. ASR pilot: source WAV hash matched, 12 word cues global 214–378 exclusive across S01-R/S01; layout X520/Y1505; no change to visual/VO ACC. Pending native render, listening and caption review. User reports delayed Tenang and abrupt transition; previous layout/audio reference ACC preserved, timing and transition revised for review; no new ACC. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending.",
+      "subtitleSync": "ASR_PILOT_UNVERIFIED"
     },
     {
       "id": "SharingPrinterLan-S01",
       "sceneId": "SharingPrinterLan-S01",
-      "startFrame": 270,
-      "endFrameExclusive": 548,
+      "startFrame": 158,
+      "endFrameExclusive": 308,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
       "voText": "ACC",
-      "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "RECORDED_REFERENCE_APPROVED",
+      "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
+      "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "ACC preview V10: object-centered, headline 1 PRINTER / BANYAK KOMPUTER, gap optik sekitar 95px pada referensi. Topology01 dan time mapping dipertahankan; native QA pending. Rekaman gabungan diterima; VO full kontinu lintas batas global 282f, segment lokal 0–111f; subtitle beralih lokal 58f dan selesai 112f; headline kedua reveal 58–76f; topology/SFX tetap. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending. 090656 recovery: restored approved contiguous WAV and local segment clips, props and missing source changes. Subtitle cue boundary local 59f, end 107f; acoustic-only proposal, subtitle review pending. Prior audio/visual approval retained.",
-      "subtitleSync": "REVIEW_PROVISIONAL"
+      "notes": "ACC preview V10: object-centered, headline 1 PRINTER / BANYAK KOMPUTER, gap optik sekitar 95px pada referensi. Topology01 dan time mapping dipertahankan; native QA pending. Rekaman gabungan diterima; VO full kontinu lintas batas global 282f, segment lokal 0–111f; subtitle beralih lokal 58f dan selesai 112f; headline kedua reveal 58–76f; topology/SFX tetap. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending. 090656 recovery: restored approved contiguous WAV and local segment clips, props and missing source changes. Subtitle cue boundary local 59f, end 107f; acoustic-only proposal, subtitle review pending. Prior audio/visual approval retained. ASR pilot: source WAV hash matched, 12 word cues global 214–378 exclusive across S01-R/S01; layout X520/Y1505; no change to visual/VO ACC. Pending native render, listening and caption review. Opening compact shifts global audio and demo -112f; local demo, caption anchors and continuous samples unchanged. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending.",
+      "subtitleSync": "ASR_PILOT_UNVERIFIED"
     },
     {
       "id": "SharingPrinterLan-S02",
       "sceneId": "SharingPrinterLan-S02",
-      "startFrame": 548,
-      "endFrameExclusive": 878,
+      "startFrame": 308,
+      "endFrameExclusive": 638,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
       "voText": "ACC sebagian (kalimat jaringan); bridge DRAFT",
-      "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
+      "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "Referensi MP4, bukan bukti kesamaan render native. Handoff posisi S01→S02 mengikuti V10 +112→+80px selama 36f, lalu settle ke posisi lama sampai 78f; status review tetap. User ACC V13 Topic Hold; headline Printer Sharing → Jaringan yang sama, no banner. VO bridge tetap draft."
+      "notes": "Referensi MP4, bukan bukti kesamaan render native. Handoff posisi S01→S02 mengikuti V10 +112→+80px selama 36f, lalu settle ke posisi lama sampai 78f; status review tetap. User ACC V13 Topic Hold; headline Printer Sharing → Jaringan yang sama, no banner. VO bridge tetap draft. User supplied S02 MP3 20261129, installed original + 48k/24bit mono gain-matched WAV (10.104s), local 3–307f exclusive. Topic/caption/SFX alignment provisional; previous visual reference ACC retained, revised timing pending review. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending.",
+      "subtitleSync": "PHRASE_PREVIEW_ACC_NATIVE_QA_PENDING"
     },
     {
       "id": "SharingPrinterLan-S03",
       "sceneId": "SharingPrinterLan-S03",
-      "startFrame": 878,
-      "endFrameExclusive": 1598,
+      "startFrame": 638,
+      "endFrameExclusive": 1328,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
-      "voText": "DRAFT revisi disetujui untuk preview",
+      "voText": "ACC intro; tail supplied for sync review",
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_FULL_SYNC_PROVISIONAL",
       "final": "NOT_FINAL",
-      "notes": "User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending."
+      "notes": "User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending. User ACC preview S03-Style-13-Keycaps-Then-Run (401f opening); native source implementation only; intro VO text/recording reference accepted, remaining four instruction cues were draft/unrecorded at that milestone. Timing and sync review native pending. User resupplied S03 intro 20261129; SHA256 exactly matches existing original MP3. Existing clean WAV and intro timing preserved; tail was unrecorded at that milestone. Tail recording supplied by user 20261129, original preserved, PCM gain-only, local 401–657f exclusive; menu timing review, visual ACC reference and intro 0–401f preserved. S04+ shifted globally -116f. No new ACC. Subtitle revision: intro split sequentially, tail stops at local 657f; audio, camera and action frames unchanged. Phrase alignment provisional.",
+      "subtitleSync": "SINGLE_LINE_PHRASE_REVIEW_NO_ASR"
     },
     {
       "id": "SharingPrinterLan-S04",
       "sceneId": "SharingPrinterLan-S04",
-      "startFrame": 1598,
-      "endFrameExclusive": 2138,
+      "startFrame": 1328,
+      "endFrameExclusive": 1868,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -99,8 +102,8 @@
     {
       "id": "SharingPrinterLan-S05",
       "sceneId": "SharingPrinterLan-S05",
-      "startFrame": 2138,
-      "endFrameExclusive": 2588,
+      "startFrame": 1868,
+      "endFrameExclusive": 2318,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -113,8 +116,8 @@
     {
       "id": "SharingPrinterLan-S06",
       "sceneId": "SharingPrinterLan-S06",
-      "startFrame": 2588,
-      "endFrameExclusive": 2978,
+      "startFrame": 2318,
+      "endFrameExclusive": 2708,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -127,8 +130,8 @@
     {
       "id": "SharingPrinterLan-S07",
       "sceneId": "SharingPrinterLan-S07",
-      "startFrame": 2978,
-      "endFrameExclusive": 3203,
+      "startFrame": 2708,
+      "endFrameExclusive": 2933,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
@@ -141,8 +144,8 @@
     {
       "id": "SharingPrinterLan-S08",
       "sceneId": "SharingPrinterLan-S08",
-      "startFrame": 3203,
-      "endFrameExclusive": 3383,
+      "startFrame": 2933,
+      "endFrameExclusive": 3113,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -197,6 +200,34 @@
     {
       "date": "2026-11-28",
       "decision": "User approves continuous VO opening preview; requests reusable rule and slightly shorter Wi-Fi hold. Keep all original WAV samples and local timing except final question hold -12f (198→186f); shift all downstream global frames -12f. New shortened timing not automatically ACC; final/native QA pending."
+    },
+    {
+      "date": "2026-11-28",
+      "decision": "User ACC preview 2D keycaps before Run + command Style 13, requests FILE CHANGE ONLY. Restore first 401f in native S03 with approved intro recording, direct command. Old post-Network Center steps kept, local old frame 315→401 (+86f); following segments shift globally only. Intro text ACC by selection/recording; tail draft, native and listening QA pending. Other scene approvals unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User requested Sharing Printer pilot and provided actual ASR/WAV. Scope: S01-R → S01 caption review only. Open Sans 46px / outer 2px ACC design; word timing not ACC. Legacy preserved; no audio, motion, SFX, narration, timeline or final approval change."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User likes S01 caption pilot but requests more expressive VO-following caption and slightly thicker stroke. Review candidate B: acoustic-derived single accent per word, Open Sans base 46 px, outer 2.5 px, fixed center, source ASR timing unchanged; no new final/VO/visual ACC or Master preset change."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User requests installing S02 and S03 intro recordings. S02 original backed up, static gain -4.61dB only; no cuts, speed or pitch shift. S02 phrase and topic timing review pending; S03 MP3 SHA identical to existing original, preserve active clean WAV and ACC reference. No new approval; other scene timing/source unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User requests S03 tail recording installation with specified narration. Preserve original audio and full samples, match -17 LUFS by static gain; retain intro ACC and first 401f. Retime menu beats only, full duration 3353f, later local scene timing unchanged. No new visual/text/final/sound approval; acoustic anchors provisional."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User requests review of delayed Tenang and non-soft transition. Targeted S01-Q/R pacing revision: question 100f, response 58f, continuous VO global 100f, demo boundary 158f, global later shift -112f. Original WAV bytes and continuous split preserved. Existing visual/text/audio reference ACC retained; new timing not ACC. No Master change."
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "User explicitly approves S01–S02 Motion & VO Sync preview and requests FILE CHANGE ONLY plus subtitles for recorded VO. Apply exact approved S01 topology mapping, 150f demo (-128f), LAN/paper SFX moved to match preview, shift downstream global only. Opening typography + existing word-caption pilot retained, S02 approved phrase guide kept, S03 one-line guide revised for review. No final caption/Sound ACC, no new ASR, no audio changes. Later scenes unchanged locally."
     }
   ]
 }

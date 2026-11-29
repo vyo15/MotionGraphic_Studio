@@ -5,7 +5,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {requireMediaTool} from './media-executables.mjs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {POLICY,loadPreferences,ranked,fit,functions,intensities} from './sfx-audition-policy.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const assert=(condition,message)=>{if(!condition)throw Error(message)};
 const json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
@@ -56,10 +58,12 @@ export function loadLibrary(root=ROOT){
  assert(/\.wav$/i.test(a.file),'Hanya WAV PCM');const full=contained(dir,a.file),stat=fs.statSync(full);assert(stat.isFile()&&stat.size<=6_000_000,'Ukuran file tidak sah: '+a.id);const b=fs.readFileSync(full);assert(sha(b)===a.sha256,'SHA256 tidak cocok: '+a.id);const audio=inspectWav(b);validateMouse(a,b);
  if(a.source.originalFile!==undefined){const original=contained(dir,a.source.originalFile);assert(/^[a-f0-9]{64}$/.test(a.source.originalSha256??'')&&sha(fs.readFileSync(original))===a.source.originalSha256,'SHA256 sumber original tidak cocok: '+a.id);}
  assert(Number.isInteger(a.impactSample)&&a.impactSample>=0&&a.impactSample<audio.samples,'impactSample salah: '+a.id);assert(Number.isFinite(a.gainDb)&&a.gainDb>=-80&&a.gainDb<=0,'gainDb aset salah');out.push({...a,...audio,full});}}
+ const prefs=loadPreferences(root,out);for(const a of out)a.auditionPreferences=prefs.entries.filter(e=>e.assetId===a.id);
  return out;
 }
 export function selectAsset(assets,request){
  assert(['recorded','synthetic','either'].includes(request.character),'Pilih character recorded/synthetic/either');
+ if(request.policy===POLICY&&request.tags===undefined)request={...request,tags:functions[request.role]};
  // Physical mouse requests must never fall back to a designed UI tap.
  const mouse=request.tags?.includes('mouse')||(typeof request.assetId==='string'&&(request.assetId.startsWith('mouse-')||assets.some(a=>a.id===request.assetId&&isMouse(a))));
  if(mouse){
@@ -69,6 +73,17 @@ export function selectAsset(assets,request){
  let matches=assets.filter(a=>request.character==='either'||a.character===request.character);
  if(!mouse)matches=matches.filter(a=>!isMouse(a));
  if(mouse)matches=matches.filter(a=>a.character==='recorded'&&a.tags.includes('mouse')&&a.source?.kind==='real-recording'&&['cc0','cc0-1.0','public-domain'].includes(a.source?.license?.toLowerCase())&&mouseAction(a).length===1&&mouseAction(a)[0]===mouseAction(request)[0]);
+ if(request.policy===POLICY){
+  assert(Object.hasOwn(functions,request.role), 'Audition role wajib');
+  assert(tags(request.tags)&&functions[request.role].every(t=>request.tags.includes(t)),'Role tags tidak sesuai');
+  assert(request.targetDurationFrames===undefined||Number.isInteger(request.targetDurationFrames)&&request.targetDurationFrames>0&&Number.isFinite(request.fps)&&request.fps>0,'Target duration invalid');
+  assert(request.intensity===undefined||intensities.includes(request.intensity),'Intensity invalid');
+  assert(request.maxDurationFrames===undefined||(Number.isInteger(request.maxDurationFrames)&&request.maxDurationFrames>0&&Number.isFinite(request.fps)&&request.fps>0),'Action duration invalid');
+  if(request.assetId!==undefined){assert(safeId(request.assetId),'assetId salah');matches=matches.filter(a=>a.id===request.assetId);}
+  const candidates=ranked(matches,{...request,tags:request.tags??functions[request.role],candidateIds:request.allowPendingReview===true&&request.assetId?[request.assetId]:undefined},{audition:request.assetId!==undefined&&request.allowPendingReview===true});
+  if(!candidates.length){const e=Error('Tidak ada SFX eksternal cocok; pilih omit atau audition kandidat.');e.code='NO_AUDITION_MATCH';throw e;}
+  return candidates[0];
+ }
  if(request.assetId!==undefined){assert(safeId(request.assetId),'assetId salah');matches=matches.filter(a=>a.id===request.assetId);}
  else {assert(tags(request.tags),'tags wajib');matches=matches.filter(a=>!['pending-listening','pending-function'].includes(a.reviewStatus)&&request.tags.every(t=>a.tags.includes(t)));}
  assert(matches.length,'Tidak ada SFX cocok; impor rekaman legal atau pilih omit beralasan. Tidak ada fallback rekaman palsu.');
@@ -85,15 +100,18 @@ export function prepare(manifest,requests,output,assets){
   assert(Number.isInteger(r.impactFrame),'impactFrame harus integer');const i=segments.findIndex(s=>r.impactFrame>=s.startFrame&&r.impactFrame<s.startFrame+s.durationInFrames),seg=segments[i];
   assert(seg&&r.scene==='S'+String(i+1).padStart(2,'0'),'Scene tidak sesuai impactFrame: '+r.id);coverage.add(i);
   const base={id:r.id,scene:r.scene,action:r.action,impactFrame:r.impactFrame};
-  if(r.status==='omit'){assert(text(r.reason),'omit perlu alasan');return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:r.reason};}
+  if(r.status==='omit'){assert(text(r.reason),'omit perlu alasan');return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:r.reason,...(r.auditionIntent?{auditionIntent:r.auditionIntent}:{})};}
   assert(r.status==='ready','Request hanya ready/omit');
-  const fits=assets.filter(a=>{const start=r.impactFrame-Math.round(a.impactSample/a.sampleRate*manifest.fps);const end=start+Math.max(1,Math.ceil(a.duration*manifest.fps))-1;return start>=seg.startFrame&&end<seg.startFrame+seg.durationInFrames;});
-  const a=selectAsset(fits,r);
+  const fits=assets.filter(a=>fit(a,r.impactFrame,manifest.fps,seg));
+  const modern=manifest.designContract==='compact-balanced-v1'||r.policy===POLICY;
+  const req=modern?{...r,policy:POLICY,fps:manifest.fps,tags:r.tags??functions[r.role]}:r;
+  const intent=modern?{role:req.role,character:req.character,tags:req.tags,...(req.intensity?{intensity:req.intensity}:{}),...(req.maxDurationFrames?{maxDurationFrames:req.maxDurationFrames}:{}),...(req.targetDurationFrames?{targetDurationFrames:req.targetDurationFrames}:{})}:undefined;
+  let a;try{a=selectAsset(fits,req);}catch(e){if(modern&&r.assetId===undefined&&e.code==='NO_AUDITION_MATCH')return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:e.message,auditionIntent:intent};throw e;}
   const startFrame=r.impactFrame-Math.round(a.impactSample/a.sampleRate*manifest.fps),endFrame=startFrame+Math.max(1,Math.ceil(a.duration*manifest.fps))-1;
   assert(startFrame>=seg.startFrame&&endFrame<seg.startFrame+seg.durationInFrames&&startFrame<=r.impactFrame&&r.impactFrame<=endFrame,'Cue keluar segment: '+r.id+'; pilih aset pendek atau revisi timing tanpa memotong tail');
   const gainDb=r.gainDb??a.gainDb;assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
   const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',startFrame,impactFrame:r.impactFrame,endFrame});
-  return {...base,startFrame,endFrame,status:'ready',file,source:a.source,gainDb,...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
+  return {...base,startFrame,endFrame,status:'ready',file,source:a.source,gainDb,...(modern?{auditionIntent:intent,assetId:a.id,assetSha256:a.sha256}:{}),...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
  });
  assert(coverage.size===segments.length,'Setiap segment wajib punya cue/omit');
  const out=path.resolve(output);assert(!fs.existsSync(out),'Output sudah ada: tidak overwrite');
@@ -138,7 +156,7 @@ export function renderEarshot(preset,packId,t,root=ROOT,run=spawnSync){
   call('earshot',['sfx','render',preset,'-o',raw,'--sr','48000','--peak','-3']);
   assert(fs.existsSync(raw),'Earshot tidak menghasilkan WAV');
   // PCM16/24 RIFF accepted; fallback conversion only if supported PCM gate fails.
-  let file='raw.wav';try{inspectWav(fs.readFileSync(raw));}catch{call('ffmpeg',['-nostdin','-v','error','-n','-i',raw,'-ar','48000','-ac','1','-c:a','pcm_s16le',pcm]);file='pcm.wav';}
+  let file='raw.wav';try{inspectWav(fs.readFileSync(raw));}catch{call(requireMediaTool('ffmpeg').cmd,['-nostdin','-v','error','-n','-i',raw,'-ar','48000','-ac','1','-c:a','pcm_s16le',pcm]);file='pcm.wav';}
   const id='earshot-'+packId;assert(safeId(id),'ID hasil terlalu panjang');
   const spec={schemaVersion:1,assets:[{id,file,character:'synthetic',tags:t,gainDb:-16,source:{kind:'earshot',title:preset,creator:'Earshot bank / locally rendered',license:'earshot-rendered-output',sourceUrl:'https://github.com/Leonxlnx/earshot',licenseUrl:'https://github.com/Leonxlnx/earshot/issues/21',preset},rightsEvidence:'Original non-fit bank output; upstream license clarification issue #21 / CHANGELOG. Verify installed revision and output rights before distribution.'}]};
   const p=path.join(tmp,'spec.json');writeJson(p,spec);return {...importPack(p,packId,root),provider:'earshot-local',preset};

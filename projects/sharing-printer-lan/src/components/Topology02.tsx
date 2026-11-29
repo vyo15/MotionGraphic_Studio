@@ -1,5 +1,5 @@
 import React from 'react';import {Interactive} from 'remotion';import {ramp,mix} from '../animations/motion';
-export const Topology02:React.FC<{t:number}> = ({t}) => {const two=1,hostX=108,hostScale=1,printerX=310,printerY=890,printerScale=1,lan=1,paper=1,success=1,wifi=0;const network=ramp(t,5.25,5.8),shareIcon=ramp(t,.5,1.15)*(1-network),documentAlpha=1-ramp(t,.5,1.15),clientDocAlpha=1-network,labelAlpha=ramp(t,6.5,7.1),ipAlpha=ramp(t,7.65,8.3);
+export const Topology02:React.FC<{t:number}> = ({t}) => {const two=1,hostX=108,hostScale=1,printerX=310,printerY=890,printerScale=1,lan=1,paper=1,success=1,wifi=0;const network=ramp(t,151/30,167/30),shareIcon=ramp(t,63/30,78/30)*(1-network),documentAlpha=1-ramp(t,63/30,78/30),clientDocAlpha=1-network,labelAlpha=ramp(t,191/30,207/30),ipAlpha=ramp(t,234/30,254/30);
 const usbPath=`M${hostX+64*hostScale} ${460+217*hostScale} V${printerY+240*printerScale} H${printerX}`;
 return <svg width={1080} height={1385} viewBox="0 0 1080 1385" style={{position:'absolute',left:0,top:0}}><Interactive.G name="S02 — Kabel USB" style={{opacity:1}} ><path d={usbPath} fill="none" stroke="#8D9993" strokeWidth={4} strokeLinejoin="round"/></Interactive.G>
 <Interactive.G name="S02 — Kabel LAN" style={{opacity:lan}} ><path d="M454 606 H627" stroke="#DF805F" strokeWidth={6} fill="none"/></Interactive.G>

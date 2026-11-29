@@ -1,4 +1,4 @@
-# MOTIONGRAPHIC STUDIO — SOUND DIRECTION SYSTEM v2.2
+# MOTIONGRAPHIC STUDIO — SOUND DIRECTION SYSTEM v2.3
 
 **Status:** standar default untuk **video baru** dan revisi sound yang diminta. **Tidak berlaku retroaktif** pada Easy2Boot, Shutdown Otomatis, VO, scene, atau sound yang sudah `ACC/LOCKED` tanpa permintaan pengguna. **Sumber aturan sound utama**: dokumen ini; cara implementasi: bagian berikut dan `docs/SFX-LOCAL-FIRST.md`; validator: `tools/qa-sound-cues.mjs`; quality gate: `docs/QA-VISUAL-MOTION-CHECKLIST.md`.
 
@@ -7,7 +7,7 @@
 ## 1. Prioritas dan workflow
 
 1. **Naskah DRAFT + storyboard lebih dulu.** Tentukan aksi yang *layak* mendapat SFX, serta tempat yang justru harus hening. Tulis rencana audio per beat meskipun belum ada audio.
-2. **Bangun motion + SFX aktual → preview bersuara/revisi → ACC visual.** Jangan meminta VO rekaman atau menambahkan musik final sebagai syarat awal.
+2. **Bangun motion + SFX aktual → preview bersuara + Interactive Sound Review/revisi → ACC visual dan Sound ACC terpisah.** Jangan meminta VO rekaman atau menambahkan musik final sebagai syarat awal.
 3. **Sejak build pertama**, tentukan cue per frame (`startFrame`, `impactFrame`, `endFrame`) dan aset sumber yang sah. `planned` hanya untuk storyboard/prototype belum selesai; sebelum delivery build pertama semua cue harus `ready` atau `omit` beralasan.
 4. **VO Guide** dipakai sebagai penanda urutan beat. Pengguna **baru merekam VO** setelah visual disetujui.
 5. **Rekaman VO masuk → sinkronisasi natural**: sesuaikan cue, subtitle, musik dan sound berdasarkan timing rekaman nyata tanpa mempercepat suara sembarangan atau merusak ACC.
@@ -70,7 +70,7 @@ Durasi contoh, **bukan angka wajib**: UI click 40–120 ms; pop 80–250 ms; who
 - Atur **gain per cue**, bukan satu volume sama untuk semua WAV. Evaluasi *perceived loudness* dan spektrum—suara klik tinggi dapat terasa lebih menusuk daripada thump walau peak sama.
 - **Ducking manual/otomatis berbasis timeline:** turunkan musik/SFX saat kata penting, naikkan kembali secara bertahap setelah VO. Jangan membuat pumping atau perubahan volume mendadak.
 - Jangan mengunci angka volume Remotion (`0..1`) sebagai standar universal karena rekaman aset dan VO berbeda. `gainDb` adalah titik awal, wajib didengarkan dan disesuaikan.
-- Sisakan **headroom**; cek clipping/true peak di audio hasil MP4. Rujukan evaluasi awal voice-centric: kira-kira **−16 hingga −18 LUFS integrated** dan **true peak ≤ −1 dBTP**, **bukan jaminan kualitas atau target platform mutlak**. Ikuti karakter VO dan normalisasi platform bila relevan.
+- Sisakan **headroom**; cek clipping/true peak di audio hasil MP4. Rujukan awal saat menyiapkan stem VO terisolasi: kira-kira −16 hingga −18 LUFS integrated bila sesuai karakter suara; jangan dianggap target mix publikasi. Untuk MP4 akhir gunakan target dan gate tunggal pada `OPERASIONAL-STUDIO.md` (section Render & publikasi native); tidak ada jaminan normalisasi platform.
 - Cek keseimbangan stereo/mono; pastikan SFX penting masih terdengar di speaker HP mono/kecil. Hindari bass berlebihan, treble tajam, ambience terlalu keras, reverb/echo tak sengaja, dan audio click/pop di awal/akhir file.
 - Gunakan **fade masuk/keluar** pada bed/tail bila perlu; jangan memberi fade yang membuat click atau impact kehilangan sinkronisasi. Cek attack asli dengan waveform saat tersedia.
 - Jangan sengaja menambah suara yang menyerupai notifikasi sistem/konfirmasi berhasil jika tidak ada perubahan state yang benar—untuk tutorial Windows realisme lebih penting daripada efek.
@@ -137,3 +137,16 @@ Baca `docs/SFX-LOCAL-FIRST.md` untuk setiap build/preview baru. Gunakan WAV loka
 
 
 **SOFT EDITORIAL / LOCAL-FIRST quality gate:** Baca `docs/SFX-SOFT-EDITORIAL.md` untuk setiap build/preview atau revisi audio yang diizinkan. Rekaman nyata diprioritaskan untuk mekanisme fisik; bila tidak tersedia, mouse fisik wajib omit beralasan; jangan pakai pengganti sintetis atau rekaman tanpa asal jelas. Aset eksternal CC0 yang telah diaudisi pengguna diprioritaskan untuk semua SFX baru; pertahankan bytes asli, metadata asal dan checksum. Jangan menghasilkan SFX sendiri tanpa persetujuan eksplisit. Untuk suara non-mouse lama pertahankan scope ACC; laporkan keterbatasan, jangan klaim natural atau final. Hindari pengulangan klik, beri ruang VO, uji listening A/B. `text-adaptive-v1` opsional di bawah cue-track-v1 untuk ketikan yang mengikuti Props; canonical template legacy tetap berlaku. Tidak retrofit proyek ACC.
+
+## Interactive Sound Review — ACC 2026-11-28
+Auto Select → Listen → Compare → Replay → ACC → Remember. Gunakan `audition-v1` pada video baru compact-balanced-v1: pilih SFX eksternal CC0/Public Domain yang sesuai role, character, intensitas, durasi aksi dan batas segment; prioritaskan Preferred lalu Alternative. Pending-function/listening hanya kandidat audition (bukan otomatis ACC); KEEP tidak berarti fungsi disetujui. Legacy sintetis tidak fallback otomatis; bila tidak cocok, omit beralasan. Mouse dan key tap tetap wajib rekaman fisik sesuai aksi.
+
+Setiap preview yang meninjau sound berisi MP4 aktual dan HTML Sound Review offline berbasis **render scene yang sama dengan showSfx:false**, tetap mempertahankan bed VO/music jika ada. HTML memutar WAV aktual, menyediakan Solo, A/B gain sama, replay motion, gain, silent, alternatif relevan, ACC per cue dan preferensi opsional. Jangan klaim waveform tiruan atau tombol mockup sebagai audio playable. Jika render tidak tersedia, beri WAV audition saja dan nyatakan motion context belum tersedia; jangan pakai animasi tiruan sebagai preview aktual.
+
+**Format review yang ACC (Sound-Audition-Interactive-Demo):** satu HTML self-contained offline per scene, preview portrait di kiri, kartu aksi/cue di kanan (mobile ditumpuk). Di bawah video ada Play motion + SFX, Pause, Stop/reset dan progress; tiap kartu memuat dropdown relevan/Silent, Play terpilih, A (awal) dan B (pilihan) dengan gain sama, gain slider, replay aksi, ACC eksplisit, serta preferensi opsional. Hasil pilihan/JSON terlihat dan bisa disalin atau diekspor; jangan meminta pengguna membuka Studio untuk audition. Katalog global 45 aset hanya opsional, bukan pengganti review scene. Gunakan video Remotion SFX OFF aktual; jika unsupported atau render gagal, laporkan dan beri audition WAV terpisah, bukan HTML mockup diklaim aktual. Tidak perlu mengirim full katalog pada setiap preview.
+
+Ekspor JSON dan kirim ke ChatGPT. Validasi project fingerprint, katalog, ID/asset hash dan timing memakai `tools/sound-review.mjs check`. JSON hanya proposal, tidak auto-write; baca state/ACC dan lindungi visual/VO/scene/asset terkunci. Terapkan hanya cue yang dicentang ACC; pertahankan sound lain, copy WAV exact bytes, update cue/map/plan/provider-log dan catat Sound ACC di decisionLog dan merge `soundApprovals` dari proposal ke PRODUCTION-STATE.json setelah cue source benar-benar sesuai; board generated membaca fingerprint dan menandai STALE bila cue berubah. Jangan mengganti map seluruhnya atau memberi Sound ACC pada cue lain. Preferensi permanen disimpan hanya atas pilihan eksplisit ke `library/sfx/audition-preferences.json` (merge, jangan reset), tidak memberi ACC video lain. Full/segment tetap satu SoundCueTrack.
+
+Runtime browser review bukan final mix: periksa audio aktual render Remotion, impact, tail, overlap, clipping, VO clarity dan listening. Batas v1: PCM one-shot cue-track-v1, scene tanpa adaptive typing cue; untuk adaptive per-character gunakan preview asli + audition WAV/alternatif dan laporkan batas. Lihat perintah di SFX Local-First.
+
+Final mixing tetap di Master: target publikasi dan gate output dimiliki Operasional Studio. Pertahankan VO dominan, gain SFX sesuai review, musik opsional; ducking atau koreksi hanya bila diperlukan, berdasarkan listening. Tidak ada auto-processing rekaman ACC.

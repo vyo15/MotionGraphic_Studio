@@ -3,6 +3,7 @@
  * Strict validates contract and local assets. It does NOT prove bundling/rendering.
  * --syntax additionally REQUIRES TypeScript to parse the source; without it the result is FAIL.
  */
+import {inspectCaptionProject} from './caption-contract.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {builtinModules,createRequire} from 'node:module';
@@ -173,7 +174,7 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
     const plan=JSON.parse(fs.readFileSync(spatialFile,'utf8'));
     if(plan.geometryContract!=='screen-space-v1'||plan.intelligenceContract!=='visual-intelligence-v1')issue('FAIL','Video baru: screen-space-v1 + visual-intelligence-v1 wajib');
     if(manifest.designContract==='compact-balanced-v1'){
-     if(!plan.subtitlePolicy)issue('FAIL','Video compact baru: subtitlePolicy preview/high/capcut wajib');
+     if(!plan.subtitlePolicy)issue('FAIL','Video compact baru: subtitlePolicy preset wajib (lihat Production Toolkit)');
      // Explicit object/headline groups for standalone objects; typography-only and camera world remain independent.
      const tracks=Array.isArray(plan.tracks)?plan.tracks:[],anchors=Array.isArray(plan.objectAnchors)?plan.objectAnchors:[];
      for(const a of tracks.filter(t=>t.role==='primary-object'&&t.space==='screen'))for(const h of tracks.filter(t=>t.role==='headline'&&t.space==='screen')){const start=Math.max(a.start,h.start),end=Math.min(a.end,h.end);if(start>=end)continue;const spans=anchors.filter(g=>Array.isArray(g.headlineIds)&&g.headlineIds.includes(h.id)).sort((x,y)=>x.start-y.start);let covered=start;for(const g of spans)if(g.start<=covered)covered=Math.max(covered,g.end);if(covered<end)issue('FAIL','Object-centered composition missing anchor policy: '+a.id+' / '+h.id);}
@@ -244,6 +245,7 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
   if(manifest.designContract==='compact-balanced-v1'&&sourceCheck&&(strict||production)){
    const guide=inspectDesignGuide(base,manifest,files);for(const msg of guide.errors)issue('FAIL','Design guide: '+msg);
   }
+  if(manifest.captionContract!==undefined){const caption=inspectCaptionProject(base);if(!caption.ok)for(const msg of caption.errors??[])issue('FAIL','Final caption: '+msg);}
   if(sourceCheck&&!source.length)issue('FAIL','Tidak ada source JS/TS');
  }catch(e){issue('FAIL',e.message)}
  return {ok:errors.length===0,errors,warnings,manifest,files:files.length,dir:base,verification:{static:errors.length?'FAIL':'PASS',syntax:sourceCheck?(requireSyntax?'REQUIRED':'BEST_EFFORT'):'SKIPPED',bundle:'NOT_RUN',render:'NOT_RUN'}};

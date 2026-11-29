@@ -1,6 +1,6 @@
 # Sharing Printer — V10 aktif (2026-11-28)
 
-**Status aktif:** V10 ACC referensi, 10 segmen, 3383 frame, 112,77 detik. Bagian V4 dan sebelumnya adalah riwayat.
+**Status aktif:** V10 ACC referensi, 10 segmen, 3241 frame, 108,03 detik. Bagian V4 dan sebelumnya adalah riwayat.
 
 File baru untuk Master v2.0.0. Source vector editable, tidak memakai MP4 sebagai background. Durasi 77,2 detik. Preview lama adalah referensi, bukan native hasil render.
 
@@ -25,4 +25,12 @@ V4 silent result hold 34f, frame 448–481. Teks narasi tetap utuh.
 ## V10 — ACC referensi 2026-11-28
 Opening 560f: Question 198f, Response 84f, Demo 278f; full 3395f (113,17s), 10 segmen. +78f untuk seluruh segmen/cue/guide setelah question; local timing, VO dan WAV tetap. Demo source asli +112px screen, headline mengikuti objek (gap referensi ~95px), S02 mengikuti V10 selama 36f (+112→+80px), lalu settle ke posisi asli sampai 78f. Silent hold demo frame 526–559, cover thumbnail lokal 179/global 3394. Native parity/GUI/listening pending. Lima teks baru (tiga tanda tanya, dua headline) + satu coral target; tidak ada raster bake.
 
-**Timing aktif terbaru — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+**Riwayat — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+
+**S03 ACC update:** keycaps (Shortcut03.tsx) frame 84–128, Run frame 129, typing 144–264, OK 349; source timing `scene03-timing.json`. Command Style 13 satu baris mengikuti `runCommand` Props (bukan native text-editable), keycaps/guide posisi dan layer native; frame-based animation source editable. Native GUI Save/reload belum diuji.
+
+**Riwayat — S03 VO lengkap:** 3353f, S03 690f (23s); intro ACC 0–401f tetap, tail WAV 401–657f, hasil hold sampai 690f. S04–08 geser global -116f saja. Cover hero global 3352/lokal 179. Sync provisional; native/listening review pending.
+
+**Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
+
+**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.

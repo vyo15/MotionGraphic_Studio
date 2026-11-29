@@ -86,7 +86,7 @@ test('CLI dry-run: no output, correct composition IDs, validates flags',()=>{
 test('CLI renders full, single, selected, and all with separated MP4/log folders',()=>{
  const x=fixture();try{
   for(const args of [
-   ['DemoVideo'],['DemoVideo','--mode','scene','--scene','2'],
+   ['DemoVideo','--profile','high'],['DemoVideo','--mode','scene','--scene','2'],
    ['DemoVideo','--mode','selected','--scenes','1,3'],
    ['DemoVideo','--mode','all'],
   ]){

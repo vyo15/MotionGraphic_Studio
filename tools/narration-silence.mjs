@@ -1,2 +1,2 @@
-/** Shared semantics for a silent narration beat, not a spoken line. */
-export const isSilentNarration = text => !String(text ?? '').trim() || /^\s*\([^)]*(?:tidak ada vo|tanpa vo|visual hold|silent cover)[^)]*\)\s*$/i.test(String(text));
+/** Shared canonical silence semantics, also used by project-local caption runtime. */
+export {isSilentNarration} from './caption-policy.mjs';

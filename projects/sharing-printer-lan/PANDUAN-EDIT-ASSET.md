@@ -1,6 +1,6 @@
 # Panduan edit Sharing Printer — V10 aktif
 
-**Status aktif:** V10 ACC referensi. 10 segmen, 3383 frame, 112,77 detik. Bagian lama adalah riwayat.
+**Status aktif:** V10 ACC referensi. 10 segmen, 3469 frame, 115,63 detik. Bagian lama adalah riwayat.
 
 1. Ekstrak File Change Only ke root MotionGraphic-Studio; backup bila sharing-printer-lan sudah ada.
 2. npm run sync, npm run dev. Pilih SharingPrinterLan dan segmen S01/S02/S03/S04/S05.
@@ -39,4 +39,10 @@ Pilih SharingPrinterLan-S01-Question untuk 3 teks awal, 3 tanda tanya dan coral;
 ### S02/S03 — highlight ACC
 Di segment S02 pilih layer `S02 — Highlight Printer Sharing` / `S02 — Highlight jaringan yang sama`. Pada S03 pilih `S03 — Highlight komputer utama`, `S03 — Highlight Win R` atau enam target `S03 — Highlight …` pada frame aktif. Outline berada pada koordinat UI, sehingga ikut kamera. Offset layout dan timing reveal ada di Scene03.tsx; computed transforms source-editable. Belum uji edit, Save/reload native.
 
-**Timing aktif terbaru — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+**Riwayat — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+
+**S03 ACC update:** keycaps (Shortcut03.tsx) frame 84–128, Run frame 129, typing 144–264, OK 349; source timing `scene03-timing.json`. Command Style 13 satu baris mengikuti `runCommand` Props (bukan native text-editable), keycaps/guide posisi dan layer native; frame-based animation source editable. Native GUI Save/reload belum diuji.
+
+**Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
+
+**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.

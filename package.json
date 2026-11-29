@@ -45,7 +45,12 @@
     "release:check": "node tools/check-release.mjs",
     "qa:spatial": "node tools/qa-spatial.mjs",
     "vo:align": "node tools/vo-align.mjs",
-    "qa:approval": "node tools/production-scope.mjs"
+    "qa:approval": "node tools/production-scope.mjs",
+    "caption:setup": "node tools/vo-caption.mjs setup",
+    "caption:font": "node tools/vo-caption.mjs font",
+    "vo:transcribe": "node tools/vo-caption.mjs transcribe",
+    "vo:caption": "node tools/vo-caption.mjs",
+    "qa:captions": "node tools/qa-captions.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.538",

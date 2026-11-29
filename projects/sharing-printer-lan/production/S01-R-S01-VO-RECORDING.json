@@ -15,12 +15,12 @@
   "bitDepth": 24,
   "splitSourceSample": 92800,
   "splitSourceSeconds": 1.9333333333333333,
-  "alignment": "Continuous full-track playback, source PCM unchanged. 58f boundary is still a provisional energy/VAD candidate, not verified word-level ASR. Segment clips retain exact contiguous samples. User approved continuous preview; global offset -12f, no change to samples or local playback.",
+  "alignment": "Continuous full-track playback, source PCM unchanged. 58f boundary is still a provisional energy/VAD candidate, not verified word-level ASR. Segment clips retain exact contiguous samples. User approved continuous preview; global offset -12f, no change to samples or local playback. | Opening compact: full start 100f, response local 0, boundary 158f; no audio edits.",
   "scenes": [
     {
       "scene": "S01-Response",
       "asset": "public/audio/voiceover/s01-response-clean.wav",
-      "startFrame": 26,
+      "startFrame": 0,
       "durationInFrames": 58
     },
     {
@@ -34,10 +34,10 @@
   ],
   "fullTrack": {
     "asset": "public/audio/voiceover/s01-response-demo-clean.wav",
-    "startFrame": 212,
+    "startFrame": 100,
     "durationInFrames": 170,
     "actualSamples": 270720,
-    "sceneBoundaryFrame": 270,
+    "sceneBoundaryFrame": 158,
     "addedGapFrames": 0,
     "segmentPlayback": "existing contiguous slices only; full comp disables both scene-local clips"
   },
@@ -45,10 +45,227 @@
     "status": "provisional",
     "method": "20 ms RMS energy; no ASR/listening verification",
     "globalCueFrames": [
-      270,
-      329,
-      377
+      158,
+      217,
+      265
     ],
     "reason": "Low energy at 3.87–3.91s of full recording; last activity near 5.4s; retain short reading hold through 5.5s. No claim of word identity."
+  },
+  "wordCaptionPilot": {
+    "status": "TRANSCRIBED_UNVERIFIED",
+    "evidence": "production/S01-R-S01-ASR.json",
+    "asrSha256": "9a96b441b5dce962e56d782c50bda5f2b6146c123a5b4cfa6989f9e27aeb2e12",
+    "sourceAudioSha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6",
+    "analysisPlaybackSha256": "be0c9f108cd49b7b1cd8c53111b30b200ff8fc6b258813440f1d5944529fe606",
+    "globalAudioStartFrame": 100,
+    "fps": 30,
+    "frameRounding": "round nearest, end exclusive",
+    "sceneBoundaryFrame": 158,
+    "cues": [
+      {
+        "text": "TENANG",
+        "startFrame": 102,
+        "endFrameExclusive": 115
+      },
+      {
+        "text": "TERNYATA",
+        "startFrame": 115,
+        "endFrameExclusive": 135
+      },
+      {
+        "text": "ADA",
+        "startFrame": 135,
+        "endFrameExclusive": 142
+      },
+      {
+        "text": "CARA",
+        "startFrame": 142,
+        "endFrameExclusive": 153
+      },
+      {
+        "text": "SUPAYA",
+        "startFrame": 153,
+        "endFrameExclusive": 170
+      },
+      {
+        "text": "SATU",
+        "startFrame": 170,
+        "endFrameExclusive": 178
+      },
+      {
+        "text": "PRINTER",
+        "startFrame": 178,
+        "endFrameExclusive": 192
+      },
+      {
+        "text": "BISA",
+        "startFrame": 192,
+        "endFrameExclusive": 200
+      },
+      {
+        "text": "DIGUNAKAN",
+        "startFrame": 200,
+        "endFrameExclusive": 218
+      },
+      {
+        "text": "OLEH",
+        "startFrame": 218,
+        "endFrameExclusive": 226
+      },
+      {
+        "text": "BEBERAPA",
+        "startFrame": 226,
+        "endFrameExclusive": 244
+      },
+      {
+        "text": "KOMPUTER",
+        "startFrame": 244,
+        "endFrameExclusive": 266
+      }
+    ],
+    "note": "Partial legacy preview only. Existing raw ASR and relative word timings preserved; global shift -112f. Supaya still crosses scene boundary. Review actual words and timing before ACC.",
+    "expressiveReview": {
+      "status": "REVIEW_CANDIDATE",
+      "method": "Praat autocorrelation F0 (75–500 Hz, 10ms step) + word RMS from original continuous WAV; local acoustic peak, smooth one-peak scale; editorial interpretation, not timing verification; accent strengths normalized within this recording to 1–7% (relative editorial mapping, not acoustic units)",
+      "baselineMedianF0Hz": 112.11,
+      "baselineWordRmsDbfs": -16.46,
+      "baseFontPx": 46,
+      "outerStrokePx": 2.5,
+      "anchor": [
+        520,
+        1505
+      ],
+      "maxScale": 1.07,
+      "box": [
+        150,
+        1475,
+        740,
+        60
+      ],
+      "sourceAudioSha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6",
+      "words": [
+        {
+          "text": "TENANG",
+          "startFrame": 102,
+          "endFrameExclusive": 115,
+          "medianF0Hz": 119.85,
+          "voicedSamples": 38,
+          "rmsDbfs": -14.09,
+          "peakFrame": 108,
+          "scalePeak": 1.061
+        },
+        {
+          "text": "TERNYATA",
+          "startFrame": 115,
+          "endFrameExclusive": 135,
+          "medianF0Hz": 118.67,
+          "voicedSamples": 40,
+          "rmsDbfs": -16.86,
+          "peakFrame": 132,
+          "scalePeak": 1.032
+        },
+        {
+          "text": "ADA",
+          "startFrame": 135,
+          "endFrameExclusive": 142,
+          "medianF0Hz": 105.79,
+          "voicedSamples": 19,
+          "rmsDbfs": -15.95,
+          "peakFrame": 139,
+          "scalePeak": 1.026
+        },
+        {
+          "text": "CARA",
+          "startFrame": 142,
+          "endFrameExclusive": 153,
+          "medianF0Hz": 109.65,
+          "voicedSamples": 26,
+          "rmsDbfs": -16.7,
+          "peakFrame": 150,
+          "scalePeak": 1.023
+        },
+        {
+          "text": "SUPAYA",
+          "startFrame": 153,
+          "endFrameExclusive": 170,
+          "medianF0Hz": 116.4,
+          "voicedSamples": 32,
+          "rmsDbfs": -16.74,
+          "peakFrame": 165,
+          "scalePeak": 1.03
+        },
+        {
+          "text": "SATU",
+          "startFrame": 170,
+          "endFrameExclusive": 178,
+          "medianF0Hz": 117.62,
+          "voicedSamples": 17,
+          "rmsDbfs": -18.74,
+          "peakFrame": 175,
+          "scalePeak": 1.012
+        },
+        {
+          "text": "PRINTER",
+          "startFrame": 178,
+          "endFrameExclusive": 192,
+          "medianF0Hz": 106.02,
+          "voicedSamples": 32,
+          "rmsDbfs": -16.85,
+          "peakFrame": 184,
+          "scalePeak": 1.017
+        },
+        {
+          "text": "BISA",
+          "startFrame": 192,
+          "endFrameExclusive": 200,
+          "medianF0Hz": 131.24,
+          "voicedSamples": 25,
+          "rmsDbfs": -15.03,
+          "peakFrame": 197,
+          "scalePeak": 1.063
+        },
+        {
+          "text": "DIGUNAKAN",
+          "startFrame": 200,
+          "endFrameExclusive": 218,
+          "medianF0Hz": 103.92,
+          "voicedSamples": 39,
+          "rmsDbfs": -16.22,
+          "peakFrame": 210,
+          "scalePeak": 1.021
+        },
+        {
+          "text": "OLEH",
+          "startFrame": 218,
+          "endFrameExclusive": 226,
+          "medianF0Hz": 132.51,
+          "voicedSamples": 24,
+          "rmsDbfs": -14.65,
+          "peakFrame": 220,
+          "scalePeak": 1.07
+        },
+        {
+          "text": "BEBERAPA",
+          "startFrame": 226,
+          "endFrameExclusive": 244,
+          "medianF0Hz": 101.02,
+          "voicedSamples": 50,
+          "rmsDbfs": -15.63,
+          "peakFrame": 229,
+          "scalePeak": 1.023
+        },
+        {
+          "text": "KOMPUTER",
+          "startFrame": 244,
+          "endFrameExclusive": 266,
+          "medianF0Hz": 103.19,
+          "voicedSamples": 34,
+          "rmsDbfs": -17.24,
+          "peakFrame": 251,
+          "scalePeak": 1.01
+        }
+      ],
+      "note": "Candidate B. Original ASR cue windows and raw data unchanged. No migration to word-caption-v1. Stroke is 2.5px before accent scale; maximum effective stroke 2.675px. Listening, render, visual geometry and native Save/reload pending."
+    }
   }
 }

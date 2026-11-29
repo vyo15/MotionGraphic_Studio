@@ -1,8 +1,62 @@
 {
   "schemaVersion": 1,
-  "reference": {"width":1080,"height":1920},
+  "reference": {
+    "width": 1080,
+    "height": 1920
+  },
   "profiles": {
-    "legacy": {"safe":{"top":250,"bottom":350,"left":50,"right":50},"renderTolerance":40},
-    "compact-balanced-v1": {"safe":{"top":280,"bottom":350,"left":120,"right":160},"visualBottom":1360,"guideTop":1470,"guideBottom":1540,"guideGap":80,"grid":8,"guideFontMin":32,"guideFontMax":36,"renderTolerance":0}
+    "legacy": {
+      "safe": {
+        "top": 250,
+        "bottom": 350,
+        "left": 50,
+        "right": 50
+      },
+      "renderTolerance": 40
+    },
+    "compact-balanced-v1": {
+      "safe": {
+        "top": 280,
+        "bottom": 350,
+        "left": 120,
+        "right": 160
+      },
+      "visualBottom": 1360,
+      "guideTop": 1470,
+      "guideBottom": 1540,
+      "guideGap": 80,
+      "grid": 8,
+      "guideFontMin": 32,
+      "guideFontMax": 36,
+      "renderTolerance": 0,
+      "composition": {
+        "highlightTop": 280,
+        "highlightBottom": 480,
+        "objectTop": 520,
+        "objectBottom": 1240,
+        "supportTop": 1264,
+        "supportBottom": 1360,
+        "objectSupportGapMin": 24,
+        "objectSupportGapMax": 40,
+        "contentCaptionGapIdealMin": 100,
+        "contentCaptionGapIdealMax": 120
+      }
+    }
+  },
+  "socialPlacements": {
+    "instagram-organic": {
+      "profile": "compact-balanced-v1",
+      "kind": "internal-conservative"
+    },
+    "instagram-reels-ads": {
+      "kind": "advisory-only",
+      "marginFraction": {
+        "top": 0.14,
+        "bottom": 0.35,
+        "left": 0.06,
+        "right": 0.06
+      },
+      "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/outcome-engagement"
+    }
   }
 }

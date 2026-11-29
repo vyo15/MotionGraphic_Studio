@@ -1,7 +1,7 @@
 # Scope
 
 - Master 2.0.0; sharing-printer-lan / SharingPrinterLan.
-- 1080×1920 / 30fps / 3383 frame, 10 segmen (S01-Question, S01-Response, S01–08).
+- 1080×1920 / 30fps / 3241 frame, 10 segmen (S01-Question, S01-Response, S01–08).
 - S06–08 terdaftar. Rekaman/sinkronisasi dan final QA masih menunggu.
 - Pertahankan VO dan referensi preview ACC. Windows 10, trusted private network. IP contoh; tidak perlu mengganti IP bila sudah satu LAN.
 - Semua bentuk asli direkonstruksi vector JSX; kesamaan dengan MP4 referensi dan UI Windows asli belum teruji native. Tidak ada perubahan engine.
@@ -14,4 +14,10 @@
 ## V10 — ACC referensi 2026-11-28
 Opening 560f: Question 198f, Response 84f, Demo 278f; full 3395f (113,17s), 10 segmen. +78f untuk seluruh segmen/cue/guide setelah question; local timing, VO dan WAV tetap. Demo source asli +112px screen, headline mengikuti objek (gap referensi ~95px), S02 mengikuti V10 selama 36f (+112→+80px), lalu settle ke posisi asli sampai 78f. Silent hold demo frame 526–559, cover thumbnail lokal 179/global 3394. Native parity/GUI/listening pending. Lima teks baru (tiga tanda tanya, dua headline) + satu coral target; tidak ada raster bake.
 
-**Timing aktif terbaru — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+**Riwayat — Continuous VO ACC:** 3383f (112,77s); question 186f (6,2s), response 84f, demo 278f; opening 548f. Full VO kontinu mulai 212f, batas demo 270f, akhir sequence 382f; cover hero terakhir 3382f (lokal 179). Catatan angka lama adalah riwayat. Hold akhir Wi-Fi dipangkas 12f, tanpa mengubah waveform, reveal/resolve, scene lain atau local cue. Native/listening final belum diuji.
+
+**Riwayat S03 full VO:** 3353f; scene S03 local 690f, S04+ global -116f; cover hero 3352f. Intro/ACC luar scope tidak berubah.
+
+**Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
+
+**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.

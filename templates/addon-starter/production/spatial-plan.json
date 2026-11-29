@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "narrationHash": "eaf9aa16f30fc4c6eb20128a76fc358f493add0578f0daed4442962989255608",
+  "narrationHash": "c733771f27fb7bd214d93eda3b33910400f0f4595952bdd824023083a5e9f1ad",
   "safeRect": {
     "x": 120,
     "y": 280,
@@ -38,55 +38,10 @@
       "role": "headline",
       "nativeName": "S01 — Judul",
       "visibility": "visible",
-      "hiddenFrames": [
-        0
-      ],
       "native": true,
-      "fadeRanges": [
-        {
-          "start": 0,
-          "end": 12
-        }
-      ],
       "source": "src/scenes/Scene01.tsx",
       "fontFamily": "MG Poppins",
       "fontWeight": 800
-    },
-    {
-      "id": "S01 — Subtitle 01",
-      "space": "screen",
-      "protected": true,
-      "start": 0,
-      "end": 90,
-      "keys": [
-        {
-          "frame": 0,
-          "value": {
-            "x": 120.0,
-            "y": 1483.4,
-            "w": 800.0,
-            "h": 43.2
-          }
-        },
-        {
-          "frame": 89,
-          "value": {
-            "x": 120.0,
-            "y": 1483.4,
-            "w": 800.0,
-            "h": 43.2
-          }
-        }
-      ],
-      "role": "vo-guide",
-      "nativeName": "S01 — Subtitle 01",
-      "visibility": "visible",
-      "native": true,
-      "maxLines": 1,
-      "minFontSize": 32,
-      "source": "src/scenes/Scene01.tsx",
-      "fontFamily": "MG Inter",
-      "fontWeight": 500
     },
     {
       "id": "S02 — Tombol Win",
@@ -589,55 +544,10 @@
       "role": "headline",
       "nativeName": "S03 — Judul",
       "visibility": "visible",
-      "hiddenFrames": [
-        360
-      ],
       "native": true,
-      "fadeRanges": [
-        {
-          "start": 360,
-          "end": 370
-        }
-      ],
       "source": "src/scenes/Scene03.tsx",
       "fontFamily": "MG Poppins",
       "fontWeight": 700
-    },
-    {
-      "id": "S03 — Subtitle 01",
-      "space": "screen",
-      "protected": true,
-      "start": 360,
-      "end": 450,
-      "keys": [
-        {
-          "frame": 360,
-          "value": {
-            "x": 120.0,
-            "y": 1483.4,
-            "w": 800.0,
-            "h": 43.2
-          }
-        },
-        {
-          "frame": 449,
-          "value": {
-            "x": 120.0,
-            "y": 1483.4,
-            "w": 800.0,
-            "h": 43.2
-          }
-        }
-      ],
-      "role": "vo-guide",
-      "nativeName": "S03 — Subtitle 01",
-      "visibility": "visible",
-      "native": true,
-      "maxLines": 1,
-      "minFontSize": 32,
-      "source": "src/scenes/Scene03.tsx",
-      "fontFamily": "MG Inter",
-      "fontWeight": 500
     },
     {
       "id": "S04 — Judul",
@@ -940,7 +850,8 @@
   "subtitlePolicy": {
     "preview": "required",
     "high": "none",
-    "capcut": "none"
+    "capcut": "none",
+    "social": "none"
   },
   "objectAnchors": [
     {

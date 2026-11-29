@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL,fileURLToPath} from 'node:url';
+import {inspectWav} from './sfx-local.mjs';
+import {functions,intensities} from './sfx-audition-policy.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
@@ -39,6 +41,9 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
   }
   if(!['planned','ready','omit'].includes(c.status))fail(prefix+': status cue planned/ready/omit');
   if(c.gainDb!==undefined&&(!Number.isFinite(c.gainDb)||c.gainDb< -80||c.gainDb>12))fail(prefix+': gainDb di luar rentang -80..12');
+  if(c.auditionIntent!==undefined){const r=c.auditionIntent;
+   if(!r||!Object.hasOwn(functions,r.role)||!['recorded','synthetic','either'].includes(r.character)||!Array.isArray(r.tags)||!functions[r.role]?.every(t=>r.tags.includes(t))||r.intensity!==undefined&&!intensities.includes(r.intensity)||r.maxDurationFrames!==undefined&&(!Number.isInteger(r.maxDurationFrames)||r.maxDurationFrames<=0))fail(prefix+': auditionIntent invalid');
+  }
   if(c.status==='omit'){if(enforce&&(typeof c.reason!=='string'||!c.reason.trim()))fail(prefix+': omit perlu reason');continue;}
   if(c.status==='planned') {warn(prefix+': SFX masih rencana, belum siap render');continue;}
   const rel=c.file;
@@ -61,6 +66,14 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
   if(!src||typeof src!=='object'||!['own','openverse','real-recording','earshot','licensed-other'].includes(src.kind)){
    fail(prefix+': source.kind wajib dan harus known');continue;
   }
+  if(c.auditionIntent!==undefined&&!c.typing){
+   try{const b=fs.readFileSync(full),a=inspectWav(b),expected=Math.max(1,Math.ceil(a.duration*manifest.fps));
+    if(!Number.isFinite(manifest.fps)||c.endFrame-c.startFrame+1!==expected)fail(prefix+': audition WAV duration mismatch (tail must fit)');
+    if(c.auditionIntent?.maxDurationFrames&&expected>c.auditionIntent.maxDurationFrames)fail(prefix+': WAV exceeds action budget');
+    if(!/^[a-f0-9]{64}$/.test(c.assetSha256??'')||createHash('sha256').update(b).digest('hex')!==c.assetSha256)fail(prefix+': audition asset SHA mismatch');
+    if(typeof c.assetId!=='string'||!c.assetId.trim()||!['cc0','cc0-1.0','public-domain'].includes(String(src.license??'').toLowerCase())||['own','earshot'].includes(src.kind))fail(prefix+': audition asset provenance invalid');
+   }catch(e){fail(prefix+': audition PCM invalid: '+e.message);}
+  }
   // An explicitly unverified license must not pass as own/ready.
   if(/unverified|not cleared|internal review only|unknown|belum terverifikasi/i.test(String(src.license??'')))fail(prefix+': lisensi belum terverifikasi; omit sampai sumber legal tersedia');
   if(c.mouseAction!==undefined){
@@ -75,6 +88,8 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
   if(license.includes('by')&&license!=='cc0'&&(!src.attribution||typeof src.attribution!=='string'))fail(prefix+': atribusi lisensi BY harus dicatat');
   if(src.kind==='openverse'&&(!src.licenseUrl||typeof src.licenseUrl!=='string'))fail(prefix+': Openverse harus mencatat licenseUrl');
  }
+ const reviewed=doc.cues.filter(c=>c?.status==='ready'&&c.auditionIntent&&!c.typing);
+ for(const [i,a] of reviewed.entries())for(const b of reviewed.slice(i+1))if(a.startFrame<=b.endFrame&&b.startFrame<=a.endFrame)notes.push('AUDITION OVERLAP '+a.id+' + '+b.id+' — verify mix/headroom');
  if(enforce)checkTrack(dir,manifest,doc,fail);
  if((strict||enforce)&&warnings.length)issues.push(...warnings.map(w=>'STRICT: '+w));
  return {ok:issues.length===0,issues,warnings,notes,cueCount:doc.cues.length};

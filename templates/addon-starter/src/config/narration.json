@@ -6,31 +6,48 @@
       "scene": "S01 Hook",
       "startFrame": 0,
       "endFrame": 90,
-      "text": "Mau buka Run tanpa mencari menu?"
+      "text": "Mau buka Run tanpa mencari menu?",
+      "visualMode": "typography",
+      "captionPolicy": "omit",
+      "captionReason": "Typography menyampaikan seluruh narasi",
+      "captionTarget": "S01 — Judul"
     },
     {
       "scene": "S02 Demonstrasi",
       "startFrame": 90,
       "endFrame": 180,
-      "text": "Tekan tombol Windows dan R bersamaan."
+      "text": "Tekan tombol Windows dan R bersamaan.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "UI memperagakan aksi dan hasil"
     },
     {
       "scene": "S02 Demonstrasi",
       "startFrame": 180,
       "endFrame": 360,
-      "text": "Jendela Run langsung terbuka."
+      "text": "Jendela Run langsung terbuka.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "UI memperagakan aksi dan hasil"
     },
     {
       "scene": "S03 CTA",
       "startFrame": 360,
       "endFrame": 450,
-      "text": "Coba tulis di komentar."
+      "text": "Coba tulis di komentar.",
+      "visualMode": "typography",
+      "captionPolicy": "omit",
+      "captionReason": "Typography menyampaikan seluruh narasi",
+      "captionTarget": "S03 — Judul"
     },
     {
       "scene": "S04 Cover",
       "startFrame": 450,
       "endFrame": 600,
-      "text": ""
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Cover silent"
     }
   ]
 }

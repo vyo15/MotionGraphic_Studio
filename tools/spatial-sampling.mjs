@@ -1,5 +1,5 @@
 /** Global frame indices, end-exclusive ranges. Dense event/animated windows remain sampling, not full proof. */
-export function selectSpatialFrames(m,n,motion,plan,{full=false,start=0,end=m.durationInFrames,step=m.fps,sound}={}){
+export function selectSpatialFrames(m,n,motion,plan,{full=false,start=0,end=m.durationInFrames,step=m.fps,sound,captionWords=[]}={}){
  if(![start,end,step].every(Number.isInteger)||start<0||end>m.durationInFrames||end<=start||step<1)throw Error('Invalid capture range');
  if(full)return Array.from({length:end-start},(_,i)=>start+i);
  const f=new Set([start,end-1]);const add=(v,radius=1)=>{if(!Number.isInteger(v))return;for(let x=v-radius;x<=v+radius;x++)if(x>=start&&x<end)f.add(x);};
@@ -14,6 +14,7 @@ export function selectSpatialFrames(m,n,motion,plan,{full=false,start=0,end=m.du
  for(const e of plan.allowedOverlaps??[])if(e.startFrame!==undefined)dense(e.startFrame,e.endFrame-1,3);
  // Optional declared risk windows for transition, typing, spring or opacity events not represented by linear keys.
  for(const r of plan.riskWindows??[])dense(r.start,r.end-1,r.step??2);
+ for(const c of captionWords){add(Math.round(c.startMs*m.fps/1000),1);add(Math.round(c.endMs*m.fps/1000),1);}
  for(const c of sound?.cues??[])if(c.status!=='omit')add(c.impactFrame,2);
  return [...f].sort((a,b)=>a-b);
 }

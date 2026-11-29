@@ -2,7 +2,7 @@
   "contractVersion": "1.0.0",
   "id": "ContohVideoReels",
   "slug": "contoh-video-reels",
-  "title": "Contoh draft — Win + R",
+  "title": "Contoh draft \u2014 Win + R",
   "entry": "src/Video.tsx",
   "exportName": "Video",
   "width": 1080,
@@ -13,7 +13,10 @@
     "showSubtitles": true,
     "showSfx": true,
     "sfxGain": 1,
-    "showSafeZone": false
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "voiceoverGain": 1
   },
   "editableContract": "studio-direct-v4",
   "productionStage": "draft",
@@ -45,5 +48,6 @@
       "durationInFrames": 150
     }
   ],
-  "designContract": "compact-balanced-v1"
+  "designContract": "compact-balanced-v1",
+  "captionContract": "word-caption-v1"
 }

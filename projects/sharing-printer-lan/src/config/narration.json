@@ -5,205 +5,211 @@
     {
       "scene": "S01-Question",
       "startFrame": 0,
-      "endFrame": 186,
+      "endFrame": 100,
       "text": "Printer kamu belum punya fitur Wi-Fi?"
     },
     {
       "scene": "S01-Response",
-      "startFrame": 186,
-      "endFrame": 270,
+      "startFrame": 100,
+      "endFrame": 158,
       "text": "Tenang, ternyata ada cara"
     },
     {
       "scene": "S01",
-      "startFrame": 270,
-      "endFrame": 329,
+      "startFrame": 158,
+      "endFrame": 217,
       "text": "supaya satu printer bisa digunakan"
     },
     {
       "scene": "S01",
-      "startFrame": 329,
-      "endFrame": 377,
+      "startFrame": 217,
+      "endFrame": 265,
       "text": "oleh beberapa komputer."
     },
     {
       "scene": "S01",
-      "startFrame": 377,
-      "endFrame": 548,
+      "startFrame": 265,
+      "endFrame": 308,
       "text": ""
     },
     {
       "scene": "S02",
-      "startFrame": 548,
-      "endFrame": 626,
+      "startFrame": 308,
+      "endFrame": 371,
       "text": "Caranya, kita cukup manfaatin"
     },
     {
       "scene": "S02",
-      "startFrame": 626,
-      "endFrame": 716,
+      "startFrame": 371,
+      "endFrame": 459,
       "text": "fitur Printer Sharing yang udah ada di Windows."
     },
     {
       "scene": "S02",
-      "startFrame": 716,
-      "endFrame": 782,
+      "startFrame": 459,
+      "endFrame": 542,
       "text": "Pertama, pastikan kedua komputer ini"
     },
     {
       "scene": "S02",
-      "startFrame": 782,
-      "endFrame": 878,
+      "startFrame": 542,
+      "endFrame": 638,
       "text": "udah terhubung ke jaringan yang sama."
     },
     {
       "scene": "S03",
-      "startFrame": 878,
-      "endFrame": 980,
-      "text": "Selanjutnya, di komputer yang terhubung langsung ke printer,"
+      "startFrame": 638,
+      "endFrame": 732,
+      "text": "Selanjutnya, di komputer yang terhubung ke printer,"
     },
     {
       "scene": "S03",
-      "startFrame": 980,
-      "endFrame": 1060,
-      "text": "buka Control Panel,"
+      "startFrame": 732,
+      "endFrame": 781,
+      "text": "tekan Windows plus R,"
     },
     {
       "scene": "S03",
-      "startFrame": 1060,
-      "endFrame": 1193,
-      "text": "lalu masuk ke Network and Sharing Center."
+      "startFrame": 781,
+      "endFrame": 828,
+      "text": "lalu masukkan perintah ini."
     },
     {
       "scene": "S03",
-      "startFrame": 1193,
-      "endFrame": 1280,
+      "startFrame": 828,
+      "endFrame": 1039,
+      "text": ""
+    },
+    {
+      "scene": "S03",
+      "startFrame": 1039,
+      "endFrame": 1107,
       "text": "Pilih Change advanced sharing settings,"
     },
     {
       "scene": "S03",
-      "startFrame": 1280,
-      "endFrame": 1396,
+      "startFrame": 1107,
+      "endFrame": 1180,
       "text": "kemudian aktifkan Network Discovery"
     },
     {
       "scene": "S03",
-      "startFrame": 1396,
-      "endFrame": 1496,
+      "startFrame": 1180,
+      "endFrame": 1239,
       "text": "dan File and Printer Sharing."
     },
     {
       "scene": "S03",
-      "startFrame": 1496,
-      "endFrame": 1598,
+      "startFrame": 1239,
+      "endFrame": 1328,
       "text": "Kalau udah, klik Save changes."
     },
     {
       "scene": "S04",
-      "startFrame": 1598,
-      "endFrame": 1748,
+      "startFrame": 1328,
+      "endFrame": 1478,
       "text": "Setelah itu, masuk ke pengaturan printer,"
     },
     {
       "scene": "S04",
-      "startFrame": 1748,
-      "endFrame": 1838,
+      "startFrame": 1478,
+      "endFrame": 1568,
       "text": "pilih printer yang mau kita sharing, lalu buka Printer Properties."
     },
     {
       "scene": "S04",
-      "startFrame": 1838,
-      "endFrame": 1928,
+      "startFrame": 1568,
+      "endFrame": 1658,
       "text": "Masuk ke tab Sharing,"
     },
     {
       "scene": "S04",
-      "startFrame": 1928,
-      "endFrame": 2048,
+      "startFrame": 1658,
+      "endFrame": 1778,
       "text": "centang Share this printer,"
     },
     {
       "scene": "S04",
-      "startFrame": 2048,
-      "endFrame": 2138,
+      "startFrame": 1778,
+      "endFrame": 1868,
       "text": "lalu klik OK."
     },
     {
       "scene": "S05",
-      "startFrame": 2138,
-      "endFrame": 2222,
+      "startFrame": 1868,
+      "endFrame": 1952,
       "text": "Sekarang, kita pindah ke komputer kedua."
     },
     {
       "scene": "S05",
-      "startFrame": 2222,
-      "endFrame": 2270,
+      "startFrame": 1952,
+      "endFrame": 2000,
       "text": "Tekan Windows plus R,"
     },
     {
       "scene": "S05",
-      "startFrame": 2270,
-      "endFrame": 2378,
+      "startFrame": 2000,
+      "endFrame": 2108,
       "text": "lalu masukkan alamat IP komputer pertama."
     },
     {
       "scene": "S05",
-      "startFrame": 2378,
-      "endFrame": 2426,
+      "startFrame": 2108,
+      "endFrame": 2156,
       "text": "Kalau printernya udah muncul,"
     },
     {
       "scene": "S05",
-      "startFrame": 2426,
-      "endFrame": 2588,
+      "startFrame": 2156,
+      "endFrame": 2318,
       "text": "tinggal klik kanan dan pilih Connect."
     },
     {
       "scene": "S06",
-      "startFrame": 2588,
-      "endFrame": 2708,
+      "startFrame": 2318,
+      "endFrame": 2438,
       "text": "Nah, sekarang kita udah bisa nge-print"
     },
     {
       "scene": "S06",
-      "startFrame": 2708,
-      "endFrame": 2858,
+      "startFrame": 2438,
+      "endFrame": 2588,
       "text": "dari kedua komputer tanpa perlu Wi-Fi."
     },
     {
       "scene": "S06",
-      "startFrame": 2858,
-      "endFrame": 2933,
+      "startFrame": 2588,
+      "endFrame": 2663,
       "text": "Tapi pastikan komputer yang terhubung langsung ke printer"
     },
     {
       "scene": "S06",
-      "startFrame": 2933,
-      "endFrame": 2978,
+      "startFrame": 2663,
+      "endFrame": 2708,
       "text": "tetap menyala, ya."
     },
     {
       "scene": "S07",
-      "startFrame": 2978,
-      "endFrame": 3040,
+      "startFrame": 2708,
+      "endFrame": 2770,
       "text": "Kalau kamu punya pengalaman"
     },
     {
       "scene": "S07",
-      "startFrame": 3040,
-      "endFrame": 3097,
+      "startFrame": 2770,
+      "endFrame": 2827,
       "text": "soal sharing printer,"
     },
     {
       "scene": "S07",
-      "startFrame": 3097,
-      "endFrame": 3203,
+      "startFrame": 2827,
+      "endFrame": 2933,
       "text": "coba tulis di kolom komentar."
     },
     {
       "scene": "S08",
-      "startFrame": 3203,
-      "endFrame": 3383,
+      "startFrame": 2933,
+      "endFrame": 3113,
       "text": ""
     }
   ]

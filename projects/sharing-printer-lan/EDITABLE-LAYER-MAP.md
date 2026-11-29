@@ -17,49 +17,6 @@ Native candidates (AST only; GUI belum diuji). S04 Devices and Printers digunaka
 - S03 — Jendela Control Panel — › — `src/components/WindowsNetworkUI.tsx`
 - S03 — Jendela Control Panel — ↑ — `src/components/WindowsNetworkUI.tsx`
 - S03 — Jendela Control Panel — Search Control Panel — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Adjust your computer’s settings — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — View by: — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Category  ▾ — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — System and Security — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Review your computer’s status — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Save backup copies of your files — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Find and fix problems — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Network and Internet — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — View network status and tasks — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Hardware and Sound — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — View devices and printers — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Add a device — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Programs — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Uninstall a program — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — User Accounts — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Change account type — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Appearance and Personalization — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Clock and Region — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Change date, time, or number formats — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ease of Access — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Let Windows suggest settings — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Optimize visual display — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Navigasi — Control Panel — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Navigasi — Control Panel 02 — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Control Panel Home — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — System and Security — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Network and Internet — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Hardware and Sound — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Programs — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — User Accounts — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Appearance and Personalization — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Clock and Region — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Ease of Access — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Network and Sharing Center — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — View network status and tasks — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Connect to a network — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — View network computers and devices — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Internet Options — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Change your homepage — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Manage browser add-ons — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Delete browsing history and cookies — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Navigasi — Network and Internet — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Navigasi — Control Panel  ›  Network and Internet — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Control Panel Home — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Change adapter settings — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Change advanced sharing — `src/components/WindowsNetworkUI.tsx`
@@ -334,17 +291,6 @@ Native candidates (AST only; GUI belum diuji). S04 Devices and Printers digunaka
 - S03 — Jendela Control Panel — Kontrol bulat — `src/components/WindowsNetworkUI.tsx`
 - S03 — Jendela Control Panel — Garis 05 — `src/components/WindowsNetworkUI.tsx`
 - S03 — Jendela Control Panel — Garis 06 — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon shield — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon network — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon printer — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon programs — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon users — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon appearance — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon clock — `src/components/WindowsNetworkUI.tsx`
-- S03 — Control Panel — Ikon access — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Garis — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Ikon network — `src/components/WindowsNetworkUI.tsx`
-- S03 — Network and Internet — Ikon internet — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Garis — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Garis 02 — `src/components/WindowsNetworkUI.tsx`
 - S03 — Network and Sharing Center — Ikon network — `src/components/WindowsNetworkUI.tsx`
@@ -600,12 +546,14 @@ Opening 560f: Question 198f, Response 84f, Demo 278f; full 3395f (113,17s), 10 s
 - S02 — Highlight Printer Sharing — `src/scenes/Scene02.tsx`
 - S02 — Highlight jaringan yang sama — `src/scenes/Scene02.tsx`
 - S03 — Highlight komputer utama — `src/scenes/Scene03.tsx`
-- S03 — Highlight Win R — `src/scenes/Scene03.tsx`
-- S03 — Highlight Network and Internet — `src/scenes/Scene03.tsx`
-- S03 — Highlight Network and Sharing Center — `src/scenes/Scene03.tsx`
 - S03 — Highlight Change advanced sharing settings — `src/scenes/Scene03.tsx`
 - S03 — Highlight Network Discovery — `src/scenes/Scene03.tsx`
 - S03 — Highlight File and Printer Sharing — `src/scenes/Scene03.tsx`
 - S03 — Highlight Save changes — `src/scenes/Scene03.tsx`
 
 Native candidate AST; posisi kamera computed, uji Save/reload belum dilakukan.
+
+## S03 direct command — 8 layer baru
+`Shortcut03.tsx`: Windows key base, face, icon; R key base, face, label; Shortcut plus. `Scene03.tsx`: Command guide Style 13 (native visual transform; teks dari runCommand Props). Replaced Win R heading and two obsolete UI outline targets. All timing/animation source editable; native Save/reload pending.
+
+> S03 obsolete page 0/1 (Control Panel Category & Network and Internet) removed from active source/blueprint, because direct navigation now bypasses those pages. Original source remains in base ZIP.

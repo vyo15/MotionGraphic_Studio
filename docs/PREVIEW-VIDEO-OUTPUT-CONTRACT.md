@@ -9,7 +9,10 @@
 5. Lakukan cek file ada, probe durasi, FPS, resolusi, frame tidak kosong, teks tidak terpotong, transisi dan sound (jika relevan), serta uji playback jika tersedia. Bedakan dari cek source tanpa render.
 6. Preview tidak otomatis memberi ACC. Setelah pengguna menyatakan ACC, perbarui state project dan board VO/ACC melalui file change only.
 
-Audio preview mengikuti `docs/SOUND-DIRECTION-RULES.md` dan `docs/SFX-LOCAL-FIRST.md`. Tidak ada routing audio tambahan di file ini.
+Audio preview mengikuti `docs/SOUND-DIRECTION-RULES.md` dan `docs/SFX-LOCAL-FIRST.md`. Jika sound ditinjau, sertakan Interactive Sound Review HTML dari render scene SFX OFF yang sama, bukan pengganti MP4; ikuti Sound Direction v2.3.
 
 ## Animation preservation pada revisi
 Ikuti ANIMATION PRESERVATION LOCK di AGENTS.md. MP4/GIF preview harus mempertahankan gerak asli di luar scope, bukan mengganti bagian bergerak dengan screenshot/fade dari gambar. Compositing frame video asli hanya boleh untuk prototype terbatas yang jujur; source final tetap editable. Bila native render gagal, laporkan; jangan klaim hasil identik tanpa pembandingan.
+
+### Sound Review delivery
+Untuk preview scene yang memiliki SFX untuk ditinjau, sertakan MP4 aktual + HTML **per scene** (bukan library global). Format referensi ACC: portrait motion di kiri, kontrol cue di kanan, Play motion + SFX, A/B, gain, Silent, ACC dan JSON. Gunakan generator existing melalui render menu `--mode scene --profile preview --sound-review` (lihat Sound Direction untuk kontrak dan fallback). Jika tidak ada cue untuk ditinjau, HTML tidak perlu. Jangan mengirim preview yang tidak dapat dimainkan sebagai hasil teruji.

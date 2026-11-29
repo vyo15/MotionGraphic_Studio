@@ -16,7 +16,7 @@ Backup Master sebelum memasang patch. Untuk pekerjaan harian cukup `npm run dev`
 
 Setelah source stabil, `../MotionGraphic-Studio-Backups/Master/CHATGPT-LATEST.zip` diperbarui otomatis (Master + project, tanpa backup historis). Gunakan setelah pesan **ZIP terbaru siap**. File sebelumnya dipertahankan jika gate/ekspor gagal. Upload ke ChatGPT tetap manual. Lokasi export override mengikuti konfigurasi Master. Detail: [Panduan Operasional](docs/OPERASIONAL-STUDIO.md).
 
-Render dari Studio atau menu. Untuk pekerjaan khusus (render CapCut HQ, arsip/pulihkan, ZIP historis, maintenance) gunakan `npm run menu`. CLI diagnostik tetap tersedia di package.json, bukan daftar perintah yang harus dihafal. Regression test dijalankan saat dev; render MP4, Save/reload dan listening QA tidak diklaim oleh startup.
+Render dari Studio atau menu. Untuk pekerjaan khusus (render Final Social HQ, arsip/pulihkan, ZIP historis, maintenance) gunakan `npm run menu`. CLI diagnostik tetap tersedia di package.json, bukan daftar perintah yang harus dihafal. Regression test dijalankan saat dev; render MP4, Save/reload dan listening QA tidak diklaim oleh startup.
 
 ## Struktur Master folder-first
 
@@ -37,11 +37,11 @@ MotionGraphic-Studio/
 └── package.json
 ```
 
-**Render CapCut HQ:** dari `npm run menu` pilih Render MP4 → video → mode → `1. CapCut HQ` (Enter default). Bahan memakai H.264 CRF 16, PNG frames, BT.709, AAC 48 kHz; audio SFX dipertahankan, VO dan panduan subtitle diatur melalui Props sementara bila tersedia. Import MP4 ke CapCut tetap manual. [Panduan kualitas render dan finishing](docs/RENDER-HQ-CAPCUT.md).
+**Render final:** gunakan `npm run menu` → Render MP4 → full video → Final Social HQ (default). Final gate wajib; scene default preview, High hanya diagnostik. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md).
 
 ## Audio, editability, dan batas yang benar
 
-**Sound Direction v2.2:** semua video baru menggunakan [`docs/SOUND-DIRECTION-RULES.md`](docs/SOUND-DIRECTION-RULES.md) untuk sound planning, efek relevan per aksi/transisi, kontinuitas antar-scene, voice-first mixing, SFX berlisensi, dan QA mendengar. Template baru memuat `templates/addon-starter/production/SOUND-PLAN.md`; ini tidak mengganti sound pada video ACC.
+**Sound Direction v2.3:** semua video baru menggunakan [`docs/SOUND-DIRECTION-RULES.md`](docs/SOUND-DIRECTION-RULES.md) untuk sound planning, efek relevan per aksi/transisi, kontinuitas antar-scene, voice-first mixing, SFX berlisensi, dan QA mendengar. Template baru memuat `templates/addon-starter/production/SOUND-PLAN.md`; ini tidak mengganti sound pada video ACC. Menu 21 menyediakan Sound Audition Library dan Interactive Sound Review (MP4 normal + SFX-OFF + HTML offline); hasil pilihan JSON kembali ke ChatGPT untuk FILE CHANGE ONLY.
 
 Audio sumber dipertahankan di masing-masing `projects/<slug>/public/`. Untuk mengatur voice-over dan musik, lihat [Panduan Operasional](docs/OPERASIONAL-STUDIO.md). Aturan produksi ada di [PRODUCTION-RULES.md](PRODUCTION-RULES.md).
 
@@ -63,3 +63,7 @@ Catatan batas uji: UI Remotion di Windows, drag/edit manual, dan render MP4 aktu
 
 ### QA otomatis
 Workflow harian: `npm run dev` (sync, gate statis, backup, regression test, Studio dan event sampling otomatis untuk project terinstrumentasi). Untuk full preview / full final / declared spatial, tutup Studio lalu `npm run menu` → 17 → pilih video dan mode. Lihat `docs/PRODUCTION-TOOLKIT.md` untuk batas bukti, hasil dan diagnosis.
+
+## Final Caption — word-caption-v1
+
+Final Caption/Local ASR optional: [workflow](docs/WORKFLOW-FINAL-CAPTION.md). Menu22, native caption + social; menu21 Sound Review. Setup cache lokal; project lama legacy.

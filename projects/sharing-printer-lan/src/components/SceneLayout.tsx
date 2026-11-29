@@ -10,6 +10,7 @@ import {Scene06} from '../scenes/Scene06';
 import {Scene07} from '../scenes/Scene07';
 import {Scene08} from '../scenes/Scene08';
 import {Captions01} from './Captions01';
+import {WordCaptionPilot01} from './WordCaptionPilot01';
 import {Captions02} from './Captions02';
 import {Captions03} from './Captions03';
 import {Captions04} from './Captions04';
@@ -23,9 +24,12 @@ const guides=[null,null,Captions01,Captions02,Captions03,Captions04,Captions05,C
 export const SceneLayout:React.FC<VideoProps & {sceneIndex:number}>=({sceneIndex,...p})=>{
  const Scene=scenes[sceneIndex],Guide=guides[sceneIndex];
  if(!Scene)return null;
- if(sceneIndex<2)return <Scene {...p}/>;
+ if(sceneIndex===0)return <Scene {...p}/>;
+ const pilot=p.showWordCaptionPilot===true&&(sceneIndex===1||sceneIndex===2);
+
  // One outer design transform. Nested Freeze carries unscaled original scenes, avoiding double scaling.
  // UI/cursor share the same transform; guide stays in screen space outside camera/fades.
  const k=0.8;
- return <AbsoluteFill><div style={{position:'absolute',left:0,top:0,width:1080,height:1920,transformOrigin:'540px 785px',transform:`translateX(-20px) scale(${k})`}}><Scene {...p} showSubtitles={false}/></div>{Guide&&<Guide showSubtitles={p.showSubtitles}/>}</AbsoluteFill>;
+ return <AbsoluteFill>{sceneIndex<2?<Scene {...p}/>:<div style={{position:'absolute',left:0,top:0,width:1080,height:1920,transformOrigin:'540px 785px',transform:`translateX(-20px) scale(${k})`}}><Scene {...p} showSubtitles={false}/></div>}{Guide&&!pilot&&<Guide showSubtitles={p.showSubtitles}/>}
+ {pilot&&<WordCaptionPilot01 sceneIndex={sceneIndex} enabled={p.showSubtitles}/>}</AbsoluteFill>;
 };

@@ -21,17 +21,20 @@ const args=['studio','src/index.ts','--port','3000'];
 if(process.env.MOTION_STUDIO_LAUNCHER==='1')args.push('--no-open');
 console.log('[REMOTION STUDIO] Satu editor: http://127.0.0.1:3000');
 console.log('[REMOTION STUDIO] Tidak menjalankan Hub, Visual Editor, atau Easy Editor.');
-let watcher=null,handoff=null,spatial=null;
-function closeWatchers(){spatial?.close();handoff?.close();watcher?.close()}
+let watcher=null,handoff=null,spatial=null,asr=null;
+function closeWatchers(){asr?.close();spatial?.close();handoff?.close();watcher?.close()}
 if(!prod){
  const {startAutoSync}=await import('./auto-sync-watch.mjs');
  const {startAutoChatgptExport}=await import('./auto-chatgpt-export.mjs');
  const {startAutoSpatial}=await import('./auto-spatial.mjs');
+ const {startAutoVoAsr}=await import('./auto-vo-asr.mjs');
  watcher=startAutoSync({root});
  console.log('[AUTO SYNC] Aktif: source projects/; FILE CHANGE ONLY dipasang sebelum membuka Studio.');
- handoff=process.env.MOTION_STUDIO_AUTO_CHATGPT==='0'?null:startAutoChatgptExport({root,isIdle:()=>watcher.isIdle()});
+ asr=startAutoVoAsr({root,isIdle:()=>watcher.isIdle()});
+ console.log('[AUTO VO ASR] Aktif: projects/<slug>/production/vo-inbox/; kandidat review saja.');
+ handoff=process.env.MOTION_STUDIO_AUTO_CHATGPT==='0'?null:startAutoChatgptExport({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});
  console.log(handoff?'[CHATGPT] ZIP otomatis setelah source stabil; tidak perlu command zip.':'[CHATGPT] ZIP otomatis nonaktif.');
- spatial=process.env.MOTION_STUDIO_AUTO_SPATIAL==='0'?null:startAutoSpatial({root,isIdle:()=>watcher.isIdle()});
+ spatial=process.env.MOTION_STUDIO_AUTO_SPATIAL==='0'?null:startAutoSpatial({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});
  console.log(spatial?'[AUTO SPATIAL] Sampling otomatis setelah source stabil; full/final melalui menu.':'[AUTO SPATIAL] Nonaktif.');
 }
 const child=spawn(process.execPath,[cli,...args],{cwd:root,stdio:'inherit',windowsHide:false});

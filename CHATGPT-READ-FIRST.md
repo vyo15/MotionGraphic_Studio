@@ -18,10 +18,14 @@ Baca `CHATGPT-HISTORY.md` sekali di awal pekerjaan untuk mengetahui pelajaran da
 | `docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md` | permintaan preview bergerak |
 | `docs/SCENE-VO-ACC-WORKFLOW.md`, `docs/WORKFLOW-VO-UNIVERSAL.md` | review, ACC, guide dan sync VO |
 | `docs/ARTIFACT-HYGIENE.md`, `docs/MAINTENANCE-AND-RECOVERY.md` | cleanup/recovery |
-| `docs/RENDER-HQ-CAPCUT.md` | hanya jika finishing CapCut diminta |
+| `docs/OPERASIONAL-STUDIO.md` | render Final Social HQ, review, penggunaan harian |
 
 ## ChatGPT prompt-first
 ChatGPT menjadi pengarah kreatif dan pembuat/revisi source lewat prompt; Remotion Studio untuk preview, edit dan render. Tidak perlu instalasi agent lokal atau skill pack. Gunakan enam dokumen inti dan modul di atas; teknik Opuscar dimiliki Motion Direction, sound dimiliki Sound Direction. Jika perlu verifikasi API gunakan https://www.remotion.dev/docs/ sesuai versi Master. Skill akun ChatGPT, bila tersedia, hanya referensi on-demand, bukan runtime atau flow kedua. Gunakan ZIP aktual sebagai sumber edit lokal; GitHub untuk riwayat dan source yang sudah di-push. Jangan menganggap GitHub mengetahui edit Studio yang belum di-push.
 
 ## Batas baca dan laporan
 Jangan membaca ulang seluruh koleksi docs, riwayat patch, semua skill, atau seluruh project yang tidak relevan. Snapshot, patch audit, contoh dan tutorial adalah referensi, bukan instruksi aktif. Hanya klaim uji yang dilakukan. Jika ZIP/source tidak dapat dibaca atau render tidak tersedia, laporkan. Untuk video aktif baca board penuh setiap kali, tetapi tampilkan penuh hanya sesuai kebijakan `docs/SCENE-VO-ACC-WORKFLOW.md`.
+
+## Final Caption — word-caption-v1
+
+Untuk final caption/ASR, baca `docs/WORKFLOW-FINAL-CAPTION.md` setelah aturan Master; opt-in.

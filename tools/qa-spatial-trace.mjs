@@ -1,7 +1,9 @@
 /** Supplied measured geometry, never a certificate of render provenance or glyph pixels. */
 import {validRect,contains,overlapArea} from '../templates/production-toolkit/src/animations/camera.mjs';
-import {resolveSpatialProfile} from './spatial-profiles.mjs';
-import {overlapAllowed,isVisual,validateLayerContract,requiresText,fading} from './spatial-contract.mjs';
+import {beatAtFrame,captionMode,normalizeCoverage,validateCaptionPolicies} from './caption-policy.mjs';
+import {activeCaption,STYLE} from './caption-contract.mjs';
+import {resolveSpatialProfile,resolveSocialSafeArea} from './spatial-profiles.mjs';
+import {overlapAllowed,isVisual,isContent,contentBounds,validateLayerContract,requiresText,fading} from './spatial-contract.mjs';
 import {fingerprint} from './qa-motion-plan.mjs';
 import {rectValid,pointValid,validQuad,analyzeCollisionFrame,analyzeInteractions,intersection} from './spatial-collision.mjs';
 import {canonical} from './spatial-evidence.mjs';
@@ -20,8 +22,8 @@ export function inspectTraceScope(m,trace,{partial=false}={}){
  if(advanced){if(!trace.scope)throw Error('Capture scope missing');const c=trace.evidence?.context;if(!c||c.compositionId!==scope.compositionId||!['preview','final'].includes(c.mode)||!c.props||typeof c.props!=='object'||Array.isArray(c.props))throw Error('Capture context missing/mismatch');if(!trace.environment||typeof trace.environment.browserUserAgent!=='string'||!trace.environment.browserUserAgent||trace.environment.probeVersion!==3||Object.keys(trace.environment).some(k=>c.environment?.[k]!==trace.environment[k])||Object.keys(c.environment??{}).length!==Object.keys(trace.environment).length)throw Error('Capture environment missing');if(!partial&&!['full','sample'].includes(scope.requestMode))throw Error('Capture request mode missing');if(!partial&&scope.requestMode==='full'&&(actual.length!==scope.end-scope.start||actual.some((f,i)=>f!==scope.start+i)))throw Error('Full request incomplete');}
  return scope;
 }
-export function inspectSpatialTrace(m,n,plan,trace,{partial=false}={}){
- const errors=[],issues=[];let checkedFrames=0,scope,invalid=false;const need=(ok,msg)=>{if(!ok)throw Error(msg)};
+export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}={}){
+ const errors=[],issues=[];let checkedFrames=0,scope,invalid=false,adsSafe=null;const adsOutside=new Map();const need=(ok,msg)=>{if(!ok)throw Error(msg)};
  const advanced=trace?.schemaVersion===3,actual=trace?.schemaVersion>=2;
  try{
   need([1,2,3].includes(trace?.schemaVersion)&&trace.narrationHash===fingerprint(n.beats)&&trace.width===m.width&&trace.height===m.height&&trace.fps===m.fps,'Trace dimensions/FPS/hash mismatch');
@@ -30,8 +32,13 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false}={}){
   if(plan.intelligenceContract==='visual-intelligence-v1'&&!advanced)throw Error('Enhanced plan requires schemaVersion 3 actual trace');
   const tracks=new Map(plan.tracks.map(t=>[t.id,t])),worlds=new Map(plan.worlds.map(w=>[w.id,w]));
   const profile=resolveSpatialProfile(m),guideEnabled=!actual||trace.evidence?.context?.props?.showSubtitles!==false;
+  if(profile.id==='compact-balanced-v1')adsSafe=resolveSocialSafeArea(m.width,m.height,'instagram-reels-ads');
+  const adsCheck=(id,b,f)=>{if(!adsSafe||!b||contains(adsSafe,b))return;const old=adsOutside.get(id);if(old){old.last=f;old.count++;}else adsOutside.set(id,{id,first:f,last:f,count:1});};
   const preset=trace.evidence?.context?.renderProfile??(trace.evidence?.context?.mode==='final'?'high':'preview');
-  const subtitlePolicy=plan.subtitlePolicy?.[preset]??(m.designContract==='compact-balanced-v1'?(guideEnabled?'required':'none'):'optional');
+  const policyErrors=validateCaptionPolicies(n,{fps:m.fps,tracks:plan.tracks});need(!policyErrors.length,policyErrors.join('; '));
+  const captionEnabled=trace.evidence?.context?.props?.showFinalCaptions===true;
+  if(captionEnabled&&(!Array.isArray(captionWords)||!advanced||guideEnabled))throw Error('Final caption evidence requires verified current word data, trace v3 and guide OFF');
+  const subtitlePolicy=captionEnabled?'none':plan.subtitlePolicy?.[preset]??(m.designContract==='compact-balanced-v1'?(guideEnabled?'required':'none'):'optional');
   const canvas={x:0,y:0,w:m.width,h:m.height};const active=(t,f)=>f>=t.start&&f<t.end;let previous=-1;const anchorPositions=new Map();
   for(const row of trace.frames){
    const f=row.frame;need(Number.isInteger(f)&&f>previous&&f>=0&&f<m.durationInFrames&&Array.isArray(row.rects),'Trace frames must be unique, ordered and inside manifest');previous=f;
@@ -88,23 +95,46 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false}={}){
    }
    for(const t of tracks.values())if(active(t,f)&&(guideEnabled||t.role!=='vo-guide')&&(subtitlePolicy!=='none'||t.role!=='subtitle')&&!measured.has(t.id)&&!t.hiddenFrames?.includes(f))emit('MISSING',[t.id],{},actual?'incomplete':'error');
    if(advanced){const seen=new Set();for(const p of row.paintPairs){const key=JSON.stringify([p.a,p.b].sort());need(p.a!==p.b&&measured.has(p.a)&&measured.has(p.b)&&!seen.has(key)&&[p.aFront,p.bFront,p.unknown,p.total].every(v=>Number.isInteger(v)&&v>=0)&&p.total>0&&p.aFront+p.bFront+p.unknown===p.total,'Invalid paint pair at '+f);seen.add(key);}}
-   const spoken=n.beats.some(b=>f>=b.startFrame&&f<b.endFrame&&b.text.trim());
+   const beat=beatAtFrame(n,f),mode=captionMode(beat),spoken=mode==='show';
+   if(mode==='omit'){const target=visible.find(v=>v.t.id===beat.captionTarget);const measuredText=target?.measured.fontRuns?.map(r=>r.text??'').join(' ');if(!target||target.measured.opacity<.95||!validRect(target.measured.textVisibleBounds)||normalizeCoverage(measuredText)!==normalizeCoverage(beat.text))emit('TYPOGRAPHY_COVERAGE',[beat.captionTarget],{},actual?'error':'incomplete');}
    if(m.designContract==='compact-balanced-v1'){
     const {visual,guide}=profile;const guides=visible.filter(x=>x.t.role==='vo-guide');
-    for(const [id,rect] of measured){const t=tracks.get(id);if(rect.state!=='hidden'&&t.protected&&!contains(t.role==='vo-guide'?guide:t.role==='subtitle'?profile.safe:t.role==='background'?canvas:visual,rect))emit('DESIGN_CLIP',[id]);}
+    for(const [id,rect] of measured){const t=tracks.get(id);if(rect.state!=='hidden'&&t.protected&&!contains(t.role==='vo-guide'?guide:t.role==='subtitle'?profile.caption:t.role==='background'?canvas:visual,rect))emit('DESIGN_CLIP',[id]);}
     if(guides.length!==(guideEnabled&&spoken?1:0))emit('VO_GUIDE_COUNT');
-    for(const g of guides)for(const a of visible.filter(x=>isVisual(x.t)))if(g.r.y-(a.r.y+a.r.h)<profile.guideGap-.001)emit('VO_GUIDE_GAP',[a.t.id,g.t.id],{minimum:profile.guideGap,gap:g.r.y-a.r.y-a.r.h});
+    const content=[...measured].filter(([id,a])=>a.state!=='hidden'&&isContent(tracks.get(id))).map(([id,a])=>({id,b:contentBounds(a)})).filter(a=>a.b);
+    for(const {id,b} of content){if(!contains(visual,b,-.001))emit('CONTENT_BOUNDARY',[id],{bounds:b,region:visual});adsCheck(id,b,f);}
+    const subs=visible.filter(x=>x.t.role==='subtitle');
+    for(const g of [...guides,...subs]){
+     if(g.t.space!=='screen')emit('SUBTITLE_CAMERA_SPACE',[g.t.id]);
+     const gb=contentBounds(g.measured)??g.r;adsCheck(g.t.id,gb,f);
+     if(!contains(guide,gb))emit('SUBTITLE_ISOLATION',[g.t.id],{bounds:gb,region:guide});
+     for(const a of content)if(gb.y-(a.b.y+a.b.h)<profile.guideGap-.001)emit(g.t.role==='vo-guide'?'VO_GUIDE_GAP':'SUBTITLE_GAP',[a.id,g.t.id],{minimum:profile.guideGap,gap:gb.y-a.b.y-a.b.h});
+    }
+   }
+   if(m.captionContract==='word-caption-v1'){
+    const cap=activeCaption(captionEnabled?captionWords:[],f,m.fps,n),caps=row.captions;
+    if(captionEnabled&&!Array.isArray(caps))emit('CAPTION_GEOMETRY_MISSING',[],{},'incomplete');
+    else if(Array.isArray(caps)){
+     if(caps.length!==(cap?1:0))emit('CAPTION_WORD_COUNT',[],{expected:cap?.text??null,count:caps.length});
+     if(cap&&caps.length===1){const c=caps[0],b=c.bounds,v=c.visible;if(c.text!==cap.text.trim().toLocaleUpperCase('id')||c.startMs!==cap.startMs||c.endMs!==cap.endMs)emit('CAPTION_WORD_TIMING');
+      if(!c.fontReady||c.fontFamily!==STYLE.fontFamily||c.fontWeight!==700||Math.abs(c.fontSize-46)>.5||Math.abs(c.stroke-2)>.25||c.color!=='rgb(239, 252, 0)'||c.strokeColor!=='rgb(32, 32, 32)'||c.lines!==1||c.hidden||c.opacity<.99||c.complex||c.shapeUncertain)emit('CAPTION_STYLE_OR_VISIBILITY');
+      if(!validRect(b)||!validRect(v)||!sameRect(b,v)||!validRect(c.box)||Math.abs(c.box.x+c.box.w/2-520)>2||Math.abs(c.box.y+c.box.h/2-1505)>2||b.w>800||!contains(profile.caption??profile.safe,b))emit('CAPTION_SAFE_ZONE_OR_CLIP');
+      else for(const [id,a] of measured){if(a.state==='hidden'||!isContent(tracks.get(id)))continue;const cb=contentBounds(a),minimum=profile.guideGap||80;if(cb&&b.y-(cb.y+cb.h)<minimum-.001)emit('CAPTION_OBJECT_GAP',[id],{minimum,gap:b.y-cb.y-cb.h});}
+      if(validRect(b))adsCheck('final-caption',b,f);
+      if(visible.some(x=>['subtitle','vo-guide'].includes(x.t.role)))emit('CAPTION_DUPLICATE_TRACK');
+     }
+    }
    }
    if(advanced){
     if([...tracks.values()].some(t=>active(t,f)&&t.protected&&isVisual(t)&&!fading(t,f))&&!visible.some(v=>v.t.protected&&isVisual(v.t)&&v.measured.opacity>=.05))emit('NO_VISIBLE_PROTECTED_CONTENT');
-    const subtitles=visible.filter(x=>['subtitle','vo-guide'].includes(x.t.role));if(subtitles.length>1)emit('DUPLICATE_SUBTITLE',subtitles.map(x=>x.t.id));if(!spoken&&subtitles.length)emit('SILENT_SUBTITLE',subtitles.map(x=>x.t.id));
+    const subtitles=visible.filter(x=>['subtitle','vo-guide'].includes(x.t.role));if(subtitles.length>1)emit('DUPLICATE_SUBTITLE',subtitles.map(x=>x.t.id));if(!spoken&&subtitles.length)emit(mode==='omit'?'TYPOGRAPHY_DUPLICATE_SUBTITLE':'SILENT_SUBTITLE',subtitles.map(x=>x.t.id));
     // Explicit per-preset policy; compact preview guide count is already mandatory above.
     const policy=subtitlePolicy;
     const finalSubs=subtitles.filter(v=>v.t.role==='subtitle');
     if(spoken&&policy==='required'&&!subtitles.some(v=>v.measured.opacity>=(v.t.minOpacity??.05)&&validRect(v.measured.textVisibleBounds)))emit('SUBTITLE_COVERAGE_MISSING',[],{preset});
     if(policy==='none'&&subtitles.length)emit('SUBTITLE_UNEXPECTED_FOR_PRESET',subtitles.map(v=>v.t.id),{preset});
-    if(plan.subtitlePolicy?.[preset]==='required'&&preset!=='preview'&&spoken&&!finalSubs.length)emit('FINAL_SUBTITLE_MISSING');
-    const cover=n.beats.find(b=>f>=b.startFrame&&f<b.endFrame&&/cover/i.test(b.scene??''));if(cover){const h=Math.min(m.height,m.width*4/3),crop={x:0,y:(m.height-h)/2,w:m.width,h};for(const [id,a] of measured)if(tracks.get(id).protected&&a.state==='visible'&&!contains(crop,a.rawBounds??a))emit('COVER_CROP',[id]);}
+    if(!captionEnabled&&plan.subtitlePolicy?.[preset]==='required'&&preset!=='preview'&&spoken&&!finalSubs.length)emit('FINAL_SUBTITLE_MISSING');
+    const cover=n.beats.find(b=>f>=b.startFrame&&f<b.endFrame&&/\bcover\b/i.test(b.scene??''));if(cover){const h=Math.min(m.height,m.width*4/3),crop={x:0,y:(m.height-h)/2,w:m.width,h};for(const [id,a] of measured)if(tracks.get(id).protected&&a.state==='visible'&&!contains(crop,a.rawBounds??a))emit('COVER_CROP',[id]);}
     for(const g of plan.objectAnchors??[]){if(f<g.start||f>=g.end)continue;const a=measured.get(g.anchorId);if(a?.state!=='visible'||!validRect(a.visibleBounds)||a.opacity<.05)continue;if(!a.visualContentBounds&&g.visualBoundsPolicy!=='layer'){emit('OBJECT_ANCHOR_VISUAL_UNVERIFIED',[g.anchorId],{},'incomplete');continue;}const v=a.visualContentBounds??a.visibleBounds;need(validRect(v)&&within(canvas,v),'Invalid visual content bounds '+a.id);const center={x:v.x+v.w/2,y:v.y+v.h/2};const prev=anchorPositions.get(g.id);if(g.motion==='fixed'&&prev&&Math.hypot(center.x-prev.x,center.y-prev.y)>2*Math.max(profile.sx,profile.sy))emit('OBJECT_ANCHOR_DRIFT',[g.anchorId],{reference:prev,actual:center});if(!prev)anchorPositions.set(g.id,center);
      // Multiple headline lines form one group; use the union, not individual baselines.
      const heads=g.headlineIds.map(id=>measured.get(id)).filter(h=>h?.state==='visible'&&h.opacity>=.05&&validRect(h.textVisibleBounds??h.visibleBounds));if(heads.length){const b=union(heads.map(h=>h.textVisibleBounds??h.visibleBounds));const gap=v.y-b.y-b.h;if(gap<g.gap*profile.sy-2)emit('OBJECT_HEADLINE_GAP',[g.anchorId,...heads.map(h=>h.id)],{gap,minimum:g.gap*profile.sy},'warning');if(Math.abs(b.x+b.w/2-center.x)>32*profile.sx)emit('OBJECT_HEADLINE_ALIGNMENT',[g.anchorId,...heads.map(h=>h.id)],{},'warning');}}
@@ -117,7 +147,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false}={}){
  const coverage=invalid?'incomplete':checkedFrames===m.durationInFrames?'all-frames':scope&&checkedFrames===scope.end-scope.start?'all-segment-frames':'sampled-only';
  const status=invalid?(advanced?'INCOMPLETE':'FAIL'):issues.some(i=>i.severity==='error')?'FAIL':issues.some(i=>i.severity==='incomplete')?'INCOMPLETE':issues.length?'WARNING':coverage==='all-frames'?'PASS':coverage==='all-segment-frames'?'PASS_SEGMENT':'PASS_SAMPLED';
  const findings=summarizeIssues(issues,m,n,plan,scope);
- return {ok:['PASS','PASS_SEGMENT','PASS_SAMPLED'].includes(status),errors,issues,findings,checkedFrames,coverage,status,verification:'Supplied screen-space measurements only. Hit-test candidates, not glyph pixels or proof of capture provenance, actual font selection, audio or native GUI.'};
+ return {ok:['PASS','PASS_SEGMENT','PASS_SAMPLED'].includes(status),errors,issues,findings,checkedFrames,coverage,status,...(adsSafe?{socialPlacementAdvisory:{placement:'instagram-reels-ads',safeRect:adsSafe,status:invalid?'INCOMPLETE':adsOutside.size?'OUTSIDE_ADS_ZONE':'NO_TRACKED_CONFLICT',outside:[...adsOutside.values()],coverage,advisoryOnly:true,limitations:'Not an Ads render profile, not a platform or pixel guarantee; organic gate is unchanged.'}}:{}),verification:'Supplied screen-space measurements only. Hit-test candidates, not glyph pixels or proof of capture provenance, actual font selection, audio or native GUI.'};
 }
 
 /** Compare global frames between two supplied traces; no claim of pixel equivalence. */
@@ -135,6 +165,7 @@ export function compareSpatialTraces(m,full,segment,{tolerance=.25}={}){
    const equalRect=(l,k)=>l==null&&k==null||l!=null&&k!=null&&['x','y','w','h'].every(f=>Math.abs(l[f]-k[f])<=tolerance);
    const equalRects=(a=[],b=[])=>a.length===b.length&&a.every((r,i)=>equalRect(r,b[i]));
    const equalRuns=(a=[],b=[])=>a.length===b.length&&a.every((r,i)=>{const s=b[i];return new Set([...Object.keys(r),...Object.keys(s)]).size===Object.keys(r).length&&Object.entries(r).every(([k,v])=>typeof v==='number'&&typeof s[k]==='number'&&['fontSize','effectiveFontSize','lineHeight','letterSpacing','contrastEstimate'].includes(k)?Math.abs(v-s[k])<=tolerance:v===s[k]);});
+   const cx=x.captions??[],cy=r.captions??[];if(cx.length!==cy.length||cx.some((u,i)=>{const v=cy[i];return !equalRect(u.bounds,v.bounds)||!equalRect(u.visible,v.visible)||!equalRect(u.box,v.box)||['text','startMs','endMs','fontFamily','fontWeight','color','strokeColor','lines','fontReady','hidden','complex','shapeUncertain'].some(k=>u[k]!==v[k])||['fontSize','stroke','opacity'].some(k=>Math.abs(u[k]-v[k])>tolerance);}))issues.push({frame:r.frame,layer:'final-caption',issue:'Full / segment caption mismatch'});
    for(const id of new Set([...xa.keys(),...ya.keys()])){const u=xa.get(id),v=ya.get(id);if(!u||!v||u.state!==v.state||!equalRect(u.rawBounds??u,v.rawBounds??v)||!equalRect(u.visibleBounds,v.visibleBounds)||!equalRect(u.textBounds,v.textBounds)||Math.abs((u.opacity??1)-(v.opacity??1))>.001||canonical(u.fontFamilies??[])!==canonical(v.fontFamilies??[])||!equalRuns(u.fontRuns,v.fontRuns)||!equalRects(u.textRects,v.textRects)||!equalRects(u.textVisibleRects,v.textVisibleRects)||u.lineCount!==v.lineCount||u.actionMarker!==v.actionMarker||u.uiState!==v.uiState||canonical(u.hotspotHits??[])!==canonical(v.hotspotHits??[])||((u.hotspot||v.hotspot)&&(!u.hotspot||!v.hotspot||Math.hypot(u.hotspot.x-v.hotspot.x,u.hotspot.y-v.hotspot.y)>tolerance)))issues.push({frame:r.frame,layer:id,issue:'Full / segment geometry mismatch'});}
   }
  }catch(e){return {ok:false,status:'INCOMPLETE',checkedFrames,issues,errors:[e.message],verification:'supplied trace comparison only'};}

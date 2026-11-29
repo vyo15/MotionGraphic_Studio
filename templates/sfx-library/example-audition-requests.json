@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "cues": [
+    {"id":"click","scene":"S01","action":"Mouse klik tombol","impactFrame":15,"status":"ready","policy":"audition-v1","role":"single-click","character":"recorded","tags":["mouse","single-click"],"intensity":"normal","maxDurationFrames":12,"gainDb":-8},
+    {"id":"hold","scene":"S02","action":"Hold hasil","impactFrame":75,"status":"omit","reason":"Ruang narasi"}
+  ]
+}

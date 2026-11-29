@@ -81,9 +81,9 @@ export function startAutoSpatial({root=ROOT,isIdle=()=>true,pollMs=8000,quietMs=
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  try{
-  const [slug,choice,...rest]=process.argv.slice(2);if(rest.length||!['sample','full','final','capcut'].includes(choice))throw Error('Use menu QA Spatial: sample / full / final / capcut');
+  const [slug,choice,...rest]=process.argv.slice(2);if(rest.length||!['sample','full','final','social','capcut'].includes(choice))throw Error('Use menu QA Spatial: sample / full / social (final/high dan capcut hanya diagnostik)');
   const p=spatialProjects(ROOT).find(x=>x.slug===slug);if(!p)throw Error('Unknown project');
   if(!p.eligible){console.log('[SPATIAL] NOT RUN (legacy). Declared plan only, when available.');process.exitCode=2;}
-  else {const job=spatialJob(ROOT,p,{full:choice!=='sample',mode:['final','capcut'].includes(choice)?'final':'preview',...(choice==='capcut'?{profile:'capcut'}:{})});const task=launchSpatial(ROOT,job);const stop=()=>task.close();process.once('SIGINT',stop);process.once('SIGTERM',stop);const r=await task.result;process.off('SIGINT',stop);process.off('SIGTERM',stop);console.log(`[SPATIAL] ${r.status} | ${job.out}`);process.exitCode=['PASS','PASS_SAMPLED'].includes(r.status)?0:1;}
+  else {const job=spatialJob(ROOT,p,{full:choice!=='sample',mode:['final','social','capcut'].includes(choice)?'final':'preview',...(['capcut','social'].includes(choice)?{profile:choice}:{})});const task=launchSpatial(ROOT,job);const stop=()=>task.close();process.once('SIGINT',stop);process.once('SIGTERM',stop);const r=await task.result;process.off('SIGINT',stop);process.off('SIGTERM',stop);console.log(`[SPATIAL] ${r.status} | ${job.out}`);process.exitCode=['PASS','PASS_SAMPLED'].includes(r.status)?0:1;}
  }catch(e){console.error('[SPATIAL]',e.message);process.exitCode=2;}
 }

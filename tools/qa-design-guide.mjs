@@ -1,5 +1,6 @@
 /** Static native guide style/cue contract. Does not measure rendered glyphs or prove DOM visibility. */
 import fs from 'node:fs';
+import {captionMode,normalizeCoverage,validateCaptionPolicies} from './caption-policy.mjs';
 import {resolveSpatialProfile} from './spatial-profiles.mjs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -11,6 +12,9 @@ export function inspectDesignGuide(dir,manifest,files){
   const plan=JSON.parse(fs.readFileSync(path.join(dir,'production/spatial-plan.json'),'utf8'));
   const narration=JSON.parse(fs.readFileSync(path.join(dir,'src/config/narration.json'),'utf8'));
   const tracks=plan.tracks.filter(t=>t.role==='vo-guide');const wanted=new Map(tracks.map(t=>[t.id,t]));const found=new Map();
+  const targets=new Set(narration.beats.filter(b=>captionMode(b)==='omit').map(b=>b.captionTarget)),typography=new Map();
+  for(const e of validateCaptionPolicies(narration,{fps:manifest.fps,tracks:plan.tracks}))fail(e);
+  if(narration.beats.some(b=>b.captionPolicy!==undefined)&&manifest.captionContract==='word-caption-v1'){const local=path.join(dir,'src/config/caption-policy.mjs');const canonical=new URL('./caption-policy.mjs',import.meta.url);if(!fs.existsSync(local)||!fs.readFileSync(local).equals(fs.readFileSync(canonical)))fail('Local caption policy resolver missing or differs from Master');const layer=path.join(dir,'src/components/FinalCaptionLayer.tsx');if(!fs.existsSync(layer)||!fs.readFileSync(layer,'utf8').includes('captionAtFrame(captions,frame,fps,narration)'))fail('FinalCaptionLayer must use narration policy resolver');}
   const {sy,reference}=resolveSpatialProfile(manifest);
   const attr=(node,key)=>node.attributes.properties.find(a=>ts.isJsxAttribute(a)&&a.name.text===key);
   const normalize=s=>s.replace(/\s+/g,' ').trim();
@@ -19,6 +23,7 @@ export function inspectDesignGuide(dir,manifest,files){
    const walk=node=>{
     if(ts.isJsxElement(node)&&/^Interactive\.(Text|Div)$/.test(node.openingElement.tagName.getText(sf))){
      const el=node.openingElement,name=attr(el,'name')?.initializer;
+     if(name&&ts.isStringLiteral(name)&&targets.has(name.text)){if(typography.has(name.text)||node.children.some(c=>!ts.isJsxText(c)))fail('Typography target must be unique literal: '+name.text);typography.set(name.text,node.children.map(c=>c.getText(sf)).join('').trim());}
      if(name&&ts.isStringLiteral(name)&&wanted.has(name.text)){
       const id=name.text,track=wanted.get(id);if(found.has(id))fail('Duplicate guide '+id);
       const text=node.children.map(c=>c.getText(sf)).join('').trim();
@@ -40,7 +45,7 @@ export function inspectDesignGuide(dir,manifest,files){
    };walk(sf);
   }
   for(const t of tracks)if(!found.has(t.id))fail('Guide native source missing: '+t.id);
-  for(const b of narration.beats){const cues=tracks.filter(t=>t.start>=b.startFrame&&t.end<=b.endFrame).sort((a,b)=>a.start-b.start);if(normalize(cues.map(t=>found.get(t.id)||'').join(' '))!==normalize(b.text))fail('Guide text differs from narration: '+b.scene+' @'+b.startFrame);}
+  for(const b of narration.beats){const cues=tracks.filter(t=>t.start>=b.startFrame&&t.end<=b.endFrame).sort((a,b)=>a.start-b.start);const mode=captionMode(b);if(mode==='show'){if(normalize(cues.map(t=>found.get(t.id)||'').join(' '))!==normalize(b.text))fail('Guide text differs from narration: '+b.scene+' @'+b.startFrame);}else{if(cues.length)fail('Unexpected guide in '+mode+' beat '+b.scene);if(mode==='omit'&&normalizeCoverage(typography.get(b.captionTarget))!==normalizeCoverage(b.text))fail('Typography coverage differs from narration: '+b.scene);}}
  }catch(e){fail(e.message);}
  return {ok:errors.length===0,errors};
 }

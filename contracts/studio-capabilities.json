@@ -77,7 +77,7 @@
     "spatialQA": "npm run qa:spatial -- <folder-addon>",
     "voAlignment": "npm run vo:align -- <folder-addon> <phrases.json>",
     "approvalQA": "npm run qa:approval",
-    "soundDirection": "2.2",
+    "soundDirection": "2.3",
     "soundImplementationContract": "cue-track-v1",
     "soundQA": "npm run qa:sound -- <folder-addon> --strict",
     "productionStage": [
@@ -93,9 +93,77 @@
       "verification": "Trace v3 with strict font/visibility/containment, object anchor, preset subtitle policy, sampled paint and bounded differential PNG candidates; source/unit QA only until PC runtime verification. No exact glyph, complex mask or GUI certification.",
       "fullValidation": "npm run qa:spatial -- projects/<slug> --trace <trace.json> --require-full --mode preview",
       "dailyWorkflow": "npm run dev (automatic event sampling after source and registry stable; instrumented projects only)",
-      "manualWorkflow": "npm run menu → 17 → project → sample / full / final High / declared / full CapCut; optional staged diagnostic pilot/faults",
+      "manualWorkflow": "npm run menu → 17 → project → sample / full / full Social / declared; optional staged diagnostic pilot/faults",
       "reports": "qa-out/<slug>/spatial-*/trace.json, report.json, review.html, selected original PNG and annotated SVG; layout-advice.json; qa-out/evidence-index/; quality-gate.json; precision-review.json; performance.json",
       "scope": "Final A–E: object-centered read-only advice, bounded reflow and pixel contribution candidates, shared browser per job, timing metrics, existing exclusive queue and exact-scope gate; diagnostic source ZIP via menu 7; actual runtime PC verification pending."
+    },
+    "soundAudition": {
+      "policy": "audition-v1",
+      "command": "npm run menu → 21",
+      "reviewCommand": "npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review",
+      "verification": "PCM and metadata; HTML audition not final render/listening; selection validation read-only",
+      "preferences": "library/sfx/audition-preferences.json",
+      "scope": "New compact-balanced-v1 or explicitly opted-in; legacy preserved; one-shot cue-track-v1 only for scene audition"
+    },
+    "finalCaption": {
+      "contract": "word-caption-v1",
+      "preset": "capcut-word-pop-v1",
+      "style": {
+        "font": "Open Sans Bold 700",
+        "size": 46,
+        "outlineOuter": 2,
+        "color": "#EFFC00",
+        "strokeColor": "#202020",
+        "center": [
+          520,
+          1505
+        ]
+      },
+      "workflow": "caption:setup once / dev auto VO ASR drop folder (manual vo:transcribe fallback) / review / vo:caption apply / native Studio / QA / explicit caption ACC / social render",
+      "autoVoAsr": {
+        "scope": "dev only; explicit drop-folder input in valid project, including legacy without migration; no scan active audio/SFX",
+        "input": "production/vo-inbox/",
+        "index": "production/vo-asr/INDEX.json",
+        "candidate": "production/vo-asr/<originalAudioSha256>/",
+        "model": "small",
+        "status": "TRANSCRIBED_UNVERIFIED or ASR_FAILED; audio-local timestamps",
+        "handoff": "Wait for stable input and batch outcome, exclude tmp, upload ZIP manually",
+        "protection": "SHA cache, single flight, no overwrite original/ACC, no auto apply/retime"
+      },
+      "runtime": "optional local Remotion Whisper.cpp 4.0.538, external Caption[] import; no engine upgrade",
+      "verification": "ASR unverified until actual listening and user review; GUI/render runtime required",
+      "expressiveReview": {
+        "status": "REVIEW_CANDIDATE_ONLY",
+        "ruleOwner": "docs/WORKFLOW-FINAL-CAPTION.md",
+        "scope": "New opt-in caption review after actual VO; legacy only within explicit revision scope",
+        "outlineOuter": 2.5,
+        "baseFontSize": 46,
+        "scaleRange": [
+          1,
+          1.07
+        ],
+        "easing": "single smoothstep accent within word interval, global frame",
+        "evidence": "Actual playback audio + ASR/review SHA; measured valid F0/RMS and editorial listening; no copied/fabricated accents",
+        "runtimeSupported": false,
+        "fallback": "capcut-word-pop-v1 static 2px",
+        "promotion": "Explicit style ACC and coordinated runtime/template/player/QA/receipt update before default production"
+      },
+      "displayPolicy": {
+        "owner": "src/config/narration.json",
+        "modes": [
+          "show",
+          "omit",
+          "none"
+        ],
+        "fields": [
+          "visualMode",
+          "captionPolicy",
+          "captionReason",
+          "captionTarget"
+        ],
+        "scope": "all beats explicit when adopted; legacy missing policy remains compatible",
+        "runtime": "project-local caption-policy.mjs + QA; raw ASR unchanged; full/segment global frame"
+      }
     }
   },
   "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance"

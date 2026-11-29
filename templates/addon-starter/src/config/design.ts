@@ -23,6 +23,9 @@ export const DESIGN = {
 
 export const SAFE_AREA = {top: 280, bottom: 350, left: 120, right: 160, visualBottom: 1360, centerX: 520, guideCenterY: 1505, guideWidth: 800, guideGap: 80, guideTop: 1470, guideBottom: 1540} as const;
 
+// Recommended composition zones, not mandatory slots; unused space stays flexible.
+export const COMPOSITION_ZONES = {highlightTop: 280, highlightBottom: 480, objectTop: 520, objectBottom: 1240, supportTop: 1264, supportBottom: 1360, objectSupportGapMin: 24, objectSupportGapMax: 40, contentCaptionGapIdealMin: 100, contentCaptionGapIdealMax: 120} as const;
+
 // Starting scale for 1080 × 1920. Always verify text on actual rendered frames.
 export const TYPE_SCALE = {
   hook: 84,

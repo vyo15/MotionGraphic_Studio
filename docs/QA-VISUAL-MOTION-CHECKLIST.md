@@ -19,7 +19,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 ## B. Visual/brand
 
 - [ ] `docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md` dipakai atau override brand kit dicatat; setiap scene satu focal point.
-- [ ] Font **benar-benar tersedia saat render**; Poppins/Inter/Manrope lokal sesuai font-lock; draft fallback tidak boleh diberi status review. Gaya headline, subtitle, kode, label tidak bercampur tanpa alasan.
+- [ ] Font **benar-benar tersedia saat render**; Poppins/Inter/Manrope lokal sesuai font-lock, Open Sans untuk final word-caption opt-in; draft fallback tidak boleh diberi status review. Gaya headline, subtitle, kode, label tidak bercampur tanpa alasan.
 - [ ] Typography terbaca pada preview berskala 25–33% (simulasi layar HP); cek pemenggalan, overflow, line-height, serta dominasi teks.
 - [ ] Teks sekunder penting tidak memakai abu terlalu pudar; uji kontras / plate teks pada latar rumit. Warna status selalu ditemani ikon/label.
 - [ ] Hero/CTA/objek penting x=120–920, y=280–1360; guide x=120–920, y=1470–1540; background boleh full frame. Review crop 3:4 dan overlay Reels aktual.
@@ -37,10 +37,10 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 
 ### TEXT HIERARCHY & SUBTITLE LOCK v2.0 — gate wajib video baru
 
-- [ ] Setiap beat bernarasi memiliki cue subtitle draft aktif default; seluruh kata VO sesuai naskah/ACC, urut dan tanpa pengulangan/gap yang tidak disengaja. Cue silent/cover kosong. Timing draft tidak disebut sinkron rekaman.
+- [ ] Setiap beat mengikuti adaptive caption policy Design System: show dengan cue literal; omit dengan typography literal lengkap, reading time dan bukti runtime; none silent/cover. ASR dan VO Guide khusus tetap lengkap. Timing draft bukan bukti sinkron rekaman.
 - [ ] Supporting text memiliki fungsi tambahan yang dicatat (parameter, arti, nilai, status, batasan atau `omit`); tidak ada headline yang mengulang subtitle/UI. Jika subtitle+demo cukup, hapus teks atas.
 - [ ] Periksa render hook, tiap cue, aksi utama, transisi, CTA dan cover: VO Guide stabil, Inter 36 px, satu baris tanpa backing, shadow, border atau highlight; jarak minimum 80 px dari objek pada semua frame, termasuk camera/transition; terbaca pada ukuran HP.
-- [ ] `showSubtitles: true` default preview dan `false` benar-benar menyembunyikan track tanpa menghapus UI/supporting text. Full dan segment memakai timing yang sama; final/draft/VO Guide tidak menumpuk. High/CapCut HQ bersih dari guide untuk designContract baru (cek MP4), Preview Cepat ON sesuai Props; safe zone hanya Studio.
+- [ ] `showSubtitles: true` default preview dan `false` benar-benar menyembunyikan track tanpa menghapus UI/supporting text. Full dan segment memakai timing yang sama; final/draft/VO Guide tidak menumpuk. Social/HQ Diagnostic HQ bersih dari guide untuk designContract baru (cek MP4), Preview Cepat ON sesuai Props; safe zone hanya Studio.
 - [ ] Cue native memiliki nama unik, literal dan target blueprint sesuai kontrak; edit teks/timing konsisten dengan naskah. Uji Save/reload jika GUI tersedia; source-only bukan PASS visual/GUI.
 
 ## C. Gerak, continuity, dan layar software
@@ -64,7 +64,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] VO dominan; ducking, fade, headroom, klik tajam/peaking, musik dan ambience di-audisi bersama rekaman natural.
 - [ ] Aset audio ada/ter-decode, durasi WAV cocok dengan cue, path & lisensi benar; `planned` tidak disebut `ready`.
 - [ ] CTA tidak terpotong oleh cover; sound handoff cocok dengan objek yang diteruskan; hold thumbnail final tidak terganggu efek.
-- [ ] Audit MP4 akhir (peak/LUFS bila tersedia), speaker HP, headphone, mono, volume rendah, dan silent spots disengaja.
+- [ ] Audit MP4 akhir sesuai gate publikasi pada `OPERASIONAL-STUDIO.md` (loudness/true peak wajib untuk Social), speaker HP, headphone, mono, volume rendah, dan silent spots disengaja.
 
 - [ ] Jika VO belum direkam, statusnya jelas `DRAFT/VO GUIDE` dan bukan klaim audio final.
 - [ ] Setelah rekaman VO tersedia, sinkronkan onset/caption/hold terhadap **ucapan aktual**, jangan mempercepat suara demi mengejar durasi.
@@ -138,7 +138,7 @@ See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment 
 
 ### Paket 03/04 — QA gate terintegrasi
 - [ ] Baca `layout-advice.json` sebagai usulan screen-space, jangan forced layout; review alignment, spacing, hierarchy, text-fit dan reading time. Terapkan perubahan source hanya dalam scope yang diizinkan; re-capture dan bandingkan.
-- [ ] Preview diagnostik bukan PASS. High/CapCut review baru: bukti full scope sesuai preset dan fingerprint current; post-render QA, SHA-256 output, contact sheet dan review visual/listening terpisah. Warning/fail mempertahankan MP4 diagnostik, bukan final ACC.
+- [ ] Preview diagnostik bukan PASS. Final Social/HQ Diagnostic review baru: bukti full scope sesuai preset dan fingerprint current; post-render QA, SHA-256 output, contact sheet dan review visual/listening terpisah. Warning/fail mempertahankan MP4 diagnostik, bukan final ACC.
 - [ ] `CACHED_SAMPLE` hanya bukti historis input sama, bukan pengukuran browser sesi ini; handoff bounded summary, tidak menggantikan trace lokal. Lihat Production Toolkit untuk queue, batas capture dan status runtime.
 
 ### Final A–E refinement
@@ -146,3 +146,10 @@ See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment 
 - [ ] Declare object anchor and headline group for new compact object scenes. Review artwork bounds, drift, gap and alignment; never move locked anchor solely for text.
 - [ ] Review pointer-events-none candidates and differential pixel evidence if available; no waiver from approximate masks. Plain text reflow candidate only; re-capture after source change.
 - [ ] Run staged pilot baseline and expected faults; benchmark capture and verify browser/full-segment/native Save/reload/MP4/listening on PC. Check dev watcher, prod, menu and QA handoff. Separate diagnostic ZIP if normal static gate fails.
+
+- [ ] Content Group & Caption Isolation Lock (Design System §4): seluruh foreground dan supporting text terdaftar, visible bounds + text bounds di area x120–920/y280–1360; caption/guide y1470–1540, gap min80 dari elemen terbawah termasuk cursor/popup/transisi. Tidak ada forced shrink, auto-edit ACC atau pengecualian overlap yang menghapus gap. Cek actual full dan segment; uji caption/guide terpisah, cover silent dan crop 3:4.
+- [ ] Simulasi UI Instagram organik (rail kanan, username/deskripsi, navigasi) diperiksa pada perangkat/aplikasi aktual; overlay Studio bukan jaminan. `socialPlacementAdvisory` pada report hanya untuk risiko Ads; bila publikasi Ads diminta, perlu layout dan review terpisah, bukan otomatis memindahkan caption ACC.
+
+## Final Caption — word-caption-v1
+
+Caption opt-in: word timing, font loaded, painted bounds termasuk outline, safe zone, min gap80, single track, full/segment parity, silent cover, audio SHA, current receipt, loudness/listening. Social gate bukan human review. Untuk kandidat Expressive Caption, periksa bukti prosody, peak/scale, painted bounds pada aksen maksimum, continuity lintas scene, listening A/B dan status kandidat; jalur final otomatis masih baseline statis. Lihat `WORKFLOW-FINAL-CAPTION.md`.
