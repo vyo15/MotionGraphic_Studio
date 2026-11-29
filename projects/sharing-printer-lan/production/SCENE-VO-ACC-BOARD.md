@@ -2,26 +2,26 @@
 
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
-- **Project:** `sharing-printer-lan` · 30 FPS · 3113 frame (103.77s)
+- **Project:** `sharing-printer-lan` · 30 FPS · 2831 frame (94.37s)
 - **Visual:** 0/10 LOCKED · 10/10 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** partial
 - **Storyboard approval (state):** partial
-- **Rekaman:** partial · **Final:** draft
+- **Rekaman:** recorded · **Final:** draft
 
 ## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI
 
 | Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |
 |---|---|---|---|---|---|
-| SharingPrinterLan-S01-Question | 0.00s–3.33s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S01-Response | 3.33s–5.27s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S01 | 5.27s–10.27s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S02 | 10.27s–21.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S03 | 21.27s–44.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S04 | 44.27s–62.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S05 | 62.27s–77.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S06 | 77.27s–90.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S07 | 90.27s–97.77s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
-| SharingPrinterLan-S08 | 97.77s–103.77s | TANPA VO (visual saja) | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: partial | BELUM FINAL ACC |
+| SharingPrinterLan-S01-Question | 0.00s–3.33s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S01-Response | 3.33s–5.27s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S01 | 5.27s–10.27s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S02 | 10.27s–21.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S03 | 21.27s–44.27s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S04 | 44.27s–57.43s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S05 | 57.43s–70.43s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S06 | 70.43s–81.10s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S07 | 81.10s–88.37s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
+| SharingPrinterLan-S08 | 88.37s–94.37s | TANPA VO (visual saja) | ACC VISUAL (belum otomatis LOCKED) | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -29,7 +29,7 @@
 
 - **Waktu:** 0.00s–3.33s (100 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Printer kamu belum punya fitur Wi-Fi?”
 
@@ -39,7 +39,7 @@
 
 - **Waktu:** 3.33s–5.27s (58 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Tenang, ternyata ada cara”
 
@@ -49,7 +49,7 @@
 
 - **Waktu:** 5.27s–10.27s (150 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “supaya satu printer bisa digunakan oleh beberapa komputer.”
 
@@ -59,7 +59,7 @@
 
 - **Waktu:** 10.27s–21.27s (330 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Caranya, kita cukup manfaatin fitur Printer Sharing yang udah ada di Windows. Pertama, pastikan kedua komputer ini udah terhubung ke jaringan yang sama.”
 
@@ -69,57 +69,57 @@
 
 - **Waktu:** 21.27s–44.27s (690 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Selanjutnya, di komputer yang terhubung ke printer, tekan Windows plus R, lalu masukkan perintah ini. Pilih Change advanced sharing settings, kemudian aktifkan Network Discovery dan File and Printer Sharing. Kalau udah, klik Save changes.”
 
-**Catatan dari state:** User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending. User ACC preview S03-Style-13-Keycaps-Then-Run (401f opening); native source implementation only; intro VO text/recording reference accepted, remaining four instruction cues were draft/unrecorded at that milestone. Timing and sync review native pending. User resupplied S03 intro 20261129; SHA256 exactly matches existing original MP3. Existing clean WAV and intro timing preserved; tail was unrecorded at that milestone. Tail recording supplied by user 20261129, original preserved, PCM gain-only, local 401–657f exclusive; menu timing review, visual ACC reference and intro 0–401f preserved. S04+ shifted globally -116f. No new ACC. Subtitle revision: intro split sequentially, tail stops at local 657f; audio, camera and action frames unchanged. Phrase alignment provisional.
+**Catatan dari state:** User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending. User ACC preview S03-Style-13-Keycaps-Then-Run (401f opening); native source implementation only; intro VO text/recording reference accepted, remaining four instruction cues were draft/unrecorded at that milestone. Timing and sync review native pending. User resupplied S03 intro 20261129; SHA256 exactly matches existing original MP3. Existing clean WAV and intro timing preserved; tail was unrecorded at that milestone. Tail recording supplied by user 20261129, original preserved, PCM gain-only, local 401–657f exclusive; menu timing review, visual ACC reference and intro 0–401f preserved. S04+ shifted globally -116f. No new ACC. Subtitle revision: intro split sequentially, tail stops at local 657f; audio, camera and action frames unchanged. Phrase alignment provisional. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending.
 
 ### SharingPrinterLan-S04 — Sharing Printer
 
-- **Waktu:** 44.27s–62.27s (540 frame)
+- **Waktu:** 44.27s–57.43s (395 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Setelah itu, masuk ke pengaturan printer, pilih printer yang mau kita sharing, lalu buka Printer Properties. Masuk ke tab Sharing, centang Share this printer, lalu klik OK.”
 
-**Catatan dari state:** User menyetujui preview MP4; hasil source native belum diverifikasi.
+**Catatan dari state:** User menyetujui preview MP4; hasil source native belum diverifikasi. User ACC Relaxed Opening preview 26.17s; exact candidate WAV, map and phrase guide installed. Native QA and ASR pending. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending.
 
 ### SharingPrinterLan-S05 — Menghubungkan printer
 
-- **Waktu:** 62.27s–77.27s (450 frame)
+- **Waktu:** 57.43s–70.43s (390 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sekarang, kita pindah ke komputer kedua. Tekan Windows plus R, lalu masukkan alamat IP komputer pertama. Kalau printernya udah muncul, tinggal klik kanan dan pilih Connect.”
 
-**Catatan dari state:** User menyetujui preview MP4; hasil source native belum diverifikasi.
+**Catatan dari state:** User menyetujui preview MP4; hasil source native belum diverifikasi. User ACC Relaxed Opening preview 26.17s; exact candidate WAV, map and phrase guide installed. Native QA and ASR pending. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending.
 
 ### SharingPrinterLan-S06 — Hasil cetak
 
-- **Waktu:** 77.27s–90.27s (390 frame)
+- **Waktu:** 70.43s–81.10s (320 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
-**VO asli:** “Nah, sekarang kita udah bisa nge-print dari kedua komputer tanpa perlu Wi-Fi. Tapi pastikan komputer yang terhubung langsung ke printer tetap menyala, ya.”
+**VO asli:** “Nah, sekarang udah bisa langsung nge-print, asalkan komputer utama gak dimatikan.”
 
-**Catatan dari state:** ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi.
+**Catatan dari state:** ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. User ACC V4 Smart Gap + Local Time Stretch preview; exact approved WAV and motion map installed. Historical VO draft not verified against new recording; no active S06 captions until ASR. Native motion audit and final Sound/Final ACC pending. Superseded V4 stretch by explicit user request; user ACC exact original uncut gain-only WAV and inverse EDL caption preview. Old WAV retained; fresh ASR and native review pending.
 
 ### SharingPrinterLan-S07 — CTA
 
-- **Waktu:** 90.27s–97.77s (225 frame)
+- **Waktu:** 81.10s–88.37s (218 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Kalau kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.”
 
-**Catatan dari state:** ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi.
+**Catatan dari state:** ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. User ACC V4 Smart Gap + Local Time Stretch preview; exact approved WAV and motion map installed. S07 provisional phrase guide. Native motion audit and final Sound/Final ACC pending.
 
 ### SharingPrinterLan-S08 — Cover Reels
 
-- **Waktu:** 97.77s–103.77s (180 frame)
+- **Waktu:** 88.37s–94.37s (180 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: partial · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 

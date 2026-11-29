@@ -11,7 +11,7 @@ function fixture(t){
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const put=(p,s)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s);};
  const json=(p,o)=>put(p,JSON.stringify(o));
- for(const f of ['start-studio.mjs','prod-preflight.mjs','check-sync-state.mjs','validate-library.mjs'])put('tools/'+f,fs.readFileSync(path.join(master,'tools',f)));
+ for(const f of ['production-lock.mjs','start-studio.mjs','prod-preflight.mjs','check-sync-state.mjs','validate-library.mjs'])put('tools/'+f,fs.readFileSync(path.join(master,'tools',f)));
  const manifest={id:'Demo',slug:'demo',width:1080,height:1920,fps:30,durationInFrames:90,defaultProps:{title:'ok'}};
  json('projects/demo/motiongraphic-video.json',manifest);
  put('projects/demo/src/Video.tsx',"staticFile('videos/demo/asset.txt')");
@@ -41,8 +41,8 @@ for(const [name,change] of [
  ['changed Props',f=>f.json('projects/demo/motiongraphic-video.json',{...f.manifest,defaultProps:{title:'changed'}})],
  ['wrong root',f=>f.json('motiongraphic-video.json',{})],
 ])test('prod blocks '+name+' without launching or repairing',t=>{const f=fixture(t);change(f);const r=f.run();assert.equal(r.status,1,r.stdout+r.stderr);assert.match(r.stderr,/npm run dev/);assert.doesNotMatch(r.stdout,/MOCK CLI/);});
-test('dev retains all four watchers and same Studio launch',t=>{
+test('dev retains three watchers without automatic ZIP and same Studio launch',t=>{
  const f=fixture(t);for(const [file,fn] of [['auto-sync-watch','startAutoSync'],['auto-chatgpt-export','startAutoChatgptExport'],['auto-spatial','startAutoSpatial'],['auto-vo-asr','startAutoVoAsr']])f.put('tools/'+file+'.mjs',`export function ${fn}(){console.log('${fn} started');return {isIdle:()=>true,close(){console.log('${fn} closed')}}}`);
  const r=spawnSync(process.execPath,['tools/start-studio.mjs'],{cwd:f.root,encoding:'utf8',timeout:10000,env:{...process.env,MOTION_STUDIO_AUTO_CHATGPT:'1',MOTION_STUDIO_AUTO_SPATIAL:'1'}});
- assert.equal(r.status,0,r.stdout+r.stderr);for(const fn of ['startAutoSync','startAutoChatgptExport','startAutoSpatial','startAutoVoAsr']){assert.match(r.stdout,new RegExp(fn+' started'));assert.match(r.stdout,new RegExp(fn+' closed'));}assert.match(r.stdout,/MOCK CLI/);
+ assert.equal(r.status,0,r.stdout+r.stderr);assert.doesNotMatch(r.stdout,/startAutoChatgptExport started/);for(const fn of ['startAutoSync','startAutoSpatial','startAutoVoAsr']){assert.match(r.stdout,new RegExp(fn+' started'));assert.match(r.stdout,new RegExp(fn+' closed'));}assert.match(r.stdout,/MOCK CLI/);
 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill, Interactive, useCurrentFrame} from 'remotion';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
 /**
@@ -20,7 +21,7 @@ export type OutroFlowProps = VideoProps & {frameOffset?: number};
 export const Scene10To11Flow:React.FC<OutroFlowProps>=({frameOffset=0,...input})=>{
  const p={...DEFAULT_PROPS,...input};
  const C={bg:p.backgroundColor,ink:p.inkColor,coral:p.coralColor,navy:p.navyColor,fade:'#89969A',sage:'#CADAD2'};
- const f=useCurrentFrame()+frameOffset;
+ const f=sourceFrame(frameOffset===0?9:10,useCurrentFrame())+frameOffset;
  const statusOut=smooth(20,49,f);
  const titleIn=smooth(38,67,f);
  const secondaryIn=smooth(75,106,f);

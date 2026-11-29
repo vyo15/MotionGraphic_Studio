@@ -1,4 +1,11 @@
+> **CURRENT PACING REVIEW:** REVIEW 2026-11-29: 1820 frames / 60.67s. V3 timing from latest preview; no BGM. Selected VO PCM unchanged at 1x, boundary padding adjusted. Previous 9 SFX review choices retained, timing remapped; no new sound selection or ACC. Cover silent. ASR/listening/native QA pending.
+
+> **CURRENT 2026-11-29:** Current: 11 scenes / 1755 frames / 58.5s. S03 replacement candidate, reframe S01–S03, 88 word/group captions. Legacy SFX OFF; audition pending. All sections below are historical. Apply root-relative FILE CHANGE ONLY, then npm run dev.
+
+> **CURRENT 2026-11-29:** 11 scenes, 1755 frames at 30 FPS, approved continuous VO. Word caption review only; phrase subtitle overlay retired. `showCaptions` toggles word caption; VO Guide for recording remains separate. See `production/CAPTION-REVIEW-README.md`. Older sections below are historical revision notes, not active instructions.
+
 > **UPDATE 22 November 2026:** Scene Question Motion v6 ACC ditambahkan. Total **9 scene, 64 detik, 1920 frame, 30 FPS**. Lihat [STORYBOARD.md](STORYBOARD.md) dan [SCRIPT.md](SCRIPT.md) untuk urutan baru dan teks VO.
+
 > Source edit tetap SVG/React Remotion, bukan frame render.
 
 # Shutdown Otomatis — Scene 01–03, Clean Stickman / Living Screencast

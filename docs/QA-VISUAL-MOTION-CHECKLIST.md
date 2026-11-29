@@ -5,6 +5,9 @@ Checklist untuk **video baru dan revisi yang diminta**. Bukan janji semua penguj
 ## Pre-preview gate
 Jalankan `npm run addon:validate -- <folder-addon> --production --syntax` untuk video baru yang siap review; gate ini sudah memeriksa motion, spatial, native, sound dan syntax. Gunakan `qa:motion`, `qa:spatial`, `qa:native`, `qa:layers` dan `qa:sound --strict` sebagai diagnostik terarah jika diperlukan, bukan workflow kreatif kedua. Periksa contact sheet, preview full/segment bergerak, audio, dan GUI secara terpisah; koreksi error yang ditemukan sebelum menunjukkan preview jika bisa. Jangan menahan source yang diminta hanya karena runtime tidak tersedia: beri status belum diuji. Untuk final, ulangi gate setelah sync dan cek MP4/audio nyata.
 
+### Creative evidence & self-correction
+Untuk video baru dan aspek revisi terkait, gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md`: cek viewer promise/first visual, progres dan payoff, kejelasan fakta/prosedur, cognitive load, meaningful hold, continuity, visual–VO, CTA/cover. Review dari source/plan dan frame/MP4/audio/GUI sesuai tahap; jangan mengklaim render atau listening dari metadata. Catat scene/beat/frame, expected vs observed, severity, bukti, perbaikan dan recheck pada laporan QA existing. Koreksi dalam scope sebelum preview jika memungkinkan; ACC tetap terkunci. Rubrik editorial opsional bukan gate mesin dan tidak menggantikan gate teknis. Tanpa bukti gunakan BELUM DIUJI; source draft/diagnostik bukan review-ready.
+
 ### Spatial evidence
 Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang memakai screen-space-v1 setelah sync; `--full` untuk coverage lengkap, `--mode final` untuk guide OFF. Validasi trace dengan `qa:spatial --trace ... --require-full --mode preview|final`. Catat jenis bukti, status, coverage, freshness, dan frame PNG. `PASS_SAMPLED` tidak setara full, `STALE` harus capture ulang setelah edit. Tidak tersedia runtime = NOT RUN/INCOMPLETE. Lihat Production Toolkit; jangan paksa capture untuk project ACC/legacy. Periksa pixel, GUI Save/reload, klik dan z-order secara manual sampai gate tersebut teruji.
 
@@ -37,10 +40,10 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 
 ### TEXT HIERARCHY & SUBTITLE LOCK v2.0 — gate wajib video baru
 
-- [ ] Setiap beat mengikuti adaptive caption policy Design System: show dengan cue literal; omit dengan typography literal lengkap, reading time dan bukti runtime; none silent/cover. ASR dan VO Guide khusus tetap lengkap. Timing draft bukan bukti sinkron rekaman.
+- [ ] Setiap beat mengikuti adaptive caption policy Design System: show dengan word caption berdasarkan VO aktual (tidak wajib cue draft); omit dengan typography literal lengkap, reading time dan bukti runtime; none silent/cover. ASR dan VO Guide khusus tetap lengkap. Timing draft bukan bukti sinkron rekaman.
 - [ ] Supporting text memiliki fungsi tambahan yang dicatat (parameter, arti, nilai, status, batasan atau `omit`); tidak ada headline yang mengulang subtitle/UI. Jika subtitle+demo cukup, hapus teks atas.
-- [ ] Periksa render hook, tiap cue, aksi utama, transisi, CTA dan cover: VO Guide stabil, Inter 36 px, satu baris tanpa backing, shadow, border atau highlight; jarak minimum 80 px dari objek pada semua frame, termasuk camera/transition; terbaca pada ukuran HP.
-- [ ] `showSubtitles: true` default preview dan `false` benar-benar menyembunyikan track tanpa menghapus UI/supporting text. Full dan segment memakai timing yang sama; final/draft/VO Guide tidak menumpuk. Social/HQ Diagnostic HQ bersih dari guide untuk designContract baru (cek MP4), Preview Cepat ON sesuai Props; safe zone hanya Studio.
+- [ ] Periksa hook, cue word caption, aksi, transisi, CTA dan cover: gap min 80 px, screen-space, satu baris; tidak ada titik/koma/ellipsis kalimat pada tampilan, simbol teknis internal utuh. Legacy guide bila diaktifkan tetap diuji style/geometry.
+- [ ] Preview motion default `showSubtitles: false`; tidak ada kewajiban track guide draft. Full/segment konsisten; word caption dan guide lama tidak menumpuk, cover tanpa VO/subtitle, safe zone hanya Studio.
 - [ ] Cue native memiliki nama unik, literal dan target blueprint sesuai kontrak; edit teks/timing konsisten dengan naskah. Uji Save/reload jika GUI tersedia; source-only bukan PASS visual/GUI.
 
 ## C. Gerak, continuity, dan layar software
@@ -55,10 +58,11 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 
 ## D. VO, subtitle, musik, SFX
 
-**Sound QA v2.2:** rujuk `docs/SOUND-DIRECTION-RULES.md`. Isi status per baris dengan bukti; validator `qa:sound` menguji metadata/asset dan wiring statis pada kontrak cue-track-v1, bukan kualitas mix.
+**Sound QA (Sound Direction aktual):** rujuk `docs/SOUND-DIRECTION-RULES.md`. Isi status per baris dengan bukti; validator `qa:sound` menguji metadata/asset dan wiring statis pada kontrak cue-track-v1, bukan kualitas mix.
 
-- [ ] Sound intent (`cue`/`omit`) sudah dibuat untuk setiap beat/perpindahan, serta alasan efek/hening jelas; tidak semua transition diberi whoosh.
+- [ ] Sound intent (`cue`/`omit`) sudah dipetakan untuk setiap gerakan objek bermakna dari source/keyframe aktual (bukan hanya per scene); cocokkan SOUND-PLAN dengan cue ID dan frame aksi, skala/material, gain per cue, asset gap, varian yang cocok dan grup serempak. Uji actual full/segment dan listening; metadata tidak membuktikan coverage visual.
 - [ ] SFX klik/impact/drop/success terdengar **sesuai frame aksi visual**; tidak ada sound sukses sebelum hasil benar terjadi.
+- [ ] Living Editorial: periksa respons suara/omit setiap perubahan objek bermakna, provenance CC0, bed terpisah, ducking, overlap, gain dan audio outro cover tanpa VO/subtitle; tidak ada density target atau klaim listening dari metadata.
 - [ ] Tail SFX pada batas scene tidak terpotong/digandakan; satu cue satu playback track (cek root vs scene/legacy scene-WAV).
 - [ ] Variasi texture/dinamika menjaga video hidup namun tidak monoton, berisik, atau menguras perhatian.
 - [ ] VO dominan; ducking, fade, headroom, klik tajam/peaking, musik dan ambience di-audisi bersama rekaman natural.
@@ -110,7 +114,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] Satu target dominan per beat, pilihan gerak mempunyai alasan semantik; hold jika tidak ada informasi baru. Tidak ada Slide Mask dekoratif, zoom reset, gerak generik atau efek yang bersaing.
 - [ ] UI landscape fit/zoom uniform, camera pan terencana; target/cursor/hotspot/menu/hasil terbaca saat dibutuhkan. Subtitle/background di screen space stabil. Pose world kontinu pada carry; full/segment cocok pada frame yang sama.
 - [ ] Cek bounds transform selama lintasan: awal/akhir dan frame antara, khususnya ±3 frame sekitar aksi, cut dan overlap; untuk gerak cepat tinjau tiap frame. Tidak ada clipping/occlusion penting atau benturan dengan subtitle, judul, safe area; overlap native UI yang disengaja dicatat. Periksa hasil sebenarnya, bukan hanya deklarasi focusSamples.
-- [ ] VO draft vs rekaman aktual dibedakan; cue, action, reaction, hold dan sound handoff sinkron; cover tetap silent dan hold cukup.
+- [ ] VO draft vs rekaman aktual dibedakan; cue, action, reaction, hold dan sound handoff sinkron; cover tanpa VO/subtitle, SFX/bed outro sesuai aksi dan hold cukup.
 - [ ] Preview bergerak dan native GUI Save/reload diuji secara terpisah; jika tidak tersedia tandai BELUM DIUJI. Tidak mengubah ACC tanpa izin.
 
 ## Gate release 2.0.0
@@ -123,6 +127,9 @@ See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment 
 `npm run check` dan `npm run qa` adalah alias full gate; daftar daily/full gate dimiliki `tools/studio-preflight.mjs`. Full gate memeriksa freshness board tanpa menulis, SFX library, layer, approval, sound dan spatial sesuai kontrak, serta typecheck. `npm test` dijalankan terpisah (regression suite); render/GUI/listening tetap terpisah.
 
 ## Gate revisi terbatas (scope / animation / natural timing / object-centered)
+- Sebelum delivery, ekstrak ZIP aktual ke base read-only dan salinan candidate. Gunakan `verifyDeliveryScope(baseRoot,candidateRoot,{allowedPaths,protectedPaths})` dari `tools/master-export-inputs.mjs` (internal Node helper, bukan command harian); path root-relative persis, tanpa wildcard. Hash seluruh source set lean, laporkan diff/hash dan daftar impact; tidak otomatis menyimpulkan ACC atau mengedit timing. Jalankan pada candidate sebelum sync; kemudian sync pada salinan QA terpisah dan periksa ulang perubahan source kreatif yang tidak diizinkan. ZIP harus berisi byte yang diuji dan hanya path hasil diff.
+- Jalankan shared daily gate dan gate full yang relevan, lalu seluruh regression suite existing pada candidate terpasang, termasuk project lain, sebelum menyebut patch siap dipasang. Jika gagal, perbaiki akar masalah atau laporkan FAIL yang belum selesai; dependency/runtime tidak tersedia = BELUM DIUJI, bukan PASS. Gunakan fixture tetap untuk kontrak engine dan pemeriksaan aktual manifest/role/frame untuk live project; jangan menghapus assertion hanya demi hijau.
+- Impact retime: periksa hasil routing terhadap manifest/segments, narration/VO Guide, camera/cursor/typing, sound, spatial/motion fingerprint, ASR/playback/caption freshness, cover/thumbnail dan state/decisionLog. Jangan ubah sumber yang tidak terdampak. Review visual full/segment dengan wrapper/Props/preset sama; perbedaan harus disebut eksplisit.
 - Bandingkan source dan preview sebelum–sesudah: perubahan hanya target ACC; motion lokal, aset, font, subtitle, cue, easing dan scene tetangga tetap. Jangan menerima screenshot sebagai pengganti motion.
 - Cek object bounds aktual, optical center, gap headline dan guide pada frame aksi/hold/handoff; pengecualian berdasarkan ACC dicatat.
 - Jika durasi berubah, cocokkan manifest, Sequence, segment, narration, cue/typing, spatial/motion plan, thumbnail dan state. Jangan menekan timing untuk mengejar angka.

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "easy2boot-multiboot-reels",
+  "fps": 30,
+  "durationInFrames": 2467,
+  "status": "REVIEW_REQUIRED",
+  "tracks": [],
+  "issues": [
+    "src/Video.tsx:42 Dynamic JSX map requires explicit review",
+    "src/scenes/Scene01Problem.tsx:21 Unresolved conditional return",
+    "src/scenes/Scene02Solution.tsx:14 Unresolved conditional return"
+  ],
+  "assets": [
+    {
+      "file": "public/audio/scene01_impact_stamp.wav",
+      "role": "unknown",
+      "bytes": 441642,
+      "sha256": "63b30419455157a3a71835df95be3726be1c4228f3b6621ea6ba3d7884c4fa76"
+    },
+    {
+      "file": "public/audio/scene01_sfx.wav",
+      "role": "unknown",
+      "bytes": 2306126,
+      "sha256": "d5844be5ac39e6982e76c8abed7baeac034ad20739ded3556d273a2209c92827"
+    },
+    {
+      "file": "public/audio/scene02_card_break.wav",
+      "role": "unknown",
+      "bytes": 129644,
+      "sha256": "96c00d89d51d360001d4e1e445463500d130a69e8acd41763534e97e2e6657c8"
+    },
+    {
+      "file": "public/audio/scene02_sfx.wav",
+      "role": "unknown",
+      "bytes": 2113614,
+      "sha256": "8a1790a681010e04023127dc94623525b450f58ce8cdf82998d2a11949e841d9"
+    },
+    {
+      "file": "public/audio/scene03_sfx.wav",
+      "role": "unknown",
+      "bytes": 2688044,
+      "sha256": "ea3630edc5713007ff9bf9c51d442dbcbf98e7826ae894277765e0d8830e24c7"
+    },
+    {
+      "file": "public/audio/scene04_sfx.wav",
+      "role": "unknown",
+      "bytes": 1536044,
+      "sha256": "43aad97dc95c75772d737e188fcf5123ab90efc5d92906d91d76322b70bf61d9"
+    },
+    {
+      "file": "public/audio/scene05_sfx.wav",
+      "role": "unknown",
+      "bytes": 896044,
+      "sha256": "89b0ff4b578b241a636c0a47c85c5c280e19f3d68af32ea50742a84f563579e0"
+    },
+    {
+      "file": "public/audio/scene06_sfx.wav",
+      "role": "unknown",
+      "bytes": 832044,
+      "sha256": "8a19c0c292a66559a003feb7834ae0ded97fd4f00dfd887907e2a69053f7df9e"
+    },
+    {
+      "file": "public/audio/sfx/confirm.wav",
+      "role": "sfx-path",
+      "bytes": 39404,
+      "sha256": "7c28f38c52910f9a08d6ec1ebc8bfbfd9e333f41ee8346ed499b1525ddba7d30"
+    },
+    {
+      "file": "public/audio/sfx/iso_transfer.wav",
+      "role": "sfx-path",
+      "bytes": 32684,
+      "sha256": "4a150d1b738b00210022ded0b7ca60f8f0183b401004d20b6ebf7ff1007b8b44"
+    },
+    {
+      "file": "public/audio/sfx/micro_click.wav",
+      "role": "sfx-path",
+      "bytes": 9164,
+      "sha256": "c67cdb9408caa73d7e07958a0c0d011c0527d73ca101ccf89d46047f7bc14c84"
+    },
+    {
+      "file": "public/audio/sfx/soft_break.wav",
+      "role": "sfx-path",
+      "bytes": 27884,
+      "sha256": "f77235d5cd2c1f5d92bea7eb8387ea8227446b37867d99eaf40b614973f5dfa9"
+    },
+    {
+      "file": "public/audio/sfx/soft_reveal.wav",
+      "role": "sfx-path",
+      "bytes": 25964,
+      "sha256": "71c5c5bfcd4d6b5f7704ebee70ee94dbf5aa7273c1a677002547da9f21037bae"
+    },
+    {
+      "file": "public/audio/sfx/usb_place.wav",
+      "role": "sfx-path",
+      "bytes": 16364,
+      "sha256": "00e4a5c91a5916adb0344e6bedeeb71d7846e9ecd9a475875c03440dcf9e40f4"
+    },
+    {
+      "file": "public/audio/sfx/warning_stump.wav",
+      "role": "sfx-path",
+      "bytes": 27884,
+      "sha256": "cbb6a1470ece61e2bf91a7bfbd625286227fed9a7825a73e40e801719592853a"
+    }
+  ]
+}

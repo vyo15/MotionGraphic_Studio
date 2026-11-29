@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill,Interactive,useCurrentFrame} from 'remotion';
 import {SceneSet} from '../components/SceneSet';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
@@ -17,7 +18,7 @@ export const Scene02:React.FC<VideoProps>=(props)=>{
   deskShiftX:(props.deskShiftX??DEFAULT_PROPS.deskShiftX)+(props.scene02DeskShiftX??0),
   deskShiftY:(props.deskShiftY??DEFAULT_PROPS.deskShiftY)+(props.scene02DeskShiftY??0),
  };
- const local=useCurrentFrame();
+ const local=sourceFrame(1,useCurrentFrame());
  const f=local+SCENE01_FRAMES;
  const oldTitleFade=1-fade(local,2,13);
  const intro=fade(local,13,22);

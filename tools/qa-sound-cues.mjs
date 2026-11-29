@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {inspectWav} from './sfx-local.mjs';
-import {functions,intensities} from './sfx-audition-policy.mjs';
+import {functions,intensities,validMotionSound} from './sfx-audition-policy.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
@@ -41,6 +41,12 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
   }
   if(!['planned','ready','omit'].includes(c.status))fail(prefix+': status cue planned/ready/omit');
   if(c.gainDb!==undefined&&(!Number.isFinite(c.gainDb)||c.gainDb< -80||c.gainDb>12))fail(prefix+': gainDb di luar rentang -80..12');
+  if(c.motionSound!==undefined){
+   if(!validMotionSound(c.motionSound))fail(prefix+': motionSound invalid');
+   if(c.status==='ready'&&!Number.isFinite(c.gainDb))fail(prefix+': motionSound requires explicit cue gain');
+   if(c.assetGap===true)notes.push('SFX ASSET GAP '+c.id+' — source legal sesuai aksi masih dibutuhkan');
+   if(c.status==='omit'&&c.motionSound?.required===true)fail(prefix+': required motion sound belum terpenuhi; review source asset atau keputusan silence');
+  }
   if(c.auditionIntent!==undefined){const r=c.auditionIntent;
    if(!r||!Object.hasOwn(functions,r.role)||!['recorded','synthetic','either'].includes(r.character)||!Array.isArray(r.tags)||!functions[r.role]?.every(t=>r.tags.includes(t))||r.intensity!==undefined&&!intensities.includes(r.intensity)||r.maxDurationFrames!==undefined&&(!Number.isInteger(r.maxDurationFrames)||r.maxDurationFrames<=0))fail(prefix+': auditionIntent invalid');
   }

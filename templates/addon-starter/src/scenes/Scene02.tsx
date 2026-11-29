@@ -4,7 +4,7 @@ import {captionVisibleAt} from '../config/caption-policy.mjs';
 import {AbsoluteFill,Interactive,interpolate,useCurrentFrame} from 'remotion';
 import {WindowsMark} from '../components/VisualGlyphs';
 import {CLAMP} from '../animations/interaction';
-export const Scene02:React.FC<{showSubtitles?:boolean}> = ({showSubtitles=true}) => {
+export const Scene02:React.FC<{showSubtitles?:boolean}> = ({showSubtitles=false}) => {
  const frame=useCurrentFrame();
  return <AbsoluteFill>
     <Interactive.Div name="S02 — Tombol Win" data-qa-track="S02 — Tombol Win" style={{position:'absolute',left:200,top:400,width:270,height:170,backgroundColor:frame>=40&&frame<56?'#DF805F':'#FFFFFF',border:'2px solid #E7E7E5',boxSizing:'border-box',borderRadius:18,padding:48,translate:'0px 0px',scale:1,rotate:'0deg',}}><WindowsMark/></Interactive.Div>

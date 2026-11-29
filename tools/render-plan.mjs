@@ -70,12 +70,28 @@ export function resolveMode(raw){
  return mode;
 }
 
-export const renderChoices=[
+// Interactive menu combines one and multiple scene selections; CLI modes stay stable.
+export const renderChoices=Object.freeze([
  ['1','Full Video — 1 MP4 lengkap','full'],
- ['2','Satu Scene — pilih scene yang mau dirender','scene'],
- ['3','Scene Pilihan — beberapa MP4 terpisah','selected'],
- ['4','Semua Scene — MP4 terpisah otomatis','all'],
-];
+ ['2','Scene Pilihan — satu atau beberapa MP4 terpisah','selected'],
+ ['3','Semua Scene — MP4 terpisah otomatis','all'],
+]);
+export async function chooseInteractiveRenderScope(video,ask,print=console.log){
+ print(`\n=== RENDER: ${video.title} ===`);
+ for(const [number,label] of renderChoices)print(`  ${number}. ${label}`);
+ const picked=await ask('Pilih 1/2/3 (Enter = kembali): ');
+ if(!picked)return null;
+ let mode=renderChoices.find(row=>row[0]===picked)?.[2];
+ if(!mode)throw Error('Pilih mode 1, 2 atau 3.');
+ let selection='';
+ if(mode==='selected'){
+  print('\nSCENE TERSEDIA:');printSceneList(video,print);
+  selection=await ask('Pilih nomor / ID scene, contoh 2 atau 1,3,5 (Enter = kembali): ');
+  if(!selection)return null;
+  if(!selection.includes(','))mode='scene';
+ }
+ return {mode,selection,plan:makeRenderPlan(video,mode,selection)};
+}
 
 export function printSceneList(video,print=console.log){
  for(const [i,s] of requireScenes(video).entries()){

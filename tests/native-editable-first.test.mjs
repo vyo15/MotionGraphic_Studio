@@ -48,7 +48,7 @@ test('template declares its native captions, title and visual object',()=>{
  const blueprint=JSON.parse(fs.readFileSync(path.join(root,'templates/addon-starter/production/editable-blueprint.json'),'utf8'));
  assert.equal(report.targets,blueprint.nativeTextTargets.length+blueprint.nativeVisualTargets.length);assert.ok(report.targets>=15);
 });
-test('Easy2Boot final subtitles: each cue gets a unique JSX declaration; no map',()=>{
+test('Easy2Boot final subtitles: each cue gets a unique JSX declaration; no map',{skip:!fs.existsSync(path.resolve('projects/easy2boot-multiboot-reels'))},()=>{
  const root=path.resolve('.');
  const file=fs.readFileSync(path.join(root,'projects/easy2boot-multiboot-reels/src/components/SubtitleTrack.tsx'),'utf8');
  const cueFile=fs.readFileSync(path.join(root,'projects/easy2boot-multiboot-reels/src/config/subtitles.ts'),'utf8');
@@ -59,7 +59,7 @@ test('Easy2Boot final subtitles: each cue gets a unique JSX declaration; no map'
  assert.doesNotMatch(file,/SUBTITLE_CUES\.map\(/);
  assert.match(file,/sceneIndex/);
 });
-test('Easy2Boot scene 02 & 05 draft captions no shared dynamic node',()=>{
+test('Easy2Boot scene 02 & 05 draft captions no shared dynamic node',{skip:!fs.existsSync(path.resolve('projects/easy2boot-multiboot-reels'))},()=>{
  const dir=path.resolve('projects/easy2boot-multiboot-reels/src/scenes');
  const s2=fs.readFileSync(path.join(dir,'Scene02Solution.tsx'),'utf8');
  const s5=fs.readFileSync(path.join(dir,'Scene05Boot.tsx'),'utf8');
@@ -90,7 +90,7 @@ test('strict add-on import gate rejects promised native captions if blueprint mi
  }finally{fs.rmSync(destination,{recursive:true,force:true})}
 });
 
-test('final subtitle mode suppresses S01/S02 draft captions and is present in segment preview',()=>{
+test('final subtitle mode suppresses S01/S02 draft captions and is present in segment preview',{skip:!fs.existsSync(path.resolve('projects/easy2boot-multiboot-reels'))},()=>{
  const root=path.resolve('projects/easy2boot-multiboot-reels/src');
  const read=p=>fs.readFileSync(path.join(root,p),'utf8');
  assert.match(read('Video.tsx'),/scene01ShowCaptions=\{sceneProps\.showSubtitles\?false:/);

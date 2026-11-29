@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "status": "TRANSCRIBED_UNVERIFIED",
+  "provider": "remotion-whisper-cpp",
+  "language": "id",
+  "model": "small",
+  "audioSha256": "7391d69e9efdf1b29d22583d220935d9cd4f5f71918e5f35061a6659b0a0dab2",
+  "originalAudioSha256": "01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1",
+  "durationMs": 2760,
+  "words": [
+    {
+      "text": "Printer",
+      "startMs": 150,
+      "endMs": 590,
+      "timestampMs": 200,
+      "confidence": 0.594748
+    },
+    {
+      "text": "kamu",
+      "startMs": 590,
+      "endMs": 930,
+      "timestampMs": 860,
+      "confidence": 0.986085
+    },
+    {
+      "text": "belum",
+      "startMs": 930,
+      "endMs": 1350,
+      "timestampMs": 1320,
+      "confidence": 0.959858
+    },
+    {
+      "text": "punya",
+      "startMs": 1350,
+      "endMs": 1790,
+      "timestampMs": 1700,
+      "confidence": 0.995587
+    },
+    {
+      "text": "fitur",
+      "startMs": 1790,
+      "endMs": 2190,
+      "timestampMs": 1880,
+      "confidence": 0.934236
+    },
+    {
+      "text": "Wi-Fi.",
+      "startMs": 2190,
+      "endMs": 2680,
+      "timestampMs": 2260,
+      "confidence": 0.237777
+    }
+  ],
+  "timingReview": {
+    "status": "TIMING_REVIEW_REQUIRED",
+    "issues": []
+  },
+  "raw": {
+    "systeminfo": "AVX = 1 | AVX2 = 1 | AVX512 = 0 | FMA = 1 | NEON = 0 | ARM_FMA = 0 | METAL = 0 | F16C = 1 | FP16_VA = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 1 | SSSE3 = 0 | VSX = 0 | CUDA = 0 | COREML = 0 | OPENVINO = 0",
+    "model": {
+      "type": "small",
+      "multilingual": true,
+      "vocab": 51865,
+      "audio": {
+        "ctx": 1500,
+        "state": 768,
+        "head": 12,
+        "layer": 12
+      },
+      "text": {
+        "ctx": 448,
+        "state": 768,
+        "head": 12,
+        "layer": 12
+      },
+      "mels": 80,
+      "ftype": 1
+    },
+    "params": {
+      "model": "C:\\Users\\vio15\\.motiongraphic-caption\\whisper-1.5.5\\models\\ggml-small.bin",
+      "language": "id",
+      "translate": false
+    },
+    "result": {
+      "language": "id"
+    },
+    "transcription": [
+      {
+        "timestamps": {
+          "from": "00:00:00,000",
+          "to": "00:00:00,150"
+        },
+        "offsets": {
+          "from": 0,
+          "to": 150
+        },
+        "text": "",
+        "tokens": [
+          {
+            "text": "[_BEG_]",
+            "timestamps": {
+              "from": "00:00:00,000",
+              "to": "00:00:00,000"
+            },
+            "offsets": {
+              "from": 0,
+              "to": 0
+            },
+            "id": 50364,
+            "p": 0.973647,
+            "t_dtw": -1
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,150",
+          "to": "00:00:00,590"
+        },
+        "offsets": {
+          "from": 150,
+          "to": 590
+        },
+        "text": " Printer",
+        "tokens": [
+          {
+            "text": " Pr",
+            "timestamps": {
+              "from": "00:00:00,150",
+              "to": "00:00:00,170"
+            },
+            "offsets": {
+              "from": 150,
+              "to": 170
+            },
+            "id": 2114,
+            "p": 0.594748,
+            "t_dtw": 20
+          },
+          {
+            "text": "inter",
+            "timestamps": {
+              "from": "00:00:00,170",
+              "to": "00:00:00,590"
+            },
+            "offsets": {
+              "from": 170,
+              "to": 590
+            },
+            "id": 5106,
+            "p": 0.996204,
+            "t_dtw": 34
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,590",
+          "to": "00:00:00,930"
+        },
+        "offsets": {
+          "from": 590,
+          "to": 930
+        },
+        "text": " kamu",
+        "tokens": [
+          {
+            "text": " kamu",
+            "timestamps": {
+              "from": "00:00:00,590",
+              "to": "00:00:00,930"
+            },
+            "offsets": {
+              "from": 590,
+              "to": 930
+            },
+            "id": 20705,
+            "p": 0.986085,
+            "t_dtw": 86
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,930",
+          "to": "00:00:01,350"
+        },
+        "offsets": {
+          "from": 930,
+          "to": 1350
+        },
+        "text": " belum",
+        "tokens": [
+          {
+            "text": " belum",
+            "timestamps": {
+              "from": "00:00:00,930",
+              "to": "00:00:01,350"
+            },
+            "offsets": {
+              "from": 930,
+              "to": 1350
+            },
+            "id": 48532,
+            "p": 0.959858,
+            "t_dtw": 132
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:01,350",
+          "to": "00:00:01,790"
+        },
+        "offsets": {
+          "from": 1350,
+          "to": 1790
+        },
+        "text": " punya",
+        "tokens": [
+          {
+            "text": " punya",
+            "timestamps": {
+              "from": "00:00:01,350",
+              "to": "00:00:01,730"
+            },
+            "offsets": {
+              "from": 1350,
+              "to": 1730
+            },
+            "id": 32781,
+            "p": 0.995587,
+            "t_dtw": 170
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:01,790",
+          "to": "00:00:02,190"
+        },
+        "offsets": {
+          "from": 1790,
+          "to": 2190
+        },
+        "text": " fitur",
+        "tokens": [
+          {
+            "text": " fit",
+            "timestamps": {
+              "from": "00:00:01,790",
+              "to": "00:00:02,020"
+            },
+            "offsets": {
+              "from": 1790,
+              "to": 2020
+            },
+            "id": 3318,
+            "p": 0.934236,
+            "t_dtw": 188
+          },
+          {
+            "text": "ur",
+            "timestamps": {
+              "from": "00:00:02,020",
+              "to": "00:00:02,190"
+            },
+            "offsets": {
+              "from": 2020,
+              "to": 2190
+            },
+            "id": 374,
+            "p": 0.999401,
+            "t_dtw": 206
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:02,190",
+          "to": "00:00:02,680"
+        },
+        "offsets": {
+          "from": 2190,
+          "to": 2680
+        },
+        "text": " Wi-Fi.",
+        "tokens": [
+          {
+            "text": " Wi",
+            "timestamps": {
+              "from": "00:00:02,190",
+              "to": "00:00:02,310"
+            },
+            "offsets": {
+              "from": 2190,
+              "to": 2310
+            },
+            "id": 14035,
+            "p": 0.237777,
+            "t_dtw": 226
+          },
+          {
+            "text": "-",
+            "timestamps": {
+              "from": "00:00:02,420",
+              "to": "00:00:02,440"
+            },
+            "offsets": {
+              "from": 2420,
+              "to": 2440
+            },
+            "id": 12,
+            "p": 0.960461,
+            "t_dtw": 240
+          },
+          {
+            "text": "Fi",
+            "timestamps": {
+              "from": "00:00:02,440",
+              "to": "00:00:02,600"
+            },
+            "offsets": {
+              "from": 2440,
+              "to": 2600
+            },
+            "id": 13229,
+            "p": 0.861704,
+            "t_dtw": 252
+          },
+          {
+            "text": ".",
+            "timestamps": {
+              "from": "00:00:02,680",
+              "to": "00:00:02,680"
+            },
+            "offsets": {
+              "from": 2680,
+              "to": 2680
+            },
+            "id": 13,
+            "p": 0.736468,
+            "t_dtw": 266
+          },
+          {
+            "text": "[_TT_134]",
+            "timestamps": {
+              "from": "00:00:02,680",
+              "to": "00:00:02,680"
+            },
+            "offsets": {
+              "from": 2680,
+              "to": 2680
+            },
+            "id": 50498,
+            "p": 0.0528781,
+            "t_dtw": -1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,12 +26,12 @@ import {collectEntries,createZip} from '../tools/zip-core.mjs';
 import {inspectZip} from '../tools/zip-preflight.mjs';
 import {validateAddon} from '../tools/validate-addon.mjs';
 const digest=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-function snapshot(dir){const result={};function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory())walk(f);else if(e.isFile())result[path.relative(dir,f)]=digest(f)}}walk(dir);return result;}
+function snapshot(dir){const result={};function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory())walk(f);else if(e.isFile())result[path.relative(dir,f).split(path.sep).join("/")]=digest(f)}}walk(dir);return result;}
 test('FILE CHANGE ONLY pilot registers draft and review, revises one file, preserves old projects and exports',async()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-prompt-pilot-'));const root=path.join(tmp,'master');fs.mkdirSync(root);
  try{
   const entries=await masterEntries(ROOT);for(const e of entries){const dest=path.join(root,e.name.replace(/^MotionGraphic-Studio\//,''));if(e.isDirectory)fs.mkdirSync(dest,{recursive:true});else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(e.absolute,dest)}}
-  const env={...process.env,NODE_PATH:[path.join(ROOT,'node_modules'),process.env.NODE_PATH].filter(Boolean).join(path.delimiter),MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(tmp,'handoff')};
+  const env={...process.env,NODE_PATH:[path.join(ROOT,'node_modules'),process.env.NODE_PATH].filter(Boolean).join(path.delimiter),MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(tmp,'handoff'),MG_CAPTION_CACHE:path.join(tmp,'isolated-caption-cache')};
   const run=(tool,args=[])=>spawnSync(process.execPath,[path.join(root,'tools',tool),...args],{cwd:root,env,encoding:'utf8',timeout:120000});
   const ok=r=>assert.equal(r.status,0,r.stdout+'\n'+r.stderr);
   const old=fs.readdirSync(path.join(root,'projects'),{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('_')&&!e.name.startsWith('.')).map(e=>e.name);const original=Object.fromEntries(old.map(n=>[n,snapshot(path.join(root,'projects',n))]));
@@ -54,7 +54,19 @@ test('FILE CHANGE ONLY pilot registers draft and review, revises one file, prese
   const latest=path.join(tmp,'handoff/Master/CHATGPT-LATEST.zip');const handoffHash=digest(latest);assert.ok(inspectZip(latest).paths.includes('MotionGraphic-Studio/'+rel));assert.ok(!inspectZip(latest).paths.some(p=>p.endsWith('/library/masuk/old.zip')));
   // A stale narration plan on a declared review cannot replace a good handoff.
   const narr=path.join(project,'src/config/narration.json');const raw=fs.readFileSync(narr);const n=JSON.parse(raw);n.beats[0].text+=' drift';fs.writeFileSync(narr,JSON.stringify(n));assert.notEqual(run('zip-video.mjs',['--chatgpt']).status,0);assert.equal(digest(latest),handoffHash);ok(run('zip-video.mjs',['--diagnostic']));const diagnostic=fs.readdirSync(path.dirname(latest)).find(x=>x.startsWith('CHATGPT-DIAGNOSTIC-')&&x.endsWith('.zip'));assert.ok(diagnostic);const diagnosticPaths=inspectZip(path.join(path.dirname(latest),diagnostic)).paths;assert.ok(diagnosticPaths.includes('MotionGraphic-Studio/DIAGNOSTIC-NOT-PRODUCTION.json'));assert.ok(diagnosticPaths.includes('MotionGraphic-Studio/diagnostic-static-report.txt'));assert.equal(digest(latest),handoffHash);fs.writeFileSync(narr,raw);
-  for(const name of old)assert.deepEqual(snapshot(path.join(root,'projects',name)),original[name],name+' changed');
+  for(const name of old){
+   const dir=path.join(root,'projects',name),after=snapshot(dir),before=original[name];
+   // Handoff may add generated review evidence, never alter existing creative files.
+   const generatedOwners={'production/AUDIO-INVENTORY.json':'audio-inventory-v1','production/VO-TIMELINE.json':'vo-timeline-v1','production/vo-asr/INDEX.json':'auto-vo-asr-v1'};
+   for(const [file,digest] of Object.entries(before)){
+    assert.ok(Object.hasOwn(after,file),name+'/'+file+' removed');
+    if(!Object.hasOwn(generatedOwners,file))assert.equal(after[file],digest,name+'/'+file+' changed');
+   }
+   for(const file of Object.keys(after).filter(f=>!(f in before)||Object.hasOwn(generatedOwners,f))){
+    assert.ok(Object.hasOwn(generatedOwners,file),name+'/'+file+' unexpected');
+    const generated=JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));assert.equal(generated.generator,generatedOwners[file]);
+   }
+  }
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
 

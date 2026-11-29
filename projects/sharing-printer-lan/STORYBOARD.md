@@ -7,13 +7,13 @@
 | S01 | 9,27s | supaya satu printer bisa digunakan oleh beberapa komputer. | printer biasa, dua PC, headline, hasil cetak | retime 1,3x, path, hold | PC, kabel, printer, headline, 2 subtitle | 2 cue asli + VO kontinu; segment lokal 0f | V10 ACC referensi; sync provisional |
 | S02 | 11s | SCRIPT | fitur sharing, IP kedua PC | shared element, contextual topic hold | ikon, IP, kabel, dua headline | cue asli | V13 ACC referensi |
 | S03 | 23s | Intro ACC referensi; tail rekaman/sync provisional | zoom host → keycaps 2D → Run → direct command → Network Center → sharing/save | key press sebelum UI, typing + hold, menu retimed sesuai VO | keycaps, command guide, UI, cursor, subtitle | VO intro + tail clean, typing dan klik; shortcut omit | ACC opening reference, native review |
-| S04 | 18s | SCRIPT | Devices and Printers → Printer Properties → Sharing → OK | cursor click | UI, dialog, cursor, cue | planned | referensi visual ACC |
-| S05 | 15s | SCRIPT | Win+R, UNC, Connect, instalasi | natural typing | desktop, Run, Explorer, cursor, cue | planned | referensi visual ACC |
+| S04 | 13,17s | SCRIPT | Devices and Printers → Printer Properties → Sharing → OK | cursor click | UI, dialog, cursor, cue | planned | referensi visual ACC |
+| S05 | 13s | SCRIPT | Win+R, UNC, Connect, instalasi | natural typing | desktop, Run, Explorer, cursor, cue | planned | referensi visual ACC |
 | S06 | 13s | SCRIPT | Notepad → Print → pilih EPSON → LAN → USB → hasil dan host tetap menyala | cursor, action/reaction, path motion, hold | UI, kursor, kabel, printer, kertas, subtitle | planned/omit | ACC referensi |
 | S07 | 7,5s | SCRIPT | bubble percakapan → printer → komentar Aku juga pernah pakai cara ini. | fade, reflow, natural typing, hold; tanpa slide/getar | bubble, avatar, printer, teks Props, caret, ikon kirim, subtitle | planned/omit | VO dan visual referensi ACC |
 | S08 | 6s | silent | mini-demo LAN/USB dan cetak → Sharing Printer Tanpa Wi-Fi, skala 88% | fade, progressive reveal, hero hold | monitor, kabel, printer, judul per baris, scale | planned/omit | ACC referensi |
 
-Timing aktif 3241 frames (108,03s); S01–S03 VO tersedia, S04–S07 belum rekaman; S08 silent.
+Timing aktif 2908 frames (96,93s); S01–S05 VO tersedia, S06–S07 belum rekaman; S08 silent.
 
 
 ## V10 — ACC referensi 2026-11-28
@@ -29,4 +29,8 @@ S01-R/S01: VO full kontinu 5,64s mulai global 224f, tanpa gap pada batas 282f. S
 
 **Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
 
-**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.
+**Riwayat — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.
+
+**Aktif — S04–S05 Relaxed Opening ACC (2026-11-29):** S04 1328–1723f (395f), S05 1723–2113f (390f), total 2908f (96,93s), cover hero 2907f. VO candidate exact preview, original+EDL retained, phrase guide provisional. S06–S08 shift -205f globally; local motion unchanged. Native QA, ASR, Sound/Final ACC pending.
+
+**Aktif — S06–S07 V4 preview ACC (2026-11-29):** S06 2113–2433f (320f), S07 2433–2651f (218f), S08 2651–2831f, total 2831f (94,37s). Seluruh VO telah terpasang. S06 teks draft historis belum terverifikasi terhadap rekaman baru; guide playback OFF sampai ASR. S07 guide frasa provisional. Audio C exact preview, EDL dan original disimpan. Native motion audit, ASR, Sound/Final ACC pending.

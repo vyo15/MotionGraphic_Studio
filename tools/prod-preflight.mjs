@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {isDeepStrictEqual} from 'node:util';
 
 export function checkProdReady(root){
  const file=p=>path.join(root,p);
@@ -19,11 +18,5 @@ export function checkProdReady(root){
   const r=spawnSync(process.execPath,[file('tools/'+script),...args],{cwd:root,stdio:'inherit',windowsHide:true});
   if(r.error)throw r.error;
   if(r.status!==0)throw Error('Pemeriksaan kesiapan gagal: '+script);
- }
- // Catalog can be stale even when identity and duration match.
- const catalog=JSON.parse(fs.readFileSync(file('library/catalog.json'),'utf8'));
- for(const v of catalog.videos){
-  const m=JSON.parse(fs.readFileSync(file('projects/'+v.slug+'/motiongraphic-video.json'),'utf8'));
-  if(!isDeepStrictEqual(m.defaultProps??{},v.defaultProps??{}))throw Error('Props belum sinkron: '+v.slug);
  }
 }

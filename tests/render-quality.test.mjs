@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {ROOT} from '../tools/menu-helper.mjs';
-import {RENDER_PROFILES,encoderFlags,capcutOverrides,resolveRenderProfile,renderProfileChoices,defaultRenderProfile,renderVisualProps} from '../tools/render-profiles.mjs';
+import {ROOT,readCatalog} from '../tools/menu-helper.mjs';
+import {classifyRenderProject,checkRenderInput} from '../tools/spatial-render-gate.mjs';
+import {chooseInteractiveRenderScope,resolveMode,makeRenderPlan} from '../tools/render-plan.mjs';
+import {RENDER_PROFILES,encoderFlags,capcutOverrides,resolveRenderProfile,renderProfileChoices,defaultRenderProfile,renderVisualProps,chooseInteractiveRenderProfile} from '../tools/render-profiles.mjs';
 
 test('High quality CapCut uses H264 CRF 16, PNG frames, BT709, 48k AAC and no contradictory bitrate',()=>{
  const flags=encoderFlags('capcut');
@@ -17,7 +19,7 @@ test('High quality CapCut uses H264 CRF 16, PNG frames, BT709, 48k AAC and no co
  assert.equal(resolveRenderProfile('2'),'caption-review');
  assert.equal(resolveRenderProfile('3'),'preview');
  assert.equal(resolveRenderProfile('4'),'high');assert.throws(()=>resolveRenderProfile('5'));
- assert.equal(resolveRenderProfile('capcut'),'capcut');assert.ok(!renderProfileChoices().some(r=>r[1]==='capcut'));assert.equal(defaultRenderProfile('full'),'social');assert.equal(defaultRenderProfile('scene'),'preview');
+ assert.equal(resolveRenderProfile('capcut'),'capcut');assert.ok(!renderProfileChoices({legacy:true},'full').some(r=>r[1]==='capcut'));assert.equal(defaultRenderProfile('full'),'social');assert.equal(defaultRenderProfile('scene'),'preview');
  assert.ok(RENDER_PROFILES.capcut.label.includes('SFX'));
 });
 
@@ -40,12 +42,51 @@ test('CapCut temporary props keep every edit and SFX, hide VO, music, guide; nev
  assert.throws(()=>capcutOverrides(null));
 });
 
-test('Existing menu route offers native Social while retaining all 4 render modes',()=>{
- const source=fs.readFileSync(path.join(ROOT,'tools/studio-menu.mjs'),'utf8');
- assert.match(source,/renderProfileChoices\(\)/);
- assert.match(source,/--profile',profile/);
- assert.match(source,/renderChoices/);
- assert.match(source,/runScript\('render-menu\.mjs'/);
+test('Both interactive entrypoints use one scope and quality picker; CLI aliases remain stable',()=>{
+ for(const file of ['tools/studio-menu.mjs','tools/render-menu.mjs']){
+  const source=fs.readFileSync(path.join(ROOT,file),'utf8');
+  assert.match(source,/await chooseInteractiveRenderScope\(/);
+  assert.match(source,/await chooseInteractiveRenderProfile\(/);
+ }
+ const menu=fs.readFileSync(path.join(ROOT,'tools/studio-menu.mjs'),'utf8');
+ assert.match(menu,/--profile',profile/);assert.match(menu,/runScript\('render-menu\.mjs'/);
+ assert.equal(resolveMode('3'),'selected');assert.equal(resolveMode('4'),'all');
+});
+const answers=(...values)=>async()=>{assert.ok(values.length,'unexpected prompt');return values.shift()};
+const quiet=()=>{};
+test('Three interactive scopes preserve full, single, selected, all and cancellation',async()=>{
+ const v={id:'DemoVideo',title:'Demo',fps:30,durationInFrames:60,segments:[{id:'Demo-01',title:'One',startFrame:0,durationInFrames:30},{id:'Demo-02',title:'Two',startFrame:30,durationInFrames:30}]};
+ for(const [input,mode,selection] of [[['1'],'full',''],[['2','2'],'scene','2'],[['2','1,2'],'selected','1,2'],[['3'],'all','']]){
+  const got=await chooseInteractiveRenderScope(v,answers(...input),quiet);assert.equal(got.mode,mode);assert.deepEqual(got.plan,makeRenderPlan(v,mode,selection));
+ }
+ assert.equal(await chooseInteractiveRenderScope(v,answers(''),quiet),null);
+ assert.equal(await chooseInteractiveRenderScope(v,answers('2',''),quiet),null);
+ await assert.rejects(chooseInteractiveRenderScope(v,answers('2','1,1'),quiet),/lebih dari sekali/);
+ await assert.rejects(chooseInteractiveRenderScope(v,answers('4'),quiet),/Pilih mode/);
+});
+test('Two quality choices route HQ by source contract, not gate outcome; quick preview retains Props',async()=>{
+ const legacy={legacy:true,m:{}},optIn={legacy:false,m:{captionContract:'word-caption-v1'}},modern={legacy:false,m:{designContract:'compact-balanced-v1'}};
+ for(const [p,mode,hq] of [[legacy,'full','high'],[modern,'full','high'],[optIn,'full','social'],[optIn,'scene','high'],[optIn,'all','high'],[optIn,'selected','high']]){
+  const choices=renderProfileChoices(p,mode);assert.equal(choices.length,2);assert.deepEqual(choices.map(r=>r[1]),[hq,'preview']);
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('1'),quiet),hq);
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('2'),quiet),'preview');
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers(''),quiet),mode==='full'?hq:'preview');
+ }
+ assert.equal(await chooseInteractiveRenderProfile(legacy,'full',answers('0'),quiet),null);
+ await assert.rejects(chooseInteractiveRenderProfile(legacy,'full',answers('4'),quiet),/Pilih kualitas/);
+ assert.equal(renderProfileChoices({legacy:true,m:{captionContract:'broken'}},'full')[0][1],'social');
+ assert.throws(()=>checkRenderInput({legacy:true},{},{kind:'full'},'social'),/opt-in/);
+ assert.doesNotThrow(()=>checkRenderInput(legacy,{},{kind:'full'},'high'));
+ assert.deepEqual(encoderFlags('social'),encoderFlags('high'));
+ assert.deepEqual(encoderFlags('caption-review'),encoderFlags('preview'));
+ const props={showVoiceover:true,showCaptions:true,showSfx:true,showMusic:false};assert.deepEqual(renderVisualProps(props,undefined,'preview'),props);assert.deepEqual(renderVisualProps(props,undefined,'high'),props);
+});
+test('Current registered projects resolve by actual manifest; legacy Shutdown HQ passes the input gate',()=>{
+ for(const video of readCatalog().videos??[]){
+  const project=classifyRenderProject(ROOT,video),profile=renderProfileChoices(project,'full')[0][1];
+  assert.equal(profile,project.m?.captionContract!==undefined?'social':'high');
+  if(project.legacy&&profile==='high')assert.doesNotThrow(()=>checkRenderInput(project,video,makeRenderPlan(video,'full')[0],profile));
+ }
 });
 
 test('CLI CapCut mock end-to-end passes temporary props+encoder flags and cleans temp files',()=>{

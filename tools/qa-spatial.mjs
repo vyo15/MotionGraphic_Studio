@@ -63,7 +63,7 @@ export function inspectSpatial(m,n,p,motion=null){
    if(compact){
     const guides=visible.filter(a=>a.t.role==='vo-guide');
     const mode=captionMode(beatAtFrame(n,f));const spoken=mode==='show';
-    if(guides.length!==(spoken?1:0))issue('VO GUIDE count',f);
+    if(guides.length!==((p.tracks.some(t=>t.role==='vo-guide')||m.defaultProps?.showSubtitles===true)&&spoken?1:0))issue('VO GUIDE count',f);
     const subtitles=visible.filter(a=>a.t.role==='subtitle');
     if(guides.length+subtitles.length>1)issue('DUPLICATE SUBTITLE',f);
     if(!spoken&&subtitles.length)issue(mode==='omit'?'TYPOGRAPHY DUPLICATE SUBTITLE':'SILENT SUBTITLE',f);

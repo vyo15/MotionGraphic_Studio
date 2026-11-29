@@ -6,8 +6,10 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createPreflightLog} from './studio-preflight.mjs';
 import {prepareNewProjectFonts,restoreSharingPrinterFonts} from './font-library.mjs';
+import {requireNode} from './environment-setup.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 console.log('[STUDIO] Persiapan otomatis...');
+try{requireNode();}catch(e){console.error('[STUDIO] '+e.message);process.exit(1);}
 if(fs.existsSync(path.join(root,'motiongraphic-video.json'))){
   console.error('[LOKASI PROJECT SALAH] motiongraphic-video.json ditemukan di ROOT Master Studio.');
   console.error('Jangan copy isi src/ dan public/ video ke root. Pulihkan backup, lalu gunakan FILE CHANGE ONLY dengan path projects/<slug>/ dari root.');
@@ -17,12 +19,17 @@ if(fs.existsSync(path.join(root,'motiongraphic-video.json'))){
 const cli=path.join(root,'node_modules','@remotion','cli','remotion-cli.js');
 if(!fs.existsSync(cli)||!fs.existsSync(path.join(root,'node_modules','typescript','package.json'))){
   console.log('[STUDIO] Instal dependency pertama kali (perlu internet)...');
-  const npm=process.platform==='win32'?'npm.cmd':'npm';
-  const r=spawnSync(npm,['ci','--no-audit','--no-fund'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'});
+  const npm=process.env.npm_execpath;
+  if(!npm||!fs.existsSync(npm)){console.error('[STUDIO] Jalankan npm install dari terminal dahulu.');process.exit(1);}
+  const r=spawnSync(process.execPath,[npm,'ci','--no-audit','--no-fund'],{cwd:root,stdio:'inherit',shell:false});
   if(r.status!==0){console.error('[ERROR] npm ci gagal. Pastikan Node.js LTS dan internet aktif.');process.exit(r.status||1)}
 }
 try{
  const log=createPreflightLog();
+ if(process.env.MG_AUTO_SETUP!=='0'){
+  const env=spawnSync(process.execPath,[path.join(root,'tools/environment-setup.mjs')],{cwd:root,stdio:'inherit',windowsHide:true});
+  if(env.status!==0)console.warn('[ENV] Setup belum lengkap; editing dapat lanjut jika static gate lulus. ASR/render yang membutuhkan tool tersebut tetap pending. Gunakan menu Check & Repair Environment.');
+ }else console.log('[ENV] Auto setup disabled (MG_AUTO_SETUP=0).');
  if(restoreSharingPrinterFonts(root))console.log('[FONT] Sharing Printer: missing local pack restored from verified library.');
  const fonts=prepareNewProjectFonts(root);
  if(fonts.length)console.log('[FONT] Local font provisioned: '+fonts.join(', '));

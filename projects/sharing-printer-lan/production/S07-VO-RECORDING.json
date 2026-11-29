@@ -1,0 +1,88 @@
+{
+  "status": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
+  "originalFile": "public/audio/voiceover/s07-original.mp3",
+  "originalSha256": "9d86c4e60aef84481e533f730a801b130e8232561fab4162630a8131b19ff453",
+  "activeFile": "public/audio/voiceover/s07-vo-natural.wav",
+  "activeSha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
+  "candidate_seconds": 4.824,
+  "sampleRate": 48000,
+  "candidateSamples": 231552,
+  "globalStart": 2433,
+  "localStartFrame": 4,
+  "localEndFrameExclusive": 149,
+  "motionFrameMap": [
+    [
+      0,
+      0
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      43,
+      43
+    ],
+    [
+      65,
+      65
+    ],
+    [
+      73,
+      73
+    ],
+    [
+      104,
+      104
+    ],
+    [
+      119,
+      115
+    ],
+    [
+      126,
+      121
+    ],
+    [
+      143,
+      132
+    ],
+    [
+      195,
+      191
+    ],
+    [
+      204,
+      199
+    ],
+    [
+      224,
+      217
+    ]
+  ],
+  "preview": "Sharing-Printer-S06-S07-Preview-Smart-Gap-Stretch.mp4",
+  "method": "Exact approved V4 S07 WAV; FFmpeg decode + static gain -4.5 dB, no stretch or edits.",
+  "asr": "PENDING; no listening verification by assistant",
+  "caption_frames_provisional": [
+    [
+      4,
+      53,
+      "Kalau kamu punya pengalaman"
+    ],
+    [
+      53,
+      91,
+      "soal sharing printer,"
+    ],
+    [
+      91,
+      149,
+      "coba tulis di kolom komentar."
+    ]
+  ],
+  "original_seconds": 4.824
+}

@@ -23,6 +23,8 @@ Selalu baca board, manifest, narration, state, lock/source terkait sebelum memba
 - `FINAL`: hanya ACC jika final QA/render atau state memang menyatakannya; visual ACC saja bukan final.
 - `PERUBAHAN TERBUKA`: tulis scope revisi, keputusan yang masih DRAFT, apa yang tetap LOCKED, dan konflik metadata bila ada.
 
+**VO Guide untuk record/generate:** selain tampilan VO asli, timing dan empat status di atas, aktifkan format `VOXCPM2 GENERATION GUIDE LOCK v1.0` di `WORKFLOW-VO-UNIVERSAL.md`. Paket generation lengkap per scene/continuous yang diminta, dengan Full Control Instruction, Target Text A/B/C, arah intonasi/gap, rekomendasi dan preflight karakter; silent tanpa generation. Permintaan record umum memakai default VoxCPM2, manual-only mengikuti arahan latihan tanpa setting TTS wajib. Scope kecil tetap target saja; milestone/awal chat tetap board penuh. Kandidat TTS tidak mengubah narration, state, ACC atau generated board.
+
 Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene lain**. Perbarui status scene yang disetujui dan `decisionLog` di `PRODUCTION-STATE.json` melalui FILE CHANGE ONLY; jalankan generator ulang. Jangan mengubah VO text approval jika yang di-ACC hanya visual, dan sebaliknya.
 
 **Jika status ACC hanya ada dalam percakapan namun tidak tersimpan dalam ZIP terbaru:** sebutkan bahwa metadata ZIP mungkin tertinggal; minta dasar/konfirmasi hanya jika tidak ada bukti lain. Jangan diam-diam menganggap DRAFT sebagai final.
@@ -48,7 +50,7 @@ Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene l
 
 ## 5. Empat gate QA
 
-1. **Data:** semua scene dan VO terlihat; timing tidak tumpang tindih/hilang; cover silent benar.
+1. **Data:** semua scene dan VO terlihat; timing tidak tumpang tindih/hilang; cover tanpa VO/subtitle benar; audio outro mengikuti Sound Direction.
 2. **Editorial:** status tidak tertukar, keputusan ACC tidak berubah; catatan per-scene akurat.
 3. **Teknis:** generator idempotent (run kedua tidak mengganti board bila tidak ada perubahan), `npm run sync` berhasil, ZIP include board.
 4. **Visual/Audio:** preview MP4 dan listening adalah uji terpisah, **bukan** otomatis lulus karena metadata benar.

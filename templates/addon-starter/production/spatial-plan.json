@@ -848,7 +848,7 @@
   "intelligenceContract": "visual-intelligence-v1",
   "interactions": [],
   "subtitlePolicy": {
-    "preview": "required",
+    "preview": "optional",
     "high": "none",
     "capcut": "none",
     "social": "none"

@@ -10,7 +10,7 @@
   "fps": 30,
   "durationInFrames": 600,
   "defaultProps": {
-    "showSubtitles": true,
+    "showSubtitles": false,
     "showSfx": true,
     "sfxGain": 1,
     "showSafeZone": false,

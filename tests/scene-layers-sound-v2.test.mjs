@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 const root=resolve('.');
 const project=join(root,'projects/easy2boot-multiboot-reels');
 const read=rel=>readFileSync(join(project,rel),'utf8');
-test('Easy2Boot visual layers call sites are independent for S01/S02',()=>{
+test('Easy2Boot visual layers call sites are independent for S01/S02',{skip:!existsSync(project)},()=>{
   for(const file of ['Scene01Problem.tsx','Scene02Solution.tsx']){
     const code=read('src/scenes/'+file);
     assert.match(code,/<Interactive\.G name="S0[12] — /);
@@ -16,7 +16,7 @@ test('Easy2Boot visual layers call sites are independent for S01/S02',()=>{
   assert.match(read('src/scenes/Scene02Solution.tsx'),/Card Break: semua kepingan/);
   assert.match(read('src/scenes/Scene02Solution.tsx'),/ISO: 3 kartu installer/);
 });
-test('Only frame-specific SFX track plays on full and segment compositions',()=>{
+test('Only frame-specific SFX track plays on full and segment compositions',{skip:!existsSync(project)},()=>{
   for(const file of ['src/Video.tsx','src/SegmentVideo.tsx']){
     const code=read(file);
     assert.match(code,/<SceneSoundCues sceneIndex=/);

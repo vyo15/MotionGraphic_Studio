@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
 import {loadLibrary,selectAsset,prepare} from '../tools/sfx-local.mjs';
-import {POLICY,external,validatePreferences,soundApprovalRows,cueApprovalFingerprint} from '../tools/sfx-audition-policy.mjs';
+import {POLICY,external,validatePreferences,soundApprovalRows,cueApprovalFingerprint,suggestedMotionGain} from '../tools/sfx-audition-policy.mjs';
 import {sceneReview,libraryReview,validateSelection,writeReview,projectFingerprint} from '../tools/sound-review.mjs';
 import {checkSoundCues} from '../tools/qa-sound-cues.mjs';
 const assets=loadLibrary(),a=assets.find(x=>x.id==='mouse-click-01'),b=assets.find(x=>x.id==='mouse-click-02');
@@ -26,3 +26,35 @@ test('demo-first template exposes motion, A/B, explicit approval and copy fallba
  assert.equal((html.match(/\/\*__REVIEW_DATA__\*\//g)||[]).length,1);
  assert.doesNotThrow(()=>new Function(html.split('<script>')[1].split('</script>')[0].replace('/*__REVIEW_DATA__*/','{}')));
 });
+
+test('motionSound gain respects visual weight, measured signal proxy and explicit override',()=>tmp(d=>{
+ const h={target:'panel',event:'reveal',scale:'small',required:true,reason:'light panel'};
+ const a0={gainDb:-16,shortRmsDb:-12};
+ assert.equal(suggestedMotionGain(a0,h,'subtle'),-20);
+ assert.equal(suggestedMotionGain(a0,{...h,scale:'large'},'strong'),-11);
+ assert.equal(suggestedMotionGain({...a0,shortRmsDb:-30},h),-14);
+ const asset=assets.find(a=>a.id==='pop-cartoon-clean-01');if(!asset)return;
+ const out=path.join(d,'staging');
+ const q={schemaVersion:1,cues:[{id:'pop',scene:'S01',action:'panel reveals',impactFrame:20,status:'ready',role:'reveal',character:'recorded',assetId:asset.id,motionSound:h,gainDb:-23}]};
+ prepare(m,q,out,assets);
+ const c=JSON.parse(fs.readFileSync(path.join(out,'production/sound-cues.json'))).cues[0];
+ assert.equal(c.gainDb,-23);assert.deepEqual(c.motionSound,h);
+}));
+test('motionSound breaks compatible selection ties without overriding preferred or physical role',()=>{
+ if(!has)return;
+ const motionSound={target:'button',event:'contact',scale:'small',required:true,reason:'physical click'};
+ const r={...req,motionSound,usage:new Map([[a.id,2]])};
+ assert.equal(selectAsset([a,b],r).id,b.id);
+ const preferred={...a,auditionPreferences:[{role:'single-click',preference:'preferred',intensity:'normal'}]};
+ assert.equal(selectAsset([preferred,b],r).id,a.id);
+});
+test('required motion sound cannot silently omit when no compatible legal asset exists',()=>tmp(d=>{
+ const h={target:'mouse',event:'contact',scale:'small',required:true,reason:'right click'};
+ const out=path.join(d,'staging');
+ const r={...q.cues[0],role:'right-click',tags:['mouse','right-click'],motionSound:h};
+ assert.throws(()=>prepare(m,{schemaVersion:1,cues:[r]},out,assets),/Required motion sound/);
+ assert.equal(fs.existsSync(out),false);
+ assert.throws(()=>prepare(m,{schemaVersion:1,cues:[{...r,status:'omit',reason:'missing'}]},out,assets),/Required motion sound/);
+ prepare(m,{schemaVersion:1,cues:[{...r,motionSound:{...h,required:false}}]},out,assets);
+ const c=JSON.parse(fs.readFileSync(path.join(out,'production/sound-cues.json'))).cues[0];assert.equal(c.assetGap,true);
+}));

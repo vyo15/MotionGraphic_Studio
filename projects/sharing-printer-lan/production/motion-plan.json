@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "69a34e5e252f20c2b521a68f19caabe5dde637040c8748f7dca8e2bc029fd2f3",
+  "narrationHash": "32c74bd8b7c366960cc6be4a243a678b97316094e008687580a63a2e1d587cb8",
   "beats": [
     {
       "beatIndex": 0,
@@ -577,7 +577,7 @@
       "intent": "sequence",
       "motion": "cursor-action",
       "focusTarget": "Control Panel → Devices and Printers",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Save changes → Network and Sharing Center",
       "stateOut": "Control Panel → Devices and Printers",
       "handoff": {
@@ -585,9 +585,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 120,
-        "reaction": 120,
-        "holdStart": 128
+        "action": 48,
+        "reaction": 48,
+        "holdStart": 56
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -600,7 +600,7 @@
       "intent": "click",
       "motion": "cursor-action",
       "focusTarget": "Printer properties",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Control Panel → Devices and Printers",
       "stateOut": "Printer properties",
       "handoff": {
@@ -608,9 +608,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 89,
-        "reaction": 89,
-        "holdStart": 90
+        "action": 115,
+        "reaction": 115,
+        "holdStart": 123
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -624,7 +624,7 @@
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "Sharing tab",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Printer properties",
       "stateOut": "Sharing tab",
       "handoff": {
@@ -632,9 +632,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 60,
-        "reaction": 60,
-        "holdStart": 68
+        "action": 8,
+        "reaction": 8,
+        "holdStart": 16
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -647,7 +647,7 @@
       "intent": "click",
       "motion": "state-transform",
       "focusTarget": "Share this printer",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Sharing tab",
       "stateOut": "Share this printer",
       "handoff": {
@@ -655,9 +655,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 30,
-        "reaction": 30,
-        "holdStart": 38
+        "action": 9,
+        "reaction": 9,
+        "holdStart": 17
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -670,7 +670,7 @@
       "intent": "click",
       "motion": "result-hold",
       "focusTarget": "OK",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Share this printer",
       "stateOut": "OK",
       "handoff": {
@@ -678,9 +678,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 30,
-        "reaction": 30,
-        "holdStart": 38
+        "action": 21,
+        "reaction": 21,
+        "holdStart": 29
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -693,7 +693,7 @@
       "intent": "shift-focus",
       "motion": "focus-handoff",
       "focusTarget": "Komputer kedua",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "OK",
       "stateOut": "Komputer kedua",
       "handoff": {
@@ -701,9 +701,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 83,
-        "reaction": 83,
-        "holdStart": 84
+        "action": 68,
+        "reaction": 68,
+        "holdStart": 76
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -716,7 +716,7 @@
       "intent": "click",
       "motion": "cursor-action",
       "focusTarget": "Win + R",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Komputer kedua",
       "stateOut": "Win + R",
       "handoff": {
@@ -724,9 +724,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 6,
-        "reaction": 6,
-        "holdStart": 14
+        "action": null,
+        "reaction": null,
+        "holdStart": 28
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -739,7 +739,7 @@
       "intent": "type",
       "motion": "natural-typing",
       "focusTarget": "UNC address",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Win + R",
       "stateOut": "UNC address",
       "handoff": {
@@ -747,9 +747,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 78,
-        "reaction": 78,
-        "holdStart": 86
+        "action": 83,
+        "reaction": 83,
+        "holdStart": 91
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -762,7 +762,7 @@
       "intent": "point",
       "motion": "hold",
       "focusTarget": "Printer terlihat",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "UNC address",
       "stateOut": "Printer terlihat",
       "handoff": {
@@ -770,9 +770,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 30,
-        "reaction": 30,
-        "holdStart": 38
+        "action": 24,
+        "reaction": 24,
+        "holdStart": 32
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -785,7 +785,7 @@
       "intent": "click",
       "motion": "result-hold",
       "focusTarget": "Connect → instalasi selesai",
-      "reason": "Aksi sesuai preview ACC; reaksi diikuti hold.",
+      "reason": "ACC preview Relaxed Opening: piecewise local motion map and VO phrase pacing; native review pending.",
       "stateIn": "Printer terlihat",
       "stateOut": "Connect → instalasi selesai",
       "handoff": {
@@ -793,9 +793,9 @@
         "reason": "Pertahankan jendela atau alihkan fokus ke client."
       },
       "phases": {
-        "action": 126,
-        "reaction": 126,
-        "holdStart": 134
+        "action": 42,
+        "reaction": 42,
+        "holdStart": 50
       },
       "camera": null,
       "collisionPolicy": "UI dan dialog asli dalam viewport, subtitle di screen space.",
@@ -808,17 +808,17 @@
       "intent": "result",
       "motion": "cursor-action",
       "focusTarget": "Dokumen dan dialog Print",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
+      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
       "stateIn": "S05 printer terpasang",
-      "stateOut": "EPSON dipilih",
+      "stateOut": "Dialog Print",
       "handoff": {
         "type": "carry",
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 18,
-        "reaction": 87,
-        "holdStart": 117
+        "action": 14,
+        "reaction": 43,
+        "holdStart": 73
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -830,18 +830,18 @@
       "beatIndex": 28,
       "intent": "flow",
       "motion": "path-motion",
-      "focusTarget": "Print → LAN → USB → kertas",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
-      "stateIn": "EPSON dipilih",
-      "stateOut": "Kertas keluar",
+      "focusTarget": "Pilih printer",
+      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
+      "stateIn": "Dialog Print",
+      "stateOut": "EPSON dipilih",
       "handoff": {
         "type": "carry",
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 31,
-        "reaction": 54,
-        "holdStart": 149
+        "action": 4,
+        "reaction": 45,
+        "holdStart": 58
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -853,18 +853,18 @@
       "beatIndex": 29,
       "intent": "point",
       "motion": "selective-emphasis",
-      "focusTarget": "Komputer host tetap menyala",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
-      "stateIn": "Kertas keluar",
-      "stateOut": "Host menyala",
+      "focusTarget": "Print → LAN → USB",
+      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
+      "stateIn": "EPSON dipilih",
+      "stateOut": "Aliran data ke printer",
       "handoff": {
         "type": "carry",
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 0,
-        "reaction": 18,
-        "holdStart": 18
+        "action": 25,
+        "reaction": 50,
+        "holdStart": 77
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -877,9 +877,9 @@
       "beatIndex": 30,
       "intent": "result",
       "motion": "result-hold",
-      "focusTarget": "Host dan hasil cetak",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
-      "stateIn": "Host menyala",
+      "focusTarget": "Hasil cetak dan komputer host",
+      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
+      "stateIn": "Aliran data ke printer",
       "stateOut": "Host menyala",
       "handoff": {
         "type": "carry",
@@ -888,7 +888,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 0
+        "holdStart": 93
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -901,7 +901,7 @@
       "intent": "bridge",
       "motion": "motivated-cut",
       "focusTarget": "Bubble percakapan",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
+      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
       "stateIn": "Host menyala",
       "stateOut": "Percakapan terbentuk",
       "handoff": {
@@ -910,7 +910,7 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 17,
+        "reaction": 18,
         "holdStart": 28
       },
       "camera": null,
@@ -924,7 +924,7 @@
       "intent": "detail",
       "motion": "progressive-build",
       "focusTarget": "Printer mengeluarkan kertas",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
+      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
       "stateIn": "Percakapan terbentuk",
       "stateOut": "Kertas keluar",
       "handoff": {
@@ -932,9 +932,9 @@
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 11,
-        "reaction": 42,
-        "holdStart": 42
+        "action": 20,
+        "reaction": 37,
+        "holdStart": 38
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -947,7 +947,7 @@
       "intent": "type",
       "motion": "natural-typing",
       "focusTarget": "Komentar di dalam bubble",
-      "reason": "Preview referensi ACC; satu fokus per beat, hasil dan hold.",
+      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
       "stateIn": "Kertas keluar",
       "stateOut": "Komentar selesai",
       "handoff": {
@@ -955,9 +955,9 @@
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 0,
-        "reaction": 76,
-        "holdStart": 85
+        "action": 24,
+        "reaction": 100,
+        "holdStart": 108
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",

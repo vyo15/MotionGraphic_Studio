@@ -3,6 +3,7 @@
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve,join} from 'node:path';
+import {acquireProductionLock} from './production-lock.mjs';
 import {checkProdReady} from './prod-preflight.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 // Execute the Remotion JS CLI through Node, not a .cmd shell wrapper.
@@ -21,19 +22,19 @@ const args=['studio','src/index.ts','--port','3000'];
 if(process.env.MOTION_STUDIO_LAUNCHER==='1')args.push('--no-open');
 console.log('[REMOTION STUDIO] Satu editor: http://127.0.0.1:3000');
 console.log('[REMOTION STUDIO] Tidak menjalankan Hub, Visual Editor, atau Easy Editor.');
-let watcher=null,handoff=null,spatial=null,asr=null;
-function closeWatchers(){asr?.close();spatial?.close();handoff?.close();watcher?.close()}
+const unlock=acquireProductionLock(root,'workspace');
+process.on('exit',unlock);
+let watcher=null,spatial=null,asr=null;
+function closeWatchers(){asr?.close();spatial?.close();watcher?.close()}
 if(!prod){
  const {startAutoSync}=await import('./auto-sync-watch.mjs');
- const {startAutoChatgptExport}=await import('./auto-chatgpt-export.mjs');
  const {startAutoSpatial}=await import('./auto-spatial.mjs');
  const {startAutoVoAsr}=await import('./auto-vo-asr.mjs');
  watcher=startAutoSync({root});
  console.log('[AUTO SYNC] Aktif: source projects/; FILE CHANGE ONLY dipasang sebelum membuka Studio.');
  asr=startAutoVoAsr({root,isIdle:()=>watcher.isIdle()});
- console.log('[AUTO VO ASR] Aktif: projects/<slug>/production/vo-inbox/; kandidat review saja.');
- handoff=process.env.MOTION_STUDIO_AUTO_CHATGPT==='0'?null:startAutoChatgptExport({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});
- console.log(handoff?'[CHATGPT] ZIP otomatis setelah source stabil; tidak perlu command zip.':'[CHATGPT] ZIP otomatis nonaktif.');
+ console.log('[AUTO VO ASR] Aktif: VO playback terdeteksi + vo-inbox (fallback); kandidat review saja.');
+ console.log('[CHATGPT] ZIP manual: npm run zip. Dev tidak membuat ZIP.');
  spatial=process.env.MOTION_STUDIO_AUTO_SPATIAL==='0'?null:startAutoSpatial({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});
  console.log(spatial?'[AUTO SPATIAL] Sampling otomatis setelah source stabil; full/final melalui menu.':'[AUTO SPATIAL] Nonaktif.');
 }

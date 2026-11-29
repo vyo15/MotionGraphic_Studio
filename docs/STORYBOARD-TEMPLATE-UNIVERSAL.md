@@ -2,6 +2,10 @@
 
 **Status:** default kreatif untuk **video BARU**, diadaptasi dari prinsip *storytelling* Easy2Boot yang sudah ACC. Bukan perintah mengubah Easy2Boot atau video existing. Ketentuan user terbaru, brief spesifik, dan ACC tetap diutamakan.
 
+Gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md` untuk keputusan kreatif video baru; Social SEO memasok riset/intent dan fakta, bukan timeline baru.
+
+**Brief retention internal:** audiens dan pengetahuan awal, viewer promise, hook terpilih + alasan (alternatif internal bila belum ACC), first visual, bukti akhir dan batas teknis. Simpan di STORYBOARD.md existing.
+
 ## 1. Struktur naratif 8 tahap (bukan 8 scene wajib)
 
 | Urutan | Nama | Pertanyaan kreatif | Bukti visual yang dicari |
@@ -39,13 +43,14 @@
 | Scene, fase, status | Nomor/nama scene, tahap cerita, `DRAFT / REVISI / ACC / LOCKED` |
 | Rentang waktu/frame | Start–end detik dan frame eksklusif, durasi, FPS |
 | VO / beat | Teks VO persis yang diketahui, jeda, penekanan; tandai draft bila belum ACC |
-| Cue subtitle (bawah) / policy show–omit–none | Seluruh VO dalam frasa natural satu baris, Inter 36, transparan, start/end eksklusif, draft; silent/cover kosong; final OFF |
+| Cue subtitle (bawah) / policy show–omit–none | Rencana kebijakan word caption setelah VO aktual; tidak membuat overlay subtitle draft. Silent/cover kosong; waktu kata dari ASR/review. |
 | Supporting text (atas/dekat objek) | Maksimal satu penegasan tambahan per beat: isi, fungsi, waktu muncul/hilang, atau `omit` jika UI + subtitle cukup |
 | Objek/layout | Nama objek dan X/Y/skala/z-index, safe zone, hirarki perhatian |
 | Pemicu/aksi | Apa pemicu gerak, apa yang dilakukan objek atau kursor |
 | Reaksi/hasil | Apa yang berubah dan bagaimana penonton memverifikasinya |
+| Progress / mini payoff | Pengetahuan sebelum → sesudah, bukti, pertanyaan yang tersisa; tidak wajib efek atau scene baru |
 | Animasi | Masuk, easing, follow-through, overlap yang terkendali, kamera/zoom beralasan |
-| Hold | Lama diam setelah hasil, durasi baca di HP |
+| Hold | Lama diam setelah hasil, durasi baca di HP dan alasan pemahaman; bedakan meaningful hold dari repetisi |
 | Continuity/transisi | Objek/arah yang diteruskan, target posisi di scene berikutnya, range overlap |
 | Editable assets | Nama layer/Props, teks, geometry, waktu, warna, audio, kursor, sound cue |
 | QA | Keterbacaan, UI akurat, cursor hotspot, tumpang tindih, ACC, status uji |
@@ -54,7 +59,7 @@
 
 ## 3A. Sound plan storyboard (SEMUA VIDEO BARU)
 
-Untuk tiap beat dan sambungan scene, tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap transisi diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
+Untuk tiap beat dan sambungan scene, tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
 
 ### CLEAN FOCUS v2.1 — budget visual sebelum menggambar storyboard
 
@@ -87,7 +92,7 @@ Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame 
 
 
 - Default edukasi Reels 1080×1920, 30 FPS, durasi video 15–30 dtk sebagai titik mulai, **bukan limit**. Durasi dipanjangkan bila tutorial perlu. Hook awal 1–2 dtk harus menarik secara visual.
-- Prioritaskan objek utama terlihat dalam safe zone atas 280, bawah 350, kiri 120/kanan 160 px; area visual y=280–1360, guide y=1470–1540; jarak visual-guide min 80 px; supporting text singkat, tidak menyalin VO; seluruh VO tampil bertahap pada subtitle sesuai Text Hierarchy & Subtitle Lock v2.0 (Design System §5A).
+- Prioritaskan objek utama terlihat dalam safe zone atas 280, bawah 350, kiri 120/kanan 160 px; area visual y=280–1360, guide y=1470–1540; jarak visual-guide min 80 px; supporting text singkat, tidak menyalin VO; preview motion bersih tanpa subtitle draft; VO Guide latihan terpisah, final caption mengikuti VO aktual dan kebijakan opt-in `word-caption-v1` (Design System §5A/Final Caption).
 - Animasi halus dan deterministik; transisi scene singkat sekitar 0,3–0,6 dtk untuk perubahan ringan, sementara **beat jembatan yang menjelaskan sesuatu boleh lebih panjang**, sebagaimana USB Match Move Easy2Boot.
 - Gerak kamera, skala, rotasi dan suara harus punya motif. Anticipation → action → follow-through; jangan semua objek muncul/bergerak bersamaan; sediakan visual hold.
 - UI/tutorial komputer wajib akurat termasuk shortcut, jendela, nama menu, hotspot cursor, click response, dan status hasil; simulasi visual harus dinyatakan jujur bila bukan rekaman nyata.

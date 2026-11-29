@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "sample-startup-windows-director",
+  "fps": 30,
+  "durationInFrames": 2445,
+  "status": "STATIC_RESOLVED",
+  "tracks": [],
+  "issues": [],
+  "assets": [
+    {
+      "file": "public/audio/sfx/double_click_realistic.wav",
+      "role": "sfx-path",
+      "bytes": 37484,
+      "sha256": "3d98ccfafe7b8c46d3e5a7a3acbcb6bac202b423da882254423e22f2fb21e7ec"
+    },
+    {
+      "file": "public/audio/sfx/scene03-preview-cues.wav",
+      "role": "sfx-path",
+      "bytes": 882044,
+      "sha256": "3669f7b566cb9a27d6f3e9ea4c16c929dbfc05e3d7625cab5f1f27f546e74b1c"
+    },
+    {
+      "file": "public/audio/sfx/scene04-preview-cues.wav",
+      "role": "sfx-path",
+      "bytes": 793844,
+      "sha256": "32ac9c67834c9ba1f50179b0c50fe6b9cd601e5ecc4f8f0d2c485708a0430980"
+    },
+    {
+      "file": "public/audio/sfx/single_click_realistic.wav",
+      "role": "sfx-path",
+      "bytes": 12044,
+      "sha256": "1f8ecefb8ce00d3a12be5dbaf35c8faf2b33f8a5cddbc3d94b461dc18107530b"
+    },
+    {
+      "file": "public/audio/sfx/soft_editorial_tick.wav",
+      "role": "sfx-path",
+      "bytes": 30764,
+      "sha256": "68861e6c659ca264272eb34625517fa437b4990264cb3abe188c7da54352df4e"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **CURRENT 2026-11-29:** Current: 292 native targets; 88 word/group caption literal nodes in src/components/SubtitleCaptionReview.tsx, IDs preserved except grouped-away nodes. Shared opening group reframe -80px. All descriptions below are historical, not current caption or timing rules.
+
 # Editable Layer Map — Shutdown Scene 01–05 (v22, Soft Depth v21 ACC)
 
 **Komposisi Studio:** `S01Ketiduran`, `S02Download`, `S03Pertanyaan`, `S04Solusi`, `S05RunKlikOK`. Sisa Scene 06–09 tetap terdaftar dalam menu Scenes. Semua scene memakai React/SVG `Interactive.G` dan `Interactive.Text`, bukan potongan MP4 atau screenshot.

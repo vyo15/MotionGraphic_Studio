@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill,Interactive,useCurrentFrame} from 'remotion';
 import {SceneSet} from '../components/SceneSet';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
@@ -7,7 +8,7 @@ import {fade} from '../animations/motion';
 /** Approved hook is kept; captions are separate Studio-editable literal layers. */
 export const Scene01:React.FC<VideoProps>=(props)=>{
  const p={...DEFAULT_PROPS,...props};
- const f=useCurrentFrame();
+ const f=sourceFrame(0,useCurrentFrame());
  const outro=1; // Last approved S01 frame stays visible; S02 owns the outgoing title during match move.
  // Each subtitle follows a narration phrase. No panel or opaque backing.
  const cue1=fade(f,2,9)*(1-fade(f,116,127));

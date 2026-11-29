@@ -46,5 +46,7 @@ exports/file-change-only/
 /.claude/
 /skills-lock.json
 
-# Scratch transkripsi dev; bukan rekaman sumber atau kandidat review
-/tmp/auto-vo-asr/
+# Machine-local setup, scratch and runtime (default cache outside repository)
+/tmp/
+.remotion/
+.motiongraphic-caption/

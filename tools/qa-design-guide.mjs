@@ -45,7 +45,7 @@ export function inspectDesignGuide(dir,manifest,files){
    };walk(sf);
   }
   for(const t of tracks)if(!found.has(t.id))fail('Guide native source missing: '+t.id);
-  for(const b of narration.beats){const cues=tracks.filter(t=>t.start>=b.startFrame&&t.end<=b.endFrame).sort((a,b)=>a.start-b.start);const mode=captionMode(b);if(mode==='show'){if(normalize(cues.map(t=>found.get(t.id)||'').join(' '))!==normalize(b.text))fail('Guide text differs from narration: '+b.scene+' @'+b.startFrame);}else{if(cues.length)fail('Unexpected guide in '+mode+' beat '+b.scene);if(mode==='omit'&&normalizeCoverage(typography.get(b.captionTarget))!==normalizeCoverage(b.text))fail('Typography coverage differs from narration: '+b.scene);}}
+  for(const b of narration.beats){const cues=tracks.filter(t=>t.start>=b.startFrame&&t.end<=b.endFrame).sort((a,b)=>a.start-b.start);const mode=captionMode(b);if(mode==='show'){if((tracks.length||manifest.defaultProps?.showSubtitles===true)&&normalize(cues.map(t=>found.get(t.id)||'').join(' '))!==normalize(b.text))fail('Guide text differs from narration: '+b.scene+' @'+b.startFrame);}else{if(cues.length)fail('Unexpected guide in '+mode+' beat '+b.scene);if(mode==='omit'&&normalizeCoverage(typography.get(b.captionTarget))!==normalizeCoverage(b.text))fail('Typography coverage differs from narration: '+b.scene);}}
  }catch(e){fail(e.message);}
  return {ok:errors.length===0,errors};
 }

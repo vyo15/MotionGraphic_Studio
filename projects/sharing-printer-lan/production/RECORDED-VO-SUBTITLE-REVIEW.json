@@ -97,6 +97,109 @@
           "text": "Kalau udah, klik Save changes."
         }
       ]
+    },
+    {
+      "sceneId": "SharingPrinterLan-S04",
+      "asset": "public/audio/voiceover/s04-vo-natural.wav",
+      "sha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
+      "globalStart": 1328,
+      "cues": [
+        {
+          "startFrame": 0,
+          "endFrameExclusive": 68,
+          "text": "Setelah itu, masuk ke pengaturan printer,"
+        },
+        {
+          "startFrame": 68,
+          "endFrameExclusive": 123,
+          "text": "pilih printer yang mau kita sharing,"
+        },
+        {
+          "startFrame": 151,
+          "endFrameExclusive": 212,
+          "text": "lalu buka Printer Properties."
+        },
+        {
+          "startFrame": 224,
+          "endFrameExclusive": 268,
+          "text": "Masuk ke tab Sharing,"
+        },
+        {
+          "startFrame": 278,
+          "endFrameExclusive": 327,
+          "text": "centang Share this printer,"
+        },
+        {
+          "startFrame": 327,
+          "endFrameExclusive": 353,
+          "text": "lalu klik OK."
+        }
+      ]
+    },
+    {
+      "sceneId": "SharingPrinterLan-S05",
+      "asset": "public/audio/voiceover/s05-vo-natural.wav",
+      "sha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
+      "globalStart": 1723,
+      "cues": [
+        {
+          "startFrame": 0,
+          "endFrameExclusive": 83,
+          "text": "Sekarang, kita pindah ke komputer kedua."
+        },
+        {
+          "startFrame": 95,
+          "endFrameExclusive": 123,
+          "text": "Tekan Windows plus R,"
+        },
+        {
+          "startFrame": 123,
+          "endFrameExclusive": 206,
+          "text": "lalu masukkan alamat IP komputer pertama."
+        },
+        {
+          "startFrame": 220,
+          "endFrameExclusive": 264,
+          "text": "Kalau printernya udah muncul,"
+        },
+        {
+          "startFrame": 274,
+          "endFrameExclusive": 330,
+          "text": "tinggal klik kanan dan pilih Connect."
+        }
+      ]
+    },
+    {
+      "sceneId": "SharingPrinterLan-S06",
+      "asset": "public/audio/voiceover/s06-vo-original-clean.wav",
+      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
+      "globalStart": 2113,
+      "cues": [],
+      "status": "PILOT_INVERSE_EDL_PREVIEW_ACC_FRESH_ASR_PENDING"
+    },
+    {
+      "sceneId": "SharingPrinterLan-S07",
+      "asset": "public/audio/voiceover/s07-vo-natural.wav",
+      "sha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
+      "globalStart": 2433,
+      "cues": [
+        {
+          "startFrame": 4,
+          "endFrameExclusive": 53,
+          "text": "Kalau kamu punya pengalaman"
+        },
+        {
+          "startFrame": 53,
+          "endFrameExclusive": 91,
+          "text": "soal sharing printer,"
+        },
+        {
+          "startFrame": 91,
+          "endFrameExclusive": 149,
+          "text": "coba tulis di kolom komentar."
+        }
+      ],
+      "status": "PHRASE_PROVISIONAL"
     }
   ]
 }

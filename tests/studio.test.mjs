@@ -1,23 +1,39 @@
-import {test} from 'node:test';
+import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {randomBytes} from 'node:crypto';
+import os from 'node:os';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 import {ROOT,readCatalog} from '../tools/menu-helper.mjs';
-import {applyEdit,changeHistory,historyStatus} from '../tools/studio-history.mjs';
-import {exportPaths} from '../tools/export-paths.mjs';
-import {checkQuality} from '../tools/studio-quality.mjs';
 
-const slug='test-studio-'+randomBytes(6).toString('hex');
-const temp=path.join(ROOT,'projects',slug);
-const source=path.join(temp,'src','Video.tsx');
-const historyFile=path.join(exportPaths().root,'Editor-History',slug+'.json');
+// Mutating test fixtures must never appear in the live projects tree while
+// another test is collecting a Master backup. Keep real catalog checks read-only.
+const slug='test-studio-isolated';
 const hasLegacy=fs.existsSync(path.join(ROOT,'projects/ip-address/motiongraphic-video.json')) && fs.existsSync(path.join(ROOT,'projects/windows-hacks-5-shortcut-lengkap/motiongraphic-video.json'));
 const legacyTest=hasLegacy?test:test.skip;
-fs.mkdirSync(path.dirname(source),{recursive:true});
-fs.writeFileSync(source,'initial');
-fs.writeFileSync(path.join(temp,'motiongraphic-video.json'),JSON.stringify({id:'TestStudioX',slug,title:'Test Studio',entry:'src/Video.tsx',exportName:'Video',width:1080,height:1920,fps:30,durationInFrames:90,defaultProps:{}},null,2));
-process.on('exit',()=>{try{fs.rmSync(temp,{recursive:true,force:true});fs.rmSync(historyFile,{force:true})}catch{}});
+let sandbox,temp,source,applyEdit,changeHistory,historyStatus,checkQuality;
+const oldExport=process.env.MOTIONGRAPHIC_STUDIO_EXPORT_DIR;
+before(async()=>{
+ sandbox=fs.mkdtempSync(path.join(os.tmpdir(),'mg-studio-test-'));
+ const fixtureRoot=path.join(sandbox,'Master');
+ const copy=rel=>{const dest=path.join(fixtureRoot,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(ROOT,rel),dest);};
+ for(const rel of ['tools/menu-helper.mjs','tools/studio-history.mjs','tools/export-paths.mjs','tools/studio-quality.mjs','tools/spatial-profiles.mjs','contracts/spatial-profiles.json'])copy(rel);
+ // Use the installed host TypeScript package, not a download or Windows symlink.
+ const tsRoot=path.dirname(createRequire(import.meta.url).resolve('typescript/package.json'));
+ fs.cpSync(tsRoot,path.join(fixtureRoot,'node_modules','typescript'),{recursive:true});
+ process.env.MOTIONGRAPHIC_STUDIO_EXPORT_DIR=path.join(sandbox,'Backups');
+ ({applyEdit,changeHistory,historyStatus}=await import(pathToFileURL(path.join(fixtureRoot,'tools/studio-history.mjs')).href));
+ ({checkQuality}=await import(pathToFileURL(path.join(fixtureRoot,'tools/studio-quality.mjs')).href));
+ temp=path.join(fixtureRoot,'projects',slug);source=path.join(temp,'src','Video.tsx');
+ fs.mkdirSync(path.dirname(source),{recursive:true});
+ fs.writeFileSync(source,'initial');
+ fs.writeFileSync(path.join(temp,'motiongraphic-video.json'),JSON.stringify({id:'TestStudioX',slug,title:'Test Studio',entry:'src/Video.tsx',exportName:'Video',width:1080,height:1920,fps:30,durationInFrames:90,defaultProps:{}},null,2));
+});
+after(()=>{
+ if(oldExport===undefined)delete process.env.MOTIONGRAPHIC_STUDIO_EXPORT_DIR;else process.env.MOTIONGRAPHIC_STUDIO_EXPORT_DIR=oldExport;
+ if(sandbox)fs.rmSync(sandbox,{recursive:true,force:true});
+});
 
 test('active catalog projects still exist, without requiring retired examples',()=>{
  const active=readCatalog().videos;

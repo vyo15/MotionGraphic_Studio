@@ -28,6 +28,9 @@ Angka berikut **panduan awal**, bukan keharusan: entrance 0,25–0,5 dtk (~8–1
 - **Status/penghitungan waktu:** jangan tampilkan hasil sukses sebelum tindakan benar terjadi. Jika memperlihatkan masa depan sebagai simulasi, beri konteks jelas sebelum kembali ke proses saat ini.
 - **Keselamatan visual:** hindari flash berkedip, shake ekstrem, gerak cepat tanpa hold, atau ornamen tak perlu. Keterbacaan lebih penting daripada jumlah efek.
 
+### Attention direction & pacing
+Gunakan viewer promise dan mini payoff dari storyboard, sesuai `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md`. Satu perubahan makna per beat; pertahankan eye trace, baca hasil sebelum fokus berpindah, hindari gerak kosmetik atau cut/zoom menurut interval tetap. Review onset aksi, reaksi, hold, handoff pada frame dan preview bergerak aktual. Perpendek repetisi hanya jika tidak menghilangkan langkah, reading time, narasi natural atau ACC; VO aktual tetap pemilik timing.
+
 ## 3. Pemilihan teknik otomatis sesuai topik
 
 | Konten | Teknik utama | Yang wajib dieksekusi |
@@ -45,6 +48,7 @@ Teknik boleh dicampur dengan selektif. Impact Stamp/Card Break/Fold & Unfold/Mat
 - Untuk tutorial, storyboard wajib menyebut *state awal*, trigger yang dilakukan pengguna, *state setelah aksi*, serta screenshot/UI/OS yang dijadikan referensi. Perintah seperti `shutdown` memiliki akibat nyata; ilustrasi harus benar secara sebab-akibat.
 - Animasi memakai `useCurrentFrame`, `interpolate`, `spring`, `Sequence` dari Remotion yang terpasang; timing deterministik dan sama saat preview/render. Tidak menggunakan random tanpa seed, `setInterval` atau animasi CSS yang berjalan bebas pada layer utama.
 - **Source-editable ≠ Studio-draggable.** Layer penting diberi nama dan dipisahkan. Pisahkan posisi dasar, offset pengguna, dan transform animasi. Uji drag/save/reload bila mengklaim editable di Studio. Jangan menyembunyikan properti kunci pada komponen yang tidak dapat diseleksi.
+- Petunjuk klik selektif: prioritaskan native selection/hover dan hotspot cursor; kotak merah tipis, transparan hanya untuk menu/opsi yang penting atau sulit ditemukan, muncul saat target terlihat, sebelum aksi, hilang setelah reaksi. Jangan menumpuk outline coral dan merah, menutupi label, atau menyorot tombol OK sebelum input selesai. Satu fokus dominan, layer native editable; cek frame aktual.
 - SFX dipasang pada aksi yang benar-benar terjadi, bukan *whoosh* otomatis. Mix dan cue merujuk `docs/SOUND-DIRECTION-RULES.md`.
 - Untuk transisi yang membawa objek, rencanakan **sound handoff** juga (tail, audio bridge atau silence yang disengaja), bukan sekadar visual match-move. Aturan lengkap mapping, anti-duplikasi, voice-first mix, serta CTA→Cover: `docs/SOUND-DIRECTION-RULES.md`.
 

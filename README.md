@@ -14,7 +14,7 @@ Setiap `npm run dev`/`npm run sync`, Master membangun ulang `projects/<slug>/pro
 
 Backup Master sebelum memasang patch. Untuk pekerjaan harian cukup `npm run dev`. Untuk melihat project yang sudah disinkronkan, gunakan `npm run prod` (preview cepat, tanpa regression, backup, sync atau watcher Master). Setelah patch/Save/perubahan aset, gunakan dev kembali. Prod bukan mode read-only native Studio dan bukan final QA. Instalasi dependency yang belum tersedia, sync, static gate, snapshot dan regression test sebelum sesi berjalan otomatis. Ekstrak FILE CHANGE ONLY di luar Master, backup dan cek base, lalu salin ke root Master. Untuk perubahan multi-file, tutup Studio dahulu agar tidak membaca source setengah tersalin. Jalankan kembali dev; watcher menangani perubahan source normal, registrasi, VO Guide dan mirror aset. Inbox lama hanya kompatibilitas arsip, bukan flow harian. Edit layer TSX biasa tetap hot reload.
 
-Setelah source stabil, `../MotionGraphic-Studio-Backups/Master/CHATGPT-LATEST.zip` diperbarui otomatis (Master + project, tanpa backup historis). Gunakan setelah pesan **ZIP terbaru siap**. File sebelumnya dipertahankan jika gate/ekspor gagal. Upload ke ChatGPT tetap manual. Lokasi export override mengikuti konfigurasi Master. Detail: [Panduan Operasional](docs/OPERASIONAL-STUDIO.md).
+Setelah source stabil, jalankan `npm run zip` bila ingin handoff: `../MotionGraphic-Studio-Backups/Master/CHATGPT-LATEST.zip` dibuat manual (Master + project tanpa backup historis). Dev tidak membuat ZIP. Jika source/ASR sedang berubah atau gate gagal, ZIP sebelumnya dipertahankan. Upload ke ChatGPT setelah pesan **ZIP terbaru siap**; ASR_FAILED tetap dicatat sebagai belum tertranskripsi. Lihat [Panduan Operasional](docs/OPERASIONAL-STUDIO.md).
 
 Render dari Studio atau menu. Untuk pekerjaan khusus (render Final Social HQ, arsip/pulihkan, ZIP historis, maintenance) gunakan `npm run menu`. CLI diagnostik tetap tersedia di package.json, bukan daftar perintah yang harus dihafal. Regression test dijalankan saat dev; render MP4, Save/reload dan listening QA tidak diklaim oleh startup.
 
@@ -37,7 +37,7 @@ MotionGraphic-Studio/
 └── package.json
 ```
 
-**Render final:** gunakan `npm run menu` → Render MP4 → full video → Final Social HQ (default). Final gate wajib; scene default preview, High hanya diagnostik. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md).
+**Render:** gunakan `npm run menu` → Render MP4 → Full Video / Scene Pilihan / Semua Scene → HQ / Preview Cepat. Full HQ memilih Final Social jika caption opt-in; legacy HQ adalah diagnostik, bukan final. Final gate wajib dan tidak ada fallback saat ditolak; scene default Preview Cepat. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md).
 
 ## Audio, editability, dan batas yang benar
 
@@ -59,7 +59,7 @@ Catatan batas uji: UI Remotion di Windows, drag/edit manual, dan render MP4 aktu
 - QA bundle/satu frame: `npm run qa:smoke -- --still <IDVideo>` membutuhkan dependency dan Chromium Remotion. Render dan listening tetap perlu uji aktual.
 - Project ChatGPT: ganti seluruh instruksi dengan [docs/CHATGPT-PROJECT-INSTRUCTIONS.md](docs/CHATGPT-PROJECT-INSTRUCTIONS.md). Unggah `CHATGPT-LATEST.zip` untuk sumber aktual, terutama jika edit Studio belum di-push. GitHub menyimpan riwayat dan source yang sudah di-push, bukan mirror live PC. Jangan unggah prompt/snapshot lama bersamaan.
 
-**Setup typography sekali untuk video baru:** `node tools/font-library.mjs --install` (internet diperlukan sekali), lalu `npm run dev`. Poppins utama, Inter VO Guide, Manrope alternatif. Font pack lokal dan OFL/hash diprovision hanya ke project compact-balanced-v1; project lama tidak berubah. Jika unduhan gagal, Studio lama tetap bisa dijalankan; project baru tanpa font valid hanya draft. Rujuk [Design System](docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md).
+**Setup komputer baru:** clone source yang sudah di-push, pastikan Git dan Node.js LTS 22+ tersedia, jalankan `npm install` lalu `npm run dev`. Runtime, browser, model dan font dipersiapkan otomatis bila diizinkan; menu 24 untuk repair. Lihat [Operasional Studio](docs/OPERASIONAL-STUDIO.md). Poppins utama, Inter VO Guide, Manrope alternatif. Font pack lokal dan OFL/hash diprovision hanya ke project compact-balanced-v1; project lama tidak berubah. Jika unduhan gagal, Studio lama tetap bisa dijalankan; project baru tanpa font valid hanya draft. Rujuk [Design System](docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md).
 
 ### QA otomatis
 Workflow harian: `npm run dev` (sync, gate statis, backup, regression test, Studio dan event sampling otomatis untuk project terinstrumentasi). Untuk full preview / full final / declared spatial, tutup Studio lalu `npm run menu` → 17 → pilih video dan mode. Lihat `docs/PRODUCTION-TOOLKIT.md` untuk batas bukti, hasil dan diagnosis.

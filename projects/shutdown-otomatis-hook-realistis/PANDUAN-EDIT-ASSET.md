@@ -1,4 +1,8 @@
+> **CURRENT 2026-11-29:** Current: showCaptions toggles only 88 word/group caption cues; edit candidate literal + caption review JSON/SRT together. New S03 ASR must be refreshed; previous voice approval records historical for S03. All sections below are historical.
+
 # Panduan Edit Aset — Scene 01–02
+
+> **CURRENT 2026-11-29:** Edit word caption via `src/components/SubtitleCaptionReview.tsx` (96 literal Word cues); `showCaptions` toggles only the word track. Keep `production/CAPTION-REVIEW-20261129.json` and `CAPTION-WORD-REVIEW.srt` synchronized after review. Phrase subtitle/Inter guide notes below are historical, not active. Do not replace approved VO/timing. See `production/CAPTION-REVIEW-README.md`.
 
 ## Edit tanpa mengubah desain terkunci
 - Komposisi penuh: `ShutdownOtomatisHookRealistis`. Komposisi segmen dapat dipakai untuk memilih layer scene secara langsung.

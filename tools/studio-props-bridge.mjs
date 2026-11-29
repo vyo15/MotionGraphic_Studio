@@ -43,7 +43,7 @@ function decode(ts,node){
 export function parseCompositions(source){
  const ts=getTS();const sf=ts.createSourceFile('Root.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
  if(sf.parseDiagnostics.length)throw new Error('Root.tsx mengalami kesalahan sintaks; perubahan tidak ditimpa.');
- const found=new Map(),ranges=[];
+ const found=new Map(),metadata=new Map(),ranges=[];
  const walk=node=>{
   if(ts.isJsxSelfClosingElement(node)||ts.isJsxOpeningElement(node)){
    if(node.tagName.getText(sf)==='Composition'){
@@ -55,6 +55,12 @@ export function parseCompositions(source){
     const plain=decode(ts,props.expression);
     if(!plain||Array.isArray(plain)||typeof plain!=='object')throw new Error('defaultProps harus object');
     found.set(id.text,plain);
+    // Metadata is inspected separately from Save Props. Non-literal/missing
+    // values are reported as null; captureStudioProps still compares skeletons.
+    const dimensions={};for(const key of ['width','height','fps','durationInFrames']){
+     const init=attr(key)?.initializer;const value=init&&ts.isJsxExpression(init)?unwrap(ts,init.expression):null;
+     dimensions[key]=value&&ts.isNumericLiteral(value)?Number(value.text):null;
+    }metadata.set(id.text,dimensions);
     ranges.push([props.getStart(sf),props.end]);
    }
   }
@@ -63,7 +69,7 @@ export function parseCompositions(source){
  let skeleton=source;
  for(const [start,end] of ranges.sort((a,b)=>b[0]-a[0]))skeleton=skeleton.slice(0,start)+'={PROPS}'+skeleton.slice(end);
  // Formatting-only changes by Remotion are harmless; strings in JSX remain preserved by comparison of props.
- return {props:found,skeleton:skeleton.replace(/\s+/g,'')};
+ return {props:found,metadata,skeleton:skeleton.replace(/\s+/g,'')};
 }
 export function saveGeneratedState(root,rootText,entries){
  const state={version:2,rootHash:hash(rootText),rootText,propsHashes:Object.fromEntries(entries.map(v=>[v.id,hash(JSON.stringify(v.kind==='voiceGuide'?Object.fromEntries(Object.entries(v.defaultProps).filter(([k])=>k!=='voiceGuide')):v.defaultProps))])),voiceGuideIds:entries.filter(v=>v.kind==='voiceGuide').map(v=>v.id),compositionOwners:Object.fromEntries(entries.map(v=>[v.id,v.ownerId||v.id]))};

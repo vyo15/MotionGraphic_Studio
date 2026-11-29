@@ -10,17 +10,17 @@ import os from 'node:os';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline/promises';
 import {ROOT,readCatalog} from './menu-helper.mjs';
-import {renderChoices,resolveMode,printSceneList,makeRenderPlan} from './render-plan.mjs';
+import {chooseInteractiveRenderScope,resolveMode,printSceneList,makeRenderPlan} from './render-plan.mjs';
 import {removeAnsi,duration,progressBar,parseRenderUpdate,newProgressTracker} from './render-progress.mjs';
 import {ensureExportDirs,exportPaths,availableFile,timestamp} from './export-paths.mjs';
-import {RENDER_PROFILES,resolveRenderProfile,renderProfileChoices,encoderFlags,capcutOverrides,finalGuideOverrides,renderVisualProps,defaultRenderProfile} from './render-profiles.mjs';
+import {RENDER_PROFILES,resolveRenderProfile,chooseInteractiveRenderProfile,encoderFlags,capcutOverrides,finalGuideOverrides,renderVisualProps,defaultRenderProfile} from './render-profiles.mjs';
 
 const MAX_LOG_LINES=16;
 const now=()=>Date.now();
 const usage=()=>{
  console.log(`\nRENDER MP4 — MotionGraphic Studio\n\n  npm run render                          Pilih project & mode interaktif\n  npm run render -- IDVideo               Full Final Social HQ (gate wajib)
   npm run render -- IDVideo --profile capcut   Legacy compatibility (diagnostik, bukan publikasi)\n  npm run render -- IDVideo --mode scene --scene 3\n  npm run render -- IDVideo --mode selected --scenes 1,3,5\n  npm run render -- IDVideo --mode all\n  node tools/render-menu.mjs IDVideo --mode all --dry-run\n\nSound review: npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review\nMode: full | scene | selected | all. Profil: capcut | high | preview | caption-review | social.
-Default menu/CLI: social untuk full, preview untuk scene. High dan capcut eksplisit = diagnostik. Tidak ada fallback otomatis saat final ditolak.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
+Menu interaktif: HQ atau Preview Cepat; HQ full dengan opt-in caption = social, lainnya high diagnostik. CLI non-interaktif tanpa profil tetap social untuk full, preview untuk scene. Tidak ada fallback otomatis saat final ditolak.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
 };
 function parseArgs(args){
  const o={video:null,mode:null,scene:null,scenes:null,profile:null,dryRun:false,help:false,soundReview:false};
@@ -70,17 +70,15 @@ async function choosePlan(args){
    if(!video)throw Error('Pilihan project tidak ditemukan: '+answer);
   }
   let mode=args.mode?resolveMode(args.mode):null;
+  let selection=args.scene??args.scenes??'';
   if(!mode){
-   if(args.video&&!interactive)mode='full'; // Kompatibel dengan pemanggil CLI lama.
+   if(args.video&&!interactive)mode='full'; // Keep the existing strict CLI default.
    else{
-    console.log(`\n=== RENDER: ${video.title} ===`);
-    renderChoices.forEach(([number,label])=>console.log(`  ${number}. ${label}`));
-    const answer=await ask('Pilih mode 1/2/3/4 (Enter = kembali): ');
-    if(!answer)return null;
-    mode=resolveMode(answer);
+    const scope=await chooseInteractiveRenderScope(video,ask);
+    if(!scope)return null;
+    ({mode,selection}=scope);
    }
   }
-  let selection=args.scene??args.scenes??'';
   if((mode==='scene'||mode==='selected')&&!selection){
    console.log('\nSCENE TERSEDIA:');printSceneList(video);
    selection=await ask(mode==='scene'
@@ -97,9 +95,9 @@ async function choosePlan(args){
   if(!profile){
    if(!interactive)profile=defaultRenderProfile(mode);
    else{
-    console.log('\nPROFIL KUALITAS:');
-    renderProfileChoices().forEach(([num,,label])=>console.log(`  ${num}. ${label}`));
-    profile=resolveRenderProfile((await ask(`Pilih 1/2/3/4 (Enter = ${defaultRenderProfile(mode)}): `))||defaultRenderProfile(mode));
+    const {classifyRenderProject}=await import('./spatial-render-gate.mjs');
+    profile=await chooseInteractiveRenderProfile(classifyRenderProject(ROOT,video),mode,ask);
+    if(!profile)return null;
    }
   }
   return {video,mode,plan,profile};

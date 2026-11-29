@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "network": false,
+  "execution": "local-file-only",
+  "listeningQA": "not-tested",
+  "cues": [
+    {
+      "cueId": "run-reveal",
+      "assetId": "whoosh-metal-tea-strainer-01",
+      "character": "recorded",
+      "sha256": "a65a35b67e8f8d3d2a26ed5a5e0d4a4715dae5dabdaa2ebca4695c01442913c9",
+      "impactSample": 2622,
+      "sampleRate": 96000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Woosh Metal Tea Strainer 1",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/742832/",
+        "originalFilename": "742832__sadiquecat__woosh-metal-tea-strainer-1.wav",
+        "originalSha256": "6af3561faa6bc672d2d444d86614fda1a6e1f53e1127b3598c89df65466f9c55",
+        "originalFile": "originals/742832__sadiquecat__woosh-metal-tea-strainer-1.wav"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S02 — Run window + isi Run (grup)",
+        "event": "reveal",
+        "scale": "large",
+        "required": true,
+        "reason": "Panel lebar, texture movement halus sepanjang reveal"
+      },
+      "gainDb": -15,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -7.587478799198552,
+      "startFrame": 145,
+      "impactFrame": 146,
+      "endFrame": 152
+    },
+    {
+      "cueId": "cover-run-reveal",
+      "assetId": "pop-cartoon-clean-01",
+      "character": "recorded",
+      "sha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb",
+      "impactSample": 237,
+      "sampleRate": 48000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Cartoon Pop (Clean)",
+        "creator": "unfa",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/unfa/sounds/245645/",
+        "originalFilename": "245645__unfa__cartoon-pop-clean.flac",
+        "originalSha256": "72cbd6cbe710a2746e88fb6c53bd5a36b17226f5ebb9288a1645cfb023f25624",
+        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S04 — Mini Run",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Reveal panel mini, pendek dan lebih ringan"
+      },
+      "gainDb": -17.6,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -12.411990457387569,
+      "startFrame": 472,
+      "impactFrame": 472,
+      "endFrame": 477
+    },
+    {
+      "cueId": "cover-hero-reveal",
+      "assetId": "dustyroom-cgs-21",
+      "character": "synthetic",
+      "sha256": "84860b9aee86dba58da82e27308005ba0f56481762dfda78415c9bbd058a0d63",
+      "impactSample": 43,
+      "sampleRate": 44100,
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-21.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-21.wav",
+        "originalSha256": "c370437cb08ef19de05ea89a0c59d336bc85c26f3e46459139e9848ef295822f",
+        "originalFile": "originals/DM-CGS-21.wav"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S04 — Judul + Hero + Windows (grup)",
+        "event": "reveal",
+        "scale": "medium",
+        "required": true,
+        "reason": "Aksen title reveal yang berbeda; kandidat dari keluarga D, belum listening"
+      },
+      "gainDb": -17.1,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -10.949709379205927,
+      "startFrame": 492,
+      "impactFrame": 492,
+      "endFrame": 495
+    }
+  ]
+}

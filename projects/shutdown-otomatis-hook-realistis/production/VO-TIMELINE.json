@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "generator": "vo-timeline-v1",
+  "status": "REVIEW_ONLY",
+  "fps": 30,
+  "durationInFrames": 1820,
+  "sources": [
+    {
+      "file": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav",
+      "startFrame": 0,
+      "endFrame": 1670,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": null,
+      "sourceSha256": "c3e7fba8257e79927cb11e551a03bc5e6cd8a0bbdea6f4a86e23c92130b04c64",
+      "asrSha256": "59a812b75b2635c64af86e3a5272de8aaf6b3f7a6993f3600c24df87c63c2dc4",
+      "sourceDurationMs": 55666.666999999994
+    }
+  ],
+  "words": [
+    {
+      "text": "Pernah",
+      "startMs": 60,
+      "endMs": 380,
+      "timestampMs": 80,
+      "confidence": 0.739433,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "nggak",
+      "startMs": 380,
+      "endMs": 700,
+      "timestampMs": 440,
+      "confidence": 0.348589,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "sih",
+      "startMs": 700,
+      "endMs": 890,
+      "timestampMs": 600,
+      "confidence": 0.993799,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ketiduran",
+      "startMs": 890,
+      "endMs": 1500,
+      "timestampMs": 1020,
+      "confidence": 0.650863,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "pas",
+      "startMs": 1500,
+      "endMs": 1660,
+      "timestampMs": 1600,
+      "confidence": 0.911687,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lagi",
+      "startMs": 1660,
+      "endMs": 1920,
+      "timestampMs": 1880,
+      "confidence": 0.992501,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "nonton,",
+      "startMs": 1920,
+      "endMs": 2480,
+      "timestampMs": 2000,
+      "confidence": 0.967774,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "tapi",
+      "startMs": 2480,
+      "endMs": 2720,
+      "timestampMs": 2600,
+      "confidence": 0.942183,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "laptopnya",
+      "startMs": 2720,
+      "endMs": 3270,
+      "timestampMs": 2940,
+      "confidence": 0.99613,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "masih",
+      "startMs": 3270,
+      "endMs": 3570,
+      "timestampMs": 3360,
+      "confidence": 0.973721,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "nyala",
+      "startMs": 3570,
+      "endMs": 3870,
+      "timestampMs": 3560,
+      "confidence": 0.745652,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "semalaman?",
+      "startMs": 3870,
+      "endMs": 4500,
+      "timestampMs": 3840,
+      "confidence": 0.926183,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Atau",
+      "startMs": 4500,
+      "endMs": 5240,
+      "timestampMs": 5320,
+      "confidence": 0.961362,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "malah",
+      "startMs": 5240,
+      "endMs": 5530,
+      "timestampMs": 5640,
+      "confidence": 0.824837,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "sebaliknya",
+      "startMs": 5530,
+      "endMs": 6930,
+      "timestampMs": 5900,
+      "confidence": 0.953564,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "udah",
+      "startMs": 6930,
+      "endMs": 7120,
+      "timestampMs": 7040,
+      "confidence": 0.505828,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ngancuk",
+      "startMs": 7120,
+      "endMs": 7860,
+      "timestampMs": 7340,
+      "confidence": 0.603317,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "tapi",
+      "startMs": 7860,
+      "endMs": 8030,
+      "timestampMs": 8060,
+      "confidence": 0.594443,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "download",
+      "startMs": 8030,
+      "endMs": 8570,
+      "timestampMs": 8320,
+      "confidence": 0.970413,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "belum",
+      "startMs": 8570,
+      "endMs": 8930,
+      "timestampMs": 8600,
+      "confidence": 0.969779,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "selesai?",
+      "startMs": 8930,
+      "endMs": 9400,
+      "timestampMs": 8820,
+      "confidence": 0.99818,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Memang",
+      "startMs": 9400,
+      "endMs": 10580,
+      "timestampMs": 10680,
+      "confidence": 0.260994,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ada",
+      "startMs": 10580,
+      "endMs": 10690,
+      "timestampMs": 11020,
+      "confidence": 0.994689,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "solusinya?",
+      "startMs": 10690,
+      "endMs": 12000,
+      "timestampMs": 11260,
+      "confidence": 0.912947,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Tenang,",
+      "startMs": 12000,
+      "endMs": 12710,
+      "timestampMs": 12840,
+      "confidence": 0.837449,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 12710,
+      "endMs": 13030,
+      "timestampMs": 13380,
+      "confidence": 0.967627,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "bisa",
+      "startMs": 13030,
+      "endMs": 13370,
+      "timestampMs": 13700,
+      "confidence": 0.997164,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "atur",
+      "startMs": 13370,
+      "endMs": 13710,
+      "timestampMs": 14040,
+      "confidence": 0.920944,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "laptop",
+      "startMs": 13710,
+      "endMs": 14230,
+      "timestampMs": 14460,
+      "confidence": 0.998053,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "biar",
+      "startMs": 14230,
+      "endMs": 14570,
+      "timestampMs": 14660,
+      "confidence": 0.98593,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "mati",
+      "startMs": 14570,
+      "endMs": 14910,
+      "timestampMs": 14940,
+      "confidence": 0.96872,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "sendiri",
+      "startMs": 14910,
+      "endMs": 15510,
+      "timestampMs": 15400,
+      "confidence": 0.993583,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "secara",
+      "startMs": 15510,
+      "endMs": 16040,
+      "timestampMs": 15720,
+      "confidence": 0.979908,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "otomatis.",
+      "startMs": 16040,
+      "endMs": 16800,
+      "timestampMs": 16080,
+      "confidence": 0.894602,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Karanya",
+      "startMs": 16800,
+      "endMs": 17800,
+      "timestampMs": 17920,
+      "confidence": 0.561641,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "gampang,",
+      "startMs": 17800,
+      "endMs": 19080,
+      "timestampMs": 18260,
+      "confidence": 0.936802,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "tekan",
+      "startMs": 19080,
+      "endMs": 19550,
+      "timestampMs": 19180,
+      "confidence": 0.875259,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Windows+R",
+      "startMs": 19550,
+      "endMs": 20630,
+      "timestampMs": 19600,
+      "confidence": 0.858992,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lalu",
+      "startMs": 20630,
+      "endMs": 20860,
+      "timestampMs": 20700,
+      "confidence": 0.594647,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ketik",
+      "startMs": 20860,
+      "endMs": 21270,
+      "timestampMs": 21120,
+      "confidence": 0.744564,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "perintah",
+      "startMs": 21270,
+      "endMs": 21850,
+      "timestampMs": 21360,
+      "confidence": 0.754784,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ini,",
+      "startMs": 21850,
+      "endMs": 22360,
+      "timestampMs": 21860,
+      "confidence": 0.973535,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lalu",
+      "startMs": 22360,
+      "endMs": 22880,
+      "timestampMs": 22240,
+      "confidence": 0.956974,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "klik",
+      "startMs": 22880,
+      "endMs": 23390,
+      "timestampMs": 22920,
+      "confidence": 0.982253,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "OK.",
+      "startMs": 23390,
+      "endMs": 23700,
+      "timestampMs": 23320,
+      "confidence": 0.310308,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Nah,",
+      "startMs": 23700,
+      "endMs": 25030,
+      "timestampMs": 25220,
+      "confidence": 0.868278,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "sekarang",
+      "startMs": 25030,
+      "endMs": 25610,
+      "timestampMs": 26000,
+      "confidence": 0.99336,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kita",
+      "startMs": 25610,
+      "endMs": 25840,
+      "timestampMs": 26300,
+      "confidence": 0.996586,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lihat",
+      "startMs": 25840,
+      "endMs": 26470,
+      "timestampMs": 26680,
+      "confidence": 0.969135,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "cara",
+      "startMs": 26470,
+      "endMs": 26970,
+      "timestampMs": 27120,
+      "confidence": 0.956059,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kerjanya.",
+      "startMs": 26970,
+      "endMs": 28000,
+      "timestampMs": 27340,
+      "confidence": 0.991459,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Slash",
+      "startMs": 28500,
+      "endMs": 28810,
+      "timestampMs": 28660,
+      "confidence": 0.660931,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "A",
+      "startMs": 28810,
+      "endMs": 28880,
+      "timestampMs": 28960,
+      "confidence": 0.573689,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "artinya",
+      "startMs": 28880,
+      "endMs": 29440,
+      "timestampMs": 29180,
+      "confidence": 0.0879024,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "shutdown,",
+      "startMs": 29440,
+      "endMs": 30470,
+      "timestampMs": 29840,
+      "confidence": 0.722326,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "slash",
+      "startMs": 30470,
+      "endMs": 30640,
+      "timestampMs": 30640,
+      "confidence": 0.912176,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "T",
+      "startMs": 30640,
+      "endMs": 30830,
+      "timestampMs": 30920,
+      "confidence": 0.946335,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "untuk",
+      "startMs": 30830,
+      "endMs": 31120,
+      "timestampMs": 31240,
+      "confidence": 0.965598,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "timer.",
+      "startMs": 31120,
+      "endMs": 31800,
+      "timestampMs": 31600,
+      "confidence": 0.958956,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Nah,",
+      "startMs": 31800,
+      "endMs": 32250,
+      "timestampMs": 32320,
+      "confidence": 0.946795,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kalau",
+      "startMs": 32250,
+      "endMs": 32700,
+      "timestampMs": 32840,
+      "confidence": 0.851694,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "mau",
+      "startMs": 32700,
+      "endMs": 32970,
+      "timestampMs": 33120,
+      "confidence": 0.993156,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "atur",
+      "startMs": 32970,
+      "endMs": 33330,
+      "timestampMs": 33460,
+      "confidence": 0.968186,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "waktunya",
+      "startMs": 33330,
+      "endMs": 34050,
+      "timestampMs": 33720,
+      "confidence": 0.954301,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "3600",
+      "startMs": 34050,
+      "endMs": 35130,
+      "timestampMs": 34680,
+      "confidence": 0.639995,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "berarti",
+      "startMs": 35130,
+      "endMs": 35760,
+      "timestampMs": 35720,
+      "confidence": 0.701075,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "1",
+      "startMs": 35760,
+      "endMs": 36030,
+      "timestampMs": 36140,
+      "confidence": 0.724149,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "jam",
+      "startMs": 36030,
+      "endMs": 36300,
+      "timestampMs": 36420,
+      "confidence": 0.983637,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "karena",
+      "startMs": 36300,
+      "endMs": 36840,
+      "timestampMs": 36960,
+      "confidence": 0.528252,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "satuannya",
+      "startMs": 36840,
+      "endMs": 37650,
+      "timestampMs": 37340,
+      "confidence": 0.477979,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "detik.",
+      "startMs": 37650,
+      "endMs": 38200,
+      "timestampMs": 37960,
+      "confidence": 0.864186,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Kalau",
+      "startMs": 38200,
+      "endMs": 39100,
+      "timestampMs": 39380,
+      "confidence": 0.885154,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "nggak",
+      "startMs": 39100,
+      "endMs": 39240,
+      "timestampMs": 39580,
+      "confidence": 0.967163,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "jadi,",
+      "startMs": 39240,
+      "endMs": 39640,
+      "timestampMs": 39980,
+      "confidence": 0.990025,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "tenang,",
+      "startMs": 39640,
+      "endMs": 40380,
+      "timestampMs": 40580,
+      "confidence": 0.981929,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "shutdownnya",
+      "startMs": 40380,
+      "endMs": 41350,
+      "timestampMs": 41480,
+      "confidence": 0.782094,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "bisa",
+      "startMs": 41350,
+      "endMs": 41710,
+      "timestampMs": 42040,
+      "confidence": 0.997253,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "dibatalkan.",
+      "startMs": 41710,
+      "endMs": 42900,
+      "timestampMs": 42260,
+      "confidence": 0.9685,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Buka",
+      "startMs": 42900,
+      "endMs": 43620,
+      "timestampMs": 43880,
+      "confidence": 0.844658,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "run",
+      "startMs": 43620,
+      "endMs": 43710,
+      "timestampMs": 44380,
+      "confidence": 0.716949,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lagi",
+      "startMs": 43710,
+      "endMs": 44040,
+      "timestampMs": 44760,
+      "confidence": 0.998462,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "ketik",
+      "startMs": 44040,
+      "endMs": 44560,
+      "timestampMs": 45300,
+      "confidence": 0.850562,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "shutdown",
+      "startMs": 44560,
+      "endMs": 45440,
+      "timestampMs": 45720,
+      "confidence": 0.981248,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "slash",
+      "startMs": 45440,
+      "endMs": 45930,
+      "timestampMs": 45980,
+      "confidence": 0.847851,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "A.",
+      "startMs": 45930,
+      "endMs": 46400,
+      "timestampMs": 46320,
+      "confidence": 0.912311,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Jadual",
+      "startMs": 46400,
+      "endMs": 47050,
+      "timestampMs": 47200,
+      "confidence": 0.532139,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "shutdown",
+      "startMs": 47050,
+      "endMs": 47550,
+      "timestampMs": 47860,
+      "confidence": 0.990709,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "berhasil",
+      "startMs": 47550,
+      "endMs": 48120,
+      "timestampMs": 48080,
+      "confidence": 0.959968,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "dibatalkan.",
+      "startMs": 48120,
+      "endMs": 49200,
+      "timestampMs": 48520,
+      "confidence": 0.98272,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "Kalau",
+      "startMs": 49200,
+      "endMs": 49660,
+      "timestampMs": 50680,
+      "confidence": 0.835738,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 49660,
+      "endMs": 50490,
+      "timestampMs": 50920,
+      "confidence": 0.992924,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "punya",
+      "startMs": 50490,
+      "endMs": 50510,
+      "timestampMs": 51220,
+      "confidence": 0.998822,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "cara",
+      "startMs": 50510,
+      "endMs": 50860,
+      "timestampMs": 51540,
+      "confidence": 0.989587,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lain",
+      "startMs": 50860,
+      "endMs": 51230,
+      "timestampMs": 51900,
+      "confidence": 0.99232,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 51230,
+      "endMs": 51600,
+      "timestampMs": 52060,
+      "confidence": 0.993566,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "lebih",
+      "startMs": 51600,
+      "endMs": 52060,
+      "timestampMs": 52280,
+      "confidence": 0.995725,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "praktis,",
+      "startMs": 52060,
+      "endMs": 53030,
+      "timestampMs": 52520,
+      "confidence": 0.994012,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "coba",
+      "startMs": 53030,
+      "endMs": 53160,
+      "timestampMs": 53140,
+      "confidence": 0.885489,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "share",
+      "startMs": 53160,
+      "endMs": 53490,
+      "timestampMs": 53520,
+      "confidence": 0.982259,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "di",
+      "startMs": 53490,
+      "endMs": 53620,
+      "timestampMs": 53720,
+      "confidence": 0.992349,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "kolom",
+      "startMs": 53620,
+      "endMs": 53950,
+      "timestampMs": 54000,
+      "confidence": 0.962535,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    },
+    {
+      "text": "komentar.",
+      "startMs": 53950,
+      "endMs": 54700,
+      "timestampMs": 54320,
+      "confidence": 0.947807,
+      "source": "public/audio/voiceover/shutdown-vo-natural-pacing-v3-20261129.wav"
+    }
+  ],
+  "issues": [
+    "src/SegmentVideo.tsx:44 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:45 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:46 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:47 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:48 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:49 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:50 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:51 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:52 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:53 Audio role unresolved; no ASR",
+    "src/SegmentVideo.tsx:54 Audio role unresolved; no ASR",
+    "src/Video.tsx:34 Audio role unresolved; no ASR"
+  ]
+}

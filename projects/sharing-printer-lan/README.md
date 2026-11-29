@@ -1,6 +1,6 @@
 # Sharing Printer — V10 aktif (2026-11-28)
 
-**Status aktif:** V10 ACC referensi, 10 segmen, 3241 frame, 108,03 detik. Bagian V4 dan sebelumnya adalah riwayat.
+**Status aktif:** S04–S05 Relaxed Opening ACC preview, 10 segmen, 2908 frame, 96,93 detik. Bagian V4 dan sebelumnya adalah riwayat.
 
 File baru untuk Master v2.0.0. Source vector editable, tidak memakai MP4 sebagai background. Durasi 77,2 detik. Preview lama adalah referensi, bukan native hasil render.
 
@@ -33,4 +33,11 @@ Opening 560f: Question 198f, Response 84f, Demo 278f; full 3395f (113,17s), 10 s
 
 **Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
 
-**Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.
+**Riwayat — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.
+
+**Aktif — S04–S05 Relaxed Opening ACC (2026-11-29):** S04 1328–1723f (395f), S05 1723–2113f (390f), total 2908f (96,93s), cover hero 2907f. VO candidate exact preview, original+EDL retained, phrase guide provisional. S06–S08 shift -205f globally; local motion unchanged. Native QA, ASR, Sound/Final ACC pending.
+
+**Aktif — S06–S07 V4 preview ACC (2026-11-29):** S06 2113–2433f (320f), S07 2433–2651f (218f), S08 2651–2831f, total 2831f (94,37s). Seluruh VO telah terpasang. S06 teks draft historis belum terverifikasi terhadap rekaman baru; guide playback OFF sampai ASR. S07 guide frasa provisional. Audio C exact preview, EDL dan original disimpan. Native motion audit, ASR, Sound/Final ACC pending.
+
+
+**Aktif — Natural S06 + Selective Click ACC (2026-11-29):** 2831f (94,37s), scene durations unchanged. S06 active `s06-vo-original-clean.wav` exact approved gain-only uncut recording, 224640 samples / 48k PCM24 / 4.68s, global playback 2185–2326 exclusive. V4 stretched WAV retained as historical, never active; no EQ, additional stretch, pitch or gap. Pilot caption 150 words; S06 inverse EDL proposal uses prior Whisper and requires fresh ASR on current WAV; no final caption receipt. Nine native red highlight targets (4+4+1 S03–S05); S06 none. User approved preview, native render/GUI and Sound/Final ACC pending. `npm run dev` refreshes generated files and Auto VO ASR.

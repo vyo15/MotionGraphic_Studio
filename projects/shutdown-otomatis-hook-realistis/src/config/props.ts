@@ -7,6 +7,12 @@ export type VideoProps = {
  showBackgroundGrid?: boolean;
  showCaptions?: boolean;
  showSfx?: boolean;
+ sfxGain?: number;
+ showMusic?: boolean;
+ musicGain?: number;
+ mixGain?: number;
+ showVoiceover?: boolean;
+ voiceoverGain?: number;
  subtitleColor?: string;
  subtitleFontSize?: number;
  subtitleBaselineY?: number;
@@ -158,7 +164,7 @@ export type VideoProps = {
 };
 export const DEFAULT_PROPS: Required<VideoProps> = {
  backgroundColor:'#F7F7F5', inkColor:'#202628',coralColor:'#DF805F',navyColor:'#223E4A',
- showBackgroundGrid:true,showCaptions:true,showSfx:true,showTimeIndicator:true,
+ showBackgroundGrid:true,showCaptions:true,showSfx: true,sfxGain:1,showMusic:true,musicGain:1,mixGain:0.75,showVoiceover:true,voiceoverGain:0.85,showTimeIndicator:true,
  subtitleColor:'#202628',subtitleFontSize:39,subtitleBaselineY:1512,
  subtitleShiftX:0,subtitleShiftY:0,
  cameraStrength:1,

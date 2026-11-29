@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "sharing-printer-lan",
+  "fps": 30,
+  "durationInFrames": 2831,
+  "status": "STATIC_RESOLVED",
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/s01-question-clean.wav",
+      "startFrame": 9,
+      "endFrame": 92,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/scenes/Scene01Question.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s02-network-clean.wav",
+      "startFrame": 311,
+      "endFrame": 615,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/scenes/Scene02.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
+      "startFrame": 644,
+      "endFrame": 828,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/scenes/Scene03.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
+      "startFrame": 1039,
+      "endFrame": 1295,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/scenes/Scene03.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-demo-clean.wav",
+      "startFrame": 100,
+      "endFrame": 270,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-vo-natural.wav",
+      "startFrame": 1328,
+      "endFrame": 1682,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s05-vo-natural.wav",
+      "startFrame": 1723,
+      "endFrame": 2053,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
+      "startFrame": 2185,
+      "endFrame": 2326,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s07-vo-natural.wav",
+      "startFrame": 2437,
+      "endFrame": 2582,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-question-clean.wav",
+      "startFrame": 9,
+      "endFrame": 92,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S01-Question",
+      "source": "src/scenes/Scene01Question.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-clean.wav",
+      "startFrame": 0,
+      "endFrame": 58,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S01-Response",
+      "source": "src/scenes/Scene01Response.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-demo-clean.wav",
+      "startFrame": 0,
+      "endFrame": 112,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S01",
+      "source": "src/scenes/Scene01.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s02-network-clean.wav",
+      "startFrame": 3,
+      "endFrame": 307,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S02",
+      "source": "src/scenes/Scene02.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
+      "startFrame": 6,
+      "endFrame": 190,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S03",
+      "source": "src/scenes/Scene03.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
+      "startFrame": 401,
+      "endFrame": 657,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S03",
+      "source": "src/scenes/Scene03.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-vo-natural.wav",
+      "startFrame": 0,
+      "endFrame": 354,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S04",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s05-vo-natural.wav",
+      "startFrame": 0,
+      "endFrame": 330,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S05",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
+      "startFrame": 72,
+      "endFrame": 213,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S06",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s07-vo-natural.wav",
+      "startFrame": 4,
+      "endFrame": 149,
+      "sourceStartFrame": 0,
+      "composition": "SharingPrinterLan-S07",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    }
+  ],
+  "issues": [],
+  "assets": [
+    {
+      "file": "production/vo-asr/01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 265038,
+      "sha256": "7391d69e9efdf1b29d22583d220935d9cd4f5f71918e5f35061a6659b0a0dab2"
+    },
+    {
+      "file": "production/vo-asr/07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 541518,
+      "sha256": "be0c9f108cd49b7b1cd8c53111b30b200ff8fc6b258813440f1d5944529fe606"
+    },
+    {
+      "file": "production/vo-asr/576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 970062,
+      "sha256": "7aa78e33bf47d072d9b0d1836124561d1da5bce780ac58bfab48592f3dff9fd1"
+    },
+    {
+      "file": "production/vo-asr/63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1130062,
+      "sha256": "88040f25fb783b6102d31a2ae403893e2e1f70349732141c1fd7692f13b634da"
+    },
+    {
+      "file": "production/vo-asr/9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 463182,
+      "sha256": "946e1fb07cddabf4032b9a3de87aa73b5a578ea6d714e71788ff02ab800f2518"
+    },
+    {
+      "file": "production/vo-asr/970767bcb8be96cbb1d7ec1d10956301391e94db70837585caa37b053c1e0bfd-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 532936,
+      "sha256": "6540b9f19fbce5c0e123b2951d7535a417ed1e4dbf146e960a7cf3084066793b"
+    },
+    {
+      "file": "production/vo-asr/ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 587598,
+      "sha256": "834a71f8300730e45c6404adc57f6a1afa3696ab665acd5b8a5b69c072c862cb"
+    },
+    {
+      "file": "production/vo-asr/adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1055310,
+      "sha256": "43239ea558d5ec628d6eb94e6b15c564ebd589aef632692ed4900f1bec95cf51"
+    },
+    {
+      "file": "production/vo-asr/d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 817998,
+      "sha256": "1cf277759dbd62ce54a44c53b22bbe919b6afe9ffeddca02279584d4f88fc3b8"
+    },
+    {
+      "file": "production/vo-asr/d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 449358,
+      "sha256": "c8d2e44da60deda8fc22e4b7cba9e32777c4095aafe1873800e64993a0a6762f"
+    },
+    {
+      "file": "public/audio/sfx/checkbox.wav",
+      "role": "sfx-path",
+      "bytes": 7244,
+      "sha256": "e357bd99caa04f9b38cb44d6233ac83c2cb2c2583f9c7eb0dcc2a0847dadcfeb"
+    },
+    {
+      "file": "public/audio/sfx/double_click_realistic.wav",
+      "role": "sfx-path",
+      "bytes": 37484,
+      "sha256": "3d98ccfafe7b8c46d3e5a7a3acbcb6bac202b423da882254423e22f2fb21e7ec"
+    },
+    {
+      "file": "public/audio/sfx/editorial-check.wav",
+      "role": "sfx-path",
+      "bytes": 6764,
+      "sha256": "c8617f2e4093172d58015712226ccda03ee50b3c7e220ad87d2628660fc1e588"
+    },
+    {
+      "file": "public/audio/sfx/editorial-confirm-tap.wav",
+      "role": "sfx-path",
+      "bytes": 8684,
+      "sha256": "1f1de375a7705ff32d7b75c16f1ba86acf2d097f8823e64c10b631f077efa9ad"
+    },
+    {
+      "file": "public/audio/sfx/editorial-connection.wav",
+      "role": "sfx-path",
+      "bytes": 23084,
+      "sha256": "47f52f2eecb028e1aaf7a05539a8218a3ad6c9ec14e5abc54a72ddc08f57e718"
+    },
+    {
+      "file": "public/audio/sfx/editorial-context.wav",
+      "role": "sfx-path",
+      "bytes": 9164,
+      "sha256": "947ba45cb2f0d084b74b097dbdfd132f5672f7ee4c73b5a1f3e08fa0f6d50c7f"
+    },
+    {
+      "file": "public/audio/sfx/editorial-data.wav",
+      "role": "sfx-path",
+      "bytes": 27884,
+      "sha256": "803abad18b48b5d7ce16ca6c69833a030f85e5bc8410977231d62dbe3e1f6fc1"
+    },
+    {
+      "file": "public/audio/sfx/editorial-key-1.wav",
+      "role": "sfx-path",
+      "bytes": 2924,
+      "sha256": "60166b8d7fb53adda61d59d148d72027cb09adc3e857153cb5337118bf3d2dd7"
+    },
+    {
+      "file": "public/audio/sfx/editorial-key-2.wav",
+      "role": "sfx-path",
+      "bytes": 2924,
+      "sha256": "860b48fe2fb5597e43acc913da4a31776bdc7e3fe778d9a609661882f0581f5e"
+    },
+    {
+      "file": "public/audio/sfx/editorial-key-3.wav",
+      "role": "sfx-path",
+      "bytes": 2924,
+      "sha256": "8d87e9ed4c3ecffffd7c57f30e6f5cc8dc036abfb95607413c62736281c66865"
+    },
+    {
+      "file": "public/audio/sfx/editorial-paper-cover.wav",
+      "role": "sfx-path",
+      "bytes": 96044,
+      "sha256": "ffc9f81208a5b330e413506f3578395f4ec88432373e6bc0ea29302b9d5843c9"
+    },
+    {
+      "file": "public/audio/sfx/editorial-paper-cta.wav",
+      "role": "sfx-path",
+      "bytes": 96044,
+      "sha256": "461fd40a1c87061fa5aef20bc5284fcdaa077a02d7eb86d37818689f340853fe"
+    },
+    {
+      "file": "public/audio/sfx/editorial-paper-hook.wav",
+      "role": "sfx-path",
+      "bytes": 103724,
+      "sha256": "cb79758964e4dc8bdc6afd9c307e32fae60ee1ba1da50647d07fdb65fdfc33fc"
+    },
+    {
+      "file": "public/audio/sfx/editorial-printer-result.wav",
+      "role": "sfx-path",
+      "bytes": 117164,
+      "sha256": "71d6f445243d59b480d0a971f1058cffa231a9575863cee1e6bbb347b859a2a8"
+    },
+    {
+      "file": "public/audio/sfx/editorial-reveal.wav",
+      "role": "sfx-path",
+      "bytes": 24044,
+      "sha256": "100852d59aac14129e083f61422509b96c95c911eb069569536c205828cd7c98"
+    },
+    {
+      "file": "public/audio/sfx/editorial-settle.wav",
+      "role": "sfx-path",
+      "bytes": 25964,
+      "sha256": "116cdbc2e17a5b74e6b286fe8bf03b1c4b1a96faf81f33f22b5377d9c60cb919"
+    },
+    {
+      "file": "public/audio/sfx/editorial-shortcut.wav",
+      "role": "sfx-path",
+      "bytes": 12044,
+      "sha256": "68b19c9b438359e8f64dcc847c6479d2091f7086790baf20a9f4be7bbf47a5ae"
+    },
+    {
+      "file": "public/audio/sfx/editorial-tap-1.wav",
+      "role": "sfx-path",
+      "bytes": 7532,
+      "sha256": "9d14673c402061451e0a6d821b7e6e2aaf6eb2ea311353ef9633ea8089d21f29"
+    },
+    {
+      "file": "public/audio/sfx/editorial-tap-2.wav",
+      "role": "sfx-path",
+      "bytes": 7532,
+      "sha256": "e325b5ab21bfd132850572706f2e927ebf288697db100de9cb7aa2a5c84d8d8a"
+    },
+    {
+      "file": "public/audio/sfx/editorial-tap-3.wav",
+      "role": "sfx-path",
+      "bytes": 7532,
+      "sha256": "681ec012f662db740bdaba69d953981d1265de732a0005ac4abd23eaa95782f4"
+    },
+    {
+      "file": "public/audio/sfx/editorial-tap-5.wav",
+      "role": "sfx-path",
+      "bytes": 7532,
+      "sha256": "b542eb37aff7ec4db5c2ddc4cb64cc88310a5e38902b47fcb7213dbde885feda"
+    },
+    {
+      "file": "public/audio/sfx/editorial-tap-6.wav",
+      "role": "sfx-path",
+      "bytes": 7532,
+      "sha256": "cd62413e8aec017b4b767fed6c099cb05a5b84972d2629c8be74b9a391d9b94d"
+    },
+    {
+      "file": "public/audio/sfx/lan-connect.wav",
+      "role": "sfx-path",
+      "bytes": 15404,
+      "sha256": "3db99bea098081b4ce9e8428b3bf8f82e459885ad769ca43c001b34cc78234b6"
+    },
+    {
+      "file": "public/audio/sfx/mouse-click-01.wav",
+      "role": "sfx-path",
+      "bytes": 115442,
+      "sha256": "1718f0feb39ffae59c257d77746f9e39df03dbe956caa0b906d19a55f1cd2e30"
+    },
+    {
+      "file": "public/audio/sfx/mouse-click-02.wav",
+      "role": "sfx-path",
+      "bytes": 77042,
+      "sha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787"
+    },
+    {
+      "file": "public/audio/sfx/mouse-double-click-01.wav",
+      "role": "sfx-path",
+      "bytes": 164482,
+      "sha256": "a7c0d5c2a14453ffc6b28e6e98c6592ad268d55600cd9fdae37a564c25e29e88"
+    },
+    {
+      "file": "public/audio/sfx/printer-feed-31f.wav",
+      "role": "sfx-path",
+      "bytes": 99244,
+      "sha256": "335657bdcb9f49d08c159de638adf15449a94784b96a63c5fd19c95e2abedbdb"
+    },
+    {
+      "file": "public/audio/sfx/printer-feed-33f.wav",
+      "role": "sfx-path",
+      "bytes": 105644,
+      "sha256": "92689a12f9fc6a1167c104000d2f2402195853285f6a8666eaa7f92abfbd35da"
+    },
+    {
+      "file": "public/audio/sfx/printer-feed-38f.wav",
+      "role": "sfx-path",
+      "bytes": 121644,
+      "sha256": "1bd92b50e464d5274184fa62ca058121a7a1c108a8ed5e8f6c8be46bcb17ef76"
+    },
+    {
+      "file": "public/audio/sfx/right-click.wav",
+      "role": "sfx-path",
+      "bytes": 11564,
+      "sha256": "e7a2b0110bc1df6d417d1b351d5452342917fcf9d9ffb17023411becbc34487d"
+    },
+    {
+      "file": "public/audio/sfx/shortcut.wav",
+      "role": "sfx-path",
+      "bytes": 19244,
+      "sha256": "88665407fa9d8835950f686993af0b73deed4982c92032b0192e39fbb04f716c"
+    },
+    {
+      "file": "public/audio/sfx/single_click_realistic.wav",
+      "role": "sfx-path",
+      "bytes": 12044,
+      "sha256": "1f8ecefb8ce00d3a12be5dbaf35c8faf2b33f8a5cddbc3d94b461dc18107530b"
+    },
+    {
+      "file": "public/audio/sfx/typing-comment.wav",
+      "role": "sfx-path",
+      "bytes": 176044,
+      "sha256": "f93ed1a163d35241f41b3e2c116573a766eca086a58c5477eecfa39d37821710"
+    },
+    {
+      "file": "public/audio/sfx/typing-control.wav",
+      "role": "sfx-path",
+      "bytes": 76844,
+      "sha256": "cd72077b3ce161e5e5b09dd3c16418f323a4a0c927fd48fe508eca7de4bf3268"
+    },
+    {
+      "file": "public/audio/sfx/typing-unc.wav",
+      "role": "sfx-path",
+      "bytes": 198444,
+      "sha256": "ebfefaea716751708f1060ab7aa99604d2a278f54584db8ef933adab570131b7"
+    },
+    {
+      "file": "public/audio/sfx/ui-click-1.wav",
+      "role": "sfx-path",
+      "bytes": 8684,
+      "sha256": "6681f3188d0b9a7a13601172b31304a59b7254590bca567628d284390308da55"
+    },
+    {
+      "file": "public/audio/sfx/ui-click-2.wav",
+      "role": "sfx-path",
+      "bytes": 8684,
+      "sha256": "6b9c99b2f40a2932b257bd393a0db681d72882cab938e109173455b8f33e707f"
+    },
+    {
+      "file": "public/audio/sfx/ui-click-3.wav",
+      "role": "sfx-path",
+      "bytes": 8684,
+      "sha256": "9261c0aeb1bd25bf3439dcde4ab8132fd5f7d079ce54d5ce96a29b88154a7d28"
+    },
+    {
+      "file": "public/audio/voiceover/s01-demo-clean.wav",
+      "role": "segment-vo",
+      "bytes": 533804,
+      "sha256": "ba9e882f5aba555b573615f147b3d25dcab0f565872a0b256867beca293b0f59"
+    },
+    {
+      "file": "public/audio/voiceover/s01-question-clean.wav",
+      "role": "active-vo",
+      "bytes": 397542,
+      "sha256": "01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1",
+      "media": {
+        "durationMs": 2760,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s01-question-original.mp3",
+      "role": "original",
+      "bytes": 66240,
+      "sha256": "85bc5a0c8580a35d62e7f286ddfeac90883a6cf6af6dec866021deeea9a68f5f"
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-clean.wav",
+      "role": "segment-vo",
+      "bytes": 278444,
+      "sha256": "161d7ec4bb5eb4c5ccda0659fb7c28d1e282d9c44aecdca3e26b48c23e3b6239"
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-demo-clean.wav",
+      "role": "active-vo",
+      "bytes": 812262,
+      "sha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6",
+      "media": {
+        "durationMs": 5640,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-demo-original.mp3",
+      "role": "original",
+      "bytes": 135360,
+      "sha256": "f8ef200d3fddf9d0f8b2b596b3ece13e1a98637db5583093558d0fdfcecdf670"
+    },
+    {
+      "file": "public/audio/voiceover/s02-network-clean.wav",
+      "role": "active-vo",
+      "bytes": 1455078,
+      "sha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc",
+      "media": {
+        "durationMs": 10104,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s02-network-original.mp3",
+      "role": "original",
+      "bytes": 242496,
+      "sha256": "085f5222ccd33c1b082f02865c0a97e2ccdfe94ba8c670e6103a856a35446421"
+    },
+    {
+      "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
+      "role": "active-vo",
+      "bytes": 881382,
+      "sha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd",
+      "media": {
+        "durationMs": 6120,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s03-direct-intro-original.mp3",
+      "role": "original",
+      "bytes": 146880,
+      "sha256": "5d80385e6ef44f0a22c72d2dc8bade37c8f2c16b220e44fa4b2bbe1a7becfa31"
+    },
+    {
+      "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
+      "role": "active-vo",
+      "bytes": 1226982,
+      "sha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076",
+      "media": {
+        "durationMs": 8520,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s03-sharing-tail-original.mp3",
+      "role": "original",
+      "bytes": 204480,
+      "sha256": "9d9231421f62fad59860f27e1187ab63f352f13666fc47b38bfe947d319c05bf"
+    },
+    {
+      "file": "public/audio/voiceover/s04-original.mp3",
+      "role": "original",
+      "bytes": 242496,
+      "sha256": "e4e7e339938371592a48c314c977d864bd1c56d3268973d7e0363e8b722c7179"
+    },
+    {
+      "file": "public/audio/voiceover/s04-vo-natural.wav",
+      "role": "active-vo",
+      "bytes": 1695020,
+      "sha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
+      "media": {
+        "durationMs": 11770.667,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s05-original.mp3",
+      "role": "original",
+      "bytes": 235008,
+      "sha256": "4fbf25bad201b1714b38c63c9d38be5ac4e95f6ffb0cde5014a4921e7363b2a0"
+    },
+    {
+      "file": "public/audio/voiceover/s05-vo-natural.wav",
+      "role": "active-vo",
+      "bytes": 1582892,
+      "sha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
+      "media": {
+        "durationMs": 10992,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s06-original.mp3",
+      "role": "original",
+      "bytes": 112320,
+      "sha256": "6c869fe0ca78b40fe3be3eb5bbe974b7bd7493d1c881fd2bf1dc412958713f35"
+    },
+    {
+      "file": "public/audio/voiceover/s06-vo-natural.wav",
+      "role": "unknown",
+      "bytes": 799332,
+      "sha256": "970767bcb8be96cbb1d7ec1d10956301391e94db70837585caa37b053c1e0bfd"
+    },
+    {
+      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
+      "role": "active-vo",
+      "bytes": 673964,
+      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
+      "media": {
+        "durationMs": 4680,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s07-original.mp3",
+      "role": "original",
+      "bytes": 115776,
+      "sha256": "9d86c4e60aef84481e533f730a801b130e8232561fab4162630a8131b19ff453"
+    },
+    {
+      "file": "public/audio/voiceover/s07-vo-natural.wav",
+      "role": "active-vo",
+      "bytes": 694700,
+      "sha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
+      "media": {
+        "durationMs": 4824,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    }
+  ]
+}

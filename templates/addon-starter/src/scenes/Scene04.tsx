@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill,Interactive,interpolate,useCurrentFrame} from 'remotion';
 import {WindowsMark} from '../components/VisualGlyphs';
 import {CLAMP} from '../animations/interaction';
-export const Scene04:React.FC<{showSubtitles?:boolean}> = ({showSubtitles=true}) => {
+export const Scene04:React.FC<{showSubtitles?:boolean}> = ({showSubtitles=false}) => {
  const frame=useCurrentFrame();
  return <AbsoluteFill>
     {frame<42 ? <Interactive.Div name="S04 — Mini shortcut" data-qa-track="S04 — Mini shortcut" style={{position:'absolute',left:160,top:620,width:720,height:150,fontFamily:'MG Poppins, Poppins, Arial, sans-serif',fontSize:80,fontWeight:700,color:'#202020',textAlign:'center',backgroundColor:frame>=12&&frame<22?'#DF805F':'#FFFFFF',borderRadius:18,lineHeight:'150px',translate:'0px 0px',scale:1,rotate:'0deg'}}>Win + R</Interactive.Div> : null}

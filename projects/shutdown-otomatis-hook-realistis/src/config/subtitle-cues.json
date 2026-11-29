@@ -1,152 +1,175 @@
 {
   "schemaVersion": 1,
-  "status": "v56 guide timestamps (not a final VO alignment)",
+  "status": "HISTORICAL phrase subtitle review; retired overlay; not active runtime. Preserve original timing as evidence.",
   "fps": 30,
-  "textStyle": "navy on transparent background, no rectangle",
+  "textStyle": "Inter Medium 36px, center 520/1505, transparent",
   "subtitles": [
     {
-      "scene": "S01",
+      "scene": "S01Ketiduran",
       "startFrame": 2,
-      "endFrame": 128,
+      "endFrame": 74,
       "text": "Pernah nggak sih ketiduran pas lagi nonton,"
     },
     {
-      "scene": "S01",
-      "startFrame": 128,
-      "endFrame": 240,
+      "scene": "S01Ketiduran",
+      "startFrame": 74,
+      "endFrame": 132,
       "text": "tapi laptopnya masih nyala semalaman?"
     },
     {
-      "scene": "S02",
-      "startFrame": 248,
-      "endFrame": 326,
-      "text": "Atau malah sebaliknya, udah ngantuk,"
+      "scene": "S02Download",
+      "startFrame": 147,
+      "endFrame": 190,
+      "text": "Atau malah sebaliknya,"
     },
     {
-      "scene": "S02",
-      "startFrame": 326,
-      "endFrame": 405,
+      "scene": "S02Download",
+      "startFrame": 199,
+      "endFrame": 219,
+      "text": "udah ngantuk,"
+    },
+    {
+      "scene": "S02Download",
+      "startFrame": 227,
+      "endFrame": 269,
       "text": "tapi download belum selesai?"
     },
     {
-      "scene": "S03Question",
-      "startFrame": 450,
-      "endFrame": 525,
-      "text": "Emang ada solusinya?",
-      "rendering": "VO guide only; centered scene typography already carries same words"
+      "scene": "S03Pertanyaan",
+      "startFrame": 282,
+      "endFrame": 337,
+      "text": "Emang ada solusinya?"
     },
     {
-      "scene": "S03",
-      "startFrame": 553,
-      "endFrame": 603,
+      "scene": "S04Solusi",
+      "startFrame": 356,
+      "endFrame": 368,
       "text": "Tenang,"
     },
     {
-      "scene": "S03",
-      "startFrame": 603,
-      "endFrame": 649,
+      "scene": "S04Solusi",
+      "startFrame": 368,
+      "endFrame": 413,
       "text": "kamu bisa atur laptop"
     },
     {
-      "scene": "S03",
-      "startFrame": 649,
-      "endFrame": 770,
+      "scene": "S04Solusi",
+      "startFrame": 413,
+      "endFrame": 474,
       "text": "biar mati sendiri secara otomatis."
     },
     {
-      "scene": "S04",
-      "startFrame": 780,
-      "endFrame": 842,
+      "scene": "S05RunKlikOK",
+      "startFrame": 530,
+      "endFrame": 561,
       "text": "Caranya gampang."
     },
     {
-      "scene": "S04",
-      "startFrame": 843,
-      "endFrame": 907,
+      "scene": "S05RunKlikOK",
+      "startFrame": 570,
+      "endFrame": 618,
       "text": "Tekan Windows + R,"
     },
     {
-      "scene": "S04",
-      "startFrame": 908,
-      "endFrame": 1019,
+      "scene": "S05RunKlikOK",
+      "startFrame": 618,
+      "endFrame": 668,
       "text": "lalu ketik perintah ini,"
     },
     {
-      "scene": "S04",
-      "startFrame": 1021,
-      "endFrame": 1080,
+      "scene": "S05RunKlikOK",
+      "startFrame": 668,
+      "endFrame": 702,
       "text": "lalu klik OK."
     },
     {
       "scene": "S06MatchMove",
-      "startFrame": 1139,
-      "endFrame": 1170,
-      "text": "Nah, sekarang kita lihat cara kerjanya."
+      "startFrame": 723,
+      "endFrame": 781,
+      "text": "Nah, sekarang kita lihat"
+    },
+    {
+      "scene": "S06MatchMove",
+      "startFrame": 781,
+      "endFrame": 809,
+      "text": "cara kerjanya."
     },
     {
       "scene": "S07CaraKerjanya",
-      "startFrame": 1185,
-      "endFrame": 1370,
-      "text": "Slash es artinya shutdown."
+      "startFrame": 822,
+      "endFrame": 876,
+      "text": "/s artinya shutdown."
     },
     {
       "scene": "S07CaraKerjanya",
-      "startFrame": 1375,
-      "endFrame": 1460,
-      "text": "Slash te untuk timer."
+      "startFrame": 884,
+      "endFrame": 923,
+      "text": "/t untuk timer."
     },
     {
       "scene": "S07CaraKerjanya",
-      "startFrame": 1460,
-      "endFrame": 1515,
-      "text": "3600 berarti satu jam,"
+      "startFrame": 932,
+      "endFrame": 994,
+      "text": "Nah, kalau mau atur waktunya,"
     },
     {
       "scene": "S07CaraKerjanya",
-      "startFrame": 1515,
-      "endFrame": 1545,
+      "startFrame": 994,
+      "endFrame": 1070,
+      "text": "3600 berarti 1 jam,"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 1070,
+      "endFrame": 1114,
       "text": "karena satuannya detik."
     },
     {
       "scene": "S08KalauNggakJadi",
-      "startFrame": 1555,
-      "endFrame": 1620,
+      "startFrame": 1141,
+      "endFrame": 1171,
       "text": "Kalau nggak jadi?"
     },
     {
       "scene": "S08KalauNggakJadi",
-      "startFrame": 1620,
-      "endFrame": 1695,
+      "startFrame": 1176,
+      "endFrame": 1253,
       "text": "Tenang, shutdown-nya bisa dibatalkan."
     },
     {
       "scene": "S09BatalkanShutdown",
-      "startFrame": 1715,
-      "endFrame": 1910,
-      "text": "Buka Run lagi, ketik shutdown slash a."
+      "startFrame": 1266,
+      "endFrame": 1295,
+      "text": "Buka Run lagi,"
     },
     {
       "scene": "S09BatalkanShutdown",
-      "startFrame": 1910,
-      "endFrame": 1995,
+      "startFrame": 1295,
+      "endFrame": 1348,
+      "text": "ketik shutdown /a."
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "startFrame": 1367,
+      "endFrame": 1433,
       "text": "Jadwal shutdown berhasil dibatalkan."
     },
     {
       "scene": "S10CTA",
-      "startFrame": 1998,
-      "endFrame": 2080,
+      "startFrame": 1452,
+      "endFrame": 1490,
       "text": "Kalau kamu punya cara lain"
     },
     {
       "scene": "S10CTA",
-      "startFrame": 2080,
-      "endFrame": 2140,
+      "startFrame": 1490,
+      "endFrame": 1529,
       "text": "yang lebih praktis,"
     },
     {
       "scene": "S10CTA",
-      "startFrame": 2140,
-      "endFrame": 2235,
+      "startFrame": 1529,
+      "endFrame": 1581,
       "text": "coba share di kolom komentar!"
     }
   ]

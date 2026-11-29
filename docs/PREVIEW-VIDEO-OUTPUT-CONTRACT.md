@@ -7,9 +7,10 @@
 3. Jika diminta N alternatif style untuk **animasi**, hasil yang ditargetkan adalah N alternatif gerak, bukan N gambar diam. Jika user hanya meminta konsep/storyboard, gambar dapat menjadi acuan visual.
 4. Bila rendering tidak tersedia/gagal, katakan jujur **preview belum berhasil**; berikan source/diagnosis yang tersedia. Jangan menyebut contact sheet, mockup, screenshot, atau kode sebagai hasil video siap tonton.
 5. Lakukan cek file ada, probe durasi, FPS, resolusi, frame tidak kosong, teks tidak terpotong, transisi dan sound (jika relevan), serta uji playback jika tersedia. Bedakan dari cek source tanpa render.
-6. Preview tidak otomatis memberi ACC. Setelah pengguna menyatakan ACC, perbarui state project dan board VO/ACC melalui file change only.
+6. Sertakan contact sheet frame asli per scene setiap satu detik dan frame akhir, plus frame rapat di sekitar aksi/transisi yang bermasalah, dengan timecode lokal/global. Preview dan contact sheet harus berasal dari kandidat yang sama; laporkan perbedaan wrapper, Props, preset, atau renderer alternatif terhadap Studio.
+7. Preview tidak otomatis memberi ACC. Setelah pengguna menyatakan ACC, perbarui state project dan board VO/ACC melalui file change only.
 
-Audio preview mengikuti `docs/SOUND-DIRECTION-RULES.md` dan `docs/SFX-LOCAL-FIRST.md`. Jika sound ditinjau, sertakan Interactive Sound Review HTML dari render scene SFX OFF yang sama, bukan pengganti MP4; ikuti Sound Direction v2.3.
+Audio preview mengikuti `docs/SOUND-DIRECTION-RULES.md` dan `docs/SFX-LOCAL-FIRST.md`. Jika sound ditinjau, sertakan Interactive Sound Review HTML dari render scene SFX OFF yang sama, bukan pengganti MP4; ikuti Sound Direction v2.4.
 
 ## Animation preservation pada revisi
 Ikuti ANIMATION PRESERVATION LOCK di AGENTS.md. MP4/GIF preview harus mempertahankan gerak asli di luar scope, bukan mengganti bagian bergerak dengan screenshot/fade dari gambar. Compositing frame video asli hanya boleh untuk prototype terbatas yang jujur; source final tetap editable. Bila native render gagal, laporkan; jangan klaim hasil identik tanpa pembandingan.

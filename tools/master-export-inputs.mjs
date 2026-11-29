@@ -1,4 +1,4 @@
-/** One source list and lean policy shared by manual Master ZIP and automatic handoff. */
+/** One source list and lean policy shared by manual Master ZIP and ChatGPT handoff. */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -7,7 +7,7 @@ import {collectEntries} from './zip-core.mjs';
 export const ignoreNames=new Set(['node_modules','.git','.cache','dist','build','coverage','.next','tmp','temp','.remotion','out','exports','qa-out']);
 export const ignoreRelative=(name,lean)=>/\.(?:log|tmp|partial|bak)$/i.test(name)||(lean&&/^MotionGraphic-Studio\/library\/(?:backups|sampah|arsip-|sudah-diimpor|gagal-import|arsip-migrasi)/.test(name))||(lean&&/^MotionGraphic-Studio\/library\/masuk\/.*\.zip$/i.test(name));
 export function masterSources(root){
- const names=['projects','src','tools','library','tests','contracts','templates','docs','package.json','package-lock.json','tsconfig.json','.gitignore','README.md','CHATGPT-READ-FIRST.md','CHATGPT-HISTORY.md','PRODUCTION-RULES.md','AGENTS.md','public/README.txt','01-BUKA-STUDIO.bat','02-CEK-STUDIO.bat','03-STOP-STUDIO.bat'];
+ const names=['projects','src','tools','library','tests','contracts','templates','docs','package.json','package-lock.json','tsconfig.json','.gitignore','.gitattributes','README.md','CHATGPT-READ-FIRST.md','CHATGPT-HISTORY.md','PRODUCTION-RULES.md','AGENTS.md','public/README.txt','01-BUKA-STUDIO.bat','02-CEK-STUDIO.bat','03-STOP-STUDIO.bat','SETUP-WINDOWS.bat'];
  return names.filter(n=>fs.existsSync(path.join(root,n))).map(n=>({absolute:path.join(root,n),name:'MotionGraphic-Studio/'+n}));
 }
 export const masterEntries=(root,{fast=false}={})=>collectEntries([...masterSources(root),...handoffEvidenceSources(root,{fast})],{ignoreNames,ignoreRelative:n=>ignoreRelative(n,true)});
@@ -18,4 +18,42 @@ export function entrySignature(entries){
   if(!e.isDirectory){const s=fs.statSync(e.absolute);h.update(`${s.size}:${s.mtimeMs}:${s.ctimeMs}\0`)}
  }
  return h.digest('hex');
+}
+
+/** FILE CHANGE ONLY pre-delivery check, on two quiescent extracted work trees BEFORE sync.
+ * Same lean source set as handoff (not caches, mirror, logs, backups or runtime evidence).
+ * Exact file paths are intentional; never treat permission to change a project as
+ * permission to overwrite all of its assets. Does not infer human ACC inside a shared file.
+ */
+export async function verifyDeliveryScope(baseRoot,candidateRoot,{allowedPaths,protectedPaths=[]}={}){
+ const safe=p=>typeof p==='string'&&p.length>0&&!p.includes('\\')&&!p.includes(':')&&!p.startsWith('/')&&!p.split('/').some(s=>!s||s==='.'||s==='..');
+ const pathSet=(paths,label)=>{
+  if(!Array.isArray(paths)||paths.some(p=>!safe(p))||new Set(paths.map(p=>p.toLowerCase())).size!==paths.length)throw Error('Invalid '+label+' (exact root-relative paths required)');
+  return new Set(paths);
+ };
+ const allowed=pathSet(allowedPaths,'allowedPaths'),protectedSet=pathSet(protectedPaths,'protectedPaths');
+ const generated=p=>p==='src/Root.tsx'||p==='src/index.ts'||p==='library/catalog.json'||p==='library/.studio-generated-state.json'||p.startsWith('public/videos/')||/\/production\/(?:SCENE-VO-ACC-BOARD\.md|AUDIO-INVENTORY\.json|VO-TIMELINE\.json)$/.test(p);
+ const snapshot=async root=>{
+  const entries=await collectEntries(masterSources(root),{ignoreNames,ignoreRelative:n=>ignoreRelative(n,true)}),files=new Map(),folded=new Set();
+  for(const e of entries){if(e.isDirectory)continue;const p=e.name.slice('MotionGraphic-Studio/'.length),key=p.toLowerCase();if(!safe(p)||folded.has(key))throw Error('Unsafe or case-colliding source '+p);folded.add(key);
+   const hash=createHash('sha256');for await(const data of fs.createReadStream(e.absolute))hash.update(data);files.set(p,hash.digest('hex'));
+  }return files;
+ };
+ const base=await snapshot(baseRoot),candidate=await snapshot(candidateRoot),changes=[],issues=[];
+ for(const p of [...new Set([...base.keys(),...candidate.keys()])].sort()){
+  const before=base.get(p)??null,after=candidate.get(p)??null;if(before===after)continue;
+  changes.push({path:p,baseSha256:before,sha256:after});
+  if(!allowed.has(p))issues.push('Out of scope: '+p);
+  if(generated(p)||protectedSet.has(p))issues.push('Protected source: '+p);
+  if(after===null)issues.push('Deletion requires separate reviewed backup/removal procedure: '+p);
+ }
+ for(const p of allowed)if(!changes.some(x=>x.path===p))issues.push('Unchanged or absent payload: '+p);
+ for(const p of protectedSet)if(!base.has(p))issues.push('Protected base file missing: '+p);
+ // Impact is an advisory routing list, not a second timing source or automatic retime.
+ const impact=Object.create(null);for(const {path:p} of changes){const match=/^projects\/([^/]+)\/(.+)$/.exec(p);if(!match)continue;
+  const [,slug,file]=match;const checks=impact[slug]??=new Set(['source','scope/ACC','full/segment parity']);
+  if(file==='motiongraphic-video.json'||file.startsWith('src/')||file.startsWith('production/')||file.startsWith('public/audio/'))for(const x of ['manifest/segments','narration/VO Guide','motion/camera/cursor/typing','sound cues','spatial fingerprint','ASR/playback/caption freshness','cover/thumbnail','state/decisionLog'])checks.add(x);
+  if(file.startsWith('public/audio/')||file.includes('/voiceover/')||file.includes('/vo-original/'))checks.add('original WAV/EDL/listening');
+ }
+ return {ok:issues.length===0,issues,changes,unchangedFiles:base.size-changes.filter(c=>c.baseSha256!==null).length,impact:Object.fromEntries(Object.entries(impact).map(([k,v])=>[k,[...v]]))};
 }

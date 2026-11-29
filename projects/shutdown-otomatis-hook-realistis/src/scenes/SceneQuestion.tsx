@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill, Interactive, useCurrentFrame} from 'remotion';
 import {SceneSet} from '../components/SceneSet';
 import {EditorialClock} from '../components/EditorialClock';
@@ -18,7 +19,7 @@ const turn=(f:number,a:number,b:number)=>smoother((f-a)/(b-a));
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const SceneQuestion:React.FC<VideoProps>=(input)=>{
  const p={...DEFAULT_PROPS,...input};
- const f=useCurrentFrame();
+ const f=sourceFrame(2,useCurrentFrame());
  // Same user adjustments as Scene02: prevent a snap when edited later.
  const pDownload={...p,
   stickmanShiftX:p.stickmanShiftX+p.scene02StickmanShiftX,

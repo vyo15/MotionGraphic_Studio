@@ -8,6 +8,20 @@ export const functions=Object.freeze({
  typing:['keyboard','typing'],'key-tap':['keyboard','key-tap'],reveal:['motion','reveal'],pop:['motion','pop'],whoosh:['motion','whoosh'],transition:['motion','transition'],transform:['motion','transform'],impact:['motion','impact'],confirm:['feedback','confirm'],warning:['feedback','warning'],riser:['motion','riser'],camera:['camera','shutter'],technology:['technology'],foley:['foley']
 });
 export const intensities=['subtle','normal','strong'];
+// Authoring hints, not acoustic classification or final listening approval.
+export const motionScales=['micro','small','medium','large'];
+export const motionEvents=['reveal','move','contact','reaction','transform','settle','result','transition','typing','hold'];
+export function validMotionSound(m){
+ return !!m&&typeof m.target==='string'&&m.target.trim().length>0&&motionEvents.includes(m.event)&&motionScales.includes(m.scale)&&typeof m.reason==='string'&&m.reason.trim().length>0&&typeof m.required==='boolean';
+}
+export function suggestedMotionGain(asset,hint,intensity='normal'){
+ if(!validMotionSound(hint))throw Error('motionSound invalid');
+ const scale={micro:-5,small:-2,medium:0,large:3}[hint.scale];
+ const accent={subtle:-2,normal:0,strong:2}[intensity]??0;
+ // Peak 20 ms RMS is only a signal-level proxy: bounded trim, not loudness normalization.
+ const correction=Number.isFinite(asset.shortRmsDb)?Math.max(-4,Math.min(4,-12-asset.shortRmsDb)):0;
+ return Math.round(Math.max(-80,Math.min(0,asset.gainDb+scale+accent+correction))*10)/10;
+}
 export const pending=a=>['pending-listening','pending-function'].includes(a.reviewStatus);
 export const external=a=>!!a.rightsEvidence&&['cc0','cc0-1.0','public-domain'].includes(a.source?.license?.toLowerCase())&&!['own','earshot'].includes(a.source?.kind);
 export const roleOf=tags=>Object.keys(functions).filter(k=>functions[k].every(t=>tags?.includes(t)));
@@ -40,7 +54,7 @@ export function eligible(a,request,{audition=false}={}){
 }
 export function ranked(assets,request,opts){return assets.filter(a=>eligible(a,request,opts)).sort((a,b)=>{
  const weight=x=>{const p=x.auditionPreferences?.find(e=>e.role===request.role);return p?.preference==='preferred'?2:p?.preference==='alternative'?1:0;};
- return weight(b)-weight(a)||(request.character==='either'?Number(b.character==='recorded')-Number(a.character==='recorded'):0)||(request.preferSoftEditorial?Number(b.tags.includes('soft')&&b.tags.includes('editorial'))-Number(a.tags.includes('soft')&&a.tags.includes('editorial')):0)||(request.targetDurationFrames?Math.abs(a.duration*request.fps-request.targetDurationFrames)-Math.abs(b.duration*request.fps-request.targetDurationFrames):0)||a.id.localeCompare(b.id);
+ return weight(b)-weight(a)||(request.character==='either'?Number(b.character==='recorded')-Number(a.character==='recorded'):0)||(request.preferSoftEditorial?Number(b.tags.includes('soft')&&b.tags.includes('editorial'))-Number(a.tags.includes('soft')&&a.tags.includes('editorial')):0)||(request.targetDurationFrames?(request.motionSound?Math.floor(Math.abs(a.duration*request.fps-request.targetDurationFrames)/2)-Math.floor(Math.abs(b.duration*request.fps-request.targetDurationFrames)/2):Math.abs(a.duration*request.fps-request.targetDurationFrames)-Math.abs(b.duration*request.fps-request.targetDurationFrames)):0)||(request.motionSound&&request.usage? (request.usage.get(a.id)??0)-(request.usage.get(b.id)??0):0)||a.id.localeCompare(b.id);
  });}
 export function fit(a,impact,fps,segment){const startFrame=impact-Math.round(a.impactSample/a.sampleRate*fps);const endFrame=startFrame+Math.max(1,Math.ceil(a.duration*fps))-1;return startFrame>=segment.startFrame&&endFrame<segment.startFrame+segment.durationInFrames&&impact<=endFrame?{startFrame,endFrame}:null;}
 

@@ -13,8 +13,10 @@ export function exportRoot() {
   const specified = process.env.MOTIONGRAPHIC_STUDIO_EXPORT_DIR?.trim()
     || process.env.MOTIONGRAPHIC_STUDIO_BACKUP_DIR?.trim();
   const dest = specified ? path.resolve(specified) : DEFAULT_ROOT;
-  const relative = path.relative(ROOT, dest);
-  if (relative === '' || (relative !== '..' && !relative.startsWith('..' + path.sep))) {
+  let existing=dest;while(!fs.existsSync(existing)){const parent=path.dirname(existing);if(parent===existing)break;existing=parent;}
+  const resolved=path.resolve(fs.realpathSync(existing),path.relative(existing,dest));
+  const relative = path.relative(fs.realpathSync(ROOT), resolved);
+  if (relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep))) {
     throw new Error('Folder ekspor harus berada di LUAR MotionGraphic-Studio: ' + dest);
   }
   return dest;

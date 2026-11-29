@@ -59,6 +59,8 @@ export const SceneSet:React.FC<Props>=({globalFrame:f,options:p})=>{
    <EditorialClock p={p} x={580+shift} y={615} scale={0.31} handAngle={-32+22*Math.sin(Math.PI*Math.min(f,404)/404)**2}/>
   </Interactive.G>
 
+  {/* Caption clearance: move the furniture/character/laptop as one group; clock handoff unchanged. */}
+  <g transform="translate(0 -80)">
   <Interactive.G name="SET — Kursi stickman" style={{translate:'0px 0px',scale:1,rotate:'0deg',opacity:1}}>
    <g transform={`translate(${shift+p.deskShiftX} ${p.deskShiftY})`}>
     <path d="M171 1076V1396" stroke="#A2B8BC" strokeWidth="18" strokeLinecap="round"/>
@@ -187,6 +189,7 @@ export const SceneSet:React.FC<Props>=({globalFrame:f,options:p})=>{
    <Interactive.Text name="SET — Label belum selesai" x={759} y={1101} fontSize={13} fill="#839194" style={{translate:'0px 0px',scale:1,rotate:'0deg',opacity:1}}>belum selesai</Interactive.Text>
   </g>
 
+  </g>
   {p.showTimeIndicator?<Interactive.G name="SET — Jam sebagai bukti semalaman" style={{translate:'0px 0px',scale:1,rotate:'0deg',opacity:1}}>
    <g opacity={timeVis} transform={`translate(${windowX} ${p.nightWindowShiftY})`}>
     <rect x="773" y="782" width="145" height="46" rx="22" fill="#FFFFFF" stroke="#DDE2E0"/>

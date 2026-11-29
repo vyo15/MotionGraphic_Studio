@@ -9,7 +9,7 @@
   "registration": "npm run dev (automatic sync; internal sync CLI for recovery)",
   "assetPrefix": "videos/<slug>/",
   "videoExport": "export const Video",
-  "voiceOverWorkflow": "motion -> visual-approval -> guide -> record -> sync -> qa -> final",
+  "voiceOverWorkflow": "motion -> visual-approval -> guide -> record/TTS -> scoped pacing/naturalization review -> sync -> caption/sound -> qa -> final",
   "voiceGuide": {
     "narrationSchemaVersion": 1,
     "editor": "Remotion Props (VO Guide composition) / CLI fallback",
@@ -119,16 +119,24 @@
           1505
         ]
       },
-      "workflow": "caption:setup once / dev auto VO ASR drop folder (manual vo:transcribe fallback) / review / vo:caption apply / native Studio / QA / explicit caption ACC / social render",
+      "workflow": "caption:setup once / active VO ASR / manual ZIP / mapped or single candidate review / native caption apply / QA / explicit ACC / social render",
+      "cleanDisplay": {
+        "owner": "docs/WORKFLOW-FINAL-CAPTION.md",
+        "normalizer": "tools/caption-contract.mjs#cleanCaptionText",
+        "scope": "Burn-in only: no sentence commas/dots/ellipsis; preserve internal technical punctuation and question/exclamation marks; raw ASR/VO/timing untouched",
+        "guide": "New motion preview OFF by default; no mandatory draft overlay; separate recording guide and legacy compatibility retained"
+      },
       "autoVoAsr": {
-        "scope": "dev only; explicit drop-folder input in valid project, including legacy without migration; no scan active audio/SFX",
-        "input": "production/vo-inbox/",
+        "scope": "dev and manual ZIP; statically resolved full playback VO plus explicit inbox fallback; no forced migration",
+        "input": "Resolved playback source + production/vo-inbox/ fallback",
         "index": "production/vo-asr/INDEX.json",
-        "candidate": "production/vo-asr/<originalAudioSha256>/",
+        "candidate": "production/vo-asr/<originalAudioSha256>-<configSha256Prefix>/",
         "model": "small",
-        "status": "TRANSCRIBED_UNVERIFIED or ASR_FAILED; audio-local timestamps",
-        "handoff": "Wait for stable input and batch outcome, exclude tmp, upload ZIP manually",
-        "protection": "SHA cache, single flight, no overwrite original/ACC, no auto apply/retime"
+        "status": "TRANSCRIBED_UNVERIFIED / ASR_FAILED; audio-local plus generated global review mapping",
+        "handoff": "npm run zip only; refresh and verify ASR/inventory/timeline, upload manually",
+        "protection": "SHA cache, single flight, no overwrite original/ACC, no auto apply/retime",
+        "inventory": "production/AUDIO-INVENTORY.json",
+        "globalTimeline": "production/VO-TIMELINE.json"
       },
       "runtime": "optional local Remotion Whisper.cpp 4.0.538, external Caption[] import; no engine upgrade",
       "verification": "ASR unverified until actual listening and user review; GUI/render runtime required",
@@ -164,7 +172,19 @@
         "scope": "all beats explicit when adopted; legacy missing policy remains compatible",
         "runtime": "project-local caption-policy.mjs + QA; raw ASR unchanged; full/segment global frame"
       }
+    },
+    "voPacing": {
+      "tool": "tools/vo-pacing.mjs",
+      "mode": "explicit external candidate B; reviewed local timing and selection hashes; no auto apply or ACC",
+      "rule": "docs/WORKFLOW-VO-UNIVERSAL.md",
+      "verification": "PCM16 guarded gap splice and EDL; not ASR/VAD/alignment/listening; new ASR on selected audio"
     }
   },
-  "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance"
+  "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance",
+  "operations": {
+    "handoff": "npm run zip (manual only)",
+    "archive": "menu 8/9, external verified folders and compatible core snapshots",
+    "storage": "menu 23, inventory and conservative ASR history archive",
+    "environment": "dev auto setup / menu 24 repair / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; actual runtime test separate"
+  }
 }

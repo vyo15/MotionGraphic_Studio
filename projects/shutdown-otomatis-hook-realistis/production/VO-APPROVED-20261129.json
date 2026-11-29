@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "status": "user approved preview; final QA pending",
+  "baseZip": "CHATGPT-LATEST(20261129-085958).zip",
+  "sourcePreview": "Shutdown-Preview-B-S04-Baru.mp4",
+  "sourcePreviewSha256": "23a3aeafed8b6647673116912bd24b4127a4c0101dd4fa94dfa8d51d7768881e",
+  "videoStreamHash": "0,v,SHA256=ace72700700493a77ac8f2b8c7010c988ebbae10dce8813189af8d89d1a08836",
+  "audioFile": "public/audio/voiceover/shutdown-vo-approved-b-d-s04-20261129.wav",
+  "audioSha256": "14a55761ce81f137b00fc15b41ee6b6c50b8114f6aaba50c3faf2be0633f8240",
+  "sampleRate": 48000,
+  "samples": 2568000,
+  "playbackGain": 0.85,
+  "videoFrames": 1755,
+  "fps": 30,
+  "rows": [
+    {
+      "scene": "S01",
+      "original": "production/vo-original/s01-20261129-review-original.mp3",
+      "originalSha256": "04288ff1ce74706de436b3fdf7cf34c3b506eeabab1eb4ad5713d5e076c784b9",
+      "startSample": 0,
+      "endSampleExclusive": 216576,
+      "sourceSamples": 216576,
+      "durationSec": 4.512,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": -0.092
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 17024
+    },
+    {
+      "scene": "S02",
+      "original": "production/vo-original/s02-20261129-review-original.mp3",
+      "originalSha256": "3b5c3a22e540abe25878530898a215197f1d44a3f92d5e686d631c05382bdcc0",
+      "startSample": 233600,
+      "endSampleExclusive": 435200,
+      "sourceSamples": 201600,
+      "durationSec": 4.2,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": -0.224
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 14400
+    },
+    {
+      "scene": "S03",
+      "original": "production/vo-original/s03-20261129-review-original.mp3",
+      "originalSha256": "ab2de2a46c2f66766d379d2bd7f941c5fbb03545ba266d2275e0b6107b4e430b",
+      "startSample": 449600,
+      "endSampleExclusive": 542912,
+      "sourceSamples": 93312,
+      "durationSec": 1.944,
+      "method": "D local PSOLA/gain on B",
+      "correction": {
+        "baseGainDb": -0.373,
+        "local": {
+          "scene": "S03",
+          "startSample": 449600,
+          "endSampleExclusive": 542912,
+          "pitchEnvelopeSemitone": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              0
+            ],
+            [
+              0.38,
+              -0.28
+            ],
+            [
+              0.55,
+              -0.3
+            ],
+            [
+              0.69,
+              0
+            ],
+            [
+              1.2,
+              0
+            ],
+            [
+              1.34,
+              -0.12
+            ],
+            [
+              1.48,
+              0.16
+            ],
+            [
+              1.66,
+              0.43
+            ],
+            [
+              1.77,
+              0.55
+            ],
+            [
+              1.84,
+              0.45
+            ],
+            [
+              1.91,
+              0
+            ],
+            [
+              1.944,
+              0
+            ]
+          ],
+          "gainEnvelopeDb": [
+            [
+              0,
+              0
+            ],
+            [
+              1.32,
+              0
+            ],
+            [
+              1.48,
+              0.22
+            ],
+            [
+              1.72,
+              0.3
+            ],
+            [
+              1.85,
+              0
+            ],
+            [
+              1.944,
+              0
+            ]
+          ],
+          "measuredF0": [
+            {
+              "localSec": [
+                1.45,
+                1.85
+              ],
+              "medianBeforeHz": 126.73977584803683,
+              "medianAfterHz": 130.82006291846648,
+              "p95BeforeHz": 139.41065022641214,
+              "p95AfterHz": 143.6903173028315
+            }
+          ],
+          "durationChangeSamples": 0,
+          "changedSamples": 55026
+        }
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 26688
+    },
+    {
+      "scene": "S04",
+      "original": "production/vo-original/s04-20261129-replacement-original.mp3",
+      "originalSha256": "7142cae0b63725021b2502932e57910107a521a2f22827bfdf78b8d2ebe78640",
+      "startSample": 569600,
+      "endSampleExclusive": 763136,
+      "sourceSamples": 193536,
+      "durationSec": 4.032,
+      "method": "replacement original decoded PCM; no pitch/gain modification before common playback gain",
+      "correction": {},
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 84864
+    },
+    {
+      "scene": "S05",
+      "original": "production/vo-original/s05-20261129-review-original.mp3",
+      "originalSha256": "fd5063af9d3e6f7c97117da240cccd64db3b4b4e6a3a3934454de8aec79ded01",
+      "startSample": 848000,
+      "endSampleExclusive": 1125632,
+      "sourceSamples": 277632,
+      "durationSec": 5.784,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": -0.011
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 29568
+    },
+    {
+      "scene": "S06",
+      "original": "production/vo-original/s06-20261129-review-original.mp3",
+      "originalSha256": "d630cd49acb204f70811ea2f757d259674d296c08396eb7a567f03b42ad9a042",
+      "startSample": 1155200,
+      "endSampleExclusive": 1302656,
+      "sourceSamples": 147456,
+      "durationSec": 3.072,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": 0.093
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 12544
+    },
+    {
+      "scene": "S07",
+      "original": "production/vo-original/s07-20261129-review-original.mp3",
+      "originalSha256": "0d5441f130423f2f967b0c1e9efe39f068f4e75e4074aebc3e4ae00968a20dcf",
+      "startSample": 1315200,
+      "endSampleExclusive": 1785216,
+      "sourceSamples": 470016,
+      "durationSec": 9.792,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": -0.377
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 38784
+    },
+    {
+      "scene": "S08",
+      "original": "production/vo-original/s08-20261129-review-original.mp3",
+      "originalSha256": "8aee20ecb79cd89911a3fdebf75bd26e2f3710c2f70642b79afeee40e3fa35cc",
+      "startSample": 1824000,
+      "endSampleExclusive": 2009472,
+      "sourceSamples": 185472,
+      "durationSec": 3.864,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": 0.011
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 16128
+    },
+    {
+      "scene": "S09",
+      "original": "production/vo-original/s09-20261129-review-original.mp3",
+      "originalSha256": "3a708e513dd3b97af8199e104db480aeb386fdd228805b35f29fadf512201720",
+      "startSample": 2025600,
+      "endSampleExclusive": 2296320,
+      "sourceSamples": 270720,
+      "durationSec": 5.64,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": 0.061
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 26880
+    },
+    {
+      "scene": "S10",
+      "original": "production/vo-original/s10-20261129-review-original.mp3",
+      "originalSha256": "7cba85434f8951eb7e9ddbd3d1540b7dced5826c315505fa608e0a66533c5a3b",
+      "startSample": 2323200,
+      "endSampleExclusive": 2531712,
+      "sourceSamples": 208512,
+      "durationSec": 4.344,
+      "method": "B scene-level gain only",
+      "correction": {
+        "gainDb": 0.069
+      },
+      "timingMap": "identity within selected take; original scene-start offset retained; no speech trim or speed change",
+      "tailPaddingSamples": 36288
+    }
+  ],
+  "verification": {
+    "selectedPCM": "exact match to pre-encode approved preview source; B outside S03/S04, D S03, new S04 PCM",
+    "estimatedEncodedGain": 0.8495626831605617,
+    "encodedAudioCorrelation": 0.9999905307937161,
+    "videoStreamIdenticalToRetimePreview": true,
+    "clippedSamples": 0,
+    "peakDbFS": -0.22012518398568137,
+    "caption": "draft only, previous S01 ASR stale for selected track; regenerate using dev",
+    "limitations": "No native render, GUI, fresh ASR or independent listening; prior SVG preview accepted by user; SFX/captions OFF; final ACC pending"
+  },
+  "qa": {
+    "addon": "PASS strict + syntax, 0 FAIL 0 WARN",
+    "native": "PASS 204 targets, 0 FAIL/WARN",
+    "layers": "PASS 0 FAIL/WARN",
+    "sound": "PASS 15 cue metadata, OFF; sound ACC pending",
+    "inventory": "STATIC_RESOLVED; 1 full + 10 segment slices same selected WAV, no cover audio",
+    "board": "generator write/check passed on staging; not included in patch",
+    "runtime": "not run; native Remotion and GUI unavailable",
+    "base": "cumulative project-only patch, no deletions"
+  }
+}

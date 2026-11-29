@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill, Interactive, useCurrentFrame} from 'remotion';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
 import {EditorialClock} from '../components/EditorialClock';
@@ -117,7 +118,7 @@ const ActivityDownloadCard:React.FC<{
 
 export const Scene03:React.FC<VideoProps>=(props)=>{
  const p={...DEFAULT_PROPS,...props};
- const f=useCurrentFrame();
+ const f=sourceFrame(3,useCurrentFrame());
  const outgoing=1-phase(f,6,28);
  const titleIn=phase(f,18,40);
  const infoIn=phase(f,75,94);

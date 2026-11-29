@@ -1,11 +1,11 @@
 # Maintenance, backup, import, rollback
 
-Operasional normal memakai `npm run dev` dan ZIP handoff otomatis. Command di halaman ini untuk diagnosis/backup khusus, bukan checklist harian. Lihat [Operasional Studio](OPERASIONAL-STUDIO.md).
+Operasional normal memakai `npm run dev` dan `npm run zip` hanya bila handoff diperlukan. Command di halaman ini untuk diagnosis/backup khusus, bukan checklist harian. Lihat [Operasional Studio](OPERASIONAL-STUDIO.md).
 
 - Root/katalog/mirror aset otomatis: jangan edit `src/Root.tsx`, `library/catalog.json`, atau `public/videos` secara manual.
 - `npm run sync`: jalankan preflight sebelum capture props; snapshot registrasi/manifests, stage mirror aset dan rollback ketika sync gagal. Data proyek kreatif tidak dihapus otomatis. Sebelum upgrade besar, ekspor Master lengkap.
 - `npm run zip -- --studio`: **Master Engine Only**, tanpa video dan backup historis. `--with-projects` menambahkan seluruh video tanpa backup historis. `--full` membawa semuanya termasuk riwayat; tidak ada penghapusan data PC ketika ZIP dibuat.
-- Project lama tetap dilindungi oleh catalog missing-project guard. Arsip melalui `npm run delete` dan pulihkan melalui `npm run restore`, bukan `rm -rf projects/`.
+- Project lama tetap dilindungi oleh catalog missing-project guard. Arsip project FINAL ACC dan restore melalui menu 8/9 (eksternal). Soft-delete `npm run delete` / `npm run restore` tetap recovery legacy, bukan flow utama.
 - Delivery mengikuti `AGENTS.md` (FILE CHANGE ONLY) dan prosedur di `OPERASIONAL-STUDIO.md`. Importer ZIP dan tool patch native lama hanya recovery; pemeriksaan central-directory bukan jaminan keamanan kode.
 - QA: `npm run check` (alias `npm run qa`; gate statis sama dengan startup/handoff, ditambah release, inventaris legacy, layer, motion/spatial, sound, katalog SFX, approval dan freshness board serta TypeScript; dependency hilang = gate belum lulus) kemudian `npm run qa:render -- file.mp4 --src projects/slug`. Keluaran QA di `qa-out/<video>` dan tidak termasuk backup lean.
 - Startup/sync normal tidak menghapus backup. Cleanup historis eksplisit tersedia, bukan prosedur rutin. Untuk penghapusan, verifikasi cadangan dan pilih file spesifik, jangan massal berdasarkan nama `backup` atau `frames`.
@@ -26,3 +26,9 @@ Untuk file obsolete hasil audit terkini gunakan daftar penghapusan bersama patch
 
 ## Master kosong dan konflik registry
 Jika project telah diarsipkan dengan sah, `npm run sync` merekonsiliasi snapshot stale hanya apabila bukti registry canonical cocok. Jika konflik local edits, pulihkan dari backup atau gunakan prosedur dalam [Artifact Hygiene](ARTIFACT-HYGIENE.md); jangan paksa overwrite Root/state. Riwayat kasus terdahulu ada di `CHATGPT-HISTORY.md`.
+
+## Project storage — arsip eksternal terverifikasi
+
+Tutup Studio. Menu 8 menawarkan project dengan klaim FINAL ACC dari state; konfirmasi ARSIP tidak mencatat ACC baru. Sistem memakai export root existing `MotionGraphic-Studio-Backups/ArchivedProjects/` (override `MOTIONGRAPHIC_STUDIO_EXPORT_DIR`). Backup folder mentahan lengkap + `archive-manifest.json` berisi SHA256, ukuran dan tree per file. EngineSnapshots menyimpan snapshot core bersama berdasarkan hash (Root generated tidak disalin); archive terverifikasi sebelum workspace dikeluarkan via staging/soft-delete guard dan sync, rollback saat gagal. Archive bukan MP4; MP4 hasil render tetap di folder MP4 eksternal. Simpan arsip dan EngineSnapshots bersama; backup kedua ke drive lain disarankan.
+
+Menu 9 memverifikasi tree, checksum, ID/slug dan kompatibilitas exact core sebelum restore; tidak menimpa project aktif. Jika core berbeda, gunakan Master kompatibel dari snapshot (perlu registrasi ulang dan dependency sesuai lock); jangan migrasi ACC otomatis. Arsip asli dipertahankan. Menu sampah lama tetap tersedia. Menu 23: storage overview, audio inventory, verifikasi archive, cleanup kandidat ASR historis melalui dry-run dan konfirmasi. Cleanup hanya kandidat managed yang tidak current atau direferensikan, dipindah ke AudioHistory eksternal terverifikasi; tidak menghapus original, aset aktif, candidate kreatif, unknown, ACC atau library. Workspace/ASR lock tertinggal setelah crash harus diperiksa manual, tidak diambil alih diam-diam.

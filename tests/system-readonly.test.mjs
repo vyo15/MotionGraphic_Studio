@@ -54,3 +54,33 @@ test('library validator uses project-local original assets, not absent generated
   r=run();assert.notEqual(r.status,0);assert.match(r.stderr,/Aset sumber hilang/);
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 });
+
+test('sync-state detects retiming with unchanged total, Props drift and invalid narration before handoff',async t=>{
+ const {inspectSyncState}=await import('../tools/check-sync-state.mjs');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-registration-parity-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const put=(p,s)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,typeof s==='string'?s:JSON.stringify(s))};
+ const m={id:'Demo',slug:'demo',width:1080,height:1920,fps:30,durationInFrames:60,defaultProps:{title:'original'},segments:[{id:'A',title:'A',startFrame:0,durationInFrames:30},{id:'B',title:'B',startFrame:30,durationInFrames:30}]};
+ const narr={schemaVersion:1,beats:[{scene:'A',text:'one',startFrame:0,endFrame:60}]};
+ const p='projects/demo/motiongraphic-video.json',n='projects/demo/src/config/narration.json';
+ put(p,m);put(n,narr);put('src/Root.tsx','// fixture');put('library/catalog.json',{videos:[{...m,voiceGuideCompositionId:'DemoVOGuide'}]});
+ assert.equal((await inspectSyncState(root)).ok,true);
+ put(p,{...m,segments:[{...m.segments[0],durationInFrames:20},{...m.segments[1],startFrame:20,durationInFrames:40}]});assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('(segments)')));
+ put(p,{...m,defaultProps:{title:'edited'}});assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('(defaultProps)')));
+ put(p,m);put(n,{...narr,beats:[{...narr.beats[0],endFrame:59}]});assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('menutup semua frame')));
+ put(n,narr);put('library/.studio-generated-state.json',{rootText:'// synced'});assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('Root berubah')));
+});
+
+test('sync-state detects stale generated Root segment duration and guide text even with matching state bytes',async t=>{
+ const {inspectSyncState}=await import('../tools/check-sync-state.mjs');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-root-parity-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const put=(p,s)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,typeof s==='string'?s:JSON.stringify(s))};
+ const m={id:'Demo',slug:'demo',width:1080,height:1920,fps:30,durationInFrames:60,defaultProps:{title:'original'},segments:[{id:'DemoA',title:'A',startFrame:0,durationInFrames:30},{id:'DemoB',title:'B',startFrame:30,durationInFrames:30}]};
+ const beats=[{scene:'A',text:'one',startFrame:0,endFrame:60}];
+ put('projects/demo/motiongraphic-video.json',m);put('projects/demo/src/config/narration.json',{schemaVersion:1,beats});put('library/catalog.json',{videos:[{...m,voiceGuideCompositionId:'DemoVOGuide'}]});
+ const compose=(id,frames,props)=>`<Composition id="${id}" width={1080} height={1920} fps={30} durationInFrames={${frames}} defaultProps={${JSON.stringify(props)}} />`;
+ const source=({wrongFrames=false,wrongGuide=false}={})=>`< >${compose(m.id,60,m.defaultProps)}${compose('DemoA',wrongFrames?29:30,m.defaultProps)}${compose('DemoB',30,m.defaultProps)}${compose('DemoVOGuide',60,{...m.defaultProps,voiceGuide:{status:'draft',beats:wrongGuide?[{...beats[0],text:'old text'}]:beats}})}</ >`.replace('< >','<>').replace('</ >','</>');
+ const install=s=>{put('src/Root.tsx',s);put('library/.studio-generated-state.json',{version:2,rootText:s});};
+ install(source());assert.equal((await inspectSyncState(root)).ok,true);
+ install(source({wrongFrames:true}));assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('Root metadata belum sinkron: DemoA')));
+ install(source({wrongGuide:true}));assert.ok((await inspectSyncState(root)).issues.some(x=>x.includes('Root VO Guide belum sinkron: demo')));
+});

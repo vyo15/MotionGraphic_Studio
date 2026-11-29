@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "pcunlocker-recovery-reels",
+  "fps": 30,
+  "durationInFrames": 2193,
+  "status": "STATIC_RESOLVED",
+  "tracks": [],
+  "issues": [],
+  "assets": [
+    {
+      "file": "public/audio/sfx/s01-preview.wav",
+      "role": "sfx-path",
+      "bytes": 441044,
+      "sha256": "3a16d9f4dd6c12844b137c0f563df84b34375fbd38237c5892d7c1e714c00d70"
+    },
+    {
+      "file": "public/audio/sfx/s02-preview.wav",
+      "role": "sfx-path",
+      "bytes": 529244,
+      "sha256": "d373095cc3265af9781d6384de68af9736fd414097c1cbdefaa6741a7ea72834"
+    },
+    {
+      "file": "public/audio/sfx/s03-panel-alert.wav",
+      "role": "sfx-path",
+      "bytes": 38444,
+      "sha256": "29c65b7b17c862ef61200501615700dbe65e7a19889e3885da01b430a70a2b32"
+    },
+    {
+      "file": "public/audio/sfx/s03-preview.wav",
+      "role": "sfx-path",
+      "bytes": 352844,
+      "sha256": "24fd3c41576443d8887f1f69ab7167324923177c35b9fd0b3e581f9a3df344aa"
+    },
+    {
+      "file": "public/audio/sfx/s04-preview.wav",
+      "role": "sfx-path",
+      "bytes": 441044,
+      "sha256": "27369eb1257e3bbf0d1e21c578136abcaf7740f12985938e2f08fada3ae95ef4"
+    },
+    {
+      "file": "public/audio/sfx/s05-preview.wav",
+      "role": "sfx-path",
+      "bytes": 705644,
+      "sha256": "b6e33db40a1fcbdb4ee0b2149434acb68345c71cb1a5b38d9bbcbbcff36992c3"
+    },
+    {
+      "file": "public/audio/sfx/s07-preview.wav",
+      "role": "sfx-path",
+      "bytes": 529244,
+      "sha256": "54e5901dcbe7fa5ebe163d09914be877c4d43213c33a5e1e0e67840b77336ac0"
+    },
+    {
+      "file": "public/audio/sfx/s08-preview.wav",
+      "role": "sfx-path",
+      "bytes": 441044,
+      "sha256": "eaee75b8021e0a8cbba021760c67d485c02a66050ab19d8bdcaafb7af0dd6fb7"
+    },
+    {
+      "file": "public/audio/sfx/s09-preview.wav",
+      "role": "sfx-path",
+      "bytes": 441044,
+      "sha256": "4bb5a78cc7e55579b72b667c5c22f7692d64fac3a042a0c61e09d03e2f43cb16"
+    },
+    {
+      "file": "public/audio/sfx/s10-preview.wav",
+      "role": "sfx-path",
+      "bytes": 529244,
+      "sha256": "69180ab70c2d29c5c6a5a1c2a66529fe4273fa7e4d2487c3828caa804da50b85"
+    },
+    {
+      "file": "public/audio/sfx/s10-relaxed-pacing.wav",
+      "role": "sfx-path",
+      "bytes": 890898,
+      "sha256": "f69b3684ae85935c4aba28b8106dab324a20b5fe5457fbd3f65afbd4ab05370d"
+    },
+    {
+      "file": "public/audio/sfx/s11-preview.wav",
+      "role": "sfx-path",
+      "bytes": 441044,
+      "sha256": "9917ffbbfbef5a079c5a00d2d524f1cb037ed882cc8ecc3f6edd8db70fbcc8a5"
+    }
+  ]
+}

@@ -44,8 +44,7 @@ Tidak semua component JSX otomatis draggable. Jangan memaksa refaktor video yang
 - Gunakan **teks literal JSX** untuk native Save-to-code, beserta style langsung
   dan posisi deterministik; versi dari Props/JSON harus dinyatakan sebagai
   **Props-editable**, bukan otomatis native text-editable.
-- Cue subtitle final dihasilkan **setelah VO direkam**; caption draft untuk
-  review motion boleh berbeda dari subtitle final dan harus diberi label jelas.
+- Word caption dihasilkan **setelah VO direkam**; motion preview bersih tanpa subtitle draft. Legacy cue tetap kompatibel.
 - QA wajib klik teks pada frame aktif → ubah teks → Save → reload → cek render.
   Jangan mengklaim lulus sebelum uji aktual di Studio Windows.
 
@@ -54,7 +53,7 @@ Tidak semua component JSX otomatis draggable. Jangan memaksa refaktor video yang
 - Source baru dengan `editableContract: "studio-direct-v4"` wajib menyertakan `production/editable-blueprint.json`. Metadata ini mendeklarasikan tiap objek yang **dijanjikan** editable via Studio: `nativeTextTargets`, `nativeVisualTargets`, dan `propsTextTargets` (kontrol berbeda).
 - Setiap target native harus mempunyai **satu callsite JSX** `Interactive.Text`, `Interactive.Div` dll dengan `name` **literal unik**, `style={{...}}` langsung tanpa spread, dan child teks berupa JSX literal (bukan `{value}` dari data `.map()`).
 - Jangan menyebut semua objek editable bila label hanya melalui `SVG <text>` biasa, `frameSvg`, `DOMParser`, atau pembungkus `Interactive` dengan instance berulang. Gunakan blueprint dan beri status `Props-editable` untuk desain data-driven.
-- Text Hierarchy & Subtitle Lock v2.0: subtitle draft wajib aktif secara default pada preview bernarasi (`showSubtitles: true`); satu track pada satu waktu, terpisah dari supporting text dan VO Guide. Subtitle draft saat motion review berbeda dari **subtitle final** setelah rekaman VO. VO Guide sementara satu baris tanpa blok, OFF final; jika subtitle akhir diminta dan perlu edit langsung di Studio, deklarasikan satu node per cue; source teks final ada pada JSX, data timing di config. Perbarui keduanya saat sinkronisasi VO; jangan munculkan dua track sekaligus.
+- Text Hierarchy & Subtitle Lock v2.0: motion preview tanpa overlay guide (`showSubtitles: false` default). Tidak wajib membuat native cue draft. Komposisi VO Guide latihan terpisah. Word caption menggunakan literal native Caption[] sesuai `WORKFLOW-FINAL-CAPTION.md`; legacy literal cue tetap didukung, jangan menumpuk atau mengubah ACC.
 - Jalankan `npm run addon:validate -- <folder> --strict` dan `npm run qa:native`; QA ini hanya AST statis, bukan pembuktian native Save/reload. Untuk ACC wajib test manual: pilih subtitle, ubah teks, drag, ubah keyframe yang tersedia, Save, reload Studio, sync, render frame/MP4.
 - Scene lama yang `studio-inline-v2` **tidak otomatis dinaikkan statusnya** ke v4, karena masih ada animasi/teks bake; jangan mengubah scene/visual terkunci untuk mengejar skor semu.
 - Remotion 4.0.538: `Interactive` sejak 4.0.475, `Interactive.childrenSchema` sejak 4.0.535. Ikuti dokumentasi `studio/interactivity-best-practices` dan `interactive` sesuai versi.

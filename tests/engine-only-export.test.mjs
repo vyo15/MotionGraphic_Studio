@@ -43,8 +43,10 @@ test('explicit backup mode includes all projects while excluding historical arch
  const paths=zip(dir,['--with-projects']);
  assert.ok(!paths.some(p=>/^MotionGraphic-Studio\/(?:skills|\.agents|\.claude)\//.test(p)));
  assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HISTORY.md'));
- const hasIp=fs.existsSync(path.join(ROOT,'projects/ip-address/motiongraphic-video.json'));
- assert.equal(paths.includes('MotionGraphic-Studio/projects/ip-address/motiongraphic-video.json'),hasIp);
+ const expected=fs.readdirSync(path.join(ROOT,'projects'),{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(path.join(ROOT,'projects',e.name,'motiongraphic-video.json'))).map(e=>'MotionGraphic-Studio/projects/'+e.name+'/motiongraphic-video.json').sort();
+ const actual=paths.filter(p=>/^MotionGraphic-Studio\/projects\/[^/]+\/motiongraphic-video\.json$/.test(p)).sort();
+ assert.deepEqual(actual,expected,'Backup must contain exactly the real project manifests');
+ assert.ok(!paths.some(p=>p.startsWith('MotionGraphic-Studio/projects/test-studio-isolated/')),'Studio test fixture must not leak into Master ZIP');
  assert.ok(paths.includes('MotionGraphic-Studio/library/.studio-generated-state.json'));
  assert.ok(!paths.some(p=>p.includes('library/backups/')));
 }));

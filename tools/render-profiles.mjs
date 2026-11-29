@@ -10,14 +10,31 @@ export const RENDER_PROFILES=Object.freeze({
   preview:Object.freeze({label:'Preview Cepat — cek gerakan, bukan master final',quality:'preview',capcut:false}),
 });
 export const defaultRenderProfile=mode=>mode==='full'?'social':'preview';
-export function renderProfileChoices(){return [
- ['1','social',RENDER_PROFILES.social.label],
- ['2','caption-review',RENDER_PROFILES['caption-review'].label],
- ['3','preview',RENDER_PROFILES.preview.label],
- ['4','high',RENDER_PROFILES.high.label],
-]}
+// Preserve the historical numeric CLI aliases; interactive quality numbers are a separate UX.
+const cliProfileAliases=Object.freeze({'1':'social','2':'caption-review','3':'preview','4':'high'});
+export function renderProfileChoices(project,mode){
+ // Choose from the actual source contract, never from a failed gate or receipt.
+ // Even a malformed declared caption contract must go through the Social gate.
+ const social=mode==='full'&&project.m?.captionContract!==undefined;
+ const hq=social?'social':'high';
+ return [
+  ['1',hq,social?'HQ — Final Social (gate wajib)':'HQ — kualitas tinggi (diagnostik, bukan Final Social)'],
+  ['2','preview','Preview Cepat — cek motion, VO, caption dan sound sesuai Props'],
+ ];
+}
+export async function chooseInteractiveRenderProfile(project,mode,ask,print=console.log){
+ const choices=renderProfileChoices(project,mode);
+ const fallback=mode==='full'?'1':'2';
+ print('\n=== PILIH KUALITAS VIDEO ===');
+ for(const [number,,label] of choices)print(`  ${number}. ${label}`);
+ const picked=await ask(`Pilih 1/2 (Enter = ${fallback}; 0 = kembali): `);
+ if(picked==='0')return null;
+ const selected=choices.find(row=>row[0]===(picked||fallback));
+ if(!selected)throw Error('Pilih kualitas 1 atau 2.');
+ return selected[1];
+}
 export function resolveRenderProfile(value){
- const key=Object.hasOwn(RENDER_PROFILES,value)?value:renderProfileChoices().find(row=>row[0]===value)?.[1];
+ const key=Object.hasOwn(RENDER_PROFILES,value)?value:Object.hasOwn(cliProfileAliases,value)?cliProfileAliases[value]:null;
  if(!key)throw Error(`Profil render tidak dikenal: ${value}. Gunakan social, caption-review, preview, high (diagnostik); capcut hanya kompatibilitas eksplisit.`);
  return key;
 }

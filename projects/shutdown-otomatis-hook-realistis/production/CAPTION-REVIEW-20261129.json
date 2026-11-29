@@ -1,0 +1,3205 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEW_ONLY_LEGACY_RETIMED_ASR_STALE",
+  "provider": "Prior ASR review cues shifted by exact scene offsets; S03 provisional. Fresh ASR and listening required.",
+  "audioSha256": "c3e7fba8257e79927cb11e551a03bc5e6cd8a0bbdea6f4a86e23c92130b04c64",
+  "asrSha256": "017268096d8e2e8c2e1d8ff971d0c44d3cdf9d1784ac0fdc1e72ff653da63fb9",
+  "asrCandidate": "production/vo-asr/14a55761ce81f137b00fc15b41ee6b6c50b8114f6aaba50c3faf2be0633f8240-8a7d8f9e3818",
+  "fps": 30,
+  "durationInFrames": 1820,
+  "style": {
+    "word": "capcut-word-pop-v1 visual baseline for review only",
+    "font": "Open Sans 700",
+    "fontSize": 46,
+    "outerStrokePx": 2,
+    "fill": "#EFFC00",
+    "strokeColor": "#202020",
+    "x": 520,
+    "y": 1505
+  },
+  "guideStyle": {
+    "font": "Inter 500",
+    "fontSize": 36,
+    "color": "#646464",
+    "x": 520,
+    "y": 1505
+  },
+  "limitations": [
+    "No formal word-caption-v1 opt-in: existing legacy design retained",
+    "ASR timestamps are estimates; speech envelope uses -42 dBFS RMS 10 ms windows and known take offsets, not forced alignment",
+    "S07 /s inferred from approved script and visual; verify actual pronunciation before ACC; ASR raw says Slash A seartinya",
+    "S05 first two words grouped because raw boundary is before take; OK boundary uses ASR timestamp as proposal",
+    "No independent listening; no caption ACC; sound pending",
+    "New S03 take: previous ASR hash stale; no fresh alignment. Caption timing estimates for 3 words only.",
+    "Timing change: PCM scene slices preserved, only scene-boundary silence inserted; captions shifted by exact offset; new full ASR and listening required. Existing adaptive omissions must be reviewed against new visual clock.",
+    "V3 retains all selected take samples; only scene boundary padding changes; raw ASR and old review edit history are not current alignment evidence."
+  ],
+  "windows": [
+    {
+      "scene": "S01",
+      "takeStartMs": 0.0,
+      "takeEndMs": 4512.0,
+      "energyStartMs": 40.0,
+      "energyEndMs": 4390.0,
+      "candidatePausesMs": []
+    },
+    {
+      "scene": "S02",
+      "takeStartMs": 5166.667,
+      "takeEndMs": 9366.667,
+      "energyStartMs": 5206.667,
+      "energyEndMs": 9276.667,
+      "candidatePausesMs": [
+        [
+          6596.667,
+          6926.667
+        ],
+        [
+          7586.667,
+          7856.667
+        ]
+      ]
+    },
+    {
+      "scene": "S03",
+      "takeStartMs": 10566.667,
+      "takeEndMs": 11886.667,
+      "energyEstimate": "speech energy ~0–1.15s local, not word alignment"
+    },
+    {
+      "scene": "S04",
+      "takeStartMs": 12666.667,
+      "takeEndMs": 16698.667,
+      "energyStartMs": 12666.667,
+      "energyEndMs": 16616.667,
+      "candidatePausesMs": []
+    },
+    {
+      "scene": "S05",
+      "takeStartMs": 17766.667,
+      "takeEndMs": 23550.667,
+      "energyStartMs": 17766.667,
+      "energyEndMs": 23516.667,
+      "candidatePausesMs": [
+        [
+          18776.667,
+          19066.667
+        ],
+        [
+          22536.667,
+          22816.667
+        ]
+      ]
+    },
+    {
+      "scene": "S06",
+      "takeStartMs": 24966.667,
+      "takeEndMs": 28038.667,
+      "energyStartMs": 24996.667,
+      "energyEndMs": 27866.667,
+      "candidatePausesMs": [
+        [
+          25376.667,
+          25596.667
+        ]
+      ]
+    },
+    {
+      "scene": "S07",
+      "takeStartMs": 28466.667,
+      "takeEndMs": 38258.667,
+      "energyStartMs": 28466.667,
+      "energyEndMs": 38196.667,
+      "candidatePausesMs": [
+        [
+          30246.667,
+          30456.667
+        ],
+        [
+          31826.667,
+          32166.667
+        ]
+      ]
+    },
+    {
+      "scene": "S08",
+      "takeStartMs": 39166.667,
+      "takeEndMs": 43030.667,
+      "energyStartMs": 39206.667,
+      "energyEndMs": 42946.667,
+      "candidatePausesMs": [
+        [
+          40176.667,
+          40376.667
+        ]
+      ]
+    },
+    {
+      "scene": "S09",
+      "takeStartMs": 43666.667,
+      "takeEndMs": 49306.667,
+      "energyStartMs": 43676.667,
+      "energyEndMs": 49226.667,
+      "candidatePausesMs": [
+        [
+          46386.667,
+          47046.667
+        ]
+      ]
+    },
+    {
+      "scene": "S10",
+      "takeStartMs": 50466.667,
+      "takeEndMs": 54810.667,
+      "energyStartMs": 50476.667,
+      "energyEndMs": 54756.667,
+      "candidatePausesMs": []
+    }
+  ],
+  "edits": [
+    {
+      "rawIndices": [
+        0
+      ],
+      "rawText": "Pernah",
+      "reviewText": "Pernah",
+      "rawMs": [
+        60,
+        380
+      ],
+      "reviewFrames": [
+        2,
+        11
+      ]
+    },
+    {
+      "rawIndices": [
+        1
+      ],
+      "rawText": "nggak",
+      "reviewText": "nggak",
+      "rawMs": [
+        380,
+        700
+      ],
+      "reviewFrames": [
+        11,
+        21
+      ]
+    },
+    {
+      "rawIndices": [
+        2
+      ],
+      "rawText": "sih",
+      "reviewText": "sih",
+      "rawMs": [
+        700,
+        890
+      ],
+      "reviewFrames": [
+        21,
+        27
+      ]
+    },
+    {
+      "rawIndices": [
+        3
+      ],
+      "rawText": "ketiduran",
+      "reviewText": "ketiduran",
+      "rawMs": [
+        890,
+        1500
+      ],
+      "reviewFrames": [
+        27,
+        45
+      ]
+    },
+    {
+      "rawIndices": [
+        4
+      ],
+      "rawText": "pas",
+      "reviewText": "pas",
+      "rawMs": [
+        1500,
+        1660
+      ],
+      "reviewFrames": [
+        45,
+        50
+      ]
+    },
+    {
+      "rawIndices": [
+        5
+      ],
+      "rawText": "lagi",
+      "reviewText": "lagi",
+      "rawMs": [
+        1660,
+        1920
+      ],
+      "reviewFrames": [
+        50,
+        58
+      ]
+    },
+    {
+      "rawIndices": [
+        6
+      ],
+      "rawText": "nonton,",
+      "reviewText": "nonton,",
+      "rawMs": [
+        1920,
+        2470
+      ],
+      "reviewFrames": [
+        58,
+        74
+      ]
+    },
+    {
+      "rawIndices": [
+        7
+      ],
+      "rawText": "tapi",
+      "reviewText": "tapi",
+      "rawMs": [
+        2470,
+        2710
+      ],
+      "reviewFrames": [
+        74,
+        81
+      ]
+    },
+    {
+      "rawIndices": [
+        8
+      ],
+      "rawText": "laptopnya",
+      "reviewText": "laptopnya",
+      "rawMs": [
+        2710,
+        3240
+      ],
+      "reviewFrames": [
+        81,
+        97
+      ]
+    },
+    {
+      "rawIndices": [
+        9
+      ],
+      "rawText": "masih",
+      "reviewText": "masih",
+      "rawMs": [
+        3240,
+        3540
+      ],
+      "reviewFrames": [
+        97,
+        106
+      ]
+    },
+    {
+      "rawIndices": [
+        10
+      ],
+      "rawText": "nyala",
+      "reviewText": "nyala",
+      "rawMs": [
+        3540,
+        3830
+      ],
+      "reviewFrames": [
+        106,
+        115
+      ]
+    },
+    {
+      "rawIndices": [
+        11
+      ],
+      "rawText": "semalaman?",
+      "reviewText": "semalaman?",
+      "rawMs": [
+        3830,
+        4600
+      ],
+      "reviewFrames": [
+        115,
+        132
+      ]
+    },
+    {
+      "rawIndices": [
+        12
+      ],
+      "rawText": "Atau",
+      "reviewText": "Atau",
+      "rawMs": [
+        4600,
+        4970
+      ],
+      "reviewFrames": [
+        147,
+        149
+      ]
+    },
+    {
+      "rawIndices": [
+        13
+      ],
+      "rawText": "malah",
+      "reviewText": "malah",
+      "rawMs": [
+        4970,
+        5530
+      ],
+      "reviewFrames": [
+        149,
+        166
+      ]
+    },
+    {
+      "rawIndices": [
+        14
+      ],
+      "rawText": "sebaliknya",
+      "reviewText": "sebaliknya,",
+      "rawMs": [
+        5530,
+        6630
+      ],
+      "reviewFrames": [
+        166,
+        190
+      ]
+    },
+    {
+      "rawIndices": [
+        15
+      ],
+      "rawText": "udah",
+      "reviewText": "udah",
+      "rawMs": [
+        6630,
+        6800
+      ],
+      "reviewFrames": [
+        199,
+        204
+      ]
+    },
+    {
+      "rawIndices": [
+        16
+      ],
+      "rawText": "ngancuk",
+      "reviewText": "ngantuk,",
+      "rawMs": [
+        6800,
+        7560
+      ],
+      "reviewFrames": [
+        204,
+        219
+      ]
+    },
+    {
+      "rawIndices": [
+        17
+      ],
+      "rawText": "tapi",
+      "reviewText": "tapi",
+      "rawMs": [
+        7560,
+        7720
+      ],
+      "reviewFrames": [
+        227,
+        232
+      ]
+    },
+    {
+      "rawIndices": [
+        18
+      ],
+      "rawText": "download",
+      "reviewText": "download",
+      "rawMs": [
+        7720,
+        8270
+      ],
+      "reviewFrames": [
+        232,
+        248
+      ]
+    },
+    {
+      "rawIndices": [
+        19
+      ],
+      "rawText": "belum",
+      "reviewText": "belum",
+      "rawMs": [
+        8270,
+        8630
+      ],
+      "reviewFrames": [
+        248,
+        259
+      ]
+    },
+    {
+      "rawIndices": [
+        20
+      ],
+      "rawText": "selesai?",
+      "reviewText": "selesai?",
+      "rawMs": [
+        8630,
+        9200
+      ],
+      "reviewFrames": [
+        259,
+        269
+      ]
+    },
+    {
+      "rawIndices": [
+        21
+      ],
+      "rawText": "Emang",
+      "reviewText": "Emang",
+      "rawMs": [
+        9200,
+        9870
+      ],
+      "reviewFrames": [
+        282,
+        296
+      ]
+    },
+    {
+      "rawIndices": [
+        22
+      ],
+      "rawText": "ada",
+      "reviewText": "ada",
+      "rawMs": [
+        9870,
+        10280
+      ],
+      "reviewFrames": [
+        296,
+        308
+      ]
+    },
+    {
+      "rawIndices": [
+        23
+      ],
+      "rawText": "solusinya?",
+      "reviewText": "solusinya?",
+      "rawMs": [
+        10280,
+        11640
+      ],
+      "reviewFrames": [
+        308,
+        337
+      ]
+    },
+    {
+      "rawIndices": [
+        24
+      ],
+      "rawText": "Tenang,",
+      "reviewText": "Tenang,",
+      "rawMs": [
+        11640,
+        12280
+      ],
+      "reviewFrames": [
+        356,
+        368
+      ]
+    },
+    {
+      "rawIndices": [
+        25
+      ],
+      "rawText": "kamu",
+      "reviewText": "kamu",
+      "rawMs": [
+        12280,
+        12600
+      ],
+      "reviewFrames": [
+        368,
+        378
+      ]
+    },
+    {
+      "rawIndices": [
+        26
+      ],
+      "rawText": "bisa",
+      "reviewText": "bisa",
+      "rawMs": [
+        12600,
+        12920
+      ],
+      "reviewFrames": [
+        378,
+        388
+      ]
+    },
+    {
+      "rawIndices": [
+        27
+      ],
+      "rawText": "atur",
+      "reviewText": "atur",
+      "rawMs": [
+        12920,
+        13240
+      ],
+      "reviewFrames": [
+        388,
+        397
+      ]
+    },
+    {
+      "rawIndices": [
+        28
+      ],
+      "rawText": "laptop",
+      "reviewText": "laptop",
+      "rawMs": [
+        13240,
+        13760
+      ],
+      "reviewFrames": [
+        397,
+        413
+      ]
+    },
+    {
+      "rawIndices": [
+        29
+      ],
+      "rawText": "biar",
+      "reviewText": "biar",
+      "rawMs": [
+        13760,
+        14040
+      ],
+      "reviewFrames": [
+        413,
+        421
+      ]
+    },
+    {
+      "rawIndices": [
+        30
+      ],
+      "rawText": "mati",
+      "reviewText": "mati",
+      "rawMs": [
+        14040,
+        14360
+      ],
+      "reviewFrames": [
+        421,
+        431
+      ]
+    },
+    {
+      "rawIndices": [
+        31
+      ],
+      "rawText": "sendiri",
+      "reviewText": "sendiri",
+      "rawMs": [
+        14360,
+        14930
+      ],
+      "reviewFrames": [
+        431,
+        448
+      ]
+    },
+    {
+      "rawIndices": [
+        32
+      ],
+      "rawText": "secara",
+      "reviewText": "secara",
+      "rawMs": [
+        14930,
+        15400
+      ],
+      "reviewFrames": [
+        448,
+        462
+      ]
+    },
+    {
+      "rawIndices": [
+        33
+      ],
+      "rawText": "otomatis.",
+      "reviewText": "otomatis.",
+      "rawMs": [
+        15400,
+        16280
+      ],
+      "reviewFrames": [
+        462,
+        474
+      ]
+    },
+    {
+      "rawIndices": [
+        34,
+        35
+      ],
+      "rawText": "Karanya gampang,",
+      "reviewText": "Caranya gampang.",
+      "rawMs": [
+        16280,
+        19000
+      ],
+      "reviewFrames": [
+        530,
+        561
+      ]
+    },
+    {
+      "rawIndices": [
+        36
+      ],
+      "rawText": "tekan",
+      "reviewText": "Tekan",
+      "rawMs": [
+        19000,
+        19520
+      ],
+      "reviewFrames": [
+        570,
+        586
+      ]
+    },
+    {
+      "rawIndices": [
+        37
+      ],
+      "rawText": "Windows+R,",
+      "reviewText": "Windows + R,",
+      "rawMs": [
+        19520,
+        20610
+      ],
+      "reviewFrames": [
+        586,
+        618
+      ]
+    },
+    {
+      "rawIndices": [
+        38
+      ],
+      "rawText": "lalu",
+      "reviewText": "lalu",
+      "rawMs": [
+        20610,
+        20870
+      ],
+      "reviewFrames": [
+        618,
+        626
+      ]
+    },
+    {
+      "rawIndices": [
+        39
+      ],
+      "rawText": "ketik",
+      "reviewText": "ketik",
+      "rawMs": [
+        20870,
+        21200
+      ],
+      "reviewFrames": [
+        626,
+        636
+      ]
+    },
+    {
+      "rawIndices": [
+        40
+      ],
+      "rawText": "perintah",
+      "reviewText": "perintah",
+      "rawMs": [
+        21200,
+        21730
+      ],
+      "reviewFrames": [
+        636,
+        652
+      ]
+    },
+    {
+      "rawIndices": [
+        41
+      ],
+      "rawText": "ini,",
+      "reviewText": "ini,",
+      "rawMs": [
+        21730,
+        22270
+      ],
+      "reviewFrames": [
+        652,
+        668
+      ]
+    },
+    {
+      "rawIndices": [
+        42
+      ],
+      "rawText": "lalu",
+      "reviewText": "lalu",
+      "rawMs": [
+        22270,
+        22820
+      ],
+      "reviewFrames": [
+        668,
+        685
+      ]
+    },
+    {
+      "rawIndices": [
+        43
+      ],
+      "rawText": "klik",
+      "reviewText": "klik",
+      "rawMs": [
+        22820,
+        23350
+      ],
+      "reviewFrames": [
+        685,
+        697
+      ]
+    },
+    {
+      "rawIndices": [
+        44
+      ],
+      "rawText": "OK.",
+      "reviewText": "OK.",
+      "rawMs": [
+        23350,
+        23800
+      ],
+      "reviewFrames": [
+        697,
+        702
+      ]
+    },
+    {
+      "rawIndices": [
+        45
+      ],
+      "rawText": "Nah,",
+      "reviewText": "Nah,",
+      "rawMs": [
+        23800,
+        24290
+      ],
+      "reviewFrames": [
+        723,
+        729
+      ]
+    },
+    {
+      "rawIndices": [
+        46
+      ],
+      "rawText": "sekarang",
+      "reviewText": "sekarang",
+      "rawMs": [
+        24290,
+        25080
+      ],
+      "reviewFrames": [
+        729,
+        752
+      ]
+    },
+    {
+      "rawIndices": [
+        47
+      ],
+      "rawText": "kita",
+      "reviewText": "kita",
+      "rawMs": [
+        25080,
+        25480
+      ],
+      "reviewFrames": [
+        752,
+        764
+      ]
+    },
+    {
+      "rawIndices": [
+        48
+      ],
+      "rawText": "lihat",
+      "reviewText": "lihat",
+      "rawMs": [
+        25480,
+        26020
+      ],
+      "reviewFrames": [
+        764,
+        781
+      ]
+    },
+    {
+      "rawIndices": [
+        49
+      ],
+      "rawText": "cara",
+      "reviewText": "cara",
+      "rawMs": [
+        26020,
+        26380
+      ],
+      "reviewFrames": [
+        781,
+        791
+      ]
+    },
+    {
+      "rawIndices": [
+        50
+      ],
+      "rawText": "kerjanya.",
+      "reviewText": "kerjanya.",
+      "rawMs": [
+        26380,
+        27200
+      ],
+      "reviewFrames": [
+        791,
+        809
+      ]
+    },
+    {
+      "rawIndices": [
+        51,
+        52
+      ],
+      "rawText": "Slash A",
+      "reviewText": "/s",
+      "rawMs": [
+        27380,
+        27740
+      ],
+      "reviewFrames": [
+        822,
+        832
+      ]
+    },
+    {
+      "rawIndices": [
+        53
+      ],
+      "rawText": "seartinya",
+      "reviewText": "artinya",
+      "rawMs": [
+        27740,
+        28550
+      ],
+      "reviewFrames": [
+        832,
+        856
+      ]
+    },
+    {
+      "rawIndices": [
+        54
+      ],
+      "rawText": "shutdown,",
+      "reviewText": "shutdown.",
+      "rawMs": [
+        28550,
+        29460
+      ],
+      "reviewFrames": [
+        856,
+        876
+      ]
+    },
+    {
+      "rawIndices": [
+        55,
+        56
+      ],
+      "rawText": "slash T",
+      "reviewText": "/t",
+      "rawMs": [
+        29460,
+        30000
+      ],
+      "reviewFrames": [
+        884,
+        900
+      ]
+    },
+    {
+      "rawIndices": [
+        57
+      ],
+      "rawText": "untuk",
+      "reviewText": "untuk",
+      "rawMs": [
+        30000,
+        30450
+      ],
+      "reviewFrames": [
+        900,
+        914
+      ]
+    },
+    {
+      "rawIndices": [
+        58
+      ],
+      "rawText": "timer.",
+      "reviewText": "timer.",
+      "rawMs": [
+        30450,
+        30960
+      ],
+      "reviewFrames": [
+        914,
+        923
+      ]
+    },
+    {
+      "rawIndices": [
+        59
+      ],
+      "rawText": "Nah,",
+      "reviewText": "Nah,",
+      "rawMs": [
+        30960,
+        31530
+      ],
+      "reviewFrames": [
+        932,
+        946
+      ]
+    },
+    {
+      "rawIndices": [
+        60
+      ],
+      "rawText": "kalau",
+      "reviewText": "kalau",
+      "rawMs": [
+        31530,
+        31830
+      ],
+      "reviewFrames": [
+        946,
+        955
+      ]
+    },
+    {
+      "rawIndices": [
+        61
+      ],
+      "rawText": "mau",
+      "reviewText": "mau",
+      "rawMs": [
+        31830,
+        32090
+      ],
+      "reviewFrames": [
+        955,
+        963
+      ]
+    },
+    {
+      "rawIndices": [
+        62
+      ],
+      "rawText": "atur",
+      "reviewText": "atur",
+      "rawMs": [
+        32090,
+        32430
+      ],
+      "reviewFrames": [
+        963,
+        973
+      ]
+    },
+    {
+      "rawIndices": [
+        63
+      ],
+      "rawText": "waktunya",
+      "reviewText": "waktunya,",
+      "rawMs": [
+        32430,
+        33120
+      ],
+      "reviewFrames": [
+        973,
+        994
+      ]
+    },
+    {
+      "rawIndices": [
+        64
+      ],
+      "rawText": "3600",
+      "reviewText": "3600",
+      "rawMs": [
+        33120,
+        34170
+      ],
+      "reviewFrames": [
+        994,
+        1025
+      ]
+    },
+    {
+      "rawIndices": [
+        65
+      ],
+      "rawText": "berarti",
+      "reviewText": "berarti",
+      "rawMs": [
+        34170,
+        34780
+      ],
+      "reviewFrames": [
+        1025,
+        1043
+      ]
+    },
+    {
+      "rawIndices": [
+        66,
+        67
+      ],
+      "rawText": "1 jam,",
+      "reviewText": "1 jam,",
+      "rawMs": [
+        34780,
+        35660
+      ],
+      "reviewFrames": [
+        1043,
+        1070
+      ]
+    },
+    {
+      "rawIndices": [
+        68
+      ],
+      "rawText": "karena",
+      "reviewText": "karena",
+      "rawMs": [
+        35660,
+        36220
+      ],
+      "reviewFrames": [
+        1070,
+        1087
+      ]
+    },
+    {
+      "rawIndices": [
+        69
+      ],
+      "rawText": "satuannya",
+      "reviewText": "satuannya",
+      "rawMs": [
+        36220,
+        37040
+      ],
+      "reviewFrames": [
+        1087,
+        1111
+      ]
+    },
+    {
+      "rawIndices": [
+        70
+      ],
+      "rawText": "detik.",
+      "reviewText": "detik.",
+      "rawMs": [
+        37040,
+        37880
+      ],
+      "reviewFrames": [
+        1111,
+        1114
+      ]
+    },
+    {
+      "rawIndices": [
+        71
+      ],
+      "rawText": "Kalau",
+      "reviewText": "Kalau",
+      "rawMs": [
+        37880,
+        38280
+      ],
+      "reviewFrames": [
+        1141,
+        1148
+      ]
+    },
+    {
+      "rawIndices": [
+        72
+      ],
+      "rawText": "nggak",
+      "reviewText": "nggak",
+      "rawMs": [
+        38280,
+        38680
+      ],
+      "reviewFrames": [
+        1148,
+        1160
+      ]
+    },
+    {
+      "rawIndices": [
+        73
+      ],
+      "rawText": "jadi,",
+      "reviewText": "jadi?",
+      "rawMs": [
+        38680,
+        39210
+      ],
+      "reviewFrames": [
+        1160,
+        1171
+      ]
+    },
+    {
+      "rawIndices": [
+        74
+      ],
+      "rawText": "tenang,",
+      "reviewText": "Tenang,",
+      "rawMs": [
+        39210,
+        39810
+      ],
+      "reviewFrames": [
+        1176,
+        1194
+      ]
+    },
+    {
+      "rawIndices": [
+        75
+      ],
+      "rawText": "shutdownnya",
+      "reviewText": "shutdown-nya",
+      "rawMs": [
+        39810,
+        40700
+      ],
+      "reviewFrames": [
+        1194,
+        1221
+      ]
+    },
+    {
+      "rawIndices": [
+        76
+      ],
+      "rawText": "bisa",
+      "reviewText": "bisa",
+      "rawMs": [
+        40700,
+        41000
+      ],
+      "reviewFrames": [
+        1221,
+        1230
+      ]
+    },
+    {
+      "rawIndices": [
+        77
+      ],
+      "rawText": "dibatalkan.",
+      "reviewText": "dibatalkan.",
+      "rawMs": [
+        41000,
+        42080
+      ],
+      "reviewFrames": [
+        1230,
+        1253
+      ]
+    },
+    {
+      "rawIndices": [
+        78
+      ],
+      "rawText": "Buka",
+      "reviewText": "Buka",
+      "rawMs": [
+        42080,
+        42500
+      ],
+      "reviewFrames": [
+        1266,
+        1275
+      ]
+    },
+    {
+      "rawIndices": [
+        79
+      ],
+      "rawText": "run",
+      "reviewText": "Run",
+      "rawMs": [
+        42500,
+        42780
+      ],
+      "reviewFrames": [
+        1275,
+        1283
+      ]
+    },
+    {
+      "rawIndices": [
+        80
+      ],
+      "rawText": "lagi",
+      "reviewText": "lagi,",
+      "rawMs": [
+        42780,
+        43180
+      ],
+      "reviewFrames": [
+        1283,
+        1295
+      ]
+    },
+    {
+      "rawIndices": [
+        81
+      ],
+      "rawText": "ketik",
+      "reviewText": "ketik",
+      "rawMs": [
+        43180,
+        43690
+      ],
+      "reviewFrames": [
+        1295,
+        1311
+      ]
+    },
+    {
+      "rawIndices": [
+        82,
+        83,
+        84
+      ],
+      "rawText": "shutdown slash A.",
+      "reviewText": "shutdown /a.",
+      "rawMs": [
+        43690,
+        45400
+      ],
+      "reviewFrames": [
+        1311,
+        1348
+      ]
+    },
+    {
+      "rawIndices": [
+        85
+      ],
+      "rawText": "Jadual",
+      "reviewText": "Jadwal",
+      "rawMs": [
+        45400,
+        45880
+      ],
+      "reviewFrames": [
+        1367,
+        1376
+      ]
+    },
+    {
+      "rawIndices": [
+        86
+      ],
+      "rawText": "shutdown",
+      "reviewText": "shutdown",
+      "rawMs": [
+        45880,
+        46520
+      ],
+      "reviewFrames": [
+        1376,
+        1396
+      ]
+    },
+    {
+      "rawIndices": [
+        87
+      ],
+      "rawText": "berhasil",
+      "reviewText": "berhasil",
+      "rawMs": [
+        46520,
+        47160
+      ],
+      "reviewFrames": [
+        1396,
+        1415
+      ]
+    },
+    {
+      "rawIndices": [
+        88
+      ],
+      "rawText": "dibatalkan.",
+      "reviewText": "dibatalkan.",
+      "rawMs": [
+        47160,
+        48240
+      ],
+      "reviewFrames": [
+        1415,
+        1433
+      ]
+    },
+    {
+      "rawIndices": [
+        89
+      ],
+      "rawText": "Kalau",
+      "reviewText": "Kalau",
+      "rawMs": [
+        48240,
+        48570
+      ],
+      "reviewFrames": [
+        1452,
+        1457
+      ]
+    },
+    {
+      "rawIndices": [
+        90
+      ],
+      "rawText": "kamu",
+      "reviewText": "kamu",
+      "rawMs": [
+        48570,
+        48830
+      ],
+      "reviewFrames": [
+        1457,
+        1465
+      ]
+    },
+    {
+      "rawIndices": [
+        91
+      ],
+      "rawText": "punya",
+      "reviewText": "punya",
+      "rawMs": [
+        48830,
+        49160
+      ],
+      "reviewFrames": [
+        1465,
+        1475
+      ]
+    },
+    {
+      "rawIndices": [
+        92
+      ],
+      "rawText": "cara",
+      "reviewText": "cara",
+      "rawMs": [
+        49160,
+        49420
+      ],
+      "reviewFrames": [
+        1475,
+        1483
+      ]
+    },
+    {
+      "rawIndices": [
+        93
+      ],
+      "rawText": "lain",
+      "reviewText": "lain",
+      "rawMs": [
+        49420,
+        49680
+      ],
+      "reviewFrames": [
+        1483,
+        1490
+      ]
+    },
+    {
+      "rawIndices": [
+        94
+      ],
+      "rawText": "yang",
+      "reviewText": "yang",
+      "rawMs": [
+        49680,
+        49940
+      ],
+      "reviewFrames": [
+        1490,
+        1498
+      ]
+    },
+    {
+      "rawIndices": [
+        95
+      ],
+      "rawText": "lebih",
+      "reviewText": "lebih",
+      "rawMs": [
+        49940,
+        50320
+      ],
+      "reviewFrames": [
+        1498,
+        1510
+      ]
+    },
+    {
+      "rawIndices": [
+        96
+      ],
+      "rawText": "praktis,",
+      "reviewText": "praktis,",
+      "rawMs": [
+        50320,
+        50980
+      ],
+      "reviewFrames": [
+        1510,
+        1529
+      ]
+    },
+    {
+      "rawIndices": [
+        97
+      ],
+      "rawText": "coba",
+      "reviewText": "coba",
+      "rawMs": [
+        50980,
+        51220
+      ],
+      "reviewFrames": [
+        1529,
+        1537
+      ]
+    },
+    {
+      "rawIndices": [
+        98
+      ],
+      "rawText": "share",
+      "reviewText": "share",
+      "rawMs": [
+        51220,
+        51600
+      ],
+      "reviewFrames": [
+        1537,
+        1548
+      ]
+    },
+    {
+      "rawIndices": [
+        99
+      ],
+      "rawText": "di",
+      "reviewText": "di",
+      "rawMs": [
+        51600,
+        51760
+      ],
+      "reviewFrames": [
+        1548,
+        1553
+      ]
+    },
+    {
+      "rawIndices": [
+        100
+      ],
+      "rawText": "kolom",
+      "reviewText": "kolom",
+      "rawMs": [
+        51760,
+        52130
+      ],
+      "reviewFrames": [
+        1553,
+        1564
+      ]
+    },
+    {
+      "rawIndices": [
+        101
+      ],
+      "rawText": "komentar.",
+      "reviewText": "komentar!",
+      "rawMs": [
+        52130,
+        53000
+      ],
+      "reviewFrames": [
+        1564,
+        1581
+      ]
+    }
+  ],
+  "words": [
+    {
+      "scene": "S01Ketiduran",
+      "text": "Pernah",
+      "startFrame": 2,
+      "endFrame": 11,
+      "startMs": 66.667,
+      "endMs": 366.667,
+      "timestampMs": 80.0,
+      "confidence": 0.658267,
+      "rawIndices": [
+        0
+      ],
+      "nativeId": "001"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "nggak",
+      "startFrame": 11,
+      "endFrame": 21,
+      "startMs": 366.667,
+      "endMs": 700.0,
+      "timestampMs": 420.0,
+      "confidence": 0.339097,
+      "rawIndices": [
+        1
+      ],
+      "nativeId": "002"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "sih",
+      "startFrame": 21,
+      "endFrame": 27,
+      "startMs": 700.0,
+      "endMs": 900.0,
+      "timestampMs": 600.0,
+      "confidence": 0.993711,
+      "rawIndices": [
+        2
+      ],
+      "nativeId": "003"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "ketiduran",
+      "startFrame": 27,
+      "endFrame": 45,
+      "startMs": 900.0,
+      "endMs": 1500.0,
+      "timestampMs": 1020.0,
+      "confidence": 0.570769,
+      "rawIndices": [
+        3
+      ],
+      "nativeId": "004"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "pas lagi",
+      "startFrame": 45,
+      "endFrame": 58,
+      "startMs": 1500.0,
+      "endMs": 1933.333,
+      "timestampMs": 1600.0,
+      "confidence": 0.9027,
+      "rawIndices": [
+        4,
+        5
+      ],
+      "nativeId": "005"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "nonton",
+      "startFrame": 58,
+      "endFrame": 74,
+      "startMs": 1933.333,
+      "endMs": 2466.667,
+      "timestampMs": 2000.0,
+      "confidence": 0.969608,
+      "rawIndices": [
+        6
+      ],
+      "nativeId": "007"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "tapi",
+      "startFrame": 74,
+      "endFrame": 81,
+      "startMs": 2466.667,
+      "endMs": 2700.0,
+      "timestampMs": 2600.0,
+      "confidence": 0.929655,
+      "rawIndices": [
+        7
+      ],
+      "nativeId": "008"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "laptopnya",
+      "startFrame": 81,
+      "endFrame": 97,
+      "startMs": 2700.0,
+      "endMs": 3233.333,
+      "timestampMs": 2940.0,
+      "confidence": 0.995702,
+      "rawIndices": [
+        8
+      ],
+      "nativeId": "009"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "masih",
+      "startFrame": 97,
+      "endFrame": 106,
+      "startMs": 3233.333,
+      "endMs": 3533.333,
+      "timestampMs": 3360.0,
+      "confidence": 0.971753,
+      "rawIndices": [
+        9
+      ],
+      "nativeId": "010"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "nyala",
+      "startFrame": 106,
+      "endFrame": 115,
+      "startMs": 3533.333,
+      "endMs": 3833.333,
+      "timestampMs": 3560.0,
+      "confidence": 0.703233,
+      "rawIndices": [
+        10
+      ],
+      "nativeId": "011"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "text": "semalaman?",
+      "startFrame": 115,
+      "endFrame": 132,
+      "startMs": 3833.333,
+      "endMs": 4400.0,
+      "timestampMs": 3840.0,
+      "confidence": 0.912832,
+      "rawIndices": [
+        11
+      ],
+      "nativeId": "012"
+    },
+    {
+      "scene": "S02Download",
+      "text": "Atau malah",
+      "startFrame": 156,
+      "endFrame": 175,
+      "startMs": 5200.0,
+      "endMs": 5833.333,
+      "timestampMs": 5320.0,
+      "confidence": 0.752273,
+      "rawIndices": [
+        12,
+        13
+      ],
+      "nativeId": "013"
+    },
+    {
+      "scene": "S02Download",
+      "text": "sebaliknya",
+      "startFrame": 175,
+      "endFrame": 199,
+      "startMs": 5833.333,
+      "endMs": 6633.333,
+      "timestampMs": 5900.0,
+      "confidence": 0.941955,
+      "rawIndices": [
+        14
+      ],
+      "nativeId": "015"
+    },
+    {
+      "scene": "S02Download",
+      "text": "udah ngantuk",
+      "startFrame": 208,
+      "endFrame": 228,
+      "startMs": 6933.333,
+      "endMs": 7600.0,
+      "timestampMs": 7040.0,
+      "confidence": 0.409429,
+      "rawIndices": [
+        15,
+        16
+      ],
+      "nativeId": "016"
+    },
+    {
+      "scene": "S02Download",
+      "text": "tapi download",
+      "startFrame": 236,
+      "endFrame": 257,
+      "startMs": 7866.667,
+      "endMs": 8566.667,
+      "timestampMs": 8060.0,
+      "confidence": 0.524039,
+      "rawIndices": [
+        17,
+        18
+      ],
+      "nativeId": "018"
+    },
+    {
+      "scene": "S02Download",
+      "text": "belum",
+      "startFrame": 257,
+      "endFrame": 268,
+      "startMs": 8566.667,
+      "endMs": 8933.333,
+      "timestampMs": 8600.0,
+      "confidence": 0.965478,
+      "rawIndices": [
+        19
+      ],
+      "nativeId": "020"
+    },
+    {
+      "scene": "S02Download",
+      "text": "selesai?",
+      "startFrame": 268,
+      "endFrame": 278,
+      "startMs": 8933.333,
+      "endMs": 9266.667,
+      "timestampMs": 8800.0,
+      "confidence": 0.998064,
+      "rawIndices": [
+        20
+      ],
+      "nativeId": "021"
+    },
+    {
+      "scene": "S03Pertanyaan",
+      "text": "Emang",
+      "startFrame": 317,
+      "endFrame": 325,
+      "startMs": 10566.667,
+      "endMs": 10833.333,
+      "timestampMs": null,
+      "confidence": null,
+      "rawIndices": [],
+      "nativeId": "022",
+      "timingStatus": "PROVISIONAL new audio; no ASR, title coverage ends display at frame 324"
+    },
+    {
+      "scene": "S03Pertanyaan",
+      "text": "ada",
+      "startFrame": 325,
+      "endFrame": 333,
+      "startMs": 10833.333,
+      "endMs": 11100.0,
+      "timestampMs": null,
+      "confidence": null,
+      "rawIndices": [],
+      "nativeId": "023",
+      "timingStatus": "PROVISIONAL new audio; no ASR, title coverage ends display at frame 324"
+    },
+    {
+      "scene": "S03Pertanyaan",
+      "text": "solusinya?",
+      "startFrame": 333,
+      "endFrame": 342,
+      "startMs": 11100.0,
+      "endMs": 11400.0,
+      "timestampMs": null,
+      "confidence": null,
+      "rawIndices": [],
+      "nativeId": "024",
+      "timingStatus": "PROVISIONAL new audio; no ASR, title coverage ends display at frame 324"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "Tenang",
+      "startFrame": 380,
+      "endFrame": 392,
+      "startMs": 12666.667,
+      "endMs": 13066.667,
+      "timestampMs": 12840.0,
+      "confidence": 0.89746,
+      "rawIndices": [
+        24
+      ],
+      "nativeId": "025"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "kamu",
+      "startFrame": 392,
+      "endFrame": 402,
+      "startMs": 13066.667,
+      "endMs": 13400.0,
+      "timestampMs": 13360.0,
+      "confidence": 0.971013,
+      "rawIndices": [
+        25
+      ],
+      "nativeId": "026"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "bisa",
+      "startFrame": 402,
+      "endFrame": 412,
+      "startMs": 13400.0,
+      "endMs": 13733.333,
+      "timestampMs": 13720.0,
+      "confidence": 0.997183,
+      "rawIndices": [
+        26
+      ],
+      "nativeId": "027"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "atur",
+      "startFrame": 412,
+      "endFrame": 421,
+      "startMs": 13733.333,
+      "endMs": 14033.333,
+      "timestampMs": 14040.0,
+      "confidence": 0.916685,
+      "rawIndices": [
+        27
+      ],
+      "nativeId": "028"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "laptop",
+      "startFrame": 421,
+      "endFrame": 437,
+      "startMs": 14033.333,
+      "endMs": 14566.667,
+      "timestampMs": 14440.0,
+      "confidence": 0.997695,
+      "rawIndices": [
+        28
+      ],
+      "nativeId": "029"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "biar",
+      "startFrame": 437,
+      "endFrame": 445,
+      "startMs": 14566.667,
+      "endMs": 14833.333,
+      "timestampMs": 14660.0,
+      "confidence": 0.983196,
+      "rawIndices": [
+        29
+      ],
+      "nativeId": "030"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "mati",
+      "startFrame": 445,
+      "endFrame": 455,
+      "startMs": 14833.333,
+      "endMs": 15166.667,
+      "timestampMs": 14940.0,
+      "confidence": 0.968063,
+      "rawIndices": [
+        30
+      ],
+      "nativeId": "031"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "sendiri",
+      "startFrame": 455,
+      "endFrame": 472,
+      "startMs": 15166.667,
+      "endMs": 15733.333,
+      "timestampMs": 15400.0,
+      "confidence": 0.993455,
+      "rawIndices": [
+        31
+      ],
+      "nativeId": "032"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "secara",
+      "startFrame": 472,
+      "endFrame": 486,
+      "startMs": 15733.333,
+      "endMs": 16200.0,
+      "timestampMs": 15720.0,
+      "confidence": 0.964957,
+      "rawIndices": [
+        32
+      ],
+      "nativeId": "033"
+    },
+    {
+      "scene": "S04Solusi",
+      "text": "otomatis",
+      "startFrame": 486,
+      "endFrame": 498,
+      "startMs": 16200.0,
+      "endMs": 16600.0,
+      "timestampMs": 16080.0,
+      "confidence": 0.870177,
+      "rawIndices": [
+        33
+      ],
+      "nativeId": "034"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "Caranya gampang",
+      "startFrame": 533,
+      "endFrame": 564,
+      "startMs": 17766.667,
+      "endMs": 18800.0,
+      "timestampMs": 17920.0,
+      "confidence": 0.569568,
+      "rawIndices": [
+        34,
+        35
+      ],
+      "nativeId": "035"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "Tekan",
+      "startFrame": 573,
+      "endFrame": 589,
+      "startMs": 19100.0,
+      "endMs": 19633.333,
+      "timestampMs": 19180.0,
+      "confidence": 0.827084,
+      "rawIndices": [
+        36
+      ],
+      "nativeId": "036"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "Windows + R",
+      "startFrame": 589,
+      "endFrame": 621,
+      "startMs": 19633.333,
+      "endMs": 20700.0,
+      "timestampMs": 19600.0,
+      "confidence": 0.842241,
+      "rawIndices": [
+        37
+      ],
+      "nativeId": "037"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "lalu",
+      "startFrame": 621,
+      "endFrame": 629,
+      "startMs": 20700.0,
+      "endMs": 20966.667,
+      "timestampMs": 20700.0,
+      "confidence": 0.926692,
+      "rawIndices": [
+        38
+      ],
+      "nativeId": "038"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "ketik",
+      "startFrame": 629,
+      "endFrame": 639,
+      "startMs": 20966.667,
+      "endMs": 21300.0,
+      "timestampMs": 21120.0,
+      "confidence": 0.794545,
+      "rawIndices": [
+        39
+      ],
+      "nativeId": "039"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "perintah",
+      "startFrame": 639,
+      "endFrame": 655,
+      "startMs": 21300.0,
+      "endMs": 21833.333,
+      "timestampMs": 21360.0,
+      "confidence": 0.788852,
+      "rawIndices": [
+        40
+      ],
+      "nativeId": "040"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "ini",
+      "startFrame": 655,
+      "endFrame": 671,
+      "startMs": 21833.333,
+      "endMs": 22366.667,
+      "timestampMs": 21860.0,
+      "confidence": 0.97822,
+      "rawIndices": [
+        41
+      ],
+      "nativeId": "041"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "lalu",
+      "startFrame": 671,
+      "endFrame": 688,
+      "startMs": 22366.667,
+      "endMs": 22933.333,
+      "timestampMs": 22240.0,
+      "confidence": 0.962011,
+      "rawIndices": [
+        42
+      ],
+      "nativeId": "042"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "text": "klik OK",
+      "startFrame": 688,
+      "endFrame": 705,
+      "startMs": 22933.333,
+      "endMs": 23500.0,
+      "timestampMs": 22920.0,
+      "confidence": 0.314635,
+      "rawIndices": [
+        43,
+        44
+      ],
+      "nativeId": "043"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "Nah",
+      "startFrame": 750,
+      "endFrame": 756,
+      "startMs": 25000.0,
+      "endMs": 25200.0,
+      "timestampMs": 25220.0,
+      "confidence": 0.93083,
+      "rawIndices": [
+        45
+      ],
+      "nativeId": "045"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "sekarang",
+      "startFrame": 756,
+      "endFrame": 779,
+      "startMs": 25200.0,
+      "endMs": 25966.667,
+      "timestampMs": 26000.0,
+      "confidence": 0.995942,
+      "rawIndices": [
+        46
+      ],
+      "nativeId": "046"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "kita",
+      "startFrame": 779,
+      "endFrame": 791,
+      "startMs": 25966.667,
+      "endMs": 26366.667,
+      "timestampMs": 26320.0,
+      "confidence": 0.996879,
+      "rawIndices": [
+        47
+      ],
+      "nativeId": "047"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "lihat",
+      "startFrame": 791,
+      "endFrame": 808,
+      "startMs": 26366.667,
+      "endMs": 26933.333,
+      "timestampMs": 26700.0,
+      "confidence": 0.964529,
+      "rawIndices": [
+        48
+      ],
+      "nativeId": "048"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "cara",
+      "startFrame": 808,
+      "endFrame": 818,
+      "startMs": 26933.333,
+      "endMs": 27266.667,
+      "timestampMs": 27120.0,
+      "confidence": 0.929281,
+      "rawIndices": [
+        49
+      ],
+      "nativeId": "049"
+    },
+    {
+      "scene": "S06MatchMove",
+      "text": "kerjanya",
+      "startFrame": 818,
+      "endFrame": 836,
+      "startMs": 27266.667,
+      "endMs": 27866.667,
+      "timestampMs": 27340.0,
+      "confidence": 0.989844,
+      "rawIndices": [
+        50
+      ],
+      "nativeId": "050"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "/s",
+      "startFrame": 854,
+      "endFrame": 864,
+      "startMs": 28466.667,
+      "endMs": 28800.0,
+      "timestampMs": 28646.667,
+      "confidence": 0.644764,
+      "rawIndices": [
+        51,
+        52
+      ],
+      "nativeId": "051"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "artinya",
+      "startFrame": 864,
+      "endFrame": 888,
+      "startMs": 28800.0,
+      "endMs": 29600.0,
+      "timestampMs": 29086.667,
+      "confidence": 0.152049,
+      "rawIndices": [
+        53
+      ],
+      "nativeId": "052"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "shutdown",
+      "startFrame": 888,
+      "endFrame": 908,
+      "startMs": 29600.0,
+      "endMs": 30266.667,
+      "timestampMs": 29826.667,
+      "confidence": 0.767819,
+      "rawIndices": [
+        54
+      ],
+      "nativeId": "053"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "/t",
+      "startFrame": 916,
+      "endFrame": 932,
+      "startMs": 30533.334,
+      "endMs": 31066.667,
+      "timestampMs": 30646.667,
+      "confidence": 0.905022,
+      "rawIndices": [
+        55,
+        56
+      ],
+      "nativeId": "054"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "untuk",
+      "startFrame": 932,
+      "endFrame": 946,
+      "startMs": 31066.667,
+      "endMs": 31533.334,
+      "timestampMs": 31226.667,
+      "confidence": 0.977771,
+      "rawIndices": [
+        57
+      ],
+      "nativeId": "055"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "timer",
+      "startFrame": 946,
+      "endFrame": 955,
+      "startMs": 31533.334,
+      "endMs": 31833.334,
+      "timestampMs": 31606.667,
+      "confidence": 0.96474,
+      "rawIndices": [
+        58
+      ],
+      "nativeId": "056"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "Nah",
+      "startFrame": 964,
+      "endFrame": 978,
+      "startMs": 32133.334,
+      "endMs": 32600.0,
+      "timestampMs": 32326.667,
+      "confidence": 0.928247,
+      "rawIndices": [
+        59
+      ],
+      "nativeId": "057"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "kalau",
+      "startFrame": 978,
+      "endFrame": 987,
+      "startMs": 32600.0,
+      "endMs": 32900.0,
+      "timestampMs": 32846.667,
+      "confidence": 0.840312,
+      "rawIndices": [
+        60
+      ],
+      "nativeId": "058"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "mau",
+      "startFrame": 987,
+      "endFrame": 995,
+      "startMs": 32900.0,
+      "endMs": 33166.667,
+      "timestampMs": 33126.667,
+      "confidence": 0.996523,
+      "rawIndices": [
+        61
+      ],
+      "nativeId": "059"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "atur",
+      "startFrame": 995,
+      "endFrame": 1005,
+      "startMs": 33166.667,
+      "endMs": 33500.0,
+      "timestampMs": 33446.667,
+      "confidence": 0.962338,
+      "rawIndices": [
+        62
+      ],
+      "nativeId": "060"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "waktunya",
+      "startFrame": 1005,
+      "endFrame": 1026,
+      "startMs": 33500.0,
+      "endMs": 34200.0,
+      "timestampMs": 33726.667,
+      "confidence": 0.947369,
+      "rawIndices": [
+        63
+      ],
+      "nativeId": "061"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "3600",
+      "startFrame": 1026,
+      "endFrame": 1057,
+      "startMs": 34200.0,
+      "endMs": 35233.334,
+      "timestampMs": 34666.667,
+      "confidence": 0.665778,
+      "rawIndices": [
+        64
+      ],
+      "nativeId": "062"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "berarti",
+      "startFrame": 1057,
+      "endFrame": 1075,
+      "startMs": 35233.334,
+      "endMs": 35833.334,
+      "timestampMs": 35726.667,
+      "confidence": 0.744193,
+      "rawIndices": [
+        65
+      ],
+      "nativeId": "063"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "1 jam",
+      "startFrame": 1075,
+      "endFrame": 1102,
+      "startMs": 35833.334,
+      "endMs": 36733.334,
+      "timestampMs": 36126.667,
+      "confidence": 0.713284,
+      "rawIndices": [
+        66,
+        67
+      ],
+      "nativeId": "064"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "karena",
+      "startFrame": 1102,
+      "endFrame": 1119,
+      "startMs": 36733.334,
+      "endMs": 37300.0,
+      "timestampMs": 36966.667,
+      "confidence": 0.956449,
+      "rawIndices": [
+        68
+      ],
+      "nativeId": "065"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "text": "satuannya detik",
+      "startFrame": 1119,
+      "endFrame": 1146,
+      "startMs": 37300.0,
+      "endMs": 38200.0,
+      "timestampMs": 37306.667,
+      "confidence": 0.527963,
+      "rawIndices": [
+        69,
+        70
+      ],
+      "nativeId": "066"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "Kalau",
+      "startFrame": 1176,
+      "endFrame": 1183,
+      "startMs": 39200.0,
+      "endMs": 39433.334,
+      "timestampMs": 39386.667,
+      "confidence": 0.912814,
+      "rawIndices": [
+        71
+      ],
+      "nativeId": "068"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "nggak",
+      "startFrame": 1183,
+      "endFrame": 1195,
+      "startMs": 39433.334,
+      "endMs": 39833.334,
+      "timestampMs": 39586.667,
+      "confidence": 0.969524,
+      "rawIndices": [
+        72
+      ],
+      "nativeId": "069"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "jadi?",
+      "startFrame": 1195,
+      "endFrame": 1203,
+      "startMs": 39833.334,
+      "endMs": 40100.0,
+      "timestampMs": 39986.667,
+      "confidence": 0.991471,
+      "rawIndices": [
+        73
+      ],
+      "nativeId": "070"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "Tenang",
+      "startFrame": 1211,
+      "endFrame": 1229,
+      "startMs": 40366.667,
+      "endMs": 40966.667,
+      "timestampMs": 40586.667,
+      "confidence": 0.984694,
+      "rawIndices": [
+        74
+      ],
+      "nativeId": "071"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "shutdown-nya",
+      "startFrame": 1229,
+      "endFrame": 1256,
+      "startMs": 40966.667,
+      "endMs": 41866.667,
+      "timestampMs": 41446.667,
+      "confidence": 0.643795,
+      "rawIndices": [
+        75
+      ],
+      "nativeId": "072"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "bisa",
+      "startFrame": 1256,
+      "endFrame": 1265,
+      "startMs": 41866.667,
+      "endMs": 42166.667,
+      "timestampMs": 42026.667,
+      "confidence": 0.997643,
+      "rawIndices": [
+        76
+      ],
+      "nativeId": "073"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "text": "dibatalkan",
+      "startFrame": 1265,
+      "endFrame": 1288,
+      "startMs": 42166.667,
+      "endMs": 42933.334,
+      "timestampMs": 42246.667,
+      "confidence": 0.974085,
+      "rawIndices": [
+        77
+      ],
+      "nativeId": "074"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "Buka",
+      "startFrame": 1310,
+      "endFrame": 1319,
+      "startMs": 43666.667,
+      "endMs": 43966.667,
+      "timestampMs": 43866.667,
+      "confidence": 0.860554,
+      "rawIndices": [
+        78
+      ],
+      "nativeId": "075"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "Run",
+      "startFrame": 1319,
+      "endFrame": 1327,
+      "startMs": 43966.667,
+      "endMs": 44233.334,
+      "timestampMs": 44386.667,
+      "confidence": 0.712881,
+      "rawIndices": [
+        79
+      ],
+      "nativeId": "076"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "lagi",
+      "startFrame": 1327,
+      "endFrame": 1339,
+      "startMs": 44233.334,
+      "endMs": 44633.334,
+      "timestampMs": 44766.667,
+      "confidence": 0.998748,
+      "rawIndices": [
+        80
+      ],
+      "nativeId": "077"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "ketik",
+      "startFrame": 1339,
+      "endFrame": 1355,
+      "startMs": 44633.334,
+      "endMs": 45166.667,
+      "timestampMs": 45286.667,
+      "confidence": 0.825934,
+      "rawIndices": [
+        81
+      ],
+      "nativeId": "078"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "shutdown /a",
+      "startFrame": 1355,
+      "endFrame": 1392,
+      "startMs": 45166.667,
+      "endMs": 46400.0,
+      "timestampMs": 45726.667,
+      "confidence": 0.845029,
+      "rawIndices": [
+        82,
+        83,
+        84
+      ],
+      "nativeId": "079"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "Jadwal",
+      "startFrame": 1411,
+      "endFrame": 1420,
+      "startMs": 47033.334,
+      "endMs": 47333.334,
+      "timestampMs": 47206.667,
+      "confidence": 0.600219,
+      "rawIndices": [
+        85
+      ],
+      "nativeId": "080"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "shutdown",
+      "startFrame": 1420,
+      "endFrame": 1440,
+      "startMs": 47333.334,
+      "endMs": 48000.0,
+      "timestampMs": 47846.667,
+      "confidence": 0.993197,
+      "rawIndices": [
+        86
+      ],
+      "nativeId": "081"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "berhasil",
+      "startFrame": 1440,
+      "endFrame": 1459,
+      "startMs": 48000.0,
+      "endMs": 48633.334,
+      "timestampMs": 48066.667,
+      "confidence": 0.967724,
+      "rawIndices": [
+        87
+      ],
+      "nativeId": "082"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "text": "dibatalkan",
+      "startFrame": 1459,
+      "endFrame": 1477,
+      "startMs": 48633.334,
+      "endMs": 49233.334,
+      "timestampMs": 48526.667,
+      "confidence": 0.985113,
+      "rawIndices": [
+        88
+      ],
+      "nativeId": "083"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "Kalau kamu",
+      "startFrame": 1514,
+      "endFrame": 1527,
+      "startMs": 50466.667,
+      "endMs": 50900.0,
+      "timestampMs": 50666.667,
+      "confidence": 0.872515,
+      "rawIndices": [
+        89,
+        90
+      ],
+      "nativeId": "084"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "punya",
+      "startFrame": 1527,
+      "endFrame": 1537,
+      "startMs": 50900.0,
+      "endMs": 51233.334,
+      "timestampMs": 51226.667,
+      "confidence": 0.998854,
+      "rawIndices": [
+        91
+      ],
+      "nativeId": "086"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "cara",
+      "startFrame": 1537,
+      "endFrame": 1545,
+      "startMs": 51233.334,
+      "endMs": 51500.0,
+      "timestampMs": 51546.667,
+      "confidence": 0.99017,
+      "rawIndices": [
+        92
+      ],
+      "nativeId": "087"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "lain",
+      "startFrame": 1545,
+      "endFrame": 1552,
+      "startMs": 51500.0,
+      "endMs": 51733.334,
+      "timestampMs": 51906.667,
+      "confidence": 0.993915,
+      "rawIndices": [
+        93
+      ],
+      "nativeId": "088"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "yang",
+      "startFrame": 1552,
+      "endFrame": 1560,
+      "startMs": 51733.334,
+      "endMs": 52000.0,
+      "timestampMs": 52066.667,
+      "confidence": 0.994167,
+      "rawIndices": [
+        94
+      ],
+      "nativeId": "089"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "lebih",
+      "startFrame": 1560,
+      "endFrame": 1572,
+      "startMs": 52000.0,
+      "endMs": 52400.0,
+      "timestampMs": 52286.667,
+      "confidence": 0.99586,
+      "rawIndices": [
+        95
+      ],
+      "nativeId": "090"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "praktis",
+      "startFrame": 1572,
+      "endFrame": 1591,
+      "startMs": 52400.0,
+      "endMs": 53033.334,
+      "timestampMs": 52526.667,
+      "confidence": 0.993466,
+      "rawIndices": [
+        96
+      ],
+      "nativeId": "091"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "coba",
+      "startFrame": 1591,
+      "endFrame": 1599,
+      "startMs": 53033.334,
+      "endMs": 53300.0,
+      "timestampMs": 53126.667,
+      "confidence": 0.940357,
+      "rawIndices": [
+        97
+      ],
+      "nativeId": "092"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "share",
+      "startFrame": 1599,
+      "endFrame": 1610,
+      "startMs": 53300.0,
+      "endMs": 53666.667,
+      "timestampMs": 53506.667,
+      "confidence": 0.979053,
+      "rawIndices": [
+        98
+      ],
+      "nativeId": "093"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "di kolom",
+      "startFrame": 1610,
+      "endFrame": 1626,
+      "startMs": 53666.667,
+      "endMs": 54200.0,
+      "timestampMs": 53726.667,
+      "confidence": 0.966068,
+      "rawIndices": [
+        99,
+        100
+      ],
+      "nativeId": "094"
+    },
+    {
+      "scene": "S10CTA",
+      "text": "komentar!",
+      "startFrame": 1626,
+      "endFrame": 1643,
+      "startMs": 54200.0,
+      "endMs": 54766.667,
+      "timestampMs": 54326.667,
+      "confidence": 0.965851,
+      "rawIndices": [
+        101
+      ],
+      "nativeId": "096"
+    }
+  ],
+  "phrases": [
+    {
+      "scene": "S01Ketiduran",
+      "startFrame": 2,
+      "endFrame": 74,
+      "text": "Pernah nggak sih ketiduran pas lagi nonton,"
+    },
+    {
+      "scene": "S01Ketiduran",
+      "startFrame": 74,
+      "endFrame": 132,
+      "text": "tapi laptopnya masih nyala semalaman?"
+    },
+    {
+      "scene": "S02Download",
+      "startFrame": 156,
+      "endFrame": 199,
+      "text": "Atau malah sebaliknya,"
+    },
+    {
+      "scene": "S02Download",
+      "startFrame": 208,
+      "endFrame": 228,
+      "text": "udah ngantuk,"
+    },
+    {
+      "scene": "S02Download",
+      "startFrame": 236,
+      "endFrame": 278,
+      "text": "tapi download belum selesai?"
+    },
+    {
+      "scene": "S03Pertanyaan",
+      "startFrame": 300,
+      "endFrame": 355,
+      "text": "Emang ada solusinya?"
+    },
+    {
+      "scene": "S04Solusi",
+      "startFrame": 380,
+      "endFrame": 392,
+      "text": "Tenang,"
+    },
+    {
+      "scene": "S04Solusi",
+      "startFrame": 392,
+      "endFrame": 437,
+      "text": "kamu bisa atur laptop"
+    },
+    {
+      "scene": "S04Solusi",
+      "startFrame": 437,
+      "endFrame": 498,
+      "text": "biar mati sendiri secara otomatis."
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "startFrame": 533,
+      "endFrame": 564,
+      "text": "Caranya gampang."
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "startFrame": 573,
+      "endFrame": 621,
+      "text": "Tekan Windows + R,"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "startFrame": 621,
+      "endFrame": 671,
+      "text": "lalu ketik perintah ini,"
+    },
+    {
+      "scene": "S05RunKlikOK",
+      "startFrame": 671,
+      "endFrame": 705,
+      "text": "lalu klik OK."
+    },
+    {
+      "scene": "S06MatchMove",
+      "startFrame": 750,
+      "endFrame": 808,
+      "text": "Nah, sekarang kita lihat"
+    },
+    {
+      "scene": "S06MatchMove",
+      "startFrame": 808,
+      "endFrame": 836,
+      "text": "cara kerjanya."
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 854,
+      "endFrame": 908,
+      "text": "/s artinya shutdown."
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 916,
+      "endFrame": 955,
+      "text": "/t untuk timer."
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 964,
+      "endFrame": 1026,
+      "text": "Nah, kalau mau atur waktunya,"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 1026,
+      "endFrame": 1102,
+      "text": "3600 berarti 1 jam,"
+    },
+    {
+      "scene": "S07CaraKerjanya",
+      "startFrame": 1102,
+      "endFrame": 1146,
+      "text": "karena satuannya detik."
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "startFrame": 1176,
+      "endFrame": 1206,
+      "text": "Kalau nggak jadi?"
+    },
+    {
+      "scene": "S08KalauNggakJadi",
+      "startFrame": 1211,
+      "endFrame": 1288,
+      "text": "Tenang, shutdown-nya bisa dibatalkan."
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "startFrame": 1310,
+      "endFrame": 1339,
+      "text": "Buka Run lagi,"
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "startFrame": 1339,
+      "endFrame": 1392,
+      "text": "ketik shutdown /a."
+    },
+    {
+      "scene": "S09BatalkanShutdown",
+      "startFrame": 1411,
+      "endFrame": 1477,
+      "text": "Jadwal shutdown berhasil dibatalkan."
+    },
+    {
+      "scene": "S10CTA",
+      "startFrame": 1514,
+      "endFrame": 1552,
+      "text": "Kalau kamu punya cara lain"
+    },
+    {
+      "scene": "S10CTA",
+      "startFrame": 1552,
+      "endFrame": 1591,
+      "text": "yang lebih praktis,"
+    },
+    {
+      "scene": "S10CTA",
+      "startFrame": 1591,
+      "endFrame": 1643,
+      "text": "coba share di kolom komentar!"
+    }
+  ],
+  "fontProvenance": {
+    "library/fonts/official/inter/Inter-Variable.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "library/fonts/official/inter/OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "projects/sharing-printer-lan/public/fonts/opensans/OpenSans-Variable.ttf": "36643644f318a812aab2d2ed3bb98f8cf0872527f835fe9398d95fe6b9adb878",
+    "projects/sharing-printer-lan/public/fonts/opensans/OFL.txt": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602",
+    "projects/sharing-printer-lan/public/fonts/opensans/font-lock.json": "595000bb0c52e1161fc83cbfb0991abb42cbd133acf54d99ec7125aea9938e18"
+  },
+  "phraseReview": "Manually grouped at actual reviewed word boundaries, preserve technical phrases and semantic chunks. No audio or motion retime.",
+  "qa": {
+    "status": "REVIEW_ONLY",
+    "previousGeometry": "historical only; reframe -80 px, native spatial not tested",
+    "finalBlockers": [
+      "fresh ASR + listening including /s",
+      "legacy final caption contract remains",
+      "native render, geometry, GUI and sound ACC pending"
+    ]
+  },
+  "displayCleanup": {
+    "policy": "sentence comma/dot/ellipsis only; technical internal punctuation preserved",
+    "changes": [
+      {
+        "before": "nonton,",
+        "after": "nonton",
+        "startFrame": 58,
+        "endFrame": 74
+      },
+      {
+        "before": "sebaliknya,",
+        "after": "sebaliknya",
+        "startFrame": 166,
+        "endFrame": 190
+      },
+      {
+        "before": "ngantuk,",
+        "after": "ngantuk",
+        "startFrame": 204,
+        "endFrame": 219
+      },
+      {
+        "before": "Tenang,",
+        "after": "Tenang",
+        "startFrame": 356,
+        "endFrame": 368
+      },
+      {
+        "before": "otomatis.",
+        "after": "otomatis",
+        "startFrame": 462,
+        "endFrame": 474
+      },
+      {
+        "before": "Caranya gampang.",
+        "after": "Caranya gampang",
+        "startFrame": 530,
+        "endFrame": 561
+      },
+      {
+        "before": "Windows + R,",
+        "after": "Windows + R",
+        "startFrame": 586,
+        "endFrame": 618
+      },
+      {
+        "before": "ini,",
+        "after": "ini",
+        "startFrame": 652,
+        "endFrame": 668
+      },
+      {
+        "before": "OK.",
+        "after": "OK",
+        "startFrame": 697,
+        "endFrame": 702
+      },
+      {
+        "before": "Nah,",
+        "after": "Nah",
+        "startFrame": 723,
+        "endFrame": 729
+      },
+      {
+        "before": "kerjanya.",
+        "after": "kerjanya",
+        "startFrame": 791,
+        "endFrame": 809
+      },
+      {
+        "before": "shutdown.",
+        "after": "shutdown",
+        "startFrame": 856,
+        "endFrame": 876
+      },
+      {
+        "before": "timer.",
+        "after": "timer",
+        "startFrame": 914,
+        "endFrame": 923
+      },
+      {
+        "before": "Nah,",
+        "after": "Nah",
+        "startFrame": 932,
+        "endFrame": 946
+      },
+      {
+        "before": "waktunya,",
+        "after": "waktunya",
+        "startFrame": 973,
+        "endFrame": 994
+      },
+      {
+        "before": "1 jam,",
+        "after": "1 jam",
+        "startFrame": 1043,
+        "endFrame": 1070
+      },
+      {
+        "before": "detik.",
+        "after": "detik",
+        "startFrame": 1111,
+        "endFrame": 1114
+      },
+      {
+        "before": "Tenang,",
+        "after": "Tenang",
+        "startFrame": 1176,
+        "endFrame": 1194
+      },
+      {
+        "before": "dibatalkan.",
+        "after": "dibatalkan",
+        "startFrame": 1230,
+        "endFrame": 1253
+      },
+      {
+        "before": "lagi,",
+        "after": "lagi",
+        "startFrame": 1283,
+        "endFrame": 1295
+      },
+      {
+        "before": "shutdown /a.",
+        "after": "shutdown /a",
+        "startFrame": 1311,
+        "endFrame": 1348
+      },
+      {
+        "before": "dibatalkan.",
+        "after": "dibatalkan",
+        "startFrame": 1415,
+        "endFrame": 1433
+      },
+      {
+        "before": "praktis,",
+        "after": "praktis",
+        "startFrame": 1510,
+        "endFrame": 1529
+      }
+    ],
+    "phraseOverlay": "RETIRED; historical phrases/guideStyle kept as evidence only",
+    "qa": "prior QA below is historical; current caption text requires review; no timing changes"
+  },
+  "previousAudioSha256": "38824889f29643c39b986afc06eacd0959213fcc4c742d5559d54695a9f30221",
+  "refinement": "Natural pacing V3; 88 caption literals preserved. Raw ASR and historical edits remain unchanged. Review adaptive omission and timing on new clock.",
+  "editsStatus": "Historical original ASR mapping; refinement records current overrides",
+  "displayOmissions": [
+    {
+      "scene": "S03",
+      "frames": [
+        342,
+        352
+      ],
+      "reason": "complete question typography visible; actual new word timing pending; retimed review only"
+    },
+    {
+      "scene": "S08",
+      "frames": [
+        1203,
+        1206
+      ],
+      "reason": "complete question typography visible; no speech removal; retimed review only"
+    }
+  ]
+}

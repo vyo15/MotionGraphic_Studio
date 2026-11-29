@@ -31,7 +31,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
   scope=inspectTraceScope(m,trace,{partial});validateLayerContract(plan,m.durationInFrames);
   if(plan.intelligenceContract==='visual-intelligence-v1'&&!advanced)throw Error('Enhanced plan requires schemaVersion 3 actual trace');
   const tracks=new Map(plan.tracks.map(t=>[t.id,t])),worlds=new Map(plan.worlds.map(w=>[w.id,w]));
-  const profile=resolveSpatialProfile(m),guideEnabled=!actual||trace.evidence?.context?.props?.showSubtitles!==false;
+  const profile=resolveSpatialProfile(m),guideEnabled=actual?(trace.evidence?.context?.props?.showSubtitles??m.defaultProps?.showSubtitles??plan.tracks.some(t=>t.role==='vo-guide'))===true:(m.defaultProps?.showSubtitles??plan.tracks.some(t=>t.role==='vo-guide'))===true;
   if(profile.id==='compact-balanced-v1')adsSafe=resolveSocialSafeArea(m.width,m.height,'instagram-reels-ads');
   const adsCheck=(id,b,f)=>{if(!adsSafe||!b||contains(adsSafe,b))return;const old=adsOutside.get(id);if(old){old.last=f;old.count++;}else adsOutside.set(id,{id,first:f,last:f,count:1});};
   const preset=trace.evidence?.context?.renderProfile??(trace.evidence?.context?.mode==='final'?'high':'preview');
@@ -128,7 +128,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
    if(advanced){
     if([...tracks.values()].some(t=>active(t,f)&&t.protected&&isVisual(t)&&!fading(t,f))&&!visible.some(v=>v.t.protected&&isVisual(v.t)&&v.measured.opacity>=.05))emit('NO_VISIBLE_PROTECTED_CONTENT');
     const subtitles=visible.filter(x=>['subtitle','vo-guide'].includes(x.t.role));if(subtitles.length>1)emit('DUPLICATE_SUBTITLE',subtitles.map(x=>x.t.id));if(!spoken&&subtitles.length)emit(mode==='omit'?'TYPOGRAPHY_DUPLICATE_SUBTITLE':'SILENT_SUBTITLE',subtitles.map(x=>x.t.id));
-    // Explicit per-preset policy; compact preview guide count is already mandatory above.
+    // Explicit per-preset policy; compatibility guide is checked only when enabled.
     const policy=subtitlePolicy;
     const finalSubs=subtitles.filter(v=>v.t.role==='subtitle');
     if(spoken&&policy==='required'&&!subtitles.some(v=>v.measured.opacity>=(v.t.minOpacity??.05)&&validRect(v.measured.textVisibleBounds)))emit('SUBTITLE_COVERAGE_MISSING',[],{preset});

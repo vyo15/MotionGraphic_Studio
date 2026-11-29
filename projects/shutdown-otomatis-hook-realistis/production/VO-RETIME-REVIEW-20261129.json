@@ -1,0 +1,683 @@
+{
+  "sourceZip": "CHATGPT-LATEST(20261129-085958).zip",
+  "scope": "Historical per-scene retime review; motion timing accepted; see approved selection record",
+  "method": "sample-exact PCM placement, no pitch or speech speed change; piecewise source frame maps; provisional phrase anchors based on script, energy hints and visual action; no ASR or listening",
+  "audioGain": 0.85,
+  "fullTrack": "public/audio/voiceover/shutdown-vo-approved-b-d-s04-20261129.wav",
+  "fullTrackSamples": 2568000,
+  "compactReviewSamples": 2394816,
+  "rows": [
+    {
+      "scene": "S01",
+      "original": "production/vo-original/s01-20261129-review-original.mp3",
+      "originalSha256": "04288ff1ce74706de436b3fdf7cf34c3b506eeabab1eb4ad5713d5e076c784b9",
+      "samples": 216576,
+      "durationSec": 4.512,
+      "peakDbFS": -0.523,
+      "rmsDbFS": -12.335,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.08,
+      "quietTailSec": 0.17,
+      "quietCandidates": [],
+      "roughF0MedianHz": 115.4,
+      "fullStartSample": 0,
+      "fullEndSampleExclusive": 216576,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 216576,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactStartSample": 0,
+      "compactEndSampleExclusive": 216576,
+      "newStartSample": 0,
+      "newEndSampleExclusive": 216576,
+      "newVisualFrames": 146,
+      "newStartFrame": 0,
+      "tailPaddingSamples": 17024
+    },
+    {
+      "scene": "S02",
+      "original": "production/vo-original/s02-20261129-review-original.mp3",
+      "originalSha256": "3b5c3a22e540abe25878530898a215197f1d44a3f92d5e686d631c05382bdcc0",
+      "samples": 201600,
+      "durationSec": 4.2,
+      "peakDbFS": -0.312,
+      "rmsDbFS": -12.632,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.07,
+      "quietTailSec": 0.14,
+      "quietCandidates": [
+        {
+          "fromSec": 1.41,
+          "toSec": 1.76,
+          "approxSeconds": 0.34
+        },
+        {
+          "fromSec": 2.4,
+          "toSec": 2.69,
+          "approxSeconds": 0.28
+        }
+      ],
+      "roughF0MedianHz": 123.7,
+      "fullStartSample": 384000,
+      "fullEndSampleExclusive": 585600,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 201600,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 5280,
+      "compactStartSample": 221856,
+      "compactEndSampleExclusive": 423456,
+      "newStartSample": 233600,
+      "newEndSampleExclusive": 435200,
+      "newVisualFrames": 135,
+      "newStartFrame": 146,
+      "tailPaddingSamples": 14400
+    },
+    {
+      "scene": "S03",
+      "original": "production/vo-original/s03-20261129-review-original.mp3",
+      "originalSha256": "ab2de2a46c2f66766d379d2bd7f941c5fbb03545ba266d2275e0b6107b4e430b",
+      "samples": 93312,
+      "durationSec": 1.944,
+      "peakDbFS": -0.467,
+      "rmsDbFS": -11.591,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.07,
+      "quietTailSec": 0.11,
+      "quietCandidates": [],
+      "roughF0MedianHz": 120.0,
+      "fullStartSample": 648000,
+      "fullEndSampleExclusive": 741312,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 93312,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 6720,
+      "compactStartSample": 430176,
+      "compactEndSampleExclusive": 523488,
+      "newStartSample": 449600,
+      "newEndSampleExclusive": 542912,
+      "newVisualFrames": 75,
+      "newStartFrame": 281,
+      "tailPaddingSamples": 26688
+    },
+    {
+      "scene": "S04",
+      "original": "production/vo-original/s04-20261129-review-original.mp3",
+      "originalSha256": "f3bf5a8d5a73769dbc216d1766ab4eedd2ca30eb2de0f69635bdc3c865bec1a0",
+      "samples": 247680,
+      "durationSec": 5.16,
+      "peakDbFS": -0.35,
+      "rmsDbFS": -13.089,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.06,
+      "quietTailSec": 0.14,
+      "quietCandidates": [],
+      "roughF0MedianHz": 105.3,
+      "fullStartSample": 864000,
+      "fullEndSampleExclusive": 1111680,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 247680,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 11040,
+      "compactStartSample": 534528,
+      "compactEndSampleExclusive": 782208,
+      "newStartSample": 569600,
+      "newEndSampleExclusive": 817280,
+      "newVisualFrames": 174,
+      "newStartFrame": 356,
+      "tailPaddingSamples": 30720
+    },
+    {
+      "scene": "S05",
+      "original": "production/vo-original/s05-20261129-review-original.mp3",
+      "originalSha256": "fd5063af9d3e6f7c97117da240cccd64db3b4b4e6a3a3934454de8aec79ded01",
+      "samples": 277632,
+      "durationSec": 5.784,
+      "peakDbFS": -0.327,
+      "rmsDbFS": -13.069,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.03,
+      "quietTailSec": 0.07,
+      "quietCandidates": [
+        {
+          "fromSec": 0.99,
+          "toSec": 1.31,
+          "approxSeconds": 0.31
+        },
+        {
+          "fromSec": 4.76,
+          "toSec": 5.05,
+          "approxSeconds": 0.28
+        }
+      ],
+      "roughF0MedianHz": 114.3,
+      "fullStartSample": 1248000,
+      "fullEndSampleExclusive": 1525632,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 277632,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 8640,
+      "compactStartSample": 790848,
+      "compactEndSampleExclusive": 1068480,
+      "newStartSample": 848000,
+      "newEndSampleExclusive": 1125632,
+      "newVisualFrames": 192,
+      "newStartFrame": 530,
+      "tailPaddingSamples": 29568
+    },
+    {
+      "scene": "S06",
+      "original": "production/vo-original/s06-20261129-review-original.mp3",
+      "originalSha256": "d630cd49acb204f70811ea2f757d259674d296c08396eb7a567f03b42ad9a042",
+      "samples": 147456,
+      "durationSec": 3.072,
+      "peakDbFS": -0.313,
+      "rmsDbFS": -13.333,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.07,
+      "quietTailSec": 0.22,
+      "quietCandidates": [],
+      "roughF0MedianHz": 116.5,
+      "fullStartSample": 1723200,
+      "fullEndSampleExclusive": 1870656,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 147456,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 10080,
+      "compactStartSample": 1078560,
+      "compactEndSampleExclusive": 1226016,
+      "newStartSample": 1155200,
+      "newEndSampleExclusive": 1302656,
+      "newVisualFrames": 100,
+      "newStartFrame": 722,
+      "tailPaddingSamples": 12544
+    },
+    {
+      "scene": "S07",
+      "original": "production/vo-original/s07-20261129-review-original.mp3",
+      "originalSha256": "0d5441f130423f2f967b0c1e9efe39f068f4e75e4074aebc3e4ae00968a20dcf",
+      "samples": 470016,
+      "durationSec": 9.792,
+      "peakDbFS": -0.294,
+      "rmsDbFS": -11.887,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.02,
+      "quietTailSec": 0.1,
+      "quietCandidates": [
+        {
+          "fromSec": 3.34,
+          "toSec": 3.7,
+          "approxSeconds": 0.35
+        }
+      ],
+      "roughF0MedianHz": 113.2,
+      "fullStartSample": 1872000,
+      "fullEndSampleExclusive": 2342016,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 470016,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 5280,
+      "compactStartSample": 1231296,
+      "compactEndSampleExclusive": 1701312,
+      "newStartSample": 1315200,
+      "newEndSampleExclusive": 1785216,
+      "newVisualFrames": 318,
+      "newStartFrame": 822,
+      "tailPaddingSamples": 38784
+    },
+    {
+      "scene": "S08",
+      "original": "production/vo-original/s08-20261129-review-original.mp3",
+      "originalSha256": "8aee20ecb79cd89911a3fdebf75bd26e2f3710c2f70642b79afeee40e3fa35cc",
+      "samples": 185472,
+      "durationSec": 3.864,
+      "peakDbFS": -0.335,
+      "rmsDbFS": -12.567,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.07,
+      "quietTailSec": 0.12,
+      "quietCandidates": [],
+      "roughF0MedianHz": 105.3,
+      "fullStartSample": 2472000,
+      "fullEndSampleExclusive": 2657472,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 185472,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 11040,
+      "compactStartSample": 1712352,
+      "compactEndSampleExclusive": 1897824,
+      "newStartSample": 1824000,
+      "newEndSampleExclusive": 2009472,
+      "newVisualFrames": 126,
+      "newStartFrame": 1140,
+      "tailPaddingSamples": 16128
+    },
+    {
+      "scene": "S09",
+      "original": "production/vo-original/s09-20261129-review-original.mp3",
+      "originalSha256": "3a708e513dd3b97af8199e104db480aeb386fdd228805b35f29fadf512201720",
+      "samples": 270720,
+      "durationSec": 5.64,
+      "peakDbFS": -0.391,
+      "rmsDbFS": -13.112,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.04,
+      "quietTailSec": 0.13,
+      "quietCandidates": [
+        {
+          "fromSec": 1.22,
+          "toSec": 1.49,
+          "approxSeconds": 0.26
+        },
+        {
+          "fromSec": 2.7,
+          "toSec": 3.38,
+          "approxSeconds": 0.67
+        }
+      ],
+      "roughF0MedianHz": 117.6,
+      "fullStartSample": 2712000,
+      "fullEndSampleExclusive": 2982720,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 270720,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 9120,
+      "compactStartSample": 1906944,
+      "compactEndSampleExclusive": 2177664,
+      "newStartSample": 2025600,
+      "newEndSampleExclusive": 2296320,
+      "newVisualFrames": 186,
+      "newStartFrame": 1266,
+      "tailPaddingSamples": 26880
+    },
+    {
+      "scene": "S10",
+      "original": "production/vo-original/s10-20261129-review-original.mp3",
+      "originalSha256": "7cba85434f8951eb7e9ddbd3d1540b7dced5826c315505fa608e0a66533c5a3b",
+      "samples": 208512,
+      "durationSec": 4.344,
+      "peakDbFS": -0.289,
+      "rmsDbFS": -13.49,
+      "clippedSamples": 0,
+      "quietHeadSec": 0.04,
+      "quietTailSec": 0.1,
+      "quietCandidates": [],
+      "roughF0MedianHz": 102.6,
+      "fullStartSample": 3192000,
+      "fullEndSampleExclusive": 3400512,
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 208512,
+      "operation": "decode PCM only; no trim, pitch or time edit",
+      "compactInsertedSilenceSamples": 8640,
+      "compactStartSample": 2186304,
+      "compactEndSampleExclusive": 2394816,
+      "newStartSample": 2323200,
+      "newEndSampleExclusive": 2531712,
+      "newVisualFrames": 153,
+      "newStartFrame": 1452,
+      "tailPaddingSamples": 36288
+    }
+  ],
+  "S06LeadFrames": 0,
+  "baseHashes": {
+    "production/vo-original/s01-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s02-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s03-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s04-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s05-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s06-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s07-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s08-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s09-20261129-review-original.mp3": "NEW",
+    "production/vo-original/s10-20261129-review-original.mp3": "NEW",
+    "public/audio/voiceover/shutdown-vo-review-20261129.wav": "NEW",
+    "src/Video.tsx": "a10a0e5858f8f8d32eaa38631efc1751541bb83725fe35f51daf7c58f9c92b95",
+    "src/SegmentVideo.tsx": "74da5ccae940f592993fd69d287f0735870b11642f6880dd8489189a513e8d1b",
+    "src/config/narration.json": "9cca7a26cde506aa271f43ffeaaa87345e95d051887431e89d6393dc2f4abfcb",
+    "PRODUCTION-STATE.json": "38263d3d0f9ad501b270d2030d26e3a7341bea069ef83972df6b27a7c4465e96"
+  },
+  "oldASR": "existing generated ASR and timeline refer to old S01; dev must regenerate from new active WAV; no manual generated edits",
+  "status": "REVIEW_ONLY",
+  "newDurationFrames": 1755,
+  "maps": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        22,
+        73
+      ],
+      [
+        38,
+        105
+      ],
+      [
+        73,
+        170
+      ],
+      [
+        112,
+        192
+      ],
+      [
+        136,
+        229
+      ],
+      [
+        145,
+        239
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        20,
+        22
+      ],
+      [
+        49,
+        60
+      ],
+      [
+        76,
+        88
+      ],
+      [
+        101,
+        125
+      ],
+      [
+        134,
+        164
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        27,
+        65
+      ],
+      [
+        43,
+        106
+      ],
+      [
+        74,
+        134
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        60,
+        93
+      ],
+      [
+        112,
+        168
+      ],
+      [
+        139,
+        205
+      ],
+      [
+        173,
+        239
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        30,
+        47
+      ],
+      [
+        52,
+        94
+      ],
+      [
+        75,
+        151
+      ],
+      [
+        84,
+        155
+      ],
+      [
+        146,
+        245
+      ],
+      [
+        160,
+        261
+      ],
+      [
+        169,
+        275
+      ],
+      [
+        183,
+        291
+      ],
+      [
+        191,
+        299
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        79,
+        71
+      ],
+      [
+        99,
+        89
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        25,
+        39
+      ],
+      [
+        51,
+        112
+      ],
+      [
+        56,
+        128
+      ],
+      [
+        80,
+        158
+      ],
+      [
+        110,
+        225
+      ],
+      [
+        139,
+        252
+      ],
+      [
+        198,
+        300
+      ],
+      [
+        258,
+        335
+      ],
+      [
+        285,
+        350
+      ],
+      [
+        317,
+        374
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        14,
+        30
+      ],
+      [
+        31,
+        63
+      ],
+      [
+        90,
+        119
+      ],
+      [
+        125,
+        149
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        12,
+        28
+      ],
+      [
+        35,
+        62
+      ],
+      [
+        44,
+        75
+      ],
+      [
+        82,
+        153
+      ],
+      [
+        95,
+        177
+      ],
+      [
+        109,
+        223
+      ],
+      [
+        130,
+        257
+      ],
+      [
+        185,
+        299
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        38
+      ],
+      [
+        43,
+        67
+      ],
+      [
+        67,
+        106
+      ],
+      [
+        83,
+        125
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        152,
+        239
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        149,
+        149
+      ]
+    ]
+  ],
+  "sceneNotes": [
+    "Tidur/yawn kemudian pagi; percepat hold, jaga pose akhir.",
+    "Match move laptop, download dan ekspresi menunggu.",
+    "Reveal pertanyaan lebih awal, jam match ke solusi.",
+    "Jam ke timer, progress film/download, laptop OFF dan hold.",
+    "Shortcut saat instruksi, ketik command sekitar 2,1s, klik saat kalimat terakhir, match angka.",
+    "Match move 3600 tanpa memotong VO yang lebih panjang.",
+    "/s, /t, lalu angka dan satuan; tahan hasil agar terbaca.",
+    "Pertanyaan lalu reassurance, timer tetap membawa continuity.",
+    "Run, ketik /a, gunakan gap ucapan untuk klik, tahan hasil.",
+    "Pertanyaan CTA, kartu komentar dan handoff jam.",
+    "Cover silent; timing lokal tidak diubah."
+  ],
+  "audioSha256": "9e932672b00e3f06e658e47f44f5ccebe1355bbd11cb12540f1c14d7b47ad672",
+  "guideTiming": "Provisional; S04 replacement draft guide remapped; ASR/review still pending.",
+  "audioSelection": "Approved preview B + D S03 + replacement S04; see VO-APPROVED-20261129.json for selected sample mapping. Rows below describe historical raw retime candidate.",
+  "qa": {
+    "pcm": "All 10 decoded PCM clips copied sample-for-sample; zero padding only at scene boundaries; no intra-clip trim or pitch edit",
+    "visualParity": "77 sampled source SVG full/segment frames identical in temporary evaluator, not native Remotion",
+    "static": "addon strict/syntax, native editable 204 targets, layers, SFX 15 cues PASS",
+    "preview": "SVG rasterizer approximation, no native render or listening or ASR"
+  },
+  "historicalReviewTrack": {
+    "file": "public/audio/voiceover/shutdown-vo-retime-review.wav",
+    "sha256": "9e932672b00e3f06e658e47f44f5ccebe1355bbd11cb12540f1c14d7b47ad672",
+    "note": "Earlier raw retime track, historical candidate; not included in cumulative delivery. Retained if already on PC."
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "generator": "auto-vo-asr-v1",
+  "status": "REVIEW_ONLY",
+  "model": "small",
+  "language": "id",
+  "note": "Current active playback sources and optional drop-folder inputs. Audio-local timestamps; see VO-TIMELINE.json for mapped candidate. No ACC or applied caption. Compare source SHA and listen before use.",
+  "entries": [
+    {
+      "file": "public/audio/voiceover/s01-question-clean.wav",
+      "sourceSha256": "01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 2760,
+      "transcript": "Printer kamu belum punya fitur Wi-Fi.",
+      "candidate": "production/vo-asr/01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "71abf0386a300f6ef207766bbc87df71cd50925ebbc985d62a504f2102be13f3",
+      "playbackSha256": "7391d69e9efdf1b29d22583d220935d9cd4f5f71918e5f35061a6659b0a0dab2"
+    },
+    {
+      "file": "public/audio/voiceover/s02-network-clean.wav",
+      "sourceSha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 10104,
+      "transcript": "Kita cukup manfaatin fitur printer sharing yang sudah ada di Windows. Pertama, pastikan kedua komputer ini sudah terhubung ke jaringan yang sama.",
+      "candidate": "production/vo-asr/576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "abc12f97892dc5df8f4ceba522617ae213d3ad9c1699abea40329a238dd74eb0",
+      "playbackSha256": "7aa78e33bf47d072d9b0d1836124561d1da5bce780ac58bfab48592f3dff9fd1",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 22"
+        ]
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
+      "sourceSha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 6120,
+      "transcript": "Selanjutnya di komputer yang terhubung ke printer tekan Windows R lalu masukkan print ini.",
+      "candidate": "production/vo-asr/ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "f0508d64a1d1fb2b2651ea87800677b9f1e4126e452e61d75516bea96c6acfff",
+      "playbackSha256": "834a71f8300730e45c6404adc57f6a1afa3696ab665acd5b8a5b69c072c862cb"
+    },
+    {
+      "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
+      "sourceSha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 8520,
+      "transcript": "Pilih Change Advanced Sharing Settings, kemudian aktifkan Network Discovery, dan File Printer Sharing. Kalau udah, klik Save Changes.",
+      "candidate": "production/vo-asr/d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "793379a9dbd421ac0d1c7246810e05a3f21e3ffb7b2d1435cef31c358d9b1ebe",
+      "playbackSha256": "1cf277759dbd62ce54a44c53b22bbe919b6afe9ffeddca02279584d4f88fc3b8"
+    },
+    {
+      "file": "public/audio/voiceover/s01-response-demo-clean.wav",
+      "sourceSha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 5640,
+      "transcript": "Tenang ternyata ada cara supaya satu printer bisa digunakan oleh beberapa komputer.",
+      "candidate": "production/vo-asr/07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "8712067bed655f1dca224bbf4bc41d4d38f1998a5ebee4be329cbe3e7f6ee453",
+      "playbackSha256": "be0c9f108cd49b7b1cd8c53111b30b200ff8fc6b258813440f1d5944529fe606"
+    },
+    {
+      "file": "public/audio/voiceover/s04-vo-natural.wav",
+      "sourceSha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 11770.667,
+      "transcript": "Setelah itu masuk ke pengaturan Printer, pilih Printer yang mau kita sharing. Lalu buka Printer Properties. Masuk ke tab Sharing. Cantang share this Printer, lalu klik OK.",
+      "candidate": "production/vo-asr/63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "2cf024b848dc74cfa9806324ff7b521e5324357ef3e96afe850a4bed8f032c56",
+      "playbackSha256": "88040f25fb783b6102d31a2ae403893e2e1f70349732141c1fd7692f13b634da",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 27"
+        ]
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s05-vo-natural.wav",
+      "sourceSha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 10992,
+      "transcript": "Sekarang kita pindah ke komputer kedua, tekan Windows R lalu masukkan alamat IP komputer pertama. Kalau printernya sudah muncul, tinggal klik kanan dan pilih konek.",
+      "candidate": "production/vo-asr/adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "4778e52d60b070d1d94f1e30b8d2f53bcb6eb8a4c698420a0e79a119fc1827ab",
+      "playbackSha256": "43239ea558d5ec628d6eb94e6b15c564ebd589aef632692ed4900f1bec95cf51",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 25"
+        ]
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
+      "sourceSha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 4680,
+      "transcript": "Sekarang sudah bisa langsung neprin, asalkan komputer utamang dimatikan.",
+      "candidate": "production/vo-asr/d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "b775ff2fedf38098bf49065ba0da8b96c7b051c486d3e3147b1d62da7ea2393f",
+      "playbackSha256": "c8d2e44da60deda8fc22e4b7cba9e32777c4095aafe1873800e64993a0a6762f"
+    },
+    {
+      "file": "public/audio/voiceover/s07-vo-natural.wav",
+      "sourceSha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 4824,
+      "transcript": "Kalo kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.",
+      "candidate": "production/vo-asr/9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "96cedd486259cc0b1a03eb808683144027f2cc670c25e8864cdc41135078aa09",
+      "playbackSha256": "946e1fb07cddabf4032b9a3de87aa73b5a578ea6d714e71788ff02ab800f2518"
+    }
+  ]
+}

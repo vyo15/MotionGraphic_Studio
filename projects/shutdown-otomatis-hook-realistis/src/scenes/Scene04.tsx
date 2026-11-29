@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill, Interactive, useCurrentFrame} from 'remotion';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
 import {Matched3600} from '../components/Matched3600';
@@ -78,7 +79,7 @@ const RunWindow:React.FC<{f:number;p:Required<VideoProps>}>=({f,p})=>{
 
 export const Scene04:React.FC<VideoProps>=(input)=>{
  const p={...DEFAULT_PROPS,...input};
- const f=useCurrentFrame();
+ const f=sourceFrame(4,useCurrentFrame());
  const tKey=op(f,20,65);
  const keyAlpha=op(f,24,47)*(1-op(f,123,145));
  const keyPressW=op(f,75,81)*(1-op(f,88,96));

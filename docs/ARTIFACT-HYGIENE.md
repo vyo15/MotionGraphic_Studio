@@ -30,3 +30,7 @@ Tujuan: Master ringan dan dapat dipelihara, **tanpa menghapus video, ACC, aset, 
 Pada sebagian ZIP Master terdapat `src/Root.tsx` 9 scene yang sudah mengikuti manifest, tetapi `library/.studio-generated-state.json` masih menyimpan registrasi versi 8 scene. Ini **bukan alasan menghapus Root**. Ketika `npm run sync` melihat konflik itu, `tools/reconcile-generated-state.mjs` akan membangun canonical registry di sandbox sementara dan membandingkannya **byte demi byte** dengan Root aktual. Hanya jika identik, metadata state lama dicadangkan dan direkonsiliasi. Jika tidak cocok, sinkronisasi tetap ditolak agar hasil Save-to-code tidak hilang. Jalankan `node tools/reconcile-generated-state.mjs` untuk audit read-only, dan `node tools/reconcile-generated-state.mjs --repair` hanya jika proof lulus.
 
 Riwayat pembelajaran ada di `CHATGPT-HISTORY.md`; bukti detail disimpan di backup di luar Master.
+
+## Audio storage
+
+Untuk project baru, pisahkan original di `production/vo-original/`, audio playback aktif di `public/audio/voiceover/` dan kandidat sementara di `production/vo-candidates/`; jangan rename/memindahkan project legacy tanpa scope dan cek referensi. Inventory generated bukan konfigurasi kedua. Menu 23 hanya menawarkan kandidat ASR managed yang bukan current atau referensi; setelah konfirmasi, backup checksum ke AudioHistory di luar Master sebelum mengeluarkan file. Kandidat kreatif, unknown, original dan aset/ACC aktif dipertahankan. Untuk project selesai gunakan arsip eksternal pada Maintenance and Recovery, bukan hapus folder.

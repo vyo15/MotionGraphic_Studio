@@ -1,0 +1,51 @@
+{
+  "sourceZip": "CHATGPT-LATEST(20261129-074449).zip",
+  "scope": "S01 VO only; no timing/visual/ACC changes",
+  "audio": {
+    "originalSha256": "89dbd539b73390f251f753ff19b83f73c69b7a2b9cef5c6018325bf6054b076e",
+    "activeSha256": "0339f8c0a3ff3e070f500be3f6dd9e90a8726fb71f62788717b4d59613e9d861",
+    "sampleRate": 48000,
+    "channels": 1,
+    "samples": 224640,
+    "durationSeconds": 4.68,
+    "peakDbFS": -0.334,
+    "rmsDbFS": -13.324,
+    "clippedSamples": 0,
+    "vad": "WebRTC VAD mode 2, 20 ms; no nonspeech interval >=100ms; quiet energy candidates 1.22–1.32 and 2.80–2.90s; not word alignment",
+    "roughF0MedianHz": 115.52,
+    "edl": [
+      {
+        "sourceStartSample": 0,
+        "sourceEndSampleExclusive": 224640,
+        "outputStartSample": 0,
+        "operation": "decode only; no trim/pitch/time edit"
+      }
+    ],
+    "gain": 0.85,
+    "startFrame": 0,
+    "sequenceDurationFrames": 141,
+    "sceneDurationFrames": 240,
+    "asr": "not performed",
+    "listening": "human review pending"
+  },
+  "baseHashes": {
+    "production/vo-original/s01-original.mp3": "NEW",
+    "public/audio/voiceover/s01-vo.wav": "NEW",
+    "src/Video.tsx": "a080e6eeb86a634baaad373b88117ecdf5c720f3dc9d1a983f0dc4c75fe91291",
+    "src/SegmentVideo.tsx": "6eda5a6ba7670ddfa4d8abf72068c3481ac5280f0060be66892cb5fe03c3e7bb",
+    "src/config/props.ts": "3e2ed154242d2ef5b4cbd0711f89ab8373dd070cf919605e5a03eb6666ed0c82",
+    "motiongraphic-video.json": "e67de1758e5e76c424e0085a6bc4dfe35f87eb7e104b759b43d8359b1101b319",
+    "src/config/narration.json": "17fee3b9beea6e2407009c97d2e959a0ee76d791600896bab4f5b7fa1b652b01",
+    "PRODUCTION-STATE.json": "491a3ccf4b2966bdf475b4177f2d17b30437a20bad8aa7b2208024b2f6032f61"
+  },
+  "qa": {
+    "addonStrictSyntax": "PASS 0 FAIL 0 WARN",
+    "nativeEditable": "PASS 204 targets 0 FAIL 0 WARN",
+    "layers": "PASS 0 FAIL 0 WARN",
+    "inventory": "STATIC_RESOLVED: full and S01 same source/frame/gain, zero issues",
+    "render": "not tested; Remotion runtime unavailable",
+    "gui": "not tested",
+    "asr": "pending automatic PC candidate",
+    "listening": "pending human review"
+  }
+}

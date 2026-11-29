@@ -7,7 +7,7 @@ import {ROOT,readCatalog,writeCatalog} from './menu-helper.mjs';
 import {spawnSync} from 'node:child_process';
 try{
  const trash=path.join(ROOT,'library/sampah');
- const dirs=fs.readdirSync(trash,{withFileTypes:true}).filter(x=>x.isDirectory()&&fs.existsSync(path.join(trash,x.name,'restore.json')));
+ const dirs=(fs.existsSync(trash)?fs.readdirSync(trash,{withFileTypes:true}):[]).filter(x=>x.isDirectory()&&fs.existsSync(path.join(trash,x.name,'restore.json')));
  if(!dirs.length){console.log('Belum ada video terhapus yang bisa dipulihkan.');process.exit(0)}
  const entries=dirs.map(x=>({folder:path.join(trash,x.name),name:x.name,m:JSON.parse(fs.readFileSync(path.join(trash,x.name,'restore.json'),'utf8'))}));
  console.log('\nVIDEO DI TEMPAT SAMPAH:');entries.forEach((e,i)=>console.log(`${i+1}. ${e.m.video.title} [${e.m.video.id}]`));
@@ -17,11 +17,12 @@ try{
   const rl=createInterface({input:process.stdin,output:process.stdout});
   try{choice=(await rl.question('Pilih nomor / ID yang dipulihkan: ')).trim()}finally{rl.close()}
  }
- const item=entries.find((e,i)=>String(i+1)===choice||e.m.video.id===choice);
+ const item=entries.find((e,i)=>String(i+1)===choice||e.m.video.id===choice||e.name===choice);
  if(!item)throw Error('Pilihan tidak ditemukan.');
  const m=item.m,v=m.video,catalog=readCatalog(),rootFile=path.join(ROOT,'src/Root.tsx');
  if(m.type==='folder'){
   if(catalog.videos.some(x=>x.id===v.id||x.slug===v.slug))throw Error('Video sudah aktif atau ID/slug bentrok.');
+  if(!/^[a-z][a-z0-9-]{1,48}$/.test(v.slug)||m.projectDir!=='projects/'+v.slug)throw Error('Unsafe restore metadata');
   const target=path.join(ROOT,m.projectDir);
   if(fs.existsSync(target))throw Error('Folder tujuan sudah ada; tidak ditimpa: '+m.projectDir);
   fs.mkdirSync(path.dirname(target),{recursive:true});

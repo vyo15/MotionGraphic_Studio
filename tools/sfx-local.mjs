@@ -7,7 +7,7 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {requireMediaTool} from './media-executables.mjs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {POLICY,loadPreferences,ranked,fit,functions,intensities} from './sfx-audition-policy.mjs';
+import {POLICY,loadPreferences,ranked,fit,functions,intensities,validMotionSound,suggestedMotionGain} from './sfx-audition-policy.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const assert=(condition,message)=>{if(!condition)throw Error(message)};
 const json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
@@ -41,7 +41,11 @@ export function inspectWav(b){
  const bitsPerSample=fmt.readUInt16LE(14),width=bitsPerSample/8;
  const channels=fmt.readUInt16LE(2),rate=fmt.readUInt32LE(4),block=fmt.readUInt16LE(12);assert([1,2].includes(channels)&&rate>=8000&&rate<=96000&&block===channels*width&&fmt.readUInt32LE(8)===rate*block&&data.length%block===0,'Format PCM salah');
  const samples=data.length/block;assert(samples>0&&samples/rate<=15,'Durasi one-shot wajib 0–15 detik');
- let peak=0,peakSample=0;for(let p=0;p<data.length;p+=width){const v=Math.abs(data.readIntLE(p,width));if(v>peak){peak=v;peakSample=Math.floor(p/block);}}assert(peak>0&&peak<2**(bitsPerSample-1)-1,'Audio kosong atau peak full-scale');return {sampleRate:rate,samples,duration:samples/rate,channels,bitsPerSample,peak,peakSample};
+ let peak=0,peakSample=0,energy=0,count=0,maxMean=0;
+ const windowSamples=Math.max(1,Math.round(rate*0.02))*channels,fullScale=2**(bitsPerSample-1);
+ for(let p=0;p<data.length;p+=width){const v=Math.abs(data.readIntLE(p,width));if(v>peak){peak=v;peakSample=Math.floor(p/block);}energy+=(v/fullScale)**2;count++;if(count===windowSamples){maxMean=Math.max(maxMean,energy/count);energy=0;count=0;}}
+ if(count)maxMean=Math.max(maxMean,energy/count);
+ assert(peak>0&&peak<fullScale-1,'Audio kosong atau peak full-scale');return {sampleRate:rate,samples,duration:samples/rate,channels,bitsPerSample,peak,peakSample,shortRmsDb:10*Math.log10(maxMean)};
 }
 function validateSource(s){
  assert(s&&['own','openverse','real-recording','earshot','licensed-other'].includes(s.kind)&&text(s.title)&&text(s.creator)&&text(s.license)&&text(s.sourceUrl),'Metadata sumber tidak lengkap');
@@ -94,23 +98,25 @@ export function prepare(manifest,requests,output,assets){
  assert(requests.schemaVersion===1&&Array.isArray(requests.cues)&&requests.cues.length>0,'Request cues kosong');
  const segments=manifest.segments?.length?manifest.segments:[{startFrame:0,durationInFrames:manifest.durationInFrames}];
  assert(segments.every(s=>Number.isInteger(s.startFrame)&&Number.isInteger(s.durationInFrames)&&s.startFrame>=0&&s.durationInFrames>0&&s.startFrame+s.durationInFrames<=manifest.durationInFrames),'Segment manifest salah');
- const used=new Map(),ids=new Set(),coverage=new Set(),log=[];
+ const used=new Map(),ids=new Set(),coverage=new Set(),log=[],sceneUsage=new Map();
  const cues=requests.cues.map(r=>{
   assert(safeId(r.id)&&!ids.has(r.id)&&text(r.action),'ID/action request salah');ids.add(r.id);
   assert(Number.isInteger(r.impactFrame),'impactFrame harus integer');const i=segments.findIndex(s=>r.impactFrame>=s.startFrame&&r.impactFrame<s.startFrame+s.durationInFrames),seg=segments[i];
   assert(seg&&r.scene==='S'+String(i+1).padStart(2,'0'),'Scene tidak sesuai impactFrame: '+r.id);coverage.add(i);
-  const base={id:r.id,scene:r.scene,action:r.action,impactFrame:r.impactFrame};
-  if(r.status==='omit'){assert(text(r.reason),'omit perlu alasan');return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:r.reason,...(r.auditionIntent?{auditionIntent:r.auditionIntent}:{})};}
+  if(r.motionSound!==undefined)assert(validMotionSound(r.motionSound),'motionSound invalid: '+r.id);
+  const base={id:r.id,scene:r.scene,action:r.action,impactFrame:r.impactFrame,...(r.motionSound?{motionSound:r.motionSound}:{})};
+  const usage=sceneUsage.get(i)??new Map();sceneUsage.set(i,usage);
+  if(r.status==='omit'){assert(text(r.reason),'omit perlu alasan');assert(!r.motionSound?.required,'Required motion sound cannot be omitted: '+r.id);return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:r.reason,...(r.assetGap===true?{assetGap:true}:{}),...(r.auditionIntent?{auditionIntent:r.auditionIntent}:{})};}
   assert(r.status==='ready','Request hanya ready/omit');
   const fits=assets.filter(a=>fit(a,r.impactFrame,manifest.fps,seg));
   const modern=manifest.designContract==='compact-balanced-v1'||r.policy===POLICY;
-  const req=modern?{...r,policy:POLICY,fps:manifest.fps,tags:r.tags??functions[r.role]}:r;
+  const req=modern?{...r,policy:POLICY,fps:manifest.fps,tags:r.tags??functions[r.role],usage}:r;
   const intent=modern?{role:req.role,character:req.character,tags:req.tags,...(req.intensity?{intensity:req.intensity}:{}),...(req.maxDurationFrames?{maxDurationFrames:req.maxDurationFrames}:{}),...(req.targetDurationFrames?{targetDurationFrames:req.targetDurationFrames}:{})}:undefined;
-  let a;try{a=selectAsset(fits,req);}catch(e){if(modern&&r.assetId===undefined&&e.code==='NO_AUDITION_MATCH')return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:e.message,auditionIntent:intent};throw e;}
+  let a;try{a=selectAsset(fits,req);}catch(e){if(modern&&r.assetId===undefined&&e.code==='NO_AUDITION_MATCH'){if(r.motionSound?.required)throw Error('Required motion sound '+r.id+': '+e.message+'; cari CC0 atau review keputusan silence eksplisit');return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:e.message,auditionIntent:intent,...(r.motionSound?{assetGap:true}:{})};}throw e;}
   const startFrame=r.impactFrame-Math.round(a.impactSample/a.sampleRate*manifest.fps),endFrame=startFrame+Math.max(1,Math.ceil(a.duration*manifest.fps))-1;
   assert(startFrame>=seg.startFrame&&endFrame<seg.startFrame+seg.durationInFrames&&startFrame<=r.impactFrame&&r.impactFrame<=endFrame,'Cue keluar segment: '+r.id+'; pilih aset pendek atau revisi timing tanpa memotong tail');
-  const gainDb=r.gainDb??a.gainDb;assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
-  const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',startFrame,impactFrame:r.impactFrame,endFrame});
+  const gainDb=r.gainDb??(r.motionSound?suggestedMotionGain(a,r.motionSound,r.intensity):a.gainDb);usage.set(a.id,(usage.get(a.id)??0)+1);assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
+  const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',...(r.motionSound?{motionSound:r.motionSound,gainDb,gainBasis:r.gainDb!==undefined?'explicit':'provisional-scale-and-short-rms',shortRmsDb:a.shortRmsDb}:{}),startFrame,impactFrame:r.impactFrame,endFrame});
   return {...base,startFrame,endFrame,status:'ready',file,source:a.source,gainDb,...(modern?{auditionIntent:intent,assetId:a.id,assetSha256:a.sha256}:{}),...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
  });
  assert(coverage.size===segments.length,'Setiap segment wajib punya cue/omit');

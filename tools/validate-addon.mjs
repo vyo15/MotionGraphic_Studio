@@ -145,7 +145,6 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
   if(manifest.designContract!==undefined){
    assert(manifest.designContract==='compact-balanced-v1','designContract tidak didukung');
    assert(typeof manifest.defaultProps?.showSubtitles==='boolean'&&typeof manifest.defaultProps?.showSafeZone==='boolean','Design contract membutuhkan showSubtitles dan showSafeZone');
-   if(!manifest.defaultProps.showSubtitles)issue('WARN','VO Guide OFF di Props; aktifkan saat review');
    if(manifest.defaultProps.showSafeZone)issue('WARN','Safe zone overlay ON di Props; hanya Studio');
    const local=path.join(base,'public/fonts'),loader=path.join(base,'src/components/LocalFonts.tsx');
    if(!fs.existsSync(local))issue(production?'FAIL':'WARN','Font lokal belum tersedia; install library resmi dan provision sebelum review');

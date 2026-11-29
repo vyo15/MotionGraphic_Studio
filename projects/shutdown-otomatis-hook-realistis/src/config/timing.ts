@@ -1,4 +1,4 @@
-/** Shutdown master v56: all active scenes share 30 FPS and SVG/React editability. */
+/** Legacy source clock offsets for continuity. Actual composition durations live in manifest and VO retime map. */
 export const FPS=30;
 export const SCENE01_FRAMES=240;
 export const SCENE02_FRAMES=165;
@@ -11,4 +11,4 @@ export const SCENE08_SEPARATOR_FRAMES=150;
 export const SCENE09_CANCELLATION_FRAMES=300;
 export const SCENE07_FRAMES=240; // S10 CTA
 export const SCENE08_FRAMES=150; // S11 Cover
-export const VIDEO_FRAMES=2385; // 79.5 seconds
+export const VIDEO_FRAMES=1820; // retime review; scene constants above are source-frame offsets, not composition durations

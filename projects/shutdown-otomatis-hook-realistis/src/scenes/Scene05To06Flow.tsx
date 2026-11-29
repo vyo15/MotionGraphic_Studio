@@ -1,4 +1,5 @@
 import React from 'react';
+import {sourceFrame} from '../config/vo-retime';
 import {AbsoluteFill, Interactive, useCurrentFrame} from 'remotion';
 import {DEFAULT_PROPS, type VideoProps} from '../config/props';
 import {Matched3600} from '../components/Matched3600';
@@ -45,7 +46,8 @@ type FlowProps=VideoProps&{frameOffset?:number};
 export const Scene05To06Flow:React.FC<FlowProps>=({frameOffset=0,...input})=>{
  const p={...DEFAULT_PROPS,...input};
  const localFrame=useCurrentFrame();
- const visualFrame=localFrame+frameOffset;
+ const scene=frameOffset===0?5:frameOffset===90?6:frameOffset===465?7:8;
+ const visualFrame=sourceFrame(scene,localFrame)+frameOffset;
  // Native pacing control; 1.0 reproduces ACC v55 exactly.
  const clock=visualFrame<=615?visualFrame:615+(visualFrame-615)*Math.max(.5,Math.min(1.5,p.scene09CancelPlaybackSpeed));
  const f=mapCancellationFrame(clock);

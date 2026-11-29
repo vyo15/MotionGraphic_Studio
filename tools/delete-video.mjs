@@ -9,7 +9,7 @@ let folder;
 try{
  const catalog=readCatalog();const v=await selectVideo(catalog.videos,process.argv.slice(2));
  if(v.projectDir){
-  if(!await confirm(`\nKetik HAPUS untuk mengarsipkan ${v.id}: `)){console.log('Dibatalkan.');process.exit(0)}
+  if(!process.argv.includes('--confirmed')&&!await confirm(`\nKetik HAPUS untuk mengarsipkan ${v.id}: `)){console.log('Dibatalkan.');process.exit(0)}
   const source=path.join(ROOT,v.projectDir);
   if(!fs.existsSync(source))throw Error('Folder project tidak ditemukan: '+v.projectDir);
   folder=uniqueDir(path.join(ROOT,'library/sampah'),`${new Date().toISOString().slice(0,10)}-${v.id}`);
@@ -32,7 +32,7 @@ try{
  if(!varName)throw Error('Nama component tidak dapat dibaca dengan aman.');
  const importMatch=[...raw.matchAll(/^import\s+\{[^\n]+\}\s+from\s+['"][^'"\n]+['"];?\r?\n/gm)].find(x=>new RegExp('\\b'+varName+'\\b').test(x[0]));
  if(!importMatch)throw Error('Import komponen tidak ditemukan, pembatalan agar source aman.');
- if(!await confirm(`\nKetik HAPUS untuk memindahkan ${v.id} ke library/sampah: `)){console.log('Dibatalkan.');process.exit(0)}
+ if(!process.argv.includes('--confirmed')&&!await confirm(`\nKetik HAPUS untuk memindahkan ${v.id} ke library/sampah: `)){console.log('Dibatalkan.');process.exit(0)}
  const source=path.join(ROOT,'src/videos',v.slug);const assets=path.join(ROOT,'public/videos',v.slug);
  folder=uniqueDir(path.join(ROOT,'library/sampah'),`${new Date().toISOString().slice(0,10)}-${v.id}`);
  fs.mkdirSync(folder,{recursive:true});

@@ -1,27 +1,42 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "Draft: audition-v1, omit until a matching external CC0 asset is available; listening QA pending.",
+  "notes": "Local-first preparation; visual alignment and listening pending.",
   "cues": [
     {
       "id": "omit-s01",
       "scene": "S01",
-      "action": "Hook tipografi tidak perlu bunyi",
-      "startFrame": 0,
+      "action": "Hook tipografi statis",
       "impactFrame": 0,
+      "motionSound": {
+        "target": "S01 — Judul",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Hold membaca, tanpa SFX"
+      },
+      "startFrame": 0,
       "endFrame": 0,
       "status": "omit",
-      "reason": "Hook tipografi tidak perlu bunyi"
+      "reason": "Teks statis pada source; tidak ada animasi masuk."
     },
     {
       "id": "shortcut-press",
       "scene": "S02",
       "action": "Win + R ditekan",
-      "startFrame": 130,
       "impactFrame": 130,
+      "motionSound": {
+        "target": "S02 — Tombol Win + Tombol R",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Gap rekaman key tap fisik; jangan substitusi"
+      },
+      "startFrame": 130,
       "endFrame": 130,
       "status": "omit",
-      "reason": "Shortcut membutuhkan rekaman key tap asli; koleksi typing panjang bukan pengganti.",
+      "reason": "Rekaman key tap asli belum tersedia; bukan typing panjang atau mouse.",
+      "assetGap": true,
       "auditionIntent": {
         "role": "key-tap",
         "character": "recorded",
@@ -33,24 +48,185 @@
       }
     },
     {
-      "id": "omit-s03",
-      "scene": "S03",
-      "action": "CTA VO tanpa aksi klik",
-      "startFrame": 360,
-      "impactFrame": 360,
-      "endFrame": 360,
-      "status": "omit",
-      "reason": "CTA VO tanpa aksi klik"
+      "id": "run-reveal",
+      "scene": "S02",
+      "action": "Jendela Run dan isi fade-in bersama",
+      "impactFrame": 146,
+      "motionSound": {
+        "target": "S02 — Run window + isi Run (grup)",
+        "event": "reveal",
+        "scale": "large",
+        "required": true,
+        "reason": "Panel lebar, texture movement halus sepanjang reveal"
+      },
+      "startFrame": 145,
+      "endFrame": 152,
+      "status": "ready",
+      "file": "audio/sfx/whoosh-metal-tea-strainer-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Woosh Metal Tea Strainer 1",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/742832/",
+        "originalFilename": "742832__sadiquecat__woosh-metal-tea-strainer-1.wav",
+        "originalSha256": "6af3561faa6bc672d2d444d86614fda1a6e1f53e1127b3598c89df65466f9c55",
+        "originalFile": "originals/742832__sadiquecat__woosh-metal-tea-strainer-1.wav"
+      },
+      "gainDb": -15,
+      "auditionIntent": {
+        "role": "whoosh",
+        "character": "recorded",
+        "tags": [
+          "motion",
+          "whoosh"
+        ],
+        "intensity": "normal"
+      },
+      "assetId": "whoosh-metal-tea-strainer-01",
+      "assetSha256": "a65a35b67e8f8d3d2a26ed5a5e0d4a4715dae5dabdaa2ebca4695c01442913c9"
     },
     {
-      "id": "omit-s04",
-      "scene": "S04",
-      "action": "Cover silent, sambungan visual saja",
-      "startFrame": 450,
-      "impactFrame": 450,
-      "endFrame": 450,
+      "id": "omit-s03",
+      "scene": "S03",
+      "action": "CTA tipografi statis",
+      "impactFrame": 360,
+      "motionSound": {
+        "target": "S03 — Judul",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Hold CTA"
+      },
+      "startFrame": 360,
+      "endFrame": 360,
       "status": "omit",
-      "reason": "Cover silent, sambungan visual saja"
+      "reason": "Tidak ada gerakan objek pada source."
+    },
+    {
+      "id": "cover-keypress",
+      "scene": "S04",
+      "action": "Mini shortcut berubah warna",
+      "impactFrame": 462,
+      "motionSound": {
+        "target": "S04 — Mini shortcut",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Gap rekaman key tap"
+      },
+      "startFrame": 462,
+      "endFrame": 462,
+      "status": "omit",
+      "reason": "Key tap fisik sesuai aksi belum tersedia.",
+      "assetGap": true,
+      "auditionIntent": {
+        "role": "key-tap",
+        "character": "recorded",
+        "tags": [
+          "keyboard",
+          "key-tap"
+        ],
+        "maxDurationFrames": 8
+      }
+    },
+    {
+      "id": "cover-run-reveal",
+      "scene": "S04",
+      "action": "Mini Run muncul",
+      "impactFrame": 472,
+      "motionSound": {
+        "target": "S04 — Mini Run",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Reveal panel mini, pendek dan lebih ringan"
+      },
+      "startFrame": 472,
+      "endFrame": 477,
+      "status": "ready",
+      "file": "audio/sfx/pop-cartoon-clean-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Cartoon Pop (Clean)",
+        "creator": "unfa",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/unfa/sounds/245645/",
+        "originalFilename": "245645__unfa__cartoon-pop-clean.flac",
+        "originalSha256": "72cbd6cbe710a2746e88fb6c53bd5a36b17226f5ebb9288a1645cfb023f25624",
+        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac"
+      },
+      "gainDb": -17.6,
+      "auditionIntent": {
+        "role": "reveal",
+        "character": "recorded",
+        "tags": [
+          "motion",
+          "reveal"
+        ],
+        "intensity": "subtle"
+      },
+      "assetId": "pop-cartoon-clean-01",
+      "assetSha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb"
+    },
+    {
+      "id": "cover-hero-reveal",
+      "scene": "S04",
+      "action": "Judul hero dan Windows mark muncul",
+      "impactFrame": 492,
+      "motionSound": {
+        "target": "S04 — Judul + Hero + Windows (grup)",
+        "event": "reveal",
+        "scale": "medium",
+        "required": true,
+        "reason": "Aksen title reveal yang berbeda; kandidat dari keluarga D, belum listening"
+      },
+      "startFrame": 492,
+      "endFrame": 495,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-21.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-21.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-21.wav",
+        "originalSha256": "c370437cb08ef19de05ea89a0c59d336bc85c26f3e46459139e9848ef295822f",
+        "originalFile": "originals/DM-CGS-21.wav"
+      },
+      "gainDb": -17.1,
+      "auditionIntent": {
+        "role": "pop",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "pop"
+        ],
+        "intensity": "normal"
+      },
+      "assetId": "dustyroom-cgs-21",
+      "assetSha256": "84860b9aee86dba58da82e27308005ba0f56481762dfda78415c9bbd058a0d63"
+    },
+    {
+      "id": "cover-hold",
+      "scene": "S04",
+      "action": "Hero hold",
+      "impactFrame": 508,
+      "motionSound": {
+        "target": "S04 — Hero",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Hold hasil"
+      },
+      "startFrame": 508,
+      "endFrame": 508,
+      "status": "omit",
+      "reason": "Tidak menambahkan efek pada hold thumbnail; tail cue sebelumnya selesai."
     }
   ]
 }

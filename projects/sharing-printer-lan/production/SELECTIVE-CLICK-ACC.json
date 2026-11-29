@@ -1,0 +1,143 @@
+{
+  "status": "ACC_PREVIEW_NATIVE_QA_PENDING",
+  "preview": "Sharing-Printer-Natural-S06-Selective-Click-Preview.mp4",
+  "targets": [
+    {
+      "name": "S03 — Highlight Change advanced sharing settings",
+      "source": "src/scenes/Scene03.tsx",
+      "sourceFrameStart": 392,
+      "sourceFrameEndExclusive": 464,
+      "globalStart": 1030,
+      "globalEndExclusive": 1102,
+      "targetWorldRect": {
+        "x": 62,
+        "y": 591,
+        "w": 224,
+        "h": 63
+      }
+    },
+    {
+      "name": "S03 — Highlight Network Discovery",
+      "source": "src/scenes/Scene03.tsx",
+      "sourceFrameStart": 511,
+      "sourceFrameEndExclusive": 536,
+      "globalStart": 1149,
+      "globalEndExclusive": 1174,
+      "targetWorldRect": {
+        "x": 132,
+        "y": 717,
+        "w": 275,
+        "h": 40
+      }
+    },
+    {
+      "name": "S03 — Highlight File and Printer Sharing",
+      "source": "src/scenes/Scene03.tsx",
+      "sourceFrameStart": 553,
+      "sourceFrameEndExclusive": 592,
+      "globalStart": 1191,
+      "globalEndExclusive": 1230,
+      "targetWorldRect": {
+        "x": 132,
+        "y": 920,
+        "w": 307,
+        "h": 44
+      }
+    },
+    {
+      "name": "S03 — Highlight Save changes",
+      "source": "src/scenes/Scene03.tsx",
+      "sourceFrameStart": 604,
+      "sourceFrameEndExclusive": 646,
+      "globalStart": 1242,
+      "globalEndExclusive": 1284,
+      "targetWorldRect": {
+        "x": 693,
+        "y": 1092,
+        "w": 204,
+        "h": 61
+      }
+    },
+    {
+      "name": "S04 — Click highlight View devices and printers",
+      "source": "src/scenes/Scene04.tsx",
+      "sourceFrameStart": 77,
+      "sourceFrameEndExclusive": 120,
+      "globalStart": 1388,
+      "globalEndExclusive": 1416,
+      "targetWorldRect": {
+        "x": 132,
+        "y": 862,
+        "w": 205,
+        "h": 32
+      }
+    },
+    {
+      "name": "S04 — Click highlight Printer properties",
+      "source": "src/scenes/Scene04.tsx",
+      "sourceFrameStart": 193,
+      "sourceFrameEndExclusive": 240,
+      "globalStart": 1473,
+      "globalEndExclusive": 1511,
+      "targetWorldRect": {
+        "x": 166,
+        "y": 913,
+        "w": 241,
+        "h": 27
+      }
+    },
+    {
+      "name": "S04 — Click highlight Sharing tab",
+      "source": "src/scenes/Scene04.tsx",
+      "sourceFrameStart": 260,
+      "sourceFrameEndExclusive": 300,
+      "globalStart": 1528,
+      "globalEndExclusive": 1560,
+      "targetWorldRect": {
+        "x": 354,
+        "y": 456,
+        "w": 112,
+        "h": 31
+      }
+    },
+    {
+      "name": "S04 — Click highlight Share this printer",
+      "source": "src/scenes/Scene04.tsx",
+      "sourceFrameStart": 321,
+      "sourceFrameEndExclusive": 393,
+      "globalStart": 1580,
+      "globalEndExclusive": 1628,
+      "targetWorldRect": {
+        "x": 256,
+        "y": 674,
+        "w": 210,
+        "h": 36
+      }
+    },
+    {
+      "name": "S05 — Click highlight Connect",
+      "source": "src/scenes/Scene05.tsx",
+      "sourceFrameStart": 295,
+      "sourceFrameEndExclusive": 324,
+      "globalStart": 2010,
+      "globalEndExclusive": 2039,
+      "targetWorldRect": {
+        "x": 443,
+        "y": 624,
+        "w": 240,
+        "h": 29
+      }
+    }
+  ],
+  "s06Audio": {
+    "active": "public/audio/voiceover/s06-vo-original-clean.wav",
+    "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
+    "superseded": "public/audio/voiceover/s06-vo-natural.wav",
+    "supersededSha256": "970767bcb8be96cbb1d7ec1d10956301391e94db70837585caa37b053c1e0bfd",
+    "samples": 224640,
+    "sampleRate": 48000,
+    "playbackStartFrame": 2185,
+    "playbackEndFrameExclusive": 2326
+  },
+  "nativeDifference": "S03 red replaces coral instead of overlapping both; S06 static native caption rather than burned preview crop; render parity pending. All red boxes are named native SVG G with literal rect stroke, no raster overlay. No motion/SFX timing changes."
+}

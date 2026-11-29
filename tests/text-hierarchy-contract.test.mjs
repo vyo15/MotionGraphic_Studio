@@ -12,16 +12,16 @@ test('Text hierarchy is owned by design system and reachable from entrypoints',(
  for(const p of ['AGENTS.md','PRODUCTION-RULES.md']) assert.match(read(p),/MOTIONGRAPHIC-DESIGN-SYSTEM\.md/,p);
  assert.match(read('CHATGPT-READ-FIRST.md'),/MOTIONGRAPHIC-DESIGN-SYSTEM\.md/);
  for(const p of ['docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/QA-VISUAL-MOTION-CHECKLIST.md']) assert.match(read(p),/TEXT HIERARCHY & SUBTITLE LOCK v2\.0/,p);
- assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/Subtitle draft default aktif/);
+ assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/subtitle draft OFF/);
  assert.doesNotMatch(read('docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/Subtitle opsional/);
  const storyboard=read('docs/STORYBOARD-TEMPLATE-UNIVERSAL.md');
  assert.match(storyboard,/Cue subtitle \(bawah\)/);
  assert.match(storyboard,/Supporting text \(atas\/dekat objek\)/);
 });
 
-test('Starter draft subtitles are default-on, CapCut overrides only temporary Props',()=>{
- const manifest=JSON.parse(starter('motiongraphic-video.json'));assert.equal(manifest.defaultProps.showSubtitles,true);
- assert.match(starter('src/Video.tsx'),/<Scene01 showSubtitles=\{p.showFinalCaptions\?false:p.showSubtitles\}/);const {props}=capcutOverrides(manifest.defaultProps);assert.equal(props.showSubtitles,false);assert.equal(manifest.defaultProps.showSubtitles,true);
+test('Starter preview is clean by default, CapCut overrides only temporary Props',()=>{
+ const manifest=JSON.parse(starter('motiongraphic-video.json'));assert.equal(manifest.defaultProps.showSubtitles,false);
+ assert.match(starter('src/Video.tsx'),/<Scene01 showSubtitles=\{p.showFinalCaptions\?false:p.showSubtitles\}/);const {props}=capcutOverrides(manifest.defaultProps);assert.equal(props.showSubtitles,false);assert.equal(manifest.defaultProps.showSubtitles,false);
 });
 test('Starter narration fully covers timeline; each spoken beat matches literal typography or caption; cover silent',()=>{
  const manifest=JSON.parse(starter('motiongraphic-video.json')), {beats}=JSON.parse(starter('src/config/narration.json'));let cursor=0;

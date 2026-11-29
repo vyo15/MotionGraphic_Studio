@@ -44,7 +44,7 @@ Tekan Windows plus R, lalu masukkan alamat IP komputer pertama.
 
 Kalau printernya udah muncul, tinggal klik kanan dan pilih Connect.
 
-## S06 — Hasil (Draft)
+## S06 — Hasil (Draft historis — rekaman baru menunggu transkripsi)
 
 Nah, sekarang kita udah bisa nge-print dari kedua komputer tanpa perlu Wi-Fi.
 
@@ -57,3 +57,4 @@ Kalau kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.
 ## S08 — Cover Reels (Silent)
 
 Tanpa VO.
+**Aktif — S06–S07 V4 preview ACC (2026-11-29):** S06 2113–2433f (320f), S07 2433–2651f (218f), S08 2651–2831f, total 2831f (94,37s). Seluruh VO telah terpasang. S06 teks draft historis belum terverifikasi terhadap rekaman baru; guide playback OFF sampai ASR. S07 guide frasa provisional. Audio C exact preview, EDL dan original disimpan. Native motion audit, ASR, Sound/Final ACC pending.
