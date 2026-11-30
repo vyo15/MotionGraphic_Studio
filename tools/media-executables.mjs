@@ -26,6 +26,8 @@ export function discoverMediaTool(name,{env=process.env,platform=process.platfor
   if(win){
    // WinGet portable packages (current user and machine scope). No username or build version hardcoded.
    const local=stripQuotes(envValue(env,'LOCALAPPDATA')),programFiles=stripQuotes(envValue(env,'ProgramFiles'));
+   // Exact, operator-provisioned portable location outside the repo; no download or PATH edits.
+   if(local&&path.isAbsolute(local))add(path.join(local,'MotionGraphicStudio','ffmpeg','bin',exe),'approved portable directory');
    const bases=[local&&path.join(local,'Microsoft','WinGet'),programFiles&&path.join(programFiles,'WinGet')].filter(b=>b&&path.isAbsolute(b));
    for(const base of bases){
     const packages=path.join(base,'Packages');
@@ -49,6 +51,6 @@ export function discoverMediaTool(name,{env=process.env,platform=process.platfor
  }
  return {ok:false,name,attempts};
 }
-export function mediaToolError(tool){return `${tool.name} unavailable; ${tool.attempts.map(a=>`${a.via}: ${a.cmd} (${a.error})`).join('; ')||'no executable found in absolute PATH or supported WinGet locations'}. Install FFmpeg or set MG_${tool.name.toUpperCase()} to an absolute executable path.`;}
+export function mediaToolError(tool){return `${tool.name} unavailable; ${tool.attempts.map(a=>`${a.via}: ${a.cmd} (${a.error})`).join('; ')||'no executable found in absolute PATH, approved portable directory or supported WinGet locations'}. Install FFmpeg or set MG_${tool.name.toUpperCase()} to an absolute executable path.`;}
 export function requireMediaTool(name,options){const tool=discoverMediaTool(name,options);if(!tool.ok)throw Error(mediaToolError(tool));return tool;}
 export function mediaToolDetails(tool){return tool.ok?{path:tool.cmd,via:tool.via}:{error:mediaToolError(tool)};}

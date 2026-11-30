@@ -84,29 +84,36 @@ finally {
     audio?.();
     unlock();
 } }
-export function archiveProject({ root, store, slug, confirmed = false, syncFn = sync }) {
+export function archiveProject({ root, store, slug, confirmed = false, disposition = "final-acc", syncFn = sync }) {
     need(confirmed, 'Explicit archive confirmation required');
+    need(['final-acc','operator-finished','operator-published'].includes(disposition), 'Invalid archive disposition');
+    const manual = disposition !== 'final-acc';
     need(/^[a-z][a-z0-9-]{1,48}$/.test(slug), 'Invalid slug');
     return operation(root, () => {
         store = external(root, store);
         const source = path.join(root, 'projects', slug);
         need(inside(root, fs.realpathSync(source)) && !fs.lstatSync(source).isSymbolicLink(), 'Unsafe project path');
         let m = manifest(source);
-        need(m.slug === slug && finalClaim(source), 'Project has no FINAL ACC claim; archive not performed');
+        need(m.slug === slug, 'Project slug mismatch');
+        if (!manual) need(finalClaim(source), 'Project has no FINAL ACC claim; archive not performed');
         syncFn(root);
         m = manifest(source);
         checkRegistered(root, slug, m.id, true);
         const state = read(path.join(source, 'PRODUCTION-STATE.json'));
         const completion = completionStatus(root, store, slug);
-        need(finalClaim(source), 'FINAL ACC changed during sync');
-        need(state.finalCompletion ? completion.status === 'COMPLETED' : completion.status === 'FINAL ACC LEGACY', 'Archive blocked: ' + completion.status + ' ' + (completion.reason ?? 'review current HQ first'));
+        if (!manual) {
+            need(finalClaim(source), 'FINAL ACC changed during sync');
+            need(state.finalCompletion ? completion.status === 'COMPLETED' : completion.status === 'FINAL ACC LEGACY', 'Archive blocked: ' + completion.status + ' ' + (completion.reason ?? 'review current HQ first'));
+        }
+        // Storage-only confirmation never changes production state or claims QA/FINAL ACC.
+        const storageDecision = { disposition, confirmedAt: new Date().toISOString(), productionStatus: completion.status, publication: disposition === 'operator-published' ? 'OPERATOR_DECLARED' : 'NOT_ASSERTED' };
 
         const proof = regularTree(source), engineId = storeCore(root, store), base = path.join(store, 'ArchivedProjects');
         fs.mkdirSync(base, { recursive: true });
         const name = slug + '-' + timestamp() + '-' + randomUUID().slice(0, 8), target = path.join(base, name), stage = fs.mkdtempSync(path.join(base, '.stage-'));
         try {
             copyTree(source, path.join(stage, 'project'), proof);
-            json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof });
+            json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof, storageDecision });
             fs.renameSync(stage, target);
             verifyArchive(target);
         }
@@ -122,7 +129,7 @@ export function archiveProject({ root, store, slug, confirmed = false, syncFn = 
         let committed = false;
         try {
             need(same(regularTree(source), proof), 'Source changed after backup');
-            if (state.finalCompletion) need(completionStatus(root, store, slug).status === 'COMPLETED', 'Completion became stale after backup');
+            if (!manual && state.finalCompletion) need(completionStatus(root, store, slug).status === 'COMPLETED', 'Completion became stale after backup');
             json(path.join(pending, 'restore.json'), { type: 'folder', video: { id: m.id, slug, title: m.title }, projectDir: 'projects/' + slug });
             fs.renameSync(source, moved);
             syncFn(root);
@@ -206,6 +213,21 @@ export function storageOverview(root) { const dirs = ['projects', 'library/sfx',
     return 0; if (s.isFile())
     return s.size; if (!s.isDirectory())
     return 0; return fs.readdirSync(d).reduce((n, x) => n + sum(path.join(d, x)), 0); }; return { groups: dirs.map(file => ({ file, bytes: sum(path.join(root, file)) })), projects: fs.readdirSync(path.join(root, 'projects'), { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('.')).map(e => ({ slug: e.name, bytes: sum(path.join(root, 'projects', e.name)), finalClaim: finalClaim(path.join(root, 'projects', e.name)) })) }; }
+/** Exact-byte duplicate audit only. No deletion, relinking, or quality conversion. */
+export function duplicateAssetOverview(root) {
+    const groups = new Map();
+    for (const rel of ['projects','library/sfx','library/fonts']) {
+        const dir = path.join(root, rel);
+        if (!fs.existsSync(dir)) continue;
+        for (const [file, info] of Object.entries(regularTree(dir).files)) {
+            if (!/\.(wav|flac|mp3|m4a|ogg|aac|png|jpg|jpeg|webp|mp4|ttf|otf|woff2?)$/i.test(file) || !info.bytes) continue;
+            const key = info.sha256, group = groups.get(key) ?? { sha256:key, bytes:info.bytes, paths:[] };
+            group.paths.push(rel+'/'+file); groups.set(key, group);
+        }
+    }
+    const duplicates = [...groups.values()].filter(g=>g.paths.length>1).map(g=>({...g,duplicateBytes:g.bytes*(g.paths.length-1)})).sort((a,b)=>b.duplicateBytes-a.duplicateBytes);
+    return {groups:duplicates, potentialBytes:duplicates.reduce((n,g)=>n+g.duplicateBytes,0), policy:'READ_ONLY; dependency and ACC protection; no files removed'};
+}
 /** Conservative inventory: no cleanup of originals, unknown files, playback, locks or existing project history. */
 export function cleanupPlan(dir) { const inventory = inspectAudio(dir), idxFile = path.join(dir, 'production/vo-asr/INDEX.json'); if (inventory.issues.length || !fs.existsSync(idxFile))
     return []; const idx = read(idxFile); need(idx.generator === 'auto-vo-asr-v1' && Array.isArray(idx.entries), 'Unowned INDEX'); const current = new Set(idx.entries.map(r => r.candidate).filter(Boolean)); const base = path.join(dir, 'production/vo-asr'); const candidates = []; const tree = regularTree(dir); const text = Object.keys(tree.files).filter(f => /\.(tsx?|jsx?|mjs|json|md|txt)$/i.test(f) && !f.startsWith('production/vo-asr/') && !['production/AUDIO-INVENTORY.json', 'production/VO-TIMELINE.json'].includes(f)).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n'); for (const e of fs.readdirSync(base, { withFileTypes: true })) {
@@ -245,8 +267,9 @@ export function archiveAudioCandidates({ root, store, slug, confirmed = false })
     need(cleanupPlan(dir).some(x => x.relative === c.relative && same(x.proof, c.proof)), 'Candidate no longer eligible');
     fs.rmSync(source, { recursive: true, force: true });
 } return plan; }); }
-function main() { const [cmd, value, flag] = process.argv.slice(2); const store = ensureExportDirs().root; if (cmd === 'overview')
+function main() { const [cmd, value, flag, disposition, ...extra] = process.argv.slice(2); need(!extra.length && (disposition === undefined || cmd === 'archive'), 'Unexpected storage arguments'); const store = ensureExportDirs().root; if (cmd === 'overview')
     console.log(JSON.stringify(storageOverview(ROOT), null, 2));
+else if (cmd === 'duplicates') console.log(JSON.stringify(duplicateAssetOverview(ROOT), null, 2));
 else if (cmd === 'inventory') {
     need(/^[a-z][a-z0-9-]{1,48}$/.test(value), 'Invalid slug');
     console.log(JSON.stringify(inspectAudio(path.join(ROOT, 'projects', value), { probe: true }), null, 2));
@@ -256,7 +279,7 @@ else if (cmd === 'cleanup') {
     console.log(JSON.stringify(flag === '--confirmed' ? archiveAudioCandidates({ root: ROOT, store, slug: value, confirmed: true }) : cleanupPlan(path.join(ROOT, 'projects', value)), null, 2));
 }
 else if (cmd === 'archive')
-    console.log('[ARCHIVE]', archiveProject({ root: ROOT, store, slug: value, confirmed: flag === '--confirmed' }));
+    console.log('[ARCHIVE]', archiveProject({ root: ROOT, store, slug: value, confirmed: flag === '--confirmed', disposition }));
 else if (cmd === 'verify')
     console.log(JSON.stringify(verifyArchive(value), null, 2));
 else if (cmd === 'restore')

@@ -9,7 +9,7 @@ import {ensureExportDirs,availableFile,timestamp,backupTimestamp} from './export
 import {collectEntries,createZip,progressLogger} from './zip-core.mjs';
 import {inspectRelease} from './check-release.mjs';
 import {createPreflightLog} from './studio-preflight.mjs';
-import {masterSources,masterEntries,entrySignature,ignoreNames,ignoreRelative} from './master-export-inputs.mjs';
+import {masterSources,masterEntries,entrySignature,ignoreNames,ignoreRelative,selectContextEntries} from './master-export-inputs.mjs';
 import {randomUUID} from 'node:crypto';
 import {refreshAutoVoAsr,validateHandoffAsr} from './auto-vo-asr.mjs';
 import {acquireProductionLock} from './production-lock.mjs';
@@ -92,7 +92,7 @@ async function studioZip({full=false}={}){
   return pack(sources,out,{lean:!full});
 }
 // Dated Master backup doubles as manual ChatGPT handoff; never replace previous backups.
-async function chatgptZip(){
+async function chatgptZip(scope=null){
  const log=createPreflightLog('ChatGPT-export.log');
  log.run('Versi Master','check-release.mjs');
  const initial=entrySignature(await masterEntries(ROOT));
@@ -107,16 +107,19 @@ async function chatgptZip(){
  const entries=await masterEntries(ROOT);
  assert(before===entrySignature(entries),'Source berubah selama validasi; ekspor ditunda.');
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
- const out=availableFile(exportDirs().master,`MotionGraphic-Studio-Backup-v${pkg.version}-${backupTimestamp()}`,'.zip');
+ const out=availableFile(exportDirs().master,scope===null?`MotionGraphic-Studio-Backup-v${pkg.version}-${backupTimestamp()}`:`CHATGPT-CONTEXT-${scope}-${backupTimestamp()}`,'.zip');
+ const contextTemp=scope===null?null:fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-'));
  const pending=path.join(path.dirname(out),`.chatgpt-${randomUUID()}.zip`);
  try{
-  await createZip(entries,pending,{signal:controller.signal});
+  let payload=entries;
+  if(scope!==null){const selected=selectContextEntries(entries,scope);const marker=path.join(contextTemp,'CHATGPT-CONTEXT.json');fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',scope,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:'All shared assets and selected project originals retained losslessly. No files removed from local Master.',usage:'Read CHATGPT-READ-FIRST.md. Create FILE CHANGE ONLY against actual source; do not replace Master with this context. Request full backup for cross-project or Master-wide audit if needed.'},null,2));payload=[...selected.entries,...await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/CHATGPT-CONTEXT.json'}])];}
+  await createZip(payload,pending,{signal:controller.signal,onProgress:report});
   inspectZip(pending);
   validateHandoffAsr(ROOT);
   assert(before===entrySignature(await masterEntries(ROOT)),'Source berubah saat ekspor; ZIP lama dipertahankan.');
   fs.linkSync(pending,out);
-  console.log('[BACKUP MASTER] ZIP siap upload ke ChatGPT: '+out);
- }finally{fs.rmSync(pending,{force:true});}
+  console.log((scope===null?'[BACKUP MASTER]':'[CONTEXT ONLY — BUKAN BACKUP]')+' ZIP siap upload ke ChatGPT: '+out);
+ }finally{fs.rmSync(pending,{force:true});if(contextTemp)fs.rmSync(contextTemp,{recursive:true,force:true});}
  }finally{release();}
 }
 // Explicit diagnostic snapshot: no static gate bypass for normal handoff, no overwrite of valid ZIP.
@@ -142,6 +145,7 @@ function matchVideo(videos,input){return videos.find((v,i)=>input===String(i+1)|
 async function run(){
   const args=process.argv.slice(2);
   if(!args.length||args.length===1&&args[0]==='--chatgpt')return chatgptZip();
+  if(args[0]==='--context'){assert(args.length===2&&(args[1]==='new'||/^[a-z][a-z0-9-]{1,48}$/.test(args[1])),'Pakai --context new atau --context <slug>');return chatgptZip(args[1]);}
   if(args.length===1&&args[0]==='--diagnostic')return diagnosticZip();
   if(args.includes('--studio')||args.includes('--master')){
     const release=inspectRelease(ROOT);assert(release.ok,'Versi release tidak konsisten: '+release.errors.join('; '));

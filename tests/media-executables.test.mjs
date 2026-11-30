@@ -30,3 +30,13 @@ const ff=discoverMediaTool('ffmpeg'),fp=discoverMediaTool('ffprobe');
 test('Actual native tools: synthesize and probe PCM with absolute paths',{skip:!ff.ok||!fp.ok},()=>fixture(d=>{
  const out=path.join(d,'audio with spaces.wav');const a=spawnSync(ff.cmd,['-v','error','-f','lavfi','-i','sine=frequency=440','-t','0.25','-ac','1','-ar','16000','-c:a','pcm_s16le',out],{encoding:'utf8',windowsHide:true});assert.equal(a.status,0,a.stderr);const b=spawnSync(fp.cmd,['-v','error','-show_entries','stream=codec_name,sample_rate,channels','-of','json',out],{encoding:'utf8',windowsHide:true});assert.equal(b.status,0,b.stderr);assert.deepEqual(JSON.parse(b.stdout).streams[0],{codec_name:'pcm_s16le',sample_rate:'16000',channels:1});
 }));
+
+test('approved portable directory works without WinGet or PATH; missing or failed probe is not READY',()=>fixture(d=>{
+ const bin=path.join(d,'MotionGraphicStudio','ffmpeg','bin');const f=make(bin,'ffmpeg.exe'),p=make(bin,'ffprobe.exe');
+ const opts={platform:'win32',env:{LOCALAPPDATA:d,PATH:''},probe:good};
+ assert.equal(discoverMediaTool('ffmpeg',opts).cmd,f);assert.equal(discoverMediaTool('ffprobe',opts).cmd,p);
+ assert.equal(discoverMediaTool('ffmpeg',opts).via,'approved portable directory');
+ assert.equal(discoverMediaTool('ffprobe',{...opts,probe:()=>({status:1})}).ok,false);
+ fs.unlinkSync(p);assert.equal(discoverMediaTool('ffprobe',opts).ok,false);
+ assert.equal(discoverMediaTool('ffmpeg',{...opts,env:{...opts.env,MG_FFMPEG:'relative.exe'}}).ok,false);
+}));

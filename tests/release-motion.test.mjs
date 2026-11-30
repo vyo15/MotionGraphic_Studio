@@ -11,7 +11,12 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 test('release metadata versions and scripts synchronized',()=>assert.equal(inspectRelease(root).ok,true));
 test('release detects stale lock without rewriting',()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-release-'));
- try{for(const f of ['package.json','package-lock.json','contracts/studio-capabilities.json','tools/check-release.mjs','tools/qa-motion-plan.mjs','tools/qa-spatial.mjs','tools/qa-spatial-trace.mjs','tools/vo-align.mjs','tools/production-scope.mjs','tools/approval-identity.mjs','tools/planned-holds.mjs','templates/production-toolkit/src/animations/camera.mjs','templates/production-toolkit/src/components/PortraitCamera.tsx','docs/PRODUCTION-TOOLKIT.md']){const dest=path.join(temp,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,f),dest);}
+ try{for(const f of ['CHATGPT-HISTORY.md','package.json','package-lock.json','contracts/studio-capabilities.json','tools/check-release.mjs','tools/qa-motion-plan.mjs','tools/qa-spatial.mjs','tools/qa-spatial-trace.mjs','tools/vo-align.mjs','tools/production-scope.mjs','tools/approval-identity.mjs','tools/planned-holds.mjs','templates/production-toolkit/src/animations/camera.mjs','templates/production-toolkit/src/components/PortraitCamera.tsx','docs/PRODUCTION-TOOLKIT.md']){const dest=path.join(temp,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,f),dest);}
+ assert.equal(inspectRelease(temp).ok,true);
+ const history=path.join(temp,'CHATGPT-HISTORY.md'),original=fs.readFileSync(history);
+ fs.writeFileSync(history,'x\n'.repeat(60));const oversized=fs.readFileSync(history);
+ assert.match(inspectRelease(temp).errors.join(' '),/CHATGPT-HISTORY\.md: 61\/60 baris/);assert.deepEqual(fs.readFileSync(history),oversized);
+ fs.writeFileSync(history,original);assert.equal(inspectRelease(temp).ok,true);
  const f=path.join(temp,'package-lock.json'),d=JSON.parse(fs.readFileSync(f,'utf8'));d.version='0.0.0';fs.writeFileSync(f,JSON.stringify(d));const before=fs.readFileSync(f);assert.equal(inspectRelease(temp).ok,false);assert.match(inspectRelease(temp).errors.join(' '),/Versi package/);assert.deepEqual(fs.readFileSync(f),before);
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

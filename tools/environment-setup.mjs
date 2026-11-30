@@ -17,7 +17,7 @@ export function mediaSetup({platform=process.platform,env=process.env,discover=d
  if(names.some(n=>Object.entries(env).some(([k,v])=>k.toUpperCase()==='MG_'+n.toUpperCase()&&v)))throw Error('Explicit MG_FFMPEG/MG_FFPROBE override must be repaired; no silent replacement.');
  if(env.MG_ALLOW_WINGET==='0')throw Error('WinGet provisioning disabled by operator.');
  const envValue=k=>Object.entries(env).find(([name])=>name.toUpperCase()===k)?.[1];const local=envValue('LOCALAPPDATA')??'';const folders=[local&&path.join(local,'Microsoft','WindowsApps'),...String(envValue('PATH')??'').split(';')].map(f=>f.trim().replace(/^"(.*)"$/,'$1')).filter(f=>f&&path.isAbsolute(f));
- const winget=folders.map(f=>path.join(f,'winget.exe')).find(f=>fs.existsSync(f));if(!winget)throw Error('WinGet unavailable; install FFmpeg using approved IT software source.');
+ const winget=folders.map(f=>path.join(f,'winget.exe')).find(f=>fs.existsSync(f));if(!winget)throw Error('WinGet unavailable; obtain approved IT FFmpeg portable binaries, place both ffmpeg.exe and ffprobe.exe in %LOCALAPPDATA%\\MotionGraphicStudio\\ffmpeg\\bin (or set absolute MG_FFMPEG/MG_FFPROBE), then retry. No automatic download.');
  execute(winget,['install','--id','Gyan.FFmpeg','--exact','--source','winget','--scope','user','--disable-interactivity','--accept-package-agreements','--accept-source-agreements']);
  results=inspect();if(!results.every(x=>x.ok))throw Error('FFmpeg install did not produce usable FFmpeg and FFprobe. Check policy or reopen terminal.');return results;
 }

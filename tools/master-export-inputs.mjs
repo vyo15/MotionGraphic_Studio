@@ -11,6 +11,21 @@ export function masterSources(root){
  return names.filter(n=>fs.existsSync(path.join(root,n))).map(n=>({absolute:path.join(root,n),name:'MotionGraphic-Studio/'+n}));
 }
 export const masterEntries=(root,{fast=false}={})=>collectEntries([...masterSources(root),...handoffEvidenceSources(root,{fast})],{ignoreNames,ignoreRelative:n=>ignoreRelative(n,true)});
+/** Context-only handoff; never treated as a standalone backup or runnable Master. */
+export function selectContextEntries(entries,scope){
+ const prefix='MotionGraphic-Studio/', projects=entries.filter(e=>!e.isDirectory&&/^MotionGraphic-Studio\/projects\/[^/]+\/motiongraphic-video\.json$/.test(e.name)).map(e=>e.name.split('/')[2]).sort();
+ if(scope!=='new'&&!projects.includes(scope))throw Error('Unknown context project: '+scope);
+ const evidence=new Set();
+ if(scope!=='new')for(const e of entries){if(e.name.startsWith(prefix+'qa-evidence/')&&e.name.endsWith('/summary.json')){const v=JSON.parse(fs.readFileSync(e.absolute,'utf8'));if(v.slug===scope)evidence.add(e.name.slice(0,-'summary.json'.length));}}
+ const result=entries.filter(e=>{
+  const p=e.name.slice(prefix.length);
+  if(p.startsWith('projects/')){const slug=p.split('/')[1];if(slug&&(scope==='new'||slug!==scope))return false;}
+  if(p.startsWith('qa-evidence/'))return [...evidence].some(x=>e.name.startsWith(x));
+  // Generated global registry would incorrectly promise omitted projects are available.
+  return !['src/Root.tsx','library/catalog.json','library/.studio-generated-state.json'].includes(p);
+ });
+ return {entries:result,omittedProjects:projects.filter(s=>scope==='new'||s!==scope)};
+}
 export function entrySignature(entries){
  const h=createHash('sha256');
  for(const e of entries){

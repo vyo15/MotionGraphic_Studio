@@ -478,13 +478,7 @@
       "file": "public/audio/voiceover/s01-question-clean.wav",
       "role": "active-vo",
       "bytes": 397542,
-      "sha256": "01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1",
-      "media": {
-        "durationMs": 2760,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "01c68d33ef787045d7446bc38148bce4afbc054794ffdf39e79282f350f1fab1"
     },
     {
       "file": "public/audio/voiceover/s01-question-original.mp3",
@@ -502,13 +496,7 @@
       "file": "public/audio/voiceover/s01-response-demo-clean.wav",
       "role": "active-vo",
       "bytes": 812262,
-      "sha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6",
-      "media": {
-        "durationMs": 5640,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "07793d8b7c510af735f4fe6dc92e5093d3332494d5b4ee7a82a907186a4f07c6"
     },
     {
       "file": "public/audio/voiceover/s01-response-demo-original.mp3",
@@ -520,13 +508,7 @@
       "file": "public/audio/voiceover/s02-network-clean.wav",
       "role": "active-vo",
       "bytes": 1455078,
-      "sha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc",
-      "media": {
-        "durationMs": 10104,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc"
     },
     {
       "file": "public/audio/voiceover/s02-network-original.mp3",
@@ -538,13 +520,7 @@
       "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
       "role": "active-vo",
       "bytes": 881382,
-      "sha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd",
-      "media": {
-        "durationMs": 6120,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd"
     },
     {
       "file": "public/audio/voiceover/s03-direct-intro-original.mp3",
@@ -556,13 +532,7 @@
       "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
       "role": "active-vo",
       "bytes": 1226982,
-      "sha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076",
-      "media": {
-        "durationMs": 8520,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076"
     },
     {
       "file": "public/audio/voiceover/s03-sharing-tail-original.mp3",
@@ -580,13 +550,7 @@
       "file": "public/audio/voiceover/s04-vo-natural.wav",
       "role": "active-vo",
       "bytes": 1695020,
-      "sha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
-      "media": {
-        "durationMs": 11770.667,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62"
     },
     {
       "file": "public/audio/voiceover/s05-original.mp3",
@@ -598,13 +562,7 @@
       "file": "public/audio/voiceover/s05-vo-natural.wav",
       "role": "active-vo",
       "bytes": 1582892,
-      "sha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
-      "media": {
-        "durationMs": 10992,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95"
     },
     {
       "file": "public/audio/voiceover/s06-original.mp3",
@@ -622,13 +580,7 @@
       "file": "public/audio/voiceover/s06-vo-original-clean.wav",
       "role": "active-vo",
       "bytes": 673964,
-      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
-      "media": {
-        "durationMs": 4680,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af"
     },
     {
       "file": "public/audio/voiceover/s07-original.mp3",
@@ -640,13 +592,7 @@
       "file": "public/audio/voiceover/s07-vo-natural.wav",
       "role": "active-vo",
       "bytes": 694700,
-      "sha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
-      "media": {
-        "durationMs": 4824,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d"
     }
   ]
 }

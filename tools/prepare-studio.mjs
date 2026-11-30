@@ -29,6 +29,8 @@ if(!fs.existsSync(cli)||!fs.existsSync(path.join(root,'node_modules','typescript
 }
 try{
  const log=createPreflightLog();
+ // Fail fast on release/history before downloading media/model/browser or syncing.
+ log.run('Versi Master dan history','check-release.mjs');
  if(process.env.MG_AUTO_SETUP!=='0'){
   const env=spawnSync(process.execPath,[path.join(root,'tools/environment-setup.mjs'),...(render?['--render']:[])],{cwd:root,stdio:'inherit',windowsHide:true});
   if(env.status!==0&&maintenance)throw Error('Environment belum lengkap; lihat diagnosis di atas.');
@@ -37,7 +39,6 @@ try{
  if(restoreSharingPrinterFonts(root))console.log('[FONT] Sharing Printer: missing local pack restored from verified library.');
  const fonts=prepareNewProjectFonts(root);
  if(fonts.length)console.log('[FONT] Local font provisioned: '+fonts.join(', '));
- log.run('Versi Master','check-release.mjs');
  log.run('Sinkronisasi','sync-projects.mjs');
  if(maintenance)log.run('Audit statis lengkap','studio-check.mjs');
  else log.staticChecks();
@@ -45,8 +46,9 @@ try{
  // Full regression once per startup, not on every saved layer. Child tests are isolated.
  if(!render&&!process.argv.includes('--skip-regression')){
   console.log('[STUDIO] Regression test otomatis...');
-  log.run('Regression test','run-regression.mjs',[]);
-  console.log('[STUDIO] Regression test lulus (lihat log untuk jumlah skip).');
+  // The wrapper streams real progress to the terminal and writes complete TAP to the same log.
+  const regression=spawnSync(process.execPath,[path.join(root,'tools/run-regression.mjs'),'--log',log.file],{cwd:root,stdio:['ignore','inherit','inherit'],windowsHide:true,shell:false});
+  if(regression.status!==0)throw Error('Regression test gagal'+(regression.error?': '+regression.error.message:'')+'. Log: '+log.file);
  }
  const count=JSON.parse(fs.readFileSync(path.join(root,'library/catalog.json'),'utf8')).videos.length;
  console.log(`[STUDIO] ${count} video siap; registrasi, source, editable diperiksa; snapshot hanya untuk editing/maintenance. Detail: ${log.file}`);

@@ -2,11 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+export const HISTORY_MAX_LINES=60;
 export function inspectRelease(root){
  const errors=[];const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
  try{
   const pkg=read('package.json'),lock=read('package-lock.json'),caps=read('contracts/studio-capabilities.json');
   const need=(ok,msg)=>{if(!ok)errors.push(msg)};
+  const historyLines=fs.readFileSync(path.join(root,'CHATGPT-HISTORY.md'),'utf8').split('\n').length;
+  need(historyLines<=HISTORY_MAX_LINES,`CHATGPT-HISTORY.md: ${historyLines}/${HISTORY_MAX_LINES} baris. Ringkas catatan superseded atau rapikan baris kosong; pertahankan pelajaran/ACC dan backup. Jangan nonaktifkan gate.`);
   need(/^\d+\.\d+\.\d+$/.test(pkg.version),'package version bukan semver stabil');
   need(pkg.version===lock.version&&pkg.version===lock.packages?.['']?.version&&pkg.version===caps.masterVersion,'Versi package/lock/capabilities berbeda');
   for(const key of ['dependencies','devDependencies']){

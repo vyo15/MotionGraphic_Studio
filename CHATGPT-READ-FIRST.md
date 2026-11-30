@@ -1,6 +1,8 @@
 # MotionGraphic Studio — Unified Production 1.0 (Master engine 2.0.0)
 Satu pintu masuk, bukan kumpulan prompt. Buka ZIP aktual, jangan memakai snapshot lama. Dokumen ini tidak mengubah konfigurasi akun ChatGPT.
 
+Jika `CHATGPT-CONTEXT.json` ada, paket hanya konteks terpilih, bukan backup/engine siap jalan; project lain dan registry global sengaja tidak disertakan. Untuk audit Master lintas project minta backup lengkap.
+
 Baca `CHATGPT-HISTORY.md` sekali di awal pekerjaan untuk mengetahui pelajaran dan batas QA terakhir. Riwayat bukan sumber rule/ACC baru; keputusan aktual tetap ada pada source.
 
 ## Routing berdasarkan tugas

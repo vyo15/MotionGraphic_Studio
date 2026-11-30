@@ -174,3 +174,20 @@ test('historical managed ASR cleanup requires confirmation and verified external
 finally {
     c.close();
 } });
+
+test('storage-only archive accepts finished/published declaration without FINAL ACC or render, preserves state bytes', t=>{
+ const f=storageFixture(t), state=path.join(f.dir,'PRODUCTION-STATE.json');
+ json(state,{fullVideoApproval:'pending',decisionLog:[{decision:'draft remains draft'}]});const before=hashAudio(state);
+ assert.throws(()=>archiveProject({...f,slug:'demo',confirmed:true,syncFn:f.sync}),/FINAL ACC/);
+ assert.throws(()=>archiveProject({...f,slug:'demo',disposition:'operator-published',syncFn:f.sync}),/confirmation/);
+ assert.throws(()=>archiveProject({...f,slug:'demo',confirmed:true,disposition:'wrong',syncFn:f.sync}),/disposition/);
+ const out=archiveProject({...f,slug:'demo',confirmed:true,disposition:'operator-published',syncFn:f.sync});
+ const a=verifyArchive(out);assert.equal(a.storageDecision.publication,'OPERATOR_DECLARED');assert.equal(a.storageDecision.productionStatus,'IN PROGRESS');
+ assert.equal(hashAudio(path.join(out,'project/PRODUCTION-STATE.json')),before);assert.ok(!fs.existsSync(f.dir));
+ const restored=restoreArchive({...f,folder:out,syncFn:f.sync});assert.equal(hashAudio(path.join(restored,'PRODUCTION-STATE.json')),before);
+});
+test('storage-only archive rolls back when sync fails; no fabricated approval',t=>{
+ const f=storageFixture(t), state=path.join(f.dir,'PRODUCTION-STATE.json');json(state,{fullVideoApproval:'pending'});const before=hashAudio(state);let count=0;
+ assert.throws(()=>archiveProject({...f,slug:'demo',confirmed:true,disposition:'operator-finished',syncFn:()=>{if(++count===2)throw Error('fixture sync failure');f.sync();}}),/fixture sync failure/);
+ assert.equal(hashAudio(state),before);assert.equal(read(f.cat).videos.length,1);assert.equal(fs.readdirSync(path.join(f.store,'ArchivedProjects')).length,1);
+});

@@ -15,8 +15,8 @@ import {chooseInteractiveRenderProfile,RENDER_PROFILES,renderProfileChoices} fro
 import {classifyRenderProject} from './spatial-render-gate.mjs';
 import {completionStatus,approveCompletion} from './project-completion.mjs';
 import {exportPaths} from './export-paths.mjs';
-import {storageOverview,cleanupPlan,verifyArchive} from './project-storage.mjs';
-import {printVideoList} from './list-videos.mjs';
+import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview} from './project-storage.mjs';
+import {printVideoList,completionNextAction} from './list-videos.mjs';
 
 if(!process.stdin.isTTY){
   console.error('[MENU] Gunakan terminal interaktif untuk npm run menu. Untuk otomatisasi gunakan npm run zip atau npm run zip -- IDVideo.');
@@ -73,10 +73,12 @@ function currentProjects(){
 }
 async function doZip(){
   console.log('\n=== EXPORT & BACKUP ===');
-  showMenu(['Backup Master (handoff ChatGPT)','Backup Video Editable']);
+  showMenu(['Backup Master lengkap (handoff ChatGPT)','Backup Video Editable','ChatGPT Context — video baru','ChatGPT Context — satu project']);
   const mode=await ask('Pilih (Enter = kembali): ');
   if(mode==='1')runScript('zip-video.mjs');
   else if(mode==='2'){const v=await chooseVideo();if(v)runScript('zip-video.mjs',[v.id]);}
+  else if(mode==='3')runScript('zip-video.mjs',['--context','new']);
+  else if(mode==='4'){const v=await chooseVideo();if(v)runScript('zip-video.mjs',['--context',v.slug]);}
 }
 async function doRender(target=null,fullHq=false){
   // Sinkronkan lebih dulu agar daftar scene untuk project baru juga aktual.
@@ -101,7 +103,8 @@ async function doRender(target=null,fullHq=false){
   const store=exportPaths().root, hq=mode==='full'&&['high','social'].includes(profile);
   const before=hq?completionStatus(ROOT,store,video.slug).receipt?.id:null;
   if(!runScript('render-menu.mjs',[video.id,'--mode',mode,'--profile',profile,...(selection?[mode==='scene'?'--scene':'--scenes',selection]:[])]))return;
-  if(hq){const after=completionStatus(ROOT,store,video.slug);if(after.status==='HQ REVIEW'&&after.receipt.id!==before){if(fullHq)await reviewCompletion(video,store,after);else console.log('[HQ REVIEW] Review MP4 lalu Kelola Project > Selesaikan & Arsipkan. Tidak ada ACC otomatis.');}else if(fullHq)console.log('[BELUM SIAP] QA belum menghasilkan bukti HQ yang valid. MP4 tetap tersimpan; baca hasil QA di atas. Tidak ada ACC atau arsip.');}
+  if(!hq)console.log('[INFO] Render ini bukan Full HQ untuk penyelesaian project; source tetap aktif. Kelola Project > Selesaikan & Arsipkan.');
+  if(hq){const after=completionStatus(ROOT,store,video.slug);if(after.status==='HQ REVIEW'&&after.receipt.id!==before){if(fullHq)await reviewCompletion(video,store,after);else console.log('[HQ REVIEW] Review MP4 lalu Kelola Project > Selesaikan & Arsipkan. Tidak ada ACC otomatis.');}else console.log('[BELUM SIAP] Render selesai, tetapi belum ada receipt HQ baru yang valid. MP4 tetap tersimpan; tidak ada ACC atau arsip. '+after.status+(after.reason?' — '+after.reason:'')+'. '+completionNextAction(after.status));}
 
 }
 async function doRename(){
@@ -127,10 +130,10 @@ async function doRename(){
   if(confirmation!=='RENAME')return console.log('[MENU] Rename dibatalkan; tidak ada perubahan.');
   runScript('rename-video.mjs',[...args,'--yes']);
 }
-function archiveConfirmed(video){
-  const ok=runScript('project-storage.mjs',['archive',video.slug,'--confirmed']);
-  if(ok)console.log('[ARCHIVED] Mentahan tersimpan di luar Master. Pulihkan melalui Kelola Project > Pulihkan Project.');
-  else console.log('[ARSIP BELUM SELESAI] Periksa error di atas; jangan hapus source manual. FINAL ACC yang sudah tercatat tetap berlaku sesuai receipt.');
+function archiveConfirmed(video,disposition="final-acc"){
+  const ok=runScript('project-storage.mjs',['archive',video.slug,'--confirmed',disposition]);
+  if(ok)console.log('[ARCHIVED] Mentahan terverifikasi di '+path.join(exportPaths().root,'ArchivedProjects')+' dan dikeluarkan dari daftar aktif. Pulihkan melalui Kelola Project > Pulihkan Project.');
+  else console.log('[ARSIP BELUM SELESAI] Periksa error di atas; jangan hapus source manual. Tidak ada persetujuan produksi baru dari proses penyimpanan.');
   return ok;
 }
 async function reviewCompletion(video,store,status){
@@ -144,19 +147,37 @@ async function reviewCompletion(video,store,status){
   if(choice!=='1')return false;
   approveCompletion({root:ROOT,store,slug:video.slug,receiptId:status.receipt.id,confirmed:true});
   console.log('[COMPLETED] FINAL ACC tercatat.');
-  archiveConfirmed(video);
-  return true;
+  return archiveConfirmed(video);
 }
 async function doProjectStatus(){
   const store=exportPaths().root,videos=catalogVideos();
   printVideoList(videos,store);
   if(!videos.length)return;
-  console.log('Pilih video untuk diselesaikan. HQ otomatis jika belum ada bukti terkini; arsip hanya setelah persetujuan.');
+  showMenu(['Video sudah selesai / sudah upload (arsip penyimpanan, tanpa render ulang)','Render Final, QA & Arsipkan (jalur FINAL ACC)','Arsip beberapa project selesai sekaligus']);
+  const mode=await ask('Pilih mode (Enter = kembali): ');
+  if(!['1','2','3'].includes(mode))return;
+  if(mode==='1'||mode==='3'){
+    let selected=[];
+    if(mode==='1'){const v=await choose(videos,null,null,v=>[v.id,v.slug]);if(!v)return;selected=[v];}
+    else {const input=await ask('Nomor project dipisahkan koma (Enter = kembali): ');if(!input)return;
+      const ids=input.split(',').map(x=>x.trim());
+      if(ids.some(x=>!/^\d+$/.test(x)||Number(x)<1||Number(x)>videos.length)||new Set(ids.map(Number)).size!==ids.length)return console.log('[MENU] Pilihan tidak valid/duplikat.');
+      selected=ids.map(x=>videos[Number(x)-1]);}
+    console.log('Project terpilih: '+selected.map(v=>v.title+' ['+v.slug+']').join(', '));
+    console.log('Tutup Studio. Source akan diarsipkan terverifikasi. MP4 eksternal tetap ada. Tidak mengubah QA, FINAL ACC atau approval scene.');
+    const answer=await ask('Ketik SELESAI jika semua selesai, UPLOAD jika semua sudah dipublikasikan (Enter = batal): ');
+    if(!['SELESAI','UPLOAD'].includes(answer))return;
+    const disposition=answer==='UPLOAD'?'operator-published':'operator-finished';
+    let count=0;for(const v of selected){if(!archiveConfirmed(v,disposition))break;count++;}
+    console.log(`[ARSIP] ${count}/${selected.length} berhasil. Project yang belum diproses tetap aktif.`);return;
+  }
+  console.log('Jalur FINAL ACC: HQ otomatis jika belum ada bukti terkini.');
   const video=await choose(videos,null,null,v=>[v.id,v.slug],'\nPilih video untuk selesai / arsip (Enter = kembali): ');
   if(!video)return;
   if(!video.projectDir)return console.log('[MENU] Project source tidak terdaftar; periksa sync.');
   const status=completionStatus(ROOT,store,video.slug);
   console.log(`\n=== ${video.title} ===\nStatus: ${status.status}${status.reason?' — '+status.reason:''}`);
+  console.log(completionNextAction(status.status));
   if(status.status==='HQ REVIEW')return await reviewCompletion(video,store,status);
   if(['COMPLETED','FINAL ACC LEGACY'].includes(status.status)){
     if(status.receipt)console.log('MP4: '+path.join(store,status.receipt.mp4));
@@ -232,6 +253,7 @@ async function smartMaintenance(){
   const {groups,projects}=storageOverview(ROOT);
   for(const g of groups)console.log(`[STORAGE] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);
   let errors=cleanupOk?0:1;const eligible=[];
+  try{const d=duplicateAssetOverview(ROOT);console.log(`[STORAGE] Duplikat byte-identik: ${d.groups.length} kelompok, ${(d.potentialBytes/1048576).toFixed(2)} MiB potensi (audit saja; tidak dihapus).`);}catch(e){errors++;console.warn('[STORAGE] '+e.message);}
   for(const p of projects){try{const plan=cleanupPlan(path.join(ROOT,'projects',p.slug));if(plan.length){eligible.push(p.slug);console.log(`[ASR] ${p.slug}: ${plan.length} kandidat, ${(plan.reduce((n,c)=>n+c.bytes,0)/1048576).toFixed(2)} MiB`);}}catch(e){errors++;console.warn('[STORAGE] '+p.slug+': '+e.message);}}
   for(const f of listArchives()){try{verifyArchive(f);}catch(e){errors++;console.warn('[ARCHIVE] '+f+': '+e.message);}}
   if(eligible.length&&prepared&&tests&&!errors&&await ask('Ketik ARSIP ASR untuk memindahkan kandidat terverifikasi (Enter = lewati): ')==='ARSIP ASR'){

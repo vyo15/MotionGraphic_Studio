@@ -42,3 +42,13 @@ test('reproduced S02 duration + supplied log timestamp, external fixture retains
  const input=path.join(root,'captions.json'),out=path.join(root,'candidate');put(input,JSON.stringify([{text:'sama.',startMs:9870,endMs:10240,timestampMs:null,confidence:null}]));
  const r=spawnSync(process.execPath,[path.join(ROOT,'tools/vo-caption.mjs'),'import',audio,input,out],{cwd:root,encoding:'utf8'});assert.equal(r.status,0,r.stderr);const c=JSON.parse(fs.readFileSync(path.join(out,'caption-asr.json')));assert.equal(c.provider,'external-asr');assert.equal(c.status,'TRANSCRIBED_UNVERIFIED');assert.equal(c.words[0].endMs,10240);assert.ok(c.timingReview.issues.length);
 });
+
+test('Windows without WinGet reuses approved portable pair, otherwise reports exact manual recovery',t=>{
+ const root=temp(t),bin=path.join(root,'MotionGraphicStudio','ffmpeg','bin');
+ for(const n of ['ffmpeg','ffprobe'])put(path.join(bin,n+'.exe'),'fixture');
+ const env={LOCALAPPDATA:root,PATH:''};const discover=(n,opts)=>discoverMediaTool(n,{...opts,probe:()=>({status:0})});
+ const execute=()=>assert.fail('must not install');
+ assert.equal(mediaSetup({platform:'win32',env,discover,execute}).every(x=>x.ok),true);
+ fs.unlinkSync(path.join(bin,'ffprobe.exe'));
+ assert.throws(()=>mediaSetup({platform:'win32',env,discover,execute}),/WinGet unavailable.*MotionGraphicStudio.*No automatic download/);
+});

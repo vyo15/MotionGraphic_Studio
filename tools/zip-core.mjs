@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {promises as fsp} from 'node:fs';
-import {createDeflateRaw} from 'node:zlib';
-import {randomUUID} from 'node:crypto';
+import {createDeflateRaw,createInflateRaw} from 'node:zlib';
+import {randomUUID,createHash} from 'node:crypto';
 
 const CRC_TABLE = Uint32Array.from({length:256},(_,i)=>{
   let c=i; for(let j=0;j<8;j++)c=(c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
@@ -51,14 +51,15 @@ export async function collectEntries(sources,{ignoreNames=new Set(),ignoreRelati
   return entries;
 }
 
-export async function createZip(entries,out,{signal,onProgress=()=>{}}={}){
+export async function createZip(entries,out,{signal,onProgress=()=>{},level=9}={}){
+  if(!Number.isInteger(level)||level<0||level>9)throw Error('Invalid ZIP compression level');
   if(!entries.length)throw Error('Tidak ada file untuk ZIP.');
   await fsp.mkdir(path.dirname(out),{recursive:true});
   const partial=path.join(path.dirname(out),`.motiongraphic-${randomUUID()}.partial.zip`);
   const total=entries.filter(e=>!e.isDirectory).reduce((a,e)=>a+e.size,0);
   let processed=0,done=0,offset=0;
   let handle;
-  const central=[];
+  const central=[], proofs=[];
   const started=Date.now();
   function progress(stage,name=''){
     onProgress({stage,name,processed,total,done,count:entries.length,elapsedMs:Date.now()-started});
@@ -98,9 +99,10 @@ export async function createZip(entries,out,{signal,onProgress=()=>{}}={}){
       if(!entry.isDirectory){
         let running=0xffffffff;
         const source=fs.createReadStream(entry.absolute,{highWaterMark:128*1024});
-        const compressor=createDeflateRaw({level:6});
+        const compressor=createDeflateRaw({level});
+        const hash=createHash('sha256'), dataStart=offset;
         source.on('data',chunk=>{
-          running=crcUpdate(running,chunk);uncompressed+=chunk.length;
+          hash.update(chunk);running=crcUpdate(running,chunk);uncompressed+=chunk.length;
           processed+=chunk.length;
         });
         source.on('error',e=>compressor.destroy(e));
@@ -118,6 +120,7 @@ export async function createZip(entries,out,{signal,onProgress=()=>{}}={}){
         descriptor.writeUInt32LE(0x08074b50,0);descriptor.writeUInt32LE(crc,4);
         descriptor.writeUInt32LE(compressed,8);descriptor.writeUInt32LE(uncompressed,12);
         await write(descriptor);
+        proofs.push({name:entry.name,start:dataStart,length:compressed,size:uncompressed,sha256:hash.digest('hex')});
       }
       const c=Buffer.alloc(46);
       c.writeUInt32LE(0x02014b50,0);
@@ -142,6 +145,17 @@ export async function createZip(entries,out,{signal,onProgress=()=>{}}={}){
     eocd.writeUInt32LE(centralSize,12);eocd.writeUInt32LE(centralOffset,16);
     await write(eocd);
     await handle.sync();await handle.close();handle=null;
+    // Verify the actual compressed bytes before publication (lossless, bounded memory).
+    progress('Verifikasi lossless');
+    for(const proof of proofs){
+      aborted(signal);
+      const source=fs.createReadStream(partial,{start:proof.start,end:proof.start+proof.length-1});
+      const inflate=createInflateRaw();source.on('error',e=>inflate.destroy(e));source.pipe(inflate);
+      const hash=createHash('sha256');let size=0;
+      try{for await(const chunk of inflate){aborted(signal);hash.update(chunk);size+=chunk.length;}}
+      finally{source.destroy();inflate.destroy();}
+      if(size!==proof.size||hash.digest('hex')!==proof.sha256)throw Error('Verifikasi ZIP gagal: '+proof.name);
+    }
     // Simpan atomik: hasil final baru muncul setelah kompresi tuntas.
     if(fs.existsSync(out))throw Error('ZIP tujuan sudah ada: '+out);
     await fsp.rename(partial,out);

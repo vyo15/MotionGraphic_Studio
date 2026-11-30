@@ -8,7 +8,7 @@
  * dan membuat contact sheet + frame bermasalah untuk di-review / dikirim ke ChatGPT.
  *
  * Tanpa dependensi npm. Butuh ffmpeg + ffprobe: dari PATH, atau otomatis lewat
- * instalasi WinGet atau CLI Remotion lokal (tanpa npx/download).
+ * instalasi WinGet atau folder portable. CLI Remotion bukan FFmpeg lengkap untuk QA.
  *
  * Pakai (dari root Master):
  *   node tools/qa-render.mjs out/Easy2Boot.mp4
@@ -104,9 +104,10 @@ const outDir = path.resolve(opt.out || path.join(ROOT, 'qa-out', path.basename(v
 fs.mkdirSync(path.join(outDir, 'frames'), {recursive: true});
 
 // ---------- ffmpeg / ffprobe ----------
-const FFMPEG = discoverMediaTool('ffmpeg',{allowRemotion:true});
-const FFPROBE = discoverMediaTool('ffprobe',{allowRemotion:true});
+const FFMPEG = discoverMediaTool('ffmpeg');
+const FFPROBE = discoverMediaTool('ffprobe');
 if (!FFMPEG.ok || !FFPROBE.ok) {
+  console.error('[QA BLOCKED] Full FFmpeg/FFprobe diperlukan untuk rawvideo dan analisis audio; MP4 tidak otomatis rusak. Gunakan portable yang disetujui IT.');
   for(const tool of [FFMPEG,FFPROBE])if(!tool.ok)console.error(mediaToolError(tool));
   process.exit(2);
 }
