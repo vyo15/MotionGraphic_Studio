@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Conflict-safe patch. Never overwrites unrelated files or projects. Includes rollback. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -135,6 +136,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   try{
     const args=process.argv.slice(2),folder=args.find(x=>!x.startsWith('--'));
     assert(folder,'Pakai: node tools/apply-addon-patch.mjs <folder-patch> [--dry-run]');
+    if(!args.includes('--dry-run'))enterWorkspace(ROOT);
     const result=applyPatch(folder,{dryRun:args.includes('--dry-run')});
     console.log(`[PATCH] ${result.applied?'BERHASIL':'DRY-RUN'}: ${result.slug}`);
     for(const p of result.files)console.log('  '+p.operation+' '+p.path);

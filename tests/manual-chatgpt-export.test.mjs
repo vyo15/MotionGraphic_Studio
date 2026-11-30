@@ -41,7 +41,7 @@ test('startup-ready import refuses a partially copied ZIP', () => {
     try {
         const tools = path.join(root, 'tools');
         fs.mkdirSync(tools);
-        for (const f of ['import-inbox.mjs', 'auto-sync-watch.mjs'])
+        for (const f of ['import-inbox.mjs', 'auto-sync-watch.mjs', 'production-lock.mjs'])
             fs.copyFileSync(path.join(ROOT, 'tools', f), path.join(tools, f));
         const inbox = path.join(root, 'library', 'masuk');
         fs.mkdirSync(inbox, { recursive: true });

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "REVIEW_ONLY_NOT_CAPTION_ACC",
-  "method": "Existing Whisper.cpp 1.5.5 Small multilingual Indonesian; playback SHA checks; 30fps global half-open. For S04/S05/S06 only, original word boundaries inconsistent with lexical token DTW anchors or inserted PCM silence receive candidate midpoint/gap boundaries; not verified forced alignment. EOF proposal bounded to actual sample count. Original ASR untouched. Text corrections are editorial hypotheses; symbols from raw ASR restored as PLUS/AND. No added guessed missing words. Opening old exact accent timing retained. New accents from actual Praat F0/RMS only selected words; listening pending. | S06 only superseded by user-approved original uncut PCM24 gain-only WAV; old ASR historic, captions mapped by inverse EDL to exact approved preview frame intervals; no new Whisper or claim of fresh alignment. Native pilot uses static scale for S06; other accents unchanged.",
+  "method": "Existing Whisper.cpp 1.5.5 Small multilingual Indonesian; playback SHA checks; 30fps global half-open. For S04/S05/S06 only, original word boundaries inconsistent with lexical token DTW anchors or inserted PCM silence receive candidate midpoint/gap boundaries; not verified forced alignment. EOF proposal bounded to actual sample count. Original ASR untouched. Text corrections are editorial hypotheses; symbols from raw ASR restored as PLUS/AND. No added guessed missing words. Opening old exact accent timing retained. New accents from actual Praat F0/RMS only selected words; listening pending. | S06 only superseded by user-approved original uncut PCM24 gain-only WAV; old ASR historic, captions mapped by inverse EDL to exact approved preview frame intervals; no new Whisper or claim of fresh alignment. Native pilot uses static scale for S06; other accents unchanged. | 2026-11-30: S06 removed, remaining word cues shifted with manifest. Listening/ASR review pending; no caption ACC.",
   "sources": [
     {
       "file": "public/audio/voiceover/s01-question-clean.wav",
@@ -36,8 +36,8 @@
       "transcript": "Kita cukup manfaatin fitur printer sharing yang sudah ada di Windows. Pertama, pastikan kedua komputer ini sudah terhubung ke jaringan yang sama.",
       "captionText": "KITA CUKUP MANFAATIN FITUR PRINTER SHARING YANG SUDAH ADA DI WINDOWS PERTAMA PASTIKAN KEDUA KOMPUTER INI SUDAH TERHUBUNG KE JARINGAN YANG SAMA",
       "cueCount": 22,
-      "playbackStartFrame": 311,
-      "playbackEndFrame": 615
+      "playbackStartFrame": 290,
+      "playbackEndFrame": 594
     },
     {
       "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
@@ -48,8 +48,8 @@
       "transcript": "Selanjutnya di komputer yang terhubung ke printer tekan Windows R lalu masukkan print ini.",
       "captionText": "SELANJUTNYA DI KOMPUTER YANG TERHUBUNG KE PRINTER TEKAN WINDOWS PLUS R LALU MASUKKAN PERINTAH INI",
       "cueCount": 15,
-      "playbackStartFrame": 644,
-      "playbackEndFrame": 828
+      "playbackStartFrame": 623,
+      "playbackEndFrame": 807
     },
     {
       "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
@@ -60,8 +60,8 @@
       "transcript": "Pilih Change Advanced Sharing Settings, kemudian aktifkan Network Discovery, dan File Printer Sharing. Kalau udah, klik Save Changes.",
       "captionText": "PILIH CHANGE ADVANCED SHARING SETTINGS KEMUDIAN AKTIFKAN NETWORK DISCOVERY DAN FILE AND PRINTER SHARING KALAU UDAH KLIK SAVE CHANGES",
       "cueCount": 19,
-      "playbackStartFrame": 1039,
-      "playbackEndFrame": 1295
+      "playbackStartFrame": 1018,
+      "playbackEndFrame": 1274
     },
     {
       "file": "public/audio/voiceover/s04-vo-natural.wav",
@@ -72,8 +72,8 @@
       "transcript": "Setelah itu masuk ke pengaturan Printer, pilih Printer yang mau kita sharing. Lalu buka Printer Properties. Masuk ke tab Sharing. Cantang share this Printer, lalu klik OK.",
       "captionText": "SETELAH ITU MASUK KE PENGATURAN PRINTER PILIH PRINTER YANG MAU KITA SHARING LALU BUKA PRINTER PROPERTIES MASUK KE TAB SHARING CENTANG SHARE THIS PRINTER LALU KLIK OK",
       "cueCount": 27,
-      "playbackStartFrame": 1328,
-      "playbackEndFrame": 1682
+      "playbackStartFrame": 1307,
+      "playbackEndFrame": 1661
     },
     {
       "file": "public/audio/voiceover/s05-vo-natural.wav",
@@ -84,33 +84,8 @@
       "transcript": "Sekarang kita pindah ke komputer kedua, tekan Windows R lalu masukkan alamat IP komputer pertama. Kalau printernya sudah muncul, tinggal klik kanan dan pilih konek.",
       "captionText": "SEKARANG KITA PINDAH KE KOMPUTER KEDUA TEKAN WINDOWS PLUS R LALU MASUKKAN ALAMAT IP KOMPUTER PERTAMA KALAU PRINTERNYA SUDAH MUNCUL TINGGAL KLIK KANAN DAN PILIH CONNECT",
       "cueCount": 26,
-      "playbackStartFrame": 1723,
-      "playbackEndFrame": 2053
-    },
-    {
-      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "sourceSha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
-      "asrSha256": null,
-      "reviewWavSha256": null,
-      "durationMs": 4680,
-      "transcript": "Nah sekarang udah bisa langsung reprint, asalkan komputer utama gak dimatikan.",
-      "captionText": "NAH SEKARANG UDAH BISA LANGSUNG NGE-PRINT ASALKAN KOMPUTER UTAMA GAK DIMATIKAN",
-      "cueCount": 11,
-      "playbackStartFrame": 2185,
-      "playbackEndFrame": 2326,
-      "historicalAsr": {
-        "file": "public/audio/voiceover/s06-vo-natural.wav",
-        "sourceSha256": "970767bcb8be96cbb1d7ec1d10956301391e94db70837585caa37b053c1e0bfd",
-        "asrSha256": "68dc32f5f6cf897d44565cdcb0d25993e9f984d80a687c750f4a2d124dced834",
-        "reviewWavSha256": "6540b9f19fbce5c0e123b2951d7535a417ed1e4dbf146e960a7cf3084066793b",
-        "durationMs": 5550.604166666667,
-        "transcript": "Nah sekarang udah bisa langsung reprint, asalkan komputer utama gak dimatikan.",
-        "captionText": "NAH SEKARANG UDAH BISA LANGSUNG NGE-PRINT ASALKAN KOMPUTER UTAMA GAK DIMATIKAN",
-        "cueCount": 11,
-        "playbackStartFrame": 2185,
-        "playbackEndFrame": 2352
-      },
-      "status": "FRESH_ASR_REQUIRED_INVERSE_EDL_PREVIEW_ACC"
+      "playbackStartFrame": 1702,
+      "playbackEndFrame": 2032
     },
     {
       "file": "public/audio/voiceover/s07-vo-natural.wav",
@@ -121,8 +96,8 @@
       "transcript": "Kalo kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.",
       "captionText": "KALO KAMU PUNYA PENGALAMAN SOAL SHARING PRINTER COBA TULIS DI KOLOM KOMENTAR",
       "cueCount": 12,
-      "playbackStartFrame": 2437,
-      "playbackEndFrame": 2582
+      "playbackStartFrame": 2065,
+      "playbackEndFrame": 2210
     }
   ],
   "gaps": [
@@ -163,7 +138,7 @@
       "peak": 0.0
     }
   ],
-  "cueCount": 150,
+  "cueCount": 139,
   "cues": [
     {
       "name": "S01Q — ASR Word 01",
@@ -531,9 +506,9 @@
       "dtwLexicalAnchorsMs": [
         340
       ],
-      "startFrame": 313,
-      "endFrameExclusive": 320,
-      "peakFrame": 313,
+      "startFrame": 292,
+      "endFrameExclusive": 299,
+      "peakFrame": 292,
       "scaleMax": 1.0,
       "confidence": 0.854947,
       "status": "REVIEW_REQUIRED"
@@ -551,9 +526,9 @@
         720,
         880
       ],
-      "startFrame": 320,
-      "endFrameExclusive": 333,
-      "peakFrame": 320,
+      "startFrame": 299,
+      "endFrameExclusive": 312,
+      "peakFrame": 299,
       "scaleMax": 1.0,
       "confidence": 0.990715,
       "status": "REVIEW_REQUIRED"
@@ -572,9 +547,9 @@
         1240,
         1520
       ],
-      "startFrame": 333,
-      "endFrameExclusive": 353,
-      "peakFrame": 333,
+      "startFrame": 312,
+      "endFrameExclusive": 332,
+      "peakFrame": 312,
       "scaleMax": 1.0,
       "confidence": 0.914494,
       "status": "REVIEW_REQUIRED"
@@ -592,9 +567,9 @@
         1720,
         1920
       ],
-      "startFrame": 353,
-      "endFrameExclusive": 364,
-      "peakFrame": 357,
+      "startFrame": 332,
+      "endFrameExclusive": 343,
+      "peakFrame": 336,
       "scaleMax": 1.023,
       "confidence": 0.978469,
       "status": "REVIEW_REQUIRED"
@@ -611,9 +586,9 @@
       "dtwLexicalAnchorsMs": [
         2280
       ],
-      "startFrame": 364,
-      "endFrameExclusive": 380,
-      "peakFrame": 373,
+      "startFrame": 343,
+      "endFrameExclusive": 359,
+      "peakFrame": 352,
       "scaleMax": 1.015,
       "confidence": 0.633275,
       "status": "REVIEW_REQUIRED"
@@ -630,9 +605,9 @@
       "dtwLexicalAnchorsMs": [
         2760
       ],
-      "startFrame": 380,
-      "endFrameExclusive": 397,
-      "peakFrame": 383,
+      "startFrame": 359,
+      "endFrameExclusive": 376,
+      "peakFrame": 362,
       "scaleMax": 1.016,
       "confidence": 0.987319,
       "status": "REVIEW_REQUIRED"
@@ -649,9 +624,9 @@
       "dtwLexicalAnchorsMs": [
         3060
       ],
-      "startFrame": 397,
-      "endFrameExclusive": 406,
-      "peakFrame": 397,
+      "startFrame": 376,
+      "endFrameExclusive": 385,
+      "peakFrame": 376,
       "scaleMax": 1.0,
       "confidence": 0.987311,
       "status": "REVIEW_REQUIRED"
@@ -668,9 +643,9 @@
       "dtwLexicalAnchorsMs": [
         3340
       ],
-      "startFrame": 406,
-      "endFrameExclusive": 418,
-      "peakFrame": 406,
+      "startFrame": 385,
+      "endFrameExclusive": 397,
+      "peakFrame": 385,
       "scaleMax": 1.0,
       "confidence": 0.559905,
       "status": "REVIEW_REQUIRED"
@@ -687,9 +662,9 @@
       "dtwLexicalAnchorsMs": [
         3640
       ],
-      "startFrame": 418,
-      "endFrameExclusive": 425,
-      "peakFrame": 418,
+      "startFrame": 397,
+      "endFrameExclusive": 404,
+      "peakFrame": 397,
       "scaleMax": 1.0,
       "confidence": 0.980395,
       "status": "REVIEW_REQUIRED"
@@ -706,9 +681,9 @@
       "dtwLexicalAnchorsMs": [
         3860
       ],
-      "startFrame": 425,
-      "endFrameExclusive": 429,
-      "peakFrame": 425,
+      "startFrame": 404,
+      "endFrameExclusive": 408,
+      "peakFrame": 404,
       "scaleMax": 1.0,
       "confidence": 0.984935,
       "status": "REVIEW_REQUIRED"
@@ -725,9 +700,9 @@
       "dtwLexicalAnchorsMs": [
         4220
       ],
-      "startFrame": 429,
-      "endFrameExclusive": 450,
-      "peakFrame": 429,
+      "startFrame": 408,
+      "endFrameExclusive": 429,
+      "peakFrame": 408,
       "scaleMax": 1.0,
       "confidence": 0.817027,
       "status": "REVIEW_REQUIRED"
@@ -746,9 +721,9 @@
         5100,
         5400
       ],
-      "startFrame": 450,
-      "endFrameExclusive": 475,
-      "peakFrame": 450,
+      "startFrame": 429,
+      "endFrameExclusive": 454,
+      "peakFrame": 429,
       "scaleMax": 1.0,
       "confidence": 0.967309,
       "status": "REVIEW_REQUIRED"
@@ -766,9 +741,9 @@
         5940,
         6240
       ],
-      "startFrame": 475,
-      "endFrameExclusive": 497,
-      "peakFrame": 475,
+      "startFrame": 454,
+      "endFrameExclusive": 476,
+      "peakFrame": 454,
       "scaleMax": 1.0,
       "confidence": 0.982201,
       "status": "REVIEW_REQUIRED"
@@ -786,9 +761,9 @@
         6520,
         6720
       ],
-      "startFrame": 497,
-      "endFrameExclusive": 511,
-      "peakFrame": 500,
+      "startFrame": 476,
+      "endFrameExclusive": 490,
+      "peakFrame": 479,
       "scaleMax": 1.022,
       "confidence": 0.950219,
       "status": "REVIEW_REQUIRED"
@@ -806,9 +781,9 @@
         6940,
         7140
       ],
-      "startFrame": 511,
-      "endFrameExclusive": 533,
-      "peakFrame": 514,
+      "startFrame": 490,
+      "endFrameExclusive": 512,
+      "peakFrame": 493,
       "scaleMax": 1.009,
       "confidence": 0.985245,
       "status": "REVIEW_REQUIRED"
@@ -825,9 +800,9 @@
       "dtwLexicalAnchorsMs": [
         7520
       ],
-      "startFrame": 533,
-      "endFrameExclusive": 544,
-      "peakFrame": 533,
+      "startFrame": 512,
+      "endFrameExclusive": 523,
+      "peakFrame": 512,
       "scaleMax": 1.0,
       "confidence": 0.989793,
       "status": "REVIEW_REQUIRED"
@@ -844,9 +819,9 @@
       "dtwLexicalAnchorsMs": [
         8000
       ],
-      "startFrame": 544,
-      "endFrameExclusive": 555,
-      "peakFrame": 544,
+      "startFrame": 523,
+      "endFrameExclusive": 534,
+      "peakFrame": 523,
       "scaleMax": 1.0,
       "confidence": 0.559317,
       "status": "REVIEW_REQUIRED"
@@ -866,9 +841,9 @@
         8480,
         8620
       ],
-      "startFrame": 555,
-      "endFrameExclusive": 575,
-      "peakFrame": 570,
+      "startFrame": 534,
+      "endFrameExclusive": 554,
+      "peakFrame": 549,
       "scaleMax": 1.026,
       "confidence": 0.996243,
       "status": "REVIEW_REQUIRED"
@@ -885,9 +860,9 @@
       "dtwLexicalAnchorsMs": [
         8900
       ],
-      "startFrame": 575,
-      "endFrameExclusive": 580,
-      "peakFrame": 575,
+      "startFrame": 554,
+      "endFrameExclusive": 559,
+      "peakFrame": 554,
       "scaleMax": 1.0,
       "confidence": 0.994995,
       "status": "REVIEW_REQUIRED"
@@ -906,9 +881,9 @@
         9200,
         9400
       ],
-      "startFrame": 580,
-      "endFrameExclusive": 598,
-      "peakFrame": 580,
+      "startFrame": 559,
+      "endFrameExclusive": 577,
+      "peakFrame": 559,
       "scaleMax": 1.0,
       "confidence": 0.781257,
       "status": "REVIEW_REQUIRED"
@@ -925,9 +900,9 @@
       "dtwLexicalAnchorsMs": [
         9580
       ],
-      "startFrame": 598,
-      "endFrameExclusive": 607,
-      "peakFrame": 598,
+      "startFrame": 577,
+      "endFrameExclusive": 586,
+      "peakFrame": 577,
       "scaleMax": 1.0,
       "confidence": 0.99582,
       "status": "REVIEW_REQUIRED"
@@ -944,9 +919,9 @@
       "dtwLexicalAnchorsMs": [
         9900
       ],
-      "startFrame": 607,
-      "endFrameExclusive": 614,
-      "peakFrame": 607,
+      "startFrame": 586,
+      "endFrameExclusive": 593,
+      "peakFrame": 586,
       "scaleMax": 1.0,
       "confidence": 0.99962,
       "status": "REVIEW_REQUIRED"
@@ -966,9 +941,9 @@
         500,
         740
       ],
-      "startFrame": 647,
-      "endFrameExclusive": 669,
-      "peakFrame": 647,
+      "startFrame": 626,
+      "endFrameExclusive": 648,
+      "peakFrame": 626,
       "scaleMax": 1.0,
       "confidence": 0.680457,
       "status": "REVIEW_REQUIRED"
@@ -985,9 +960,9 @@
       "dtwLexicalAnchorsMs": [
         1120
       ],
-      "startFrame": 669,
-      "endFrameExclusive": 675,
-      "peakFrame": 669,
+      "startFrame": 648,
+      "endFrameExclusive": 654,
+      "peakFrame": 648,
       "scaleMax": 1.0,
       "confidence": 0.615034,
       "status": "REVIEW_REQUIRED"
@@ -1005,9 +980,9 @@
         1300,
         1560
       ],
-      "startFrame": 675,
-      "endFrameExclusive": 692,
-      "peakFrame": 679,
+      "startFrame": 654,
+      "endFrameExclusive": 671,
+      "peakFrame": 658,
       "scaleMax": 1.01,
       "confidence": 0.931225,
       "status": "REVIEW_REQUIRED"
@@ -1024,9 +999,9 @@
       "dtwLexicalAnchorsMs": [
         1740
       ],
-      "startFrame": 692,
-      "endFrameExclusive": 701,
-      "peakFrame": 692,
+      "startFrame": 671,
+      "endFrameExclusive": 680,
+      "peakFrame": 671,
       "scaleMax": 1.0,
       "confidence": 0.996626,
       "status": "REVIEW_REQUIRED"
@@ -1046,9 +1021,9 @@
         2120,
         2260
       ],
-      "startFrame": 701,
-      "endFrameExclusive": 721,
-      "peakFrame": 712,
+      "startFrame": 680,
+      "endFrameExclusive": 700,
+      "peakFrame": 691,
       "scaleMax": 1.013,
       "confidence": 0.995324,
       "status": "REVIEW_REQUIRED"
@@ -1065,9 +1040,9 @@
       "dtwLexicalAnchorsMs": [
         2460
       ],
-      "startFrame": 721,
-      "endFrameExclusive": 726,
-      "peakFrame": 721,
+      "startFrame": 700,
+      "endFrameExclusive": 705,
+      "peakFrame": 700,
       "scaleMax": 1.0,
       "confidence": 0.896627,
       "status": "REVIEW_REQUIRED"
@@ -1084,9 +1059,9 @@
       "dtwLexicalAnchorsMs": [
         2860
       ],
-      "startFrame": 726,
-      "endFrameExclusive": 742,
-      "peakFrame": 735,
+      "startFrame": 705,
+      "endFrameExclusive": 721,
+      "peakFrame": 714,
       "scaleMax": 1.008,
       "confidence": 0.919581,
       "status": "REVIEW_REQUIRED"
@@ -1104,9 +1079,9 @@
         3260,
         3400
       ],
-      "startFrame": 742,
-      "endFrameExclusive": 754,
-      "peakFrame": 742,
+      "startFrame": 721,
+      "endFrameExclusive": 733,
+      "peakFrame": 721,
       "scaleMax": 1.0,
       "confidence": 0.691574,
       "status": "REVIEW_REQUIRED"
@@ -1123,9 +1098,9 @@
       "dtwLexicalAnchorsMs": [
         3620
       ],
-      "startFrame": 754,
-      "endFrameExclusive": 770,
-      "peakFrame": 754,
+      "startFrame": 733,
+      "endFrameExclusive": 749,
+      "peakFrame": 733,
       "scaleMax": 1.0,
       "confidence": 0.883074,
       "status": "REVIEW_REQUIRED"
@@ -1142,9 +1117,9 @@
       "dtwLexicalAnchorsMs": [
         3920
       ],
-      "startFrame": 770,
-      "endFrameExclusive": 772,
-      "peakFrame": 770,
+      "startFrame": 749,
+      "endFrameExclusive": 751,
+      "peakFrame": 749,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -1161,9 +1136,9 @@
       "dtwLexicalAnchorsMs": [
         4260
       ],
-      "startFrame": 772,
-      "endFrameExclusive": 778,
-      "peakFrame": 772,
+      "startFrame": 751,
+      "endFrameExclusive": 757,
+      "peakFrame": 751,
       "scaleMax": 1.0,
       "confidence": 0.694094,
       "status": "REVIEW_REQUIRED"
@@ -1181,9 +1156,9 @@
         4660,
         4760
       ],
-      "startFrame": 778,
-      "endFrameExclusive": 785,
-      "peakFrame": 778,
+      "startFrame": 757,
+      "endFrameExclusive": 764,
+      "peakFrame": 757,
       "scaleMax": 1.0,
       "confidence": 0.680717,
       "status": "REVIEW_REQUIRED"
@@ -1201,9 +1176,9 @@
         5020,
         5280
       ],
-      "startFrame": 785,
-      "endFrameExclusive": 802,
-      "peakFrame": 785,
+      "startFrame": 764,
+      "endFrameExclusive": 781,
+      "peakFrame": 764,
       "scaleMax": 1.0,
       "confidence": 0.687264,
       "status": "REVIEW_REQUIRED"
@@ -1220,9 +1195,9 @@
       "dtwLexicalAnchorsMs": [
         5500
       ],
-      "startFrame": 802,
-      "endFrameExclusive": 814,
-      "peakFrame": 802,
+      "startFrame": 781,
+      "endFrameExclusive": 793,
+      "peakFrame": 781,
       "scaleMax": 1.0,
       "confidence": 0.524325,
       "status": "REVIEW_REQUIRED"
@@ -1239,9 +1214,9 @@
       "dtwLexicalAnchorsMs": [
         5900
       ],
-      "startFrame": 814,
-      "endFrameExclusive": 828,
-      "peakFrame": 814,
+      "startFrame": 793,
+      "endFrameExclusive": 807,
+      "peakFrame": 793,
       "scaleMax": 1.0,
       "confidence": 0.508847,
       "status": "REVIEW_REQUIRED"
@@ -1260,9 +1235,9 @@
         220,
         360
       ],
-      "startFrame": 1040,
-      "endFrameExclusive": 1047,
-      "peakFrame": 1040,
+      "startFrame": 1019,
+      "endFrameExclusive": 1026,
+      "peakFrame": 1019,
       "scaleMax": 1.0,
       "confidence": 0.558108,
       "status": "REVIEW_REQUIRED"
@@ -1279,9 +1254,9 @@
       "dtwLexicalAnchorsMs": [
         520
       ],
-      "startFrame": 1047,
-      "endFrameExclusive": 1057,
-      "peakFrame": 1047,
+      "startFrame": 1026,
+      "endFrameExclusive": 1036,
+      "peakFrame": 1026,
       "scaleMax": 1.0,
       "confidence": 0.651973,
       "status": "REVIEW_REQUIRED"
@@ -1298,9 +1273,9 @@
       "dtwLexicalAnchorsMs": [
         920
       ],
-      "startFrame": 1057,
-      "endFrameExclusive": 1071,
-      "peakFrame": 1057,
+      "startFrame": 1036,
+      "endFrameExclusive": 1050,
+      "peakFrame": 1036,
       "scaleMax": 1.0,
       "confidence": 0.838891,
       "status": "REVIEW_REQUIRED"
@@ -1317,9 +1292,9 @@
       "dtwLexicalAnchorsMs": [
         1400
       ],
-      "startFrame": 1071,
-      "endFrameExclusive": 1083,
-      "peakFrame": 1071,
+      "startFrame": 1050,
+      "endFrameExclusive": 1062,
+      "peakFrame": 1050,
       "scaleMax": 1.0,
       "confidence": 0.929262,
       "status": "REVIEW_REQUIRED"
@@ -1336,9 +1311,9 @@
       "dtwLexicalAnchorsMs": [
         1980
       ],
-      "startFrame": 1083,
-      "endFrameExclusive": 1103,
-      "peakFrame": 1100,
+      "startFrame": 1062,
+      "endFrameExclusive": 1082,
+      "peakFrame": 1079,
       "scaleMax": 1.027,
       "confidence": 0.802981,
       "status": "REVIEW_REQUIRED"
@@ -1357,9 +1332,9 @@
         2460,
         2700
       ],
-      "startFrame": 1103,
-      "endFrameExclusive": 1121,
-      "peakFrame": 1103,
+      "startFrame": 1082,
+      "endFrameExclusive": 1100,
+      "peakFrame": 1082,
       "scaleMax": 1.0,
       "confidence": 0.961198,
       "status": "REVIEW_REQUIRED"
@@ -1378,9 +1353,9 @@
         3160,
         3360
       ],
-      "startFrame": 1121,
-      "endFrameExclusive": 1140,
-      "peakFrame": 1121,
+      "startFrame": 1100,
+      "endFrameExclusive": 1119,
+      "peakFrame": 1100,
       "scaleMax": 1.0,
       "confidence": 0.943267,
       "status": "REVIEW_REQUIRED"
@@ -1397,9 +1372,9 @@
       "dtwLexicalAnchorsMs": [
         3740
       ],
-      "startFrame": 1140,
-      "endFrameExclusive": 1157,
-      "peakFrame": 1150,
+      "startFrame": 1119,
+      "endFrameExclusive": 1136,
+      "peakFrame": 1129,
       "scaleMax": 1.023,
       "confidence": 0.503204,
       "status": "REVIEW_REQUIRED"
@@ -1416,9 +1391,9 @@
       "dtwLexicalAnchorsMs": [
         4360
       ],
-      "startFrame": 1157,
-      "endFrameExclusive": 1186,
-      "peakFrame": 1174,
+      "startFrame": 1136,
+      "endFrameExclusive": 1165,
+      "peakFrame": 1153,
       "scaleMax": 1.032,
       "confidence": 0.920627,
       "status": "REVIEW_REQUIRED"
@@ -1435,9 +1410,9 @@
       "dtwLexicalAnchorsMs": [
         4980
       ],
-      "startFrame": 1186,
-      "endFrameExclusive": 1193,
-      "peakFrame": 1186,
+      "startFrame": 1165,
+      "endFrameExclusive": 1172,
+      "peakFrame": 1165,
       "scaleMax": 1.0,
       "confidence": 0.917027,
       "status": "REVIEW_REQUIRED"
@@ -1454,9 +1429,9 @@
       "dtwLexicalAnchorsMs": [
         5300
       ],
-      "startFrame": 1193,
-      "endFrameExclusive": 1202,
-      "peakFrame": 1193,
+      "startFrame": 1172,
+      "endFrameExclusive": 1181,
+      "peakFrame": 1172,
       "scaleMax": 1.0,
       "confidence": 0.860264,
       "status": "REVIEW_REQUIRED"
@@ -1473,9 +1448,9 @@
       "dtwLexicalAnchorsMs": [
         5580
       ],
-      "startFrame": 1202,
-      "endFrameExclusive": 1204,
-      "peakFrame": 1202,
+      "startFrame": 1181,
+      "endFrameExclusive": 1183,
+      "peakFrame": 1181,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -1493,9 +1468,9 @@
         5840,
         6020
       ],
-      "startFrame": 1204,
-      "endFrameExclusive": 1220,
-      "peakFrame": 1206,
+      "startFrame": 1183,
+      "endFrameExclusive": 1199,
+      "peakFrame": 1185,
       "scaleMax": 1.009,
       "confidence": 0.847408,
       "status": "REVIEW_REQUIRED"
@@ -1512,9 +1487,9 @@
       "dtwLexicalAnchorsMs": [
         6380
       ],
-      "startFrame": 1220,
-      "endFrameExclusive": 1238,
-      "peakFrame": 1220,
+      "startFrame": 1199,
+      "endFrameExclusive": 1217,
+      "peakFrame": 1199,
       "scaleMax": 1.0,
       "confidence": 0.924797,
       "status": "REVIEW_REQUIRED"
@@ -1531,9 +1506,9 @@
       "dtwLexicalAnchorsMs": [
         6880
       ],
-      "startFrame": 1238,
-      "endFrameExclusive": 1248,
-      "peakFrame": 1238,
+      "startFrame": 1217,
+      "endFrameExclusive": 1227,
+      "peakFrame": 1217,
       "scaleMax": 1.0,
       "confidence": 0.649192,
       "status": "REVIEW_REQUIRED"
@@ -1550,9 +1525,9 @@
       "dtwLexicalAnchorsMs": [
         7200
       ],
-      "startFrame": 1248,
-      "endFrameExclusive": 1260,
-      "peakFrame": 1248,
+      "startFrame": 1227,
+      "endFrameExclusive": 1239,
+      "peakFrame": 1227,
       "scaleMax": 1.0,
       "confidence": 0.659182,
       "status": "REVIEW_REQUIRED"
@@ -1570,9 +1545,9 @@
         7460,
         7520
       ],
-      "startFrame": 1260,
-      "endFrameExclusive": 1268,
-      "peakFrame": 1260,
+      "startFrame": 1239,
+      "endFrameExclusive": 1247,
+      "peakFrame": 1239,
       "scaleMax": 1.0,
       "confidence": 0.963446,
       "status": "REVIEW_REQUIRED"
@@ -1589,9 +1564,9 @@
       "dtwLexicalAnchorsMs": [
         7700
       ],
-      "startFrame": 1268,
-      "endFrameExclusive": 1276,
-      "peakFrame": 1268,
+      "startFrame": 1247,
+      "endFrameExclusive": 1255,
+      "peakFrame": 1247,
       "scaleMax": 1.0,
       "confidence": 0.775827,
       "status": "REVIEW_REQUIRED"
@@ -1609,9 +1584,9 @@
         7920,
         8120
       ],
-      "startFrame": 1276,
-      "endFrameExclusive": 1291,
-      "peakFrame": 1276,
+      "startFrame": 1255,
+      "endFrameExclusive": 1270,
+      "peakFrame": 1255,
       "scaleMax": 1.0,
       "confidence": 0.941536,
       "status": "REVIEW_REQUIRED"
@@ -1630,9 +1605,9 @@
         400,
         520
       ],
-      "startFrame": 1330,
-      "endFrameExclusive": 1347,
-      "peakFrame": 1330,
+      "startFrame": 1309,
+      "endFrameExclusive": 1326,
+      "peakFrame": 1309,
       "scaleMax": 1.0,
       "confidence": 0.755574,
       "status": "REVIEW_REQUIRED"
@@ -1649,9 +1624,9 @@
       "dtwLexicalAnchorsMs": [
         740
       ],
-      "startFrame": 1347,
-      "endFrameExclusive": 1354,
-      "peakFrame": 1347,
+      "startFrame": 1326,
+      "endFrameExclusive": 1333,
+      "peakFrame": 1326,
       "scaleMax": 1.0,
       "confidence": 0.990235,
       "status": "REVIEW_REQUIRED"
@@ -1668,9 +1643,9 @@
       "dtwLexicalAnchorsMs": [
         1020
       ],
-      "startFrame": 1354,
-      "endFrameExclusive": 1362,
-      "peakFrame": 1354,
+      "startFrame": 1333,
+      "endFrameExclusive": 1341,
+      "peakFrame": 1333,
       "scaleMax": 1.0,
       "confidence": 0.708367,
       "status": "REVIEW_REQUIRED"
@@ -1687,9 +1662,9 @@
       "dtwLexicalAnchorsMs": [
         1220
       ],
-      "startFrame": 1362,
-      "endFrameExclusive": 1367,
-      "peakFrame": 1362,
+      "startFrame": 1341,
+      "endFrameExclusive": 1346,
+      "peakFrame": 1341,
       "scaleMax": 1.0,
       "confidence": 0.98654,
       "status": "REVIEW_REQUIRED"
@@ -1708,9 +1683,9 @@
         1520,
         1620
       ],
-      "startFrame": 1367,
-      "endFrameExclusive": 1381,
-      "peakFrame": 1367,
+      "startFrame": 1346,
+      "endFrameExclusive": 1360,
+      "peakFrame": 1346,
       "scaleMax": 1.0,
       "confidence": 0.817798,
       "status": "REVIEW_REQUIRED"
@@ -1728,9 +1703,9 @@
         1900,
         2100
       ],
-      "startFrame": 1381,
-      "endFrameExclusive": 1399,
-      "peakFrame": 1393,
+      "startFrame": 1360,
+      "endFrameExclusive": 1378,
+      "peakFrame": 1372,
       "scaleMax": 1.019,
       "confidence": 0.183946,
       "status": "REVIEW_REQUIRED"
@@ -1749,9 +1724,9 @@
         2420,
         2520
       ],
-      "startFrame": 1399,
-      "endFrameExclusive": 1407,
-      "peakFrame": 1401,
+      "startFrame": 1378,
+      "endFrameExclusive": 1386,
+      "peakFrame": 1380,
       "scaleMax": 1.013,
       "confidence": 0.749275,
       "status": "REVIEW_REQUIRED"
@@ -1769,9 +1744,9 @@
         2680,
         2820
       ],
-      "startFrame": 1407,
-      "endFrameExclusive": 1418,
-      "peakFrame": 1415,
+      "startFrame": 1386,
+      "endFrameExclusive": 1397,
+      "peakFrame": 1394,
       "scaleMax": 1.011,
       "confidence": 0.909617,
       "status": "REVIEW_REQUIRED"
@@ -1788,9 +1763,9 @@
       "dtwLexicalAnchorsMs": [
         3020
       ],
-      "startFrame": 1418,
-      "endFrameExclusive": 1421,
-      "peakFrame": 1418,
+      "startFrame": 1397,
+      "endFrameExclusive": 1400,
+      "peakFrame": 1397,
       "scaleMax": 1.0,
       "confidence": 0.98638,
       "status": "REVIEW_REQUIRED"
@@ -1807,9 +1782,9 @@
       "dtwLexicalAnchorsMs": [
         3160
       ],
-      "startFrame": 1421,
-      "endFrameExclusive": 1429,
-      "peakFrame": 1421,
+      "startFrame": 1400,
+      "endFrameExclusive": 1408,
+      "peakFrame": 1400,
       "scaleMax": 1.0,
       "confidence": 0.9928,
       "status": "REVIEW_REQUIRED"
@@ -1826,9 +1801,9 @@
       "dtwLexicalAnchorsMs": [
         3400
       ],
-      "startFrame": 1429,
-      "endFrameExclusive": 1435,
-      "peakFrame": 1429,
+      "startFrame": 1408,
+      "endFrameExclusive": 1414,
+      "peakFrame": 1408,
       "scaleMax": 1.0,
       "confidence": 0.991733,
       "status": "REVIEW_REQUIRED"
@@ -1845,9 +1820,9 @@
       "dtwLexicalAnchorsMs": [
         3800
       ],
-      "startFrame": 1435,
-      "endFrameExclusive": 1451,
-      "peakFrame": 1435,
+      "startFrame": 1414,
+      "endFrameExclusive": 1430,
+      "peakFrame": 1414,
       "scaleMax": 1.0,
       "confidence": 0.943873,
       "status": "REVIEW_REQUIRED"
@@ -1865,9 +1840,9 @@
         5200,
         5340
       ],
-      "startFrame": 1479,
-      "endFrameExclusive": 1492,
-      "peakFrame": 1479,
+      "startFrame": 1458,
+      "endFrameExclusive": 1471,
+      "peakFrame": 1458,
       "scaleMax": 1.0,
       "confidence": 0.928313,
       "status": "REVIEW_REQUIRED"
@@ -1885,9 +1860,9 @@
         5560,
         5680
       ],
-      "startFrame": 1492,
-      "endFrameExclusive": 1501,
-      "peakFrame": 1492,
+      "startFrame": 1471,
+      "endFrameExclusive": 1480,
+      "peakFrame": 1471,
       "scaleMax": 1.0,
       "confidence": 0.9732,
       "status": "REVIEW_REQUIRED"
@@ -1905,9 +1880,9 @@
         5880,
         6040
       ],
-      "startFrame": 1501,
-      "endFrameExclusive": 1514,
-      "peakFrame": 1501,
+      "startFrame": 1480,
+      "endFrameExclusive": 1493,
+      "peakFrame": 1480,
       "scaleMax": 1.0,
       "confidence": 0.953878,
       "status": "REVIEW_REQUIRED"
@@ -1925,9 +1900,9 @@
         6360,
         6840
       ],
-      "startFrame": 1514,
-      "endFrameExclusive": 1540,
-      "peakFrame": 1523,
+      "startFrame": 1493,
+      "endFrameExclusive": 1519,
+      "peakFrame": 1502,
       "scaleMax": 1.008,
       "confidence": 0.829784,
       "status": "REVIEW_REQUIRED"
@@ -1945,9 +1920,9 @@
         7680,
         7840
       ],
-      "startFrame": 1552,
-      "endFrameExclusive": 1565,
-      "peakFrame": 1552,
+      "startFrame": 1531,
+      "endFrameExclusive": 1544,
+      "peakFrame": 1531,
       "scaleMax": 1.0,
       "confidence": 0.941175,
       "status": "REVIEW_REQUIRED"
@@ -1964,9 +1939,9 @@
       "dtwLexicalAnchorsMs": [
         7960
       ],
-      "startFrame": 1565,
-      "endFrameExclusive": 1570,
-      "peakFrame": 1565,
+      "startFrame": 1544,
+      "endFrameExclusive": 1549,
+      "peakFrame": 1544,
       "scaleMax": 1.0,
       "confidence": 0.975412,
       "status": "REVIEW_REQUIRED"
@@ -1983,9 +1958,9 @@
       "dtwLexicalAnchorsMs": [
         8140
       ],
-      "startFrame": 1570,
-      "endFrameExclusive": 1579,
-      "peakFrame": 1570,
+      "startFrame": 1549,
+      "endFrameExclusive": 1558,
+      "peakFrame": 1549,
       "scaleMax": 1.0,
       "confidence": 0.82583,
       "status": "REVIEW_REQUIRED"
@@ -2002,9 +1977,9 @@
       "dtwLexicalAnchorsMs": [
         8580
       ],
-      "startFrame": 1579,
-      "endFrameExclusive": 1596,
-      "peakFrame": 1591,
+      "startFrame": 1558,
+      "endFrameExclusive": 1575,
+      "peakFrame": 1570,
       "scaleMax": 1.022,
       "confidence": 0.698083,
       "status": "REVIEW_REQUIRED"
@@ -2022,9 +1997,9 @@
         9540,
         9720
       ],
-      "startFrame": 1606,
-      "endFrameExclusive": 1623,
-      "peakFrame": 1620,
+      "startFrame": 1585,
+      "endFrameExclusive": 1602,
+      "peakFrame": 1599,
       "scaleMax": 1.011,
       "confidence": 0.520885,
       "status": "REVIEW_REQUIRED"
@@ -2041,9 +2016,9 @@
       "dtwLexicalAnchorsMs": [
         9960
       ],
-      "startFrame": 1623,
-      "endFrameExclusive": 1630,
-      "peakFrame": 1623,
+      "startFrame": 1602,
+      "endFrameExclusive": 1609,
+      "peakFrame": 1602,
       "scaleMax": 1.0,
       "confidence": 0.542868,
       "status": "REVIEW_REQUIRED"
@@ -2060,9 +2035,9 @@
       "dtwLexicalAnchorsMs": [
         10140
       ],
-      "startFrame": 1630,
-      "endFrameExclusive": 1636,
-      "peakFrame": 1630,
+      "startFrame": 1609,
+      "endFrameExclusive": 1615,
+      "peakFrame": 1609,
       "scaleMax": 1.0,
       "confidence": 0.744213,
       "status": "REVIEW_REQUIRED"
@@ -2080,9 +2055,9 @@
         10380,
         10560
       ],
-      "startFrame": 1636,
-      "endFrameExclusive": 1651,
-      "peakFrame": 1647,
+      "startFrame": 1615,
+      "endFrameExclusive": 1630,
+      "peakFrame": 1626,
       "scaleMax": 1.015,
       "confidence": 0.645891,
       "status": "REVIEW_REQUIRED"
@@ -2100,9 +2075,9 @@
         10860,
         11000
       ],
-      "startFrame": 1651,
-      "endFrameExclusive": 1661,
-      "peakFrame": 1651,
+      "startFrame": 1630,
+      "endFrameExclusive": 1640,
+      "peakFrame": 1630,
       "scaleMax": 1.0,
       "confidence": 0.934619,
       "status": "REVIEW_REQUIRED"
@@ -2120,9 +2095,9 @@
         11180,
         11240
       ],
-      "startFrame": 1661,
-      "endFrameExclusive": 1669,
-      "peakFrame": 1661,
+      "startFrame": 1640,
+      "endFrameExclusive": 1648,
+      "peakFrame": 1640,
       "scaleMax": 1.0,
       "confidence": 0.988422,
       "status": "REVIEW_REQUIRED"
@@ -2139,9 +2114,9 @@
       "dtwLexicalAnchorsMs": [
         11540
       ],
-      "startFrame": 1669,
-      "endFrameExclusive": 1681,
-      "peakFrame": 1669,
+      "startFrame": 1648,
+      "endFrameExclusive": 1660,
+      "peakFrame": 1648,
       "scaleMax": 1.0,
       "confidence": 0.601945,
       "status": "REVIEW_REQUIRED"
@@ -2160,9 +2135,9 @@
         380,
         620
       ],
-      "startFrame": 1725,
-      "endFrameExclusive": 1743,
-      "peakFrame": 1725,
+      "startFrame": 1704,
+      "endFrameExclusive": 1722,
+      "peakFrame": 1704,
       "scaleMax": 1.0,
       "confidence": 0.95178,
       "status": "REVIEW_REQUIRED"
@@ -2179,9 +2154,9 @@
       "dtwLexicalAnchorsMs": [
         1020
       ],
-      "startFrame": 1743,
-      "endFrameExclusive": 1756,
-      "peakFrame": 1743,
+      "startFrame": 1722,
+      "endFrameExclusive": 1735,
+      "peakFrame": 1722,
       "scaleMax": 1.0,
       "confidence": 0.748107,
       "status": "REVIEW_REQUIRED"
@@ -2200,9 +2175,9 @@
         1320,
         1460
       ],
-      "startFrame": 1756,
-      "endFrameExclusive": 1769,
-      "peakFrame": 1756,
+      "startFrame": 1735,
+      "endFrameExclusive": 1748,
+      "peakFrame": 1735,
       "scaleMax": 1.0,
       "confidence": 0.971686,
       "status": "REVIEW_REQUIRED"
@@ -2219,9 +2194,9 @@
       "dtwLexicalAnchorsMs": [
         1640
       ],
-      "startFrame": 1769,
-      "endFrameExclusive": 1773,
-      "peakFrame": 1769,
+      "startFrame": 1748,
+      "endFrameExclusive": 1752,
+      "peakFrame": 1748,
       "scaleMax": 1.0,
       "confidence": 0.992074,
       "status": "REVIEW_REQUIRED"
@@ -2239,9 +2214,9 @@
         1900,
         2160
       ],
-      "startFrame": 1773,
-      "endFrameExclusive": 1793,
-      "peakFrame": 1789,
+      "startFrame": 1752,
+      "endFrameExclusive": 1772,
+      "peakFrame": 1768,
       "scaleMax": 1.01,
       "confidence": 0.536853,
       "status": "REVIEW_REQUIRED"
@@ -2259,9 +2234,9 @@
         2380,
         2620
       ],
-      "startFrame": 1793,
-      "endFrameExclusive": 1806,
-      "peakFrame": 1793,
+      "startFrame": 1772,
+      "endFrameExclusive": 1785,
+      "peakFrame": 1772,
       "scaleMax": 1.0,
       "confidence": 0.861359,
       "status": "REVIEW_REQUIRED"
@@ -2279,9 +2254,9 @@
         3340,
         3460
       ],
-      "startFrame": 1818,
-      "endFrameExclusive": 1829,
-      "peakFrame": 1818,
+      "startFrame": 1797,
+      "endFrameExclusive": 1808,
+      "peakFrame": 1797,
       "scaleMax": 1.0,
       "confidence": 0.801317,
       "status": "REVIEW_REQUIRED"
@@ -2298,9 +2273,9 @@
       "dtwLexicalAnchorsMs": [
         3700
       ],
-      "startFrame": 1829,
-      "endFrameExclusive": 1839,
-      "peakFrame": 1829,
+      "startFrame": 1808,
+      "endFrameExclusive": 1818,
+      "peakFrame": 1808,
       "scaleMax": 1.0,
       "confidence": 0.911225,
       "status": "REVIEW_REQUIRED"
@@ -2317,9 +2292,9 @@
       "dtwLexicalAnchorsMs": [
         4000
       ],
-      "startFrame": 1839,
-      "endFrameExclusive": 1854,
-      "peakFrame": 1839,
+      "startFrame": 1818,
+      "endFrameExclusive": 1833,
+      "peakFrame": 1818,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -2336,9 +2311,9 @@
       "dtwLexicalAnchorsMs": [
         4420
       ],
-      "startFrame": 1854,
-      "endFrameExclusive": 1858,
-      "peakFrame": 1854,
+      "startFrame": 1833,
+      "endFrameExclusive": 1837,
+      "peakFrame": 1833,
       "scaleMax": 1.0,
       "confidence": 0.846032,
       "status": "REVIEW_REQUIRED"
@@ -2356,9 +2331,9 @@
         4680,
         4760
       ],
-      "startFrame": 1858,
-      "endFrameExclusive": 1867,
-      "peakFrame": 1858,
+      "startFrame": 1837,
+      "endFrameExclusive": 1846,
+      "peakFrame": 1837,
       "scaleMax": 1.0,
       "confidence": 0.825245,
       "status": "REVIEW_REQUIRED"
@@ -2376,9 +2351,9 @@
         5000,
         5200
       ],
-      "startFrame": 1867,
-      "endFrameExclusive": 1881,
-      "peakFrame": 1867,
+      "startFrame": 1846,
+      "endFrameExclusive": 1860,
+      "peakFrame": 1846,
       "scaleMax": 1.0,
       "confidence": 0.734394,
       "status": "REVIEW_REQUIRED"
@@ -2396,9 +2371,9 @@
         5360,
         5500
       ],
-      "startFrame": 1881,
-      "endFrameExclusive": 1892,
-      "peakFrame": 1881,
+      "startFrame": 1860,
+      "endFrameExclusive": 1871,
+      "peakFrame": 1860,
       "scaleMax": 1.0,
       "confidence": 0.93826,
       "status": "REVIEW_REQUIRED"
@@ -2415,9 +2390,9 @@
       "dtwLexicalAnchorsMs": [
         5720
       ],
-      "startFrame": 1892,
-      "endFrameExclusive": 1896,
-      "peakFrame": 1892,
+      "startFrame": 1871,
+      "endFrameExclusive": 1875,
+      "peakFrame": 1871,
       "scaleMax": 1.0,
       "confidence": 0.851514,
       "status": "REVIEW_REQUIRED"
@@ -2435,9 +2410,9 @@
         6000,
         6220
       ],
-      "startFrame": 1896,
-      "endFrameExclusive": 1911,
-      "peakFrame": 1896,
+      "startFrame": 1875,
+      "endFrameExclusive": 1890,
+      "peakFrame": 1875,
       "scaleMax": 1.0,
       "confidence": 0.347748,
       "status": "REVIEW_REQUIRED"
@@ -2454,9 +2429,9 @@
       "dtwLexicalAnchorsMs": [
         6660
       ],
-      "startFrame": 1911,
-      "endFrameExclusive": 1929,
-      "peakFrame": 1911,
+      "startFrame": 1890,
+      "endFrameExclusive": 1908,
+      "peakFrame": 1890,
       "scaleMax": 1.0,
       "confidence": 0.917301,
       "status": "REVIEW_REQUIRED"
@@ -2473,9 +2448,9 @@
       "dtwLexicalAnchorsMs": [
         7520
       ],
-      "startFrame": 1943,
-      "endFrameExclusive": 1952,
-      "peakFrame": 1943,
+      "startFrame": 1922,
+      "endFrameExclusive": 1931,
+      "peakFrame": 1922,
       "scaleMax": 1.0,
       "confidence": 0.736771,
       "status": "REVIEW_REQUIRED"
@@ -2494,9 +2469,9 @@
         7940,
         7960
       ],
-      "startFrame": 1952,
-      "endFrameExclusive": 1965,
-      "peakFrame": 1952,
+      "startFrame": 1931,
+      "endFrameExclusive": 1944,
+      "peakFrame": 1931,
       "scaleMax": 1.0,
       "confidence": 0.377657,
       "status": "REVIEW_REQUIRED"
@@ -2513,9 +2488,9 @@
       "dtwLexicalAnchorsMs": [
         8120
       ],
-      "startFrame": 1965,
-      "endFrameExclusive": 1971,
-      "peakFrame": 1965,
+      "startFrame": 1944,
+      "endFrameExclusive": 1950,
+      "peakFrame": 1944,
       "scaleMax": 1.0,
       "confidence": 0.882632,
       "status": "REVIEW_REQUIRED"
@@ -2533,9 +2508,9 @@
         8400,
         8560
       ],
-      "startFrame": 1971,
-      "endFrameExclusive": 1987,
-      "peakFrame": 1971,
+      "startFrame": 1950,
+      "endFrameExclusive": 1966,
+      "peakFrame": 1950,
       "scaleMax": 1.0,
       "confidence": 0.989385,
       "status": "REVIEW_REQUIRED"
@@ -2553,9 +2528,9 @@
         9300,
         9400
       ],
-      "startFrame": 1997,
-      "endFrameExclusive": 2010,
-      "peakFrame": 1997,
+      "startFrame": 1976,
+      "endFrameExclusive": 1989,
+      "peakFrame": 1976,
       "scaleMax": 1.0,
       "confidence": 0.916369,
       "status": "REVIEW_REQUIRED"
@@ -2573,9 +2548,9 @@
         9620,
         9640
       ],
-      "startFrame": 2010,
-      "endFrameExclusive": 2015,
-      "peakFrame": 2010,
+      "startFrame": 1989,
+      "endFrameExclusive": 1994,
+      "peakFrame": 1989,
       "scaleMax": 1.0,
       "confidence": 0.945058,
       "status": "REVIEW_REQUIRED"
@@ -2593,9 +2568,9 @@
         9880,
         9980
       ],
-      "startFrame": 2015,
-      "endFrameExclusive": 2025,
-      "peakFrame": 2015,
+      "startFrame": 1994,
+      "endFrameExclusive": 2004,
+      "peakFrame": 1994,
       "scaleMax": 1.0,
       "confidence": 0.94615,
       "status": "REVIEW_REQUIRED"
@@ -2612,9 +2587,9 @@
       "dtwLexicalAnchorsMs": [
         10180
       ],
-      "startFrame": 2025,
-      "endFrameExclusive": 2031,
-      "peakFrame": 2025,
+      "startFrame": 2004,
+      "endFrameExclusive": 2010,
+      "peakFrame": 2004,
       "scaleMax": 1.0,
       "confidence": 0.977049,
       "status": "REVIEW_REQUIRED"
@@ -2633,9 +2608,9 @@
         10440,
         10580
       ],
-      "startFrame": 2031,
-      "endFrameExclusive": 2040,
-      "peakFrame": 2031,
+      "startFrame": 2010,
+      "endFrameExclusive": 2019,
+      "peakFrame": 2010,
       "scaleMax": 1.0,
       "confidence": 0.961549,
       "status": "REVIEW_REQUIRED"
@@ -2654,273 +2629,12 @@
         10720,
         10860
       ],
-      "startFrame": 2040,
-      "endFrameExclusive": 2053,
-      "peakFrame": 2040,
+      "startFrame": 2019,
+      "endFrameExclusive": 2032,
+      "peakFrame": 2019,
       "scaleMax": 1.0,
       "confidence": 0.449203,
       "status": "REVIEW_REQUIRED"
-    },
-    {
-      "name": "S06 — ASR Word 01",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "Nah",
-      "text": "NAH",
-      "rawStartMs": 70,
-      "rawEndMs": 300,
-      "proposedStartMs": 66.66666666666667,
-      "proposedEndMs": 266.6666666666667,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2187,
-      "endFrameExclusive": 2193,
-      "peakFrame": 2187,
-      "scaleMax": 1.0,
-      "confidence": 0.40086,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 70,
-      "historicalAsrEndMs": 300,
-      "historicalDtwAnchorsMs": [
-        160
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 02",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "sekarang",
-      "text": "SEKARANG",
-      "rawStartMs": 300,
-      "rawEndMs": 700,
-      "proposedStartMs": 266.6666666666667,
-      "proposedEndMs": 633.3333333333334,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2193,
-      "endFrameExclusive": 2204,
-      "peakFrame": 2193,
-      "scaleMax": 1.0,
-      "confidence": 0.913271,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 300,
-      "historicalAsrEndMs": 700,
-      "historicalDtwAnchorsMs": [
-        520
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 03",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "udah",
-      "text": "UDAH",
-      "rawStartMs": 700,
-      "rawEndMs": 950,
-      "proposedStartMs": 633.3333333333334,
-      "proposedEndMs": 866.6666666666666,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2204,
-      "endFrameExclusive": 2211,
-      "peakFrame": 2204,
-      "scaleMax": 1.0,
-      "confidence": 0.648315,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 700,
-      "historicalAsrEndMs": 950,
-      "historicalDtwAnchorsMs": [
-        800
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 04",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "bisa",
-      "text": "BISA",
-      "rawStartMs": 950,
-      "rawEndMs": 1200,
-      "proposedStartMs": 866.6666666666666,
-      "proposedEndMs": 1100.0,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2211,
-      "endFrameExclusive": 2218,
-      "peakFrame": 2211,
-      "scaleMax": 1.0,
-      "confidence": 0.995104,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 950,
-      "historicalAsrEndMs": 1200,
-      "historicalDtwAnchorsMs": [
-        1080
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 05",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "langsung",
-      "text": "LANGSUNG",
-      "rawStartMs": 1200,
-      "rawEndMs": 1700,
-      "proposedStartMs": 1100.0,
-      "proposedEndMs": 1566.6666666666667,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2218,
-      "endFrameExclusive": 2232,
-      "peakFrame": 2218,
-      "scaleMax": 1.0,
-      "confidence": 0.997847,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 1200,
-      "historicalAsrEndMs": 1700,
-      "historicalDtwAnchorsMs": [
-        1320,
-        1440
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 06",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "reprint,",
-      "text": "NGE-PRINT",
-      "rawStartMs": 1700,
-      "rawEndMs": 2490,
-      "proposedStartMs": 1566.6666666666667,
-      "proposedEndMs": 2033.3333333333333,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2232,
-      "endFrameExclusive": 2246,
-      "peakFrame": 2232,
-      "scaleMax": 1.0,
-      "confidence": 0.0694206,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 1700,
-      "historicalAsrEndMs": 2490,
-      "historicalDtwAnchorsMs": [
-        1740,
-        1900
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 07",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "asalkan",
-      "text": "ASALKAN",
-      "rawStartMs": 2490,
-      "rawEndMs": 2970,
-      "proposedStartMs": 2033.3333333333333,
-      "proposedEndMs": 2666.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2246,
-      "endFrameExclusive": 2265,
-      "peakFrame": 2246,
-      "scaleMax": 1.0,
-      "confidence": 0.419417,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 2490,
-      "historicalAsrEndMs": 2970,
-      "historicalDtwAnchorsMs": [
-        2860,
-        3040,
-        3180
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 08",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "komputer",
-      "text": "KOMPUTER",
-      "rawStartMs": 2970,
-      "rawEndMs": 3740,
-      "proposedStartMs": 2666.6666666666665,
-      "proposedEndMs": 3066.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2265,
-      "endFrameExclusive": 2277,
-      "peakFrame": 2265,
-      "scaleMax": 1.0,
-      "confidence": 0.970754,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 2970,
-      "historicalAsrEndMs": 3740,
-      "historicalDtwAnchorsMs": [
-        3420,
-        3640
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 09",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "utama",
-      "text": "UTAMA",
-      "rawStartMs": 3740,
-      "rawEndMs": 4220,
-      "proposedStartMs": 3066.6666666666665,
-      "proposedEndMs": 3466.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2277,
-      "endFrameExclusive": 2289,
-      "peakFrame": 2277,
-      "scaleMax": 1.0,
-      "confidence": 0.985208,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 3740,
-      "historicalAsrEndMs": 4220,
-      "historicalDtwAnchorsMs": [
-        4000,
-        4200
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 10",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "gak",
-      "text": "GAK",
-      "rawStartMs": 4220,
-      "rawEndMs": 4510,
-      "proposedStartMs": 3466.6666666666665,
-      "proposedEndMs": 3733.3333333333335,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2289,
-      "endFrameExclusive": 2297,
-      "peakFrame": 2289,
-      "scaleMax": 1.0,
-      "confidence": 0.346201,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 4220,
-      "historicalAsrEndMs": 4510,
-      "historicalDtwAnchorsMs": [
-        4500
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 11",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "dimatikan.",
-      "text": "DIMATIKAN",
-      "rawStartMs": 4510,
-      "rawEndMs": 5500,
-      "proposedStartMs": 3733.3333333333335,
-      "proposedEndMs": 4633.333333333333,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2297,
-      "endFrameExclusive": 2324,
-      "peakFrame": 2297,
-      "scaleMax": 1.0,
-      "confidence": 0.886661,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 4510,
-      "historicalAsrEndMs": 5500,
-      "historicalDtwAnchorsMs": [
-        4660,
-        4820,
-        5060
-      ]
     },
     {
       "name": "S07 — ASR Word 01",
@@ -2935,9 +2649,9 @@
         100,
         260
       ],
-      "startFrame": 2438,
-      "endFrameExclusive": 2445,
-      "peakFrame": 2438,
+      "startFrame": 2066,
+      "endFrameExclusive": 2073,
+      "peakFrame": 2066,
       "scaleMax": 1.0,
       "confidence": 0.303517,
       "status": "REVIEW_REQUIRED"
@@ -2954,9 +2668,9 @@
       "dtwLexicalAnchorsMs": [
         540
       ],
-      "startFrame": 2445,
-      "endFrameExclusive": 2453,
-      "peakFrame": 2445,
+      "startFrame": 2073,
+      "endFrameExclusive": 2081,
+      "peakFrame": 2073,
       "scaleMax": 1.0,
       "confidence": 0.93264,
       "status": "REVIEW_REQUIRED"
@@ -2973,9 +2687,9 @@
       "dtwLexicalAnchorsMs": [
         840
       ],
-      "startFrame": 2453,
-      "endFrameExclusive": 2463,
-      "peakFrame": 2453,
+      "startFrame": 2081,
+      "endFrameExclusive": 2091,
+      "peakFrame": 2081,
       "scaleMax": 1.0,
       "confidence": 0.994353,
       "status": "REVIEW_REQUIRED"
@@ -2994,9 +2708,9 @@
         1200,
         1380
       ],
-      "startFrame": 2463,
-      "endFrameExclusive": 2484,
-      "peakFrame": 2478,
+      "startFrame": 2091,
+      "endFrameExclusive": 2112,
+      "peakFrame": 2106,
       "scaleMax": 1.014,
       "confidence": 0.985099,
       "status": "REVIEW_REQUIRED"
@@ -3014,9 +2728,9 @@
         1660,
         1800
       ],
-      "startFrame": 2484,
-      "endFrameExclusive": 2491,
-      "peakFrame": 2484,
+      "startFrame": 2112,
+      "endFrameExclusive": 2119,
+      "peakFrame": 2112,
       "scaleMax": 1.0,
       "confidence": 0.802835,
       "status": "REVIEW_REQUIRED"
@@ -3033,9 +2747,9 @@
       "dtwLexicalAnchorsMs": [
         1980
       ],
-      "startFrame": 2491,
-      "endFrameExclusive": 2505,
-      "peakFrame": 2491,
+      "startFrame": 2119,
+      "endFrameExclusive": 2133,
+      "peakFrame": 2119,
       "scaleMax": 1.0,
       "confidence": 0.90438,
       "status": "REVIEW_REQUIRED"
@@ -3052,9 +2766,9 @@
       "dtwLexicalAnchorsMs": [
         2560
       ],
-      "startFrame": 2505,
-      "endFrameExclusive": 2523,
-      "peakFrame": 2514,
+      "startFrame": 2133,
+      "endFrameExclusive": 2151,
+      "peakFrame": 2142,
       "scaleMax": 1.024,
       "confidence": 0.953534,
       "status": "REVIEW_REQUIRED"
@@ -3072,9 +2786,9 @@
         2980,
         3180
       ],
-      "startFrame": 2523,
-      "endFrameExclusive": 2530,
-      "peakFrame": 2523,
+      "startFrame": 2151,
+      "endFrameExclusive": 2158,
+      "peakFrame": 2151,
       "scaleMax": 1.0,
       "confidence": 0.886465,
       "status": "REVIEW_REQUIRED"
@@ -3092,9 +2806,9 @@
         3400,
         3560
       ],
-      "startFrame": 2530,
-      "endFrameExclusive": 2541,
-      "peakFrame": 2530,
+      "startFrame": 2158,
+      "endFrameExclusive": 2169,
+      "peakFrame": 2158,
       "scaleMax": 1.0,
       "confidence": 0.988268,
       "status": "REVIEW_REQUIRED"
@@ -3111,9 +2825,9 @@
       "dtwLexicalAnchorsMs": [
         3760
       ],
-      "startFrame": 2541,
-      "endFrameExclusive": 2546,
-      "peakFrame": 2541,
+      "startFrame": 2169,
+      "endFrameExclusive": 2174,
+      "peakFrame": 2169,
       "scaleMax": 1.0,
       "confidence": 0.99136,
       "status": "REVIEW_REQUIRED"
@@ -3131,9 +2845,9 @@
         4020,
         4120
       ],
-      "startFrame": 2546,
-      "endFrameExclusive": 2556,
-      "peakFrame": 2546,
+      "startFrame": 2174,
+      "endFrameExclusive": 2184,
+      "peakFrame": 2174,
       "scaleMax": 1.0,
       "confidence": 0.986929,
       "status": "REVIEW_REQUIRED"
@@ -3151,9 +2865,9 @@
         4320,
         4620
       ],
-      "startFrame": 2556,
-      "endFrameExclusive": 2581,
-      "peakFrame": 2556,
+      "startFrame": 2184,
+      "endFrameExclusive": 2209,
+      "peakFrame": 2184,
       "scaleMax": 1.0,
       "confidence": 0.993205,
       "status": "REVIEW_REQUIRED"
@@ -3172,9 +2886,9 @@
       "dtwLexicalAnchorsMs": [
         9900
       ],
-      "startFrame": 607,
-      "endFrameExclusive": 614,
-      "peakFrame": 607,
+      "startFrame": 586,
+      "endFrameExclusive": 593,
+      "peakFrame": 586,
       "scaleMax": 1.0,
       "confidence": 0.99962,
       "status": "REVIEW_REQUIRED"
@@ -3191,9 +2905,9 @@
       "dtwLexicalAnchorsMs": [
         3920
       ],
-      "startFrame": 770,
-      "endFrameExclusive": 772,
-      "peakFrame": 770,
+      "startFrame": 749,
+      "endFrameExclusive": 751,
+      "peakFrame": 749,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -3210,9 +2924,9 @@
       "dtwLexicalAnchorsMs": [
         5500
       ],
-      "startFrame": 802,
-      "endFrameExclusive": 814,
-      "peakFrame": 802,
+      "startFrame": 781,
+      "endFrameExclusive": 793,
+      "peakFrame": 781,
       "scaleMax": 1.0,
       "confidence": 0.524325,
       "status": "REVIEW_REQUIRED"
@@ -3229,9 +2943,9 @@
       "dtwLexicalAnchorsMs": [
         5580
       ],
-      "startFrame": 1202,
-      "endFrameExclusive": 1204,
-      "peakFrame": 1202,
+      "startFrame": 1181,
+      "endFrameExclusive": 1183,
+      "peakFrame": 1181,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -3250,9 +2964,9 @@
         400,
         520
       ],
-      "startFrame": 1330,
-      "endFrameExclusive": 1347,
-      "peakFrame": 1330,
+      "startFrame": 1309,
+      "endFrameExclusive": 1326,
+      "peakFrame": 1309,
       "scaleMax": 1.0,
       "confidence": 0.755574,
       "status": "REVIEW_REQUIRED"
@@ -3269,9 +2983,9 @@
       "dtwLexicalAnchorsMs": [
         740
       ],
-      "startFrame": 1347,
-      "endFrameExclusive": 1354,
-      "peakFrame": 1347,
+      "startFrame": 1326,
+      "endFrameExclusive": 1333,
+      "peakFrame": 1326,
       "scaleMax": 1.0,
       "confidence": 0.990235,
       "status": "REVIEW_REQUIRED"
@@ -3288,9 +3002,9 @@
       "dtwLexicalAnchorsMs": [
         1020
       ],
-      "startFrame": 1354,
-      "endFrameExclusive": 1362,
-      "peakFrame": 1354,
+      "startFrame": 1333,
+      "endFrameExclusive": 1341,
+      "peakFrame": 1333,
       "scaleMax": 1.0,
       "confidence": 0.708367,
       "status": "REVIEW_REQUIRED"
@@ -3307,9 +3021,9 @@
       "dtwLexicalAnchorsMs": [
         1220
       ],
-      "startFrame": 1362,
-      "endFrameExclusive": 1367,
-      "peakFrame": 1362,
+      "startFrame": 1341,
+      "endFrameExclusive": 1346,
+      "peakFrame": 1341,
       "scaleMax": 1.0,
       "confidence": 0.98654,
       "status": "REVIEW_REQUIRED"
@@ -3328,9 +3042,9 @@
         1520,
         1620
       ],
-      "startFrame": 1367,
-      "endFrameExclusive": 1381,
-      "peakFrame": 1367,
+      "startFrame": 1346,
+      "endFrameExclusive": 1360,
+      "peakFrame": 1346,
       "scaleMax": 1.0,
       "confidence": 0.817798,
       "status": "REVIEW_REQUIRED"
@@ -3347,9 +3061,9 @@
       "dtwLexicalAnchorsMs": [
         3020
       ],
-      "startFrame": 1418,
-      "endFrameExclusive": 1421,
-      "peakFrame": 1418,
+      "startFrame": 1397,
+      "endFrameExclusive": 1400,
+      "peakFrame": 1397,
       "scaleMax": 1.0,
       "confidence": 0.98638,
       "status": "REVIEW_REQUIRED"
@@ -3366,9 +3080,9 @@
       "dtwLexicalAnchorsMs": [
         3160
       ],
-      "startFrame": 1421,
-      "endFrameExclusive": 1429,
-      "peakFrame": 1421,
+      "startFrame": 1400,
+      "endFrameExclusive": 1408,
+      "peakFrame": 1400,
       "scaleMax": 1.0,
       "confidence": 0.9928,
       "status": "REVIEW_REQUIRED"
@@ -3385,9 +3099,9 @@
       "dtwLexicalAnchorsMs": [
         3800
       ],
-      "startFrame": 1435,
-      "endFrameExclusive": 1451,
-      "peakFrame": 1435,
+      "startFrame": 1414,
+      "endFrameExclusive": 1430,
+      "peakFrame": 1414,
       "scaleMax": 1.0,
       "confidence": 0.943873,
       "status": "REVIEW_REQUIRED"
@@ -3405,9 +3119,9 @@
         5200,
         5340
       ],
-      "startFrame": 1479,
-      "endFrameExclusive": 1492,
-      "peakFrame": 1479,
+      "startFrame": 1458,
+      "endFrameExclusive": 1471,
+      "peakFrame": 1458,
       "scaleMax": 1.0,
       "confidence": 0.928313,
       "status": "REVIEW_REQUIRED"
@@ -3425,9 +3139,9 @@
         5560,
         5680
       ],
-      "startFrame": 1492,
-      "endFrameExclusive": 1501,
-      "peakFrame": 1492,
+      "startFrame": 1471,
+      "endFrameExclusive": 1480,
+      "peakFrame": 1471,
       "scaleMax": 1.0,
       "confidence": 0.9732,
       "status": "REVIEW_REQUIRED"
@@ -3445,9 +3159,9 @@
         5880,
         6040
       ],
-      "startFrame": 1501,
-      "endFrameExclusive": 1514,
-      "peakFrame": 1501,
+      "startFrame": 1480,
+      "endFrameExclusive": 1493,
+      "peakFrame": 1480,
       "scaleMax": 1.0,
       "confidence": 0.953878,
       "status": "REVIEW_REQUIRED"
@@ -3465,9 +3179,9 @@
         6360,
         6840
       ],
-      "startFrame": 1514,
-      "endFrameExclusive": 1540,
-      "peakFrame": 1523,
+      "startFrame": 1493,
+      "endFrameExclusive": 1519,
+      "peakFrame": 1502,
       "scaleMax": 1.008,
       "confidence": 0.829784,
       "status": "REVIEW_REQUIRED"
@@ -3485,9 +3199,9 @@
         7680,
         7840
       ],
-      "startFrame": 1552,
-      "endFrameExclusive": 1565,
-      "peakFrame": 1552,
+      "startFrame": 1531,
+      "endFrameExclusive": 1544,
+      "peakFrame": 1531,
       "scaleMax": 1.0,
       "confidence": 0.941175,
       "status": "REVIEW_REQUIRED"
@@ -3504,9 +3218,9 @@
       "dtwLexicalAnchorsMs": [
         7960
       ],
-      "startFrame": 1565,
-      "endFrameExclusive": 1570,
-      "peakFrame": 1565,
+      "startFrame": 1544,
+      "endFrameExclusive": 1549,
+      "peakFrame": 1544,
       "scaleMax": 1.0,
       "confidence": 0.975412,
       "status": "REVIEW_REQUIRED"
@@ -3523,9 +3237,9 @@
       "dtwLexicalAnchorsMs": [
         8140
       ],
-      "startFrame": 1570,
-      "endFrameExclusive": 1579,
-      "peakFrame": 1570,
+      "startFrame": 1549,
+      "endFrameExclusive": 1558,
+      "peakFrame": 1549,
       "scaleMax": 1.0,
       "confidence": 0.82583,
       "status": "REVIEW_REQUIRED"
@@ -3542,9 +3256,9 @@
       "dtwLexicalAnchorsMs": [
         8580
       ],
-      "startFrame": 1579,
-      "endFrameExclusive": 1596,
-      "peakFrame": 1591,
+      "startFrame": 1558,
+      "endFrameExclusive": 1575,
+      "peakFrame": 1570,
       "scaleMax": 1.022,
       "confidence": 0.698083,
       "status": "REVIEW_REQUIRED"
@@ -3562,9 +3276,9 @@
         9540,
         9720
       ],
-      "startFrame": 1606,
-      "endFrameExclusive": 1623,
-      "peakFrame": 1620,
+      "startFrame": 1585,
+      "endFrameExclusive": 1602,
+      "peakFrame": 1599,
       "scaleMax": 1.011,
       "confidence": 0.520885,
       "status": "REVIEW_REQUIRED"
@@ -3581,9 +3295,9 @@
       "dtwLexicalAnchorsMs": [
         9960
       ],
-      "startFrame": 1623,
-      "endFrameExclusive": 1630,
-      "peakFrame": 1623,
+      "startFrame": 1602,
+      "endFrameExclusive": 1609,
+      "peakFrame": 1602,
       "scaleMax": 1.0,
       "confidence": 0.542868,
       "status": "REVIEW_REQUIRED"
@@ -3600,9 +3314,9 @@
       "dtwLexicalAnchorsMs": [
         10140
       ],
-      "startFrame": 1630,
-      "endFrameExclusive": 1636,
-      "peakFrame": 1630,
+      "startFrame": 1609,
+      "endFrameExclusive": 1615,
+      "peakFrame": 1609,
       "scaleMax": 1.0,
       "confidence": 0.744213,
       "status": "REVIEW_REQUIRED"
@@ -3620,9 +3334,9 @@
         10380,
         10560
       ],
-      "startFrame": 1636,
-      "endFrameExclusive": 1651,
-      "peakFrame": 1647,
+      "startFrame": 1615,
+      "endFrameExclusive": 1630,
+      "peakFrame": 1626,
       "scaleMax": 1.015,
       "confidence": 0.645891,
       "status": "REVIEW_REQUIRED"
@@ -3639,9 +3353,9 @@
       "dtwLexicalAnchorsMs": [
         11540
       ],
-      "startFrame": 1669,
-      "endFrameExclusive": 1681,
-      "peakFrame": 1669,
+      "startFrame": 1648,
+      "endFrameExclusive": 1660,
+      "peakFrame": 1648,
       "scaleMax": 1.0,
       "confidence": 0.601945,
       "status": "REVIEW_REQUIRED"
@@ -3658,9 +3372,9 @@
       "dtwLexicalAnchorsMs": [
         1020
       ],
-      "startFrame": 1743,
-      "endFrameExclusive": 1756,
-      "peakFrame": 1743,
+      "startFrame": 1722,
+      "endFrameExclusive": 1735,
+      "peakFrame": 1722,
       "scaleMax": 1.0,
       "confidence": 0.748107,
       "status": "REVIEW_REQUIRED"
@@ -3679,9 +3393,9 @@
         1320,
         1460
       ],
-      "startFrame": 1756,
-      "endFrameExclusive": 1769,
-      "peakFrame": 1756,
+      "startFrame": 1735,
+      "endFrameExclusive": 1748,
+      "peakFrame": 1735,
       "scaleMax": 1.0,
       "confidence": 0.971686,
       "status": "REVIEW_REQUIRED"
@@ -3699,9 +3413,9 @@
         2380,
         2620
       ],
-      "startFrame": 1793,
-      "endFrameExclusive": 1806,
-      "peakFrame": 1793,
+      "startFrame": 1772,
+      "endFrameExclusive": 1785,
+      "peakFrame": 1772,
       "scaleMax": 1.0,
       "confidence": 0.861359,
       "status": "REVIEW_REQUIRED"
@@ -3719,9 +3433,9 @@
         3340,
         3460
       ],
-      "startFrame": 1818,
-      "endFrameExclusive": 1829,
-      "peakFrame": 1818,
+      "startFrame": 1797,
+      "endFrameExclusive": 1808,
+      "peakFrame": 1797,
       "scaleMax": 1.0,
       "confidence": 0.801317,
       "status": "REVIEW_REQUIRED"
@@ -3738,9 +3452,9 @@
       "dtwLexicalAnchorsMs": [
         3700
       ],
-      "startFrame": 1829,
-      "endFrameExclusive": 1839,
-      "peakFrame": 1829,
+      "startFrame": 1808,
+      "endFrameExclusive": 1818,
+      "peakFrame": 1808,
       "scaleMax": 1.0,
       "confidence": 0.911225,
       "status": "REVIEW_REQUIRED"
@@ -3757,9 +3471,9 @@
       "dtwLexicalAnchorsMs": [
         4000
       ],
-      "startFrame": 1839,
-      "endFrameExclusive": 1854,
-      "peakFrame": 1839,
+      "startFrame": 1818,
+      "endFrameExclusive": 1833,
+      "peakFrame": 1818,
       "scaleMax": 1.0,
       "confidence": null,
       "status": "REVIEW_REQUIRED"
@@ -3776,9 +3490,9 @@
       "dtwLexicalAnchorsMs": [
         6660
       ],
-      "startFrame": 1911,
-      "endFrameExclusive": 1929,
-      "peakFrame": 1911,
+      "startFrame": 1890,
+      "endFrameExclusive": 1908,
+      "peakFrame": 1890,
       "scaleMax": 1.0,
       "confidence": 0.917301,
       "status": "REVIEW_REQUIRED"
@@ -3795,9 +3509,9 @@
       "dtwLexicalAnchorsMs": [
         7520
       ],
-      "startFrame": 1943,
-      "endFrameExclusive": 1952,
-      "peakFrame": 1943,
+      "startFrame": 1922,
+      "endFrameExclusive": 1931,
+      "peakFrame": 1922,
       "scaleMax": 1.0,
       "confidence": 0.736771,
       "status": "REVIEW_REQUIRED"
@@ -3816,9 +3530,9 @@
         7940,
         7960
       ],
-      "startFrame": 1952,
-      "endFrameExclusive": 1965,
-      "peakFrame": 1952,
+      "startFrame": 1931,
+      "endFrameExclusive": 1944,
+      "peakFrame": 1931,
       "scaleMax": 1.0,
       "confidence": 0.377657,
       "status": "REVIEW_REQUIRED"
@@ -3835,9 +3549,9 @@
       "dtwLexicalAnchorsMs": [
         8120
       ],
-      "startFrame": 1965,
-      "endFrameExclusive": 1971,
-      "peakFrame": 1965,
+      "startFrame": 1944,
+      "endFrameExclusive": 1950,
+      "peakFrame": 1944,
       "scaleMax": 1.0,
       "confidence": 0.882632,
       "status": "REVIEW_REQUIRED"
@@ -3855,9 +3569,9 @@
         8400,
         8560
       ],
-      "startFrame": 1971,
-      "endFrameExclusive": 1987,
-      "peakFrame": 1971,
+      "startFrame": 1950,
+      "endFrameExclusive": 1966,
+      "peakFrame": 1950,
       "scaleMax": 1.0,
       "confidence": 0.989385,
       "status": "REVIEW_REQUIRED"
@@ -3875,9 +3589,9 @@
         9300,
         9400
       ],
-      "startFrame": 1997,
-      "endFrameExclusive": 2010,
-      "peakFrame": 1997,
+      "startFrame": 1976,
+      "endFrameExclusive": 1989,
+      "peakFrame": 1976,
       "scaleMax": 1.0,
       "confidence": 0.916369,
       "status": "REVIEW_REQUIRED"
@@ -3896,273 +3610,12 @@
         10720,
         10860
       ],
-      "startFrame": 2040,
-      "endFrameExclusive": 2053,
-      "peakFrame": 2040,
+      "startFrame": 2019,
+      "endFrameExclusive": 2032,
+      "peakFrame": 2019,
       "scaleMax": 1.0,
       "confidence": 0.449203,
       "status": "REVIEW_REQUIRED"
-    },
-    {
-      "name": "S06 — ASR Word 01",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "Nah",
-      "text": "NAH",
-      "rawStartMs": 70,
-      "rawEndMs": 300,
-      "proposedStartMs": 66.66666666666667,
-      "proposedEndMs": 266.6666666666667,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2187,
-      "endFrameExclusive": 2193,
-      "peakFrame": 2187,
-      "scaleMax": 1.0,
-      "confidence": 0.40086,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 70,
-      "historicalAsrEndMs": 300,
-      "historicalDtwAnchorsMs": [
-        160
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 02",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "sekarang",
-      "text": "SEKARANG",
-      "rawStartMs": 300,
-      "rawEndMs": 700,
-      "proposedStartMs": 266.6666666666667,
-      "proposedEndMs": 633.3333333333334,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2193,
-      "endFrameExclusive": 2204,
-      "peakFrame": 2193,
-      "scaleMax": 1.0,
-      "confidence": 0.913271,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 300,
-      "historicalAsrEndMs": 700,
-      "historicalDtwAnchorsMs": [
-        520
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 03",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "udah",
-      "text": "UDAH",
-      "rawStartMs": 700,
-      "rawEndMs": 950,
-      "proposedStartMs": 633.3333333333334,
-      "proposedEndMs": 866.6666666666666,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2204,
-      "endFrameExclusive": 2211,
-      "peakFrame": 2204,
-      "scaleMax": 1.0,
-      "confidence": 0.648315,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 700,
-      "historicalAsrEndMs": 950,
-      "historicalDtwAnchorsMs": [
-        800
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 04",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "bisa",
-      "text": "BISA",
-      "rawStartMs": 950,
-      "rawEndMs": 1200,
-      "proposedStartMs": 866.6666666666666,
-      "proposedEndMs": 1100.0,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2211,
-      "endFrameExclusive": 2218,
-      "peakFrame": 2211,
-      "scaleMax": 1.0,
-      "confidence": 0.995104,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 950,
-      "historicalAsrEndMs": 1200,
-      "historicalDtwAnchorsMs": [
-        1080
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 05",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "langsung",
-      "text": "LANGSUNG",
-      "rawStartMs": 1200,
-      "rawEndMs": 1700,
-      "proposedStartMs": 1100.0,
-      "proposedEndMs": 1566.6666666666667,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2218,
-      "endFrameExclusive": 2232,
-      "peakFrame": 2218,
-      "scaleMax": 1.0,
-      "confidence": 0.997847,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 1200,
-      "historicalAsrEndMs": 1700,
-      "historicalDtwAnchorsMs": [
-        1320,
-        1440
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 06",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "reprint,",
-      "text": "NGE-PRINT",
-      "rawStartMs": 1700,
-      "rawEndMs": 2490,
-      "proposedStartMs": 1566.6666666666667,
-      "proposedEndMs": 2033.3333333333333,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2232,
-      "endFrameExclusive": 2246,
-      "peakFrame": 2232,
-      "scaleMax": 1.0,
-      "confidence": 0.0694206,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 1700,
-      "historicalAsrEndMs": 2490,
-      "historicalDtwAnchorsMs": [
-        1740,
-        1900
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 07",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "asalkan",
-      "text": "ASALKAN",
-      "rawStartMs": 2490,
-      "rawEndMs": 2970,
-      "proposedStartMs": 2033.3333333333333,
-      "proposedEndMs": 2666.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2246,
-      "endFrameExclusive": 2265,
-      "peakFrame": 2246,
-      "scaleMax": 1.0,
-      "confidence": 0.419417,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 2490,
-      "historicalAsrEndMs": 2970,
-      "historicalDtwAnchorsMs": [
-        2860,
-        3040,
-        3180
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 08",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "komputer",
-      "text": "KOMPUTER",
-      "rawStartMs": 2970,
-      "rawEndMs": 3740,
-      "proposedStartMs": 2666.6666666666665,
-      "proposedEndMs": 3066.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2265,
-      "endFrameExclusive": 2277,
-      "peakFrame": 2265,
-      "scaleMax": 1.0,
-      "confidence": 0.970754,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 2970,
-      "historicalAsrEndMs": 3740,
-      "historicalDtwAnchorsMs": [
-        3420,
-        3640
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 09",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "utama",
-      "text": "UTAMA",
-      "rawStartMs": 3740,
-      "rawEndMs": 4220,
-      "proposedStartMs": 3066.6666666666665,
-      "proposedEndMs": 3466.6666666666665,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2277,
-      "endFrameExclusive": 2289,
-      "peakFrame": 2277,
-      "scaleMax": 1.0,
-      "confidence": 0.985208,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 3740,
-      "historicalAsrEndMs": 4220,
-      "historicalDtwAnchorsMs": [
-        4000,
-        4200
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 10",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "gak",
-      "text": "GAK",
-      "rawStartMs": 4220,
-      "rawEndMs": 4510,
-      "proposedStartMs": 3466.6666666666665,
-      "proposedEndMs": 3733.3333333333335,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2289,
-      "endFrameExclusive": 2297,
-      "peakFrame": 2289,
-      "scaleMax": 1.0,
-      "confidence": 0.346201,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 4220,
-      "historicalAsrEndMs": 4510,
-      "historicalDtwAnchorsMs": [
-        4500
-      ]
-    },
-    {
-      "name": "S06 — ASR Word 11",
-      "source": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "rawText": "dimatikan.",
-      "text": "DIMATIKAN",
-      "rawStartMs": 4510,
-      "rawEndMs": 5500,
-      "proposedStartMs": 3733.3333333333335,
-      "proposedEndMs": 4633.333333333333,
-      "dtwLexicalAnchorsMs": [],
-      "startFrame": 2297,
-      "endFrameExclusive": 2324,
-      "peakFrame": 2297,
-      "scaleMax": 1.0,
-      "confidence": 0.886661,
-      "status": "PREVIEW_ACC_INVERSE_EDL_PENDING_FRESH_ASR",
-      "historicalAsrInput": "public/audio/voiceover/s06-vo-natural.wav",
-      "historicalAsrStartMs": 4510,
-      "historicalAsrEndMs": 5500,
-      "historicalDtwAnchorsMs": [
-        4660,
-        4820,
-        5060
-      ]
     }
   ],
   "existingMasterEofProposals": [
@@ -4196,7 +3649,7 @@
   "listeningVerified": false,
   "nativeRenderVerified": false,
   "audioModified": true,
-  "motionModified": false,
+  "motionModified": true,
   "sourceAsrModified": false,
   "reviewFlags": [
     "S02 ASR omits Caranya and recognizes sudah rather than udah; compare actual audio.",
@@ -4205,6 +3658,7 @@
     "S05 ASR konek → CONNECT candidate; DTW/gap adjustments.",
     "S01-Q requested pilot alongside existing headline, possible editorial repetition; review.",
     "All timestamps and wording require listening; do not approve final or migrate legacy.",
-    "S06 restored natural uncut recording after user rejected stretch artifacts; wording from prior Whisper, inverse EDL timing pending fresh ASR and native review."
+    "S06 restored natural uncut recording after user rejected stretch artifacts; wording from prior Whisper, inverse EDL timing pending fresh ASR and native review.",
+    "V5 CTA retime only: original audio range 2065..2210 and all word cue frames unchanged. Cover starts 2235; no caption during cover. Native review pending."
   ]
 }

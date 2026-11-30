@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Rename project dengan transaksi/rollback. ID komposisi tidak berubah. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -155,4 +156,4 @@ async function main(){
     throw e;
   }finally{if(fs.existsSync(stage))fs.rmSync(stage,{recursive:true,force:true})}
 }
-try{await main()}catch(e){console.error('\n[ERROR RENAME] '+e.message);process.exitCode=1}
+try{enterWorkspace(ROOT);await main()}catch(e){console.error('\n[ERROR RENAME] '+e.message);process.exitCode=1}

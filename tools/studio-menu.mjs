@@ -5,6 +5,7 @@
  * Pemanggilan script Node secara langsung juga menghindari shell:true / DEP0190.
  * Remotion Studio tetap SATU-SATUNYA editor; menu hanya utilitas CLI.
  */
+import {enterWorkspace,workspaceStatus} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
@@ -81,6 +82,7 @@ async function doZip(){
   else if(mode==='4'){const v=await chooseVideo();if(v)runScript('zip-video.mjs',['--context',v.slug]);}
 }
 async function doRender(target=null,fullHq=false){
+  let unlock=enterWorkspace(ROOT);try{
   // Sinkronkan lebih dulu agar daftar scene untuk project baru juga aktual.
   if(!runScript('prepare-studio.mjs',['--render']))return;
   const video=target?catalogVideos().find(v=>v.id===target.id&&v.slug===target.slug):await chooseVideo();
@@ -103,9 +105,11 @@ async function doRender(target=null,fullHq=false){
   const store=exportPaths().root, hq=mode==='full'&&['high','social'].includes(profile);
   const before=hq?completionStatus(ROOT,store,video.slug).receipt?.id:null;
   if(!runScript('render-menu.mjs',[video.id,'--mode',mode,'--profile',profile,...(selection?[mode==='scene'?'--scene':'--scenes',selection]:[])]))return;
+  unlock();unlock=null;
   if(!hq)console.log('[INFO] Render ini bukan Full HQ untuk penyelesaian project; source tetap aktif. Kelola Project > Selesaikan & Arsipkan.');
   if(hq){const after=completionStatus(ROOT,store,video.slug);if(after.status==='HQ REVIEW'&&after.receipt.id!==before){if(fullHq)await reviewCompletion(video,store,after);else console.log('[HQ REVIEW] Review MP4 lalu Kelola Project > Selesaikan & Arsipkan. Tidak ada ACC otomatis.');}else console.log('[BELUM SIAP] Render selesai, tetapi belum ada receipt HQ baru yang valid. MP4 tetap tersimpan; tidak ada ACC atau arsip. '+after.status+(after.reason?' — '+after.reason:'')+'. '+completionNextAction(after.status));}
 
+  }finally{unlock?.();}
 }
 async function doRename(){
   const project=await choose(currentProjects(),'PROJECT TERSEDIA:',p=>`${p.title} [${p.id}] (projects/${p.folder})`,p=>[p.id,p.slug,p.folder]);
@@ -220,9 +224,11 @@ async function doSound(){
         const dir=path.join(ensureExportDirs().root,'Sound-Review');fs.mkdirSync(dir,{recursive:true});
         runScript('sound-review.mjs',['library',availableFile(dir,'Sound-Audition-'+timestamp(),'.html')]);
       }else if(a==='2'){
+        const unlock=enterWorkspace(ROOT);try{
         if(!runScript('prepare-studio.mjs',['--render']))return;
         const v=await chooseVideo();if(!v)return;printSceneList(v);
         const scene=await ask('Nomor / ID scene (Enter = kembali): ');if(scene)runScript('render-menu.mjs',[v.id,'--mode','scene','--scene',scene,'--profile','preview','--sound-review']);
+        }finally{unlock();}
       }else if(a==='3'){
         const f=await ask('Path Sound-Selection.json (Enter = kembali): ');if(!f)return;
         const file=f.replace(/^["']|["']$/g,'');const doc=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -246,7 +252,9 @@ async function doManage(){
 }
 async function smartMaintenance(){
   console.log('\n=== SMART MAINTENANCE ===');
-  if(fs.existsSync(path.join(ROOT,'tmp/workspace.lock')))return console.log('[MAINTENANCE] Tutup Studio; periksa lock tertinggal bila perlu. Tidak ada perubahan.');
+  const lock=workspaceStatus(ROOT);console.log('[LOCK] workspace: '+lock.status+' '+(lock.reason??''));
+  if(['ACTIVE','UNKNOWN'].includes(lock.status)){runScript('doctor.mjs');return;}
+  const unlock=enterWorkspace(ROOT);try{
   const prepared=runScript('prepare-studio.mjs',['--maintenance','--skip-regression']);
   const tests=prepared&&runScript('run-regression.mjs');
   const cleanupOk=runScript('clean-master.mjs'); // dry-run only; no automatic removal of historical files
@@ -261,13 +269,14 @@ async function smartMaintenance(){
   }else if(!eligible.length)console.log('[STORAGE] Tidak ada kandidat ASR aman; file produksi dipertahankan.');
   console.log(prepared&&tests&&!errors?'[MAINTENANCE] Pemeriksaan selesai.':'[MAINTENANCE] Ada temuan. Baca log; jangan reset project.');
   console.log('[BACKUP] '+exportPaths().root);
+}finally{unlock();}
 }
 async function handle(choice){
   if(choice==='1'){
     console.log('\n1. Dev — Editing (default)\n2. Prod — Preview cepat\n0. Kembali');
     const a=await ask('Pilih: ');
     if(a==='2')runScript('start-studio.mjs',['--prod']);
-    else if(a==='1'||!a){if(runScript('prepare-studio.mjs'))runScript('start-studio.mjs');}
+    else if(a==='1'||!a){runScript('start-studio.mjs',['--prepare']);}
   }else if(choice==='2'){
     console.log('\n=== RENDER & REVIEW ===');showMenu(['Render MP4 (full / scene)','Interactive Sound Review']);
     const a=await ask('Pilih (Enter = kembali): ');if(a==='1')await doRender();else if(a==='2')await doSound();

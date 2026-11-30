@@ -4,6 +4,8 @@
  * Semua pilihan dilakukan di proses induk; anak Remotion tidak membaca stdin.
  * Tidak mengubah source, manifest, atau compositing animasi. Output di luar Master.
  */
+import {enterWorkspace,trackWorkspaceChild} from './production-lock.mjs';
+import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -176,6 +178,7 @@ async function renderOne({video,job,output,logPath,cli,concurrency,index,count,p
  try{
   const result=await new Promise((resolve,reject)=>{
    child=spawn(process.execPath,args,{cwd:ROOT,stdio:['ignore','pipe','pipe'],windowsHide:true,env:{...process.env,FORCE_COLOR:'0'}});
+   trackWorkspaceChild(ROOT,child);
    child.once('error',reject);
    watchStream(child.stdout,'STDOUT');watchStream(child.stderr,'STDERR');
    const timer=setInterval(()=>display(),5000);
@@ -226,8 +229,10 @@ async function renderOne({video,job,output,logPath,cli,concurrency,index,count,p
  }
 }
 async function main(){
- const args=parseArgs(process.argv.slice(2));
+ const raw=process.argv.slice(2),prepare=raw.includes('--prepare');
+ const args=parseArgs(raw.filter(x=>x!=='--prepare'));
  if(args.help){usage();return}
+ if(!args.dryRun){enterWorkspace(ROOT);if(prepare){const r=spawnSync(process.execPath,[path.join(ROOT,'tools/prepare-studio.mjs'),'--render'],{cwd:ROOT,stdio:'inherit',windowsHide:true,timeout:3600000});if(r.status!==0)throw Error('Prepare render failed: '+(r.error?.message??r.signal??r.status));}}
  const chosen=await choosePlan(args);
  if(!chosen){console.log('[RENDER] Dibatalkan tanpa perubahan.');return}
  const {video,mode,plan,profile}=chosen;

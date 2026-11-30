@@ -1,4 +1,5 @@
 /** Active VO discovery and optional drop-folder ASR. Reuses the official ASR CLI; never applies a candidate. */
+import {trackWorkspaceChild} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -57,6 +58,7 @@ function verify(dir,sha){
 function launchDefault({root,input,out,cwd}){
  const env={...process.env};if(env.MG_CAPTION_CACHE)env.MG_CAPTION_CACHE=path.resolve(root,env.MG_CAPTION_CACHE);
  const child=spawn(process.execPath,[path.join(root,'tools','vo-caption.mjs'),'transcribe',input,out,model],{cwd,env,stdio:['ignore','inherit','inherit'],windowsHide:true});
+ trackWorkspaceChild(root,child);
  return {result:new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',code=>code===0?resolve():reject(Error('Whisper CLI exit '+code+'; check terminal/setup')))}),close(){if(child.exitCode===null)child.kill()}};
 }
 function writeIndex(dir,entries){
@@ -119,7 +121,7 @@ export function startAutoVoAsr({root,isIdle=()=>true,pollMs=3000,quietMs=6000,no
   finally{release?.();busy=false;}
  }
  const timer=setInterval(()=>void tick(),pollMs);timer.unref?.();void tick();
- return {tick,close(){closed=true;clearInterval(timer);active?.close()},isIdle(){if(closed||busy)return false;try{return settled!==null&&signature(scan(root))===settled&&evidenceStamp(evidencePaths)===settledEvidence}catch{return false}}};
+ return {tick,isBusy(){return busy;},close(){closed=true;clearInterval(timer);active?.close()},isIdle(){if(closed||busy)return false;try{return settled!==null&&signature(scan(root))===settled&&evidenceStamp(evidencePaths)===settledEvidence}catch{return false}}};
 }
 
 /** One-shot uses the same watcher/lock, never a second ASR engine. */

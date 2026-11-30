@@ -29,7 +29,7 @@ test('cleanup --logs removes only system log files, preserves video and catalog'
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-flow-clean-'));
  try{
   const root=path.join(tmp,'Studio'); fs.mkdirSync(path.join(root,'tools'),{recursive:true});
-  fs.copyFileSync(path.join(ROOT,'tools','clean-master.mjs'),path.join(root,'tools','clean-master.mjs'));
+  for(const script of ['clean-master.mjs','production-lock.mjs'])fs.copyFileSync(path.join(ROOT,'tools',script),path.join(root,'tools',script));
   fs.mkdirSync(path.join(root,'projects','sample'),{recursive:true});
   fs.mkdirSync(path.join(root,'library'),{recursive:true});
   fs.mkdirSync(path.join(root,'logs'),{recursive:true});

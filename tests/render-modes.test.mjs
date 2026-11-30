@@ -66,7 +66,7 @@ fs.mkdirSync(path.dirname(target),{recursive:true});
 fs.writeFileSync(target,Buffer.concat([Buffer.from([0,0,0,24]),Buffer.from('ftypisom'),Buffer.from('TEST_MP4_'+id)]));
 console.log('Rendered 3/3');
 `);
- const run=(...args)=>spawnSync(process.execPath,[path.join(root,'tools/render-menu.mjs'),...args],{cwd:root,encoding:'utf8',timeout:10000,env:{...process.env,MG_TEST_FAIL:''}});
+ const run=(...args)=>spawnSync(process.execPath,[path.join(root,'tools/render-menu.mjs'),...args],{cwd:root,encoding:'utf8',timeout:10000,env:{...process.env,MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(home,'MotionGraphic-Studio-Backups'),MG_TEST_FAIL:''}});
  return {home,root,run,project};
 }
 
@@ -110,7 +110,7 @@ test('CLI renders full, single, selected, and all with separated MP4/log folders
 test('batch stops on a failed composition, retains earlier MP4 and records error log',()=>{
  const x=fixture();try{
   const result=spawnSync(process.execPath,[path.join(x.root,'tools/render-menu.mjs'),'DemoVideo','--mode','all'],{
-   cwd:x.root,encoding:'utf8',env:{...process.env,MG_TEST_FAIL:'Demo-02'},timeout:45000,
+   cwd:x.root,encoding:'utf8',env:{...process.env,MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(x.home,'MotionGraphic-Studio-Backups'),MG_TEST_FAIL:'Demo-02'},timeout:45000,
   });
   assert.equal(result.status,17,result.stderr+'\n'+result.stdout);
   assert.match(result.stderr,/BATCH TERHENTI/);

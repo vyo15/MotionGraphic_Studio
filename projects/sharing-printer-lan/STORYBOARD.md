@@ -1,16 +1,17 @@
+**Status aktif 2026-11-30 — 2.415 frame / 80,50 detik / 9 segmen.** S01 129f; S02 IP Focus V2 native reconstruction; S05 359f; S07 CTA 2061–2235f; S08 2235–2415f. S06 tidak aktif: tanpa scene, VO, caption, SFX atau freeze dari S06. Transisi CTA hanya dari S05 (8f). Seluruh rekaman VO asli tetap disimpan. Sound dan caption review, native parity/GUI/render/listening belum diuji. Bagian lama di bawah adalah riwayat, bukan instruksi aktif.
+
 # Storyboard aktif & rencana
 
 | Scene | Durasi | VO | Visual/Aksi | Animasi | Editable | Sound | Status |
 |---|---:|---|---|---|---|---|---|
 | S01-Question | 3,33s | Printer kamu belum punya fitur Wi-Fi? | tipografi per frasa | soft fade, bold, coral Wi-Fi, Focus & Resolve, hold | 6 teks native + coral | VO clean, start 9f; SFX omit | V10 ACC referensi; compact transition review |
 | S01-Response | 1,93s | Tenang, ternyata ada cara | tipografi respons | reveal, reflow, fade | 2 teks native | VO kontinu; segment lokal 0f | V4 ACC; sync provisional |
-| S01 | 9,27s | supaya satu printer bisa digunakan oleh beberapa komputer. | printer biasa, dua PC, headline, hasil cetak | retime 1,3x, path, hold | PC, kabel, printer, headline, 2 subtitle | 2 cue asli + VO kontinu; segment lokal 0f | V10 ACC referensi; sync provisional |
+| S01 | 4,30s | supaya satu printer bisa digunakan oleh beberapa komputer. | printer biasa, dua PC, headline, hasil cetak | retime 1,3x, path, hold | PC, kabel, printer, headline, 2 subtitle | 2 cue asli + VO kontinu; segment lokal 0f | V10 ACC referensi; sync provisional |
 | S02 | 11s | SCRIPT | fitur sharing, IP kedua PC | shared element, contextual topic hold | ikon, IP, kabel, dua headline | cue asli | V13 ACC referensi |
 | S03 | 23s | Intro ACC referensi; tail rekaman/sync provisional | zoom host → keycaps 2D → Run → direct command → Network Center → sharing/save | key press sebelum UI, typing + hold, menu retimed sesuai VO | keycaps, command guide, UI, cursor, subtitle | VO intro + tail clean, typing dan klik; shortcut omit | ACC opening reference, native review |
 | S04 | 13,17s | SCRIPT | Devices and Printers → Printer Properties → Sharing → OK | cursor click | UI, dialog, cursor, cue | planned | referensi visual ACC |
-| S05 | 13s | SCRIPT | Win+R, UNC, Connect, instalasi | natural typing | desktop, Run, Explorer, cursor, cue | planned | referensi visual ACC |
-| S06 | 13s | SCRIPT | Notepad → Print → pilih EPSON → LAN → USB → hasil dan host tetap menyala | cursor, action/reaction, path motion, hold | UI, kursor, kabel, printer, kertas, subtitle | planned/omit | ACC referensi |
-| S07 | 7,5s | SCRIPT | bubble percakapan → printer → komentar Aku juga pernah pakai cara ini. | fade, reflow, natural typing, hold; tanpa slide/getar | bubble, avatar, printer, teks Props, caret, ikon kirim, subtitle | planned/omit | VO dan visual referensi ACC |
+| S05 | 11,97s | SCRIPT | Win+R, UNC, Connect, instalasi | natural typing | desktop, Run, Explorer, cursor, cue | planned | referensi visual ACC |
+| S07 | 5,80s | SCRIPT | bubble percakapan → printer → komentar Aku juga pernah pakai cara ini. | fade, reflow, natural typing, hold; tanpa slide/getar | bubble, avatar, printer, teks Props, caret, ikon kirim, subtitle | planned/omit | VO dan visual referensi ACC |
 | S08 | 6s | silent | mini-demo LAN/USB dan cetak → Sharing Printer Tanpa Wi-Fi, skala 88% | fade, progressive reveal, hero hold | monitor, kabel, printer, judul per baris, scale | planned/omit | ACC referensi |
 
 Timing aktif 2908 frames (96,93s); S01–S05 VO tersedia, S06–S07 belum rekaman; S08 silent.

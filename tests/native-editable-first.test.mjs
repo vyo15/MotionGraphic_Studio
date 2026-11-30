@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {inspectNativeEditable} from '../tools/validate-addon.mjs';
 
 const create=(jsx,targets=[{name:'S01 — Subtitle 01',source:'src/scenes/Scene01.tsx'}])=>{
@@ -105,4 +106,69 @@ test('native-editable-first refuses a repeated custom Interactive caption wrappe
  inspectCode(`import {Interactive} from 'remotion';
  const Caption=()=> <Interactive.Text name="S01 — Subtitle 01" style={{opacity:1}}>Hello</Interactive.Text>;
  export const Scene01=()=> <><Caption/><Caption/></>;`,false);
+});
+
+// Keep legacy compatibility distinct from a verified native v4 target.
+test('native CLI classifies legacy missing blueprint as INFO, not PASS or WARN',()=>{
+ const dir=create(good);
+ try{
+  fs.rmSync(path.join(dir,'production/editable-blueprint.json'));
+  fs.writeFileSync(path.join(dir,'motiongraphic-video.json'),JSON.stringify({slug:'test-legacy',editableContract:'studio-inline-v2'}));
+  const r=spawnSync(process.execPath,[path.resolve('tools/qa-native-editable.mjs'),'--strict',dir],{encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/NOT VERIFIED/);assert.match(r.stdout,/1 INFO legacy/);assert.equal(r.stderr,'');
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});
+test('native CLI still fails v4 missing blueprint and malformed legacy blueprint',()=>{
+ const dir=create(good);const mf=path.join(dir,'motiongraphic-video.json'),bp=path.join(dir,'production/editable-blueprint.json');
+ const run=()=>spawnSync(process.execPath,[path.resolve('tools/qa-native-editable.mjs'),'--strict',dir],{encoding:'utf8'});
+ try{
+  fs.rmSync(bp);fs.writeFileSync(mf,JSON.stringify({slug:'test-v4',editableContract:'studio-direct-v4'}));
+  let r=run();assert.equal(r.status,1);assert.match(r.stderr,/\[FAIL\].*editable-blueprint/);
+  fs.writeFileSync(mf,JSON.stringify({slug:'test-legacy',editableContract:'studio-inline-v2'}));fs.writeFileSync(bp,'{broken');
+  r=run();assert.equal(r.status,1);assert.match(r.stderr,/Blueprint JSON tidak valid/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});
+
+// The native source editor can group call-sites on a shared source line. Also,
+// JSX on the next line after a bare return is valid syntax but returns undefined.
+// This project-specific regression checks the active import graph, and executes
+// the real compiled cover/topology functions with lightweight JSX objects (no DOM/render).
+test('Sharing Printer active JSX call-sites and component return boundaries',{skip:!fs.existsSync(path.resolve('projects/sharing-printer-lan'))},async()=>{
+ const {createRequire}=await import('node:module');const ts=createRequire(import.meta.url)('typescript');
+ const dir=path.resolve('projects/sharing-printer-lan/src'),seen=new Set();
+ function visitFile(file){
+  if(seen.has(file))return;seen.add(file);
+  const sf=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,file.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
+  const lines=new Map();
+  function visit(n){
+   if(ts.isJsxOpeningElement(n)||ts.isJsxSelfClosingElement(n)){
+    if(/^Interactive\./.test(n.tagName.getText(sf))){const line=sf.getLineAndCharacterOfPosition(n.getStart(sf)).line+1;assert(!lines.has(line),`${file}:${line}: shared Interactive call-site line`);lines.set(line,true);}
+   }
+   if(ts.isReturnStatement(n)&&!n.expression&&ts.isBlock(n.parent)){
+    const next=n.parent.statements[n.parent.statements.indexOf(n)+1];
+    assert(!(next&&ts.isExpressionStatement(next)&&(ts.isJsxElement(next.expression)||ts.isJsxFragment(next.expression)||ts.isJsxSelfClosingElement(next.expression))),`${file}: JSX after bare return (ASI)`);
+   }
+   ts.forEachChild(n,visit);
+  }visit(sf);
+  for(const stmt of sf.statements)if(ts.isImportDeclaration(stmt)&&ts.isStringLiteral(stmt.moduleSpecifier)&&stmt.moduleSpecifier.text.startsWith('.')){
+   const base=path.resolve(path.dirname(file),stmt.moduleSpecifier.text);const child=[base,base+'.ts',base+'.tsx'].find(p=>/\.tsx?$/.test(p)&&fs.existsSync(p));if(child)visitFile(child);
+  }
+ }
+ visitFile(path.join(dir,'Video.tsx'));visitFile(path.join(dir,'SegmentVideo.tsx'));assert(seen.size>20);
+});
+
+test('Sharing Printer cover returns all final artwork; host/client remain distinct at S02/S03 handoffs; S05 preserves hidden labels',{skip:!fs.existsSync(path.resolve('projects/sharing-printer-lan'))},async()=>{
+ const {createRequire}=await import('node:module');const ts=createRequire(import.meta.url)('typescript');
+ const dir=path.resolve('projects/sharing-printer-lan/src'),cache=new Map();
+ const react={createElement:(type,props,...children)=>({type,props:props??{},children})};
+ const remotion={Interactive:new Proxy({},{get:(_,k)=>`Interactive.${String(k)}`}),interpolate:(x,input,output)=>{assert.equal(input.length,2);assert.equal(output.length,2);const q=Math.max(0,Math.min(1,(x-input[0])/(input[1]-input[0])));return output[0]+q*(output[1]-output[0]);}};
+ function load(file){if(cache.has(file))return cache.get(file);const out={exports:{}};const source=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{jsx:ts.JsxEmit.React,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
+  const req=(name)=>{if(name==='react')return react;if(name==='remotion')return remotion;assert(name.startsWith('.'),name);const base=path.resolve(path.dirname(file),name);return load([base,base+'.ts',base+'.tsx'].find(p=>fs.existsSync(p)));};
+  new Function('require','module','exports',source)(req,out,out.exports);cache.set(file,out.exports);return out.exports;
+ }
+ function named(tree){const map=new Map();function walk(node){if(Array.isArray(node)){node.forEach(walk);return;}if(!node||typeof node!=='object')return;if(node.props?.name){assert(!map.has(node.props.name),node.props.name);map.set(node.props.name,node);}node.children?.forEach(walk);}walk(tree);return map;}
+ const cover=load(path.join(dir,'components/Cover08Artwork.tsx')).Cover08Artwork;
+ for(let f=0;f<180;f++){const tree=cover({frame:Math.min(f,108)});assert(tree,`cover returned nothing at frame ${f}`);if(f<108)continue;const n=named(tree);for(const [name,text] of [['Title line 1','Sharing'],['Title line 2','Printer'],['Title accent','Tanpa Wi-Fi']]){const x=n.get('S08 — '+name);assert.equal(x.children[0],text);assert.equal(x.props.style.opacity,1);}for(const name of ['Host monitor body','Client monitor body','LAN cable','USB cable','Printer casing','Printed sheet','Client success'])assert.equal(n.get('S08 — '+name).props.style.opacity,1);assert.equal(n.get('S08 — Printed sheet').props.style.translate,'0px 0px');}
+ for(const [scene,t] of [['02',9.5],['03',17/30]]){const n=named(load(path.join(dir,`components/Topology${scene}.tsx`))[`Topology${scene}`]({t}));for(const [label,text,x] of [['Komputer 1','Komputer 1',282],['Komputer 2','Komputer 2',800],['IP host','192.168.10.1',282],['IP client','192.168.10.2',800]]){const node=n.get(`S${scene} — ${label}`);assert(node,`${scene} ${label}`);assert.equal(node.children[0],text);assert.equal(node.props.x,x);}}
+ const s05=named(load(path.join(dir,'components/Topology05.tsx')).Topology05({t:1}));assert(!s05.has('S05 — Komputer 1')&&!s05.has('S05 — Komputer 2'));
 });

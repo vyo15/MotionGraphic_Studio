@@ -1,3 +1,5 @@
+**Status aktif 2026-11-30 — 2.415 frame / 80,50 detik / 9 segmen.** S01 129f; S02 IP Focus V2 native reconstruction; S05 359f; S07 CTA 2061–2235f; S08 2235–2415f. S06 tidak aktif: tanpa scene, VO, caption, SFX atau freeze dari S06. Transisi CTA hanya dari S05 (8f). Seluruh rekaman VO asli tetap disimpan. Sound dan caption review, native parity/GUI/render/listening belum diuji. Bagian lama di bawah adalah riwayat, bukan instruksi aktif.
+
 # Sharing Printer — V10 aktif (2026-11-28)
 
 **Status aktif:** S04–S05 Relaxed Opening ACC preview, 10 segmen, 2908 frame, 96,93 detik. Bagian V4 dan sebelumnya adalah riwayat.

@@ -5,6 +5,7 @@
  * script, storyboard, keputusan kreatif, maupun status persetujuan yang sudah ada.
  * Tidak membuat/merombak komposisi Remotion.
  */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import {resolveSceneId,resolveStateRows} from './approval-identity.mjs';
 import path from 'node:path';
@@ -135,4 +136,4 @@ function cli(){
  }
  if(failed)process.exitCode=1;
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))cli();
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){if(process.argv.includes('--init'))enterWorkspace(ROOT);cli();}

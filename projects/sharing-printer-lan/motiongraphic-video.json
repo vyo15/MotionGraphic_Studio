@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 2831,
+  "durationInFrames": 2415,
   "defaultProps": {
     "showSubtitles": true,
     "backgroundColor": "#F7F7F5",
@@ -40,48 +40,42 @@
       "id": "SharingPrinterLan-S01",
       "title": "Hook — Demonstrasi printer",
       "startFrame": 158,
-      "durationInFrames": 150
+      "durationInFrames": 129
     },
     {
       "id": "SharingPrinterLan-S02",
       "title": "Koneksi jaringan",
-      "startFrame": 308,
+      "startFrame": 287,
       "durationInFrames": 330
     },
     {
       "id": "SharingPrinterLan-S03",
       "title": "Network Sharing",
-      "startFrame": 638,
+      "startFrame": 617,
       "durationInFrames": 690
     },
     {
       "id": "SharingPrinterLan-S04",
       "title": "Sharing Printer",
-      "startFrame": 1328,
+      "startFrame": 1307,
       "durationInFrames": 395
     },
     {
       "id": "SharingPrinterLan-S05",
       "title": "Menghubungkan printer",
-      "startFrame": 1723,
-      "durationInFrames": 390
-    },
-    {
-      "id": "SharingPrinterLan-S06",
-      "title": "Hasil cetak",
-      "startFrame": 2113,
-      "durationInFrames": 320
+      "startFrame": 1702,
+      "durationInFrames": 359
     },
     {
       "id": "SharingPrinterLan-S07",
       "title": "CTA",
-      "startFrame": 2433,
-      "durationInFrames": 218
+      "startFrame": 2061,
+      "durationInFrames": 174
     },
     {
       "id": "SharingPrinterLan-S08",
       "title": "Cover Reels",
-      "startFrame": 2651,
+      "startFrame": 2235,
       "durationInFrames": 180
     }
   ],

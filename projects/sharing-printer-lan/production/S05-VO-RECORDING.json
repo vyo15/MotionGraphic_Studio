@@ -60,12 +60,12 @@
       "tinggal klik kanan dan pilih Connect."
     ]
   ],
-  "scene_frames": 390,
+  "scene_frames": 359,
   "status": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
   "activeFile": "public/audio/voiceover/s05-vo-natural.wav",
   "activeSha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
   "originalFile": "public/audio/voiceover/s05-original.mp3",
-  "globalStart": 1723,
+  "globalStart": 1702,
   "localStartFrame": 0,
   "localEndFrameExclusive": 330,
   "motionFrameMap": [
@@ -118,12 +118,16 @@
       316
     ],
     [
+      360,
+      334
+    ],
+    [
       414,
-      362
+      346
     ],
     [
       449,
-      389
+      358
     ]
   ],
   "preview": "Sharing-Printer-S04-S05-Preview-Relaxed-Opening.mp4",

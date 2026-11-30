@@ -1,6 +1,34 @@
 # Native Interactive layer map — Easy2Boot
 
-Remotion Studio > Scenes memakai layer berikut, sesuai urutan SVG asli.
+## Inventaris source aktual — backup 2026-11-30 13:42:29
+
+Kontrak tetap `studio-inline-v2` (legacy). Enam scene dan bridge visual ACC/LOCKED; 2467 frame / 30 FPS. Ini inventaris AST, bukan blueprint v4 atau bukti Save-to-code.
+
+| Source | Call-site Interactive | Nama literal | Child teks literal langsung* |
+|---|---:|---:|---:|
+| components/EditableSvgLayer.tsx | 1 | 0 | 0 |
+| components/NativeSceneLayers.tsx | 317 | 317 | 83 |
+| components/Scene03MergedWorkflow.tsx | 49 | 49 | 26 |
+| components/Scene06EditableIcons.tsx | 7 | 0 | 1 |
+| components/SceneTextVO.tsx | 8 | 7 | 7 |
+| components/SubtitleTrack.tsx | 17 | 17 | 17 |
+| scenes/Scene01Problem.tsx | 30 | 30 | 11 |
+| scenes/Scene02Solution.tsx | 25 | 25 | 11 |
+| scenes/Scene02To03MatchMove.tsx | 5 | 5 | 4 |
+| scenes/Scene05Boot.tsx | 5 | 5 | 4 |
+| scenes/Scene06Closing.tsx | 22 | 20 | 9 |
+| Total | 486 | 475 | 173 |
+
+* Text/Div/Span/P dengan child JSX teks literal tanpa child ekspresi; termasuk call-site yang mungkin tidak aktif pada default Props. Bukan jumlah target native independen.
+
+- 145 entri `defaultProps.layerOverrides` pada manifest; kontrol posisi, transform dan teks mengikuti implementasi masing-masing layer. Bukan 145 target native yang dibuktikan.
+- 11 call-site memakai nama dinamis; 11 label literal muncul lebih dari sekali. Beberapa wrapper dipakai ulang dan bagian SVG berasal dari `DOMParser`/hasil frame. Gunakan Props/source untuk elemen tersebut; jangan menganggap setiap objek draggable atau setiap teks bisa Save-to-code.
+- Preview/edit per segmen memakai komposisi S01–S06 yang ada. Uji pilih objek/teks, drag, Save, reload dan render pada salinan kerja sebelum mengklaim native editability. Jangan simpan perubahan uji ke source ACC.
+- Status: legacy / NOT VERIFIED untuk target native v4; bukan kegagalan render. VO guide draft, belum direkam; final belum ACC. Tidak ada perubahan visual/timing/audio dalam pembaruan inventaris.
+
+## Peta kelompok SVG historis
+
+Daftar berikut adalah peta referensi lama, bukan nama layer yang dijamin muncul di Studio saat ini. Gunakan source aktual di atas dan Props sebagai rujukan utama.
 
 ## S01 (18 selectable groups)
 

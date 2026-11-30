@@ -5,6 +5,7 @@
  * isolated temporary Master; accepts only a BYTE-IDENTICAL Root match.
  * Refuses anything that could be a user-authored Root edit.
  */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -62,6 +63,6 @@ export function reconcile(root=ROOT,{apply=false}={}) {
 }
 const called=process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url);
 if(called){
- try {const r=reconcile(ROOT,{apply:process.argv.includes('--repair')});console.log('[GENERATED STATE] '+JSON.stringify(r));}
+ try {if(process.argv.includes('--repair'))enterWorkspace(ROOT);const r=reconcile(ROOT,{apply:process.argv.includes('--repair')});console.log('[GENERATED STATE] '+JSON.stringify(r));}
  catch(e){console.error('[GENERATED STATE ERROR] '+e.message);process.exitCode=1;}
 }

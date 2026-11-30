@@ -7,65 +7,101 @@
   "candidate_seconds": 4.824,
   "sampleRate": 48000,
   "candidateSamples": 231552,
-  "globalStart": 2433,
+  "globalStart": 2061,
   "localStartFrame": 4,
   "localEndFrameExclusive": 149,
   "motionFrameMap": [
     [
-      0,
+      14.166666667,
       0
     ],
     [
-      17,
-      18
+      17.0,
+      3
     ],
     [
-      36,
+      24.823529412,
+      10
+    ],
+    [
+      35.616806723,
+      23
+    ],
+    [
+      36.35,
+      24
+    ],
+    [
+      42.85,
+      34
+    ],
+    [
+      43.571428571,
       35
     ],
     [
-      43,
-      43
+      51.0,
+      45
     ],
     [
-      65,
-      65
+      72.0,
+      68
     ],
     [
-      73,
-      73
+      102.0,
+      82
     ],
     [
-      104,
-      104
+      104.38961039,
+      83
     ],
     [
-      119,
-      115
+      116.857142857,
+      87
     ],
     [
-      126,
-      121
+      119.833333333,
+      88
+    ],
+    [
+      125.166666667,
+      90
+    ],
+    [
+      128.428571429,
+      91
+    ],
+    [
+      142.558441558,
+      95
     ],
     [
       143,
-      132
+      96
     ],
     [
       195,
-      191
+      147
     ],
     [
-      204,
-      199
+      203.25,
+      151
     ],
     [
-      224,
-      217
+      204.987654321,
+      152
+    ],
+    [
+      208.444444444,
+      154
+    ],
+    [
+      224.0,
+      173
     ]
   ],
-  "preview": "Sharing-Printer-S06-S07-Preview-Smart-Gap-Stretch.mp4",
-  "method": "Exact approved V4 S07 WAV; FFmpeg decode + static gain -4.5 dB, no stretch or edits.",
+  "preview": "SharingPrinter-CTA-Natural-Sync-V5.mp4",
+  "method": "Exact approved V4 S07 WAV; FFmpeg decode + static gain -4.5 dB, no stretch or edits. | User approved V5: visual retime only, 174f scene; same WAV and global playback range. Typing subrange linear 96..147f to preserve exact adaptive reference formula; no other beat altered.",
   "asr": "PENDING; no listening verification by assistant",
   "caption_frames_provisional": [
     [

@@ -40,10 +40,11 @@ test('Starter token palette matches documented visual identity', () => {
 });
 
 test('ZIP engine-only exports docs directory and read-first entrypoint', () => {
-  const src = read('tools/zip-video.mjs');
+  const src = read('tools/master-export-inputs.mjs');
   assert.match(src, /'docs'/);
   assert.match(src, /'CHATGPT-READ-FIRST\.md'/);
-  assert.match(src, /with-projects/);
+  assert.match(read('tools/zip-video.mjs'), /engineSourceNames/);
+  assert.match(read('tools/zip-video.mjs'), /with-projects/);
 });
 
 test('Revision delivery stays FILE CHANGE ONLY', () => {

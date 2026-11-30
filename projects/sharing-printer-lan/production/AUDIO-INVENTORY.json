@@ -3,7 +3,7 @@
   "generator": "audio-inventory-v1",
   "slug": "sharing-printer-lan",
   "fps": 30,
-  "durationInFrames": 2831,
+  "durationInFrames": 2415,
   "status": "STATIC_RESOLVED",
   "tracks": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "file": "public/audio/voiceover/s02-network-clean.wav",
-      "startFrame": 311,
-      "endFrame": 615,
+      "startFrame": 290,
+      "endFrame": 594,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/scenes/Scene02.tsx",
@@ -26,8 +26,8 @@
     },
     {
       "file": "public/audio/voiceover/s03-direct-intro-clean.wav",
-      "startFrame": 644,
-      "endFrame": 828,
+      "startFrame": 623,
+      "endFrame": 807,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/scenes/Scene03.tsx",
@@ -35,8 +35,8 @@
     },
     {
       "file": "public/audio/voiceover/s03-sharing-tail-clean.wav",
-      "startFrame": 1039,
-      "endFrame": 1295,
+      "startFrame": 1018,
+      "endFrame": 1274,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/scenes/Scene03.tsx",
@@ -53,8 +53,8 @@
     },
     {
       "file": "public/audio/voiceover/s04-vo-natural.wav",
-      "startFrame": 1328,
-      "endFrame": 1682,
+      "startFrame": 1307,
+      "endFrame": 1661,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
@@ -62,17 +62,8 @@
     },
     {
       "file": "public/audio/voiceover/s05-vo-natural.wav",
-      "startFrame": 1723,
-      "endFrame": 2053,
-      "sourceStartFrame": 0,
-      "composition": "full",
-      "source": "src/Video.tsx",
-      "gain": 1
-    },
-    {
-      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "startFrame": 2185,
-      "endFrame": 2326,
+      "startFrame": 1702,
+      "endFrame": 2032,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
@@ -80,8 +71,8 @@
     },
     {
       "file": "public/audio/voiceover/s07-vo-natural.wav",
-      "startFrame": 2437,
-      "endFrame": 2582,
+      "startFrame": 2065,
+      "endFrame": 2210,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
@@ -156,15 +147,6 @@
       "endFrame": 330,
       "sourceStartFrame": 0,
       "composition": "SharingPrinterLan-S05",
-      "source": "src/SegmentVideo.tsx",
-      "gain": 1
-    },
-    {
-      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "startFrame": 72,
-      "endFrame": 213,
-      "sourceStartFrame": 0,
-      "composition": "SharingPrinterLan-S06",
       "source": "src/SegmentVideo.tsx",
       "gain": 1
     },
@@ -251,6 +233,96 @@
       "role": "sfx-path",
       "bytes": 37484,
       "sha256": "3d98ccfafe7b8c46d3e5a7a3acbcb6bac202b423da882254423e22f2fb21e7ec"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-06.wav",
+      "role": "sfx-path",
+      "bytes": 411584,
+      "sha256": "38ab8f23072f55bc501792434a53abe0e025358ad92f3abdaceeac30ec232fe3"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-07.wav",
+      "role": "sfx-path",
+      "bytes": 77414,
+      "sha256": "79a473353346499e7a02a1cfec3075663f5540b5dde008600e909837b5d24185"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-16.wav",
+      "role": "sfx-path",
+      "bytes": 47246,
+      "sha256": "053098a7297305ffe48d5e846c5d7658921c443f6d992fc7e88c4d8ec759eb8e"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-17.wav",
+      "role": "sfx-path",
+      "bytes": 125030,
+      "sha256": "0a2fd8947a2182e0aed35cbfd26503402de5d5119f506a24d2d00267a1894942"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-19.wav",
+      "role": "sfx-path",
+      "bytes": 87614,
+      "sha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-20.wav",
+      "role": "sfx-path",
+      "bytes": 25694,
+      "sha256": "144ef5a1a2957c13da3115179deaec7a5e0bde040e50f7bc927377ccae466aa6"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-21.wav",
+      "role": "sfx-path",
+      "bytes": 32168,
+      "sha256": "84860b9aee86dba58da82e27308005ba0f56481762dfda78415c9bbd058a0d63"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-26.wav",
+      "role": "sfx-path",
+      "bytes": 132302,
+      "sha256": "48bc08cc9f91268c3d218a3f56b8a0d5f7ab89d13128d435448d7e6daf8059ab"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-27.wav",
+      "role": "sfx-path",
+      "bytes": 105950,
+      "sha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-31.wav",
+      "role": "sfx-path",
+      "bytes": 71942,
+      "sha256": "02aa222a383c9fd51aecb852cac1a15136334bfefc89ec285aedd1423ccaf390"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-32.wav",
+      "role": "sfx-path",
+      "bytes": 49562,
+      "sha256": "d1498915fe0aabee9510c5edd51e711d518c149adbb6cfa09ae60e4d19484911"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-35.wav",
+      "role": "sfx-path",
+      "bytes": 53990,
+      "sha256": "b6c92de464e53bf9df769ab24d0951db957a93150041547826b7d9198da6e625"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-40.wav",
+      "role": "sfx-path",
+      "bytes": 12728,
+      "sha256": "bcc5d316fcd3104dc733efc5ad9738a461e79bbc8126f5e0fa9e1a647f0f515d"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-44.wav",
+      "role": "sfx-path",
+      "bytes": 33470,
+      "sha256": "af90b1a056df27a9dabc27d22237c98cf5cda6477360a9257054323e91533eea"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-46.wav",
+      "role": "sfx-path",
+      "bytes": 95480,
+      "sha256": "e07001546e0bf517d4c66f8bda528fab29497ac3149ce71132017bf483a046d5"
     },
     {
       "file": "public/audio/sfx/editorial-check.wav",
@@ -373,6 +445,30 @@
       "sha256": "cd62413e8aec017b4b767fed6c099cb05a5b84972d2629c8be74b9a391d9b94d"
     },
     {
+      "file": "public/audio/sfx/keyboard-typing-01.wav",
+      "role": "sfx-path",
+      "bytes": 610604,
+      "sha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91"
+    },
+    {
+      "file": "public/audio/sfx/keyboard-typing-02.wav",
+      "role": "sfx-path",
+      "bytes": 1186604,
+      "sha256": "ff3db8a8507c4a1a68de8a941e0b8f7b686ff7cb8a7001782b3f40e397bb52de"
+    },
+    {
+      "file": "public/audio/sfx/keyboard-typing-03.wav",
+      "role": "sfx-path",
+      "bytes": 1584044,
+      "sha256": "4ef97835bc1203f8d4555d8e2e749f99e1134a2d1f857c3923882e796de0dd6e"
+    },
+    {
+      "file": "public/audio/sfx/keyboard-typing-cta-v5.wav",
+      "role": "sfx-path",
+      "bytes": 470444,
+      "sha256": "a913f93f340d3a8ab2d5b9490b0de407ec142371f920496e205287bc797ea64b"
+    },
+    {
       "file": "public/audio/sfx/lan-connect.wav",
       "role": "sfx-path",
       "bytes": 15404,
@@ -395,6 +491,12 @@
       "role": "sfx-path",
       "bytes": 164482,
       "sha256": "a7c0d5c2a14453ffc6b28e6e98c6592ad268d55600cd9fdae37a564c25e29e88"
+    },
+    {
+      "file": "public/audio/sfx/pop-cartoon-clean-01.wav",
+      "role": "sfx-path",
+      "bytes": 49568,
+      "sha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb"
     },
     {
       "file": "public/audio/sfx/printer-feed-31f.wav",
@@ -467,6 +569,12 @@
       "role": "sfx-path",
       "bytes": 8684,
       "sha256": "9261c0aeb1bd25bf3439dcde4ab8132fd5f7d079ce54d5ce96a29b88154a7d28"
+    },
+    {
+      "file": "public/audio/sfx/whoosh-metal-tea-strainer-01.wav",
+      "role": "sfx-path",
+      "bytes": 72338,
+      "sha256": "a65a35b67e8f8d3d2a26ed5a5e0d4a4715dae5dabdaa2ebca4695c01442913c9"
     },
     {
       "file": "public/audio/voiceover/s01-demo-clean.wav",
@@ -620,15 +728,9 @@
     },
     {
       "file": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "role": "active-vo",
+      "role": "unknown",
       "bytes": 673964,
-      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
-      "media": {
-        "durationMs": 4680,
-        "sampleRate": 48000,
-        "channels": 1,
-        "codec": "pcm_s24le"
-      }
+      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af"
     },
     {
       "file": "public/audio/voiceover/s07-original.mp3",

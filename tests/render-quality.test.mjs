@@ -107,7 +107,7 @@ test('CLI CapCut mock end-to-end passes temporary props+encoder flags and cleans
   fs.writeFileSync(cli,`const fs=require('node:fs');const args=process.argv.slice(2);const propArg=args.find(x=>x.startsWith('--props='));
 fs.writeFileSync(${JSON.stringify(artifact)},JSON.stringify({args,props:propArg?JSON.parse(fs.readFileSync(propArg.slice(8),'utf8')):null,propsPath:propArg?.slice(8)}));
 const output=process.argv[5];fs.mkdirSync(require('node:path').dirname(output),{recursive:true});fs.writeFileSync(output,Buffer.concat([Buffer.from([0,0,0,24]),Buffer.from('ftypisom'),Buffer.from('TESTVIDEO')]));console.log('Rendered 30/30');`);
-  const result=spawnSync(process.execPath,[path.join(root,'tools/render-menu.mjs'),'DemoTest','--profile','capcut'],{cwd:root,encoding:'utf8',timeout:18000});
+  const result=spawnSync(process.execPath,[path.join(root,'tools/render-menu.mjs'),'DemoTest','--profile','capcut'],{cwd:root,encoding:'utf8',timeout:18000,env:{...process.env,MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(home,'MotionGraphic-Studio-Backups')}});
   assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   const received=JSON.parse(fs.readFileSync(artifact,'utf8'));
   assert.ok(received.args.includes('--crf=16'));

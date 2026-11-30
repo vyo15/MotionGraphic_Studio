@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Import ZIP/folder add-on ke projects/<slug>/, tidak lagi menaruh source di src/videos. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,6 +43,7 @@ function unpack(input){
   }catch(e){fs.rmSync(tmp,{recursive:true,force:true});throw e}
 }
 try{
+  enterWorkspace(ROOT);
   assert(process.argv[2],'Penggunaan: node tools/import-video.mjs <path-video.zip>');
   const input=path.resolve(process.argv[2]);
   assert(fs.existsSync(input),'File tidak ditemukan: '+input);

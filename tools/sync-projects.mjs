@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Source of truth: projects/<slug>/motiongraphic-video.json. No legacy src/videos registration. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -293,11 +294,13 @@ function main(){
 }
 let baseline=null;
 try{
+ enterWorkspace(ROOT);
  baseline=rollbackSnapshot();
  main();
  finishAssets(true);
+ if(process.argv.includes('--validate')){const r=spawnSync(process.execPath,[path.join(ROOT,'tools/validate-library.mjs')],{cwd:ROOT,stdio:'inherit',timeout:300000});if(r.status!==0)process.exitCode=1;}
 }catch(e){
- try{finishAssets(false);if(baseline)restoreSnapshot(baseline)}
+ try{if(baseline){finishAssets(false);restoreSnapshot(baseline)}}
  catch(rollbackError){console.error('[ROLLBACK ERROR] '+rollbackError.message)}
  console.error('[FOLDER SYNC ERROR] '+e.message);process.exitCode=1;
 }

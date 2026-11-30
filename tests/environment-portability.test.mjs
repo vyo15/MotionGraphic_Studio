@@ -40,7 +40,8 @@ test('reproduced S02 duration + supplied log timestamp, external fixture retains
  const root=temp(t),audio=path.join(root,'s02-duration-fixture.wav');
  const gen=spawnSync(ff.cmd,['-v','error','-f','lavfi','-i','anullsrc=r=48000:cl=mono','-t','10.104','-c:a','pcm_s16le',audio],{encoding:'utf8'});assert.equal(gen.status,0,gen.stderr);const d=durationMs(audio);assert.ok(Math.abs(d-10104)<2);
  const input=path.join(root,'captions.json'),out=path.join(root,'candidate');put(input,JSON.stringify([{text:'sama.',startMs:9870,endMs:10240,timestampMs:null,confidence:null}]));
- const r=spawnSync(process.execPath,[path.join(ROOT,'tools/vo-caption.mjs'),'import',audio,input,out],{cwd:root,encoding:'utf8'});assert.equal(r.status,0,r.stderr);const c=JSON.parse(fs.readFileSync(path.join(out,'caption-asr.json')));assert.equal(c.provider,'external-asr');assert.equal(c.status,'TRANSCRIBED_UNVERIFIED');assert.equal(c.words[0].endMs,10240);assert.ok(c.timingReview.issues.length);
+ for(const dir of ['tools','contracts','templates'])fs.cpSync(path.join(ROOT,dir),path.join(root,dir),{recursive:true});
+ const r=spawnSync(process.execPath,[path.join(root,'tools/vo-caption.mjs'),'import',audio,input,out],{cwd:root,encoding:'utf8'});assert.equal(r.status,0,r.stderr);const c=JSON.parse(fs.readFileSync(path.join(out,'caption-asr.json')));assert.equal(c.provider,'external-asr');assert.equal(c.status,'TRANSCRIBED_UNVERIFIED');assert.equal(c.words[0].endMs,10240);assert.ok(c.timingReview.issues.length);
 });
 
 test('Windows without WinGet reuses approved portable pair, otherwise reports exact manual recovery',t=>{
@@ -94,6 +95,6 @@ test('fresh clone media discovery reuses real resolver after simulated WinGet pa
 
 test('Windows setup entry delegates npm dependency install to canonical predev',()=>{
  const batch=fs.readFileSync(path.join(ROOT,'SETUP-WINDOWS.bat'),'utf8');const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
- assert.match(batch,/^call npm run dev\s*$/m);assert.doesNotMatch(batch,/^call npm ci\b/m);assert.equal(pkg.scripts.predev,'node tools/prepare-studio.mjs');
+ assert.match(batch,/^call npm run dev\s*$/m);assert.doesNotMatch(batch,/^call npm ci\b/m);assert.equal(pkg.scripts.predev,undefined);assert.equal(pkg.scripts.dev,'node tools/start-studio.mjs --prepare');
  assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/ensureDependencies\(root\)/);assert.match(fs.readFileSync(path.join(ROOT,'tools/dependency-integrity.mjs'),'utf8'),/'ci','--no-audit','--no-fund','--include=dev'/);
 });

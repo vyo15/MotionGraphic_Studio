@@ -13,7 +13,7 @@ function fixture(){
  fs.mkdirSync(path.join(root,'library'),{recursive:true});
  fs.mkdirSync(path.join(root,'projects','active'),{recursive:true});
  fs.mkdirSync(path.join(root,'projects','old'),{recursive:true});
- for(const name of ['menu-helper.mjs','export-paths.mjs','retire-unregistered.mjs'])fs.copyFileSync(path.join(sourceRoot,'tools',name),path.join(root,'tools',name));
+ for(const name of ['menu-helper.mjs','export-paths.mjs','retire-unregistered.mjs','production-lock.mjs'])fs.copyFileSync(path.join(sourceRoot,'tools',name),path.join(root,'tools',name));
  fs.writeFileSync(path.join(root,'library','catalog.json'),JSON.stringify({videos:[{id:'ActiveReels',slug:'active',projectDir:'projects/active'}]}));
  for(const slug of ['active','old'])fs.writeFileSync(path.join(root,'projects',slug,'motiongraphic-video.json'),JSON.stringify({id:slug==='active'?'ActiveReels':'OldReels',slug}));
  return {temp,root,out,run:(args=[])=>spawnSync(process.execPath,[path.join(root,'tools','retire-unregistered.mjs'),...args],{cwd:root,encoding:'utf8',env:{...process.env,MOTIONGRAPHIC_STUDIO_EXPORT_DIR:out}})};

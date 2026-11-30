@@ -5,20 +5,14 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {resolveNpmCli} from './dependency-integrity.mjs';
 const [mode='help', rootArg='.', arg3, arg4]=process.argv.slice(2);
 const root=path.resolve(rootArg);
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const fail=s=>{throw new Error(s)};
 function run(exe,args,cwd=root){const r=spawnSync(exe,args,{cwd,stdio:'inherit',windowsHide:true});if(r.error)throw r.error;if(r.status!==0)fail(`${exe} exited ${r.status}`);}
-function npm(args,cwd=root){
- if(process.platform!=='win32')return run('npm',args,cwd);
- const candidates=[path.join(path.dirname(process.execPath),'node_modules','npm','bin','npm-cli.js')];
- const w=spawnSync('where.exe',['npm.cmd'],{encoding:'utf8',windowsHide:true});
- for(const line of (w.stdout||'').split(/\r?\n/).filter(Boolean))candidates.push(path.join(path.dirname(line),'node_modules','npm','bin','npm-cli.js'));
- const cli=candidates.find(p=>fs.existsSync(p));if(!cli)fail('npm-cli.js tidak ditemukan. Gunakan instalasi Node.js resmi dengan npm.');
- run(process.execPath,[cli,...args],cwd);
-}
+function npm(args,cwd=root){return run(process.execPath,[resolveNpmCli(),...args],cwd);}
 function inspect(){
  const pkg=read(path.join(root,'package.json')), lock=read(path.join(root,'package-lock.json'));
  if(pkg.name!=='motiongraphic-studio-master'||lock.lockfileVersion!==3)fail('Bukan Master dengan lockfile v3.');

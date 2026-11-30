@@ -11,7 +11,7 @@
 
 ## Isi yang sudah tersedia offline
 - `templates/sfx-library/`: 41 WAV PCM sintetis original (20 starter + 21 editorial) + katalog SHA256, lisensi CC0. Bukan library eksternal dan bukan rekaman fisik. Python generator optional hanya untuk regenerasi ke folder baru. Starter selalu ikut engine-only export karena berada di templates/.
-- `library/sfx/<pack-id>/`: pack impor lokal milik pengguna, opsional. Backup full membawa folder library; engine-only sengaja tidak membawa pack personal atau berlisensi terbatas. Bila diperlukan di ChatGPT, unggah pack legal yang dimaksud secara terpisah atau lampirkan full Master setelah memeriksa hak redistribusi. Jangan merujuk file yang hanya ada di PC.
+- `library/sfx/<pack-id>/`: pack impor lokal milik pengguna, opsional. Backup full membawa folder library; engine-only membawa hanya pack CC0 dependency starter yang dideklarasikan oleh `master-export-inputs.mjs`, bukan pack personal/preferensi atau berlisensi terbatas. Bila diperlukan di ChatGPT, unggah pack legal yang dimaksud secara terpisah atau lampirkan full Master setelah memeriksa hak redistribusi. Jangan merujuk file yang hanya ada di PC.
 - `tools/sfx-local.mjs`: CLI Node 22 tanpa dependency. `prepare` tidak mengubah source Master maupun file project. Verifikasi PCM dan SHA256, bukan penilaian naturalitas atau bukti izin hukum.
 
 ## Mouse — koleksi bersama yang dipilih

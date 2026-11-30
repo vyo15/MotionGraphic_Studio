@@ -1,6 +1,7 @@
 /** Shared runtime gates. No test suite, render, cleanup or approval mutation. */
 import fs from 'node:fs';
 import path from 'node:path';
+import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {ROOT} from './menu-helper.mjs';
 import {ensureExportDirs} from './export-paths.mjs';
@@ -34,14 +35,16 @@ export function staticGatePlan(root=ROOT,{full=false}={}){
  return {gates,drafts};
 }
 export function createPreflightLog(name='Studio-startup.log'){
- const file=path.join(ensureExportDirs().logs,name);
+ const file=path.join(ensureExportDirs().logs,name.replace(/\.log$/, '')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8)+'.log');
  fs.writeFileSync(file,`[${new Date().toISOString()}] ${name}\n`);
  const run=(label,script,args=[])=>{
-  const r=spawnSync(process.execPath,[path.join(ROOT,'tools',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true});
+  console.log('[STUDIO] '+label+'...');
+  const r=spawnSync(process.execPath,[path.join(ROOT,'tools',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,timeout:300000});
   fs.appendFileSync(file,`\n=== ${label} ===\n${r.stdout??''}${r.stderr??''}${r.error?.message??''}\nexit=${r.status}\n`);
   if(r.status!==0){console.error(`[GAGAL] ${label}\n${r.stderr||r.stdout||r.error?.message||'Proses berhenti'}\nLog: ${file}`);throw Error(`${label} gagal`)}
   const warning=(r.stderr??'').trim();
   if(warning)console.warn(`[PERHATIAN] ${label}:\n${warning}`);
+  console.log('[STUDIO] '+label+' OK');
   return r;
  };
  return {file,run,staticChecks(){

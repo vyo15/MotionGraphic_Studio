@@ -1058,22 +1058,6 @@
       "source": "src/components/CTA07Artwork.tsx"
     },
     {
-      "name": "S06 — Subtitle 01",
-      "source": "src/components/Captions06.tsx"
-    },
-    {
-      "name": "S06 — Subtitle 02",
-      "source": "src/components/Captions06.tsx"
-    },
-    {
-      "name": "S06 — Subtitle 03",
-      "source": "src/components/Captions06.tsx"
-    },
-    {
-      "name": "S06 — Subtitle 04",
-      "source": "src/components/Captions06.tsx"
-    },
-    {
       "name": "S07 — Subtitle 01",
       "source": "src/components/Captions07.tsx"
     },
@@ -1110,154 +1094,6 @@
       "source": "src/components/Cover08Artwork.tsx"
     },
     {
-      "name": "S06 — LAN label",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — USB label",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printed document title",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Host label",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Recycle Bin label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Taskbar search label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Taskbar tray",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Text document desktop label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad title",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menu File",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menu Edit",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menu Format",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menu View",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menu Help",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Document heading",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Document content",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad status",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print title",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — General tab label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Select Printer label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — PDF printer name",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — EPSON printer name",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print Status:",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print value 0",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print Location:",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print Comment:",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Preferences button label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Find Printer... button label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Page range title",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — All radio label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Pages radio label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Copies label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Copies value",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Collate label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print action label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Cancel action label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Apply action label",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
       "name": "S01Q — Printer kamu",
       "source": "src/scenes/Scene01Question.tsx"
     },
@@ -1288,10 +1124,6 @@
     {
       "name": "S04 — Subtitle 02 — 2",
       "source": "src/components/Captions04.tsx"
-    },
-    {
-      "name": "S06 — Subtitle 03 — 2",
-      "source": "src/components/Captions06.tsx"
     },
     {
       "name": "S01Q — Tanda tanya kiri",
@@ -1842,50 +1674,6 @@
       "source": "src/components/WordCaptionPilot01.tsx"
     },
     {
-      "name": "S06 — ASR Word 01",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 02",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 03",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 04",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 05",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 06",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 07",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 08",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 09",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 10",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
-      "name": "S06 — ASR Word 11",
-      "source": "src/components/WordCaptionPilot01.tsx"
-    },
-    {
       "name": "S07 — ASR Word 01",
       "source": "src/components/WordCaptionPilot01.tsx"
     },
@@ -1932,6 +1720,10 @@
     {
       "name": "S07 — ASR Word 12",
       "source": "src/components/WordCaptionPilot01.tsx"
+    },
+    {
+      "name": "S02 — Subnet example",
+      "source": "src/components/Topology02.tsx"
     }
   ],
   "nativeVisualTargets": [
@@ -3052,210 +2844,6 @@
       "source": "src/components/Cover08Artwork.tsx"
     },
     {
-      "name": "S06 — LAN cable",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — USB cable",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Host monitor body",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Host power LED",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Host sharing symbol",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Client monitor body",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Client power LED",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Client document",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Client success",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer shadow",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer input tray",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer blank paper",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer casing",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer upper panel",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer controls",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printer output slot",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printed sheet",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Printed document lines",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Print data packet",
-      "source": "src/components/Topology06.tsx"
-    },
-    {
-      "name": "S06 — Desktop wallpaper",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Recycle Bin icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Taskbar",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Start icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Taskbar Search",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Explorer taskbar icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Text document desktop icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad window",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad titlebar",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad menus background",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad scrollbar",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Notepad status bar",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print dialog shadow",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print dialog body",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print titlebar",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — General tab",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Printer list box",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — PDF selected",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — EPSON selected",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — PDF printer icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — EPSON printer icon",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Preferences button",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Find Printer... button",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Page range group",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — All radio",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Pages radio",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Copies input",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Collate checkbox",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Print action button",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Cancel action button",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Apply action button",
-      "source": "src/components/WindowsPrintUI.tsx"
-    },
-    {
-      "name": "S06 — Windows cursor hotspot",
-      "source": "src/scenes/Scene06.tsx"
-    },
-    {
       "name": "S01Q — Coral highlight",
       "source": "src/scenes/Scene01Question.tsx"
     },
@@ -3318,6 +2906,18 @@
     {
       "name": "S05 — Click highlight Connect",
       "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S02 — IP cards",
+      "source": "src/components/Topology02.tsx"
+    },
+    {
+      "name": "S02 — Prefix highlight",
+      "source": "src/components/Topology02.tsx"
+    },
+    {
+      "name": "S02 — LAN pulse",
+      "source": "src/components/Topology02.tsx"
     }
   ],
   "propsTextTargets": [

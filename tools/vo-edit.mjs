@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /** CLI fallback to edit VO text without opening JSON; Studio Props remains primary. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';import path from 'node:path';import {createInterface} from 'node:readline/promises';import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 try{
+ enterWorkspace(ROOT);
  const [slug,...args]=process.argv.slice(2);
  if(!/^[a-z][a-z0-9-]{1,48}$/.test(slug||''))throw Error('Pakai: npm run vo:edit -- <slug> [--beat <1-based-index> --text "narasi"]');
  const project=path.join(ROOT,'projects',slug),file=path.join(project,'src/config/narration.json');

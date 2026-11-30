@@ -3,7 +3,7 @@ export const Scene02:React.FC<VideoProps>=({showSubtitles,showVoiceover,voiceove
  <div style={{position:'absolute',inset:0,opacity:ramp(f,63,73)*(1-ramp(f,143,151)),transform:`translateY(${10*(1-ramp(f,63,73))}px)`,pointerEvents:'none'}}>
   <Interactive.Div name="S02 — Highlight Printer Sharing" style={{position:'absolute',left:40,top:280,width:1000,height:92,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'MG Poppins, sans-serif',fontSize:80,fontWeight:700,lineHeight:1.1,color:'#202020',textAlign:'center'}}>PRINTER SHARING</Interactive.Div>
  </div>
- <div style={{position:'absolute',inset:0,opacity:ramp(f,151,163)*(1-ramp(f,318,329)),transform:`translateY(${10*(1-ramp(f,151,163))}px)`,pointerEvents:'none'}}>
+ <div style={{position:'absolute',inset:0,opacity:ramp(f,264,279)*(1-ramp(f,318,329)),transform:`translateY(${10*(1-ramp(f,151,163))}px)`,pointerEvents:'none'}}>
   <Interactive.Div name="S02 — Highlight jaringan yang sama" style={{position:'absolute',left:40,top:280,width:1000,height:92,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'MG Poppins, sans-serif',fontSize:70,fontWeight:700,lineHeight:1.1,color:'#202020',textAlign:'center'}}>JARINGAN YANG SAMA</Interactive.Div>
  </div>
  <Captions02 showSubtitles={showSubtitles}/></AbsoluteFill>};

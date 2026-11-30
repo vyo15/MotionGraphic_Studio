@@ -27,7 +27,7 @@ function fixture(t){
 test('prod uses existing native Studio launcher and skips npm preparation lifecycle',()=>{
  const pkg=JSON.parse(fs.readFileSync(path.join(master,'package.json'),'utf8'));
  assert.equal(pkg.scripts.prod,'node tools/start-studio.mjs --prod');assert.equal(pkg.scripts.preprod,undefined);assert.equal(pkg.scripts.postprod,undefined);
- assert.equal(pkg.scripts.predev,'node tools/prepare-studio.mjs');
+ assert.equal(pkg.scripts.predev,undefined);assert.equal(pkg.scripts.dev,'node tools/start-studio.mjs --prepare');
 });
 test('prod starts only Remotion with stable registry, no Master watchers or mutations',t=>{
  const f=fixture(t);const before=fs.readFileSync(path.join(f.root,'library/catalog.json'));const r=f.run();assert.equal(r.status,0,r.stdout+r.stderr);assert.match(r.stdout,/MOCK CLI \["studio","src\/index.ts","--port","3000"/);assert.doesNotMatch(r.stdout,/\[AUTO SYNC\] Aktif|\[AUTO SPATIAL\] Sampling/);assert.deepEqual(fs.readFileSync(path.join(f.root,'library/catalog.json')),before);

@@ -3,6 +3,7 @@
  * Only explicit --apply performs changes.  This prevents auto sync from reviving
  * retired videos that still have folders under projects/.
  */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT} from './menu-helper.mjs';
@@ -10,7 +11,7 @@ import {exportRoot} from './export-paths.mjs';
 const args=process.argv.slice(2);
 if(args.some(x=>!['--apply','--help'].includes(x))){console.error('Usage: npm run retire:unregistered [-- --apply]');process.exit(2)}
 if(args.includes('--help')){console.log('Preview unregistered projects; --apply moves them outside the Master into RetiredProjects. Never permanently deletes.');process.exit(0)}
-const apply=args.includes('--apply');
+const apply=args.includes('--apply');if(apply)enterWorkspace(ROOT);
 const file=path.join(ROOT,'library','catalog.json');
 const catalog=JSON.parse(fs.readFileSync(file,'utf8'));
 if(!Array.isArray(catalog.videos))throw new Error('Catalog invalid');

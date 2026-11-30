@@ -1,0 +1,49 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import {spawn,spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
+import {acquireProductionLock,enterWorkspace,inspectLockFile,lockPath,workspaceStatus} from '../tools/production-lock.mjs';
+import {tryQaLease} from '../tools/spatial-queue.mjs';
+import {startAutoSync} from '../tools/auto-sync-watch.mjs';
+const mod=new URL('../tools/production-lock.mjs',import.meta.url).href;
+const supported=['linux','win32'].includes(process.platform);
+const fixture=t=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-reliability-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;};
+function run(code,env=process.env){return spawnSync(process.execPath,['--input-type=module','-e',code],{encoding:'utf8',env,timeout:30000});}
+function launch(code){const c=spawn(process.execPath,['--input-type=module','-e',code],{stdio:['ignore','pipe','pipe']});let out='',err='';c.stdout.on('data',x=>out+=x);c.stderr.on('data',x=>err+=x);const ended=new Promise(resolve=>c.once('close',(code,signal)=>resolve({code,signal,out,err})));return {c,ended,out:()=>out};}
+async function until(fn,ms=15000){const end=Date.now()+ms;while(!fn()){if(Date.now()>end)throw Error('wait timed out');await delay(20);}}
+const open=(root,name='workspace')=>`import {acquireProductionLock} from ${JSON.stringify(mod)};const release=acquireProductionLock(${JSON.stringify(root)},${JSON.stringify(name)});`;
+function stale(root,name='workspace'){const child=run(open(root,name));assert.equal(child.status,0,child.stderr);return lockPath(root,name);}
+
+test('normal release is idempotent; active workspace and foreign processes cannot be stolen',t=>{
+ const root=fixture(t),release=acquireProductionLock(root,'workspace');try{assert.equal(workspaceStatus(root).status,'ACTIVE');const before=fs.readFileSync(lockPath(root,'workspace'));const other=run(open(root)+'release()');assert.notEqual(other.status,0);assert.match(other.stderr,/ACTIVE|UNKNOWN/);assert.deepEqual(fs.readFileSync(lockPath(root,'workspace')),before);}finally{release();}const second=acquireProductionLock(root,'workspace');release();assert.equal(workspaceStatus(root).status,'ACTIVE');second();assert.equal(workspaceStatus(root).status,'FREE');
+});
+for(const signal of ['SIGINT','SIGTERM','SIGKILL'])test('dead owner recovers after '+signal,{skip:!supported,timeout:45000},async t=>{
+ const root=fixture(t),worker=launch(open(root)+`console.log('READY');setInterval(()=>{},1000)`);t.after(()=>{if(worker.c.exitCode===null&&worker.c.signalCode===null)worker.c.kill('SIGKILL');});await until(()=>worker.out().includes('READY'));worker.c.kill(signal);await worker.ended;assert.equal(workspaceStatus(root).status,'STALE');const release=acquireProductionLock(root,'workspace');assert.equal(workspaceStatus(root).status,'ACTIVE');release();assert.equal(workspaceStatus(root).status,'FREE');
+});
+test('stale ASR and caption setup leases recover; malformed or foreign host lease is not changed',{skip:!supported},t=>{
+ const root=fixture(t);for(const name of ['vo-asr','caption-setup']){stale(root,name);assert.equal(inspectLockFile(lockPath(root,name)).status,'STALE');acquireProductionLock(root,name)();}
+ const file=lockPath(root,'workspace');for(const value of ['{broken',JSON.stringify({pid:123456789,token:'old',host:'not-'+os.hostname()})]){fs.writeFileSync(file,value);assert.equal(workspaceStatus(root).status,'UNKNOWN');assert.throws(()=>acquireProductionLock(root,'workspace'),/UNKNOWN/);assert.equal(fs.readFileSync(file,'utf8'),value);}
+});
+test('reused PID with a different birth is not mistaken for the old owner',{skip:!supported,timeout:45000},async t=>{
+ const root=fixture(t),worker=launch(`console.log('READY');setInterval(()=>{},1000)`);t.after(()=>{if(worker.c.exitCode===null&&worker.c.signalCode===null)worker.c.kill('SIGKILL');});await until(()=>worker.out().includes('READY'));fs.mkdirSync(path.join(root,'tmp'));fs.writeFileSync(lockPath(root,'workspace'),JSON.stringify({pid:worker.c.pid,token:'old',host:os.hostname(),birth:'different-generation'}));assert.equal(workspaceStatus(root).status,'STALE');acquireProductionLock(root,'workspace')();assert.equal(worker.c.exitCode,null);worker.c.kill('SIGTERM');await worker.ended;
+});
+test('abandoned recovery guard and legacy QA .recovery do not permanently block',{skip:!supported},t=>{
+ const root=fixture(t),file=stale(root),r=JSON.parse(fs.readFileSync(file));const digest=createHash('sha256').update(r.token).digest('hex').slice(0,24);fs.writeFileSync(file+'.recover-'+digest,JSON.stringify({...r,token:'dead-recovery-guard'}));acquireProductionLock(root,'workspace')();assert.equal(workspaceStatus(root).status,'FREE');
+ const qa=path.join(root,'qa-out','.qa-active.lock');fs.mkdirSync(path.dirname(qa));fs.writeFileSync(qa,JSON.stringify(r));fs.writeFileSync(qa+'.recovery','legacy stale marker');const lease=tryQaLease(root,'render');assert.ok(lease);lease.release();assert.equal(inspectLockFile(qa).status,'FREE');
+});
+test('simultaneous stale recovery never allows two writers in the critical section',{skip:!supported,timeout:60000},async t=>{
+ const root=fixture(t);stale(root);const file=path.join(root,'critical');const code=`import {acquireProductionLock} from ${JSON.stringify(mod)};import fs from 'node:fs';import {setTimeout as delay} from 'node:timers/promises';let r;for(let i=0;i<30;i++){try{r=acquireProductionLock(${JSON.stringify(root)},'workspace');break}catch(e){if(e.code!=='LOCK_BUSY')throw e;await delay(35+i*10)}}if(!r)throw Error('lease timeout');try{fs.writeFileSync(${JSON.stringify(file)},'occupied',{flag:'wx'});await delay(70);fs.unlinkSync(${JSON.stringify(file)});}finally{r();}`;const workers=Array.from({length:4},()=>launch(code));t.after(()=>workers.forEach(w=>{if(w.c.exitCode===null&&w.c.signalCode===null)w.c.kill('SIGKILL');}));const results=await Promise.all(workers.map(w=>w.ended));assert.deepEqual(results.map(r=>r.code),[0,0,0,0],results.map(r=>r.err).join('\n'));assert.equal(workspaceStatus(root).status,'FREE');
+});
+test('inherited child may join exact session while unrelated sync/render is blocked',t=>{
+ const root=fixture(t),release=enterWorkspace(root);try{const join=run(`import {enterWorkspace} from ${JSON.stringify(mod)};enterWorkspace(${JSON.stringify(root)})();`);assert.equal(join.status,0,join.stderr);const env={...process.env};delete env.MG_WORKSPACE_TOKEN;delete env.MG_WORKSPACE_ROOT;const blocked=run(`import {enterWorkspace} from ${JSON.stringify(mod)};enterWorkspace(${JSON.stringify(root)})();`,env);assert.notEqual(blocked.status,0);assert.match(blocked.stderr,/ACTIVE|UNKNOWN/);assert.equal(workspaceStatus(root).status,'ACTIVE');}finally{release();}assert.equal(workspaceStatus(root).status,'FREE');
+});
+test('orphan registered child keeps workspace protected until child exits',{skip:!supported,timeout:60000},async t=>{
+ const root=fixture(t),parent=launch(`import {enterWorkspace,trackWorkspaceChild} from ${JSON.stringify(mod)};import {spawn} from 'node:child_process';enterWorkspace(${JSON.stringify(root)});const c=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore',detached:true});trackWorkspaceChild(${JSON.stringify(root)},c);console.log('CHILD '+c.pid);setInterval(()=>{},1000)`);let pid;try{await until(()=>/CHILD \d+/.test(parent.out()));pid=Number(parent.out().match(/CHILD (\d+)/)[1]);parent.c.kill('SIGKILL');await parent.ended;assert.equal(workspaceStatus(root).status,'ACTIVE');assert.throws(()=>acquireProductionLock(root,'workspace'),/ACTIVE/);process.kill(pid,'SIGTERM');await until(()=>workspaceStatus(root).status==='STALE');acquireProductionLock(root,'workspace')();}finally{if(parent.c.exitCode===null&&parent.c.signalCode===null)parent.c.kill('SIGKILL');if(pid)try{process.kill(pid,'SIGKILL')}catch{}}
+});
+function watcherFixture(t,opts){const root=fixture(t),dir=path.join(root,'projects','demo');fs.mkdirSync(dir,{recursive:true});const file=path.join(dir,'motiongraphic-video.json');fs.writeFileSync(file,'{}');const watcher=startAutoSync({root,pollMs:15,debounceMs:10,retryBaseMs:15,...opts});t.after(()=>watcher.close());return {root,file,watcher,change:s=>{fs.writeFileSync(file,s);watcher.check();}};}
+test('auto sync retries unchanged temporary failure then becomes idle',async t=>{let calls=0;const f=watcherFixture(t,{runSync:async()=>{if(++calls===1)throw Error('temporary I/O');}});f.change('{"x":1}');await until(()=>f.watcher.isIdle());assert.equal(calls,2);});
+test('auto sync retry limit stops loops, new edit opens a fresh retry budget',async t=>{let calls=0,fail=true;const f=watcherFixture(t,{maxRetries:2,runSync:async()=>{calls++;if(fail)throw Error('persistent');}});f.change('{"x":1}');await until(()=>calls===3);await delay(160);assert.equal(calls,3);assert.equal(f.watcher.isIdle(),false);fail=false;f.change('{"x":222}');await until(()=>f.watcher.isIdle());assert.equal(calls,4);});
+test('auto sync re-runs if input changes mid-operation, does not overlap other watcher work',async t=>{let calls=0,allowed=false,finish;const f=watcherFixture(t,{canRun:()=>allowed,runSync:async()=>{if(++calls===1)await new Promise(r=>finish=r);}});f.change('{"x":1}');await delay(80);assert.equal(calls,0);allowed=true;await until(()=>calls===1);fs.writeFileSync(f.file,'{"x":222}');finish();await until(()=>f.watcher.isIdle());assert.equal(calls,2);});
+test('closing sync while retry is pending prevents another run',async t=>{let calls=0;const f=watcherFixture(t,{retryBaseMs:250,runSync:async()=>{calls++;throw Error('temporary');}});f.change('{"x":1}');await until(()=>calls===1);f.watcher.close();await delay(300);assert.equal(calls,1);});

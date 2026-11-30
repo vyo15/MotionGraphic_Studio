@@ -26,6 +26,7 @@ test('default Master ZIP is standalone engine with empty registry, no old videos
  const paths=zip(dir);
  assert.ok(paths.includes('MotionGraphic-Studio/src/Root.tsx'));
  assert.ok(paths.includes('MotionGraphic-Studio/library/catalog.json'));
+ assert.ok(paths.includes('MotionGraphic-Studio/ENGINE-ONLY.json'));
  assert.ok(!paths.some(p=>p.startsWith('MotionGraphic-Studio/projects/')&&p.endsWith('motiongraphic-video.json')));
  assert.ok(paths.includes('MotionGraphic-Studio/docs/EDITABLE-CONTRACT.md'));
  assert.ok(paths.includes('MotionGraphic-Studio/docs/MOTION-DIRECTION-RULES.md'));
@@ -35,7 +36,10 @@ test('default Master ZIP is standalone engine with empty registry, no old videos
  assert.ok(paths.includes('MotionGraphic-Studio/templates/sfx-library/audio/ui-click.wav'));
  assert.ok(paths.includes('MotionGraphic-Studio/tools/sfx-local.mjs'));
  assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HISTORY.md'));
- assert.ok(!paths.some(p=>p.startsWith('MotionGraphic-Studio/library/sfx/')));
+ for(const pack of ['dustyroom-cgs-hd','sadiquecat-foley-hd','unfa-pop-hd'])assert.ok(paths.includes('MotionGraphic-Studio/library/sfx/'+pack+'/catalog.json'),pack);
+ assert.ok(paths.includes('MotionGraphic-Studio/library/fonts/official/font-lock.json'));
+ assert.ok(!paths.some(p=>/^MotionGraphic-Studio\/library\/sfx\/(?:hunter4708-mouse|freesound-motion-hd|audition-preferences\.json)/.test(p)));
+ assert.deepEqual(paths.filter(p=>/^MotionGraphic-Studio\/tests\/[^/]+\.test\.mjs$/.test(p)),['MotionGraphic-Studio/tests/engine-smoke.test.mjs']);
  assert.ok(!paths.some(p=>p.startsWith('MotionGraphic-Studio/projects/')&&p.endsWith('motiongraphic-video.json')));
  assert.ok(!paths.some(p=>p.includes('library/.studio-generated-state.json')||p.includes('library/backups/')));
 }));

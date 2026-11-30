@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { ROOT, readCatalog } from './menu-helper.mjs';
 import { ensureExportDirs, timestamp } from './export-paths.mjs';
-import { acquireProductionLock } from './production-lock.mjs';
+import { acquireProductionLock, enterWorkspace } from './production-lock.mjs';
 import { completionStatus } from './project-completion.mjs';
 import { tryQaLease } from './spatial-queue.mjs';
 import { inspectAudio, hashAudio } from './audio-inventory.mjs';
@@ -73,7 +73,7 @@ export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.
 function sync(root) { const r = spawnSync(process.execPath, [path.join(root, 'tools/sync-projects.mjs')], { cwd: root, stdio: 'inherit', timeout: 120000, windowsHide: true }); if (r.status !== 0)
     throw Error('Sync failed: ' + (r.error?.message ?? r.status)); }
 function checkRegistered(root, slug, id, present) { const v = read(path.join(root, 'library/catalog.json')).videos; need(v.some(x => x.slug === slug && x.id === id) === present, 'Catalog not updated'); }
-function operation(root, fn) { const unlock = acquireProductionLock(root, 'workspace'); let audio, qa; try {
+function operation(root, fn) { const unlock = enterWorkspace(root); let audio, qa; try {
     audio = acquireProductionLock(root, 'vo-asr');
     qa = tryQaLease(root, 'storage');
     need(qa, 'QA/render busy; close Studio and wait for completion');

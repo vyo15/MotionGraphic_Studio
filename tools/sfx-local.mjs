@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Offline cue preparation; creates only a NEW staging folder, never edits an add-on.
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -179,7 +180,7 @@ export function renderEarshot(preset,packId,t,root=ROOT,run=spawnSync){
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
 const publicAsset=({full,...a})=>a;
-function main(){const [cmd,...args]=process.argv.slice(2);if(!cmd||cmd==='--help'){console.log('node tools/sfx-local.mjs verify | list | search <character> <tag>... | import <reviewed-local-spec.json> <new-pack-id> | earshot <bank/preset> <new-pack-id> <tag>... | prepare <manifest.json> <requests.json> <new-staging-folder>');return;}
+function main(){const [cmd,...args]=process.argv.slice(2);if(['import','earshot'].includes(cmd))enterWorkspace(ROOT);if(!cmd||cmd==='--help'){console.log('node tools/sfx-local.mjs verify | list | search <character> <tag>... | import <reviewed-local-spec.json> <new-pack-id> | earshot <bank/preset> <new-pack-id> <tag>... | prepare <manifest.json> <requests.json> <new-staging-folder>');return;}
  if(cmd==='earshot'){const [preset,packId,...t]=args;console.log(JSON.stringify(renderEarshot(preset,packId,t),null,2));return;}
  if(cmd==='import'){assert(args.length===2,'import <spec> <pack-id>');console.log(JSON.stringify(importPack(args[0],args[1]),null,2));return;}
  const assets=loadLibrary(ROOT,{contextAudition:['list','search','prepare'].includes(cmd)});if(cmd==='verify')console.log(JSON.stringify({ok:true,assets:assets.length,recorded:assets.filter(a=>a.character==='recorded').length,synthetic:assets.filter(a=>a.character==='synthetic').length,qa:'PCM and metadata only'},null,2));

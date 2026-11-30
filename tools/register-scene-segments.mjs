@@ -9,6 +9,7 @@
  *  5. <Sequence from={N} durationInFrames={N}> literal di file entry.
  * Tidak mengeksekusi TS/JS sumber dan tidak mengarang timing apabila ambigu.
  */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -178,6 +179,6 @@ export function registerMissingSceneSegments(root=MASTER) {
   return updatePlan.length;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  try{const n=registerMissingSceneSegments();console.log(`[SEGMENT AUTO] ${n} manifest baru didaftarkan.`)}
+  try{enterWorkspace(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));const n=registerMissingSceneSegments();console.log(`[SEGMENT AUTO] ${n} manifest baru didaftarkan.`)}
   catch(e){console.error('[SEGMENT AUTO ERROR] '+e.message);process.exitCode=1}
 }

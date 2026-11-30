@@ -1,3 +1,5 @@
+**Status aktif 2026-11-30 — 2.415 frame / 80,50 detik / 9 segmen.** S01 129f; S02 IP Focus V2 native reconstruction; S05 359f; S07 CTA 2061–2235f; S08 2235–2415f. S06 tidak aktif: tanpa scene, VO, caption, SFX atau freeze dari S06. Transisi CTA hanya dari S05 (8f). Seluruh rekaman VO asli tetap disimpan. Sound dan caption review, native parity/GUI/render/listening belum diuji. Bagian lama di bawah adalah riwayat, bukan instruksi aktif.
+
 # Motion direction
 
 S01 dan S02: object reflow, hasil cetak, continuity dari pose akhir. S03: zoom host → Run → satu Control Panel shell tetap → page swap saat klik → state radio berubah → Save kembali ke Network Center. Camera/cursor keyframes: src/config/scene03-timing.json. Subtitle screen-space di luar world. Spatial plan menguji safe region dan sample fokus, bukan pengukuran DOM.
@@ -37,3 +39,5 @@ First 401f untouched; retime four menu beats only, local clicks 464/528/587/646,
 **Riwayat — opening pacing review:** Q 100f, R 58f, demo 278f (global 158f), full 3241f (108,03s). Continuous VO start global 100f, no gap at demo boundary 158f, original WAV unchanged. S02–S08 local timing unchanged, all later starts/cues -112f. Cover hero 3240f. New timing pending review.
 
 **Aktif — ACC preview S01–S02 dan subtitle rekaman (2026-11-29):** Q 100f, R 58f, demo 150f, S02 330f, S03 690f; full 3113f (103,77s). S02 global 308f, S03 global 638f, cover hero 3112f. Continuous VO start 100f dan split 158f tetap. LAN/paper cue global 192/241f. S02 guide sesuai preview; S03 guide satu baris, diam saat command/hold; S04–S07 guide tetap draft, S08 silent. Native QA, ASR baru dan Final ACC belum ada.
+
+**V5 ACC preview — 2026-11-30:** S07 2061–2235f (174f), S08 2235–2415f; VO starts 2065f, ends 2210f, word/phrase timing unchanged. 8f soft S05-only fade, bubble/printer/reflow/typing retimed via composed motion map; CTA SFX +9/+68/+96/+153f, keyboard derived 49f CC0 excerpt, cover SFX -44f. Original VO, previous visual scene source and native layer names unchanged. No Sound/Caption/Final ACC; native render and listening pending.

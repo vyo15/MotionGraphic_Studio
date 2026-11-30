@@ -55,7 +55,7 @@ Tidak semua component JSX otomatis draggable. Jangan memaksa refaktor video yang
 - Jangan menyebut semua objek editable bila label hanya melalui `SVG <text>` biasa, `frameSvg`, `DOMParser`, atau pembungkus `Interactive` dengan instance berulang. Gunakan blueprint dan beri status `Props-editable` untuk desain data-driven.
 - Text Hierarchy & Subtitle Lock v2.0: motion preview tanpa overlay guide (`showSubtitles: false` default). Tidak wajib membuat native cue draft. Komposisi VO Guide latihan terpisah. Word caption menggunakan literal native Caption[] sesuai `WORKFLOW-FINAL-CAPTION.md`; legacy literal cue tetap didukung, jangan menumpuk atau mengubah ACC.
 - Jalankan `npm run addon:validate -- <folder> --strict` dan `npm run qa:native`; QA ini hanya AST statis, bukan pembuktian native Save/reload. Untuk ACC wajib test manual: pilih subtitle, ubah teks, drag, ubah keyframe yang tersedia, Save, reload Studio, sync, render frame/MP4.
-- Scene lama yang `studio-inline-v2` **tidak otomatis dinaikkan statusnya** ke v4, karena masih ada animasi/teks bake; jangan mengubah scene/visual terkunci untuk mengejar skor semu.
+- Scene lama yang `studio-inline-v2` **tidak otomatis dinaikkan statusnya** ke v4, karena masih ada animasi/teks bake; jangan mengubah scene/visual terkunci untuk mengejar skor semu. `qa:native` menampilkan `INFO` / `NOT VERIFIED` untuk kontrak legacy tanpa blueprint (bukan PASS); blueprint yang ada tetap diperiksa, dan v4 tanpa blueprint tetap FAIL pada gate default. Project review baru tetap wajib mengikuti production gate.
 - Remotion 4.0.538: `Interactive` sejak 4.0.475, `Interactive.childrenSchema` sejak 4.0.535. Ikuti dokumentasi `studio/interactivity-best-practices` dan `interactive` sesuai versi.
 
 ## Kamera dan continuity v3.0

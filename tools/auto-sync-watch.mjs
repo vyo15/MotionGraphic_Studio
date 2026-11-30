@@ -4,6 +4,7 @@
  * Debounce + pemantauan berkala mencegah gagal event fs.watch di beberapa Windows/NAS.
  * Tidak membuka studio lain dan tidak menulis Root.tsx secara manual.
  */
+import {trackWorkspaceChild} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -78,6 +79,7 @@ export function registrySignature(root,{legacyInbox=true}={}){
 function nodeScript(root,script,args=[]){
   return new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,[path.join(root,'tools',script),...args],{cwd:root,stdio:'inherit',windowsHide:true});
+    trackWorkspaceChild(root,child);
     child.on('error',reject);
     child.on('close',code=>code===0?resolve():reject(new Error(`${script}: exit code ${code}`)));
   });
@@ -87,6 +89,7 @@ export function startAutoSync({
   debounceMs=1350,
   pollMs=3000,
   zipAgeMs=4500,
+  maxRetries=3, retryBaseMs=1500, canRun=()=>true,
   legacyInbox=false,
   runSync=()=>nodeScript(root,'sync-projects.mjs'),
   runImport=()=>nodeScript(root,'import-inbox.mjs',['--ready-only']),
@@ -96,12 +99,16 @@ export function startAutoSync({
   const signature=()=>registrySignature(root,{legacyInbox});
   for(const dir of legacyInbox?[projects,inbox]:[projects])fs.mkdirSync(dir,{recursive:true});
   let closed=false,busy=false,timer=null,lastSignature=signature(),observedSignature=lastSignature;
-  const watchers=[];
+  const watchers=[];let failures=0,failedSignature=null;
+  const inputs=()=>signature().split('|').filter(x=>!x.startsWith('native-props:')).join('|');
+  function rootPending(){try{const current=fs.readFileSync(path.join(root,'src/Root.tsx'),'utf8');const saved=JSON.parse(fs.readFileSync(path.join(root,'library/.studio-generated-state.json'),'utf8'));return typeof saved.rootText==='string'&&current!==saved.rootText;}catch{return false;}}
   async function execute(){
     if(closed){return}
-    if(busy)return
-    busy=true;
+    if(busy)return;
+    if(!canRun()){schedule(Math.max(100,debounceMs));return;}
+    busy=true;let again=false,retry=false;
     try{
+      const before=inputs();
       const pendingZips=legacyInbox?fs.readdirSync(inbox).filter(name=>name.toLowerCase().endsWith('.zip')):[];
       const toImport=legacyInbox?stableFiles(inbox,zipAgeMs):[];
       // Jangan panggil import-inbox (yang memproses semua ZIP) bila masih ada
@@ -113,27 +120,34 @@ export function startAutoSync({
       // A ZIP in the middle of being copied must not trigger expensive sync.
       if(pendingZips.length && toImport.length!==pendingZips.length)return;
       await runSync();
-      lastSignature=signature();observedSignature=lastSignature;
+      if(closed)return;
+      const after=signature();
+      again=inputs()!==before||rootPending();
+      if(!again)lastSignature=after;
+      observedSignature=after;failures=0;failedSignature=null;
       console.log('[AUTO SYNC] Registrasi/VO/aset diperbarui. Edit TSX biasa hanya hot reload.');
     }catch(e){
-      console.error('[AUTO SYNC] '+e.message+' (video lama tidak dihapus; periksa project yang baru disalin)');
+      if(closed)return;
+      let current=observedSignature;try{current=signature()}catch{}
+      if(current!==failedSignature){failures=0;failedSignature=current;}
+      failures++;observedSignature=current;retry=failures<=maxRetries;
+      console.error('[AUTO SYNC] '+e.message+(retry?' — retry '+failures+'/'+maxRetries:' — retry limit; perbaiki source atau buka ulang dev.'));
     }finally{
       busy=false;
-      // Ignore self-generated Root/mirror events; the next poll catches any
-      // meaningful user edit not represented by the completed signature.
+      if(!closed&&(again||retry))schedule(retry?Math.min(30000,retryBaseMs*2**(failures-1)):debounceMs);
     }
   }
-  function schedule(){
+  function schedule(wait=debounceMs){
     if(closed)return;
     clearTimeout(timer);
-    timer=setTimeout(()=>{timer=null;void execute()},debounceMs);
+    timer=setTimeout(()=>{timer=null;void execute()},wait);
   }
   function onWatchChange(){
     // Ignore Remotion Save-to-code of ordinary TSX layers.  Only the
     // registrations/VO/asset/Root signature can trigger a sync.
     if(closed||busy)return;
-    const next=signature();
-    if(next!==observedSignature){observedSignature=next;schedule();}
+    let next;try{next=signature();}catch(e){console.warn('[AUTO SYNC] Scan pending: '+e.message);return;}
+    if(next!==observedSignature){observedSignature=next;failures=0;failedSignature=null;schedule();}
   }
   function attach(dir){
     // Windows / Node terbaru: recursive memantau semua folder baru dan lama.
@@ -149,14 +163,14 @@ export function startAutoSync({
   const nativePropsFile=path.join(root,'src','Root.tsx');
   if(fs.existsSync(nativePropsFile))try{const w=fs.watch(nativePropsFile,onWatchChange);w.on('error',()=>{});watchers.push(w)}catch{}
   const interval=setInterval(()=>{
-    if(closed)return;
-    const next=signature();
-    if(next!==observedSignature){observedSignature=next;schedule()}
-    else if(legacyInbox&&stableFiles(inbox,zipAgeMs).length)schedule();
+    if(closed||busy)return;
+    let next;try{next=signature();}catch(e){console.warn('[AUTO SYNC] Scan pending: '+e.message);return;}
+    if(next!==observedSignature){observedSignature=next;failures=0;failedSignature=null;schedule()}
+    else if(!timer&&failures<=maxRetries&&legacyInbox&&stableFiles(inbox,zipAgeMs).length)schedule();
   },pollMs);
   return {
     close(){closed=true;clearTimeout(timer);clearInterval(interval);for(const w of watchers)w.close()},
-    check(){if(signature()!==lastSignature)schedule()},
+    check(){if(!closed&&signature()!==lastSignature){failures=0;failedSignature=null;schedule()}},
     isIdle(){return !closed&&!busy&&!timer&&signature()===lastSignature&&(!legacyInbox||!fs.readdirSync(inbox).some(n=>n.toLowerCase().endsWith('.zip')));},
   };
 }

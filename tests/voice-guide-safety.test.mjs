@@ -29,7 +29,7 @@ test('VO Init does not overwrite existing narration, and can scaffold missing co
  try{
   fs.mkdirSync(path.join(tmp,'tools'),{recursive:true});
   fs.mkdirSync(path.join(tmp,'projects','demo-guide'),{recursive:true});
-  fs.copyFileSync(path.join(ROOT,'tools/vo-init.mjs'),path.join(tmp,'tools/vo-init.mjs'));
+  for(const script of ['vo-init.mjs','production-lock.mjs'])fs.copyFileSync(path.join(ROOT,'tools',script),path.join(tmp,'tools',script));
   const manifest={id:'DemoGuide',slug:'demo-guide',title:'Demo',fps:30,width:1080,height:1920,durationInFrames:90,segments:[{title:'A',startFrame:0,durationInFrames:40},{title:'B',startFrame:40,durationInFrames:50}]};
   const file=path.join(tmp,'projects/demo-guide/motiongraphic-video.json');
   fs.writeFileSync(file,JSON.stringify(manifest));

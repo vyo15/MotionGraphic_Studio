@@ -7,8 +7,8 @@
       "source": "src/scenes/Scene03.tsx",
       "sourceFrameStart": 392,
       "sourceFrameEndExclusive": 464,
-      "globalStart": 1030,
-      "globalEndExclusive": 1102,
+      "globalStart": 1009,
+      "globalEndExclusive": 1081,
       "targetWorldRect": {
         "x": 62,
         "y": 591,
@@ -21,8 +21,8 @@
       "source": "src/scenes/Scene03.tsx",
       "sourceFrameStart": 511,
       "sourceFrameEndExclusive": 536,
-      "globalStart": 1149,
-      "globalEndExclusive": 1174,
+      "globalStart": 1128,
+      "globalEndExclusive": 1153,
       "targetWorldRect": {
         "x": 132,
         "y": 717,
@@ -35,8 +35,8 @@
       "source": "src/scenes/Scene03.tsx",
       "sourceFrameStart": 553,
       "sourceFrameEndExclusive": 592,
-      "globalStart": 1191,
-      "globalEndExclusive": 1230,
+      "globalStart": 1170,
+      "globalEndExclusive": 1209,
       "targetWorldRect": {
         "x": 132,
         "y": 920,
@@ -49,8 +49,8 @@
       "source": "src/scenes/Scene03.tsx",
       "sourceFrameStart": 604,
       "sourceFrameEndExclusive": 646,
-      "globalStart": 1242,
-      "globalEndExclusive": 1284,
+      "globalStart": 1221,
+      "globalEndExclusive": 1263,
       "targetWorldRect": {
         "x": 693,
         "y": 1092,
@@ -63,8 +63,8 @@
       "source": "src/scenes/Scene04.tsx",
       "sourceFrameStart": 77,
       "sourceFrameEndExclusive": 120,
-      "globalStart": 1388,
-      "globalEndExclusive": 1416,
+      "globalStart": 1367,
+      "globalEndExclusive": 1395,
       "targetWorldRect": {
         "x": 132,
         "y": 862,
@@ -77,8 +77,8 @@
       "source": "src/scenes/Scene04.tsx",
       "sourceFrameStart": 193,
       "sourceFrameEndExclusive": 240,
-      "globalStart": 1473,
-      "globalEndExclusive": 1511,
+      "globalStart": 1452,
+      "globalEndExclusive": 1490,
       "targetWorldRect": {
         "x": 166,
         "y": 913,
@@ -91,8 +91,8 @@
       "source": "src/scenes/Scene04.tsx",
       "sourceFrameStart": 260,
       "sourceFrameEndExclusive": 300,
-      "globalStart": 1528,
-      "globalEndExclusive": 1560,
+      "globalStart": 1507,
+      "globalEndExclusive": 1539,
       "targetWorldRect": {
         "x": 354,
         "y": 456,
@@ -105,8 +105,8 @@
       "source": "src/scenes/Scene04.tsx",
       "sourceFrameStart": 321,
       "sourceFrameEndExclusive": 393,
-      "globalStart": 1580,
-      "globalEndExclusive": 1628,
+      "globalStart": 1559,
+      "globalEndExclusive": 1607,
       "targetWorldRect": {
         "x": 256,
         "y": 674,
@@ -119,8 +119,8 @@
       "source": "src/scenes/Scene05.tsx",
       "sourceFrameStart": 295,
       "sourceFrameEndExclusive": 324,
-      "globalStart": 2010,
-      "globalEndExclusive": 2039,
+      "globalStart": 1989,
+      "globalEndExclusive": 2018,
       "targetWorldRect": {
         "x": 443,
         "y": 624,
@@ -137,7 +137,8 @@
     "samples": 224640,
     "sampleRate": 48000,
     "playbackStartFrame": 2185,
-    "playbackEndFrameExclusive": 2326
+    "playbackEndFrameExclusive": 2326,
+    "status": "HISTORICAL_REMOVED_FROM_ACTIVE_TIMELINE"
   },
   "nativeDifference": "S03 red replaces coral instead of overlapping both; S06 static native caption rather than burned preview crop; render parity pending. All red boxes are named native SVG G with literal rect stroke, no raster overlay. No motion/SFX timing changes."
 }

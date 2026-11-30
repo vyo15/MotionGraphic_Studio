@@ -9,13 +9,15 @@ import {ensureExportDirs,availableFile,timestamp,backupTimestamp} from './export
 import {collectEntries,createZip,progressLogger} from './zip-core.mjs';
 import {inspectRelease} from './check-release.mjs';
 import {createPreflightLog} from './studio-preflight.mjs';
-import {masterSources,masterEntries,entrySignature,ignoreNames,ignoreRelative,selectContextEntries} from './master-export-inputs.mjs';
+import {masterSources,masterEntries,entrySignature,exportIgnoreName,engineSourceNames,verifyEngineAssets,ignoreRelative,selectContextEntries} from './master-export-inputs.mjs';
 import {randomUUID} from 'node:crypto';
 import {refreshAutoVoAsr,validateHandoffAsr} from './auto-vo-asr.mjs';
-import {acquireProductionLock} from './production-lock.mjs';
+import {acquireProductionLock,enterWorkspace} from './production-lock.mjs';
 import {inspectZip} from './zip-preflight.mjs';
+import {verifyFontPack} from './font-library.mjs';
+import {loadLibrary} from './sfx-local.mjs';
 
-const IGNORE=ignoreNames;
+const IGNORE=exportIgnoreName;
 const controller=new AbortController();
 process.on('SIGINT',()=>{console.error('\n[ZIP] Permintaan batal diterima, membersihkan file sementara...');controller.abort()});
 const report=progressLogger();
@@ -45,6 +47,7 @@ async function videoZip(video){
 // Explicit legacy --studio export: independent, empty engine.
 // It never mutates the user's active Master or projects.
 async function engineOnlyZip(){
+  verifyEngineAssets(ROOT);
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-engine-export-'));
   const target=path.join(temp,'MotionGraphic-Studio');
   const copy=(rel)=>{
@@ -54,19 +57,19 @@ async function engineOnlyZip(){
     fs.cpSync(from,to,{recursive:true,filter:(entry)=>{
       const part=path.relative(ROOT,entry).replaceAll('\\','/');
       const bits=part.split('/');
-      if(bits.some(n=>IGNORE.has(n)))return false;
+      if(bits.some((n,i)=>IGNORE(n,'MotionGraphic-Studio/'+bits.slice(0,i+1).join('/'))))return false;
       if(part==='src/Root.tsx'||part==='library/.studio-generated-state.json')return false;
-      if(fs.lstatSync(entry).isSymbolicLink())return false;
+      if(fs.lstatSync(entry).isSymbolicLink())throw Error('Linked source in engine export: '+part);
       return true;
     }});
   };
   try{
-    for(const dir of ['src','tools','contracts','templates','docs'])copy(dir);
-    for(const file of ['package.json','package-lock.json','tsconfig.json','.gitignore','.gitattributes','README.md','CHATGPT-READ-FIRST.md','CHATGPT-HISTORY.md','PRODUCTION-RULES.md','AGENTS.md','public/README.txt','01-BUKA-STUDIO.bat','02-CEK-STUDIO.bat','03-STOP-STUDIO.bat','SETUP-WINDOWS.bat','tests/engine-smoke.test.mjs'])copy(file);
+    for(const rel of engineSourceNames)copy(rel);
+    verifyFontPack(path.join(target,'library/fonts/official'));
+    loadLibrary(target); // validate packaged PCM, source hashes and catalog before publishing
+    fs.writeFileSync(path.join(target,'ENGINE-ONLY.json'),JSON.stringify({schemaVersion:1,status:'ENGINE_ONLY_DISTRIBUTION',testScope:'engine-smoke-only',sourcePolicy:'Core, starter CC0 dependencies and official fonts only; no project or personal preferences; not a full Master backup/regression.'},null,2)+'\n');
     fs.mkdirSync(path.join(target,'projects'),{recursive:true});
     fs.mkdirSync(path.join(target,'library/masuk'),{recursive:true});
-    const inbox='library/masuk/TARUH-ZIP-VIDEO-DI-SINI.txt';
-    if(fs.existsSync(path.join(ROOT,inbox)))copy(inbox);
     fs.mkdirSync(path.join(target,'public'),{recursive:true});
     fs.writeFileSync(path.join(target,'library/catalog.json'),'{'+'"schemaVersion":1,"videos":[]'+'}\n');
     // Regenerate Root.tsx from the same sync code as the real Master.
@@ -80,7 +83,7 @@ async function engineOnlyZip(){
     fs.rmSync(path.join(target,'public/videos'),{recursive:true,force:true});
     const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
     const out=availableFile(exportDirs().master,`MotionGraphic-Studio-ENGINE-ONLY-v${pkg.version}-${timestamp()}`,'.zip');
-    console.log('\n[ZIP ENGINE ONLY] Tanpa projects/, backup historis, log, render, dan mirror; project aktif di PC tidak diubah.');
+    console.log('\n[ZIP ENGINE ONLY] Starter CC0/font; smoke subset, bukan regression penuh. Tanpa project/backup historis/preferensi; Master aktif tidak diubah.');
     return await pack([{absolute:target,name:'MotionGraphic-Studio'}],out,{lean:true});
   }finally{fs.rmSync(temp,{recursive:true,force:true})}
 }
@@ -165,4 +168,4 @@ async function run(){
   }
 
 }
-try{await run()}catch(e){console.error('[ERROR ZIP] '+(e?.message||e));process.exitCode=e?.transientHandoff?75:1}
+try{enterWorkspace(ROOT);await run()}catch(e){console.error('[ERROR ZIP] '+(e?.message||e));process.exitCode=e?.transientHandoff?75:1}

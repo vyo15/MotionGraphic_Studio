@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /** Generate a blank, project-local VO guide script without touching active animations. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const slug = process.argv[2];
 try {
+  enterWorkspace(ROOT);
   if (!slug || !/^[a-z][a-z0-9-]{1,48}$/.test(slug)) throw Error('Pakai: npm run vo:init -- <slug>');
   const project = path.join(ROOT,'projects',slug);
   const manifest = path.join(project,'motiongraphic-video.json');

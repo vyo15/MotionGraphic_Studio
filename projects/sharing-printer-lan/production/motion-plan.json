@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "32c74bd8b7c366960cc6be4a243a678b97316094e008687580a63a2e1d587cb8",
+  "narrationHash": "d31e5284e23c74939b2f66f5b5e03c419f8e229336c4b94690b3cf19c1c955e8",
   "beats": [
     {
       "beatIndex": 0,
@@ -121,7 +121,7 @@
       "phases": {
         "action": 2,
         "reaction": 13,
-        "holdStart": 29
+        "holdStart": 22
       },
       "camera": null,
       "collisionPolicy": "World UI/cursor dipotong di viewport; subtitle di screen-space, terpisah. Tumpang tindih kontrol dengan shell asli disengaja.",
@@ -805,113 +805,20 @@
     },
     {
       "beatIndex": 27,
-      "intent": "result",
-      "motion": "cursor-action",
-      "focusTarget": "Dokumen dan dialog Print",
-      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
-      "stateIn": "S05 printer terpasang",
-      "stateOut": "Dialog Print",
-      "handoff": {
-        "type": "carry",
-        "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
-      },
-      "phases": {
-        "action": 14,
-        "reaction": 43,
-        "holdStart": 73
-      },
-      "camera": null,
-      "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
-      "editableTargets": [
-        "S06 — Subtitle 01"
-      ]
-    },
-    {
-      "beatIndex": 28,
-      "intent": "flow",
-      "motion": "path-motion",
-      "focusTarget": "Pilih printer",
-      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
-      "stateIn": "Dialog Print",
-      "stateOut": "EPSON dipilih",
-      "handoff": {
-        "type": "carry",
-        "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
-      },
-      "phases": {
-        "action": 4,
-        "reaction": 45,
-        "holdStart": 58
-      },
-      "camera": null,
-      "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
-      "editableTargets": [
-        "S06 — Subtitle 02"
-      ]
-    },
-    {
-      "beatIndex": 29,
-      "intent": "point",
-      "motion": "selective-emphasis",
-      "focusTarget": "Print → LAN → USB",
-      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
-      "stateIn": "EPSON dipilih",
-      "stateOut": "Aliran data ke printer",
-      "handoff": {
-        "type": "carry",
-        "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
-      },
-      "phases": {
-        "action": 25,
-        "reaction": 50,
-        "holdStart": 77
-      },
-      "camera": null,
-      "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
-      "editableTargets": [
-        "S06 — Subtitle 03",
-        "S06 — Subtitle 03 — 2"
-      ]
-    },
-    {
-      "beatIndex": 30,
-      "intent": "result",
-      "motion": "result-hold",
-      "focusTarget": "Hasil cetak dan komputer host",
-      "reason": "User-approved restored natural S06 recording; existing motion map unchanged. Beat metadata follows current caption proposal; native review pending.",
-      "stateIn": "Aliran data ke printer",
-      "stateOut": "Host menyala",
-      "handoff": {
-        "type": "carry",
-        "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 93
-      },
-      "camera": null,
-      "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
-      "editableTargets": [
-        "S06 — Subtitle 04"
-      ]
-    },
-    {
-      "beatIndex": 31,
       "intent": "bridge",
       "motion": "motivated-cut",
       "focusTarget": "Bubble percakapan",
-      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
-      "stateIn": "Host menyala",
+      "reason": "ACC V5 preview: composed native frame map; VO and word boundaries unchanged; native visual/listening review pending.",
+      "stateIn": "Koneksi printer selesai di Explorer",
       "stateOut": "Percakapan terbentuk",
       "handoff": {
         "type": "cut",
-        "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
+        "reason": "Eight-frame soft handoff from final S05 Connect UI only; S06 inactive."
       },
       "phases": {
         "action": 0,
-        "reaction": 18,
-        "holdStart": 28
+        "reaction": 10,
+        "holdStart": 22
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -920,11 +827,11 @@
       ]
     },
     {
-      "beatIndex": 32,
+      "beatIndex": 28,
       "intent": "detail",
       "motion": "progressive-build",
       "focusTarget": "Printer mengeluarkan kertas",
-      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
+      "reason": "ACC V5 preview: composed native frame map; VO and word boundaries unchanged; native visual/listening review pending.",
       "stateIn": "Percakapan terbentuk",
       "stateOut": "Kertas keluar",
       "handoff": {
@@ -932,9 +839,9 @@
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 20,
-        "reaction": 37,
-        "holdStart": 38
+        "action": 0,
+        "reaction": 15,
+        "holdStart": 29
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -943,11 +850,11 @@
       ]
     },
     {
-      "beatIndex": 33,
+      "beatIndex": 29,
       "intent": "type",
       "motion": "natural-typing",
       "focusTarget": "Komentar di dalam bubble",
-      "reason": "ACC V4 preview: exact piecewise motion map, recorded audio; native review pending. S07 phrase guide provisional.",
+      "reason": "ACC V5 preview: composed native frame map; VO and word boundaries unchanged; native visual/listening review pending.",
       "stateIn": "Kertas keluar",
       "stateOut": "Komentar selesai",
       "handoff": {
@@ -955,9 +862,9 @@
         "reason": "Fade terarah antar scene berbeda; dalam scene pertahankan komposisi."
       },
       "phases": {
-        "action": 24,
-        "reaction": 100,
-        "holdStart": 108
+        "action": 5,
+        "reaction": 54,
+        "holdStart": 63
       },
       "camera": null,
       "collisionPolicy": "UI modal sengaja di dalam window; subtitle terpisah dari area objek; transisi fade dengan Freeze.",
@@ -966,7 +873,7 @@
       ]
     },
     {
-      "beatIndex": 34,
+      "beatIndex": 30,
       "intent": "recap",
       "motion": "progressive-build",
       "focusTarget": "Mini-demo dan cover hero",

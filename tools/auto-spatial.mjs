@@ -1,4 +1,5 @@
 /** Session-scoped spatial QA. Reuses capture-spatial CLI; never edits project source. */
+import {trackWorkspaceChild} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -30,6 +31,7 @@ export function spatialJob(root,project,{full=false,mode='preview',profile=mode=
 }
 export function launchSpatial(root,job){
  const child=spawn(process.execPath,job.args,{cwd:root,stdio:['ignore','inherit','inherit'],windowsHide:true});
+ trackWorkspaceChild(root,child);
  const result=new Promise(resolve=>{
   child.once('error',e=>resolve({status:'INCOMPLETE',reason:e.message}));
   child.once('close',code=>{
@@ -77,7 +79,7 @@ export function startAutoSpatial({root=ROOT,isIdle=()=>true,pollMs=8000,quietMs=
   finally{busy=false;}
  }
  const timer=setInterval(()=>void tick(),pollMs);timer.unref?.();
- return {tick,close(){closed=true;clearInterval(timer);active?.close();}};
+ return {tick,isBusy(){return busy;},close(){closed=true;clearInterval(timer);active?.close();}};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  try{

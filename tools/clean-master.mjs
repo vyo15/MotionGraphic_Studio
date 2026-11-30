@@ -1,85 +1,44 @@
 #!/usr/bin/env node
-/**
- * Pratinjau/pembersihan artefak sistem yang ditentukan secara eksplisit.
- * Tidak pernah menyentuh projects/, root generated state, catalog, atau rendered MP4.
- */
+/** Cleanup is explicit and conservative. Only disposable logs are applyable; no backup or source deletion. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const args=new Set(process.argv.slice(2));
-const usage='Pakai: npm run clean [-- --apply [--logs] [--history]]';
-if([...args].some(a=>!['--apply','--history','--logs','--help'].includes(a))){console.error(usage);process.exit(2)}
-if(args.has('--help')){console.log(usage+'\nDefault hanya pratinjau; --logs menghapus file .log/.tmp di root/logs; --history mengizinkan hapus isi library/backups/ setelah --apply.');process.exit(0)}
-if(args.has('--history')&&!args.has('--apply'))console.log('[CLEAN] --history tanpa --apply hanya menampilkan daftar.');
-const apply=args.has('--apply');
-const oldDocs=[
- 'AUDIT-REMOTION-ONLY-20261104.md',
- 'PANDUAN-AUDIO-TIMELINE.md',
- 'STANDAR-EDITABLE-STUDIO.md',
- 'STANDAR-EDITABLE-STUDIO-v3.md',
- 'INSTALL-SEMUA-SKILL-REMOTION.bat',
- 'docs/CLEANUP-ARTEFAK-LEGACY.md',
- 'docs/SISTEM-GUARDRAILS-DAN-CLEANUP.md',
- 'docs/LAPORAN-IMPLEMENTASI-ABC-20261120.md',
- 'docs/PASANG-PATCH-SISTEM-ABC.md',
-];
-function fileList(dir){
- if(!fs.existsSync(dir))return [];
- if(fs.lstatSync(dir).isSymbolicLink())throw Error('Backup folder symlink tidak diizinkan: '+dir);
- const result=[];
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
-  const loc=path.join(dir,entry.name);
-  if(entry.isSymbolicLink())throw Error('Tidak menerima symlink: '+path.relative(ROOT,loc));
-  if(entry.isDirectory())result.push(...fileList(loc));
-  else if(entry.isFile())result.push(loc);
- }
- return result;
-}
 const obsoleteTool='tools/check-master-no-code.mjs';
 const obsoleteHash='881f1c4f6279200205db1f99beeee9bc79a2b1a5ea278907d7d4be0087477110';
-function safeFile(file){
- const rel=path.relative(ROOT,file);
- if(rel.startsWith('..')||path.isAbsolute(rel))throw Error('Path keluar Master: '+file);
- let current=ROOT;
+const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+function safePath(root,file){
+ const rel=path.relative(root,file);if(!rel||rel.startsWith('..')||path.isAbsolute(rel))throw Error('Path keluar Master: '+file);
+ let current=root;if(fs.lstatSync(root).isSymbolicLink())throw Error('Symlink root dilarang');
  for(const part of rel.split(path.sep)){current=path.join(current,part);if(fs.lstatSync(current).isSymbolicLink())throw Error('Symlink dilarang: '+current);}
- if(!fs.lstatSync(file).isFile())throw Error('Bukan file reguler: '+file);
+ return fs.lstatSync(file);
 }
-const docPaths=oldDocs.map(p=>path.join(ROOT,p)).filter(f=>fs.existsSync(f));
-const oldTool=path.join(ROOT,obsoleteTool);
-if(fs.existsSync(oldTool)){
- safeFile(oldTool);
- if(createHash('sha256').update(fs.readFileSync(oldTool)).digest('hex')===obsoleteHash){oldDocs.push(obsoleteTool);docPaths.push(oldTool);}
- else console.warn('[CLEAN] Pertahankan '+obsoleteTool+': hash berbeda, review edit lokal.');
-}
-let historyPaths=[];
-if(args.has('--history'))historyPaths=fileList(path.join(ROOT,'library','backups'));
-// Logs may be removed only from the Master root or its dedicated logs/ folder.
-// Never touch projects/, exports/, render output, or external backup log folders.
-const logPaths=[];
-if(args.has('--logs'))for(const dir of [ROOT,path.join(ROOT,'logs')]){
- if(!fs.existsSync(dir))continue;
- if(fs.lstatSync(dir).isSymbolicLink())throw Error('Symlink log directory dilarang: '+dir);
- for(const e of fs.readdirSync(dir,{withFileTypes:true})){
-  if(e.isSymbolicLink())throw Error('Symlink tidak diizinkan di folder log: '+e.name);
-  if(e.isFile() && /\.(?:log|tmp|partial)$/i.test(e.name))logPaths.push(path.join(dir,e.name));
+export function cleanupPlan(root,{logs=false,history=false}={}){
+ const entries=[],retained=[];
+ const add=f=>{const st=safePath(root,f);if(!st.isFile())throw Error('Bukan file reguler: '+f);entries.push({path:path.relative(root,f).replaceAll('\\','/'),bytes:st.size,sha256:sha(f)});};
+ if(logs)for(const dir of [root,path.join(root,'logs')]){
+  if(!fs.existsSync(dir))continue;if(dir!==root&&!safePath(root,dir).isDirectory())throw Error('Bukan folder log');
+  for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(/\.(?:log|tmp|partial)$/i.test(e.name)){const f=path.join(dir,e.name);if(e.isSymbolicLink())throw Error('Symlink log dilarang: '+f);if(e.isFile())add(f);}
  }
+ // No name-only legacy allowlist. Exact old hash remains a review hint, never auto-delete.
+ const old=path.join(root,obsoleteTool);if(fs.existsSync(old)){safePath(root,old);retained.push({path:obsoleteTool,reason:sha(old)===obsoleteHash?'legacy exact hash; separate reviewed removal after backup':'local modification; retain'});}
+ if(history&&fs.existsSync(path.join(root,'library','backups'))){safePath(root,path.join(root,'library','backups'));retained.push({path:'library/backups/',reason:'recovery history protected; use verified archive workflow'});}
+ return {entries,retained};
 }
-const all=[...docPaths,...historyPaths,...logPaths];
-for(const f of all)safeFile(f);
-const bytes=all.reduce((s,f)=>s+fs.statSync(f).size,0);
-console.log(`\n[CLEAN ${apply?'APPLY':'PREVIEW'}] ${all.length} file, ${(bytes/1024).toFixed(1)} KiB`);
-for(const f of all)console.log(`  ${apply?'HAPUS':'KANDIDAT'} ${path.relative(ROOT,f).replaceAll('\\','/')}`);
-if(!apply){console.log('[CLEAN] Tidak ada file diubah. Untuk dokumen usang: npm run clean -- --apply');console.log('[CLEAN] Untuk log sistem saja: npm run clean -- --apply --logs');console.log('[CLEAN] Untuk juga menghapus backup historis: npm run clean -- --apply --history (backup Master dahulu).');process.exit(0)}
-for(const f of all){
- const rel=path.relative(ROOT,f).replaceAll('\\','/');
- // Defensive allowlist: no creative project source, generated state, current registries or outputs.
- if(rel.startsWith('projects/')||rel.startsWith('public/')||rel.startsWith('src/')||rel.startsWith('contracts/')||rel.startsWith('templates/')||rel.startsWith('tests/'))throw Error('Path dilarang: '+rel);
- if(!oldDocs.includes(rel) && !(args.has('--history')&&rel.startsWith('library/backups/')) && !(args.has('--logs')&&logPaths.includes(f)))throw Error('Tidak masuk daftar aman: '+rel);
- safeFile(f);
- if(rel===obsoleteTool&&createHash('sha256').update(fs.readFileSync(f)).digest('hex')!==obsoleteHash)throw Error('Hash obsolete berubah: '+rel);
- fs.unlinkSync(f);
+export function applyCleanup(root,plan){
+ const seen=new Set();
+ for(const e of plan.entries){if(!/^(?:logs\/)?[^/\\:]+\.(?:log|tmp|partial)$/i.test(e.path)||seen.has(e.path.toLowerCase()))throw Error('Path bukan log disposable: '+e.path);seen.add(e.path.toLowerCase());const f=path.join(root,e.path);if(!safePath(root,f).isFile()||sha(f)!==e.sha256)throw Error('Hash berubah; cleanup dibatalkan: '+e.path);}
+ for(const e of plan.entries){const f=path.join(root,e.path);if(!safePath(root,f).isFile()||sha(f)!==e.sha256)throw Error('Hash berubah: '+e.path);fs.unlinkSync(f);}
 }
-console.log(`[CLEAN] Berhasil: ${all.length} file sistem dihapus. Tidak menyentuh projects/ atau katalog.`);
+function main(){const args=new Set(process.argv.slice(2));const usage='Pakai: npm run clean [-- --logs [--apply] | --history]';
+ if([...args].some(a=>!['--apply','--history','--logs','--help'].includes(a))){console.error(usage);return 2;}
+ if(args.has('--help')){console.log(usage+'\nDefault read-only. --history hanya review; tidak menghapus backup.');return 0;}
+ const apply=args.has('--apply');if(apply&&(!args.has('--logs')||args.has('--history'))){console.error('Apply hanya --logs; source legacy dan backup wajib prosedur review terpisah.');return 2;}
+ if(apply)enterWorkspace(ROOT);
+ const plan=cleanupPlan(ROOT,{logs:args.has('--logs'),history:args.has('--history')});console.log(`[CLEAN ${apply?'APPLY':'PREVIEW'}] ${plan.entries.length} file, ${(plan.entries.reduce((n,e)=>n+e.bytes,0)/1024).toFixed(1)} KiB`);
+ for(const e of plan.entries)console.log(`  ${e.path} ${e.sha256}`);for(const e of plan.retained)console.log(`  RETAIN ${e.path}: ${e.reason}`);
+ if(apply){applyCleanup(ROOT,plan);console.log('[CLEAN] Berhasil; hanya log eksplisit.');}else console.log('[CLEAN] Tidak ada file diubah.');return 0;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{process.exitCode=main();}catch(e){console.error('[CLEAN FAIL] '+e.message);process.exitCode=1;}}

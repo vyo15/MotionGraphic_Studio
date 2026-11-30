@@ -1,4 +1,6 @@
-import {test} from 'node:test';
+import {test,after} from 'node:test';
+import {createHash} from 'node:crypto';
+import {inspectWav} from '../tools/sfx-local.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,12 +8,78 @@ import os from 'node:os';
 import {checkSoundCues} from '../tools/qa-sound-cues.mjs';
 import {stripTypeScriptTypes} from 'node:module';
 const {typingFrames,visibleCount}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(fs.readFileSync(new URL('../templates/sound-cue-track/SoundTyping.ts',import.meta.url),'utf8'))).toString('base64'));
-const project=path.resolve('projects/sharing-printer-lan');
+const liveProject=path.resolve('projects/sharing-printer-lan');
 const json=(dir,p)=>JSON.parse(fs.readFileSync(path.join(dir,p),'utf8'));
-const installed=fs.existsSync(project);
+const installed=fs.existsSync(liveProject);
+const liveDoc=installed?json(liveProject,'production/sound-cues.json'):null;
+const liveManifest=installed?json(liveProject,'motiongraphic-video.json'):null;
+const liveRules=liveDoc?.cues.filter(c=>c.typing)??[];
+const writeJson=(dir,p,value)=>fs.writeFileSync(path.join(dir,p),JSON.stringify(value,null,2)+'\n');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+// Fixed recorded excerpts are a supported Living Editorial choice. Validate the
+// live project independently; do not make adaptive regression coverage vacuous
+// when the creative mix switches to fixed clips. The old synthetic key samples
+// below are used ONLY inside an ephemeral regression fixture, never in playback.
+function adaptiveFixture(){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-adaptive-fixture-'));
+ try {
+  fs.cpSync(liveProject,dir,{recursive:true});
+  const m=json(dir,'motiongraphic-video.json'),d=json(dir,'production/sound-cues.json');
+  const t3=json(dir,'src/config/scene03-timing.json').actions,t5=json(dir,'src/config/scene05-timing.json'),t7=json(dir,'src/config/scene07-timing.json');
+  const definitions=[
+   ['runCommand','S03','round',t3.typingStart,t3.typingEnd],
+   ['hostAddress','S05','offsets',t5.actions.type,t5.actions.type+t5.typingOffsets.at(-1)],
+   ['ctaComment','S07','round',t7.typeStart,t7.typeEnd],
+  ];
+  // Replace only fixed keyboard cues in the fixture; retain the remainder of
+  // the actual project, including its segment layout and source timing maps.
+  d.cues=d.cues.filter(c=>!/^keyboard-typing-/.test(c.assetId??''));
+  const mapPath=path.join(dir,'src/components/SoundAssets.ts');
+  let map=fs.readFileSync(mapPath,'utf8');
+  for(const [i,[prop,id,mode,a,b]] of definitions.entries()){
+   const index=m.segments.findIndex(s=>s.id===m.id+'-'+id),seg=m.segments[index];assert.ok(seg);
+   const keys=id==='S05'?t5.previewFrameMap:id==='S07'?t7.previewFrameMap:undefined;
+   assert.ok(Number.isInteger(a)&&Number.isInteger(b),'Fixed excerpt fixture requires actual explicit typing window');
+   const localStart=crossing(keys,a,seg.durationInFrames),localEnd=crossing(keys,b,seg.durationInFrames);
+   const typing={prop,mode,originFrame:seg.startFrame,localStart,localEnd,...(mode==='offsets'?{offsets:t5.typingOffsets.map(n=>crossing(keys,a+n,seg.durationInFrames)-localStart)}:{})};
+   const file=`audio/sfx/editorial-key-${i+1}.wav`;
+   fs.copyFileSync(new URL(`../templates/sfx-library/audio/editorial-key-${i+1}.wav`,import.meta.url),path.join(dir,'public',file));
+   d.cues.push({id:`fixture-adaptive-${i+1}`,scene:'S'+String(index+1).padStart(2,'0'),action:`Regression fixture ${prop}`,startFrame:seg.startFrame+localStart,impactFrame:seg.startFrame+localStart,endFrame:seg.startFrame+localEnd,status:'ready',file,gainDb:-23,source:{kind:'own',title:'Legacy synthetic regression sample',creator:'MotionGraphic Studio',license:'CC0-1.0',sourceUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},typing});
+   if(!map.includes(`'${file}':`))map=map.replace(/};\s*$/,`  '${file}': staticFile('videos/${m.slug}/${file}'),\n};\n`);
+  }
+  d.cues.sort((a,b)=>a.startFrame-b.startFrame);
+  m.soundTrackVariant='text-adaptive-v1';
+  writeJson(dir,'motiongraphic-video.json',m);writeJson(dir,'production/sound-cues.json',d);fs.writeFileSync(mapPath,map);
+  for(const [src,dst] of [['SoundCueTrack.text-adaptive-v1.tsx','SoundCueTrack.tsx'],['SoundTyping.ts','SoundTyping.ts']])fs.copyFileSync(new URL('../templates/sound-cue-track/'+src,import.meta.url),path.join(dir,'src/components',dst));
+  const wire='textProps={{'+d.cues.filter(c=>c.typing).map(c=>`${c.typing.prop}:p.${c.typing.prop}`).join(',')+'}}';
+  for(const rel of [m.entry,'src/SegmentVideo.tsx']){const f=path.join(dir,rel),src=fs.readFileSync(f,'utf8');assert.match(src,/<SoundCueTrack enabled=\{p.showSfx\} gain=\{p.sfxGain\}/);fs.writeFileSync(f,src.replace(/(<SoundCueTrack enabled=\{p.showSfx\} gain=\{p.sfxGain\})(?: textProps=\{\{[^}]*\}\})?/,`$1 ${wire}`));}
+  return dir;
+ }catch(e){fs.rmSync(dir,{recursive:true,force:true});throw e;}
+}
+const fixture=installed&&liveRules.length===0?adaptiveFixture():null;
+if(fixture)after(()=>fs.rmSync(fixture,{recursive:true,force:true}));
+const project=fixture??liveProject;
 const doc=installed?json(project,'production/sound-cues.json'):null;
 const manifest=installed?json(project,'motiongraphic-video.json'):null;
 const rules=doc?.cues.filter(c=>c.typing)??[];
+test('live printer mix retains real recorded typing or all three adaptive rules; cue windows and WAV identity', {skip:!installed},()=>{
+ assert.equal(checkSoundCues(liveProject,{strict:true}).ok,true);
+ if(liveRules.length){assert.equal(liveRules.length,3);return;}
+ const t3=json(liveProject,'src/config/scene03-timing.json').actions,t5=json(liveProject,'src/config/scene05-timing.json'),t7=json(liveProject,'src/config/scene07-timing.json');
+ const windows=[['S03',t3.typingStart,t3.typingEnd,undefined],['S05',t5.actions.type,t5.actions.type+t5.typingOffsets.at(-1),t5.previewFrameMap],['S07',t7.typeStart,t7.typeEnd,t7.previewFrameMap]];
+ const clips=liveDoc.cues.filter(c=>/^keyboard-typing-/.test(c.assetId??''));assert.ok(clips.length>=3,'missing recorded typing cues');
+ const checked=new Set();
+ for(const [id,a,b,keys] of windows){const seg=liveManifest.segments.find(s=>s.id===liveManifest.id+'-'+id);assert.ok(seg);
+  const start=seg.startFrame+crossing(keys,a,seg.durationInFrames),end=seg.startFrame+crossing(keys,b,seg.durationInFrames);
+  const group=clips.filter(c=>c.startFrame>=seg.startFrame&&c.startFrame<seg.startFrame+seg.durationInFrames).sort((a,b)=>a.startFrame-b.startFrame);assert.ok(group.length,`${id}: missing recorded typing`);
+  for(const [i,c] of group.entries()){
+   assert.equal(c.status,'ready');assert.equal(c.source.kind,'real-recording');assert.match(c.source.license,/^CC0(?:-1\.0)?$/i);assert.ok(c.startFrame>=start&&c.endFrame<=end,`${c.id}: outside typing window ${start}–${end}`);
+   if(i)assert.ok(group[i-1].endFrame<c.startFrame,`${c.id}: duplicate/overlapping typing`);
+   const bytes=fs.readFileSync(path.join(liveProject,'public',c.file));assert.equal(hash(bytes),c.assetSha256);assert.equal(Math.ceil(inspectWav(bytes).duration*liveManifest.fps),c.endFrame-c.startFrame+1);checked.add(c.id);
+  }
+ }
+ assert.equal(checked.size,clips.length,'unexpected fixed typing outside the three visual actions');
+});
 test('adaptive rate uses actual visible character frames; empty text stays silent',()=>{
  const r={prop:'x',mode:'rate',originFrame:606,localStart:84,localEnd:166,startSeconds:3.27,charsPerSecond:9};
  assert.equal(typingFrames(r,'control',30).length,7);assert.deepEqual(typingFrames(r,'',30),[]);

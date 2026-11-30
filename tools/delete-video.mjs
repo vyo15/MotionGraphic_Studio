@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Soft delete: keluarkan dari Root/catalog dan pindahkan source+asset ke library/sampah. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT,readCatalog,writeCatalog,selectVideo,confirm,uniqueDir} from './menu-helper.mjs';
@@ -7,6 +8,7 @@ import {spawnSync} from 'node:child_process';
 const rootPath=path.join(ROOT,'src/Root.tsx');
 let folder;
 try{
+ enterWorkspace(ROOT);
  const catalog=readCatalog();const v=await selectVideo(catalog.videos,process.argv.slice(2));
  if(v.projectDir){
   if(!process.argv.includes('--confirmed')&&!await confirm(`\nKetik HAPUS untuk mengarsipkan ${v.id}: `)){console.log('Dibatalkan.');process.exit(0)}

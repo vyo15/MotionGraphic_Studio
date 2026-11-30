@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /** Restore hasil soft-delete dari trash, tanpa menimpa video yang sudah ada. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {ROOT,readCatalog,writeCatalog} from './menu-helper.mjs';
 import {spawnSync} from 'node:child_process';
 try{
+ enterWorkspace(ROOT);
  const trash=path.join(ROOT,'library/sampah');
  const dirs=(fs.existsSync(trash)?fs.readdirSync(trash,{withFileTypes:true}):[]).filter(x=>x.isDirectory()&&fs.existsSync(path.join(trash,x.name,'restore.json')));
  if(!dirs.length){console.log('Belum ada video terhapus yang bisa dipulihkan.');process.exit(0)}

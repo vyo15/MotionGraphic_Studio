@@ -3,7 +3,7 @@
   "projectId": "SharingPrinterLan",
   "slug": "sharing-printer-lan",
   "workflow": "guided-approval-first-scene",
-  "phase": "natural-s06-selective-highlight-preview-approved",
+  "phase": "cta-v5-native-review",
   "scriptApproval": "partial",
   "storyboardApproval": "partial",
   "referenceSceneId": "SharingPrinterLan-S01",
@@ -44,7 +44,7 @@
       "id": "SharingPrinterLan-S01",
       "sceneId": "SharingPrinterLan-S01",
       "startFrame": 158,
-      "endFrameExclusive": 308,
+      "endFrameExclusive": 287,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
@@ -52,14 +52,14 @@
       "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
       "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "ACC preview V10: object-centered, headline 1 PRINTER / BANYAK KOMPUTER, gap optik sekitar 95px pada referensi. Topology01 dan time mapping dipertahankan; native QA pending. Rekaman gabungan diterima; VO full kontinu lintas batas global 282f, segment lokal 0–111f; subtitle beralih lokal 58f dan selesai 112f; headline kedua reveal 58–76f; topology/SFX tetap. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending. 090656 recovery: restored approved contiguous WAV and local segment clips, props and missing source changes. Subtitle cue boundary local 59f, end 107f; acoustic-only proposal, subtitle review pending. Prior audio/visual approval retained. ASR pilot: source WAV hash matched, 12 word cues global 214–378 exclusive across S01-R/S01; layout X520/Y1505; no change to visual/VO ACC. Pending native render, listening and caption review. Opening compact shifts global audio and demo -112f; local demo, caption anchors and continuous samples unchanged. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending.",
+      "notes": "ACC preview V10: object-centered, headline 1 PRINTER / BANYAK KOMPUTER, gap optik sekitar 95px pada referensi. Topology01 dan time mapping dipertahankan; native QA pending. Rekaman gabungan diterima; VO full kontinu lintas batas global 282f, segment lokal 0–111f; subtitle beralih lokal 58f dan selesai 112f; headline kedua reveal 58–76f; topology/SFX tetap. VAD/energi, bukan word-level ASR; review preview diperlukan. User menyukai kualitas VO dan visual sebelumnya, meminta gap tambahan antar slide dihilangkan. Sync baru masih review. User ACC continuous preview; earlier provisional-review note is historical. Full audio start 212f, boundary 270f, local sync unchanged; native and word-level QA pending. 090656 recovery: restored approved contiguous WAV and local segment clips, props and missing source changes. Subtitle cue boundary local 59f, end 107f; acoustic-only proposal, subtitle review pending. Prior audio/visual approval retained. ASR pilot: source WAV hash matched, 12 word cues global 214–378 exclusive across S01-R/S01; layout X520/Y1505; no change to visual/VO ACC. Pending native render, listening and caption review. Opening compact shifts global audio and demo -112f; local demo, caption anchors and continuous samples unchanged. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending. | User requests compact pacing/direct CTA; revised timing or handoff pending native review.",
       "subtitleSync": "ASR_PILOT_UNVERIFIED"
     },
     {
       "id": "SharingPrinterLan-S02",
       "sceneId": "SharingPrinterLan-S02",
-      "startFrame": 308,
-      "endFrameExclusive": 638,
+      "startFrame": 287,
+      "endFrameExclusive": 617,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -67,14 +67,14 @@
       "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
       "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "Referensi MP4, bukan bukti kesamaan render native. Handoff posisi S01→S02 mengikuti V10 +112→+80px selama 36f, lalu settle ke posisi lama sampai 78f; status review tetap. User ACC V13 Topic Hold; headline Printer Sharing → Jaringan yang sama, no banner. VO bridge tetap draft. User supplied S02 MP3 20261129, installed original + 48k/24bit mono gain-matched WAV (10.104s), local 3–307f exclusive. Topic/caption/SFX alignment provisional; previous visual reference ACC retained, revised timing pending review. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending.",
+      "notes": "Referensi MP4, bukan bukti kesamaan render native. Handoff posisi S01→S02 mengikuti V10 +112→+80px selama 36f, lalu settle ke posisi lama sampai 78f; status review tetap. User ACC V13 Topic Hold; headline Printer Sharing → Jaringan yang sama, no banner. VO bridge tetap draft. User supplied S02 MP3 20261129, installed original + 48k/24bit mono gain-matched WAV (10.104s), local 3–307f exclusive. Topic/caption/SFX alignment provisional; previous visual reference ACC retained, revised timing pending review. User ACC 21.27s S01–S02 browser preview, including motion pacing and continuity; native render/GUI pending. | User ACC IP Focus V2 preview; native reconstruction pending parity. | Native duplicate-label report: independent source lines/keys, labels Komputer 1/2, IP .1/.2; original V2 layout/timing unchanged, Windows verification pending.",
       "subtitleSync": "PHRASE_PREVIEW_ACC_NATIVE_QA_PENDING"
     },
     {
       "id": "SharingPrinterLan-S03",
       "sceneId": "SharingPrinterLan-S03",
-      "startFrame": 638,
-      "endFrameExclusive": 1328,
+      "startFrame": 617,
+      "endFrameExclusive": 1307,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -82,14 +82,14 @@
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
       "recordingSync": "RECORDED_FULL_SYNC_PROVISIONAL",
       "final": "NOT_FINAL",
-      "notes": "User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending. User ACC preview S03-Style-13-Keycaps-Then-Run (401f opening); native source implementation only; intro VO text/recording reference accepted, remaining four instruction cues were draft/unrecorded at that milestone. Timing and sync review native pending. User resupplied S03 intro 20261129; SHA256 exactly matches existing original MP3. Existing clean WAV and intro timing preserved; tail was unrecorded at that milestone. Tail recording supplied by user 20261129, original preserved, PCM gain-only, local 401–657f exclusive; menu timing review, visual ACC reference and intro 0–401f preserved. S04+ shifted globally -116f. No new ACC. Subtitle revision: intro split sequentially, tail stops at local 657f; audio, camera and action frames unchanged. Phrase alignment provisional. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending.",
+      "notes": "User ACC Hybrid Contextual + Action Highlight; centered offsets, KOMPUTER UTAMA / WIN + R, 6 action outlines attached to original UI world; timing, cursor, VO and SFX unchanged. Native render/GUI pending. User ACC preview S03-Style-13-Keycaps-Then-Run (401f opening); native source implementation only; intro VO text/recording reference accepted, remaining four instruction cues were draft/unrecorded at that milestone. Timing and sync review native pending. User resupplied S03 intro 20261129; SHA256 exactly matches existing original MP3. Existing clean WAV and intro timing preserved; tail was unrecorded at that milestone. Tail recording supplied by user 20261129, original preserved, PCM gain-only, local 401–657f exclusive; menu timing review, visual ACC reference and intro 0–401f preserved. S04+ shifted globally -116f. No new ACC. Subtitle revision: intro split sequentially, tail stops at local 657f; audio, camera and action frames unchanged. Phrase alignment provisional. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending. | Native user report at global frame 634 (S03 local 17): separate host/client JSX call-site lines; no creative/timing change; Studio verification pending.",
       "subtitleSync": "SINGLE_LINE_PHRASE_REVIEW_NO_ASR"
     },
     {
       "id": "SharingPrinterLan-S04",
       "sceneId": "SharingPrinterLan-S04",
-      "startFrame": 1328,
-      "endFrameExclusive": 1723,
+      "startFrame": 1307,
+      "endFrameExclusive": 1702,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -103,8 +103,8 @@
     {
       "id": "SharingPrinterLan-S05",
       "sceneId": "SharingPrinterLan-S05",
-      "startFrame": 1723,
-      "endFrameExclusive": 2113,
+      "startFrame": 1702,
+      "endFrameExclusive": 2061,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -112,29 +112,14 @@
       "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
       "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "User menyetujui preview MP4; hasil source native belum diverifikasi. User ACC Relaxed Opening preview 26.17s; exact candidate WAV, map and phrase guide installed. Native QA and ASR pending. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending.",
+      "notes": "User menyetujui preview MP4; hasil source native belum diverifikasi. User ACC Relaxed Opening preview 26.17s; exact candidate WAV, map and phrase guide installed. Native QA and ASR pending. User ACC selective red click highlights; native layers installed, no other motion changes; native QA pending. | User requests compact pacing/direct CTA; revised timing or handoff pending native review.",
       "subtitleSync": "PHRASE_PREVIEW_ACC_ASR_PENDING"
-    },
-    {
-      "id": "SharingPrinterLan-S06",
-      "sceneId": "SharingPrinterLan-S06",
-      "startFrame": 2113,
-      "endFrameExclusive": 2433,
-      "status": "approved",
-      "visualApproval": "approved",
-      "voTextApproval": "draft",
-      "voText": "DRAFT",
-      "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
-      "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
-      "final": "NOT_FINAL",
-      "notes": "ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. User ACC V4 Smart Gap + Local Time Stretch preview; exact approved WAV and motion map installed. Historical VO draft not verified against new recording; no active S06 captions until ASR. Native motion audit and final Sound/Final ACC pending. Superseded V4 stretch by explicit user request; user ACC exact original uncut gain-only WAV and inverse EDL caption preview. Old WAV retained; fresh ASR and native review pending.",
-      "subtitleSync": "PILOT_INVERSE_EDL_PREVIEW_ACC_FRESH_ASR_PENDING"
     },
     {
       "id": "SharingPrinterLan-S07",
       "sceneId": "SharingPrinterLan-S07",
-      "startFrame": 2433,
-      "endFrameExclusive": 2651,
+      "startFrame": 2061,
+      "endFrameExclusive": 2235,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
@@ -142,14 +127,14 @@
       "visual": "ACC_PREVIEW_PENDING_NATIVE_QA",
       "recordingSync": "ACC_PREVIEW_REFERENCE_NATIVE_QA_PENDING",
       "final": "NOT_FINAL",
-      "notes": "ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. User ACC V4 Smart Gap + Local Time Stretch preview; exact approved WAV and motion map installed. S07 provisional phrase guide. Native motion audit and final Sound/Final ACC pending.",
+      "notes": "ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. User ACC V4 Smart Gap + Local Time Stretch preview; exact approved WAV and motion map installed. S07 provisional phrase guide. Native motion audit and final Sound/Final ACC pending. | User requests compact pacing/direct CTA; revised timing or handoff pending native review. | User approved V5 full preview 2026-11-30; 174f CTA, same VO/caption timing; native reconstruction pending render/listening.",
       "subtitleSync": "PHRASE_PREVIEW_ACC_ASR_PENDING"
     },
     {
       "id": "SharingPrinterLan-S08",
       "sceneId": "SharingPrinterLan-S08",
-      "startFrame": 2651,
-      "endFrameExclusive": 2831,
+      "startFrame": 2235,
+      "endFrameExclusive": 2415,
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
@@ -157,7 +142,7 @@
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
       "recordingSync": "NOT_APPLICABLE",
       "final": "NOT_FINAL",
-      "notes": "ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi."
+      "notes": "ACC preview/proposal pengguna; rekonstruksi native belum diverifikasi. | Native incomplete cover reported; isolate native call-sites and hold complete hero pose from frame 108 through 179, unchanged 180f cover and design; Windows verification pending. | Confirmed automatic semicolon insertion bug in Cover08Artwork bare return; parenthesized JSX restores returned artwork; component test covers all 180 frames and complete hold 108–179. Windows render pending."
     }
   ],
   "decisionLog": [
@@ -248,6 +233,22 @@
     {
       "date": "2026-11-29",
       "decision": "User rejects HQ audio processing and S06 stretch artifacts; explicitly approves latest Natural S06 + Selective Click preview and requests FILE CHANGE ONLY. Install exact gain-only uncut S06 WAV; all other active audio and motion unchanged. Nine red click targets (S03 4, S04 4, S05 1), no red S06; existing coral outline replaced, not duplicated. Caption pilot preview approved, S06 inverse EDL not fresh ASR. Native QA, Sound/Final ACC pending."
+    },
+    {
+      "date": "2026-11-30",
+      "decision": "User ACC S02 IP Focus V2; rejects S03/S04/S05/S06 concept rewrites. Explicitly requests S01 shorter hold, varied SFX, shortened S05 and complete removal of S06 including VO and transition ghost. Reconstruct native S02, S01/S05 pacing; CTA from S05 only. S06 archived assets unchanged; no sound/final/caption ACC. Native render parity pending."
+    },
+    {
+      "date": "2026-11-30",
+      "decision": "User approved full preview V5 and requested FILE CHANGE ONLY. S07 visual retime to 174f, S05 handoff only; S06 remains inactive. S07 VO/caption playback unchanged; S08 shifts -44f. Sound/caption/final ACC remain separate; native parity and listening pending."
+    },
+    {
+      "date": "2026-11-30",
+      "decision": "User reports native Studio S02 duplicate computer label/IP and S08 last frame missing artwork/title; requests targeted correction. Separate native call-sites/keys and explicitly hold complete S08 pose from local frame 108 to 179. Restore requested S02 literal labels Komputer 1/2 and IP .1/.2. Original ACC reference retained; Windows native Save/reload/render verification pending. No audio, timing, caption or other scene edits; no new ACC."
+    },
+    {
+      "date": "2026-11-30",
+      "decision": "User reports blank cover and duplicate computer identities at 00:21:04 after last repair, requests comprehensive correction. Fix Cover08Artwork bare return (ASI), split 51 additional active Interactive openings onto distinct source lines across 12 files including S03 topology, CTA and optional captions. Compiled JS tokens unchanged for formatting-only files. Preserve ACC, geometry, VO, SFX, caption timing, duration and hidden S05 labels. Add targeted regression tests; no new approval. Native Studio/render pending."
     }
   ]
 }

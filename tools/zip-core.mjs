@@ -40,7 +40,7 @@ export async function collectEntries(sources,{ignoreNames=new Set(),ignoreRelati
     if(stat.isDirectory()){
       if(!seen.has(n+'/')){entries.push({absolute,name:n+'/',isDirectory:true,size:0,date:stat.mtime});seen.add(n+'/')}
       const children=(await fsp.readdir(absolute,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name));
-      for(const child of children){if(!ignoreNames.has(child.name))await visit(path.join(absolute,child.name),n+'/'+child.name)}
+      for(const child of children){if(!(typeof ignoreNames==='function'?ignoreNames(child.name,n+'/'+child.name):ignoreNames.has(child.name)))await visit(path.join(absolute,child.name),n+'/'+child.name)}
     }else if(stat.isFile()){
       if(stat.size>MAX32)throw Error(`File >4 GiB belum didukung untuk ZIP: ${n}`);
       if(!seen.has(n)){entries.push({absolute,name:n,isDirectory:false,size:stat.size,date:stat.mtime});seen.add(n)}

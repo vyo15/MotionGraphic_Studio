@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** One operator-facing setup entry. npm handles JS deps; use existing media discovery,
  * official Remotion ASR/font installer and browser CLI. No elevation or global PATH edits. */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -113,5 +114,5 @@ export async function setupEnvironment({root=ROOT,checkOnly=false,renderOnly=fal
  notify('[ENV] Readiness '+JSON.stringify(readiness));return {ok:issues.length===0,issues,checks,readiness,preflight};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
- const args=process.argv.slice(2);if(args.some(a=>!['--check','--render','--verify-runtime'].includes(a))||args.length>1){console.error('Use --check, --render, --verify-runtime or no arguments');process.exitCode=2;}else try{const r=await setupEnvironment({checkOnly:args.includes('--check'),renderOnly:args.includes('--render'),verifyRuntime:args.includes('--verify-runtime')});if(!r.ok)process.exitCode=1;}catch(e){console.error('[ENV] '+e.message);process.exitCode=1;}
+ const args=process.argv.slice(2);if(args.some(a=>!['--check','--render','--verify-runtime'].includes(a))||args.length>1){console.error('Use --check, --render, --verify-runtime or no arguments');process.exitCode=2;}else try{if(!args.includes('--check'))enterWorkspace(ROOT);const r=await setupEnvironment({checkOnly:args.includes('--check'),renderOnly:args.includes('--render'),verifyRuntime:args.includes('--verify-runtime')});if(!r.ok)process.exitCode=1;}catch(e){console.error('[ENV] '+e.message);process.exitCode=1;}
 }

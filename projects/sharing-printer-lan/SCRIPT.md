@@ -1,6 +1,6 @@
 # Naskah lengkap — Sharing Printer
 
-10 segmen aktif (S01-Question, S01-Response, S01–08); VO teks tetap pada status ACC/draft/silent masing-masing.
+9 segmen aktif (S01-Question, S01-Response, S01–05, S07–08); VO teks tetap pada status ACC/draft/silent masing-masing.
 
 ## S01-Question — Pertanyaan (ACC)
 
@@ -44,12 +44,6 @@ Tekan Windows plus R, lalu masukkan alamat IP komputer pertama.
 
 Kalau printernya udah muncul, tinggal klik kanan dan pilih Connect.
 
-## S06 — Hasil (Draft historis — rekaman baru menunggu transkripsi)
-
-Nah, sekarang kita udah bisa nge-print dari kedua komputer tanpa perlu Wi-Fi.
-
-Tapi pastikan komputer yang terhubung langsung ke printer tetap menyala, ya.
-
 ## S07 — CTA (ACC)
 
 Kalau kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.
@@ -57,4 +51,5 @@ Kalau kamu punya pengalaman soal sharing printer, coba tulis di kolom komentar.
 ## S08 — Cover Reels (Silent)
 
 Tanpa VO.
-**Aktif — S06–S07 V4 preview ACC (2026-11-29):** S06 2113–2433f (320f), S07 2433–2651f (218f), S08 2651–2831f, total 2831f (94,37s). Seluruh VO telah terpasang. S06 teks draft historis belum terverifikasi terhadap rekaman baru; guide playback OFF sampai ASR. S07 guide frasa provisional. Audio C exact preview, EDL dan original disimpan. Native motion audit, ASR, Sound/Final ACC pending.
+
+**Aktif:** S05 Connect langsung S07 CTA; S06 dikeluarkan dari timeline.

@@ -5,6 +5,7 @@
  * PRODUCTION-STATE.json for approvals. Never infer ACC from a video's appearance.
  * `--write` updates ONLY production/SCENE-VO-ACC-BOARD.md, not source/approval.
  */
+import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
 import {inspectCaptionProject} from './caption-contract.mjs';
 import {soundApprovalRows} from './sfx-audition-policy.mjs';
@@ -170,7 +171,7 @@ function writeBoard(projectDir,body) {
 export {analyze,markdown,writeBoard,BOARD};
 
 function main() {
- const args=process.argv.slice(2), valid=new Set(['--all','--write','--check','--json','--help']);
+ const args=process.argv.slice(2);if(args.includes('--write'))enterWorkspace(ROOT);const valid=new Set(['--all','--write','--check','--json','--help']);
  const unexpected=args.filter(a=>a.startsWith('--')&&!valid.has(a));if(unexpected.length)throw Error('Flag tidak dikenali: '+unexpected.join(','));
  if(args.includes('--help'))return console.log('Pakai: node tools/scene-approval-board.mjs [slug|--all] [--write|--check] [--json]\nDefault: output Markdown ke terminal (read-only). --write: perbarui file board generated; --check: pastikan file board sudah mutakhir (read-only).');
  if(args.includes('--write')&&args.includes('--check'))throw Error('Pilih satu: --write atau --check');

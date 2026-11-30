@@ -70,7 +70,7 @@
   "activeFile": "public/audio/voiceover/s04-vo-natural.wav",
   "activeSha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
   "originalFile": "public/audio/voiceover/s04-original.mp3",
-  "globalStart": 1328,
+  "globalStart": 1307,
   "localStartFrame": 0,
   "localEndFrameExclusive": 354,
   "motionFrameMap": [

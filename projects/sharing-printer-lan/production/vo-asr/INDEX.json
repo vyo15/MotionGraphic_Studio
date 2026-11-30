@@ -200,31 +200,6 @@
       }
     },
     {
-      "file": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "sourceSha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
-      "status": "TRANSCRIBED_UNVERIFIED",
-      "durationMs": 4680,
-      "transcript": "Sekarang sudah bisa langsung neprin, asalkan komputer utamang dimatikan.",
-      "candidate": "production/vo-asr/d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af-8a7d8f9e3818",
-      "asrConfig": {
-        "engine": "whisper.cpp-1.5.5",
-        "adapter": "remotion-4.0.538",
-        "model": "small",
-        "language": "id",
-        "tokenLevelTimestamps": true,
-        "translateToEnglish": false,
-        "additionalArgs": [
-          "--split-on-word"
-        ],
-        "playbackRateHz": 48000,
-        "analysisRateHz": 16000,
-        "format": "pcm_s16le-mono",
-        "revision": 1
-      },
-      "asrSha256": "b775ff2fedf38098bf49065ba0da8b96c7b051c486d3e3147b1d62da7ea2393f",
-      "playbackSha256": "c8d2e44da60deda8fc22e4b7cba9e32777c4095aafe1873800e64993a0a6762f"
-    },
-    {
       "file": "public/audio/voiceover/s07-vo-natural.wav",
       "sourceSha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
       "status": "TRANSCRIBED_UNVERIFIED",

@@ -16,7 +16,8 @@ test('one maintained flow and compact history, both reachable from onboarding',(
  for(const h of headings)assert.ok(r.stdout.includes(`${h[1].padStart(2,'0')}. ${h[2]}`));
  assert.match(read('CHATGPT-READ-FIRST.md'),/CHATGPT-HISTORY\.md/);
  assert.ok(read('CHATGPT-HISTORY.md').split('\n').length<=60);
- assert.match(read('tools/zip-video.mjs'),/CHATGPT-HISTORY\.md/);
+ assert.match(read('tools/master-export-inputs.mjs'),/CHATGPT-HISTORY\.md/);
+ assert.match(read('tools/zip-video.mjs'),/engineSourceNames/);
 });
 test('merged AST audit preserves v2 inline and v3/v4 direct text policies',()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-unified-edit-'));

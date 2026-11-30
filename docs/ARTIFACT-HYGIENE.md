@@ -11,16 +11,16 @@ Tujuan: Master ringan dan dapat dipelihara, **tanpa menghapus video, ACC, aset, 
 | Hasil generated aktif | `src/Root.tsx`, `library/catalog.json`, `public/videos/`, `.studio-generated-state.json` | **Jangan edit/hapus manual**. Diperbarui `npm run sync`, menyimpan referensi edit/registrasi. |
 | Cache build | `node_modules`, `dist`, `.cache`, `.remotion`, `out`, `exports` | Umumnya tidak masuk ZIP; hapus manual hanya jika status/produksi memang aman dan disetujui. |
 | File sementara jelas | `*.tmp`, `*.partial`, `*.log` di root atau root `logs/` | `npm run clean` pratinjau → `npm run clean -- --apply --logs` hanya untuk scope yang terbukti aman. |
-| Dokumen legacy terdaftar | allowlist spesifik di `tools/clean-master.mjs` | Preview dahulu; `npm run clean -- --apply` hanya path yang terdaftar. |
+| Dokumen/tool legacy | Path + SHA-256 + referensi + bukti obsolete | Tidak auto-delete. Exact hash tool lama hanya hint; archive terverifikasi, cek shortcut eksternal, lalu removal terpisah. |
 | Duplikat mungkin | nama yang mirip atau file tidak diimpor | **Bukan bukti tidak terpakai**; periksa dependency graph, dinamis, manifest, audio path, dokumen ACC, dan backup sebelum hapus. |
 | Dashboard turunan | `production/SCENE-VO-ACC-BOARD.md` | Generated, bukan source; disegarkan saat `sync`. Jangan hapus dari ZIP bila ingin ChatGPT baru membaca VO/ACC. |
 
 ## Alur audit yang benar
 
-1. Backup atau catat checksum file yang hendak diubah; verifikasi `npm run check:sync`, `npm run clean` (read-only).
+1. Backup dan catat checksum file yang hendak diubah; verifikasi `npm run check:sync`, `npm run clean` (read-only).
 2. Cari referensi aktual secara tekstual, import dinamis, `staticFile`, `motiongraphic-video.json`, `production/sound-cues.json`, proyek terkait, dan dokumentasi. Jika ada keraguan, **jangan hapus**.
 3. Bandingkan daftar kandidat dengan blacklist terlindungi: `projects/`, `src/`, `public/`, `contracts/`, `templates/`, `tests/`, `library/` dan semua file ACC/backup.
-4. Jika kandidat terbukti disposable dan ada dalam allowlist cleanup, jalankan `npm run clean -- --apply` (tambahkan `--logs` hanya untuk logs) **di PC setelah backup**. Jangan pakai `--history` untuk memangkas backup tanpa keputusan terpisah.
+4. Untuk log disposable di root atau root/logs, `npm run clean -- --logs` menampilkan path dan SHA-256; setelah backup bila diperlukan dan Studio ditutup, `npm run clean -- --apply --logs` memeriksa hash lagi sebelum unlink. `--history` hanya review; tidak ada penghapusan backup via clean. Dokumen/tool obsolete memerlukan review/removal manual terpisah.
 5. Untuk patch copy–paste–Replace, file yang dihapus **tidak hilang** dari Master target. Daftar penghapusan manual harus eksplisit, kecil, dan disertai alasan + hash, bukan disamarkan sebagai patch Replace.
 6. Setelah perubahan, jalankan `npm test`, `npm run check:sync`, `npm run sync`, validator, lalu tes ekspor ZIP. Bedakan kegagalan lama dan kegagalan baru.
 7. Jangan menghapus seluruh project/scene lama hanya karena video sudah dipublikasikan. Arsip/retire adalah operasi terpisah yang dapat dipulihkan.

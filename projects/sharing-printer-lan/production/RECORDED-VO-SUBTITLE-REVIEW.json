@@ -13,7 +13,7 @@
       "sceneId": "SharingPrinterLan-S02",
       "asset": "public/audio/voiceover/s02-network-clean.wav",
       "sha256": "576ebdbb7a8a076e3ef7c0cf11d701c7e84299b58d820688630d815f9ca4bfcc",
-      "globalStart": 308,
+      "globalStart": 287,
       "cues": [
         {
           "startFrame": 3,
@@ -46,7 +46,7 @@
       "sceneId": "SharingPrinterLan-S03",
       "asset": "public/audio/voiceover/s03-direct-intro-clean.wav",
       "sha256": "ad585873ae22da1b0da34faa3a9086f0a4cea177964e516672e6899c3d74b5dd",
-      "globalStart": 638,
+      "globalStart": 617,
       "cues": [
         {
           "startFrame": 6,
@@ -74,7 +74,7 @@
       "sceneId": "SharingPrinterLan-S03",
       "asset": "public/audio/voiceover/s03-sharing-tail-clean.wav",
       "sha256": "d278d506986a328c4ac59d9002098d3fdbb521e2ef8b0e276c516848bcbc4076",
-      "globalStart": 638,
+      "globalStart": 617,
       "cues": [
         {
           "startFrame": 401,
@@ -102,7 +102,7 @@
       "sceneId": "SharingPrinterLan-S04",
       "asset": "public/audio/voiceover/s04-vo-natural.wav",
       "sha256": "63391c70ca515caa698689ba062396f2cc35ff70ca5174e3279911db9eb2fc62",
-      "globalStart": 1328,
+      "globalStart": 1307,
       "cues": [
         {
           "startFrame": 0,
@@ -140,7 +140,7 @@
       "sceneId": "SharingPrinterLan-S05",
       "asset": "public/audio/voiceover/s05-vo-natural.wav",
       "sha256": "adaeeb7b7a422f4b167328659ec9d6ef1ef42ace515950a68d6bf7379e0afa95",
-      "globalStart": 1723,
+      "globalStart": 1702,
       "cues": [
         {
           "startFrame": 0,
@@ -170,18 +170,10 @@
       ]
     },
     {
-      "sceneId": "SharingPrinterLan-S06",
-      "asset": "public/audio/voiceover/s06-vo-original-clean.wav",
-      "sha256": "d39d4d1fd4e12cf27e796f422b53c89d17d380703a7576b07b9af5eb8273e6af",
-      "globalStart": 2113,
-      "cues": [],
-      "status": "PILOT_INVERSE_EDL_PREVIEW_ACC_FRESH_ASR_PENDING"
-    },
-    {
       "sceneId": "SharingPrinterLan-S07",
       "asset": "public/audio/voiceover/s07-vo-natural.wav",
       "sha256": "9003244cf3508297fb0bb942954d7bc1a0d81eae140d361dbd02e639e90e5c2d",
-      "globalStart": 2433,
+      "globalStart": 2061,
       "cues": [
         {
           "startFrame": 4,
