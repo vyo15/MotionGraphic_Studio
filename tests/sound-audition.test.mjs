@@ -58,3 +58,11 @@ test('required motion sound cannot silently omit when no compatible legal asset 
  prepare(m,{schemaVersion:1,cues:[{...r,motionSound:{...h,required:false}}]},out,assets);
  const c=JSON.parse(fs.readFileSync(path.join(out,'production/sound-cues.json'))).cues[0];assert.equal(c.assetGap,true);
 }));
+
+test('HTML scheduler queues adaptive taps at exact frames, seeks past elapsed taps, and retains one-shot behavior',async()=>{
+ const vm=await import('node:vm');const html=fs.readFileSync(new URL('../templates/sound-review/player.html',import.meta.url),'utf8');
+ const code=html.slice(html.indexOf('function schedule()'),html.indexOf('async function prepare()'));const scheduled=[];
+ const opts=[{id:'typing',startFrame:100,endFrame:120,playDuration:0.02,events:[{frame:100,gainOffsetDb:-1},{frame:103,gainOffsetDb:0},{frame:106,gainOffsetDb:-2}]},{id:'one',startFrame:104,endFrame:109,playDuration:.2}];
+ const ctx={DATA:{context:{segmentStart:100,fps:30},cues:[{},{}]},choices:[{gainDb:-23},{gainDb:-15}],v:{paused:false,seeking:false,readyState:4,currentTime:.105},ready:true,playing:[],clock:null,timer:null,stopSources(){},stopSolo(){},audio:()=>({currentTime:10}),getOption:(_c,s)=>opts[s.gainDb===-23?0:1],buffers:new Map([['typing',{decoded:{duration:.02}}],['one',{decoded:{duration:.2}}]]),connect:(_b,g)=>({start:(...a)=>scheduled.push({gain:g,args:a})}),setInterval:()=>1};
+ vm.runInNewContext(code+'\nschedule();',ctx);assert.equal(scheduled.length,3);assert.equal(scheduled[0].gain,-23);assert.ok(Math.abs(scheduled[0].args[0]-10.025)<1e-9);assert.ok(Math.abs(scheduled[0].args[1]-.005)<1e-9);assert.equal(scheduled[1].gain,-25);assert.ok(Math.abs(scheduled[1].args[0]-(10.025+.2-.105))<1e-9);assert.equal(scheduled[2].gain,-15);assert.ok(Math.abs(scheduled[2].args[0]-(10.025+4/30-.105))<1e-9);
+});

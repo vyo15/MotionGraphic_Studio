@@ -17,14 +17,17 @@ export function selectContextEntries(entries,scope){
  if(scope!=='new'&&!projects.includes(scope))throw Error('Unknown context project: '+scope);
  const evidence=new Set();
  if(scope!=='new')for(const e of entries){if(e.name.startsWith(prefix+'qa-evidence/')&&e.name.endsWith('/summary.json')){const v=JSON.parse(fs.readFileSync(e.absolute,'utf8'));if(v.slug===scope)evidence.add(e.name.slice(0,-'summary.json'.length));}}
+ const omittedAssets=[];
  const result=entries.filter(e=>{
   const p=e.name.slice(prefix.length);
   if(p.startsWith('projects/')){const slug=p.split('/')[1];if(slug&&(scope==='new'||slug!==scope))return false;}
   if(p.startsWith('qa-evidence/'))return [...evidence].some(x=>e.name.startsWith(x));
+  // Archival source originals are not audition WAVs. Preserve their identity in the context marker.
+  if(/^library\/sfx\/[^/]+\/originals\//.test(p)){if(!e.isDirectory){const b=fs.readFileSync(e.absolute);omittedAssets.push({path:p,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex'),reason:'archival-original; retained in full backup'});}return false;}
   // Generated global registry would incorrectly promise omitted projects are available.
   return !['src/Root.tsx','library/catalog.json','library/.studio-generated-state.json'].includes(p);
  });
- return {entries:result,omittedProjects:projects.filter(s=>scope==='new'||s!==scope)};
+ return {entries:result,omittedProjects:projects.filter(s=>scope==='new'||s!==scope),omittedAssets:omittedAssets.sort((a,b)=>a.path.localeCompare(b.path)),omittedAssetBytes:omittedAssets.reduce((n,a)=>n+a.bytes,0)};
 }
 export function entrySignature(entries){
  const h=createHash('sha256');

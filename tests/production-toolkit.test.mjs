@@ -22,8 +22,11 @@ test('new project gate accepts complete starter-derived review and rejects geome
   const read=f=>JSON.parse(fs.readFileSync(path.join(d,f),'utf8'));const write=(f,v)=>fs.writeFileSync(path.join(d,f),JSON.stringify(v));
   const mf='motiongraphic-video.json',manifest=read(mf);manifest.productionStage='review';write(mf,manifest);
   const missingFont=validateAddon(d,{root,strict:true,production:true});assert.equal(missingFont.ok,false);assert.match(missingFont.errors.join(' '),/Font lokal belum tersedia/);
-  // Legacy production contract remains supported; no font binaries in isolated fixture.
+  // Missing caption is allowed; missing design is not. Provision exact official fonts, not a bypass.
   delete manifest.designContract;delete manifest.captionContract;write(mf,manifest);
+  assert.match(validateAddon(d,{root,production:true}).errors.join(' '),/designContract compact-balanced-v1 wajib/);
+  manifest.designContract='compact-balanced-v1';write(mf,manifest);
+  const {provisionProjectFonts}=await import('../tools/font-library.mjs');assert.equal(provisionProjectFonts(root,d),true);
   const good=validateAddon(d,{root,strict:true,production:true});assert.equal(good.ok,true,good.errors.join('\n'));
   const sf='production/spatial-plan.json',sp=read(sf);sp.tracks[0].keys[0].value.x=2000;write(sf,sp);
   const bad=validateAddon(d,{root,sourceCheck:false});assert.equal(bad.ok,false);assert.match(bad.errors.join(' '),/CLIP/);

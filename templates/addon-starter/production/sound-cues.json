@@ -72,7 +72,8 @@
         "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/742832/",
         "originalFilename": "742832__sadiquecat__woosh-metal-tea-strainer-1.wav",
         "originalSha256": "6af3561faa6bc672d2d444d86614fda1a6e1f53e1127b3598c89df65466f9c55",
-        "originalFile": "originals/742832__sadiquecat__woosh-metal-tea-strainer-1.wav"
+        "originalFile": "originals/742832__sadiquecat__woosh-metal-tea-strainer-1.wav",
+        "rightsEvidence": "Embedded WAV comment: CC0 Public Domain, Zoom H5 and RODE NT5 mono."
       },
       "gainDb": -15,
       "auditionIntent": {
@@ -156,7 +157,8 @@
         "sourceUrl": "https://freesound.org/people/unfa/sounds/245645/",
         "originalFilename": "245645__unfa__cartoon-pop-clean.flac",
         "originalSha256": "72cbd6cbe710a2746e88fb6c53bd5a36b17226f5ebb9288a1645cfb023f25624",
-        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac"
+        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac",
+        "rightsEvidence": "Freesound creator confirms CC0 on sound page; supplied original FLAC."
       },
       "gainDb": -17.6,
       "auditionIntent": {
@@ -196,7 +198,8 @@
         "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
         "originalFilename": "DM-CGS-21.wav",
         "originalSha256": "c370437cb08ef19de05ea89a0c59d336bc85c26f3e46459139e9848ef295822f",
-        "originalFile": "originals/DM-CGS-21.wav"
+        "originalFile": "originals/DM-CGS-21.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
       "gainDb": -17.1,
       "auditionIntent": {

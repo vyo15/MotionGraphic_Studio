@@ -25,6 +25,6 @@ test('backup names use local time and deterministic collision suffix',t=>{
 test('render setup skips Whisper but retains media/browser/font/SFX checks',async t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-render-env-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  for(const f of ['node_modules/@remotion/cli/remotion-cli.js','node_modules/typescript/package.json']){const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,'fixture');}
- const calls=[];const result=await setupEnvironment({root,renderOnly:true,media:()=>[{ok:true},{ok:true}],execute:(_cmd,args)=>calls.push(args),fonts:async()=>{},verify:()=>{},notify:()=>{}});
+ const calls=[];const result=await setupEnvironment({root,renderOnly:true,dependencies:()=>({ok:true}),mediaSmoke:()=>{},media:()=>[{ok:true},{ok:true}],execute:(_cmd,args)=>calls.push(args),fonts:async()=>{},verify:()=>{},notify:()=>{}});
  assert.equal(result.ok,true);assert.ok(calls.some(a=>a.includes('ensure')));assert.ok(calls.some(a=>a.includes('verify')));assert.ok(!calls.some(a=>a.includes('setup')));
 });

@@ -3,6 +3,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 export const HISTORY_MAX_LINES=60;
+export function operationalMetadata(root){
+ const text=f=>fs.readFileSync(path.join(root,f),'utf8');
+ const version=(f,pattern)=>{const match=text(f).split('\n')[0].match(pattern);if(!match)throw Error('Cannot read canonical version: '+f);return match[1];};
+ const menu=text('tools/studio-menu.mjs').match(/const mainItems=\[([^\]]+)\];/);
+ if(!menu)throw Error('Cannot read canonical menu labels');
+ const menuItems=[...menu[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
+ if(menuItems.length!==5)throw Error('Operational menu changed; review capabilities routing');
+ return {projectRules:version('docs/CHATGPT-PROJECT-INSTRUCTIONS.md',/PROJECT RULES v(\d+\.\d+)/),soundDirection:version('docs/SOUND-DIRECTION-RULES.md',/SOUND DIRECTION SYSTEM v(\d+\.\d+)/),menuItems,
+ masterZipDefault:'dated active Master backup (manual; context-only optional)',
+ spatialManual:'npm run menu → '+menuItems[1]+'; diagnostic: node tools/auto-spatial.mjs <slug> sample|full|social',
+ soundCommand:'npm run menu → '+menuItems[1]+' → Interactive Sound Review',
+ archive:'npm run menu → '+menuItems[3]+' (external verified archive; compatible core snapshots)',
+ storage:'npm run menu → '+menuItems[4]+' (read-only audit, confirmed ASR archive)',
+ environment:'dev auto setup / '+menuItems[4]+' / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, maintenance browser/ASR smoke; native render separate',
+ handoff:'npm run zip (manual dated backup); npm run zip -- --context new|<slug> (context only)'};
+}
+export function syncOperationalCapabilities(caps,meta){
+ return {...caps,masterZipDefault:meta.masterZipDefault,productionStandards:{...caps.productionStandards,projectRules:meta.projectRules,soundDirection:meta.soundDirection,actualGeometryCapture:{...caps.productionStandards.actualGeometryCapture,manualWorkflow:meta.spatialManual,scope:'Object-centered read-only advice, bounded reflow and pixel contribution candidates, exclusive queue and exact-scope gate; diagnostic ZIP via npm run zip -- --diagnostic; PC runtime verification separate.'},soundAudition:{...caps.productionStandards.soundAudition,command:meta.soundCommand,scope:'New compact-balanced-v1 or explicitly opted-in; legacy preserved; cue-track-v1 one-shot and canonical text-adaptive-v1 scene audition'}},operations:{...caps.operations,menuItems:meta.menuItems,handoff:meta.handoff,archive:meta.archive,storage:meta.storage,environment:meta.environment}};
+}
 export function inspectRelease(root){
  const errors=[];const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
  try{
@@ -17,6 +36,8 @@ export function inspectRelease(root){
    need(JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort()),'Lock root '+key+' berbeda');
   }
   need(pkg.dependencies?.remotion===pkg.dependencies?.['@remotion/cli']&&pkg.dependencies?.remotion===caps.remotionVersion,'Versi Remotion/CLI/capabilities berbeda');
+  const expected=syncOperationalCapabilities(caps,operationalMetadata(root));
+  need(JSON.stringify(caps)===JSON.stringify(expected),'Capabilities operational metadata stale: npm run capabilities (review diff)');
   need(caps.productionStandards?.motionPlanContract==='focus-driven-v1','Capability Motion Plan belum terdaftar');
   for(const [script,file] of [['qa:motion','qa-motion-plan.mjs'],['release:check','check-release.mjs'],['qa:spatial','qa-spatial.mjs'],['vo:align','vo-align.mjs'],['qa:approval','production-scope.mjs']]){
    need(pkg.scripts?.[script]===`node tools/${file}`,`Script ${script} tidak sinkron`);

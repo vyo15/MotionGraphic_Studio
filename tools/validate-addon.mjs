@@ -86,6 +86,7 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
   const file=path.join(base,'motiongraphic-video.json');assert(fs.existsSync(file),'motiongraphic-video.json tidak ditemukan');
   manifest=JSON.parse(fs.readFileSync(file,'utf8'));
   assert(manifest&&typeof manifest==='object'&&!Array.isArray(manifest),'Manifest harus object');
+  if(production){strict=true;requireSyntax=true;sourceCheck=true;}
   if(manifest.productionStage!==undefined){
    assert(['draft','review'].includes(manifest.productionStage),'productionStage harus draft/review');
    if(manifest.productionStage==='review'){production=true;strict=true;requireSyntax=true;sourceCheck=true;}
@@ -142,6 +143,9 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    const cat=JSON.parse(fs.readFileSync(catalog,'utf8'));
    for(const p of cat.videos||[])if((p.id===manifest.id&&p.slug!==manifest.slug)||(p.slug===manifest.slug&&p.id!==manifest.id))issue('FAIL','Bentrok ID/slug dengan project lain: '+p.id);
   }
+  if((production||manifest.productionStage!==undefined)&&manifest.designContract!=='compact-balanced-v1')issue('FAIL','Video baru: designContract compact-balanced-v1 wajib');
+  if((production||manifest.productionStage!==undefined)&&manifest.defaultProps?.showSubtitles!==false)issue('FAIL','Video baru: preview showSubtitles harus false; VO Guide terpisah');
+  if(production&&manifest.productionStage!=='review')issue('FAIL','Production gate membutuhkan productionStage review');
   if(manifest.designContract!==undefined){
    assert(manifest.designContract==='compact-balanced-v1','designContract tidak didukung');
    assert(typeof manifest.defaultProps?.showSubtitles==='boolean'&&typeof manifest.defaultProps?.showSafeZone==='boolean','Design contract membutuhkan showSubtitles dan showSafeZone');

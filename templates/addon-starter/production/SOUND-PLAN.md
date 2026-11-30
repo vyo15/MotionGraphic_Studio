@@ -1,13 +1,14 @@
 # Sound plan — contoh draft Living Editorial
-Frame absolut pada source starter, 30 FPS; candidate bukan ACC/listening. `planned` hanya storyboard. VO/musik belum ada.
-| Objek / aksi | Frame | Skala / karakter | Cue |
-|---|---:|---|---|
-| S01 Judul statis | 0 | Hold baca | omit-s01 |
-| S02 Tombol Win + R berubah state | 130 | Small, rekaman key tap | shortcut-press — asset gap, tidak mengganti dengan pop |
-| S02 Run window + seluruh isi fade-in | 146–158 | Large, soft movement texture | run-reveal |
-| S03 Judul CTA statis | 360 | Hold baca | omit-s03 |
-| S04 Mini shortcut berubah warna | 462 | Small, key tap | cover-keypress — asset gap |
-| S04 Mini Run fade-in | 472–480 | Small, pop ringan | cover-run-reveal |
-| S04 Judul + Hero + Windows fade-in serempak | 492–508 | Medium, aksen berbeda; kandidat D-family pending-function | cover-hero-reveal |
-| S04 Hero hold | 508–599 | Tanpa efek baru, tail selesai | cover-hold |
-WAV CC0 disalin exact bytes dari library; tiga cue ready adalah kandidat review, bukan keputusan preferensi global. Gain awal skala/RMS; lakukan listening, sinkron full/segment dan cek masking VO saat rekaman tersedia. Cover tanpa VO/subtitle; SFX mini-demo sesuai aksi.
+Frame absolut, 30 FPS; kandidat bukan ACC/listening. `planned` hanya untuk storyboard/draft, tidak lolos production review.
+| Cue | Scene | Objek | Aksi | Impact frame | Event | Skala | Intent | Keputusan | Alasan |
+|---|---|---|---|---:|---|---|---|---|---|
+| omit-s01 | S01 | S01 — Judul | Hook tipografi statis | 0 | hold | medium | silent | omit | Teks statis pada source; tidak ada animasi masuk. |
+| shortcut-press | S02 | S02 — Tombol Win + Tombol R | Win + R ditekan | 130 | contact | small | key-tap | omit | Rekaman key tap asli belum tersedia; bukan typing panjang atau mouse. |
+| run-reveal | S02 | S02 — Run window + isi Run (grup) | Jendela Run dan isi fade-in bersama | 146 | reveal | large | whoosh | ready | Panel lebar, texture movement halus sepanjang reveal |
+| omit-s03 | S03 | S03 — Judul | CTA tipografi statis | 360 | hold | medium | silent | omit | Tidak ada gerakan objek pada source. |
+| cover-keypress | S04 | S04 — Mini shortcut | Mini shortcut berubah warna | 462 | contact | small | key-tap | omit | Key tap fisik sesuai aksi belum tersedia. |
+| cover-run-reveal | S04 | S04 — Mini Run | Mini Run muncul | 472 | reveal | small | reveal | ready | Reveal panel mini, pendek dan lebih ringan |
+| cover-hero-reveal | S04 | S04 — Judul + Hero + Windows (grup) | Judul hero dan Windows mark muncul | 492 | reveal | medium | pop | ready | Aksen title reveal yang berbeda; kandidat dari keluarga D, belum listening |
+| cover-hold | S04 | S04 — Hero | Hero hold | 508 | hold | medium | silent | omit | Tidak menambahkan efek pada hold thumbnail; tail cue sebelumnya selesai. |
+
+Visual onset/settle: Run fade-in 146–158, Mini Run 472–480, hero 492–508, hold 508–599. WAV CC0 exact bytes; gain awal provisional, periksa playback, masking VO dan tail. Cover tanpa VO/subtitle; SFX mini-demo sesuai aksi.

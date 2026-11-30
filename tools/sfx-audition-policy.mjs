@@ -7,6 +7,9 @@ export const functions=Object.freeze({
  'single-click':['mouse','single-click'],'double-click':['mouse','double-click'],'right-click':['mouse','right-click'],'scroll-normal':['mouse','scroll-normal'],'scroll-slow':['mouse','scroll-slow'],
  typing:['keyboard','typing'],'key-tap':['keyboard','key-tap'],reveal:['motion','reveal'],pop:['motion','pop'],whoosh:['motion','whoosh'],transition:['motion','transition'],transform:['motion','transform'],impact:['motion','impact'],confirm:['feedback','confirm'],warning:['feedback','warning'],riser:['motion','riser'],camera:['camera','shutter'],technology:['technology'],foley:['foley']
 });
+// Candidate categories are hints for explicit audition, never automatic function approval.
+export const candidateMap=Object.freeze({reveal:['pop-reveal','micro-accent'],pop:['pop-reveal'],whoosh:['transition','transition-accent'],transition:['transition','transition-accent'],transform:['tonal-feedback','transition-accent'],impact:['impact-low'],confirm:['tonal-feedback'],warning:['tonal-feedback'],riser:['anticipation'],camera:['camera'],technology:['rhythmic-motion','tonal-feedback']});
+export const categoryCandidate=(a,role)=>pending(a)&&(candidateMap[role]??[]).includes(a.category);
 export const intensities=['subtle','normal','strong'];
 // Authoring hints, not acoustic classification or final listening approval.
 export const motionScales=['micro','small','medium','large'];
@@ -48,7 +51,7 @@ export function eligible(a,request,{audition=false}={}){
  // Explicitly reviewed role can supplement candidate metadata, not physical mouse/keyboard tags.
  const exact=Array.isArray(tags)&&tags.length>0&&tags.every(t=>a.tags.includes(t));
  const reviewed=!!p&&(!tags||tags.every(t=>a.tags.includes(t)||functions[role]?.includes(t)));
- if(audition&&request.candidateIds?.includes(a.id))return true;
+ if(audition&&request.candidateIds?.includes(a.id)&&categoryCandidate(a,role))return true;
  if(!exact&&!reviewed)return false;
  return audition||!pending(a)||reviewed;
 }
@@ -59,12 +62,13 @@ export function ranked(assets,request,opts){return assets.filter(a=>eligible(a,r
 export function fit(a,impact,fps,segment){const startFrame=impact-Math.round(a.impactSample/a.sampleRate*fps);const endFrame=startFrame+Math.max(1,Math.ceil(a.duration*fps))-1;return startFrame>=segment.startFrame&&endFrame<segment.startFrame+segment.durationInFrames&&impact<=endFrame?{startFrame,endFrame}:null;}
 
 /** Approval identity is independent of visual/VO ACC; drift invalidates the cue only. */
-export function cueApprovalFingerprint(c,assetSha256){return createHash('sha256').update(JSON.stringify([c.cueId??c.id,c.action,c.status,c.startFrame,c.impactFrame,c.endFrame,c.status==='ready'?assetSha256:null,c.status==='ready'?c.gainDb:null])).digest('hex');}
+export function cueApprovalFingerprint(c,assetSha256,typingText){return createHash('sha256').update(JSON.stringify([c.cueId??c.id,c.action,c.status,c.startFrame,c.impactFrame,c.endFrame,c.status==='ready'?assetSha256:null,c.status==='ready'?c.gainDb:null,...(c.status==='ready'&&c.typing&&typeof typingText==='string'?[c.typing,typingText]:[])])).digest('hex');}
 export function soundApprovalRows(dir,state){
  if(!state?.soundApprovals||typeof state.soundApprovals!=='object'||Array.isArray(state.soundApprovals))return null;
  const f=path.join(dir,'production/sound-cues.json');if(!fs.existsSync(f))return [];const doc=JSON.parse(fs.readFileSync(f,'utf8'));
  return (doc.cues??[]).map(c=>{const a=Object.hasOwn(state.soundApprovals,c.id)?state.soundApprovals[c.id]:null;let hash=null;
   if(c.status==='ready'){try{if(!/^audio\/sfx\/[\w./-]+\.(?:wav|mp3|ogg)$/i.test(c.file)||c.file.split('/').some(x=>!x||x==='.'||x==='..'))throw Error('path');const publicDir=fs.realpathSync(path.join(dir,'public')),full=fs.realpathSync(path.join(publicDir,c.file));if(!full.startsWith(publicDir+path.sep))throw Error('path');hash=createHash('sha256').update(fs.readFileSync(full)).digest('hex');}catch{}}
-  const matches=a?.status==='approved'&&(c.status==='omit'||c.status==='ready'&&hash)&&a.fingerprint===cueApprovalFingerprint(c,hash);return {id:c.id,scene:c.scene,action:c.action,status:matches?'ACC SOUND':a?'STALE / REVIEW':'BELUM ACC SOUND'};
+  let typingText; if(c.typing){try{typingText=JSON.parse(fs.readFileSync(path.join(dir,'motiongraphic-video.json'),'utf8')).defaultProps?.[c.typing.prop];}catch{}}
+  const matches=a?.status==='approved'&&(c.status==='omit'||c.status==='ready'&&hash)&&a.fingerprint===cueApprovalFingerprint(c,hash,typingText);return {id:c.id,scene:c.scene,action:c.action,status:matches?'ACC SOUND':a?'STALE / REVIEW':'BELUM ACC SOUND'};
  });
 }

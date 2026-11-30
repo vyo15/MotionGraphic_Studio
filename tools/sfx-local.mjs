@@ -54,14 +54,24 @@ function validateSource(s){
  if(s.kind==='openverse')assert(text(s.licenseUrl),'Openverse memerlukan licenseUrl');
  if(l==='earshot-rendered-output')assert(s.kind==='earshot','Lisensi Earshot hanya untuk hasil Earshot');
 }
-export function loadLibrary(root=ROOT){
+export function loadLibrary(root=ROOT,{contextAudition=false}={}){
+ const marker=path.join(root,'CHATGPT-CONTEXT.json'),omitted=new Map();
+ if(fs.existsSync(marker)){
+  assert(contextAudition,'Context only: full SFX library/original validation needs complete Master backup. Use list/search/prepare for candidate WAVs only.');
+  const d=json(marker);assert(d.status==='CONTEXT_ONLY_NOT_BACKUP'&&Array.isArray(d.omittedAssets),'Invalid context omission index');
+  for(const a of d.omittedAssets){assert(typeof a.path==='string'&&/^library\/sfx\/[a-z0-9_-]+\/originals\/[A-Za-z0-9_./-]+$/.test(a.path)&&!a.path.split('/').some(p=>!p||p==='.'||p==='..')&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isInteger(a.bytes)&&a.bytes>0&&!omitted.has(a.path),'Invalid context omission entry');omitted.set(a.path,a);}
+ }
  const dirs=[path.join(root,'templates/sfx-library')],local=path.join(root,'library/sfx');
  if(fs.existsSync(local)){assert(!fs.lstatSync(local).isSymbolicLink(),'Library symlink dilarang');for(const d of fs.readdirSync(local,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){if(d.isDirectory()&&!d.isSymbolicLink()&&fs.existsSync(path.join(local,d.name,'catalog.json')))dirs.push(path.join(local,d.name));}}
  const out=[],ids=new Set();for(const dir of dirs){assert(!fs.lstatSync(dir).isSymbolicLink(),'Pack symlink dilarang');const doc=json(contained(dir,'catalog.json'));assert(doc.schemaVersion===1&&Array.isArray(doc.assets),'Catalog tidak sah: '+dir);
  for(const a of doc.assets){assert(safeId(a.id)&&!ids.has(a.id),'ID aset invalid/duplikat: '+a.id);ids.add(a.id);assert(tags(a.tags)&&['recorded','synthetic'].includes(a.character),'Tag/character tidak sah: '+a.id);validateSource(a.source);if(dir!==dirs[0])assert(text(a.rightsEvidence),'Bukti hak pakai pack lokal wajib');assert(a.character!=='recorded'||a.source.kind!=='earshot','Earshot bukan rekaman asli');
  assert(/\.wav$/i.test(a.file),'Hanya WAV PCM');const full=contained(dir,a.file),stat=fs.statSync(full);assert(stat.isFile()&&stat.size<=6_000_000,'Ukuran file tidak sah: '+a.id);const b=fs.readFileSync(full);assert(sha(b)===a.sha256,'SHA256 tidak cocok: '+a.id);const audio=inspectWav(b);validateMouse(a,b);
- if(a.source.originalFile!==undefined){const original=contained(dir,a.source.originalFile);assert(/^[a-f0-9]{64}$/.test(a.source.originalSha256??'')&&sha(fs.readFileSync(original))===a.source.originalSha256,'SHA256 sumber original tidak cocok: '+a.id);}
- assert(Number.isInteger(a.impactSample)&&a.impactSample>=0&&a.impactSample<audio.samples,'impactSample salah: '+a.id);assert(Number.isFinite(a.gainDb)&&a.gainDb>=-80&&a.gainDb<=0,'gainDb aset salah');out.push({...a,...audio,full});}}
+ let originalVerification='not-declared';
+ if(a.source.originalFile!==undefined){const rel=a.source.originalFile;assert(typeof rel==='string'&&/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split('/').some(p=>!p||p==='.'||p==='..'),'Path original tidak aman');const key=path.relative(root,path.join(dir,rel)).split(path.sep).join('/');
+  if(!fs.existsSync(path.join(dir,rel))&&omitted.has(key)){assert(omitted.get(key).sha256===a.source.originalSha256,'Context original SHA metadata mismatch: '+a.id);originalVerification='omitted-not-verified';}
+  else{const original=contained(dir,rel);assert(/^[a-f0-9]{64}$/.test(a.source.originalSha256??'')&&sha(fs.readFileSync(original))===a.source.originalSha256,'SHA256 sumber original tidak cocok: '+a.id);originalVerification='verified';}
+ }
+ assert(Number.isInteger(a.impactSample)&&a.impactSample>=0&&a.impactSample<audio.samples,'impactSample salah: '+a.id);assert(Number.isFinite(a.gainDb)&&a.gainDb>=-80&&a.gainDb<=0,'gainDb aset salah');out.push({...a,...audio,full,originalVerification});}}
  const prefs=loadPreferences(root,out);for(const a of out)a.auditionPreferences=prefs.entries.filter(e=>e.assetId===a.id);
  return out;
 }
@@ -116,8 +126,8 @@ export function prepare(manifest,requests,output,assets){
   const startFrame=r.impactFrame-Math.round(a.impactSample/a.sampleRate*manifest.fps),endFrame=startFrame+Math.max(1,Math.ceil(a.duration*manifest.fps))-1;
   assert(startFrame>=seg.startFrame&&endFrame<seg.startFrame+seg.durationInFrames&&startFrame<=r.impactFrame&&r.impactFrame<=endFrame,'Cue keluar segment: '+r.id+'; pilih aset pendek atau revisi timing tanpa memotong tail');
   const gainDb=r.gainDb??(r.motionSound?suggestedMotionGain(a,r.motionSound,r.intensity):a.gainDb);usage.set(a.id,(usage.get(a.id)??0)+1);assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
-  const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',...(r.motionSound?{motionSound:r.motionSound,gainDb,gainBasis:r.gainDb!==undefined?'explicit':'provisional-scale-and-short-rms',shortRmsDb:a.shortRmsDb}:{}),startFrame,impactFrame:r.impactFrame,endFrame});
-  return {...base,startFrame,endFrame,status:'ready',file,source:a.source,gainDb,...(modern?{auditionIntent:intent,assetId:a.id,assetSha256:a.sha256}:{}),...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
+  const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',originalVerification:a.originalVerification??'not-declared',...(r.motionSound?{motionSound:r.motionSound,gainDb,gainBasis:r.gainDb!==undefined?'explicit':'provisional-scale-and-short-rms',shortRmsDb:a.shortRmsDb}:{}),startFrame,impactFrame:r.impactFrame,endFrame});
+  return {...base,startFrame,endFrame,status:'ready',file,source:modern?{...a.source,rightsEvidence:a.rightsEvidence}:a.source,gainDb,...(modern?{auditionIntent:intent,assetId:a.id,assetSha256:a.sha256}:{}),...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
  });
  assert(coverage.size===segments.length,'Setiap segment wajib punya cue/omit');
  const out=path.resolve(output);assert(!fs.existsSync(out),'Output sudah ada: tidak overwrite');
@@ -172,7 +182,7 @@ const publicAsset=({full,...a})=>a;
 function main(){const [cmd,...args]=process.argv.slice(2);if(!cmd||cmd==='--help'){console.log('node tools/sfx-local.mjs verify | list | search <character> <tag>... | import <reviewed-local-spec.json> <new-pack-id> | earshot <bank/preset> <new-pack-id> <tag>... | prepare <manifest.json> <requests.json> <new-staging-folder>');return;}
  if(cmd==='earshot'){const [preset,packId,...t]=args;console.log(JSON.stringify(renderEarshot(preset,packId,t),null,2));return;}
  if(cmd==='import'){assert(args.length===2,'import <spec> <pack-id>');console.log(JSON.stringify(importPack(args[0],args[1]),null,2));return;}
- const assets=loadLibrary();if(cmd==='verify')console.log(JSON.stringify({ok:true,assets:assets.length,recorded:assets.filter(a=>a.character==='recorded').length,synthetic:assets.filter(a=>a.character==='synthetic').length,qa:'PCM and metadata only'},null,2));
+ const assets=loadLibrary(ROOT,{contextAudition:['list','search','prepare'].includes(cmd)});if(cmd==='verify')console.log(JSON.stringify({ok:true,assets:assets.length,recorded:assets.filter(a=>a.character==='recorded').length,synthetic:assets.filter(a=>a.character==='synthetic').length,qa:'PCM and metadata only'},null,2));
  else if(cmd==='list')console.log(JSON.stringify(assets.map(publicAsset),null,2));
  else if(cmd==='search'){const [character,...t]=args;assert(['recorded','synthetic','either'].includes(character)&&tags(t),'search <character> <tag>...');console.log(JSON.stringify(assets.filter(a=>(character==='either'||character===a.character)&&t.every(x=>a.tags.includes(x))).map(publicAsset),null,2));}
  else if(cmd==='prepare'){assert(args.length===3,'prepare <manifest> <requests> <new-staging-folder>');console.log(JSON.stringify(prepare(json(args[0]),json(args[1]),args[2],assets),null,2));}

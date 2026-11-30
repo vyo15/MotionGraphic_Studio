@@ -24,7 +24,8 @@ export function instrumentPilot(dir){
  plan.interactions.push({id:'PilotClickInput',type:'click',cursorId:name,targetId:target,frame:206,requireActionMarker:true,soundCueId:'pilot-click-omit',response:{layerId:target,startFrame:208,endFrame:222,state:'visible',beforeState:'visible',value:'focused'}});
  plan.riskWindows=[...(plan.riskWindows??[]),{start:190,end:222,step:1,reason:'Pilot cursor and response'},{start:528,end:535,step:1,reason:'Pilot anchor/occlusion fault boundary'}];
  blueprint.nativeVisualTargets.push({name,source:'src/scenes/Scene02.tsx'});
- sound.cues.push({id:'pilot-click-omit',scene:'S02',action:'Diagnostic focus input',startFrame:206,impactFrame:206,endFrame:206,status:'omit',reason:'Pilot focus only; no approved recorded mouse cue'});
+ sound.cues.push({id:'pilot-click-omit',scene:'S02',action:'Diagnostic focus input',startFrame:206,impactFrame:206,endFrame:206,status:'omit',motionSound:{target:'Pilot — Cursor / Run input',event:'contact',scale:'small',required:false,reason:'Diagnostic focus, no approved recording'},reason:'Pilot focus only; no approved recorded mouse cue'});
+ fs.appendFileSync(path.join(dir,'production/SOUND-PLAN.md'),'\n| Pilot cursor focus | 206 | Small, diagnostic silence | pilot-click-omit |\n');
  m.defaultProps.qaPilotFault='none';write(p,plan);write(mfile,m);write(bfile,blueprint);write(sfile,sound);
  fs.writeFileSync(path.join(dir,'PILOT-QA.md'),'# Spatial QA pilot — DRAFT / not for publication\n\n20s, 4 starter scenes, 5 fault scenarios. Use auto-spatial CLI to capture baseline, then spatial-pilot --fault for fault variants. No real VO or ACC. Native Save/reload must be tested manually in dev. Do not mark this diagnostic draft review/final.\n');
  return dir;

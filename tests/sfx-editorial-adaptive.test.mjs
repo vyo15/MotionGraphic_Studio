@@ -115,3 +115,14 @@ test('validator accepts opt-in variant and rejects invalid prop, mode, canonical
  fs.writeFileSync(f,original);fs.appendFileSync(path.join(d,'src/components/SoundTyping.ts'),'\n// modified');assert.equal(checkSoundCues(d,{strict:true}).ok,false);
  }finally{fs.rmSync(d,{recursive:true,force:true});}
 });
+
+test('adaptive scene review uses canonical frames, gain pattern, no long sample substitutions; selection is read-only and text-bound', {skip:!installed},async()=>{
+ const {sceneReview,validateSelection,projectFingerprint}=await import('../tools/sound-review.mjs');
+ const {soundApprovalRows}=await import('../tools/sfx-audition-policy.mjs');
+ const before=projectFingerprint(project);let seen=0;
+ for(const s of manifest.segments){const {model}=sceneReview(project,s.id);for(const c of model.cues.filter(x=>x.typing)){seen++;const original=doc.cues.find(x=>x.id===c.id),opt=c.options.find(o=>o.current),expected=typingFrames(original.typing,manifest.defaultProps[original.typing.prop],manifest.fps);assert.deepEqual(opt.events.map(e=>e.frame),expected);assert.deepEqual(opt.events.map(e=>e.gainOffsetDb),expected.map((_,i)=>[-1,0,-2,1,-1][i%5]));assert.ok(c.options.every(o=>o.playDuration<=1/manifest.fps+1e-9));
+ const choices=model.cues.map(x=>{const o=x.options.find(y=>y.current);return {cueId:x.id,assetId:o?.id??null,sha256:o?.sha256??null,gainDb:x.originalGain,approved:x.id===c.id};});const selection={schemaVersion:1,context:model.context,choices,preferences:[]};const r=validateSelection(selection,{dir:project});assert.equal(r.proposals.length,1);assert.deepEqual(r.proposals[0].typing,original.typing);assert.equal(r.proposals[0].assetId,original.assetId??null);assert.equal(soundApprovalRows(project,{soundApprovals:r.soundApprovals}).find(x=>x.id===c.id).status,'ACC SOUND');
+ const d=fs.mkdtempSync(path.join(os.tmpdir(),'mg-review-typing-'));try{fs.cpSync(project,d,{recursive:true});const f=path.join(d,'motiongraphic-video.json'),m=JSON.parse(fs.readFileSync(f));m.defaultProps[c.typing.prop]='';fs.writeFileSync(f,JSON.stringify(m));assert.equal(soundApprovalRows(d,{soundApprovals:r.soundApprovals}).find(x=>x.id===c.id).status,'STALE / REVIEW');assert.throws(()=>validateSelection(selection,{dir:d}),/STALE/);const empty=sceneReview(d,s.id).model.cues.find(x=>x.id===c.id);assert.deepEqual(empty.options[0].events,[]);}finally{fs.rmSync(d,{recursive:true,force:true});}
+ choices.find(x=>x.cueId===c.id).assetId=null;choices.find(x=>x.cueId===c.id).sha256=null;const omit=validateSelection(selection,{dir:project}).proposals[0];assert.equal(omit.status,'omit');assert.equal(omit.typing,undefined);
+ }}assert.equal(seen,rules.length);assert.equal(projectFingerprint(project),before);
+});

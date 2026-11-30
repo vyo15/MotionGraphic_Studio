@@ -61,11 +61,11 @@
     "dailyCommand": "npm run dev (sync, static gates, backup, regression, Studio + auto sampling)",
     "quickPreviewCommand": "npm run prod (same Studio, last synced projects, lightweight readiness only; no Master watchers; not read-only UI or final QA)"
   },
-  "masterZipDefault": "engine-only (no projects, no historical logs)",
+  "masterZipDefault": "dated active Master backup (manual; context-only optional)",
   "productionStandards": {
     "motionDirection": "3.0",
     "motionPlanContract": "focus-driven-v1",
-    "projectRules": "2.0",
+    "projectRules": "2.2",
     "editableContract": "studio-direct-v4",
     "motionQA": "npm run qa:motion -- <folder-addon>",
     "motionQAAll": "npm run qa:motion -- --all",
@@ -77,7 +77,7 @@
     "spatialQA": "npm run qa:spatial -- <folder-addon>",
     "voAlignment": "npm run vo:align -- <folder-addon> <phrases.json>",
     "approvalQA": "npm run qa:approval",
-    "soundDirection": "2.3",
+    "soundDirection": "2.4",
     "soundImplementationContract": "cue-track-v1",
     "soundQA": "npm run qa:sound -- <folder-addon> --strict",
     "productionStage": [
@@ -93,17 +93,17 @@
       "verification": "Trace v3 with strict font/visibility/containment, object anchor, preset subtitle policy, sampled paint and bounded differential PNG candidates; source/unit QA only until PC runtime verification. No exact glyph, complex mask or GUI certification.",
       "fullValidation": "npm run qa:spatial -- projects/<slug> --trace <trace.json> --require-full --mode preview",
       "dailyWorkflow": "npm run dev (automatic event sampling after source and registry stable; instrumented projects only)",
-      "manualWorkflow": "npm run menu → 17 → project → sample / full / full Social / declared; optional staged diagnostic pilot/faults",
+      "manualWorkflow": "npm run menu → Render & Review Video; diagnostic: node tools/auto-spatial.mjs <slug> sample|full|social",
       "reports": "qa-out/<slug>/spatial-*/trace.json, report.json, review.html, selected original PNG and annotated SVG; layout-advice.json; qa-out/evidence-index/; quality-gate.json; precision-review.json; performance.json",
-      "scope": "Final A–E: object-centered read-only advice, bounded reflow and pixel contribution candidates, shared browser per job, timing metrics, existing exclusive queue and exact-scope gate; diagnostic source ZIP via menu 4; actual runtime PC verification pending."
+      "scope": "Object-centered read-only advice, bounded reflow and pixel contribution candidates, exclusive queue and exact-scope gate; diagnostic ZIP via npm run zip -- --diagnostic; PC runtime verification separate."
     },
     "soundAudition": {
       "policy": "audition-v1",
-      "command": "npm run menu → 21",
+      "command": "npm run menu → Render & Review Video → Interactive Sound Review",
       "reviewCommand": "npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review",
       "verification": "PCM and metadata; HTML audition not final render/listening; selection validation read-only",
       "preferences": "library/sfx/audition-preferences.json",
-      "scope": "New compact-balanced-v1 or explicitly opted-in; legacy preserved; one-shot cue-track-v1 only for scene audition"
+      "scope": "New compact-balanced-v1 or explicitly opted-in; legacy preserved; cue-track-v1 one-shot and canonical text-adaptive-v1 scene audition"
     },
     "finalCaption": {
       "contract": "word-caption-v1",
@@ -182,9 +182,16 @@
   },
   "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance",
   "operations": {
-    "handoff": "npm run zip (manual only)",
-    "archive": "menu 5/6, external verified folders and compatible core snapshots",
-    "storage": "menu 10, inventory and conservative ASR history archive",
-    "environment": "dev auto setup / menu 11 repair / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; actual runtime test separate"
+    "handoff": "npm run zip (manual dated backup); npm run zip -- --context new|<slug> (context only)",
+    "archive": "npm run menu → Kelola Project (external verified archive; compatible core snapshots)",
+    "storage": "npm run menu → Smart Maintenance (read-only audit, confirmed ASR archive)",
+    "environment": "dev auto setup / Smart Maintenance / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, maintenance browser/ASR smoke; native render separate",
+    "menuItems": [
+      "Buka Remotion Studio",
+      "Render & Review Video",
+      "Export & Backup",
+      "Kelola Project",
+      "Smart Maintenance"
+    ]
   }
 }

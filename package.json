@@ -12,7 +12,7 @@
     "list": "node tools/list-videos.mjs",
     "delete": "node tools/delete-video.mjs",
     "restore": "node tools/restore-video.mjs",
-    "prerender": "node tools/prepare-studio.mjs",
+    "prerender": "node tools/prepare-studio.mjs --render",
     "render": "node tools/render-menu.mjs",
     "validate": "node tools/validate-library.mjs",
     "check": "node tools/studio-check.mjs",

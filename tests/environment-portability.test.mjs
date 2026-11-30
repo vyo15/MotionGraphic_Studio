@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {requireNode,mediaSetup,setupEnvironment} from '../tools/environment-setup.mjs';
+import {requireNode,discoverWinGet,mediaSetup,setupEnvironment} from '../tools/environment-setup.mjs';
 import {validateCandidateWords,validateWords,hashFile} from '../tools/caption-contract.mjs';
 import {verifySmallModel,durationMs} from '../tools/vo-caption.mjs';
 import {mapTimeline} from '../tools/vo-timeline.mjs';
@@ -19,13 +19,13 @@ test('Node baseline and usable media avoid installation; missing overrides and o
 });
 test('Windows user-scope WinGet command and re-probe, no shell or repeated install (mocked)',t=>{
  const root=temp(t),bin=path.join(root,'Microsoft/WindowsApps/winget.exe');put(bin,'fixture');let installed=false,calls=0;
- const discover=n=>({name:n,ok:installed});const execute=(cmd,args)=>{calls++;assert.equal(cmd,bin);assert.deepEqual(args.slice(0,7),['install','--id','Gyan.FFmpeg','--exact','--source','winget','--scope']);assert.equal(args[7],'user');installed=true;};
- const opt={platform:'win32',env:{LOCALAPPDATA:root,PATH:''},discover,execute};assert.equal(mediaSetup(opt).every(x=>x.ok),true);mediaSetup(opt);assert.equal(calls,1);
+ const discover=n=>({name:n,ok:installed,attempts:[]});const execute=(cmd,args)=>{calls++;assert.equal(cmd,bin);assert.deepEqual(args.slice(0,7),['install','--id','Gyan.FFmpeg','--exact','--source','winget','--scope']);assert.equal(args[7],'user');installed=true;};
+ const opt={platform:'win32',env:{LOCALAPPDATA:root,PATH:''},discover,execute,probe:(cmd,args)=>{assert.equal(cmd,bin);assert.deepEqual(args,['--version']);return {status:0,stdout:'v1.29.380'};},notify:()=>{}};assert.equal(mediaSetup(opt).every(x=>x.ok),true);mediaSetup(opt);assert.equal(calls,1);
  installed=false;assert.throws(()=>mediaSetup({...opt,execute:()=>{}}),/did not produce usable/);
 });
 test('fresh environment orchestration reports partial failure and reuses existing fonts (mocked runtime)',async t=>{
  const root=temp(t);put(path.join(root,'node_modules/@remotion/cli/remotion-cli.js'),'fixture');put(path.join(root,'node_modules/typescript/package.json'),'{}');let installed=0;const calls=[];
- const opt={root,media:()=>[{ok:true},{ok:true}],execute:(cmd,args)=>{calls.push(args);if(args.includes('ensure'))throw Error('browser policy');},fonts:async r=>{installed++;put(path.join(r,'library/fonts/official/font-lock.json'),'{}');},verify:d=>assert.ok(fs.existsSync(d)),notify:()=>{}};
+ const opt={root,dependencies:()=>({ok:true}),mediaSmoke:()=>{},media:()=>[{ok:true},{ok:true}],execute:(cmd,args)=>{calls.push(args);if(args.includes('ensure'))throw Error('browser policy');},fonts:async r=>{installed++;put(path.join(r,'library/fonts/official/font-lock.json'),'{}');},verify:d=>assert.ok(fs.existsSync(d)),notify:()=>{}};
  let r=await setupEnvironment(opt);assert.equal(r.ok,false);assert.deepEqual(r.issues.map(x=>x.name),['Remotion browser']);assert.equal(installed,1);assert.ok(calls.some(a=>a.includes('setup')&&a.includes('small')));
  await setupEnvironment(opt);assert.equal(installed,1);
  const bad=path.join(root,'partial-model.bin');put(bad,'partial');await assert.rejects(verifySmallModel(bad),/size\/type/);assert.equal(fs.readFileSync(bad,'utf8'),'partial');
@@ -50,5 +50,50 @@ test('Windows without WinGet reuses approved portable pair, otherwise reports ex
  const execute=()=>assert.fail('must not install');
  assert.equal(mediaSetup({platform:'win32',env,discover,execute}).every(x=>x.ok),true);
  fs.unlinkSync(path.join(bin,'ffprobe.exe'));
- assert.throws(()=>mediaSetup({platform:'win32',env,discover,execute}),/WinGet unavailable.*MotionGraphicStudio.*No automatic download/);
+ assert.throws(()=>mediaSetup({platform:'win32',env,discover,execute,probe:()=>({error:new Error('ENOENT')})}),/WinGet unavailable.*MotionGraphicStudio.*No automatic download/);
+});
+
+// Regression of the reported fresh clone: the executable alias can run even
+// though file existence is false. The host filesystem is not used as a gate.
+const versionOK=()=>({status:0,stdout:'v1.29.380\r\n'});
+const missing=()=>({error:new Error('ENOENT')});
+const psText=args=>Buffer.from(args.at(-1),'base64').toString('utf16le');
+test('WinGet alias is probed without a file existence precondition; Git Bash Path variants supported',t=>{
+ const root=temp(t),alias=path.join(root,'Microsoft','WindowsApps','winget.exe');
+ assert.equal(fs.existsSync(alias),false);const env={LocalAppData:root,Path:'.;relative;"'+path.dirname(alias)+'"'};
+ const calls=[];const r=discoverWinGet({env,probe:(cmd,args,opts)=>{calls.push(cmd);assert.equal(opts.shell,false);assert.deepEqual(args,['--version']);return cmd===alias?versionOK():missing();}});
+ assert.equal(r.ok,true);assert.equal(r.cmd,alias);assert.equal(r.via,'Windows App Execution Alias');assert.deepEqual(calls,[alias]);assert.deepEqual(r.args.slice(0,8),['install','--id','Gyan.FFmpeg','--exact','--source','winget','--scope','user']);
+});
+test('failed direct aliases use the same probed absolute PowerShell route for version and install',t=>{
+ const root=temp(t),alias=path.join(root,'Local & Data','Microsoft','WindowsApps','winget.exe'),system=path.join(root,'Windows'),ps=path.join(system,'System32','WindowsPowerShell','v1.0','powershell.exe');
+ const env={LOCALAPPDATA:path.join(root,'Local & Data'),SystemRoot:system,Path:'.;relative',mg_winget_alias_path:'must not shadow'};const before={...env};let installed=false,execCount=0;
+ const discover=n=>({name:n,ok:installed,attempts:[]});
+ const probe=(cmd,args,opts)=>{assert.equal(opts.shell,false);if(cmd===alias)return missing();assert.equal(cmd,ps);assert.match(psText(args),/& \$env:MG_WINGET_ALIAS_PATH '--version'/);assert.equal(opts.env.MG_WINGET_ALIAS_PATH,alias);assert.equal(opts.env.mg_winget_alias_path,undefined);return versionOK();};
+ const execute=(cmd,args,opts)=>{execCount++;assert.equal(cmd,ps);assert.match(psText(args),/'install' '--id' 'Gyan.FFmpeg' '--exact' '--source' 'winget' '--scope' 'user'/);assert.equal(opts.env.MG_WINGET_ALIAS_PATH,alias);installed=true;};
+ const opts={platform:'win32',env,discover,probe,execute,notify:()=>{}};
+ assert.ok(mediaSetup(opts).every(x=>x.ok));assert.ok(mediaSetup(opts).every(x=>x.ok));assert.equal(execCount,1);assert.deepEqual(env,before);
+});
+test('registered App Installer fallback rejects relative results and probes exact registered path',t=>{
+ const root=temp(t),system=path.join(root,'Windows'),ps=path.join(system,'System32','WindowsPowerShell','v1.0','powershell.exe'),app=path.join(root,'App Installer','winget.exe');
+ const r=discoverWinGet({env:{SystemRoot:system,PATH:'.;relative'},probe:(cmd,args,opts)=>{assert.equal(opts.shell,false);if(cmd===ps){assert.match(psText(args),/Get-AppxPackage -Name Microsoft.DesktopAppInstaller/);return {status:0,stdout:'winget.exe\r\n'+app+'\r\n'};}assert.equal(cmd,app);assert.deepEqual(args,['--version']);return versionOK();}});
+ assert.equal(r.ok,true);assert.equal(r.cmd,app);assert.equal(r.via,'registered App Installer');
+});
+test('version failures are distinguished from installer failures and incomplete media; opt-out is case-insensitive',t=>{
+ const root=temp(t);let count=0;const discover=n=>({name:n,ok:false,attempts:[]});const env={LOCALAPPDATA:root,PATH:''};const opts={platform:'win32',env,discover,notify:()=>{},execute:()=>{count++;throw Error('exit 23');}};
+ assert.throws(()=>mediaSetup({...opts,probe:()=>({status:0,stdout:'not a version'})}),/WinGet unavailable.*unexpected --version output/);assert.equal(count,0);
+ assert.throws(()=>mediaSetup({...opts,probe:versionOK}),/WinGet found.*installation failed.*exit 23/);assert.equal(count,1);
+ assert.throws(()=>mediaSetup({...opts,probe:versionOK,execute:()=>{count++;}}),/did not produce usable FFmpeg and FFprobe/);assert.equal(count,2);
+ assert.throws(()=>mediaSetup({...opts,env:{...env,mg_allow_winget:'0'},probe:()=>assert.fail('no probe when disabled')}),/disabled/);assert.equal(count,2);
+});
+test('fresh clone media discovery reuses real resolver after simulated WinGet package install with unchanged PATH',t=>{
+ const root=temp(t),env={LOCALAPPDATA:root,PATH:''},base=path.join(root,'Microsoft','WinGet','Packages','Gyan.FFmpeg_Microsoft.Winget.Source_fixture','ffmpeg-9.1-full_build','bin');let count=0;
+ const discover=(n,opts)=>discoverMediaTool(n,{...opts,probe:(_cmd,args)=>{assert.deepEqual(args,['-version']);return {status:0};}});
+ const opts={platform:'win32',env,discover,probe:versionOK,notify:()=>{},execute:()=>{count++;for(const n of ['ffmpeg','ffprobe'])put(path.join(base,n+'.exe'),'fixture');}};
+ const found=mediaSetup(opts);assert.ok(found.every(x=>x.ok&&x.via==='WinGet package'));assert.equal(env.PATH,'');assert.equal(count,1);mediaSetup(opts);assert.equal(count,1);
+});
+
+test('Windows setup entry delegates npm dependency install to canonical predev',()=>{
+ const batch=fs.readFileSync(path.join(ROOT,'SETUP-WINDOWS.bat'),'utf8');const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
+ assert.match(batch,/^call npm run dev\s*$/m);assert.doesNotMatch(batch,/^call npm ci\b/m);assert.equal(pkg.scripts.predev,'node tools/prepare-studio.mjs');
+ assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/ensureDependencies\(root\)/);assert.match(fs.readFileSync(path.join(ROOT,'tools/dependency-integrity.mjs'),'utf8'),/'ci','--no-audit','--no-fund','--include=dev'/);
 });

@@ -42,7 +42,7 @@ async function videoZip(video){
   console.log(`\n[ZIP VIDEO] ${video.title} (${video.id})`);
   return pack([{absolute:origin,name:video.slug}],out);
 }
-// Default export is an independent, empty engine suitable for sharing with ChatGPT.
+// Explicit legacy --studio export: independent, empty engine.
 // It never mutates the user's active Master or projects.
 async function engineOnlyZip(){
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-engine-export-'));
@@ -112,7 +112,7 @@ async function chatgptZip(scope=null){
  const pending=path.join(path.dirname(out),`.chatgpt-${randomUUID()}.zip`);
  try{
   let payload=entries;
-  if(scope!==null){const selected=selectContextEntries(entries,scope);const marker=path.join(contextTemp,'CHATGPT-CONTEXT.json');fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',scope,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:'All shared assets and selected project originals retained losslessly. No files removed from local Master.',usage:'Read CHATGPT-READ-FIRST.md. Create FILE CHANGE ONLY against actual source; do not replace Master with this context. Request full backup for cross-project or Master-wide audit if needed.'},null,2));payload=[...selected.entries,...await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/CHATGPT-CONTEXT.json'}])];}
+  if(scope!==null){const selected=selectContextEntries(entries,scope);const marker=path.join(contextTemp,'CHATGPT-CONTEXT.json');fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',scope,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:'All active shared audition WAVs, catalogs, fonts and selected project bytes retained losslessly. Shared SFX archival originals omitted; their paths/hashes are not evidence of local availability. Full backup retains originals. No local files removed.',omittedAssets:selected.omittedAssets,omittedAssetBytes:selected.omittedAssetBytes,usage:'Read CHATGPT-READ-FIRST.md. Create FILE CHANGE ONLY against actual source; do not replace Master with this context. Request full backup for cross-project or Master-wide audit if needed.'},null,2));payload=[...selected.entries,...await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/CHATGPT-CONTEXT.json'}])];}
   await createZip(payload,pending,{signal:controller.signal,onProgress:report});
   inspectZip(pending);
   validateHandoffAsr(ROOT);
