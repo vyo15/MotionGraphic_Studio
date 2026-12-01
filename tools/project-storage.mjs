@@ -69,7 +69,8 @@ function storeCore(root, store) { const proof = coreProof(root), id = digest(pro
 finally {
     fs.rmSync(stage, { recursive: true, force: true });
 } }
-export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.lstatSync(f).isDirectory() && !fs.lstatSync(f).isSymbolicLink(), 'Unsafe archive'); const m = read(path.join(f, 'archive-manifest.json')); need(m.schemaVersion === 1 && m.generator === 'project-storage-v1' && /^[a-f0-9]{64}$/.test(m.engineId), 'Invalid archive manifest'); const project = path.join(f, 'project'), actual = manifest(project); need(actual.id === m.id && actual.slug === m.slug && same(regularTree(project), m.projectProof), 'Archive project bytes/identity mismatch'); const core = path.join(path.dirname(path.dirname(f)), 'EngineSnapshots', m.engineId); need(fs.existsSync(core) && digest(coreProof(core)) === m.engineId, 'Required engine snapshot missing/corrupt'); return m; }
+export function verifyEngineSnapshot(folder, engineId) { need(/^[a-f0-9]{64}$/.test(engineId) && fs.existsSync(folder) && fs.lstatSync(folder).isDirectory() && !fs.lstatSync(folder).isSymbolicLink() && digest(coreProof(folder)) === engineId, 'Required engine snapshot missing/corrupt'); return engineId; }
+export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.lstatSync(f).isDirectory() && !fs.lstatSync(f).isSymbolicLink(), 'Unsafe archive'); const m = read(path.join(f, 'archive-manifest.json')); need(m.schemaVersion === 1 && m.generator === 'project-storage-v1' && /^[a-f0-9]{64}$/.test(m.engineId), 'Invalid archive manifest'); const project = path.join(f, 'project'), actual = manifest(project); need(actual.id === m.id && actual.slug === m.slug && same(regularTree(project), m.projectProof), 'Archive project bytes/identity mismatch'); const core = path.join(path.dirname(path.dirname(f)), 'EngineSnapshots', m.engineId); verifyEngineSnapshot(core, m.engineId); return m; }
 function sync(root) { const r = spawnSync(process.execPath, [path.join(root, 'tools/sync-projects.mjs')], { cwd: root, stdio: 'inherit', timeout: 120000, windowsHide: true }); if (r.status !== 0)
     throw Error('Sync failed: ' + (r.error?.message ?? r.status)); }
 function checkRegistered(root, slug, id, present) { const v = read(path.join(root, 'library/catalog.json')).videos; need(v.some(x => x.slug === slug && x.id === id) === present, 'Catalog not updated'); }
@@ -84,7 +85,7 @@ finally {
     audio?.();
     unlock();
 } }
-export function archiveProject({ root, store, slug, confirmed = false, disposition = "final-acc", syncFn = sync }) {
+export function archiveProject({ root, store, slug, confirmed = false, disposition = "final-acc", syncFn = sync, beforeRemove = null }) {
     need(confirmed, 'Explicit archive confirmation required');
     need(['final-acc','operator-finished','operator-published'].includes(disposition), 'Invalid archive disposition');
     const manual = disposition !== 'final-acc';
@@ -110,16 +111,32 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
 
         const proof = regularTree(source), engineId = storeCore(root, store), base = path.join(store, 'ArchivedProjects');
         fs.mkdirSync(base, { recursive: true });
-        const name = slug + '-' + timestamp() + '-' + randomUUID().slice(0, 8), target = path.join(base, name), stage = fs.mkdtempSync(path.join(base, '.stage-'));
-        try {
-            copyTree(source, path.join(stage, 'project'), proof);
-            json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof, storageDecision });
-            fs.renameSync(stage, target);
-            verifyArchive(target);
+        // A cloud retry may reuse an identical verified local archive. No old backup is overwritten.
+        let target;
+        if (beforeRemove) {
+            for (const e of fs.readdirSync(base, {withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
+                if (!e.isDirectory() || !e.name.startsWith(slug + '-')) continue;
+                const f = path.join(base,e.name); let prior;
+                try { prior = read(path.join(f,'archive-manifest.json')); } catch { continue; }
+                if (prior.id === m.id && prior.engineId === engineId && prior.storageDecision?.disposition === disposition && same(prior.projectProof,proof)) {
+                    verifyArchive(f); target = f; break;
+                }
+            }
         }
-        finally {
-            fs.rmSync(stage, { recursive: true, force: true });
+        if (!target) {
+            const name = slug + '-' + timestamp() + '-' + randomUUID().slice(0, 8), stage = fs.mkdtempSync(path.join(base, '.stage-'));
+            target = path.join(base, name);
+            try {
+                copyTree(source, path.join(stage, 'project'), proof);
+                json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof, storageDecision });
+                fs.renameSync(stage, target);
+                verifyArchive(target);
+            }
+            finally {
+                fs.rmSync(stage, { recursive: true, force: true });
+            }
         }
+        if (beforeRemove) { const result = beforeRemove(target); need(!result?.then, 'Cloud guard must complete synchronously'); verifyArchive(target); }
         // Existing sync missing-project guard recognizes a verified temporary soft-delete. Original
         // bytes stay in local staging until registry succeeds; external copy is never overwritten.
         const trash = path.join(root, 'library/sampah');
@@ -267,7 +284,7 @@ export function archiveAudioCandidates({ root, store, slug, confirmed = false })
     need(cleanupPlan(dir).some(x => x.relative === c.relative && same(x.proof, c.proof)), 'Candidate no longer eligible');
     fs.rmSync(source, { recursive: true, force: true });
 } return plan; }); }
-function main() { const [cmd, value, flag, disposition, ...extra] = process.argv.slice(2); need(!extra.length && (disposition === undefined || cmd === 'archive'), 'Unexpected storage arguments'); const store = ensureExportDirs().root; if (cmd === 'overview')
+async function main() { const [cmd, value, flag, disposition, ...extra] = process.argv.slice(2); need(!extra.length && (disposition === undefined || cmd === 'archive'), 'Unexpected storage arguments'); const store = ensureExportDirs().root; if (cmd === 'overview')
     console.log(JSON.stringify(storageOverview(ROOT), null, 2));
 else if (cmd === 'duplicates') console.log(JSON.stringify(duplicateAssetOverview(ROOT), null, 2));
 else if (cmd === 'inventory') {
@@ -278,8 +295,14 @@ else if (cmd === 'cleanup') {
     need(/^[a-z][a-z0-9-]{1,48}$/.test(value), 'Invalid slug');
     console.log(JSON.stringify(flag === '--confirmed' ? archiveAudioCandidates({ root: ROOT, store, slug: value, confirmed: true }) : cleanupPlan(path.join(ROOT, 'projects', value)), null, 2));
 }
-else if (cmd === 'archive')
-    console.log('[ARCHIVE]', archiveProject({ root: ROOT, store, slug: value, confirmed: flag === '--confirmed', disposition }));
+else if (cmd === 'archive') {
+    const {driveMode} = await import('./drive-archive.mjs');
+    const beforeRemove = driveMode() ? target => {
+        const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/drive-archive.mjs'), 'upload', target], {cwd: ROOT, stdio: ['ignore','inherit','inherit'], timeout: 30*60*1000, windowsHide: true});
+        need(r.status === 0 && !r.error, 'Cloud verification failed; project remains active and local archive retained');
+    } : null;
+    console.log('[ARCHIVE]', archiveProject({ root: ROOT, store, slug: value, confirmed: flag === '--confirmed', disposition, beforeRemove }));
+}
 else if (cmd === 'verify')
     console.log(JSON.stringify(verifyArchive(value), null, 2));
 else if (cmd === 'restore')
@@ -287,10 +310,7 @@ else if (cmd === 'restore')
 else
     throw Error('Unknown project-storage command'); }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
-    try {
-        main();
-    }
-    catch (e) {
+    main().catch(e => {
         console.error('[STORAGE]', e.message);
         process.exitCode = 1;
-    }
+    });

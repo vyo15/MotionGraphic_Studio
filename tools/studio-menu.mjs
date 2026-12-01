@@ -9,6 +9,7 @@ import {enterWorkspace,workspaceStatus} from './production-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
+import {Writable} from 'node:stream';
 import {spawnSync} from 'node:child_process';
 import {ROOT,readCatalog} from './menu-helper.mjs';
 import {chooseInteractiveRenderScope,printSceneList,makeRenderPlan} from './render-plan.mjs';
@@ -18,6 +19,8 @@ import {completionStatus,approveCompletion} from './project-completion.mjs';
 import {exportPaths} from './export-paths.mjs';
 import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview} from './project-storage.mjs';
 import {printVideoList,completionNextAction} from './list-videos.mjs';
+import {driveMode,authorizeDesktopClient} from './drive-archive.mjs';
+import {createPortable,openPortable,PORTABLE_NAME} from './drive-portable-credential.mjs';
 
 if(!process.stdin.isTTY){
   console.error('[MENU] Gunakan terminal interaktif untuk npm run menu. Untuk otomatisasi gunakan npm run zip atau npm run zip -- IDVideo.');
@@ -27,7 +30,16 @@ if(!process.stdin.isTTY){
 const mainItems=['Buka Remotion Studio','Render & Review Video','Export & Backup','Kelola Project','Smart Maintenance'];
 const showMenu=items=>items.forEach((label,i)=>console.log(` ${String(i+1).padStart(2)}. ${label}`));
 // Satu sesi input untuk semua menu: tidak berganti readline antar proses.
-const rl=createInterface({input:process.stdin,output:process.stdout});
+let hideInput=false;
+const menuOutput=new Writable({write(chunk,encoding,done){if(!hideInput)process.stdout.write(chunk,encoding);done();}});
+Object.defineProperty(menuOutput,'columns',{get:()=>process.stdout.columns??80});
+menuOutput.isTTY=process.stdout.isTTY;
+const rl=createInterface({input:process.stdin,output:menuOutput,terminal:!!process.stdout.isTTY,historySize:0});
+async function askSecret(prompt){
+  if(!process.stdout.isTTY)throw Error('Gunakan terminal interaktif untuk passphrase tersembunyi');
+  process.stdout.write(prompt);hideInput=true;
+  try{return await rl.question('');}finally{hideInput=false;process.stdout.write('\n');}
+}
 const ask=async q=>(await rl.question(q)).trim();
 const tool=f=>path.join(ROOT,'tools',f);
 
@@ -135,6 +147,7 @@ async function doRename(){
   runScript('rename-video.mjs',[...args,'--yes']);
 }
 function archiveConfirmed(video,disposition="final-acc"){
+  console.log(driveMode()?'[ARSIP] Google Drive wajib terverifikasi sebelum source dikeluarkan.':'[ARSIP] Mode lokal eksternal.');
   const ok=runScript('project-storage.mjs',['archive',video.slug,'--confirmed',disposition]);
   if(ok)console.log('[ARCHIVED] Mentahan terverifikasi di '+path.join(exportPaths().root,'ArchivedProjects')+' dan dikeluarkan dari daftar aktif. Pulihkan melalui Kelola Project > Pulihkan Project.');
   else console.log('[ARSIP BELUM SELESAI] Periksa error di atas; jangan hapus source manual. Tidak ada persetujuan produksi baru dari proses penyimpanan.');
@@ -195,7 +208,9 @@ async function doProjectStatus(){
   await doRender(video,true);
 }
 async function doRestore(){
-  const mode=await ask('1. Archive eksternal (default) / 2. Sampah lama (Enter = 1, 0 = kembali): ');if(mode==='0')return;
+  const mode=await ask('1. Archive eksternal (default) / 2. Sampah lama / 3. Google Drive (Enter = 1, 0 = kembali): ');if(mode==='0')return;
+  if(mode==='3'){if(!runScript('drive-archive.mjs',['list']))return;const key=await ask('Nama arsip Google Drive persis (Enter = kembali): ');if(key)runScript('drive-archive.mjs',['restore',key]);return;}
+  if(!['','1','2'].includes(mode))return;
   if(mode!=='2'){
     const {ensureExportDirs}=await import('./export-paths.mjs');const base=path.join(ensureExportDirs().root,'ArchivedProjects');
     const entries=fs.existsSync(base)?fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')&&fs.existsSync(path.join(base,e.name,'archive-manifest.json'))):[];
@@ -241,14 +256,39 @@ function listArchives(){
   if(!fs.existsSync(base))return [];
   return fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')&&fs.existsSync(path.join(base,e.name,'archive-manifest.json'))).map(e=>path.join(base,e.name));
 }
+async function doDrive(){
+  console.log('\n=== GOOGLE DRIVE ARCHIVE ===');
+  console.log('Mode: '+(driveMode()?'CLOUD REQUIRED':'LOCAL ONLY'));
+  showMenu(['Hubungkan / hubungkan ulang (OAuth Desktop JSON)','Aktifkan cloud wajib sebelum arsip','Mode lokal saja (offline)','Status koneksi & folder','Upload arsip lokal yang sudah ada','Daftar arsip cloud','Download arsip cloud (tanpa restore)','Buat credential portable terenkripsi','Hubungkan dari credential portable']);
+  const a=await ask('Pilih (Enter = kembali): ');
+  if(a==='1'){const f=await ask('Path OAuth Desktop client JSON di luar Master (Enter = kembali): ');if(f)runScript('drive-archive.mjs',['reconnect',f.replace(/^["']|["']$/g,'')]);}
+  else if(a==='2'){if(await ask('Ketik CLOUD untuk mewajibkan upload sebelum arsip: ')==='CLOUD')runScript('drive-archive.mjs',['enable']);}
+  else if(a==='3'){if(await ask('Ketik LOKAL untuk arsip tanpa Google Drive: ')==='LOKAL')runScript('drive-archive.mjs',['disable']);}
+  else if(a==='4')runScript('drive-archive.mjs',['status']);
+  else if(a==='5'){const archive=await choose(listArchives(),'ARSIP LOKAL:',f=>path.basename(f),f=>[path.basename(f)]);if(archive&&await ask('Ketik UPLOAD untuk mengirim arsip ke Google Drive: ')==='UPLOAD')runScript('drive-archive.mjs',['upload',archive]);}
+  else if(a==='6')runScript('drive-archive.mjs',['list']);
+  else if(a==='7'){if(!runScript('drive-archive.mjs',['list']))return;const key=await ask('Nama arsip persis (Enter = kembali): ');if(key)runScript('drive-archive.mjs',['download',key]);}
+  else if(a==='8'){
+    const f=await ask('Path OAuth Desktop JSON di luar Master (Enter = kembali): ');if(!f)return;
+    const password=await askSecret('Passphrase (minimal 16 karakter, tidak ditampilkan): ');if(!password)return;
+    if(password!==await askSecret('Ulangi passphrase: '))throw Error('Passphrase tidak sama');
+    createPortable(ROOT,f.replace(/^["']|["']$/g,''),password);console.log('[DRIVE] '+PORTABLE_NAME+' dibuat. Hanya file terenkripsi yang boleh masuk Git.');
+  }
+  else if(a==='9'){
+    if(!fs.existsSync(path.join(ROOT,PORTABLE_NAME)))throw Error('Credential portable belum ada; gunakan menu 8 atau git pull');
+    const password=await askSecret('Passphrase credential portable (tidak ditampilkan): ');if(!password)return;
+    const client=openPortable(ROOT,password);await authorizeDesktopClient(client);
+  }
+}
 async function doManage(){
   console.log('\n=== KELOLA PROJECT ===');
-  showMenu(['Daftar Project & Status','Rename Project','Selesaikan & Arsipkan Project','Pulihkan Project']);
+  showMenu(['Daftar Project & Status','Rename Project','Selesaikan & Arsipkan Project','Pulihkan Project','Google Drive Archive']);
   const a=await ask('Pilih (Enter = kembali): ');
   if(a==='1')printVideoList(catalogVideos(),exportPaths().root);
   else if(a==='2')await doRename();
   else if(a==='3')await doProjectStatus();
   else if(a==='4')await doRestore();
+  else if(a==='5')await doDrive();
 }
 async function smartMaintenance(){
   console.log('\n=== SMART MAINTENANCE ===');
@@ -258,6 +298,7 @@ async function smartMaintenance(){
   const prepared=runScript('prepare-studio.mjs',['--maintenance','--skip-regression']);
   const tests=prepared&&runScript('run-regression.mjs');
   const cleanupOk=runScript('clean-master.mjs'); // dry-run only; no automatic removal of historical files
+  console.log('[STORAGE] Cloud mode: '+(driveMode()?'CLOUD REQUIRED':'LOCAL ONLY')+'; no automatic external backup deletion.');
   const {groups,projects}=storageOverview(ROOT);
   for(const g of groups)console.log(`[STORAGE] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);
   let errors=cleanupOk?0:1;const eligible=[];

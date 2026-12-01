@@ -50,3 +50,10 @@ exports/file-change-only/
 /tmp/
 .remotion/
 .motiongraphic-caption/
+
+# OAuth: only root google-drive.portable.enc may be tracked; raw client/token stay outside Master
+/credential/
+/credentials/
+client_secret_*.json
+credentials.json
+.motiongraphic-studio-drive/

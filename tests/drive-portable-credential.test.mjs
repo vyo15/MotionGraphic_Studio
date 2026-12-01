@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {encryptClient,decryptClient,createPortable,openPortable,PORTABLE_NAME} from '../tools/drive-portable-credential.mjs';
+import {masterSources,engineSourceNames} from '../tools/master-export-inputs.mjs';
+const doc={installed:{client_id:'fictional-test.apps.googleusercontent.com',client_secret:'fictional secret',refresh_token:'never export test token'}};
+const pw='fixture only alpha bravo delta echo foxtrot';
+test('portable AES round trip, random salt/nonce, no plaintext or token',()=>{const a=encryptClient(doc,pw),b=encryptClient(doc,pw);assert.notEqual(a.salt,b.salt);assert.notEqual(a.iv,b.iv);assert.notEqual(a.ciphertext,b.ciphertext);assert.ok(!JSON.stringify(a).includes('fictional'));assert.deepEqual(decryptClient(a,pw),{client_id:doc.installed.client_id,client_secret:doc.installed.client_secret});});
+test('wrong password, corrupted tag/ciphertext, malformed version and short password rejected',()=>{const a=encryptClient(doc,pw);assert.throws(()=>decryptClient(a,pw+'x'),/salah atau/);assert.throws(()=>decryptClient({...a,tag:(a.tag[0]==='0'?'1':'0')+a.tag.slice(1)},pw),/salah atau/);assert.throws(()=>decryptClient({...a,ciphertext:(a.ciphertext[0]==='0'?'1':'0')+a.ciphertext.slice(1)},pw),/salah atau/);assert.throws(()=>decryptClient({...a,version:2},pw),/tidak valid/);assert.throws(()=>encryptClient(doc,'weak'),/minimal/);assert.throws(()=>encryptClient({web:doc.installed},pw),/Desktop/);});
+test('portable file is exclusive, requires external JSON and is excluded from Master ZIP and engine',t=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-portable-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const root=path.join(dir,'master');fs.mkdirSync(root);const source=path.join(dir,'client_secret_test.json'),inside=path.join(root,'credentials.json');fs.writeFileSync(source,JSON.stringify(doc));fs.copyFileSync(source,inside);assert.throws(()=>createPortable(root,inside,pw),/luar Master/);const f=createPortable(root,source,pw);assert.equal(path.basename(f),PORTABLE_NAME);assert.deepEqual(openPortable(root,pw),{client_id:doc.installed.client_id,client_secret:doc.installed.client_secret});assert.throws(()=>createPortable(root,source,pw),/sudah ada/);assert.ok(fs.existsSync(source));assert.ok(!masterSources(root).some(x=>x.name.includes(PORTABLE_NAME)||x.name.includes('credentials.json')));assert.ok(!engineSourceNames.includes(PORTABLE_NAME));});
