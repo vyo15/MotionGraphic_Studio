@@ -13,6 +13,6 @@ for(const p of readCatalog().videos){const dir=path.join(ROOT,p.projectDir);if(!
 }
 const tsc=path.join(ROOT,'node_modules','typescript','bin','tsc');
 if(!fs.existsSync(tsc)){console.error('[CHECK] TypeScript belum terpasang; jalankan npm run dev untuk instalasi terlebih dahulu.');failures++;}
-else{const t=spawnSync(process.execPath,[tsc,'--noEmit'],{cwd:ROOT,encoding:'utf8',timeout:120000});if(t.stdout)process.stdout.write(t.stdout);if(t.stderr)process.stderr.write(t.stderr);if(t.status!==0){failures++;console.error('[CHECK ERROR] TypeScript gagal');}}
+else{const t=spawnSync(process.execPath,[tsc,'--noEmit','--pretty','false'],{cwd:ROOT,encoding:'utf8',timeout:120000});if(t.stdout)process.stdout.write(t.stdout);if(t.stderr)process.stderr.write(t.stderr);if(t.status!==0){failures++;console.error('[CHECK ERROR] TypeScript gagal: '+(t.error?.code??t.signal??'exit '+t.status));}}
 if(failures){console.error('[CHECK] '+failures+' error kritis');process.exitCode=1;}
 else console.log('[CHECK] Semua gate statis lolos. QA visual bergerak, ketepatan klik dan render MP4 memerlukan pemeriksaan tambahan.');

@@ -3,12 +3,19 @@ import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame,Img,staticFi
 import {VideoProps} from '../config/props';
 import {FocusCamera} from '../components/FocusCamera';
 import {Avatar} from '../components/Artwork';
+import soundCues from '../../production/sound-cues.json';
+
+// Scene-local legacy playback; cue JSON is the schedule and gain authority.
+const restartAssets:Record<string,string>={
+  'audio/sfx/mouse-click-02.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav'),
+  'audio/sfx/dustyroom-cgs-19.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-19.wav'),
+};
 
 // Static illustrative UI; fictional sample accounts, no functioning controls.
 export const Scene09:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgroundImage:'radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 70%)',fontFamily:'Arial, Helvetica, sans-serif'}}>
 
-<Interactive.Div name="S09 — Label simulasi" style={{position:'absolute',left:60,top:interpolate(frame,[58,80],[350,525],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)}),width:940,height:35,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:24,fontWeight:400,color:'#777777',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'flex-start',whiteSpace:'nowrap'}}>Simulasi antarmuka</Interactive.Div>
-<FocusCamera frame={frame+510}>
+<Interactive.Div name="S09 — Label simulasi" style={{position:'absolute',left:60,top:frame<138?350:525,width:940,height:35,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:24,fontWeight:400,color:'#777777',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'flex-start',whiteSpace:'nowrap'}}>Simulasi antarmuka</Interactive.Div>
+<FocusCamera frame={510}>
 <div style={{position:"absolute",inset:0,display:frame>=58?"none":"block"}}>
 <Interactive.Div name="S09 — Window shadow" style={{opacity:1,position:'absolute',left:65.74,top:536.74,width:960.0,height:615.78,boxSizing:'border-box',backgroundColor:'#14394f'}}></Interactive.Div>
 <Interactive.Div name="S09 — Window panel" style={{opacity:1,position:'absolute',left:60.0,top:531.0,width:960.0,height:615.78,boxSizing:'border-box',backgroundColor:'#FFFFFF',border:'2px solid #123b78'}}></Interactive.Div>
@@ -76,13 +83,13 @@ export const Scene09:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();re
 <Interactive.Div name="S09 — Button Restart" style={{opacity:1,position:'absolute',left:792.43,top:1097.06,width:181.67,height:38.25,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:19.12,fontWeight:400,color:'#202020',lineHeight:1.12,whiteSpace:'nowrap',display:'flex',alignItems:'center',justifyContent:'center',backgroundImage:'linear-gradient(#fcfcf9,#d6d6cf)',border:'1px solid #949694'}}>Restart</Interactive.Div>
 <Interactive.Div name="S09 — Kursor Windows" style={{position:'absolute',left:527,top:960,width:30,height:42,opacity:(frame<58)?1:0,translate:interpolate(frame,[0, 14, 51, 58],["0px 0px", "0px 0px", "359px 157px", "359px 157px"],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)})}}><svg viewBox="0 0 30 42" width="100%" height="100%" style={{display:"block",overflow:"visible"}}><path d="M2 1 L2 32 L10 24 L16 38 L22 35 L16 22 L27 22 Z" fill="#FFFFFF" stroke="#202020" strokeWidth="2" strokeLinejoin="round"/></svg></Interactive.Div>
 </div>
-<div style={{position:"absolute",inset:0,display:frame<58?"none":"block"}}>
-<Interactive.Div name="S09 — Layar restart" style={{position:'absolute',left:60,top:interpolate(frame,[58,80],[531,576],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)}),width:960,height:interpolate(frame,[58,80],[615.78,548],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)}),boxSizing:'border-box',backgroundColor:'#141F29',opacity:1}}></Interactive.Div>
+<div style={{position:"absolute",inset:0,display:frame<58||frame>=138?"none":"block"}}>
+<Interactive.Div name="S09 — Layar restart" style={{position:'absolute',left:60,top:531,width:960,height:615.78,boxSizing:'border-box',backgroundColor:'#141F29',opacity:1}}></Interactive.Div>
 <Interactive.Div name="S09 — Restarting" style={{position:'absolute',left:270,top:826,width:540,height:64,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:42,fontWeight:400,color:'#FFFFFF',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'center',whiteSpace:'nowrap',opacity:interpolate(frame,[76,90,112,124],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)})}}>Restarting</Interactive.Div>
 <Interactive.Div name="S09 — Spinner restart" style={{position:'absolute',left:496,top:731,width:88,height:88,boxSizing:'border-box',opacity:interpolate(frame,[76,90,112,124],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)}),rotate:interpolate(frame,[58,150],["0deg","1080deg"],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}><svg viewBox="0 0 88 88" width="100%" height="100%"><circle cx="44" cy="10" r="6" fill="white"/><circle cx="68" cy="20" r="6" fill="white" opacity=".75"/><circle cx="78" cy="44" r="6" fill="white" opacity=".5"/><circle cx="68" cy="68" r="6" fill="white" opacity=".35"/><circle cx="44" cy="78" r="6" fill="white" opacity=".2"/><circle cx="20" cy="68" r="6" fill="white" opacity=".3"/><circle cx="10" cy="44" r="6" fill="white" opacity=".45"/><circle cx="20" cy="20" r="6" fill="white" opacity=".65"/></svg></Interactive.Div>
 </div>
 </FocusCamera>
-<div style={{position:"absolute",inset:0,opacity:interpolate(frame,[124,138],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)})}}>
+<div style={{position:"absolute",inset:0,display:frame>=138?"block":"none"}}>
 <Interactive.Div name="S09 — Login wallpaper" style={{position:'absolute',left:60,top:576,width:960,height:548,backgroundColor:'#225D89',backgroundImage:'radial-gradient(ellipse at 50% 46%,#347BA9 0%,#225D89 48%,#163A56 100%)',borderRadius:5.53}}></Interactive.Div>
 <Interactive.Div name="S09 — Login avatar" style={{position:'absolute',left:486.05,top:657,width:107.9,height:107.9}}><Avatar/></Interactive.Div>
 <Interactive.Div name="S09 — Login akun" style={{position:'absolute',left:360.17,top:768,width:359.65,height:38,fontSize:30.43,color:'#FFFFFF',display:'flex',alignItems:'center',fontFamily:'Arial, Helvetica, sans-serif',lineHeight:1.15,justifyContent:'center'}}>Local User</Interactive.Div>
@@ -90,5 +97,5 @@ export const Scene09:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();re
 <Interactive.Div name="S09 — Login submit" style={{position:'absolute',left:665,top:833,width:60,height:60,fontSize:30,color:'#344D60',display:'flex',alignItems:'center',fontFamily:'Arial, Helvetica, sans-serif',lineHeight:1.15,justifyContent:'center',backgroundColor:'#E4E9ED',borderLeft:'1px solid #BAC6CE',boxSizing:'border-box'}}>→</Interactive.Div>
 </div>
 <Interactive.Div name="S09 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<150)?1:0,paddingTop:0}}>Kalau sudah berhasil,<br/>tinggal restart komputernya.</Interactive.Div>
-{p.showSfx!==false && <Sequence name="S09 SFX preview" from={0} durationInFrames={150} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/s09-preview.wav")} volume={p.sfxVolume??0.85}/></Sequence>}
+{p.showSfx!==false && soundCues.cues.filter(c=>c.scene==='S09'&&c.status==='ready'&&c.file&&restartAssets[c.file]).map(c=><Sequence key={c.id} name={c.id} from={c.startFrame-1350} durationInFrames={c.endFrame-c.startFrame+1} layout="none"><Audio src={restartAssets[c.file!]} volume={Math.min(1,Math.max(0,(p.sfxVolume??0.85)/0.85*Math.pow(10,(c.gainDb??0)/20)))}/></Sequence>)}
 </AbsoluteFill>};

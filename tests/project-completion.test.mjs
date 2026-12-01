@@ -6,6 +6,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {completionFingerprint,recordHqRender,completionStatus,approveCompletion} from '../tools/project-completion.mjs';
 import {archiveProject,restoreArchive,verifyArchive} from '../tools/project-storage.mjs';
+import {lifecycleSnapshot} from '../tools/list-videos.mjs';
 import {tryQaLease} from '../tools/spatial-queue.mjs';
 const put=(f,v)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,v);};
 const json=(f,v)=>put(f,JSON.stringify(v));
@@ -20,3 +21,26 @@ test('tampered or missing MP4 and stale mirror cannot create or reuse current re
 test('preview, scene, failed/warning QA, wrong dimensions and missing report never create a receipt',t=>{const f=fixture(t);for(const opts of [{profile:'preview'},{job:{...f.job,kind:'scene'}},{post:{...f.post,status:'FAIL'}},{post:{...f.post,status:'WARNING'}},{post:{...f.post,warningCount:1}}])assert.equal(recordHqRender({...f,...opts}),null);json(path.join(f.out,'report.json'),{...f.report,frames:31});assert.equal(recordHqRender(f),null);fs.unlinkSync(path.join(f.out,'report.json'));assert.equal(recordHqRender(f),null);assert.equal(status(f).status,'IN PROGRESS');});
 test('caption opt-in cannot use high diagnostic bypass; only valid Social gate qualifies',t=>{const f=fixture(t,{social:true});assert.equal(recordHqRender({...f,profile:'high',post:{...f.post,profile:'high'}}),null);assert.equal(recordHqRender({...f,post:{...f.post,publicationEligible:false}}),null);assert.equal(recordHqRender({...f,post:{...f.post,preSpatialStatus:'WARNING'}}),null);assert.ok(recordHqRender(f));assert.equal(status(f).status,'HQ REVIEW');});
 test('shared source change invalidates; unrelated generated Root change does not; active render blocks approval/storage',t=>{const f=fixture(t),r=recordHqRender(f);put(path.join(f.root,'src/Root.tsx'),'different registry');assert.equal(status(f).status,'HQ REVIEW');const lease=tryQaLease(f.root,'render');try{assert.throws(()=>approveCompletion({...f,receiptId:r.id,confirmed:true}),/QA\/render busy/);assert.throws(()=>archiveProject({...f,confirmed:true}),/QA\/render busy/);}finally{lease.release();}put(path.join(f.root,'src/shared.ts'),'new shared');assert.equal(status(f).status,'RENDER OUTDATED');});
+
+test('lifecycle separates pending, completed, archive and restored historical copy without changing state',t=>{
+ const f=fixture(t),view=()=>lifecycleSnapshot(f.root,f.store);
+ assert.equal(view().counts.pending,1);assert.equal(view().archiveScan,'NOT_AVAILABLE');
+ const r=recordHqRender(f);assert.equal(view().counts.pending,1);
+ approveCompletion({...f,receiptId:r.id,confirmed:true});assert.equal(view().counts.completedInWorkspace,1);assert.equal(view().counts.pending,0);
+ const state=fs.readFileSync(f.state);const archive=archiveProject({...f,confirmed:true});
+ assert.equal(view().counts.archived,1);assert.equal(view().counts.pending,0);assert.equal(view().workspace.length,0);
+ const dupe=archive+'-copy';fs.cpSync(archive,dupe,{recursive:true});assert.equal(view().counts.archived,1);assert.equal(view().archives[0].copies,2);
+ restoreArchive({...f,folder:archive});assert.equal(view().counts.archived,0);assert.equal(view().counts.historicalCopies,1);assert.equal(view().counts.completedInWorkspace,1);assert.ok(fs.readFileSync(f.state).equals(state));
+ put(f.source,'changed');assert.equal(view().counts.pending,1);assert.equal(view().counts.completedInWorkspace,0);
+ put(path.join(archive,'project/src/Video.tsx'),'tamper');put(path.join(dupe,'project/src/Video.tsx'),'tamper');assert.equal(view().counts.unverified,2);assert.equal(view().counts.historicalCopies,0);
+});
+test('storage declaration closes without fabricating FINAL ACC and restore reopens unfinished source',t=>{
+ const f=fixture(t),view=()=>lifecycleSnapshot(f.root,f.store),state=fs.readFileSync(f.state);
+ const archive=archiveProject({...f,confirmed:true,disposition:'operator-published'});
+ assert.equal(view().counts.archived,1);assert.equal(view().archives[0].publication,'OPERATOR_DECLARED');assert.equal(view().archives[0].productionStatus,'IN PROGRESS');
+ restoreArchive({...f,folder:archive});assert.equal(view().counts.pending,1);assert.equal(view().counts.archived,0);assert.equal(view().counts.historicalCopies,1);assert.ok(fs.readFileSync(f.state).equals(state));
+});
+test('archive rollback copy does not hide unfinished workspace project',t=>{
+ const f=fixture(t);let count=0;assert.throws(()=>archiveProject({...f,confirmed:true,disposition:'operator-finished',syncFn:()=>{if(++count===2)throw Error('fixture rollback');f.syncFn();}}),/fixture rollback/);
+ const view=lifecycleSnapshot(f.root,f.store);assert.equal(view.counts.pending,1);assert.equal(view.counts.archived,0);assert.equal(view.counts.historicalCopies,1);
+});

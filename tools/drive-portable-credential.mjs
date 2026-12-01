@@ -33,3 +33,15 @@ export function createPortable(root,source,password){
  decryptClient(doc,password);fs.writeFileSync(dest,text,{flag:'wx',mode:0o600});return dest;
 }
 export function openPortable(root,password){return decryptClient(readSmall(path.join(root,PORTABLE_NAME)),password);}
+
+/** Explicit rotation. Old encrypted envelope backed up outside Master; never writes plaintext. */
+export function rotatePortable(root,source,password,backupRoot){
+ const realRoot=fs.realpathSync(root),f=fs.realpathSync(source),relative=p=>path.relative(realRoot,p),outside=p=>{const r=relative(p);return path.isAbsolute(r)||r==='..'||r.startsWith('..'+path.sep);};
+ need(outside(f),'Pindahkan JSON asli ke luar Master terlebih dahulu');
+ const dest=path.join(realRoot,PORTABLE_NAME);const prior=readSmall(dest);need(prior?.version===1&&typeof prior.ciphertext==='string','Existing portable envelope invalid; inspect manually');
+ fs.mkdirSync(backupRoot,{recursive:true});const realBackup=fs.realpathSync(backupRoot);need(outside(realBackup),'Backup harus di luar Master');
+ const doc=encryptClient(readSmall(f),password);decryptClient(doc,password);
+ const folder=path.join(realBackup,'CredentialHistory');fs.mkdirSync(folder,{recursive:true,mode:0o700});need(outside(fs.realpathSync(folder))&&!fs.lstatSync(folder).isSymbolicLink(),'Unsafe credential backup folder');
+ const backup=path.join(folder,Date.now()+'-'+randomBytes(8).toString('hex')+'.enc');fs.copyFileSync(dest,backup,fs.constants.COPYFILE_EXCL);fs.chmodSync(backup,0o600);
+ const tmp=dest+'.'+randomBytes(8).toString('hex')+'.tmp';try{fs.writeFileSync(tmp,JSON.stringify(doc,null,2)+'\n',{flag:'wx',mode:0o600});fs.renameSync(tmp,dest);}finally{fs.rmSync(tmp,{force:true});}return backup;
+}

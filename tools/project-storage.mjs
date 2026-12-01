@@ -10,6 +10,7 @@ import { ensureExportDirs, timestamp } from './export-paths.mjs';
 import { acquireProductionLock, enterWorkspace } from './production-lock.mjs';
 import { completionStatus } from './project-completion.mjs';
 import { tryQaLease } from './spatial-queue.mjs';
+import {assertSafeTree,assertSafeFile} from './credential-security.mjs';
 import { inspectAudio, hashAudio } from './audio-inventory.mjs';
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const digest = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
@@ -53,7 +54,7 @@ function coreProof(root) { const result = {}; for (const r of coreSources(root))
     else
         result[r] = { bytes: s.size, sha256: hashAudio(f) };
 } return result; }
-function storeCore(root, store) { const proof = coreProof(root), id = digest(proof), base = path.join(store, 'EngineSnapshots'), target = path.join(base, id); fs.mkdirSync(base, { recursive: true }); if (fs.existsSync(target)) {
+function storeCore(root, store) { for(const rel of coreSources(root)){const f=path.join(root,rel);if(fs.lstatSync(f).isDirectory())assertSafeTree(f);else assertSafeFile(f,rel);} const proof = coreProof(root), id = digest(proof), base = path.join(store, 'EngineSnapshots'), target = path.join(base, id); fs.mkdirSync(base, { recursive: true }); if (fs.existsSync(target)) {
     need(same(coreProof(target), proof), 'Engine snapshot corrupt');
     return id;
 } const stage = fs.mkdtempSync(path.join(base, '.stage-')); try {
@@ -109,6 +110,7 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
         // Storage-only confirmation never changes production state or claims QA/FINAL ACC.
         const storageDecision = { disposition, confirmedAt: new Date().toISOString(), productionStatus: completion.status, publication: disposition === 'operator-published' ? 'OPERATOR_DECLARED' : 'NOT_ASSERTED' };
 
+        assertSafeTree(source);
         const proof = regularTree(source), engineId = storeCore(root, store), base = path.join(store, 'ArchivedProjects');
         fs.mkdirSync(base, { recursive: true });
         // A cloud retry may reuse an identical verified local archive. No old backup is overwritten.
@@ -175,11 +177,26 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
         }
     });
 }
-export function restoreArchive({ root, folder, syncFn = sync }) {
+/** No automatic engine migration: docs/ignore changes alone may be accepted explicitly. */
+export function archiveCompatibility(root,folder){
+ const m=verifyArchive(folder),snapshot=path.join(path.dirname(path.dirname(path.resolve(folder))),'EngineSnapshots',m.engineId),current=coreProof(root),archived=coreProof(snapshot);
+ if(digest(current)===m.engineId)return {status:'EXACT',engineId:m.engineId,changed:[]};
+ const changed=[...new Set([...Object.keys(current),...Object.keys(archived)])].filter(k=>!same(current[k],archived[k]));
+ const changedFiles=[];for(const k of changed){const a=current[k],b=archived[k];if(a?.files||b?.files){for(const f of new Set([...Object.keys(a?.files??{}),...Object.keys(b?.files??{})]))if(!same(a?.files?.[f],b?.files?.[f]))changedFiles.push(k+'/'+f);if(!same(a?.dirs,b?.dirs))changedFiles.push(k+' [directories]');}else changedFiles.push(k);}
+ const metadata=new Set(['docs','README.md','AGENTS.md','PRODUCTION-RULES.md','CHATGPT-READ-FIRST.md','CHATGPT-HISTORY.md','.gitignore','.gitattributes']);
+ // Narrow operational allowlist: no production source, dependency, contracts, sync implementation or shared asset changes.
+ const operational=new Set(['tools/drive-archive.mjs','tools/drive-local-protection.mjs','tools/drive-portable-credential.mjs','tools/credential-security.mjs','tools/project-storage.mjs','tools/studio-menu.mjs','tools/studio-check.mjs','tools/studio-preflight.mjs','tools/studio-session-backup.mjs','tools/zip-core.mjs','tools/zip-preflight.mjs','tools/list-videos.mjs','tools/zip-video.mjs']);
+ const metadataOnly=changed.every(k=>metadata.has(k));const operationalOnly=changedFiles.length>0&&changedFiles.every(f=>metadata.has(f.split('/')[0])||operational.has(f));
+ return {status:metadataOnly?'METADATA_ONLY_CANDIDATE':operationalOnly?'OPERATIONAL_ONLY_CANDIDATE':'INCOMPATIBLE',engineId:m.engineId,changed,changedFiles,snapshot};
+}
+function validateRestoredWorkspace(root){const r=spawnSync(process.execPath,[path.join(root,'tools/studio-check.mjs')],{cwd:root,stdio:'inherit',timeout:300000,windowsHide:true});need(r.status===0&&!r.error,'Restored workspace static gate failed; archive retained');}
+export function restoreArchive({ root, folder, syncFn = sync, allowMetadataOnly = false, allowOperationalOnly = false, validateFn = validateRestoredWorkspace }) {
     return operation(root, () => {
         const m = verifyArchive(folder);
         need(!inside(root, path.resolve(folder)), 'Restore archive must be outside Master');
-        need(digest(coreProof(root)) === m.engineId, 'Engine snapshot differs; use compatible Master from EngineSnapshots, no implicit migration');
+        const compat=archiveCompatibility(root,folder);
+        need(compat.status==='EXACT'||allowMetadataOnly&&compat.status==='METADATA_ONLY_CANDIDATE'||allowOperationalOnly&&compat.status==='OPERATIONAL_ONLY_CANDIDATE','Engine snapshot differs ('+compat.status+': '+compat.changed.join(', ')+'); use compatible Master from EngineSnapshots; no implicit migration');
+        assertSafeTree(path.join(folder,'project'));
         const target = path.join(root, 'projects', m.slug);
         need(!fs.existsSync(target), 'Project slug already exists');
         const ids = read(path.join(root, 'library/catalog.json')).videos;
@@ -202,6 +219,7 @@ export function restoreArchive({ root, folder, syncFn = sync }) {
             installed = true;
             syncFn(root);
             checkRegistered(root, m.slug, m.id, true);
+            if(compat.status==='OPERATIONAL_ONLY_CANDIDATE')validateFn(root);
             need(same(regularTree(target), m.projectProof), 'Sync changed restored project; stop and preserve archive');
             return target;
         }
@@ -225,7 +243,7 @@ export function restoreArchive({ root, folder, syncFn = sync }) {
         }
     });
 }
-export function storageOverview(root) { const dirs = ['projects', 'library/sfx', 'library/fonts', 'library/backups', 'library/sampah', 'tmp']; const sum = d => { if (!fs.existsSync(d))
+export function storageOverview(root) { const dirs = ['projects', 'library/sfx', 'library/fonts', 'library/backups', 'library/sampah', 'tmp','node_modules','public/videos','qa-out']; const sum = d => { if (!fs.existsSync(d))
     return 0; const s = fs.lstatSync(d); if (s.isSymbolicLink())
     return 0; if (s.isFile())
     return s.size; if (!s.isDirectory())
@@ -244,6 +262,15 @@ export function duplicateAssetOverview(root) {
     }
     const duplicates = [...groups.values()].filter(g=>g.paths.length>1).map(g=>({...g,duplicateBytes:g.bytes*(g.paths.length-1)})).sort((a,b)=>b.duplicateBytes-a.duplicateBytes);
     return {groups:duplicates, potentialBytes:duplicates.reduce((n,g)=>n+g.duplicateBytes,0), policy:'READ_ONLY; dependency and ACC protection; no files removed'};
+}
+/** External storage report: read-only, no cloud or local deletion. */
+export function externalStorageOverview(store){
+ const groups=[],snapshots=new Map();
+ function bytes(f){const st=fs.lstatSync(f);if(st.isSymbolicLink())return 0;if(st.isFile())return st.size;if(!st.isDirectory())return 0;return fs.readdirSync(f).reduce((n,x)=>n+bytes(path.join(f,x)),0);}
+ for(const rel of ['Master','Video-Editable','ArchivedProjects','EngineSnapshots','MP4','Completion','AudioHistory','EditorSnapshots','Logs','CredentialHistory']){const p=path.join(store,rel);groups.push({file:rel,bytes:fs.existsSync(p)?bytes(p):0});}
+ const dir=path.join(store,'EngineSnapshots');let invalid=0;
+ if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(!e.isDirectory()||!/^\w{64}$/.test(e.name))continue;const p=path.join(dir,e.name);try{verifyEngineSnapshot(p,e.name);for(const rel of ['library/fonts','library/sfx']){const d=path.join(p,rel);if(!fs.existsSync(d))continue;for(const [file,v] of Object.entries(regularTree(d).files)){const item=snapshots.get(v.sha256)??{bytes:v.bytes,count:0};item.count++;snapshots.set(v.sha256,item);}}}catch{invalid++;}}
+ return {groups,duplicateSnapshotAssetBytes:[...snapshots.values()].reduce((n,v)=>n+v.bytes*(v.count-1),0),invalidSnapshots:invalid,policy:'READ_ONLY; verified snapshots only; no removal or repacking'};
 }
 /** Conservative inventory: no cleanup of originals, unknown files, playback, locks or existing project history. */
 export function cleanupPlan(dir) { const inventory = inspectAudio(dir), idxFile = path.join(dir, 'production/vo-asr/INDEX.json'); if (inventory.issues.length || !fs.existsSync(idxFile))
@@ -296,7 +323,8 @@ else if (cmd === 'cleanup') {
     console.log(JSON.stringify(flag === '--confirmed' ? archiveAudioCandidates({ root: ROOT, store, slug: value, confirmed: true }) : cleanupPlan(path.join(ROOT, 'projects', value)), null, 2));
 }
 else if (cmd === 'archive') {
-    const {driveMode} = await import('./drive-archive.mjs');
+    const {driveMode,migrateDrivePolicy} = await import('./drive-archive.mjs');
+    migrateDrivePolicy();
     const beforeRemove = driveMode() ? target => {
         const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/drive-archive.mjs'), 'upload', target], {cwd: ROOT, stdio: ['ignore','inherit','inherit'], timeout: 30*60*1000, windowsHide: true});
         need(r.status === 0 && !r.error, 'Cloud verification failed; project remains active and local archive retained');
@@ -305,8 +333,10 @@ else if (cmd === 'archive') {
 }
 else if (cmd === 'verify')
     console.log(JSON.stringify(verifyArchive(value), null, 2));
+else if (cmd === 'compatibility')
+    console.log(JSON.stringify(archiveCompatibility(ROOT,value),null,2));
 else if (cmd === 'restore')
-    console.log('[RESTORE]', restoreArchive({ root: ROOT, folder: value }));
+    console.log('[RESTORE]', restoreArchive({ root: ROOT, folder: value,allowMetadataOnly:flag==='--metadata-only-confirmed',allowOperationalOnly:flag==='--operational-only-confirmed' }));
 else
     throw Error('Unknown project-storage command'); }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)

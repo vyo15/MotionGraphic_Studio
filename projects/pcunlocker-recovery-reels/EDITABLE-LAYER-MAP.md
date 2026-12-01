@@ -6,12 +6,9 @@ Native source targets; GUI verification pending. Internal SVG path geometry sour
 |---|---|---|
 | S01 — Nama akun lokal | Text | `src/scenes/Scene01.tsx` |
 | S01 — Pesan gagal 1 | Text | `src/scenes/Scene01.tsx` |
-| S01 — Indikator gagal 1 | Text | `src/scenes/Scene01.tsx` |
 | S01 — Pesan gagal 2 | Text | `src/scenes/Scene01.tsx` |
-| S01 — Indikator gagal 2 | Text | `src/scenes/Scene01.tsx` |
 | S01 — Pesan account lockout | Text | `src/scenes/Scene01.tsx` |
 | S01 — OK lockout | Text | `src/scenes/Scene01.tsx` |
-| S01 — Indikator gagal 3 | Text | `src/scenes/Scene01.tsx` |
 | S01 — Subtitle 01 | Text | `src/scenes/Scene01.tsx` |
 | S01 — Subtitle 02 | Text | `src/scenes/Scene01.tsx` |
 | S02 — Foto 1 — label | Text | `src/scenes/Scene02.tsx` |
@@ -268,7 +265,6 @@ Native source targets; GUI verification pending. Internal SVG path geometry sour
 | S12 — Cover judul | Text | `src/scenes/Scene12.tsx` |
 | S12 — Cover Windows | Text | `src/scenes/Scene12.tsx` |
 | S12 — Cover nama aplikasi | Text | `src/scenes/Scene12.tsx` |
-| S01 — Laptop — body | Visual | `src/scenes/Scene01.tsx` |
 | S01 — Layar Windows | Visual | `src/scenes/Scene01.tsx` |
 | S01 — Avatar pengguna | Visual | `src/scenes/Scene01.tsx` |
 | S01 — Password input percobaan 1 | Visual | `src/scenes/Scene01.tsx` |

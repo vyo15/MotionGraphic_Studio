@@ -12,7 +12,12 @@ test('five-menu routing keeps final approval exclusively in project completion',
  assert.match(s,/if\(fullHq\)await reviewCompletion/);
  assert.match(s,/else if\(a==='3'\)await doProjectStatus\(\)/);
  assert.match(s,/else if\(a==='4'\)await doRestore\(\)/);
- assert.match(s,/if\(choice!=='1'\)return false/);
+ assert.match(s,/else if\(a==='5'\)printVideoList\(catalogVideos\(\),exportPaths\(\).root,\{completedOnly:true\}\)/);
+ assert.match(s,/else if\(a==='6'\)await doDrive\(\)/);
+ assert.match(s,/if\(mode==='3'\).*chooseCloud\(\)/);
+ assert.match(s,/else if\(a==='12'\).*bind-profile/);
+ assert.match(s,/if\(!\['1','2'\]\.includes\(choice\)\)return false/);
+ assert.match(s,/return choice==='1'\?archiveConfirmed\(video\):true/);
  assert.doesNotMatch(s,/FINAL ACC saja|VO ASR \/ Caption Review|MASTER ENGINE ONLY/);
  assert.match(s,/\['cleanup',slug,'--confirmed'\]/);
 });

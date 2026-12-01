@@ -8,6 +8,7 @@ import path from 'node:path';
 import {promises as fsp} from 'node:fs';
 import {createDeflateRaw,createInflateRaw} from 'node:zlib';
 import {randomUUID,createHash} from 'node:crypto';
+import {assertSafeEntries} from './credential-security.mjs';
 
 const CRC_TABLE = Uint32Array.from({length:256},(_,i)=>{
   let c=i; for(let j=0;j<8;j++)c=(c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
@@ -54,6 +55,7 @@ export async function collectEntries(sources,{ignoreNames=new Set(),ignoreRelati
 export async function createZip(entries,out,{signal,onProgress=()=>{},level=9}={}){
   if(!Number.isInteger(level)||level<0||level>9)throw Error('Invalid ZIP compression level');
   if(!entries.length)throw Error('Tidak ada file untuk ZIP.');
+  assertSafeEntries(entries);
   await fsp.mkdir(path.dirname(out),{recursive:true});
   const partial=path.join(path.dirname(out),`.motiongraphic-${randomUUID()}.partial.zip`);
   const total=entries.filter(e=>!e.isDirectory).reduce((a,e)=>a+e.size,0);

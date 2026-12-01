@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "PCUnlockerRecoveryReels",
   "slug": "pcunlocker-recovery-reels",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-01",
   "workflow": "guided-approval-first-scene",
-  "phase": "s07-s08-continuous-camera-acc-pending-native-qa",
+  "phase": "s09-fixed-frame-restart-pending-native-qa",
   "voiceOverStatus": "not-recorded",
   "fullVideoApproval": "draft",
   "scenes": [
@@ -20,7 +20,7 @@
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending."
     },
     {
       "id": "S02",
@@ -34,7 +34,7 @@
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync."
+      "notes": "Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending."
     },
     {
       "id": "S03",
@@ -126,13 +126,13 @@
       "startFrame": 1350,
       "endFrameExclusive": 1500,
       "voText": "DRAFT",
-      "visual": "REVIEW",
+      "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
       "recordingSync": "NOT_RECORDED",
       "final": "NOT_FINAL",
-      "status": "in-review",
+      "status": "approved",
       "voTextApproval": "draft",
-      "visualApproval": "draft",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login."
+      "visualApproval": "locked",
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login. 2026-12-01: user approves Fixed Frame Restart preview and requests implementation. Camera fixed at fit (frame 510), app and restart panel share identical bounds, local f58 opaque state change; f138 direct cut to original login pose. Original named layers, pointer keyframes, VO text and duration retained. S09 audition mouse click and separate state accent implemented; final sound ACC/listening and native QA pending."
     },
     {
       "id": "S10",
@@ -229,6 +229,14 @@
     {
       "date": "2026-11-27",
       "decision": "User ACC Continuous Camera Flow S07–S08 and requests editable FILE CHANGE ONLY. Apply preview keyframes from retained preview generator: shared camera relative f276–326 single smooth reframe, S07 feedback f124–141 and dialog group reveal f154–166, S08 dialog close/dim f128–144. Preserve S06 Clean Match Cut, S09 pose, all original UI/cursor/VO/SFX, duration and other approvals. Visual ACC only; native render/GUI and audio sync pending."
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "User approves S01–S02 Blue Reveal D preview and selects SFX A (Realistic Minimal), requests FILE CHANGE ONLY. Scope S01–S02 only; eight cue selection approved as preview variant, native cue timing quantized and pending playback QA. No global SFX preferences, VO change or final ACC. S03–S12 unchanged."
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "User approves S09 Fixed Frame Restart preview and requests implementation. Visual reference ACC only. Apply S09 fixed camera and bounds, exclusive state transitions, matching S09 Realistic Foley V2 click/accent cues from approved preview; preserve all other scenes including S01–S02 opening A. S09 sound remains review, VO unchanged, final/native QA pending."
     }
   ]
 }

@@ -16,6 +16,7 @@ import {acquireProductionLock,enterWorkspace} from './production-lock.mjs';
 import {inspectZip} from './zip-preflight.mjs';
 import {verifyFontPack} from './font-library.mjs';
 import {loadLibrary} from './sfx-local.mjs';
+import {lifecycleSnapshot} from './list-videos.mjs';
 
 const IGNORE=exportIgnoreName;
 const controller=new AbortController();
@@ -111,12 +112,18 @@ async function chatgptZip(scope=null){
  assert(before===entrySignature(entries),'Source berubah selama validasi; ekspor ditunda.');
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  const out=availableFile(exportDirs().master,scope===null?`MotionGraphic-Studio-Backup-v${pkg.version}-${backupTimestamp()}`:`CHATGPT-CONTEXT-${scope}-${backupTimestamp()}`,'.zip');
- const contextTemp=scope===null?null:fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-'));
+ const contextTemp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-'));
  const pending=path.join(path.dirname(out),`.chatgpt-${randomUUID()}.zip`);
  try{
   let payload=entries;
   if(scope!==null){const selected=selectContextEntries(entries,scope);const marker=path.join(contextTemp,'CHATGPT-CONTEXT.json');fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',scope,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:'All active shared audition WAVs, catalogs, fonts and selected project bytes retained losslessly. Shared SFX archival originals omitted; their paths/hashes are not evidence of local availability. Full backup retains originals. No local files removed.',omittedAssets:selected.omittedAssets,omittedAssetBytes:selected.omittedAssetBytes,usage:'Read CHATGPT-READ-FIRST.md. Create FILE CHANGE ONLY against actual source; do not replace Master with this context. Request full backup for cross-project or Master-wide audit if needed.'},null,2));payload=[...selected.entries,...await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/CHATGPT-CONTEXT.json'}])];}
+  const store=exportDirs().root;
+  const lifecycle=lifecycleSnapshot(ROOT,store);
+  const lifecycleFile=path.join(contextTemp,'PROJECT-LIFECYCLE.json');
+  fs.writeFileSync(lifecycleFile,JSON.stringify({...lifecycle,exportedAt:new Date().toISOString()},null,2)+'\n');
+  payload=[...payload,...await collectEntries([{absolute:lifecycleFile,name:'MotionGraphic-Studio/PROJECT-LIFECYCLE.json'}])];
   await createZip(payload,pending,{signal:controller.signal,onProgress:report});
+  assert(JSON.stringify(lifecycle)===JSON.stringify(lifecycleSnapshot(ROOT,store)),'Project lifecycle changed during export; retry');
   inspectZip(pending);
   validateHandoffAsr(ROOT);
   assert(before===entrySignature(await masterEntries(ROOT)),'Source berubah saat ekspor; ZIP lama dipertahankan.');

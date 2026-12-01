@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {ROOT} from './menu-helper.mjs';
+import {assertSafeFile} from './credential-security.mjs';
 import {exportRoot} from './export-paths.mjs';
 
 const keep=3;
@@ -38,7 +39,7 @@ if(process.env.MOTION_STUDIO_AUTO_BACKUP==='0'){
 if(!paths.length){console.log('[EDIT BACKUP] Master tanpa project; tidak perlu snapshot.');process.exit(0)}
 paths.sort((a,b)=>a.rel.localeCompare(b.rel));
 const digest=createHash('sha256');
-for(const f of paths){digest.update(f.rel);digest.update(fs.readFileSync(f.absolute))}
+for(const f of paths){assertSafeFile(f.absolute,f.rel);digest.update(f.rel);digest.update(fs.readFileSync(f.absolute))}
 const fingerprint=digest.digest('hex');
 fs.mkdirSync(base,{recursive:true});
 const snapshots=fs.readdirSync(base,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('.')).map(x=>x.name).sort().reverse();

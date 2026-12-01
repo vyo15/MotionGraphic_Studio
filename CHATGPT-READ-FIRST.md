@@ -5,6 +5,8 @@ Jika `CHATGPT-CONTEXT.json` ada, paket hanya konteks terpilih, bukan backup/engi
 
 Baca `CHATGPT-HISTORY.md` sekali di awal pekerjaan untuk mengetahui pelajaran dan batas QA terakhir. Riwayat bukan sumber rule/ACC baru; keputusan aktual tetap ada pada source.
 
+Untuk daftar project/status, baca `PROJECT-LIFECYCLE.json` jika ada (snapshot saat export, bukan state produksi atau izin ACC). Kelompokkan PENDING, COMPLETED_IN_WORKSPACE dan ARCHIVED secara terpisah; HISTORICAL_COPY tidak dihitung sebagai arsip project aktif/selesai kedua. Project fisik saat ini mengalahkan salinan arsip; source/receipt yang berubah atau belum terverifikasi tetap perlu review. `archiveScan` selain SCANNED berarti arsip eksternal tidak dapat dipastikan. Jangan memasukkan project arsip ke backlog atau menganggap project yang tidak ada pasti selesai. Pada context parsial gunakan juga omittedProjects. Jangan edit snapshot generated; regenerate lewat `npm run zip`.
+
 ## Routing berdasarkan tugas
 1. Selalu baca `AGENTS.md` (scope, prioritas, perlindungan) dan `PRODUCTION-RULES.md` (flow). Untuk project existing, baca manifest, `PRODUCTION-STATE.json`, `src/config/narration.json`, board generated, lock, source dan AGENTS/PROJECT-SCOPE/SCRIPT/STORYBOARD terkait. Laporkan konflik, jangan menimpa keputusan ACC. Untuk audit/ide, tidak perlu menjalankan seluruh toolkit; audit read-only kecuali pengguna secara eksplisit meminta perbaikan/cleanup.
 2. Untuk konsep/build baru, tiga acuan kreatif: `docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md`, `docs/MOTION-DIRECTION-RULES.md`, `docs/QA-VISUAL-MOTION-CHECKLIST.md`. Inilah enam dokumen inti termasuk file ini, AGENTS dan Production Rules. `docs/STORYBOARD-TEMPLATE-UNIVERSAL.md` adalah format kerja, bukan flow kedua.

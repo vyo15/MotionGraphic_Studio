@@ -47,9 +47,16 @@ test('bridge beat is split for review without changing actual manifest duration'
  assert.equal(b.rows[1].id,'BRIDGE01TO02');assert.equal(b.rows[1].vo,'Next?');
  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'motiongraphic-video.json'))).segments.length,1);
 }));
-test('CLI rejects traversal-like slug and supports read-only rendering',()=>{
- const r=spawnSync(process.execPath,[path.join(ROOT,'tools/scene-approval-board.mjs'),'../escape'],{cwd:ROOT,encoding:'utf8'});
- assert.notEqual(r.status,0);assert.match(r.stderr,/Slug tidak aman/);
- const show=spawnSync(process.execPath,[path.join(ROOT,'tools/scene-approval-board.mjs'),'easy2boot-multiboot-reels','--check'],{cwd:ROOT,encoding:'utf8'});
- assert.equal(show.status,0,show.stderr||show.stdout);
-});
+test('CLI rejects traversal-like slug and checks board read-only even with no production projects',()=>fixture((dir,root)=>{
+ fs.cpSync(path.join(ROOT,'tools'),path.join(root,'tools'),{recursive:true});
+ fs.cpSync(path.join(ROOT,'contracts'),path.join(root,'contracts'),{recursive:true});
+ const cli=path.join(root,'tools/scene-approval-board.mjs');
+ const run=(...args)=>spawnSync(process.execPath,[cli,...args],{cwd:root,encoding:'utf8'});
+ const r=run('../escape');assert.notEqual(r.status,0);assert.match(r.stderr,/Slug tidak aman/);
+ const source=path.join(dir,'PRODUCTION-STATE.json'),narr=path.join(dir,'src/config/narration.json');
+ const before=[hash(source),hash(narr)];writeBoard(dir,markdown(analyze(dir)));
+ const board=path.join(dir,'production/SCENE-VO-ACC-BOARD.md'),boardHash=hash(board);
+ const show=run('test-board','--check');assert.equal(show.status,0,show.stderr||show.stdout);assert.match(show.stdout,/: OK/);
+ assert.deepEqual([hash(source),hash(narr),hash(board)],[...before,boardHash]);
+ fs.appendFileSync(board,'stale');const stale=hash(board);assert.notEqual(run('test-board','--check').status,0);assert.equal(hash(board),stale);
+}));

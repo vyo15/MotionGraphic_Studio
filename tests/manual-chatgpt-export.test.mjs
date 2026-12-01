@@ -89,6 +89,7 @@ test('real manual handoff creates dated backups, protects previous ZIP on invali
             const first = sha(latest);
             const paths = inspectZip(latest).paths;
             assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HISTORY.md'));
+            assert.ok(paths.includes('MotionGraphic-Studio/PROJECT-LIFECYCLE.json'));
             assert.ok(!paths.some(p => p.includes('/library/backups/')));
             const backup = path.join(out, 'Master', 'manual-backup.zip');
             fs.writeFileSync(backup, 'manual backup untouched');

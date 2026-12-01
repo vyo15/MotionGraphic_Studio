@@ -10,12 +10,12 @@
 | S06 — Demonstrasi | 28–34s | Setelah aplikasinya terbuka, kamu bakal melihat daftar akun lokal Windows yang terdeteksi. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
 | S07 — Pemulihan | 34–40s | Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password, lalu klik Reset Password. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
 | S08 — Konfirmasi | 40–45s | Setelah itu, kamu bisa masukin password baru, lalu klik OK. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S09 — Restart | 45–50s | Kalau sudah berhasil, tinggal restart komputernya. | DRAFT | REVIEW | Belum | Belum |
+| S09 — Restart | 45–50s | Kalau sudah berhasil, tinggal restart komputernya. | DRAFT | ACC (preview; native QA pending) | Belum | Belum |
 | S10 — Hasil | 50–60,1s | Nah, sekarang kamu bisa coba login lagi. Nggak perlu install ulang, kan? | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
 | S11 — CTA | 60,1–69,1s | Kalau kamu pernah lupa password Windows, waktu itu ngatasinnya gimana? Coba tulis di kolom komentar. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
 | S12 — Cover Reels | 69,1–73,1s | Tanpa VO | none | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
 
-Scene 01: POV login zoom 1→2; input dan reaksi gagal, pesan lockout mulai frame 117; subtitle screen-space. Scene 02: carry pose laptop, smooth pull-back dan fade frame 0–33, kartu foto/dokumen muncul dari area laptop, kemudian panel Windows Setup. Pose akhir S02 tetap match S03. Subtitle teks polos. Ilustrasi file penting, bukan jaminan pemulihan data.
+Scene 01: Immersive Blue Reveal D, login UI full portrait biru tanpa laptop, input dan reaksi gagal, lockout frame 117, subtitle putih screen-space. Scene 02: satu world login, geometric reveal frame 0–15 dan pull-back frame 0–18 memperlihatkan laptop; outgoing gallery fade lama setelah reveal dipertahankan, kartu foto/dokumen muncul, kemudian panel Windows Setup. Pose akhir S02 tetap match S03. Subtitle teks polos. Ilustrasi file penting, bukan jaminan pemulihan data.
 
 Scene 03: Panel Alert pilihan 05. Pose akhir Memory Gallery ditahan; frame lokal 51 outline dan badge silang muncul, tetot 51–62, hold sampai 119. Subtitle polos. Tidak ada laptop/3D/zoom.
 
@@ -25,7 +25,7 @@ Scene 05: Soft Connected. Pose S04 ditahan, judul mereda, satu logo bertransform
 
 S06–10: UI tanpa laptop, lebar 960 px. S07–08: ukuran tombol stabil, highlight dan pointer Windows independen. Simulasi dengan akun contoh. Render native belum diuji.
 
-**Unified Background (2026-11-25):** semua scene S01–S12 memakai dasar `#F7F7F5` dan radial putih 32% di 50% 42%, fade ke transparan pada 70%. Shadow objek dan warna UI tetap. S10: desktop → Explorer → Memory Gallery; S11: bubble komentar dan ajakan; S12: cover LUPA PASSWORD WINDOWS?, logo SVG tiga layer, hold stabil frame 60–119. VO/durasi tetap. Preview source dan GUI native masih perlu QA.
+**Unified Background (2026-11-25):** scene S02–S12 memakai dasar `#F7F7F5` dan radial putih 32% di 50% 42%, fade ke transparan pada 70%. S01 menjadi pengecualian full blue sesuai ACC preview D 2026-12-01. Shadow objek dan warna UI lain tetap. S10: desktop → Explorer → Memory Gallery; S11: bubble komentar dan ajakan; S12: cover LUPA PASSWORD WINDOWS?, logo SVG tiga layer, hold stabil frame 60–119. VO/durasi tetap. Preview source dan GUI native masih perlu QA.
 
 
 **Dynamic Focus — plan ACC 2026-11-26 (S06–S09):** Camera viewport x50 y390 w980 h900; subtitle dan label tidak ikut zoom. S06 establish lalu fokus daftar; S07 carry pose, pan ke aksi, dialog reframe; S08 dialog stabil, UI belakang redup, kembali ke konteks; S09 fokus aksi lalu kembali ke fit sebelum login. Kamera memakai frame bersama mulai S06; posisi dan timing klik/SFX asli dipertahankan. Source kamera editable di `src/components/FocusCamera.tsx`; outline dan dim merupakan layer Interactive terpisah. Tidak ada perubahan VO, frame scene atau aset. S09 masih REVIEW native; S06–S08 lock UI tetap.
@@ -42,3 +42,5 @@ S06–10: UI tanpa laptop, lebar 960 px. S07–08: ukuran tombol stabil, highlig
 **S05 → S06 — Style 01 Clean Match Cut ACC (2026-11-27; supersedes prior S06 screen-dive/opaque-screen handoff only).** S05 source/last pose unchanged. S06 local f0–3 carry exact S05 f239 (no outgoing subtitle or audio), f4 cut to opaque application, centered uniform scale 0.94→1 through f24 with ease-in-out, hold full window f24–75, original label reveal f34–46 and original Dynamic Focus f75 onward. No crossfade, blank state or dual UI. Existing S06 subtitle cue f0–75 / f75–180, original SFX omit, 180-frame duration and final camera pose unchanged. Camera group is a named Interactive target; child UI/text layers unchanged. Native Save/reload and render pending.
 
 **Continuous Camera Flow — S07–S08 ACC (2026-11-27; supersedes prior S07–S08 camera/dialog timings only).** Shared camera holds through f276 (local S07 f96), reframe f276–326 (local S07 f96–146) in 50 frames, then holds at zoom 1.27 until S08 closing phase. S07 feedback f124–129–136–141, dialog group reveal f154–166. S08 close/dim f128–144; next camera pose unchanged. Subtitle, original artwork/cursor, click timing, audio and 2193-frame timeline unchanged. Native and audio QA pending.
+
+**S09 Fixed Frame Restart — ACC preview 2026-12-01 (supersedes earlier S09 Dynamic Focus only):** local f0–57 fixed camera and app, f58–137 fixed identical panel with restarting spinner, f138–149 original login pose (direct cut); no zoom, no UI crossfade. S08/S10 and VO/duration unchanged. Native render/GUI pending.

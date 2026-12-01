@@ -57,3 +57,17 @@ exports/file-change-only/
 client_secret_*.json
 credentials.json
 .motiongraphic-studio-drive/
+
+# OAuth raw material at any depth (portable envelope at root only)
+credential/
+credentials/
+connection.json
+token.json
+tokens.json
+refresh_token.json
+service-account.json
+*.p12
+*.pfx
+**/google-drive.portable.enc
+!/google-drive.portable.enc
+/google-drive.portable.enc.*.tmp

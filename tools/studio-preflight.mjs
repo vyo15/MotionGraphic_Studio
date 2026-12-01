@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {redactSecrets} from './credential-security.mjs';
 import {ROOT} from './menu-helper.mjs';
 import {ensureExportDirs} from './export-paths.mjs';
 export const STATIC_GATES=[['Registrasi','check-sync-state.mjs'],['Source dan aset','validate-library.mjs'],['Sintaks','check-source-syntax.mjs'],['Teks dan style','check-direct-studio-text.mjs'],['Native editable','qa-native-editable.mjs'],['Layout','check-layout-flow.mjs']];
@@ -40,9 +41,9 @@ export function createPreflightLog(name='Studio-startup.log'){
  const run=(label,script,args=[])=>{
   console.log('[STUDIO] '+label+'...');
   const r=spawnSync(process.execPath,[path.join(ROOT,'tools',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,timeout:300000});
-  fs.appendFileSync(file,`\n=== ${label} ===\n${r.stdout??''}${r.stderr??''}${r.error?.message??''}\nexit=${r.status}\n`);
-  if(r.status!==0){console.error(`[GAGAL] ${label}\n${r.stderr||r.stdout||r.error?.message||'Proses berhenti'}\nLog: ${file}`);throw Error(`${label} gagal`)}
-  const warning=(r.stderr??'').trim();
+  fs.appendFileSync(file,`\n=== ${label} ===\n${redactSecrets([r.stdout,r.stderr,r.error?.message].filter(Boolean).join('\n'))}\nexit=${r.status}\n`);
+  if(r.status!==0){console.error(`[GAGAL] ${label}\n${redactSecrets([r.stdout,r.stderr,r.error?.message,r.signal].filter(Boolean).join('\n')||'Proses berhenti')}\nLog: ${file}`);throw Error(`${label} gagal`)}
+  const warning=redactSecrets(r.stderr).trim();
   if(warning)console.warn(`[PERHATIAN] ${label}:\n${warning}`);
   console.log('[STUDIO] '+label+' OK');
   return r;
