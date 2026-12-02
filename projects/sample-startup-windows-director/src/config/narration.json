@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "hook-cta-locked-scene01-reference-approved-erp",
-  "voiceRecorded": false,
+  "voiceRecorded": true,
   "beats": [
     {
       "scene": "S01",
@@ -35,14 +35,14 @@
     {
       "scene": "S02",
       "startFrame": 855,
-      "endFrame": 1060,
-      "text": "Pertama, siapkan shortcut aplikasi atau file yang mau dibuka otomatis."
+      "endFrame": 1040,
+      "text": "Kalau belum ada shortcut aplikasi atau file, cari di File Explorer, lalu klik kanan."
     },
     {
       "scene": "S02",
-      "startFrame": 1060,
+      "startFrame": 1040,
       "endFrame": 1335,
-      "text": "Kalau belum ada, cari aplikasi atau filenya di File Explorer, klik kanan, pilih Send to, lalu Desktop."
+      "text": "Pilih Show more options, lalu Send to, Desktop (create shortcut). Shortcut pun sudah siap."
     },
     {
       "scene": "S03",
@@ -60,7 +60,7 @@
       "scene": "S05",
       "startFrame": 1905,
       "endFrame": 2090,
-      "text": "Selesai! Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri."
+      "text": "Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri."
     },
     {
       "scene": "S05",

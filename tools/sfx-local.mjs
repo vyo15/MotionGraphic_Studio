@@ -109,24 +109,29 @@ export function prepare(manifest,requests,output,assets){
  assert(requests.schemaVersion===1&&Array.isArray(requests.cues)&&requests.cues.length>0,'Request cues kosong');
  const segments=manifest.segments?.length?manifest.segments:[{startFrame:0,durationInFrames:manifest.durationInFrames}];
  assert(segments.every(s=>Number.isInteger(s.startFrame)&&Number.isInteger(s.durationInFrames)&&s.startFrame>=0&&s.durationInFrames>0&&s.startFrame+s.durationInFrames<=manifest.durationInFrames),'Segment manifest salah');
- const used=new Map(),ids=new Set(),coverage=new Set(),log=[],sceneUsage=new Map();
- const cues=requests.cues.map(r=>{
+ const used=new Map(),ids=new Set(),coverage=new Set(),log=[],sceneUsage=new Map(),transitionUsage=new Map();
+ let lastTransitionId;
+ // Chronological selection for new motion transition plans; retain input order otherwise.
+ const ordered=requests.cues.some(r=>r.motionSound?.event==='transition'&&(manifest.designContract==='compact-balanced-v1'||r.policy===POLICY))?[...requests.cues].sort((a,b)=>a.impactFrame-b.impactFrame):requests.cues;
+ const cues=ordered.map(r=>{
   assert(safeId(r.id)&&!ids.has(r.id)&&text(r.action),'ID/action request salah');ids.add(r.id);
   assert(Number.isInteger(r.impactFrame),'impactFrame harus integer');const i=segments.findIndex(s=>r.impactFrame>=s.startFrame&&r.impactFrame<s.startFrame+s.durationInFrames),seg=segments[i];
   assert(seg&&r.scene==='S'+String(i+1).padStart(2,'0'),'Scene tidak sesuai impactFrame: '+r.id);coverage.add(i);
   if(r.motionSound!==undefined)assert(validMotionSound(r.motionSound),'motionSound invalid: '+r.id);
   const base={id:r.id,scene:r.scene,action:r.action,impactFrame:r.impactFrame,...(r.motionSound?{motionSound:r.motionSound}:{})};
-  const usage=sceneUsage.get(i)??new Map();sceneUsage.set(i,usage);
+  const localUsage=sceneUsage.get(i)??new Map();sceneUsage.set(i,localUsage);
+  // Transition variation across the complete request plan; other actions retain scene-local history.
+  const usage=r.motionSound?.event==='transition'?transitionUsage:localUsage;
   if(r.status==='omit'){assert(text(r.reason),'omit perlu alasan');assert(!r.motionSound?.required,'Required motion sound cannot be omitted: '+r.id);return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:r.reason,...(r.assetGap===true?{assetGap:true}:{}),...(r.auditionIntent?{auditionIntent:r.auditionIntent}:{})};}
   assert(r.status==='ready','Request hanya ready/omit');
   const fits=assets.filter(a=>fit(a,r.impactFrame,manifest.fps,seg));
   const modern=manifest.designContract==='compact-balanced-v1'||r.policy===POLICY;
-  const req=modern?{...r,policy:POLICY,fps:manifest.fps,tags:r.tags??functions[r.role],usage}:r;
+  const req=modern?{...r,policy:POLICY,fps:manifest.fps,tags:r.tags??functions[r.role],usage,lastTransitionId}:r;
   const intent=modern?{role:req.role,character:req.character,tags:req.tags,...(req.intensity?{intensity:req.intensity}:{}),...(req.maxDurationFrames?{maxDurationFrames:req.maxDurationFrames}:{}),...(req.targetDurationFrames?{targetDurationFrames:req.targetDurationFrames}:{})}:undefined;
   let a;try{a=selectAsset(fits,req);}catch(e){if(modern&&r.assetId===undefined&&e.code==='NO_AUDITION_MATCH'){if(r.motionSound?.required)throw Error('Required motion sound '+r.id+': '+e.message+'; cari CC0 atau review keputusan silence eksplisit');return {...base,startFrame:r.impactFrame,endFrame:r.impactFrame,status:'omit',reason:e.message,auditionIntent:intent,...(r.motionSound?{assetGap:true}:{})};}throw e;}
   const startFrame=r.impactFrame-Math.round(a.impactSample/a.sampleRate*manifest.fps),endFrame=startFrame+Math.max(1,Math.ceil(a.duration*manifest.fps))-1;
   assert(startFrame>=seg.startFrame&&endFrame<seg.startFrame+seg.durationInFrames&&startFrame<=r.impactFrame&&r.impactFrame<=endFrame,'Cue keluar segment: '+r.id+'; pilih aset pendek atau revisi timing tanpa memotong tail');
-  const gainDb=r.gainDb??(r.motionSound?suggestedMotionGain(a,r.motionSound,r.intensity):a.gainDb);usage.set(a.id,(usage.get(a.id)??0)+1);assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
+  const gainDb=r.gainDb??(r.motionSound?suggestedMotionGain(a,r.motionSound,r.intensity):a.gainDb);usage.set(a.id,(usage.get(a.id)??0)+1);if(modern&&r.motionSound?.event==='transition')lastTransitionId=a.id;assert(Number.isFinite(gainDb)&&gainDb>=-80&&gainDb<=0,'gainDb request salah');
   const file=`audio/sfx/${a.id}.wav`;used.set(file,a);log.push({cueId:r.id,assetId:a.id,character:a.character,sha256:a.sha256,impactSample:a.impactSample,sampleRate:a.sampleRate,source:a.source,providerExecution:'local-file-only',originalVerification:a.originalVerification??'not-declared',...(r.motionSound?{motionSound:r.motionSound,gainDb,gainBasis:r.gainDb!==undefined?'explicit':'provisional-scale-and-short-rms',shortRmsDb:a.shortRmsDb}:{}),startFrame,impactFrame:r.impactFrame,endFrame});
   return {...base,startFrame,endFrame,status:'ready',file,source:modern?{...a.source,rightsEvidence:a.rightsEvidence}:a.source,gainDb,...(modern?{auditionIntent:intent,assetId:a.id,assetSha256:a.sha256}:{}),...(isMouse(a)?{mouseAction:mouseAction(a)[0],source:{...a.source,rightsEvidence:a.rightsEvidence,mouseAction:mouseAction(a)[0]}}:{})};
  });

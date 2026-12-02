@@ -2,171 +2,171 @@
   "schemaVersion": 1,
   "projectId": "PCUnlockerRecoveryReels",
   "slug": "pcunlocker-recovery-reels",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "workflow": "guided-approval-first-scene",
-  "phase": "s09-fixed-frame-restart-pending-native-qa",
-  "voiceOverStatus": "not-recorded",
+  "phase": "compact-b-s02-hybrid-native-review-pending",
+  "voiceOverStatus": "all-vo-placed-s02-hybrid-asr-listening-pending",
   "fullVideoApproval": "draft",
   "scenes": [
     {
       "id": "S01",
       "sceneId": "S01",
       "startFrame": 0,
-      "endFrameExclusive": 150,
+      "endFrameExclusive": 128,
       "voText": "ACC",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending. 2026-12-02 user ACC reference: Dramatic F: same UI geometry; accelerated attempts, lockout f102; guide cue adjusted, original wording retained. Source reconstruction pending native QA; recorded VO and final sound/listening pending. 2026-12-02: user supplied two opening recordings; original MP3 preserved, single continuous PCM track placed provisionally, actual listening/ASR sync pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S02",
       "sceneId": "S02",
-      "startFrame": 150,
-      "endFrameExclusive": 330,
+      "startFrame": 128,
+      "endFrameExclusive": 273,
       "voText": "ACC",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending."
+      "notes": "Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending. 2026-12-02 user ACC reference: Blue Reveal retained; Center Slam Medium centered at 540/820, local f86–105, impact f93, restrained gallery recoil; S03 exact final pose. Source reconstruction pending native QA; recorded VO and final sound/listening pending. 2026-12-02: user supplied two opening recordings; original MP3 preserved, single continuous PCM track placed provisionally, actual listening/ASR sync pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending. 2026-12-02: user supplied replacement S02 recording; 1x, original preserved, same Compact B scene boundary and SFX/motion. S02 word timing stale and withheld pending new ASR/listening; legacy phrase guide provisional. No new ACC. 2026-12-02: User requested old question only; new first phrase retained, old question exact PCM reused. 1x, scene and SFX unchanged. New first phrase captions withheld, old question candidate shifted +6 frames, listening/ASR pending."
     },
     {
       "id": "S03",
       "sceneId": "S03",
-      "startFrame": 330,
-      "endFrameExclusive": 450,
+      "startFrame": 273,
+      "endFrameExclusive": 393,
       "voText": "ACC",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Pilihan 05 Panel Alert ACC sebagai referensi visual; 2D, Memory Gallery tetap, outline merah dan silang putih besar, SFX tetot; native render/GUI belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene."
+      "notes": "Pilihan 05 Panel Alert ACC sebagai referensi visual; 2D, Memory Gallery tetap, outline merah dan silang putih besar, SFX tetot; native render/GUI belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. 2026-12-02 user ACC reference: Narrative Freeze local f6–50; centered pause bars, dim; Rejection Stamp f51–64, then hold; no slide. S04 transition candidate not included. Source reconstruction pending native QA; recorded VO and final sound/listening pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: user supplied recording; preserved original MP3 and decoded PCM in S03–S04 continuous group, gain 0.8, tempo 1x, provisional guide anchors, visual and SFX unchanged; ASR/native sync review pending. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S04",
       "sceneId": "S04",
-      "startFrame": 450,
-      "endFrameExclusive": 600,
+      "startFrame": 393,
+      "endFrameExclusive": 536,
       "voText": "ACC",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Style 02 Icon Spotlight + Soft Scale-Up ACC; logo vektor rekonstruksi ACC, posisi dipusatkan sesuai permintaan. Native GUI/render belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Technical audit 2026-11-26: outgoing S03 pose handoff, logo starts at frame 8, original logo and final pose unchanged. Native QA pending. Technical review 2026-11-26 (native QA pending): Shortened outgoing fade to avoid overlapping alert/identity."
+      "notes": "Style 02 Icon Spotlight + Soft Scale-Up ACC; logo vektor rekonstruksi ACC, posisi dipusatkan sesuai permintaan. Native GUI/render belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Technical audit 2026-11-26: outgoing S03 pose handoff, logo starts at frame 8, original logo and final pose unchanged. Native QA pending. Technical review 2026-11-26 (native QA pending): Shortened outgoing fade to avoid overlapping alert/identity. 2026-12-02: User ACC Shape Match Transform preview; replace intro only (S03 stamped pose collapses to Windows icon, four panes morph, key/arrow reveal). Final logo, text/VO and S05 handoff retained. Native QA and listening pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: user supplied recording; preserved original MP3 and decoded PCM in S03–S04 continuous group, gain 0.8, tempo 1x, provisional guide anchors, visual and SFX unchanged; ASR/native sync review pending. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S05",
       "sceneId": "S05",
-      "startFrame": 600,
-      "endFrameExclusive": 840,
+      "startFrame": 536,
+      "endFrameExclusive": 784,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "Soft Connected visual ACC; penyesuaian laptop 720 px, tanpa zoom. VO draft dan timing tetap; native render/GUI belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene."
+      "notes": "Soft Connected visual ACC; penyesuaian laptop 720 px, tanpa zoom. VO draft dan timing tetap; native render/GUI belum diuji. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Guide and locked motion timing retained pending actual alignment. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S06",
       "sceneId": "S06",
-      "startFrame": 840,
-      "endFrameExclusive": 1020,
+      "startFrame": 784,
+      "endFrameExclusive": 949,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "User ACC tampilan UI realistis S06 (referensi Enterprise Edition v4.5; akun contoh, UI pasif). Source direkonstruksi sebagai layer independen, laptop 720 px selaras S05; native render/GUI belum diuji. VO draft tetap. Revisi pengguna: UI 960 px tanpa bingkai laptop. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical audit: outgoing S05 pose carry with soft scale and UI group fade, first 18 frames only. Native QA pending. Technical review 2026-11-26 (native QA pending): Opaque screen-state handoff; app replaces media inside screen, uniform push-in, label delayed until established. User ACC Style 01 — Clean Match Cut S05→S06 (preview PCUnlocker-Transition-01-Match-Cut.mp4). Implemented in S06 only: carry S05 f239 for local f0–3, mutually exclusive opaque application from f4, uniform 0.94→1 scale f4–24, existing label and Dynamic Focus f75 onward unchanged. Native render/GUI and recorded VO alignment pending; no final ACC. All other scenes, original UI, duration, narration and SFX preserved."
+      "notes": "User ACC tampilan UI realistis S06 (referensi Enterprise Edition v4.5; akun contoh, UI pasif). Source direkonstruksi sebagai layer independen, laptop 720 px selaras S05; native render/GUI belum diuji. VO draft tetap. Revisi pengguna: UI 960 px tanpa bingkai laptop. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical audit: outgoing S05 pose carry with soft scale and UI group fade, first 18 frames only. Native QA pending. Technical review 2026-11-26 (native QA pending): Opaque screen-state handoff; app replaces media inside screen, uniform push-in, label delayed until established. User ACC Style 01 — Clean Match Cut S05→S06 (preview PCUnlocker-Transition-01-Match-Cut.mp4). Implemented in S06 only: carry S05 f239 for local f0–3, mutually exclusive opaque application from f4, uniform 0.94→1 scale f4–24, existing label and Dynamic Focus f75 onward unchanged. Native render/GUI and recorded VO alignment pending; no final ACC. All other scenes, original UI, duration, narration and SFX preserved. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Guide and locked motion timing retained pending actual alignment. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S07",
       "sceneId": "S07",
-      "startFrame": 1020,
-      "endFrameExclusive": 1200,
+      "startFrame": 949,
+      "endFrameExclusive": 1123,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "ACC referensi fullscreen dan stable click / clean pointer; rekonstruksi layer independen; native render dan GUI belum diuji. VO masih draft. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical review 2026-11-26 (native QA pending): Dialog gated until camera settled; no clipping during reframe. Dialog is opaque; dim starts before its scale-in. User ACC Continuous Camera Flow preview 2026-11-27 (PCUnlocker-S07-S08-Continuous-Camera-Preview.mp4). Exact preview source timing applied; existing UI/cursor/VO/SFX preserved. Native render/GUI and audio sync pending."
+      "notes": "ACC referensi fullscreen dan stable click / clean pointer; rekonstruksi layer independen; native render dan GUI belum diuji. VO masih draft. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical review 2026-11-26 (native QA pending): Dialog gated until camera settled; no clipping during reframe. Dialog is opaque; dim starts before its scale-in. User ACC Continuous Camera Flow preview 2026-11-27 (PCUnlocker-S07-S08-Continuous-Camera-Preview.mp4). Exact preview source timing applied; existing UI/cursor/VO/SFX preserved. Native render/GUI and audio sync pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Continuous clip S07-S09: exact transcript and phrase boundaries pending ASR/listening; coverage not confirmed. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S08",
       "sceneId": "S08",
-      "startFrame": 1200,
-      "endFrameExclusive": 1350,
+      "startFrame": 1123,
+      "endFrameExclusive": 1253,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "ACC referensi fullscreen dan stable click / clean pointer; rekonstruksi layer independen; native render dan GUI belum diuji. VO masih draft. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical review 2026-11-26 (native QA pending): Dialog group closure eased. Dialog remains opaque during short close; dim fades separately. User ACC Continuous Camera Flow preview 2026-11-27 (PCUnlocker-S07-S08-Continuous-Camera-Preview.mp4). Exact preview source timing applied; existing UI/cursor/VO/SFX preserved. Native render/GUI and audio sync pending."
+      "notes": "ACC referensi fullscreen dan stable click / clean pointer; rekonstruksi layer independen; native render dan GUI belum diuji. VO masih draft. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Technical review 2026-11-26 (native QA pending): Dialog group closure eased. Dialog remains opaque during short close; dim fades separately. User ACC Continuous Camera Flow preview 2026-11-27 (PCUnlocker-S07-S08-Continuous-Camera-Preview.mp4). Exact preview source timing applied; existing UI/cursor/VO/SFX preserved. Native render/GUI and audio sync pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Continuous clip S07-S09: exact transcript and phrase boundaries pending ASR/listening; coverage not confirmed. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S09",
       "sceneId": "S09",
-      "startFrame": 1350,
-      "endFrameExclusive": 1500,
+      "startFrame": 1253,
+      "endFrameExclusive": 1403,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login. 2026-12-01: user approves Fixed Frame Restart preview and requests implementation. Camera fixed at fit (frame 510), app and restart panel share identical bounds, local f58 opaque state change; f138 direct cut to original login pose. Original named layers, pointer keyframes, VO text and duration retained. S09 audition mouse click and separate state accent implemented; final sound ACC/listening and native QA pending."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login. 2026-12-01: user approves Fixed Frame Restart preview and requests implementation. Camera fixed at fit (frame 510), app and restart panel share identical bounds, local f58 opaque state change; f138 direct cut to original login pose. Original named layers, pointer keyframes, VO text and duration retained. S09 audition mouse click and separate state accent implemented; final sound ACC/listening and native QA pending. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Continuous clip S07-S09: exact transcript and phrase boundaries pending ASR/listening; coverage not confirmed. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S10",
       "sceneId": "S10",
-      "startFrame": 1500,
-      "endFrameExclusive": 1803,
+      "startFrame": 1403,
+      "endFrameExclusive": 1598,
       "voText": "DRAFT",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC preview Relaxed Pacing V4 2026-11-26; 303 frame, login → desktop → Explorer → galeri; source direkonstruksi editable, native render/GUI belum diuji. Technical audit: screenshot global frame 1539 showed premature gallery. Added non-interactive phase gates, 5 separate SVG assets, retimed fade and hold, preserve 303 frames. Original approved design unchanged; revised implementation pending native QA and review. Technical review 2026-11-26 (native QA pending): Opaque login foreground exit, later gallery reveal and stable final hold. Gallery begins at f208 while Explorer exits, avoiding a near-blank beat. Cards grow from nearly zero scale with opaque artwork; desktop shrinks and moves upward before late fade."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC preview Relaxed Pacing V4 2026-11-26; 303 frame, login → desktop → Explorer → galeri; source direkonstruksi editable, native render/GUI belum diuji. Technical audit: screenshot global frame 1539 showed premature gallery. Added non-interactive phase gates, 5 separate SVG assets, retimed fade and hold, preserve 303 frames. Original approved design unchanged; revised implementation pending native QA and review. Technical review 2026-11-26 (native QA pending): Opaque login foreground exit, later gallery reveal and stable final hold. Gallery begins at f208 while Explorer exits, avoiding a near-blank beat. Cards grow from nearly zero scale with opaque artwork; desktop shrinks and moves upward before late fade. Sound revision candidate 2026-12-02; no new sound ACC. 2026-12-02: user approves Success Badge Celebration V2 B and requests implementation; fixed Explorer after f123, f178 badge, check f183–192, sparkle f190–209, hold to f302. Prior gallery ending superseded within S10 only. Selected B sound dustyroom-cgs-18 at f1691, gain raised 4 dB vs prototype; provisional gain, VO S10 missing. Native/listening/final pending. S11 existing frozen carry reflects new S10 end pose; CTA content unchanged. 2026-12-02: S10 user VO supplied and placed f1500–1616, gain 0.8, original pace and MP3 retained. Guide provisional energy anchors only; success badge and SFX unchanged. Listening and ASR pending. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S11",
       "sceneId": "S11",
-      "startFrame": 1803,
-      "endFrameExclusive": 2073,
+      "startFrame": 1598,
+      "endFrameExclusive": 1778,
       "voText": "ACC",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_PLACEMENT_REVIEW",
       "final": "NOT_FINAL",
       "status": "approved",
       "voTextApproval": "approved",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC Style 04, VO baru dan Opening Motion Revision (9 detik); caption tipografi tunggal, audio omit. Source rekonstruksi, native QA pending. Technical audit: preserve opening gallery pose for 12 frames and delay first text reveal until handoff, CTA VO/duration/final pose unchanged. Native QA pending. Technical review 2026-11-26 (native QA pending): Outgoing gallery lifted during short fade; approved CTA content unchanged."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC Style 04, VO baru dan Opening Motion Revision (9 detik); caption tipografi tunggal, audio omit. Source rekonstruksi, native QA pending. Technical audit: preserve opening gallery pose for 12 frames and delay first text reveal until handoff, CTA VO/duration/final pose unchanged. Native QA pending. Technical review 2026-11-26 (native QA pending): Outgoing gallery lifted during short fade; approved CTA content unchanged. 2026-12-02: new user VO supplied and placed for review; source MP3 preserved, natural tempo, shared full/segment source. Guide and locked motion timing retained pending actual alignment. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     },
     {
       "id": "S12",
       "sceneId": "S12",
-      "startFrame": 2073,
-      "endFrameExclusive": 2193,
+      "startFrame": 1778,
+      "endFrameExclusive": 1898,
       "voText": "none",
       "visual": "ACC_LOCKED_PENDING_NATIVE_QA",
       "recordingSync": "NOT_RECORDED",
@@ -174,7 +174,7 @@
       "status": "approved",
       "voTextApproval": "draft",
       "visualApproval": "locked",
-      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC cover terhubung dari CTA; tiga SVG asli tidak diubah, silent, hold frame 63–119. Native QA pending. Technical review 2026-11-26 (native QA pending): Reduced outgoing CTA overlap; cover unchanged. Outgoing CTA shifts upward before logo settles."
+      "notes": "Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC cover terhubung dari CTA; tiga SVG asli tidak diubah, silent, hold frame 63–119. Native QA pending. Technical review 2026-11-26 (native QA pending): Reduced outgoing CTA overlap; cover unchanged. Outgoing CTA shifts upward before logo settles. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending."
     }
   ],
   "decisionLog": [
@@ -237,6 +237,50 @@
     {
       "date": "2026-12-01",
       "decision": "User approves S09 Fixed Frame Restart preview and requests implementation. Visual reference ACC only. Apply S09 fixed camera and bounds, exclusive state transitions, matching S09 Realistic Foley V2 click/accent cues from approved preview; preserve all other scenes including S01–S02 opening A. S09 sound remains review, VO unchanged, final/native QA pending."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User accepts Dramatic F consistent UI, Blue Reveal, centered Center Slam Medium + Narrative Freeze + Rejection Stamp B; requests FILE CHANGE ONLY with natural pacing. Reference ACC only; source reconstruction pending native review. S01 guide lockout moved to f102; text, total duration and other scenes unchanged. Opening SFX A retained with local retime; impact/stamp candidates from accepted reference, final listening pending. S04 alternative morph remains separate draft; S09 existing patch retained."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User menyetujui preview PCUnlocker-S03-S04-Shape-Match-Transform-preview.mp4 dan meminta FILE CHANGE ONLY. S04 intro ACC reference; S03 carry flag only, no standalone change; single soft whoosh review, no separate new sound ACC. Durasi, VO, subtitle, final S04 pose dan S05–S12 tetap."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User supplied 1.mp3 and 1-2.mp3 and requested opening VO integration plus prior sound audit corrections. One continuous PCM opening track at f80–278 (13-frame interclip gap, no speed/pitch processing), segment slices same source. Guide provisional, visuals and total timeline unchanged. CC0 candidate cues replace legacy active beds; S09 timing/gain unchanged; S11/S12 silent SFX retained. Sound/recording sync review only; no new ACC."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User supplied S03 response and S04 solution MP3 for integration. Separate continuous group f330–581, exact segment slices from same source, original S01–S02 track preserved. Playback gain 0.8; no pitch/tempo/trim processing. Draft guide timing only; no visual/SFX/final ACC changes. ASR/native review pending."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User selected S10 B Success Badge Celebration V2 and requested implementation, audible SFX slightly below VO. Visual reference ACC, sound candidate selection retained; new gain requires listening with actual S10 VO, no final mix ACC. All other scene source, cues, VO assets/timing preserved."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User supplied four MP3 recordings for integration. Added three independent full playback groups and exact segment slices. Original audio and existing S01-S04, S10 visual B and all SFX preserved. S07-S09 transcript coverage provisional; S10 not recorded. No text, visual, sound or final ACC changed. No source speech cuts/retime. ASR/native review pending."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User supplied S10 VO and requested integration. Source MP3 preserved; one PCM track f1500–1616 and matching S10 segment. Guide timing provisional, visual timing and SFX preserved. No new ACC. S07–S09 transcript still unverified; all playback placed, not final."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User: \"oke langsung saja file change only saya acc\" after Compact B 63.27s review proposal. Apply scoped timing, VO placement, SFX mapping and candidate native word caption. Existing visual/text approvals retained; not new final, sound-per-cue, or caption listening ACC. Two ordinary word groups remain provisional. No raw audio changes."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User explicitly requested replacement S02 VO and video preview. Replace only S02 PCM; preserve S01 samples, all visual/SFX timing, other scene captions and ACC. Native preview and new ASR pending."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User requested old recording for question Masa iya harus install ulang Windows? only. Keep new first phrase, old question exact PCM, same Compact B visual/SFX. No new final ACC."
+    },
+    {
+      "date": "2026-12-02",
+      "decision": "User approved Living Editorial B video audition (remux of native visual preview and B diagnostic mix) and requested implementation with natural/smooth duration. Apply all 30 active cues and retain 2 omit; keep B asset IDs, gains and start/impact frames, refine six playback tails (stamp +5 frames, typing/morph/zoom fades). Selection ACC at preview level; refined timing/native mixing/listening and final ACC pending. No visual, VO, caption, scene duration or Master changes."
     }
   ]
 }

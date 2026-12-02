@@ -1,23 +1,25 @@
 # Storyboard — PCUnlocker
 
+Current summary: Compact B, 1898 frames / 63.2667s. Earlier scene notes below are historical original keyframes; mapped timing and current cues in `production/compact-b-retime-receipt.json`.
+
 | Scene | Durasi | VO | VO teks | Visual | Rekaman/sync | Final |
 |---|---|---|---|---|---|---|
-| S01 — Masalah & konflik | 0–5s | Password lupa, akun terkunci. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S02 — Memory Gallery | 5–11s | Mana banyak file penting di dalamnya. Masa iya harus install ulang Windows? | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S03 — Respons | 11–15s | Eits, tenang dulu. Jangan buru-buru install ulang. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S04 — Solusi | 15–20s | Kamu bisa coba aplikasi yang satu ini, namanya PCUnlocker. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S05 — Persiapan | 20–28s | Caranya cukup simpel. Kamu tinggal download PCUnlocker, buat flashdisk bootable, lalu booting seperti biasa menggunakan flashdisk tadi. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S06 — Demonstrasi | 28–34s | Setelah aplikasinya terbuka, kamu bakal melihat daftar akun lokal Windows yang terdeteksi. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S07 — Pemulihan | 34–40s | Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password, lalu klik Reset Password. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S08 — Konfirmasi | 40–45s | Setelah itu, kamu bisa masukin password baru, lalu klik OK. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S09 — Restart | 45–50s | Kalau sudah berhasil, tinggal restart komputernya. | DRAFT | ACC (preview; native QA pending) | Belum | Belum |
-| S10 — Hasil | 50–60,1s | Nah, sekarang kamu bisa coba login lagi. Nggak perlu install ulang, kan? | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S11 — CTA | 60,1–69,1s | Kalau kamu pernah lupa password Windows, waktu itu ngatasinnya gimana? Coba tulis di kolom komentar. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
-| S12 — Cover Reels | 69,1–73,1s | Tanpa VO | none | ACC_LOCKED_PENDING_NATIVE_QA | Belum | Belum |
+| S01 — Masalah & konflik | 0.00–4.27s | Password lupa, akun terkunci. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S02 — Memory Gallery | 4.27–9.10s | Mana banyak file penting di dalamnya. Masa iya harus install ulang Windows? | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S03 — Respons | 9.10–13.10s | Eits, tenang dulu. Jangan buru-buru install ulang. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S04 — Solusi | 13.10–17.87s | Kamu bisa coba aplikasi yang satu ini, namanya PCUnlocker. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S05 — Persiapan | 17.87–26.13s | Caranya cukup simpel. Kamu tinggal download PCUnlocker, buat flashdisk bootable, lalu booting seperti biasa menggunakan flashdisk tadi. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S06 — Demonstrasi | 26.13–31.63s | Setelah aplikasinya terbuka, kamu bakal melihat daftar akun lokal Windows yang terdeteksi. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S07 — Pemulihan | 31.63–37.43s | Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password, lalu klik Reset Password. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S08 — Konfirmasi | 37.43–41.77s | Setelah itu, kamu bisa masukin password baru, lalu klik OK. | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S09 — Restart | 41.77–46.77s | Kalau sudah berhasil, tinggal restart komputernya. | DRAFT | ACC (preview; native QA pending) | Playback placed / review | Belum |
+| S10 — Hasil | 46.77–53.27s | Nah, sekarang kamu bisa coba login lagi. Nggak perlu install ulang, kan? | DRAFT | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S11 — CTA | 53.27–59.27s | Kalau kamu pernah lupa password Windows, waktu itu ngatasinnya gimana? Coba tulis di kolom komentar. | ACC | ACC_LOCKED_PENDING_NATIVE_QA | Playback placed / review | Belum |
+| S12 — Cover Reels | 59.27–63.27s | Tanpa VO | none | ACC_LOCKED_PENDING_NATIVE_QA | Silent | Belum |
 
-Scene 01: Immersive Blue Reveal D, login UI full portrait biru tanpa laptop, input dan reaksi gagal, lockout frame 117, subtitle putih screen-space. Scene 02: satu world login, geometric reveal frame 0–15 dan pull-back frame 0–18 memperlihatkan laptop; outgoing gallery fade lama setelah reveal dipertahankan, kartu foto/dokumen muncul, kemudian panel Windows Setup. Pose akhir S02 tetap match S03. Subtitle teks polos. Ilustrasi file penting, bukan jaminan pemulihan data.
+Scene 01: Dramatic F consistent UI; same full-blue geometry, lockout f102, hold to f149. Scene 02: Blue Reveal retained, gallery final pose by f85; centered slam f86–105, contact f93, restrained recoil, panel remains.
 
-Scene 03: Panel Alert pilihan 05. Pose akhir Memory Gallery ditahan; frame lokal 51 outline dan badge silang muncul, tetot 51–62, hold sampai 119. Subtitle polos. Tidak ada laptop/3D/zoom.
+Scene 03: same gallery/panel pose; freeze f6–50 with large pause, stamp f51–64 and hold through f119. S04 Shape Match Transform ACC reference: carry stamped S03 at f0, collapse f0–13, isolate/center icon f0–18, morph f18–30, key f30–36, arrow f36–43; original vector f44 onward. Native continuity needs review. VO wording and scene durations unchanged; S01 guide timing only.
 
 Scene 04: Icon Spotlight, Soft Scale-Up 92%→100% frame lokal 18–48; komposisi utama terpusat, nama muncul frame 81, fungsi frame 85, aksen frame 89. Logo vektor rekonstruksi dari referensi, bukan logo resmi vendor.
 
@@ -44,3 +46,5 @@ S06–10: UI tanpa laptop, lebar 960 px. S07–08: ukuran tombol stabil, highlig
 **Continuous Camera Flow — S07–S08 ACC (2026-11-27; supersedes prior S07–S08 camera/dialog timings only).** Shared camera holds through f276 (local S07 f96), reframe f276–326 (local S07 f96–146) in 50 frames, then holds at zoom 1.27 until S08 closing phase. S07 feedback f124–129–136–141, dialog group reveal f154–166. S08 close/dim f128–144; next camera pose unchanged. Subtitle, original artwork/cursor, click timing, audio and 2193-frame timeline unchanged. Native and audio QA pending.
 
 **S09 Fixed Frame Restart — ACC preview 2026-12-01 (supersedes earlier S09 Dynamic Focus only):** local f0–57 fixed camera and app, f58–137 fixed identical panel with restarting spinner, f138–149 original login pose (direct cut); no zoom, no UI crossfade. S08/S10 and VO/duration unchanged. Native render/GUI pending.
+
+**S10 Success Badge Celebration B — visual reference ACC 2026-12-02:** login/desktop/Explorer original; fixed Explorer through f302, large badge at f178, check draw f183–192, sparkle f190–209, hold result. Old gallery payoff superseded; VO and duration unchanged. S11 inherited frozen carry uses new S10 pose; no CTA source edit. Simulated result only; native QA pending.

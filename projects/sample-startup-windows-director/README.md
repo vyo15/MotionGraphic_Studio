@@ -1,17 +1,12 @@
-# SAMPLE — MotionGraphic Studio Director / Windows Startup (editable)
+# Buka File & Aplikasi Otomatis Saat Login Windows — editable
 
-Add-on mandiri untuk **MotionGraphic Studio Master v1.8.1**, sesuai `studio-direct-v4`. ID tetap `SampleStartupWindowsDirector` dan slug tetap `sample-startup-windows-director`.
+Master 2.0.0 / Remotion 4.0.538; legacy design + studio-direct-v4. ID `SampleStartupWindowsDirector`, slug `sample-startup-windows-director`. 1080×1920 / 30 fps / 2445 frames / 81,5s. Tidak ada perubahan duration, offset, coverFrame, project lain atau Master.
 
-- Resolusi: **1080×1920**, **30 FPS**, **2.445 frame / 81,5 detik**, 6 scene.
-- S01: hook typography center dengan tanda tanya menyatu teks → kartu Excel berisi data & Chrome inbox → Welcome Windows → **Excel + Gmail/Chrome + ERP** terbuka sendiri → respons → jawaban → pengantar tutorial.
-- Scene 02–06: source draft sampel sebelumnya dipertahankan; start timeline mereka digeser 120 frame untuk memberi hold realistis di S01.
-- **Hook VO dan CTA tetap seperti ACC.** Belum ada rekaman VO; timing SFX dan subtitle final belum dikunci.
-- Tidak ada running header, footer scene, progress bar, border video, dan animasi dekoratif tanpa fungsi.
+- S01–S04 visual ACC referensi (native review pending). S01 konflik catatan no-icon vs empat tanda tanya aktual dipertahankan untuk verifikasi.
+- S02 VO draft disesuaikan dengan klik kanan, Show more options, Send to, Desktop (create shortcut). Waktu guide masih perkiraan, bukan ASR.
+- S05 draft: hasil login/Excel dan CTA fokus tanpa tiga kartu aplikasi. S06 draft: mini-demo silent menuju hero. Hook dan CTA VO ACC tidak berubah.
+- Preview default clean: `showSubtitles:false`. VOGuide khusus tetap tersedia; untuk guide literal legacy di full/segment, aktifkan `showVoGuide:true` dan `showSubtitles:true`. `showSfx` dan `sfxGain` mengontrol satu track SFX full/segment. VO review S01–S05 aktif pada `voiceEnabled:true`; belum sync/ACC. Tidak ada final caption, dan sound belum ACC.
+- Audio legacy masih WAV dan gain playback lama; file/source legal CC0 baru menunggu audition. Kontrak production baru tidak diklaim aktif. Native GUI/render/listening belum diuji.
 
-## Pemasangan
-Ekstrak folder `sample-startup-windows-director` **utuh** ke `MotionGraphic-Studio/projects/`. Jalankan `npm run dev` (atau `npm run sync`), lalu cari komposisi `SampleStartupWindowsDirector`. **Jangan menyalin `src` atau `public` add-on ke root Master.** Jika proyek lokal dengan slug sama sudah ada, backup atau bandingkan perubahan sebelum menimpa.
-
-## Status editable
-Source `.tsx` memiliki node `Interactive.Div` bernama untuk typography, mini app cards, shortcut desktop, tiga jendela, judul/data pilihan, diagram dan audio; **sebagian child UI masih source-editable**, bukan otomatis bisa drag. Kontrol timing ada di `src/scenes/Scene01.tsx` dan metadata di manifest/narration. Pengujian native GUI (drag, Save, reload), preview native Remotion dan render MP4 masih memerlukan Master terpasang di PC pengguna. Preview browser lama adalah referensi keputusan, bukan file sumber.
-
-Lihat `PANDUAN-EDIT-ASSET.md`, `STORYBOARD.md`, `production/editable-blueprint.json`, dan `QA-REPORT.md`.
+## Operasional
+Tutup Studio, backup folder target, cocokkan SHA base sesuai manifest delivery lalu copy **hanya file yang berubah** ke root Master. Jalankan `npm run dev` untuk sync dan review. Jangan edit generated Root/catalog/mirror/board manual. Jangan menjadikan SRT lama sebagai final caption atau finishing editor kedua. Lihat `PROJECT-SCOPE.md`, `SCRIPT.md`, `STORYBOARD.md`, `PANDUAN-EDIT-ASSET.md`, `QA-REPORT.md`, dan `production/SOUND-PLAN.md`. README patch bertanggal adalah bukti historis, bukan aturan aktif.

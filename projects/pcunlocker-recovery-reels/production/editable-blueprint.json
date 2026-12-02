@@ -1002,30 +1002,6 @@
       "source": "src/scenes/Scene10.tsx"
     },
     {
-      "name": "S10 — Gallery label Foto keluarga",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery label Kenangan",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery label Dokumentasi",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery label DOCX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery label XLSX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Login berhasil label",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
       "name": "S10 — Subtitle 01",
       "source": "src/scenes/Scene10.tsx"
     },
@@ -1204,6 +1180,14 @@
     {
       "name": "S11 — VO 03b",
       "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S03 — Stempel Jangan Dulu",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S10 — Success label",
+      "source": "src/scenes/Scene10.tsx"
     }
   ],
   "nativeVisualTargets": [
@@ -1297,22 +1281,6 @@
     },
     {
       "name": "S03 — Windows Setup — pemisah",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Alert outline",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Alert badge merah",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Silang putih diagonal 1",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Silang putih diagonal 2",
       "source": "src/scenes/Scene03.tsx"
     },
     {
@@ -1824,34 +1792,6 @@
       "source": "src/scenes/Scene10.tsx"
     },
     {
-      "name": "S10 — Gallery card Foto keluarga",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery card Kenangan",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery card Dokumentasi",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery card DOCX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery card XLSX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Login berhasil panel",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Login berhasil centang",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
       "name": "S12 — Cover Windows panes",
       "source": "src/scenes/Scene12.tsx"
     },
@@ -2072,28 +2012,36 @@
       "source": "src/scenes/Scene11.tsx"
     },
     {
-      "name": "S10 — Gallery artwork Foto keluarga",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery artwork Kenangan",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery artwork Dokumentasi",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery artwork DOCX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
-      "name": "S10 — Gallery artwork XLSX",
-      "source": "src/scenes/Scene10.tsx"
-    },
-    {
       "name": "S06 — Match Cut camera",
       "source": "src/scenes/Scene06.tsx"
+    },
+    {
+      "name": "S03 — Freeze dim",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Pause kiri",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Pause kanan",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S10 — Celebration dim",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Success badge",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Success check",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Celebration sparkle",
+      "source": "src/scenes/Scene10.tsx"
     }
   ],
   "propsTextTargets": [],

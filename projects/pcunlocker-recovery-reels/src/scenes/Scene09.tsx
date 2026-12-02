@@ -1,15 +1,9 @@
 import React from 'react';
 import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame,Img,staticFile,Sequence,Audio} from 'remotion';
 import {VideoProps} from '../config/props';
+import {OpeningSoundA} from '../components/OpeningSoundA';
 import {FocusCamera} from '../components/FocusCamera';
 import {Avatar} from '../components/Artwork';
-import soundCues from '../../production/sound-cues.json';
-
-// Scene-local legacy playback; cue JSON is the schedule and gain authority.
-const restartAssets:Record<string,string>={
-  'audio/sfx/mouse-click-02.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav'),
-  'audio/sfx/dustyroom-cgs-19.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-19.wav'),
-};
 
 // Static illustrative UI; fictional sample accounts, no functioning controls.
 export const Scene09:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgroundImage:'radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 70%)',fontFamily:'Arial, Helvetica, sans-serif'}}>
@@ -96,6 +90,6 @@ export const Scene09:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();re
 <Interactive.Div name="S09 — Login field" style={{position:'absolute',left:355,top:833,width:370,height:60,backgroundColor:'#FFFFFF',border:'1px solid #C8D3DA',boxSizing:'border-box'}}></Interactive.Div>
 <Interactive.Div name="S09 — Login submit" style={{position:'absolute',left:665,top:833,width:60,height:60,fontSize:30,color:'#344D60',display:'flex',alignItems:'center',fontFamily:'Arial, Helvetica, sans-serif',lineHeight:1.15,justifyContent:'center',backgroundColor:'#E4E9ED',borderLeft:'1px solid #BAC6CE',boxSizing:'border-box'}}>→</Interactive.Div>
 </div>
-<Interactive.Div name="S09 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<150)?1:0,paddingTop:0}}>Kalau sudah berhasil,<br/>tinggal restart komputernya.</Interactive.Div>
-{p.showSfx!==false && soundCues.cues.filter(c=>c.scene==='S09'&&c.status==='ready'&&c.file&&restartAssets[c.file]).map(c=><Sequence key={c.id} name={c.id} from={c.startFrame-1350} durationInFrames={c.endFrame-c.startFrame+1} layout="none"><Audio src={restartAssets[c.file!]} volume={Math.min(1,Math.max(0,(p.sfxVolume??0.85)/0.85*Math.pow(10,(c.gainDb??0)/20)))}/></Sequence>)}
+<Interactive.Div name="S09 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<66)?1:0,paddingTop:0}}>Kalau sudah berhasil,<br/>tinggal restart komputernya.</Interactive.Div>
+{p.showSfx!==false && <OpeningSoundA scene="S09" volume={p.sfxVolume??0.85}/>}
 </AbsoluteFill>};

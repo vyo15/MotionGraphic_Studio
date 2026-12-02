@@ -1,0 +1,32 @@
+{
+  "status": "PLACEMENT_REVIEW_NOT_ASR",
+  "fps": 30,
+  "sampleRate": 48000,
+  "activeFile": "public/audio/voiceover/opening-s01-s02.wav",
+  "activeSha256": "683e1ca15c867e07ad0204cb28bfc0986a99362de4647b4a0aeec11887fc2f11",
+  "globalStartFrame": 80,
+  "globalEndFrameExclusive": 278,
+  "clips": [
+    {
+      "original": "production/vo-original/opening-1.mp3",
+      "sha256": "e8df3cf39150cfa504baa22b0668f141f1c56d849611a7ad59b3ca733dbddf43",
+      "decodedSamples": 201600,
+      "sourceStartSample": 0,
+      "activeStartSample": 0,
+      "globalStartFrame": 80
+    },
+    {
+      "original": "production/vo-original/opening-1-2.mp3",
+      "sha256": "c739af95316b3da3b756b6da5f04ad6bc8802eb448e91d03804597fe16aa38ac",
+      "decodedSamples": 93312,
+      "sourceStartSample": 0,
+      "activeStartSample": 222400,
+      "globalStartFrame": 219
+    }
+  ],
+  "insertedGapSamples": 20800,
+  "terminalPaddingSamples": 1088,
+  "playbackRate": 1,
+  "pitchShiftSemitones": 0,
+  "note": "No trimming of source speech, no gain processing. Measured low-energy interval in first clip 2.061–2.363s, scene boundary at source 2.333s; phrase labels provisional from user text, not ASR. Initial visual lead-in 2.667s and final hold 1.733s require native review."
+}

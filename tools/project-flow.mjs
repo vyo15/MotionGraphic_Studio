@@ -81,15 +81,15 @@ async function interactive(){
   }else if(select==='3'){
    console.log('\n[REVISI] Kirim slug, file/scene yang diubah, dan bukti preview ke ChatGPT.');
    console.log('[PATCH] Periksa hash base dan backup sebelum Replace (FILE CHANGE ONLY).');
-   console.log('[APPLY] Copy file lengkap sesuai path relatif root; Studio menyinkronkan perubahan yang relevan otomatis.');
+   console.log('[APPLY] Tutup Studio, copy file sesuai path relatif root, lalu npm run dev. Ikuti prosedur FILE CHANGE ONLY di OPERASIONAL-STUDIO.md.');
   }else if(select==='4'){
    console.log('\n[VO GUIDE] Pilih komposisi <ID>VOGuide di Remotion Studio.');
    console.log('[VO] Setelah preview/revisi motion disetujui, rekam suara natural, lalu sesuaikan timing.');
   }else if(select==='5'){
    console.log('\n[QA] Static gate otomatis saat dev; uji preview/GUI dan hasil render secara nyata.');
-   console.log('[RENDER] npm run render');
+   console.log('[RENDER] npm run menu → Render MP4');
    console.log('[QA MP4] npm run qa:render -- out/nama.mp4 --src projects/<slug>');
-   console.log('[EXPORT] npm run zip -- --studio (engine saja) atau npm run zip -- --studio --with-projects');
+   console.log('[EXPORT] npm run zip (backup Master aktif); opsi engine-only khusus recovery di OPERASIONAL-STUDIO.md.');
   }else console.log('[FLOW] Selesai tanpa perubahan.');
  }finally{rl.close()}
 }

@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "status": "TRANSCRIBED_UNVERIFIED",
+  "provider": "remotion-whisper-cpp",
+  "language": "id",
+  "model": "small",
+  "audioSha256": "85690ff997f9f9e02d632b6be701b245c5a96f24dd3f7799f261d2c62369843e",
+  "originalAudioSha256": "ec1122540f4640a281c7ea4b53f1a27bede641b1e6d43ce817c1a0aea2b346ad",
+  "durationMs": 6800,
+  "words": [
+    {
+      "text": "Pasuar",
+      "startMs": 50,
+      "endMs": 540,
+      "timestampMs": 220,
+      "confidence": 0.654917
+    },
+    {
+      "text": "lupa",
+      "startMs": 540,
+      "endMs": 900,
+      "timestampMs": 620,
+      "confidence": 0.908157
+    },
+    {
+      "text": "akun",
+      "startMs": 900,
+      "endMs": 1310,
+      "timestampMs": 1300,
+      "confidence": 0.882218
+    },
+    {
+      "text": "terkunci,",
+      "startMs": 1310,
+      "endMs": 2360,
+      "timestampMs": 1540,
+      "confidence": 0.966122
+    },
+    {
+      "text": "mana",
+      "startMs": 2360,
+      "endMs": 2410,
+      "timestampMs": 2600,
+      "confidence": 0.770957
+    },
+    {
+      "text": "banyak",
+      "startMs": 2410,
+      "endMs": 2750,
+      "timestampMs": 2940,
+      "confidence": 0.985704
+    },
+    {
+      "text": "fail",
+      "startMs": 2750,
+      "endMs": 3060,
+      "timestampMs": 3140,
+      "confidence": 0.822892
+    },
+    {
+      "text": "penting",
+      "startMs": 3060,
+      "endMs": 3440,
+      "timestampMs": 3340,
+      "confidence": 0.979694
+    },
+    {
+      "text": "di",
+      "startMs": 3440,
+      "endMs": 3560,
+      "timestampMs": 3660,
+      "confidence": 0.636825
+    },
+    {
+      "text": "dalamnya.",
+      "startMs": 3560,
+      "endMs": 4300,
+      "timestampMs": 3920,
+      "confidence": 0.920853
+    },
+    {
+      "text": "Masa",
+      "startMs": 4300,
+      "endMs": 4860,
+      "timestampMs": 5080,
+      "confidence": 0.959997
+    },
+    {
+      "text": "ini",
+      "startMs": 4860,
+      "endMs": 4910,
+      "timestampMs": 5260,
+      "confidence": 0.244988
+    },
+    {
+      "text": "harus",
+      "startMs": 4910,
+      "endMs": 5270,
+      "timestampMs": 5460,
+      "confidence": 0.947724
+    },
+    {
+      "text": "install",
+      "startMs": 5270,
+      "endMs": 5840,
+      "timestampMs": 5900,
+      "confidence": 0.923932
+    },
+    {
+      "text": "ulang",
+      "startMs": 5840,
+      "endMs": 6240,
+      "timestampMs": 6080,
+      "confidence": 0.979934
+    },
+    {
+      "text": "Windows.",
+      "startMs": 6240,
+      "endMs": 6860,
+      "timestampMs": 6500,
+      "confidence": 0.600327
+    }
+  ],
+  "timingReview": {
+    "status": "TIMING_REVIEW_REQUIRED",
+    "issues": [
+      "Invalid/overlapping/subframe word 16"
+    ]
+  },
+  "raw": {
+    "systeminfo": "AVX = 1 | AVX2 = 1 | AVX512 = 0 | FMA = 1 | NEON = 0 | ARM_FMA = 0 | METAL = 0 | F16C = 1 | FP16_VA = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 1 | SSSE3 = 0 | VSX = 0 | CUDA = 0 | COREML = 0 | OPENVINO = 0",
+    "model": {
+      "type": "small",
+      "multilingual": true,
+      "vocab": 51865,
+      "audio": {
+        "ctx": 1500,
+        "state": 768,
+        "head": 12,
+        "layer": 12
+      },
+      "text": {
+        "ctx": 448,
+        "state": 768,
+        "head": 12,
+        "layer": 12
+      },
+      "mels": 80,
+      "ftype": 1
+    },
+    "params": {
+      "model": "C:\\Users\\vio\\.motiongraphic-caption\\whisper-1.5.5\\models\\ggml-small.bin",
+      "language": "id",
+      "translate": false
+    },
+    "result": {
+      "language": "id"
+    },
+    "transcription": [
+      {
+        "timestamps": {
+          "from": "00:00:00,000",
+          "to": "00:00:00,050"
+        },
+        "offsets": {
+          "from": 0,
+          "to": 50
+        },
+        "text": "",
+        "tokens": [
+          {
+            "text": "[_BEG_]",
+            "timestamps": {
+              "from": "00:00:00,000",
+              "to": "00:00:00,000"
+            },
+            "offsets": {
+              "from": 0,
+              "to": 0
+            },
+            "id": 50364,
+            "p": 0.963151,
+            "t_dtw": -1
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,050",
+          "to": "00:00:00,540"
+        },
+        "offsets": {
+          "from": 50,
+          "to": 540
+        },
+        "text": " Pasuar",
+        "tokens": [
+          {
+            "text": " Pas",
+            "timestamps": {
+              "from": "00:00:00,050",
+              "to": "00:00:00,210"
+            },
+            "offsets": {
+              "from": 50,
+              "to": 210
+            },
+            "id": 14199,
+            "p": 0.654917,
+            "t_dtw": 22
+          },
+          {
+            "text": "uar",
+            "timestamps": {
+              "from": "00:00:00,270",
+              "to": "00:00:00,540"
+            },
+            "offsets": {
+              "from": 270,
+              "to": 540
+            },
+            "id": 20766,
+            "p": 0.0960111,
+            "t_dtw": 42
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,540",
+          "to": "00:00:00,900"
+        },
+        "offsets": {
+          "from": 540,
+          "to": 900
+        },
+        "text": " lupa",
+        "tokens": [
+          {
+            "text": " l",
+            "timestamps": {
+              "from": "00:00:00,540",
+              "to": "00:00:00,630"
+            },
+            "offsets": {
+              "from": 540,
+              "to": 630
+            },
+            "id": 287,
+            "p": 0.908157,
+            "t_dtw": 62
+          },
+          {
+            "text": "upa",
+            "timestamps": {
+              "from": "00:00:00,630",
+              "to": "00:00:00,900"
+            },
+            "offsets": {
+              "from": 630,
+              "to": 900
+            },
+            "id": 25686,
+            "p": 0.999214,
+            "t_dtw": 82
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:00,900",
+          "to": "00:00:01,310"
+        },
+        "offsets": {
+          "from": 900,
+          "to": 1310
+        },
+        "text": " akun",
+        "tokens": [
+          {
+            "text": " ak",
+            "timestamps": {
+              "from": "00:00:00,900",
+              "to": "00:00:00,910"
+            },
+            "offsets": {
+              "from": 900,
+              "to": 910
+            },
+            "id": 9308,
+            "p": 0.882218,
+            "t_dtw": 130
+          },
+          {
+            "text": "un",
+            "timestamps": {
+              "from": "00:00:01,080",
+              "to": "00:00:01,220"
+            },
+            "offsets": {
+              "from": 1080,
+              "to": 1220
+            },
+            "id": 409,
+            "p": 0.993239,
+            "t_dtw": 142
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:01,310",
+          "to": "00:00:02,360"
+        },
+        "offsets": {
+          "from": 1310,
+          "to": 2360
+        },
+        "text": " terkunci,",
+        "tokens": [
+          {
+            "text": " ter",
+            "timestamps": {
+              "from": "00:00:01,310",
+              "to": "00:00:01,530"
+            },
+            "offsets": {
+              "from": 1310,
+              "to": 1530
+            },
+            "id": 1796,
+            "p": 0.966122,
+            "t_dtw": 154
+          },
+          {
+            "text": "k",
+            "timestamps": {
+              "from": "00:00:01,530",
+              "to": "00:00:01,550"
+            },
+            "offsets": {
+              "from": 1530,
+              "to": 1550
+            },
+            "id": 74,
+            "p": 0.779382,
+            "t_dtw": 168
+          },
+          {
+            "text": "unci",
+            "timestamps": {
+              "from": "00:00:01,620",
+              "to": "00:00:02,000"
+            },
+            "offsets": {
+              "from": 1620,
+              "to": 2000
+            },
+            "id": 11228,
+            "p": 0.991565,
+            "t_dtw": 190
+          },
+          {
+            "text": ",",
+            "timestamps": {
+              "from": "00:00:02,000",
+              "to": "00:00:02,040"
+            },
+            "offsets": {
+              "from": 2000,
+              "to": 2040
+            },
+            "id": 11,
+            "p": 0.457749,
+            "t_dtw": 214
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:02,360",
+          "to": "00:00:02,410"
+        },
+        "offsets": {
+          "from": 2360,
+          "to": 2410
+        },
+        "text": " mana",
+        "tokens": [
+          {
+            "text": " mana",
+            "timestamps": {
+              "from": "00:00:02,360",
+              "to": "00:00:02,360"
+            },
+            "offsets": {
+              "from": 2360,
+              "to": 2360
+            },
+            "id": 21225,
+            "p": 0.770957,
+            "t_dtw": 260
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:02,410",
+          "to": "00:00:02,750"
+        },
+        "offsets": {
+          "from": 2410,
+          "to": 2750
+        },
+        "text": " banyak",
+        "tokens": [
+          {
+            "text": " banyak",
+            "timestamps": {
+              "from": "00:00:02,410",
+              "to": "00:00:02,750"
+            },
+            "offsets": {
+              "from": 2410,
+              "to": 2750
+            },
+            "id": 25808,
+            "p": 0.985704,
+            "t_dtw": 294
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:02,750",
+          "to": "00:00:03,060"
+        },
+        "offsets": {
+          "from": 2750,
+          "to": 3060
+        },
+        "text": " fail",
+        "tokens": [
+          {
+            "text": " fail",
+            "timestamps": {
+              "from": "00:00:02,750",
+              "to": "00:00:02,920"
+            },
+            "offsets": {
+              "from": 2750,
+              "to": 2920
+            },
+            "id": 3061,
+            "p": 0.822892,
+            "t_dtw": 314
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:03,060",
+          "to": "00:00:03,440"
+        },
+        "offsets": {
+          "from": 3060,
+          "to": 3440
+        },
+        "text": " penting",
+        "tokens": [
+          {
+            "text": " pent",
+            "timestamps": {
+              "from": "00:00:03,060",
+              "to": "00:00:03,170"
+            },
+            "offsets": {
+              "from": 3060,
+              "to": 3170
+            },
+            "id": 16834,
+            "p": 0.979694,
+            "t_dtw": 334
+          },
+          {
+            "text": "ing",
+            "timestamps": {
+              "from": "00:00:03,250",
+              "to": "00:00:03,400"
+            },
+            "offsets": {
+              "from": 3250,
+              "to": 3400
+            },
+            "id": 278,
+            "p": 0.999905,
+            "t_dtw": 354
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:03,440",
+          "to": "00:00:03,560"
+        },
+        "offsets": {
+          "from": 3440,
+          "to": 3560
+        },
+        "text": " di",
+        "tokens": [
+          {
+            "text": " di",
+            "timestamps": {
+              "from": "00:00:03,440",
+              "to": "00:00:03,560"
+            },
+            "offsets": {
+              "from": 3440,
+              "to": 3560
+            },
+            "id": 1026,
+            "p": 0.636825,
+            "t_dtw": 366
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:03,560",
+          "to": "00:00:04,300"
+        },
+        "offsets": {
+          "from": 3560,
+          "to": 4300
+        },
+        "text": " dalamnya.",
+        "tokens": [
+          {
+            "text": " dalam",
+            "timestamps": {
+              "from": "00:00:03,560",
+              "to": "00:00:03,870"
+            },
+            "offsets": {
+              "from": 3560,
+              "to": 3870
+            },
+            "id": 23063,
+            "p": 0.920853,
+            "t_dtw": 392
+          },
+          {
+            "text": "nya",
+            "timestamps": {
+              "from": "00:00:03,870",
+              "to": "00:00:04,060"
+            },
+            "offsets": {
+              "from": 3870,
+              "to": 4060
+            },
+            "id": 7457,
+            "p": 0.956342,
+            "t_dtw": 416
+          },
+          {
+            "text": ".",
+            "timestamps": {
+              "from": "00:00:04,060",
+              "to": "00:00:04,220"
+            },
+            "offsets": {
+              "from": 4060,
+              "to": 4220
+            },
+            "id": 13,
+            "p": 0.56694,
+            "t_dtw": 458
+          },
+          {
+            "text": "[_TT_215]",
+            "timestamps": {
+              "from": "00:00:04,300",
+              "to": "00:00:04,300"
+            },
+            "offsets": {
+              "from": 4300,
+              "to": 4300
+            },
+            "id": 50579,
+            "p": 0.0450512,
+            "t_dtw": -1
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:04,300",
+          "to": "00:00:04,860"
+        },
+        "offsets": {
+          "from": 4300,
+          "to": 4860
+        },
+        "text": " Masa",
+        "tokens": [
+          {
+            "text": " Mas",
+            "timestamps": {
+              "from": "00:00:04,300",
+              "to": "00:00:04,450"
+            },
+            "offsets": {
+              "from": 4300,
+              "to": 4450
+            },
+            "id": 5224,
+            "p": 0.959997,
+            "t_dtw": 508
+          },
+          {
+            "text": "a",
+            "timestamps": {
+              "from": "00:00:04,620",
+              "to": "00:00:04,620"
+            },
+            "offsets": {
+              "from": 4620,
+              "to": 4620
+            },
+            "id": 64,
+            "p": 0.91686,
+            "t_dtw": 516
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:04,860",
+          "to": "00:00:04,910"
+        },
+        "offsets": {
+          "from": 4860,
+          "to": 4910
+        },
+        "text": " ini",
+        "tokens": [
+          {
+            "text": " ini",
+            "timestamps": {
+              "from": "00:00:04,860",
+              "to": "00:00:04,860"
+            },
+            "offsets": {
+              "from": 4860,
+              "to": 4860
+            },
+            "id": 7408,
+            "p": 0.244988,
+            "t_dtw": 526
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:04,910",
+          "to": "00:00:05,270"
+        },
+        "offsets": {
+          "from": 4910,
+          "to": 5270
+        },
+        "text": " harus",
+        "tokens": [
+          {
+            "text": " harus",
+            "timestamps": {
+              "from": "00:00:04,910",
+              "to": "00:00:05,270"
+            },
+            "offsets": {
+              "from": 4910,
+              "to": 5270
+            },
+            "id": 28219,
+            "p": 0.947724,
+            "t_dtw": 546
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:05,270",
+          "to": "00:00:05,840"
+        },
+        "offsets": {
+          "from": 5270,
+          "to": 5840
+        },
+        "text": " install",
+        "tokens": [
+          {
+            "text": " install",
+            "timestamps": {
+              "from": "00:00:05,270",
+              "to": "00:00:05,840"
+            },
+            "offsets": {
+              "from": 5270,
+              "to": 5840
+            },
+            "id": 3625,
+            "p": 0.923932,
+            "t_dtw": 590
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:05,840",
+          "to": "00:00:06,240"
+        },
+        "offsets": {
+          "from": 5840,
+          "to": 6240
+        },
+        "text": " ulang",
+        "tokens": [
+          {
+            "text": " ul",
+            "timestamps": {
+              "from": "00:00:05,840",
+              "to": "00:00:06,000"
+            },
+            "offsets": {
+              "from": 5840,
+              "to": 6000
+            },
+            "id": 20352,
+            "p": 0.979934,
+            "t_dtw": 608
+          },
+          {
+            "text": "ang",
+            "timestamps": {
+              "from": "00:00:06,000",
+              "to": "00:00:06,240"
+            },
+            "offsets": {
+              "from": 6000,
+              "to": 6240
+            },
+            "id": 656,
+            "p": 0.999636,
+            "t_dtw": 614
+          }
+        ]
+      },
+      {
+        "timestamps": {
+          "from": "00:00:06,240",
+          "to": "00:00:06,860"
+        },
+        "offsets": {
+          "from": 6240,
+          "to": 6860
+        },
+        "text": " Windows.",
+        "tokens": [
+          {
+            "text": " Windows",
+            "timestamps": {
+              "from": "00:00:06,240",
+              "to": "00:00:06,570"
+            },
+            "offsets": {
+              "from": 6240,
+              "to": 6570
+            },
+            "id": 8591,
+            "p": 0.600327,
+            "t_dtw": 650
+          },
+          {
+            "text": ".",
+            "timestamps": {
+              "from": "00:00:06,790",
+              "to": "00:00:06,790"
+            },
+            "offsets": {
+              "from": 6790,
+              "to": 6790
+            },
+            "id": 13,
+            "p": 0.622272,
+            "t_dtw": 676
+          },
+          {
+            "text": "[_TT_343]",
+            "timestamps": {
+              "from": "00:00:06,860",
+              "to": "00:00:06,860"
+            },
+            "offsets": {
+              "from": 6860,
+              "to": 6860
+            },
+            "id": 50707,
+            "p": 0.148042,
+            "t_dtw": -1
+          }
+        ]
+      }
+    ]
+  }
+}

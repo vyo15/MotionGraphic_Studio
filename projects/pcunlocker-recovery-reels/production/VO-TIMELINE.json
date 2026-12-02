@@ -3,11 +3,1070 @@
   "generator": "vo-timeline-v1",
   "status": "REVIEW_ONLY",
   "fps": 30,
-  "durationInFrames": 2193,
-  "sources": [],
-  "words": [],
+  "durationInFrames": 1898,
+  "sources": [
+    {
+      "file": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
+      "startFrame": 57,
+      "endFrame": 261,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1,
+      "sourceSha256": "ec1122540f4640a281c7ea4b53f1a27bede641b1e6d43ce817c1a0aea2b346ad",
+      "asrSha256": "7bd56f0d4c90c1ccf10e168588fd5b88604c8dff08e42a69ed6e5bc81c24c759",
+      "sourceDurationMs": 6800
+    },
+    {
+      "file": "public/audio/voiceover/response-s03-s04.wav",
+      "startFrame": 273,
+      "endFrame": 524,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 0.8,
+      "sourceSha256": "11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663",
+      "asrSha256": "d450add56966a1b6a158cb2d93b8d2c89aad40acf083914d3a16033f8871271c",
+      "sourceDurationMs": 8366.667
+    },
+    {
+      "file": "public/audio/voiceover/prep-s05-s06.wav",
+      "startFrame": 536,
+      "endFrame": 937,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 0.8,
+      "sourceSha256": "b6c097a9f4e2a22565f36cf0c254170a5b05a4558d03a791b28c97c74124ad60",
+      "asrSha256": "a66c7aa7039e8bd83bcee4dabf473c920469d5261c582f18ed6d1bb002f041da",
+      "sourceDurationMs": 13366.667
+    },
+    {
+      "file": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "startFrame": 959,
+      "endFrame": 1320,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 0.8,
+      "sourceSha256": "d23070ba80347deb926fad75f8060d92bcfdd73be6d4beae59efc1626605986f",
+      "asrSha256": "757486042a42061c57406a94f632918930d619a9ea98a0a3db0bbb233c81fa4c",
+      "sourceDurationMs": 12033.333
+    },
+    {
+      "file": "public/audio/voiceover/result-s10.wav",
+      "startFrame": 1403,
+      "endFrame": 1519,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 0.8,
+      "sourceSha256": "eeb8de4e2435083a72596427966af4238f05b74340500c577cb3618d35415ee8",
+      "asrSha256": "6f4f40717abfb6af2153d5e179cbb5624f92df3bdd7949c71560e8511a2b5d47",
+      "sourceDurationMs": 3866.667
+    },
+    {
+      "file": "public/audio/voiceover/cta-s11.wav",
+      "startFrame": 1598,
+      "endFrame": 1753,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 0.8,
+      "sourceSha256": "bed7a1d546de224361be7f00eda8791fdce7949ca099262a86611193f284c0a3",
+      "asrSha256": "8c706ee32ecdc72363f6cc6c6523defab319493fa56383bea4e685258bf409ab",
+      "sourceDurationMs": 5166.667
+    }
+  ],
+  "words": [
+    {
+      "text": "Pasuar",
+      "startMs": 1950,
+      "endMs": 2440,
+      "timestampMs": 2120,
+      "confidence": 0.654917,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "lupa",
+      "startMs": 2440,
+      "endMs": 2800,
+      "timestampMs": 2520,
+      "confidence": 0.908157,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "akun",
+      "startMs": 2800,
+      "endMs": 3210,
+      "timestampMs": 3200,
+      "confidence": 0.882218,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "terkunci,",
+      "startMs": 3210,
+      "endMs": 4260,
+      "timestampMs": 3440,
+      "confidence": 0.966122,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "mana",
+      "startMs": 4260,
+      "endMs": 4310,
+      "timestampMs": 4500,
+      "confidence": 0.770957,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "banyak",
+      "startMs": 4310,
+      "endMs": 4650,
+      "timestampMs": 4840,
+      "confidence": 0.985704,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "fail",
+      "startMs": 4650,
+      "endMs": 4960,
+      "timestampMs": 5040,
+      "confidence": 0.822892,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "penting",
+      "startMs": 4960,
+      "endMs": 5340,
+      "timestampMs": 5240,
+      "confidence": 0.979694,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "di",
+      "startMs": 5340,
+      "endMs": 5460,
+      "timestampMs": 5560,
+      "confidence": 0.636825,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "dalamnya.",
+      "startMs": 5460,
+      "endMs": 6200,
+      "timestampMs": 5820,
+      "confidence": 0.920853,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "Masa",
+      "startMs": 6200,
+      "endMs": 6760,
+      "timestampMs": 6980,
+      "confidence": 0.959997,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "ini",
+      "startMs": 6760,
+      "endMs": 6810,
+      "timestampMs": 7160,
+      "confidence": 0.244988,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "harus",
+      "startMs": 6810,
+      "endMs": 7170,
+      "timestampMs": 7360,
+      "confidence": 0.947724,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "install",
+      "startMs": 7170,
+      "endMs": 7740,
+      "timestampMs": 7800,
+      "confidence": 0.923932,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "ulang",
+      "startMs": 7740,
+      "endMs": 8140,
+      "timestampMs": 7980,
+      "confidence": 0.979934,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "Windows.",
+      "startMs": 8140,
+      "endMs": 8700,
+      "timestampMs": 8400,
+      "confidence": 0.600327,
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav"
+    },
+    {
+      "text": "Aids,",
+      "startMs": 9190,
+      "endMs": 9680,
+      "timestampMs": 9360,
+      "confidence": 0.0778724,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "tenang",
+      "startMs": 9680,
+      "endMs": 10270,
+      "timestampMs": 10020,
+      "confidence": 0.919737,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "dulu,",
+      "startMs": 10270,
+      "endMs": 10820,
+      "timestampMs": 10420,
+      "confidence": 0.990925,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "jangan",
+      "startMs": 10820,
+      "endMs": 11200,
+      "timestampMs": 11000,
+      "confidence": 0.937586,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "buru-buru",
+      "startMs": 11200,
+      "endMs": 11820,
+      "timestampMs": 11280,
+      "confidence": 0.893449,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "install",
+      "startMs": 11820,
+      "endMs": 12200,
+      "timestampMs": 11840,
+      "confidence": 0.827927,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "ulang,",
+      "startMs": 12200,
+      "endMs": 12960,
+      "timestampMs": 12180,
+      "confidence": 0.979502,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 12960,
+      "endMs": 13150,
+      "timestampMs": 13340,
+      "confidence": 0.647209,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "bisa",
+      "startMs": 13150,
+      "endMs": 13240,
+      "timestampMs": 13560,
+      "confidence": 0.995103,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "coba",
+      "startMs": 13240,
+      "endMs": 13530,
+      "timestampMs": 13740,
+      "confidence": 0.953664,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "aplikasi",
+      "startMs": 13530,
+      "endMs": 14080,
+      "timestampMs": 14020,
+      "confidence": 0.984309,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 14080,
+      "endMs": 14360,
+      "timestampMs": 14420,
+      "confidence": 0.950727,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "satu",
+      "startMs": 14360,
+      "endMs": 14660,
+      "timestampMs": 14660,
+      "confidence": 0.967998,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "ini,",
+      "startMs": 14660,
+      "endMs": 15260,
+      "timestampMs": 14960,
+      "confidence": 0.952973,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "namanya",
+      "startMs": 15260,
+      "endMs": 16110,
+      "timestampMs": 15900,
+      "confidence": 0.836704,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "PC",
+      "startMs": 16110,
+      "endMs": 16340,
+      "timestampMs": 16460,
+      "confidence": 0.917429,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "Unlocker.",
+      "startMs": 16340,
+      "endMs": 17320,
+      "timestampMs": 16800,
+      "confidence": 0.852763,
+      "source": "public/audio/voiceover/response-s03-s04.wav"
+    },
+    {
+      "text": "kerennya",
+      "startMs": 17936.666666666668,
+      "endMs": 18406.666666666668,
+      "timestampMs": 18026.666666666668,
+      "confidence": 0.0723346,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "cukup",
+      "startMs": 18406.666666666668,
+      "endMs": 18736.666666666668,
+      "timestampMs": 18346.666666666668,
+      "confidence": 0.984652,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "simple,",
+      "startMs": 18736.666666666668,
+      "endMs": 19206.666666666668,
+      "timestampMs": 18766.666666666668,
+      "confidence": 0.730897,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 19206.666666666668,
+      "endMs": 19736.666666666668,
+      "timestampMs": 19846.666666666668,
+      "confidence": 0.81819,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "tinggal",
+      "startMs": 19736.666666666668,
+      "endMs": 20196.666666666668,
+      "timestampMs": 20026.666666666668,
+      "confidence": 0.960602,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "download",
+      "startMs": 20196.666666666668,
+      "endMs": 20926.666666666668,
+      "timestampMs": 20426.666666666668,
+      "confidence": 0.980464,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "PC",
+      "startMs": 20926.666666666668,
+      "endMs": 21166.666666666668,
+      "timestampMs": 20746.666666666668,
+      "confidence": 0.627938,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "On",
+      "startMs": 21166.666666666668,
+      "endMs": 21286.666666666668,
+      "timestampMs": 20986.666666666668,
+      "confidence": 0.436554,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "Locker",
+      "startMs": 21286.666666666668,
+      "endMs": 21866.666666666668,
+      "timestampMs": 21126.666666666668,
+      "confidence": 0.643231,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "buat",
+      "startMs": 21866.666666666668,
+      "endMs": 22186.666666666668,
+      "timestampMs": 22006.666666666668,
+      "confidence": 0.912203,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "flash",
+      "startMs": 22186.666666666668,
+      "endMs": 22436.666666666668,
+      "timestampMs": 22266.666666666668,
+      "confidence": 0.80203,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "disk",
+      "startMs": 22436.666666666668,
+      "endMs": 22686.666666666668,
+      "timestampMs": 22486.666666666668,
+      "confidence": 0.770601,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "bootable,",
+      "startMs": 22686.666666666668,
+      "endMs": 23326.666666666668,
+      "timestampMs": 22706.666666666668,
+      "confidence": 0.611806,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "lalu",
+      "startMs": 23326.666666666668,
+      "endMs": 23526.666666666668,
+      "timestampMs": 23386.666666666668,
+      "confidence": 0.76981,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "booting",
+      "startMs": 23526.666666666668,
+      "endMs": 23876.666666666668,
+      "timestampMs": 23706.666666666668,
+      "confidence": 0.956773,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "seperti",
+      "startMs": 23876.666666666668,
+      "endMs": 24226.666666666668,
+      "timestampMs": 24006.666666666668,
+      "confidence": 0.991142,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "biasa",
+      "startMs": 24226.666666666668,
+      "endMs": 24506.666666666668,
+      "timestampMs": 24286.666666666668,
+      "confidence": 0.993904,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "menggunakan",
+      "startMs": 24506.666666666668,
+      "endMs": 25246.666666666668,
+      "timestampMs": 24706.666666666668,
+      "confidence": 0.802518,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "flash",
+      "startMs": 25246.666666666668,
+      "endMs": 25576.666666666668,
+      "timestampMs": 25246.666666666668,
+      "confidence": 0.962325,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "disk",
+      "startMs": 25576.666666666668,
+      "endMs": 25866.666666666668,
+      "timestampMs": 25406.666666666668,
+      "confidence": 0.97764,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "tadi",
+      "startMs": 25866.666666666668,
+      "endMs": 25866.666666666668,
+      "timestampMs": 25686.666666666668,
+      "confidence": 0.93853,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "setelah",
+      "startMs": 25866.666666666668,
+      "endMs": 26446.666666666668,
+      "timestampMs": 26366.666666666668,
+      "confidence": 0.964643,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "aplikasinya",
+      "startMs": 26446.666666666668,
+      "endMs": 27266.666666666668,
+      "timestampMs": 26826.666666666668,
+      "confidence": 0.97184,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "terbuka,",
+      "startMs": 27266.666666666668,
+      "endMs": 28026.666666666668,
+      "timestampMs": 27326.666666666668,
+      "confidence": 0.997006,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 28026.666666666668,
+      "endMs": 28356.666666666668,
+      "timestampMs": 28066.666666666668,
+      "confidence": 0.957383,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "bakal",
+      "startMs": 28356.666666666668,
+      "endMs": 28756.666666666668,
+      "timestampMs": 28286.666666666668,
+      "confidence": 0.957381,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "melihat",
+      "startMs": 28756.666666666668,
+      "endMs": 29366.666666666668,
+      "timestampMs": 28546.666666666668,
+      "confidence": 0.985782,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "daftar",
+      "startMs": 29366.666666666668,
+      "endMs": 29866.666666666668,
+      "timestampMs": 28906.666666666668,
+      "confidence": 0.945815,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "akun",
+      "startMs": 29866.666666666668,
+      "endMs": 30186.666666666668,
+      "timestampMs": 29366.666666666668,
+      "confidence": 0.862861,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "local",
+      "startMs": 30186.666666666668,
+      "endMs": 30456.666666666668,
+      "timestampMs": 29686.666666666668,
+      "confidence": 0.306026,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "windows",
+      "startMs": 30456.666666666668,
+      "endMs": 30916.666666666668,
+      "timestampMs": 30046.666666666668,
+      "confidence": 0.786834,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 30916.666666666668,
+      "endMs": 31226.666666666668,
+      "timestampMs": 30306.666666666668,
+      "confidence": 0.95431,
+      "source": "public/audio/voiceover/prep-s05-s06.wav"
+    },
+    {
+      "text": "Nah",
+      "startMs": 32016.666666666668,
+      "endMs": 32146.666666666668,
+      "timestampMs": 32146.666666666668,
+      "confidence": 0.313495,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "disini",
+      "startMs": 32146.666666666668,
+      "endMs": 32506.666666666668,
+      "timestampMs": 32366.666666666668,
+      "confidence": 0.425145,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 32506.666666666668,
+      "endMs": 32746.666666666668,
+      "timestampMs": 32726.666666666668,
+      "confidence": 0.966973,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "tinggal",
+      "startMs": 32746.666666666668,
+      "endMs": 33226.66666666667,
+      "timestampMs": 33006.66666666667,
+      "confidence": 0.686436,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "pilih",
+      "startMs": 33226.66666666667,
+      "endMs": 33456.66666666667,
+      "timestampMs": 33286.66666666667,
+      "confidence": 0.973877,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "akun",
+      "startMs": 33456.66666666667,
+      "endMs": 33706.66666666667,
+      "timestampMs": 33646.66666666667,
+      "confidence": 0.849789,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Windows",
+      "startMs": 33706.66666666667,
+      "endMs": 34146.66666666667,
+      "timestampMs": 33986.66666666667,
+      "confidence": 0.858862,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 34146.66666666667,
+      "endMs": 34366.66666666667,
+      "timestampMs": 34346.66666666667,
+      "confidence": 0.972222,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 34366.66666666667,
+      "endMs": 34606.66666666667,
+      "timestampMs": 34526.66666666667,
+      "confidence": 0.959765,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "lupa",
+      "startMs": 34606.66666666667,
+      "endMs": 34846.66666666667,
+      "timestampMs": 34686.66666666667,
+      "confidence": 0.997203,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "password,",
+      "startMs": 34846.66666666667,
+      "endMs": 35616.66666666667,
+      "timestampMs": 35226.66666666667,
+      "confidence": 0.972529,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "lalu",
+      "startMs": 35616.66666666667,
+      "endMs": 35826.66666666667,
+      "timestampMs": 35726.66666666667,
+      "confidence": 0.841235,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "klik",
+      "startMs": 35826.66666666667,
+      "endMs": 36266.66666666667,
+      "timestampMs": 36026.66666666667,
+      "confidence": 0.919957,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Reset",
+      "startMs": 36266.66666666667,
+      "endMs": 36456.66666666667,
+      "timestampMs": 36426.66666666667,
+      "confidence": 0.34134,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Password",
+      "startMs": 36456.66666666667,
+      "endMs": 37086.66666666667,
+      "timestampMs": 36726.66666666667,
+      "confidence": 0.417014,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Setelah",
+      "startMs": 37086.66666666667,
+      "endMs": 37616.66666666667,
+      "timestampMs": 37526.66666666667,
+      "confidence": 0.597608,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "itu",
+      "startMs": 37616.66666666667,
+      "endMs": 37846.66666666667,
+      "timestampMs": 37946.66666666667,
+      "confidence": 0.987011,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 37846.66666666667,
+      "endMs": 38266.66666666667,
+      "timestampMs": 38446.66666666667,
+      "confidence": 0.858271,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "bisa",
+      "startMs": 38266.66666666667,
+      "endMs": 38466.66666666667,
+      "timestampMs": 38686.66666666667,
+      "confidence": 0.975737,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "masukin",
+      "startMs": 38466.66666666667,
+      "endMs": 39006.66666666667,
+      "timestampMs": 38966.66666666667,
+      "confidence": 0.95716,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "password",
+      "startMs": 39006.66666666667,
+      "endMs": 39616.66666666667,
+      "timestampMs": 39386.66666666667,
+      "confidence": 0.937562,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "baru,",
+      "startMs": 39616.66666666667,
+      "endMs": 40156.66666666667,
+      "timestampMs": 39786.66666666667,
+      "confidence": 0.995619,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "lalu",
+      "startMs": 40156.66666666667,
+      "endMs": 40556.66666666667,
+      "timestampMs": 40226.66666666667,
+      "confidence": 0.972743,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "klik",
+      "startMs": 40556.66666666667,
+      "endMs": 40906.66666666667,
+      "timestampMs": 40466.66666666667,
+      "confidence": 0.987568,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "OK",
+      "startMs": 40906.66666666667,
+      "endMs": 41126.66666666667,
+      "timestampMs": 40906.66666666667,
+      "confidence": 0.488782,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Kalau",
+      "startMs": 41126.66666666667,
+      "endMs": 41726.66666666667,
+      "timestampMs": 41846.66666666667,
+      "confidence": 0.615566,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "sudah",
+      "startMs": 41726.66666666667,
+      "endMs": 41756.66666666667,
+      "timestampMs": 42046.66666666667,
+      "confidence": 0.986834,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "berhasil,",
+      "startMs": 41756.66666666667,
+      "endMs": 42346.66666666667,
+      "timestampMs": 42186.66666666667,
+      "confidence": 0.995368,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "tinggal",
+      "startMs": 42346.66666666667,
+      "endMs": 42766.66666666667,
+      "timestampMs": 42786.66666666667,
+      "confidence": 0.98176,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "restart",
+      "startMs": 42766.66666666667,
+      "endMs": 43186.66666666667,
+      "timestampMs": 43166.66666666667,
+      "confidence": 0.977321,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "komputernya",
+      "startMs": 43186.66666666667,
+      "endMs": 43926.66666666667,
+      "timestampMs": 43406.66666666667,
+      "confidence": 0.889579,
+      "source": "public/audio/voiceover/demo-s07-s09-review.wav"
+    },
+    {
+      "text": "Nah",
+      "startMs": 46826.666666666664,
+      "endMs": 46946.666666666664,
+      "timestampMs": 46926.666666666664,
+      "confidence": 0.577276,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "sekarang",
+      "startMs": 46946.666666666664,
+      "endMs": 47436.666666666664,
+      "timestampMs": 47246.666666666664,
+      "confidence": 0.72036,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 47436.666666666664,
+      "endMs": 47706.666666666664,
+      "timestampMs": 47506.666666666664,
+      "confidence": 0.972595,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "bisa",
+      "startMs": 47706.666666666664,
+      "endMs": 47936.666666666664,
+      "timestampMs": 47746.666666666664,
+      "confidence": 0.99361,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "coba",
+      "startMs": 47936.666666666664,
+      "endMs": 48176.666666666664,
+      "timestampMs": 47946.666666666664,
+      "confidence": 0.922525,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "login",
+      "startMs": 48176.666666666664,
+      "endMs": 48486.666666666664,
+      "timestampMs": 48266.666666666664,
+      "confidence": 0.91325,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "lagi,",
+      "startMs": 48486.666666666664,
+      "endMs": 48976.666666666664,
+      "timestampMs": 48626.666666666664,
+      "confidence": 0.99767,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "gak",
+      "startMs": 48976.666666666664,
+      "endMs": 49176.666666666664,
+      "timestampMs": 49306.666666666664,
+      "confidence": 0.257617,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "perlu",
+      "startMs": 49176.666666666664,
+      "endMs": 49496.666666666664,
+      "timestampMs": 49506.666666666664,
+      "confidence": 0.993191,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "install",
+      "startMs": 49496.666666666664,
+      "endMs": 50006.666666666664,
+      "timestampMs": 49806.666666666664,
+      "confidence": 0.82296,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "ulangan",
+      "startMs": 50006.666666666664,
+      "endMs": 50546.666666666664,
+      "timestampMs": 50086.666666666664,
+      "confidence": 0.987419,
+      "source": "public/audio/voiceover/result-s10.wav"
+    },
+    {
+      "text": "Kalo",
+      "startMs": 53326.666666666664,
+      "endMs": 53506.666666666664,
+      "timestampMs": 53366.666666666664,
+      "confidence": 0.244487,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "kamu",
+      "startMs": 53506.666666666664,
+      "endMs": 53736.666666666664,
+      "timestampMs": 53706.666666666664,
+      "confidence": 0.956772,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "pernah",
+      "startMs": 53736.666666666664,
+      "endMs": 54166.666666666664,
+      "timestampMs": 53926.666666666664,
+      "confidence": 0.986224,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "lupa",
+      "startMs": 54166.666666666664,
+      "endMs": 54346.666666666664,
+      "timestampMs": 54086.666666666664,
+      "confidence": 0.997993,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "password",
+      "startMs": 54346.666666666664,
+      "endMs": 54826.666666666664,
+      "timestampMs": 54446.666666666664,
+      "confidence": 0.891024,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "Windows,",
+      "startMs": 54826.666666666664,
+      "endMs": 55456.666666666664,
+      "timestampMs": 54866.666666666664,
+      "confidence": 0.851221,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "waktu",
+      "startMs": 55456.666666666664,
+      "endMs": 55626.666666666664,
+      "timestampMs": 55586.666666666664,
+      "confidence": 0.447858,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "itu",
+      "startMs": 55626.666666666664,
+      "endMs": 55776.666666666664,
+      "timestampMs": 55746.666666666664,
+      "confidence": 0.988996,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "ngatasinya",
+      "startMs": 55776.666666666664,
+      "endMs": 56276.666666666664,
+      "timestampMs": 55886.666666666664,
+      "confidence": 0.266789,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "gimana,",
+      "startMs": 56276.666666666664,
+      "endMs": 56716.666666666664,
+      "timestampMs": 56406.666666666664,
+      "confidence": 0.976602,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "coba",
+      "startMs": 56716.666666666664,
+      "endMs": 56996.666666666664,
+      "timestampMs": 57066.666666666664,
+      "confidence": 0.849811,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "tulis",
+      "startMs": 56996.666666666664,
+      "endMs": 57316.666666666664,
+      "timestampMs": 57326.666666666664,
+      "confidence": 0.988858,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "di",
+      "startMs": 57316.666666666664,
+      "endMs": 57496.666666666664,
+      "timestampMs": 57546.666666666664,
+      "confidence": 0.986978,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "kolom",
+      "startMs": 57496.666666666664,
+      "endMs": 57776.666666666664,
+      "timestampMs": 57706.666666666664,
+      "confidence": 0.990729,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    },
+    {
+      "text": "komentar.",
+      "startMs": 57776.666666666664,
+      "endMs": 58366.666666666664,
+      "timestampMs": 57926.666666666664,
+      "confidence": 0.983988,
+      "source": "public/audio/voiceover/cta-s11.wav"
+    }
+  ],
+  "timingReview": [
+    {
+      "source": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
+      "text": "Windows.",
+      "originalStartMs": 6240,
+      "originalEndMs": 6860,
+      "proposedEndMs": 6800,
+      "reason": "ASR end beyond physical audio EOF; listen and correct before apply"
+    }
+  ],
   "issues": [
-    "src/components/OpeningSoundA.tsx:13 Dynamic JSX map requires explicit review",
-    "src/scenes/Scene09.tsx:100 Dynamic JSX map requires explicit review"
+    "Word outside source/playback: terdeteksi (public/audio/voiceover/prep-s05-s06.wav)"
   ]
 }

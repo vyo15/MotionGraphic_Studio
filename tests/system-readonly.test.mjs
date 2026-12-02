@@ -43,7 +43,7 @@ test('library validator uses project-local original assets, not absent generated
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-asset-mirror-'));
  try{
   for(const d of ['tools','projects/sample/src','projects/sample/public/audio','library','src'])fs.mkdirSync(path.join(root,d),{recursive:true});
-  fs.copyFileSync(path.join(ROOT,'tools/validate-library.mjs'),path.join(root,'tools/validate-library.mjs'));
+  for(const name of ['validate-library.mjs','file-tree.mjs'])fs.copyFileSync(path.join(ROOT,'tools',name),path.join(root,'tools',name));
   fs.writeFileSync(path.join(root,'projects/sample/src/Video.tsx'),"const asset=staticFile('videos/sample/audio/test.wav');");
   fs.writeFileSync(path.join(root,'projects/sample/public/audio/test.wav'),'example audio');
   fs.writeFileSync(path.join(root,'library/catalog.json'),JSON.stringify({videos:[{id:'SampleVideo',slug:'sample',source:'projects/sample/src/Video.tsx',projectDir:'projects/sample',segments:[]}]}));

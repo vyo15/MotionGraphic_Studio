@@ -1,95 +1,95 @@
 1
-00:00:00,133 --> 00:00:02,600
+00:00:01,933 --> 00:00:02,800
 Password lupa,
 
 2
-00:00:03,900 --> 00:00:05,000
+00:00:02,800 --> 00:00:04,133
 akun terkunci.
 
 3
-00:00:05,000 --> 00:00:07,867
+00:00:04,267 --> 00:00:06,367
 Mana banyak file penting di dalamnya.
 
 4
-00:00:07,867 --> 00:00:11,000
+00:00:06,733 --> 00:00:08,700
 Masa iya harus install ulang Windows?
 
 5
-00:00:11,000 --> 00:00:12,700
+00:00:09,133 --> 00:00:10,833
 Eits, tenang dulu.
 
 6
-00:00:12,700 --> 00:00:15,000
+00:00:10,833 --> 00:00:12,700
 Jangan buru-buru install ulang.
 
 7
-00:00:15,000 --> 00:00:17,700
+00:00:13,133 --> 00:00:15,233
 Kamu bisa coba aplikasi yang satu ini,
 
 8
-00:00:17,700 --> 00:00:20,000
+00:00:15,767 --> 00:00:17,333
 namanya PCUnlocker.
 
 9
-00:00:20,000 --> 00:00:21,500
+00:00:17,900 --> 00:00:19,200
 Caranya cukup simpel.
 
 10
-00:00:21,500 --> 00:00:23,700
+00:00:19,200 --> 00:00:21,500
 Kamu tinggal download PCUnlocker,
 
 11
-00:00:23,700 --> 00:00:25,300
+00:00:21,800 --> 00:00:23,333
 buat flashdisk bootable,
 
 12
-00:00:25,300 --> 00:00:28,000
+00:00:23,333 --> 00:00:26,033
 lalu booting seperti biasa menggunakan flashdisk tadi.
 
 13
-00:00:28,000 --> 00:00:30,500
+00:00:26,200 --> 00:00:28,033
 Setelah aplikasinya terbuka,
 
 14
-00:00:30,500 --> 00:00:34,000
+00:00:28,033 --> 00:00:31,167
 kamu bakal melihat daftar akun lokal Windows yang terdeteksi.
 
 15
-00:00:34,000 --> 00:00:37,567
+00:00:32,000 --> 00:00:35,367
 Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password,
 
 16
-00:00:37,567 --> 00:00:40,000
+00:00:35,633 --> 00:00:37,100
 lalu klik Reset Password.
 
 17
-00:00:40,000 --> 00:00:43,067
+00:00:37,433 --> 00:00:40,167
 Setelah itu, kamu bisa masukin password baru,
 
 18
-00:00:43,067 --> 00:00:45,000
+00:00:40,167 --> 00:00:41,100
 lalu klik OK.
 
 19
-00:00:45,000 --> 00:00:50,000
+00:00:41,767 --> 00:00:43,967
 Kalau sudah berhasil, tinggal restart komputernya.
 
 20
-00:00:50,000 --> 00:00:55,000
+00:00:46,800 --> 00:00:48,800
 Nah, sekarang kamu bisa coba login lagi.
 
 21
-00:00:55,000 --> 00:01:00,100
+00:00:49,167 --> 00:00:50,567
 Nggak perlu install ulang, kan?
 
 22
-00:01:00,100 --> 00:01:03,300
+00:00:53,300 --> 00:00:55,467
 Kalau kamu pernah lupa password Windows,
 
 23
-00:01:03,300 --> 00:01:05,900
+00:00:55,467 --> 00:00:56,733
 waktu itu ngatasinnya gimana?
 
 24
-00:01:05,900 --> 00:01:08,600
+00:00:56,900 --> 00:00:58,433
 Coba tulis di kolom komentar.

@@ -98,3 +98,15 @@ test('Windows setup entry delegates npm dependency install to canonical predev',
  assert.match(batch,/^call npm run dev\s*$/m);assert.doesNotMatch(batch,/^call npm ci\b/m);assert.equal(pkg.scripts.predev,undefined);assert.equal(pkg.scripts.dev,'node tools/start-studio.mjs --prepare');
  assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/ensureDependencies\(root\)/);assert.match(fs.readFileSync(path.join(ROOT,'tools/dependency-integrity.mjs'),'utf8'),/'ci','--no-audit','--no-fund','--include=dev'/);
 });
+
+// Regression for the supplied ASR log: zero-duration lexical word and EOF overshoot.
+test('raw zero-duration lexical word is retained; reversed/negative/nonfinite and final zero duration are rejected',()=>{
+ const words=[{text:'disk',startMs:7710,endMs:8000},{text:'tadi',startMs:8000,endMs:8000},{text:'setelah',startMs:8000,endMs:8580},{text:'terdeteksi',startMs:13360,endMs:14000}];
+ const before=JSON.stringify(words);const d=13366.667;assert.ok(validateCandidateWords(words,d).issues.length);assert.equal(JSON.stringify(words),before);assert.throws(()=>validateWords(words,{durationMs:d}),/word 2/);
+ for(const w of [{text:'x',startMs:100,endMs:99},{text:'x',startMs:-1,endMs:0},{text:'x',startMs:0,endMs:Infinity}])assert.throws(()=>validateCandidateWords([w],d),/Invalid candidate word/);
+});
+test('actual CLI import retains zero-duration token and EOF overrun for review',{skip:!ff.ok||!fp.ok},t=>{
+ const root=temp(t),audio=path.join(root,'duration-fixture.wav');const r=spawnSync(ff.cmd,['-v','error','-f','lavfi','-i','anullsrc=r=48000:cl=mono','-t','13.366667','-c:a','pcm_s16le',audio],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+ const input=path.join(root,'captions.json'),out=path.join(root,'candidate'),words=[{text:'disk',startMs:7710,endMs:8000},{text:'tadi',startMs:8000,endMs:8000},{text:'setelah',startMs:8000,endMs:8580},{text:'terdeteksi',startMs:13360,endMs:14000}];put(input,JSON.stringify(words));for(const dir of ['tools','contracts','templates'])fs.cpSync(path.join(ROOT,dir),path.join(root,dir),{recursive:true});
+ const run=spawnSync(process.execPath,[path.join(root,'tools/vo-caption.mjs'),'import',audio,input,out],{cwd:root,encoding:'utf8'});assert.equal(run.status,0,run.stderr);const c=JSON.parse(fs.readFileSync(path.join(out,'caption-asr.json')));assert.equal(c.status,'TRANSCRIBED_UNVERIFIED');assert.equal(c.words[1].startMs,8000);assert.equal(c.words[1].endMs,8000);assert.equal(c.words[3].endMs,14000);assert.ok(c.timingReview.issues.length);assert.throws(()=>validateWords(c.words,{durationMs:c.durationMs}));
+});

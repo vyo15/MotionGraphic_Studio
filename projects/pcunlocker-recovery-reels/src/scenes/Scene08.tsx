@@ -1,10 +1,11 @@
 import React from 'react';
 import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame,Img,staticFile,Sequence,Audio} from 'remotion';
 import {VideoProps} from '../config/props';
+import {OpeningSoundA} from '../components/OpeningSoundA';
 import {FocusCamera} from '../components/FocusCamera';
 
 // Static illustrative UI; fictional sample accounts, no functioning controls.
-export const Scene08:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgroundImage:'radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 70%)',fontFamily:'Arial, Helvetica, sans-serif'}}>
+export const Scene08:React.FC<VideoProps>=(p)=>{const localFrame=useCurrentFrame();const frame=interpolate(localFrame,[0, 68, 72, 99, 130],[0, 68, 92, 119, 150],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgroundImage:'radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 70%)',fontFamily:'Arial, Helvetica, sans-serif'}}>
 
 <Interactive.Div name="S08 — Label simulasi" style={{position:'absolute',left:60,top:350,width:940,height:35,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:24,fontWeight:400,color:'#777777',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'flex-start',whiteSpace:'nowrap'}}>Simulasi antarmuka</Interactive.Div>
 <FocusCamera frame={frame+360}>
@@ -87,7 +88,7 @@ export const Scene08:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();re
 </div>
 <Interactive.Div name="S08 — Kursor Windows" style={{position:'absolute',left:538,top:1117,width:30,height:42,opacity:interpolate(frame,[18,24,127,128],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'}),translate:interpolate(frame,[0, 92, 119, 127],["0px 0px", "0px 0px", "-11px -157px", "-11px -157px"],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)})}}><svg viewBox="0 0 30 42" width="100%" height="100%" style={{display:"block",overflow:"visible"}}><path d="M2 1 L2 32 L10 24 L16 38 L22 35 L16 22 L27 22 Z" fill="#FFFFFF" stroke="#202020" strokeWidth="2" strokeLinejoin="round"/></svg></Interactive.Div>
 </FocusCamera>
-<Interactive.Div name="S08 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<92)?1:0,paddingTop:0}}>Setelah itu, kamu bisa masukin<br/>password baru,</Interactive.Div>
-<Interactive.Div name="S08 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=92 && frame<150)?1:0,paddingTop:0}}>lalu klik OK.</Interactive.Div>
-{p.showSfx!==false && <Sequence name="S08 SFX preview" from={0} durationInFrames={150} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/s08-preview.wav")} volume={p.sfxVolume??0.85}/></Sequence>}
+<Interactive.Div name="S08 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && localFrame>=0 && localFrame<82)?1:0,paddingTop:0}}>Setelah itu, kamu bisa masukin<br/>password baru,</Interactive.Div>
+<Interactive.Div name="S08 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && localFrame>=82 && localFrame<110)?1:0,paddingTop:0}}>lalu klik OK.</Interactive.Div>
+{p.showSfx!==false && <OpeningSoundA scene="S08" volume={p.sfxVolume??0.85}/>}
 </AbsoluteFill>};

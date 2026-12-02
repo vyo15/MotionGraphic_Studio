@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "status": "PLACEMENT_REVIEW_NOT_ASR",
+  "fps": 30,
+  "sampleRate": 48000,
+  "playbackRate": 1,
+  "pitchShiftSemitones": 0,
+  "groups": [
+    {
+      "activeFile": "public/audio/voiceover/prep-s05-s06.wav",
+      "activeSha256": "b6c097a9f4e2a22565f36cf0c254170a5b05a4558d03a791b28c97c74124ad60",
+      "globalStartFrame": 600,
+      "globalEndFrameExclusive": 1001,
+      "terminalPaddingSamples": 960,
+      "gain": 0.8,
+      "clips": [
+        {
+          "original": "production/vo-original/s05-intro.mp3",
+          "sha256": "8b6fa8dc797f6a4d236335fd756485b7b01a350795fbfc85967a1c36ce151cf6",
+          "uploadedName": "Caranya cukup simpel. Kamu tinggal download PCUnlocker..mp3",
+          "decodedSamples": 178560,
+          "durationSeconds": 3.72,
+          "peakDbfs": -1.313,
+          "rmsDbfs": -22.176,
+          "globalStartFrame": 600,
+          "activeStartSample": 0,
+          "sourceStartSample": 0
+        },
+        {
+          "original": "production/vo-original/s05-s06-continuous.mp3",
+          "sha256": "a8c9202c9c1678132d1afc627b2c655da2a37c94730dae9b12f66a3915816360",
+          "uploadedName": "Buat flashdisk bootable, lalu booting seperti biasa menggunakan flashdisk tadi. Setelah aplikasinya terbuka, kamu bakal melihat daftar akun lokal Windows yang terdeteksi..mp3",
+          "decodedSamples": 455040,
+          "durationSeconds": 9.48,
+          "peakDbfs": -2.918,
+          "rmsDbfs": -19.523,
+          "globalStartFrame": 716,
+          "activeStartSample": 185600,
+          "sourceStartSample": 0
+        }
+      ],
+      "segmentSlices": [
+        {
+          "scene": "S05",
+          "localStartFrame": 0,
+          "durationInFrames": 240,
+          "sourceStartFrame": 0
+        },
+        {
+          "scene": "S06",
+          "localStartFrame": 0,
+          "durationInFrames": 161,
+          "sourceStartFrame": 240
+        }
+      ]
+    },
+    {
+      "activeFile": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "activeSha256": "d23070ba80347deb926fad75f8060d92bcfdd73be6d4beae59efc1626605986f",
+      "globalStartFrame": 1041,
+      "globalEndFrameExclusive": 1402,
+      "terminalPaddingSamples": 448,
+      "gain": 0.8,
+      "clips": [
+        {
+          "original": "production/vo-original/s07-s09-continuous-review.mp3",
+          "sha256": "ae3bcec7ccd80ed3373d65f80969d91e546544d5a0336aa8673b0c206dda15b0",
+          "uploadedName": "Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password..mp3",
+          "decodedSamples": 577152,
+          "durationSeconds": 12.024,
+          "peakDbfs": -2.658,
+          "rmsDbfs": -21.429,
+          "globalStartFrame": 1041,
+          "activeStartSample": 0,
+          "sourceStartSample": 0
+        }
+      ],
+      "segmentSlices": [
+        {
+          "scene": "S07",
+          "localStartFrame": 21,
+          "durationInFrames": 159,
+          "sourceStartFrame": 0
+        },
+        {
+          "scene": "S08",
+          "localStartFrame": 0,
+          "durationInFrames": 150,
+          "sourceStartFrame": 159
+        },
+        {
+          "scene": "S09",
+          "localStartFrame": 0,
+          "durationInFrames": 52,
+          "sourceStartFrame": 309
+        }
+      ]
+    },
+    {
+      "activeFile": "public/audio/voiceover/cta-s11.wav",
+      "activeSha256": "bed7a1d546de224361be7f00eda8791fdce7949ca099262a86611193f284c0a3",
+      "globalStartFrame": 1803,
+      "globalEndFrameExclusive": 1958,
+      "terminalPaddingSamples": 320,
+      "gain": 0.8,
+      "clips": [
+        {
+          "original": "production/vo-original/s11-cta.mp3",
+          "sha256": "3d758f4a72721921ab9aeea277299b5dba066e4c12cfbf79d81bccc3b89498a8",
+          "uploadedName": "Kalau kamu pernah lupa password Windows, waktu itu ngatasinnya gimana Coba tulis di kolom komentar..mp3",
+          "decodedSamples": 247680,
+          "durationSeconds": 5.16,
+          "peakDbfs": -0.901,
+          "rmsDbfs": -18.197,
+          "globalStartFrame": 1803,
+          "activeStartSample": 0,
+          "sourceStartSample": 0
+        }
+      ],
+      "segmentSlices": [
+        {
+          "scene": "S11",
+          "localStartFrame": 0,
+          "durationInFrames": 155,
+          "sourceStartFrame": 0
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Four original MP3s retained byte-identical; no speech removal or processing besides decode/resample to mono PCM and gain in playback.",
+    "S05/S06 and S11 mapping based on supplied names and durations; S07-S09 mapping provisional based on intended range and acoustic gaps; transcript coverage not verified.",
+    "Locked scene boundaries, narration guide, SRT and motion cue gates remain unchanged pending ASR and sync review. S10 has no new recording."
+  ]
+}

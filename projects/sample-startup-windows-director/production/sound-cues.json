@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "Scene02 v7 approved: click frames aligned with natural cursor (S02 130/216/355/413). Other scenes/SFX unchanged. User VO pending.",
+  "notes": "Legacy preview playback migrated to canonical single track, exact previous gains and lengths retained. Old S03 composite counted once. SFX not ACC, external CC0 provenance not established; do not claim audition-v1/production sound compliance.",
   "cues": [
     {
       "id": "s01-answer",
@@ -13,7 +13,7 @@
       "endFrame": 689,
       "status": "ready",
       "file": "audio/sfx/soft_editorial_tick.wav",
-      "gainDb": -19,
+      "gainDb": -13.979400086720375,
       "source": {
         "kind": "own",
         "title": "original subtle accent tick"
@@ -29,7 +29,7 @@
       "endFrame": 744,
       "status": "ready",
       "file": "audio/sfx/soft_editorial_tick.wav",
-      "gainDb": -21,
+      "gainDb": -16.478174818886377,
       "source": {
         "kind": "own",
         "title": "original subtle accent tick"
@@ -42,10 +42,10 @@
       "action": "Klik kanan file Excel",
       "startFrame": 985,
       "impactFrame": 985,
-      "endFrame": 989,
+      "endFrame": 988,
       "status": "ready",
       "file": "audio/sfx/single_click_realistic.wav",
-      "gainDb": -22,
+      "gainDb": -14.89454989793388,
       "source": {
         "kind": "own",
         "title": "single click derived from bundled double-click SFX"
@@ -58,10 +58,10 @@
       "action": "Show more options",
       "startFrame": 1071,
       "impactFrame": 1071,
-      "endFrame": 1075,
+      "endFrame": 1074,
       "status": "ready",
       "file": "audio/sfx/single_click_realistic.wav",
-      "gainDb": -24,
+      "gainDb": -15.917600346881503,
       "source": {
         "kind": "own",
         "title": "single click derived from bundled double-click SFX"
@@ -74,10 +74,10 @@
       "action": "Desktop create shortcut",
       "startFrame": 1210,
       "impactFrame": 1210,
-      "endFrame": 1214,
+      "endFrame": 1213,
       "status": "ready",
       "file": "audio/sfx/single_click_realistic.wav",
-      "gainDb": -22,
+      "gainDb": -14.89454989793388,
       "source": {
         "kind": "own",
         "title": "single click derived from bundled double-click SFX"
@@ -90,10 +90,10 @@
       "action": "Minimize Explorer",
       "startFrame": 1268,
       "impactFrame": 1268,
-      "endFrame": 1272,
+      "endFrame": 1271,
       "status": "ready",
       "file": "audio/sfx/single_click_realistic.wav",
-      "gainDb": -25,
+      "gainDb": -16.478174818886377,
       "source": {
         "kind": "own",
         "title": "single click derived from bundled double-click SFX"
@@ -103,32 +103,16 @@
       "id": "s03-win-r",
       "scene": "S03",
       "kind": "keyboard",
-      "action": "Windows+R opens Run dialog",
-      "startFrame": 1409,
+      "action": "Composite legacy WAV: Win+R, typing shell:startup, Enter (one playback)",
+      "startFrame": 1335,
       "impactFrame": 1409,
-      "endFrame": 1416,
+      "endFrame": 1634,
       "status": "ready",
       "file": "audio/sfx/scene03-preview-cues.wav",
-      "gainDb": -26,
+      "gainDb": -0.9151498112135024,
       "source": {
         "kind": "own",
-        "title": "Scene03 original preview keyboard sound track"
-      }
-    },
-    {
-      "id": "s03-enter",
-      "scene": "S03",
-      "kind": "keyboard",
-      "action": "Enter opens Startup folder",
-      "startFrame": 1540,
-      "impactFrame": 1540,
-      "endFrame": 1547,
-      "status": "ready",
-      "file": "audio/sfx/scene03-preview-cues.wav",
-      "gainDb": -26,
-      "source": {
-        "kind": "own",
-        "title": "Scene03 original preview keyboard sound track"
+        "title": "Scene03 original preview keyboard track, composite 10s"
       }
     },
     {
@@ -141,11 +125,44 @@
       "endFrame": 1904,
       "status": "ready",
       "file": "audio/sfx/scene04-preview-cues.wav",
-      "gainDb": -26,
+      "gainDb": -1.938200260161128,
       "source": {
         "kind": "own",
         "title": "Scene04 preview original keyboard cue track"
       }
+    },
+    {
+      "id": "s05-result-omit",
+      "scene": "S05",
+      "kind": "silence",
+      "action": "Login and Excel auto-launch",
+      "startFrame": 1905,
+      "impactFrame": 1905,
+      "endFrame": 2090,
+      "status": "omit",
+      "reason": "Draft review; no fake click or unreviewed asset. Consider CC0 motion texture after VO."
+    },
+    {
+      "id": "s05-cta-omit",
+      "scene": "S05",
+      "kind": "silence",
+      "action": "Question and comment CTA",
+      "startFrame": 2091,
+      "impactFrame": 2091,
+      "endFrame": 2294,
+      "status": "omit",
+      "reason": "Draft review; keep narration focus until sound audition."
+    },
+    {
+      "id": "s06-cover-omit",
+      "scene": "S06",
+      "kind": "silence",
+      "action": "Silent mini-demo and hero",
+      "startFrame": 2295,
+      "impactFrame": 2295,
+      "endFrame": 2444,
+      "status": "omit",
+      "reason": "Maintain silent cover decision."
     }
   ]
 }

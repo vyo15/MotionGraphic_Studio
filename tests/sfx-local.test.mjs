@@ -77,3 +77,57 @@ test('mouse import requires source original hash and preserves exact bytes throu
  assert.deepEqual(fs.readFileSync(path.join(out,'public/audio/sfx/mouse-fixture.wav')),b);
  const cue=JSON.parse(fs.readFileSync(path.join(out,'production/sound-cues.json'))).cues[0];assert.equal(cue.mouseAction,'single-click');assert.equal(cue.source.originalSha256,a.source.originalSha256);
 }));
+
+test('transition usage varies across scenes while ordinary movement stays scene-local',()=>tmp(d=>{
+ const original=library.find(a=>a.id==='starter-ui-click');assert.ok(original);
+ const common={...original,source:{kind:'licensed-other',title:'Fixture only',creator:'Fixture',license:'CC0-1.0',sourceUrl:'https://example.com/fixture'},rightsEvidence:'Selection fixture only',character:'synthetic',tags:['motion','transition','whoosh'],reviewStatus:'fixture',auditionPreferences:[]};
+ const assets=[{...common,id:'fixture-transition-a'},{...common,id:'fixture-transition-b'}];
+ const make=event=>({schemaVersion:1,cues:[0,1].map(i=>({id:'fixture-cue-'+i,scene:'S0'+(i+1),action:'Transition fixture',status:'ready',impactFrame:20+i*60,character:'synthetic',role:'transition',policy:'audition-v1',tags:['motion','transition','whoosh'],targetDurationFrames:8,motionSound:{target:'fixture panel',event,scale:'medium',required:true,reason:'Test only'}}))});
+ for(const [event,expected] of [['transition',['fixture-transition-a','fixture-transition-b']],['move',['fixture-transition-a','fixture-transition-a']]]){
+  const out=path.join(d,event);prepare(manifest,make(event),out,assets);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'production/sound-cues.json'),'utf8')).cues.map(c=>c.assetId),expected);
+ }
+}));
+
+test('verified Wyzowl auto selects draft contextual motion without approval',()=>{
+ const pack=library.filter(a=>a.id.startsWith('wyzowl-')); if(!pack.length)return;
+ const request={policy:'audition-v1',role:'transition',character:'synthetic',tags:['motion','transition','whoosh','air'],fps:30,maxDurationFrames:20,targetDurationFrames:10,motionSound:{target:'panel',event:'transition',scale:'medium',reason:'slide',required:true},usage:new Map()};
+ const first=selectAsset(pack,request);assert.equal(first.reviewStatus,'pending-listening');request.usage.set(first.id,1);assert.notEqual(selectAsset(pack,request).id,first.id);
+ assert.throws(()=>selectAsset(pack.map(a=>({...a,sha256:'0'.repeat(64)})),request),/Tidak ada/);
+ assert.throws(()=>selectAsset(pack,{...request,motionSound:undefined}),/Tidak ada/);
+ assert.throws(()=>selectAsset(pack,{...request,character:'recorded'}),/Tidak ada/);
+ assert.throws(()=>selectAsset(pack.map(a=>({...a,auditionPreferences:[{role:'transition',preference:'dont-use'}]})),request),/Tidak ada/);
+});
+
+// Real pinned Wyzowl assets; metadata selection tests, not listening or render QA.
+const wyzowlPack=library.filter(a=>a.id.startsWith('wyzowl-'));
+const contextRequest=(reason,extra={})=>({policy:'audition-v1',role:'transition',character:'synthetic',tags:['motion','transition'],fps:30,maxDurationFrames:30,motionSound:{target:'panel',event:'transition',scale:'medium',reason,required:true},...extra});
+test('contextual generic and smooth slides never rotate into specialized motion families',{skip:!wyzowlPack.length},()=>{
+ const r=contextRequest('smooth slide tanpa mengganggu VO',{targetDurationFrames:12,usage:new Map()});
+ const chosen=[];for(let i=0;i<8;i++){const a=selectAsset(wyzowlPack,{...r,lastTransitionId:chosen.at(-1)});assert.match(a.id,/^wyzowl-whoosh-(fast|medium)-/);assert.notEqual(a.id,chosen.at(-1));chosen.push(a.id);r.usage.set(a.id,(r.usage.get(a.id)??0)+1);}
+ assert.ok(new Set(chosen).size>=2);
+ for(const reason of ['perpindahan biasa','tanpa zoom, slide biasa','slide biasa tanpa paper flip'])assert.match(selectAsset(wyzowlPack,contextRequest(reason)).id,/^wyzowl-(whoosh|swish)-/);
+});
+test('context recognizes direction, material and gesture; explicit tags take precedence',{skip:!wyzowlPack.length},()=>{
+ const cases=[['paper slide halus',/^wyzowl-(foley-paper-slide|props-page-turn)$/],['zoom masuk',/^wyzowl-move-zoom-in$/],['zoom keluar',/^wyzowl-move-zoom-out$/],['reverse collapse',/^wyzowl-reverse-whoosh-/],['digital morph',/^wyzowl-transform-morph$/],['glitch',/^wyzowl-digital-glitch-subtle$/],['swipe layar',/^wyzowl-swipe-/],['zip in',/^wyzowl-zip-in-soft$/],['zip out',/^wyzowl-zip-out-soft$/],['stretch',/^wyzowl-transform-stretch$/],['shrink',/^wyzowl-transform-shrink$/]];
+ for(const [reason,expected] of cases)assert.match(selectAsset(wyzowlPack,contextRequest(reason)).id,expected,reason);
+ assert.equal(selectAsset(wyzowlPack,contextRequest('zoom in',{tags:['motion','transition','zoom-out']})).id,'wyzowl-move-zoom-out');
+ assert.equal(selectAsset(wyzowlPack,contextRequest('zoom out',{tags:['motion','transition','zoom']})).id,'wyzowl-move-zoom-out');
+ assert.throws(()=>selectAsset(wyzowlPack,contextRequest('paper slide',{tags:['motion','transition','whoosh']})),/Tidak ada/);
+});
+test('intensity and duration fit outrank diversity; explicit candidate remains possible',{skip:!wyzowlPack.length},()=>{
+ const r=contextRequest('reverse collapse',{intensity:'subtle',usage:new Map([['wyzowl-reverse-whoosh-short-soft',99]])});
+ assert.equal(selectAsset(wyzowlPack,r).id,'wyzowl-reverse-whoosh-short-soft');
+ assert.equal(selectAsset(wyzowlPack,{...r,intensity:'strong'}).id,'wyzowl-reverse-whoosh-short-strong');
+ const soft=wyzowlPack.filter(a=>a.id.startsWith('wyzowl-whoosh-')&&a.tags.includes('soft'));
+ assert.equal(selectAsset(soft,contextRequest('smooth slide',{intensity:'subtle',targetDurationFrames:8,usage:new Map([['wyzowl-whoosh-fast-soft',99]])})).id,'wyzowl-whoosh-fast-soft');
+ assert.equal(selectAsset(wyzowlPack,contextRequest('slide biasa',{assetId:'wyzowl-move-zoom-out'})).id,'wyzowl-move-zoom-out');
+ assert.throws(()=>selectAsset(wyzowlPack,contextRequest('zoom in',{maxDurationFrames:5})),/Tidak ada/);
+});
+test('prepare processes transitions chronologically, retains exact bytes, deterministic and no approval',{skip:!wyzowlPack.length},()=>tmp(d=>{
+ const q={schemaVersion:1,cues:[1,0].map(i=>({...contextRequest('smooth slide',{targetDurationFrames:8}),id:'transition-'+i,scene:'S0'+(i+1),action:'smooth slide',impactFrame:20+i*60,status:'ready'}))};
+ const out=path.join(d,'staging'),other=path.join(d,'other');prepare(manifest,q,out,wyzowlPack);prepare(manifest,q,other,wyzowlPack);
+ const rel='production/sound-cues.json',doc=JSON.parse(fs.readFileSync(path.join(out,rel)));assert.deepEqual(doc.cues.map(c=>c.impactFrame),[20,80]);assert.notEqual(doc.cues[0].assetId,doc.cues[1].assetId);assert.equal(doc.status,'review');assert.deepEqual(fs.readFileSync(path.join(out,rel)),fs.readFileSync(path.join(other,rel)));
+ for(const c of doc.cues){const a=wyzowlPack.find(x=>x.id===c.assetId);assert.equal(createHash('sha256').update(fs.readFileSync(path.join(out,'public',c.file))).digest('hex'),a.sha256);assert.equal(c.impactFrame-c.startFrame,Math.round(a.impactSample/a.sampleRate*manifest.fps));assert.ok(c.endFrame<(c.scene==='S01'?60:120));}
+ assert.equal(JSON.parse(fs.readFileSync(path.join(out,'production/sfx-provider-log.json'))).listeningQA,'not-tested');
+}));

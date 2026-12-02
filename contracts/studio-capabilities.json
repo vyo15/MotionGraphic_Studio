@@ -65,7 +65,7 @@
   "productionStandards": {
     "motionDirection": "3.0",
     "motionPlanContract": "focus-driven-v1",
-    "projectRules": "2.4",
+    "projectRules": "2.5",
     "editableContract": "studio-direct-v4",
     "motionQA": "npm run qa:motion -- <folder-addon>",
     "motionQAAll": "npm run qa:motion -- --all",

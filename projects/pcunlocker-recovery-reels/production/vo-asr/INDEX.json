@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "generator": "auto-vo-asr-v1",
+  "status": "REVIEW_ONLY",
+  "model": "small",
+  "language": "id",
+  "note": "Current active playback sources and optional drop-folder inputs. Audio-local timestamps; see VO-TIMELINE.json for mapped candidate. No ACC or applied caption. Compare source SHA and listen before use.",
+  "entries": [
+    {
+      "file": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
+      "sourceSha256": "ec1122540f4640a281c7ea4b53f1a27bede641b1e6d43ce817c1a0aea2b346ad",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 6800,
+      "transcript": "Pasuar lupa akun terkunci, mana banyak fail penting di dalamnya. Masa ini harus install ulang Windows.",
+      "candidate": "production/vo-asr/ec1122540f4640a281c7ea4b53f1a27bede641b1e6d43ce817c1a0aea2b346ad-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "7bd56f0d4c90c1ccf10e168588fd5b88604c8dff08e42a69ed6e5bc81c24c759",
+      "playbackSha256": "85690ff997f9f9e02d632b6be701b245c5a96f24dd3f7799f261d2c62369843e",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 16"
+        ]
+      }
+    },
+    {
+      "file": "public/audio/voiceover/response-s03-s04.wav",
+      "sourceSha256": "11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 8366.667,
+      "transcript": "Aids, tenang dulu, jangan buru-buru install ulang, kamu bisa coba aplikasi yang satu ini, namanya PC Unlocker.",
+      "candidate": "production/vo-asr/11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "d450add56966a1b6a158cb2d93b8d2c89aad40acf083914d3a16033f8871271c",
+      "playbackSha256": "074273ed4f1dfd1e75a23b24313c9711d36a912ac3be13b52ea76495a94734ed"
+    },
+    {
+      "file": "public/audio/voiceover/prep-s05-s06.wav",
+      "sourceSha256": "b6c097a9f4e2a22565f36cf0c254170a5b05a4558d03a791b28c97c74124ad60",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 13366.667,
+      "transcript": "kerennya cukup simple, kamu tinggal download PC On Locker buat flash disk bootable, lalu booting seperti biasa menggunakan flash disk tadi setelah aplikasinya terbuka, kamu bakal melihat daftar akun local windows yang terdeteksi",
+      "candidate": "production/vo-asr/b6c097a9f4e2a22565f36cf0c254170a5b05a4558d03a791b28c97c74124ad60-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "a66c7aa7039e8bd83bcee4dabf473c920469d5261c582f18ed6d1bb002f041da",
+      "playbackSha256": "4126270c807e878aeac951432a07c89830a9fea378b4e67ba413455e19963a22",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 21"
+        ]
+      }
+    },
+    {
+      "file": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "sourceSha256": "d23070ba80347deb926fad75f8060d92bcfdd73be6d4beae59efc1626605986f",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 12033.333,
+      "transcript": "Nah disini kamu tinggal pilih akun Windows kamu yang lupa password, lalu klik Reset Password Setelah itu kamu bisa masukin password baru, lalu klik OK Kalau sudah berhasil, tinggal restart komputernya",
+      "candidate": "production/vo-asr/d23070ba80347deb926fad75f8060d92bcfdd73be6d4beae59efc1626605986f-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "757486042a42061c57406a94f632918930d619a9ea98a0a3db0bbb233c81fa4c",
+      "playbackSha256": "02b2d87814f14a12409a05b56b717df694559418e33c33ba1c8cc259ab6b3bda"
+    },
+    {
+      "file": "public/audio/voiceover/result-s10.wav",
+      "sourceSha256": "eeb8de4e2435083a72596427966af4238f05b74340500c577cb3618d35415ee8",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 3866.667,
+      "transcript": "Nah sekarang kamu bisa coba login lagi, gak perlu install ulangan",
+      "candidate": "production/vo-asr/eeb8de4e2435083a72596427966af4238f05b74340500c577cb3618d35415ee8-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "6f4f40717abfb6af2153d5e179cbb5624f92df3bdd7949c71560e8511a2b5d47",
+      "playbackSha256": "d315b0c604a9c18273e8632262977fb2f9fe508d92db21fc76e95f45d10ff4d4"
+    },
+    {
+      "file": "public/audio/voiceover/cta-s11.wav",
+      "sourceSha256": "bed7a1d546de224361be7f00eda8791fdce7949ca099262a86611193f284c0a3",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 5166.667,
+      "transcript": "Kalo kamu pernah lupa password Windows, waktu itu ngatasinya gimana, coba tulis di kolom komentar.",
+      "candidate": "production/vo-asr/bed7a1d546de224361be7f00eda8791fdce7949ca099262a86611193f284c0a3-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "8c706ee32ecdc72363f6cc6c6523defab319493fa56383bea4e685258bf409ab",
+      "playbackSha256": "8d5ba54550183ee6e55654d25bf01cee10821db29fd540361701b040ba82f9ac"
+    }
+  ]
+}

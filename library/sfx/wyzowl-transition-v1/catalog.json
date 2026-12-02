@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "wyzowl-whoosh-fast-medium",
+      "file": "audio/wyzowl-whoosh-fast-medium.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "whoosh-fast-medium",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-medium.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "whoosh-fast-medium.wav",
+        "originalSha256": "b3cf3c589e738a62c1cc9bd3f620b69c831b64616427fdce57ba073d2a357a0d"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 4608,
+      "gainDb": -19,
+      "sha256": "b3cf3c589e738a62c1cc9bd3f620b69c831b64616427fdce57ba073d2a357a0d",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Perpindahan panel atau slide",
+      "alignmentBasis": "Upstream sync.at=0.096 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/whooshes/whoosh-fast-medium.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-whoosh-fast-soft",
+      "file": "audio/wyzowl-whoosh-fast-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "whoosh-fast-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "whoosh-fast-soft.wav",
+        "originalSha256": "ecc83a9cab2342eba9fa71dc321776156ffefbdcda2c672298fda385a4e0a103"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 4752,
+      "gainDb": -18,
+      "sha256": "ecc83a9cab2342eba9fa71dc321776156ffefbdcda2c672298fda385a4e0a103",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Perpindahan panel atau slide",
+      "alignmentBasis": "Upstream sync.at=0.099 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/whooshes/whoosh-fast-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-whoosh-medium-medium",
+      "file": "audio/wyzowl-whoosh-medium-medium.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "whoosh-medium-medium",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-medium.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "whoosh-medium-medium.wav",
+        "originalSha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 10032,
+      "gainDb": -19,
+      "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Perpindahan panel atau slide",
+      "alignmentBasis": "Upstream sync.at=0.209 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/whooshes/whoosh-medium-medium.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-whoosh-medium-soft",
+      "file": "audio/wyzowl-whoosh-medium-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "whoosh-medium-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "whoosh-medium-soft.wav",
+        "originalSha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 10992,
+      "gainDb": -18,
+      "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Perpindahan panel atau slide",
+      "alignmentBasis": "Upstream sync.at=0.229 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/whooshes/whoosh-medium-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-swish-medium",
+      "file": "audio/wyzowl-swish-medium.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swish-medium",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-medium.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swish-medium.wav",
+        "originalSha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 3648,
+      "gainDb": -19,
+      "sha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Typography / quick movement",
+      "alignmentBasis": "Upstream sync.at=0.076 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swishes-and-zips/swish-medium.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-swish-soft",
+      "file": "audio/wyzowl-swish-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swish-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swish-soft.wav",
+        "originalSha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 4080,
+      "gainDb": -18,
+      "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Typography / quick movement",
+      "alignmentBasis": "Upstream sync.at=0.085 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swishes-and-zips/swish-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-swish-hard",
+      "file": "audio/wyzowl-swish-hard.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "strong"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swish-hard",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-hard.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swish-hard.wav",
+        "originalSha256": "9001fbba7c50c7a3a60841fc35936f59b53d42257cb505cf1f16d40963bb5a9f"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 2592,
+      "gainDb": -20,
+      "sha256": "9001fbba7c50c7a3a60841fc35936f59b53d42257cb505cf1f16d40963bb5a9f",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Typography / quick movement",
+      "alignmentBasis": "Upstream sync.at=0.054 seconds; meets move-peak; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swishes-and-zips/swish-hard.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "move-peak",
+        "underVoiceoverDb": -4
+      }
+    },
+    {
+      "id": "wyzowl-zip-in-soft",
+      "file": "audio/wyzowl-zip-in-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft",
+        "zip-in"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "zip-in-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-in-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "zip-in-soft.wav",
+        "originalSha256": "6717856c6d9b034cdb741b606060c3ba73b7d029b532fc1b5319870e73507d57"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 14112,
+      "gainDb": -18,
+      "sha256": "6717856c6d9b034cdb741b606060c3ba73b7d029b532fc1b5319870e73507d57",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Typography / quick movement",
+      "alignmentBasis": "Upstream sync.at=0.294 seconds; meets arrival; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swishes-and-zips/zip-in-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "arrival",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-zip-out-soft",
+      "file": "audio/wyzowl-zip-out-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft",
+        "zip-out"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "zip-out-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-out-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "zip-out-soft.wav",
+        "originalSha256": "74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 1536,
+      "gainDb": -18,
+      "sha256": "74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Typography / quick movement",
+      "alignmentBasis": "Upstream sync.at=0.032 seconds; meets release; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swishes-and-zips/zip-out-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "release",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-swipe-fast-soft",
+      "file": "audio/wyzowl-swipe-fast-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swipe-fast-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-fast-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swipe-fast-soft.wav",
+        "originalSha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -17,
+      "sha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swipes/swipe-fast-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -1
+      }
+    },
+    {
+      "id": "wyzowl-swipe-medium-soft",
+      "file": "audio/wyzowl-swipe-medium-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swipe-medium-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swipe-medium-soft.wav",
+        "originalSha256": "283b80027d256476b872fe711d116c5c7ac0f2c1095953bc6d0458c85276e5eb"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -17,
+      "sha256": "283b80027d256476b872fe711d116c5c7ac0f2c1095953bc6d0458c85276e5eb",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swipes/swipe-medium-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -1
+      }
+    },
+    {
+      "id": "wyzowl-swipe-medium-firm",
+      "file": "audio/wyzowl-swipe-medium-firm.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "strong"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swipe-medium-firm",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-firm.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "swipe-medium-firm.wav",
+        "originalSha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -17,
+      "sha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/swipes/swipe-medium-firm.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -1
+      }
+    },
+    {
+      "id": "wyzowl-reverse-whoosh-short-soft",
+      "file": "audio/wyzowl-reverse-whoosh-short-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "reverse",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "reverse-whoosh-short-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "reverse-whoosh-short-soft.wav",
+        "originalSha256": "2fc7f9064b174d7d3be16797536f4bda51e4b3f497fe4558db190da2c555cb1d"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 16128,
+      "gainDb": -19,
+      "sha256": "2fc7f9064b174d7d3be16797536f4bda51e4b3f497fe4558db190da2c555cb1d",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Collapse / antisipasi",
+      "alignmentBasis": "Upstream sync.at=0.336 seconds; meets arrival; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/reverse-whooshes/reverse-whoosh-short-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "arrival",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-reverse-whoosh-short-strong",
+      "file": "audio/wyzowl-reverse-whoosh-short-strong.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "reverse",
+        "editorial",
+        "strong"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "reverse-whoosh-short-strong",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "reverse-whoosh-short-strong.wav",
+        "originalSha256": "975b6bd10bfa463165804760eb25e635096d7d46ef8ab1869afd33d5286974ad"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 16320,
+      "gainDb": -21,
+      "sha256": "975b6bd10bfa463165804760eb25e635096d7d46ef8ab1869afd33d5286974ad",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Collapse / antisipasi",
+      "alignmentBasis": "Upstream sync.at=0.34 seconds; meets arrival; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "arrival",
+        "underVoiceoverDb": -5
+      }
+    },
+    {
+      "id": "wyzowl-riser-1s-soft",
+      "file": "audio/wyzowl-riser-1s-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "riser",
+        "anticipation",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "riser-1s-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-1s-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "riser-1s-soft.wav",
+        "originalSha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 47136,
+      "gainDb": -19,
+      "sha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61",
+      "category": "anticipation",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Reveal dengan ruang antisipasi cukup",
+      "alignmentBasis": "Upstream sync.at=0.982 seconds; meets arrival; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/risers-and-fallers/riser-1s-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "arrival",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-move-zoom-in",
+      "file": "audio/wyzowl-move-zoom-in.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "transform",
+        "zoom",
+        "editorial",
+        "zoom-in"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "move-zoom-in",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/bounce-spin-zoom/move-zoom-in.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "move-zoom-in.wav",
+        "originalSha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 23472,
+      "gainDb": -19,
+      "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Zoom kamera",
+      "alignmentBasis": "Upstream sync.at=0.489 seconds; meets arrival; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/bounce-spin-zoom/move-zoom-in.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "arrival",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-move-zoom-out",
+      "file": "audio/wyzowl-move-zoom-out.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "transform",
+        "zoom",
+        "editorial",
+        "zoom-out"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "move-zoom-out",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/bounce-spin-zoom/move-zoom-out.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "move-zoom-out.wav",
+        "originalSha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Zoom kamera",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/bounce-spin-zoom/move-zoom-out.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-impact-light-soft",
+      "file": "audio/wyzowl-impact-light-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "settle",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impact-light-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "impact-light-soft.wav",
+        "originalSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 576,
+      "gainDb": -18,
+      "sha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Landing / kontak",
+      "alignmentBasis": "Upstream sync.at=0.012 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/impacts/impact-light-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-impact-medium-soft",
+      "file": "audio/wyzowl-impact-medium-soft.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "settle",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impact-medium-soft",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-soft.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "impact-medium-soft.wav",
+        "originalSha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 624,
+      "gainDb": -19,
+      "sha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Landing / kontak",
+      "alignmentBasis": "Upstream sync.at=0.013 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/impacts/impact-medium-soft.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-foley-paper-slide",
+      "file": "audio/wyzowl-foley-paper-slide.wav",
+      "character": "synthetic",
+      "tags": [
+        "foley",
+        "motion",
+        "paper",
+        "editorial",
+        "transition"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "foley-paper-slide",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "foley-paper-slide.wav",
+        "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 288,
+      "gainDb": -18,
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Tekstur kertas sintetis",
+      "alignmentBasis": "Upstream sync.at=0.006 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/foley/foley-paper-slide.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-foley-paper-touch",
+      "file": "audio/wyzowl-foley-paper-touch.wav",
+      "character": "synthetic",
+      "tags": [
+        "foley",
+        "motion",
+        "paper",
+        "editorial"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "foley-paper-touch",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-touch.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "foley-paper-touch.wav",
+        "originalSha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 1056,
+      "gainDb": -18,
+      "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Tekstur kertas sintetis",
+      "alignmentBasis": "Upstream sync.at=0.022 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/foley/foley-paper-touch.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-pop-medium-in",
+      "file": "audio/wyzowl-pop-medium-in.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "pop",
+        "reveal",
+        "editorial",
+        "settle"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "pop-medium-in",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-in.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "pop-medium-in.wav",
+        "originalSha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 528,
+      "gainDb": -18,
+      "sha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511",
+      "category": "pop-reveal",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Reveal / pop kecil",
+      "alignmentBasis": "Upstream sync.at=0.011 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/pops/pop-medium-in.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-pop-small-in",
+      "file": "audio/wyzowl-pop-small-in.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "pop",
+        "reveal",
+        "editorial",
+        "settle"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "pop-small-in",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-in.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "pop-small-in.wav",
+        "originalSha256": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 480,
+      "gainDb": -18,
+      "sha256": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+      "category": "pop-reveal",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Reveal / pop kecil",
+      "alignmentBasis": "Upstream sync.at=0.01 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/pops/pop-small-in.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-transform-morph",
+      "file": "audio/wyzowl-transform-morph.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "morph"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "transform-morph",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shape-changes/transform-morph.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "transform-morph.wav",
+        "originalSha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 96,
+      "gainDb": -19,
+      "sha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Morph / perubahan bentuk",
+      "alignmentBasis": "Upstream sync.at=0.002 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/shape-changes/transform-morph.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-transform-shrink",
+      "file": "audio/wyzowl-transform-shrink.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "shrink"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "transform-shrink",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shape-changes/transform-shrink.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "transform-shrink.wav",
+        "originalSha256": "bd86c87ce1c9f15cf42b0a979d2fddc13b4782a56f88f7e4148dedd2d87ffe97"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "bd86c87ce1c9f15cf42b0a979d2fddc13b4782a56f88f7e4148dedd2d87ffe97",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Morph / perubahan bentuk",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/shape-changes/transform-shrink.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-transform-stretch",
+      "file": "audio/wyzowl-transform-stretch.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "stretch"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "transform-stretch",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shape-changes/transform-stretch.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "transform-stretch.wav",
+        "originalSha256": "68d837207fdd9e569c3bd7b25080f14f05d6c810af16aa0d0e074edf30c7ef11"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "68d837207fdd9e569c3bd7b25080f14f05d6c810af16aa0d0e074edf30c7ef11",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Morph / perubahan bentuk",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/shape-changes/transform-stretch.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-props-page-turn",
+      "file": "audio/wyzowl-props-page-turn.wav",
+      "character": "synthetic",
+      "tags": [
+        "foley",
+        "motion",
+        "transition",
+        "paper",
+        "editorial"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "props-page-turn",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/everyday-props/props-page-turn.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "props-page-turn.wav",
+        "originalSha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Page turn sintetis",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/everyday-props/props-page-turn.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -3
+      }
+    },
+    {
+      "id": "wyzowl-digital-blip-subtle",
+      "file": "audio/wyzowl-digital-blip-subtle.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "digital-blip-subtle",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-blip-subtle.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "digital-blip-subtle.wav",
+        "originalSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 528,
+      "gainDb": -18,
+      "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Digital state / glitch / scan",
+      "alignmentBasis": "Upstream sync.at=0.011 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/digital/digital-blip-subtle.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-digital-glitch-subtle",
+      "file": "audio/wyzowl-digital-glitch-subtle.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "motion",
+        "transition",
+        "transform",
+        "glitch",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "digital-glitch-subtle",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-glitch-subtle.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "digital-glitch-subtle.wav",
+        "originalSha256": "0d19e6785f156881ef01366b2677b7ad59b443893c166dc6cc08c9f3686c786c"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 960,
+      "gainDb": -18,
+      "sha256": "0d19e6785f156881ef01366b2677b7ad59b443893c166dc6cc08c9f3686c786c",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Digital state / glitch / scan",
+      "alignmentBasis": "Upstream sync.at=0.02 seconds; meets instant; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/digital/digital-glitch-subtle.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "instant",
+        "underVoiceoverDb": -2
+      }
+    },
+    {
+      "id": "wyzowl-digital-scan-subtle",
+      "file": "audio/wyzowl-digital-scan-subtle.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "digital-scan-subtle",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-scan-subtle.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "digital-scan-subtle.wav",
+        "originalSha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f"
+      },
+      "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json.",
+      "impactSample": 0,
+      "gainDb": -18,
+      "sha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Digital state / glitch / scan",
+      "alignmentBasis": "Upstream sync.at=0 seconds; meets action-start; audition actual motion before approval.",
+      "upstream": {
+        "path": "sounds/digital/digital-scan-subtle.wav",
+        "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+        "syncMeets": "action-start",
+        "underVoiceoverDb": -2
+      }
+    }
+  ]
+}

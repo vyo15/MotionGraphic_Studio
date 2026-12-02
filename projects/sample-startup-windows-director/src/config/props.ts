@@ -1,13 +1,19 @@
 export type VideoProps = {
+  voiceEnabled?: boolean;
   showVoGuide?: boolean;
   showSubtitles?: boolean;
   showDraftCaptions?: boolean;
   backgroundColor?: string;
+  showSfx?: boolean;
+  sfxGain?: number;
 };
-// VO Guide is ON in Studio review; CapCut HQ temporarily disables it.
+// Clean motion default; native VO guide remains available via showSubtitles and VOGuide composition.
 export const DEFAULT_PROPS:Required<VideoProps>={
+  voiceEnabled:true,
   showVoGuide:true,
-  showSubtitles:true,
+  showSubtitles:false,
+  showSfx:true,
+  sfxGain:1,
   showDraftCaptions:false,
   backgroundColor:'#F7F7F5'
 };

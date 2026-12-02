@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scene": "S02",
+  "status": "REVIEW_AUDIO_ACTIVE_SYNC_PENDING",
+  "originals": [
+    {
+      "file": "production/vo-original/S02-part-01.mp3",
+      "sha256": "bfa5433c0fdfdcaee48958836d9e89b1af93dc2762d37cfc9e37e9581467d2cc",
+      "samplesDecoded": 423936
+    },
+    {
+      "file": "production/vo-original/S02-part-02.mp3",
+      "sha256": "94541fbcce1c59de8ac7d97dce6b08738146fb00b75d3c10a818bd39856d3e06",
+      "samplesDecoded": 178560
+    }
+  ],
+  "active": {
+    "file": "public/audio/voiceover/s02-review.wav",
+    "sha256": "c37313cb44ca52611c127641c08bc1a4eda8d102694cdaaf415b5fc6f4d3e404"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "durationSeconds": 12.552,
+  "playbackRate": 1,
+  "sourceSamples": 602496,
+  "joinSample": 423936,
+  "joinSeconds": 8.832,
+  "joinEdgeSamples": [
+    0,
+    0
+  ],
+  "insertedSamples": 0,
+  "removedSamples": 0,
+  "pitchCorrectionSemitones": 0,
+  "gainCorrectionDb": 0,
+  "partMetrics": [
+    {
+      "durationSeconds": 8.832,
+      "integratedLUFS": -19.0,
+      "truePeakDbTP": -0.4,
+      "f0HzMedian": 119.98
+    },
+    {
+      "durationSeconds": 3.72,
+      "integratedLUFS": -19.4,
+      "truePeakDbTP": -3.3,
+      "f0HzMedian": 113.39
+    }
+  ],
+  "edl": [
+    {
+      "action": "copy",
+      "source": "production/vo-original/S02-part-01.mp3",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 423936,
+      "outputStartSample": 0
+    },
+    {
+      "action": "copy",
+      "source": "production/vo-original/S02-part-02.mp3",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 178560,
+      "outputStartSample": 423936
+    }
+  ],
+  "note": "Decoded PCM samples retained exactly; zero-to-zero seam, no crossfade, pitch, gain, or tempo edit. Original MP3 retained byte-identical. F0 is acoustic measurement not proof of lexical boundary or prosody quality; no verified ASR or perceptual sign-off. Draft word pun follows supplied recording label; actual lexical alignment pending. Full starts at frame 855; segment starts at 0; duration 377 frames. Visual/guide timing unchanged.",
+  "integratedLUFS": -19.2,
+  "truePeakDbTP": -0.4
+}

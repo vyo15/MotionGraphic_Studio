@@ -1,19 +1,56 @@
 import React from 'react';
-import {Audio,Sequence,staticFile} from 'remotion';
-import soundCues from '../../production/sound-cues.json';
-// Opening A: legacy scene-local playback only. No additional global audio track.
-const assets:Record<string,string>={
-  'audio/sfx/keyboard-typing-01.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/keyboard-typing-01.wav'),
-  'audio/sfx/dustyroom-cgs-27.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-27.wav'),
-  'audio/sfx/transition-swoosh-adh-01.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/transition-swoosh-adh-01.wav'),
-  'audio/sfx/dustyroom-cgs-16.wav':staticFile('videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-16.wav'),
-};
-export const OpeningSoundA:React.FC<{scene:'S01'|'S02';volume:number}>=({scene,volume})=>{
- const offset=scene==='S01'?0:150;
- return <>{soundCues.cues.filter(c=>c.scene===scene&&c.status==='ready'&&c.file&&assets[c.file]).map(c=>{
-  const duration=c.endFrame-c.startFrame+1;
-  const gain=Math.min(1,Math.max(0,volume/0.85*Math.pow(10,(c.gainDb??0)/20)));
-  const fade=(c as {previewTrimFadeFrames?:number}).previewTrimFadeFrames??0;
-  return <Sequence key={c.id} name={c.id} from={c.startFrame-offset} durationInFrames={duration} layout="none"><Audio src={assets[c.file!]} volume={f=>gain*(fade?Math.max(0,Math.min(1,(duration-1-f)/fade)):1)}/></Sequence>;
- })}</>;
-};
+import {Sequence,Audio,staticFile} from 'remotion';
+// Literal legacy scene-local playback; aligned to production/sound-cues.json for Living Editorial B smooth tail revision.
+// Any future edit to timing/gain must update both and re-check parity.
+export const OpeningSoundA:React.FC<{scene:'S01'|'S02'|'S03'|'S04'|'S05'|'S06'|'S07'|'S08'|'S09'|'S10';volume:number}>=({scene,volume})=><>
+{scene==='S01' && <>
+<Sequence name="S01-A-typing-1" from={3} durationInFrames={20} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/keyboard-typing-01.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.223872113857))*Math.max(0,Math.min(1,(19-f)/2))}/></Sequence>
+<Sequence name="S01-A-error-1" from={24} durationInFrames={12} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-27.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.177827941004))}/></Sequence>
+<Sequence name="S01-A-typing-2" from={42} durationInFrames={25} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/keyboard-typing-01.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.223872113857))*Math.max(0,Math.min(1,(24-f)/3))}/></Sequence>
+<Sequence name="S01-A-error-2" from={68} durationInFrames={12} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-27.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.223872113857))}/></Sequence>
+<Sequence name="S01-A-typing-3" from={84} durationInFrames={17} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/keyboard-typing-01.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.223872113857))*Math.max(0,Math.min(1,(16-f)/2))}/></Sequence>
+<Sequence name="S01-A-lockout" from={102} durationInFrames={12} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-27.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.316227766017))}/></Sequence>
+</>}
+{scene==='S02' && <>
+<Sequence name="S02-A-zoom-out" from={2} durationInFrames={17} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-move-zoom-out.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.707945784384))}/></Sequence>
+<Sequence name="S02-A-files" from={28} durationInFrames={2} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-pop-medium-in.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.298538261892))}/></Sequence>
+<Sequence name="S02-center-slam" from={93} durationInFrames={7} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-impact-medium-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.512861383991))}/></Sequence>
+</>}
+{scene==='S03' && <>
+<Sequence name="S03-panel-alert-tetot" from={6} durationInFrames={5} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-digital-blip-subtle.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.732824533139))}/></Sequence>
+<Sequence name="S03-rejection-stamp" from={57} durationInFrames={30} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-23.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.251188643151))*Math.max(0,Math.min(1,(29-f)/10))}/></Sequence>
+</>}
+{scene==='S04' && <>
+<Sequence name="S04-shape-transform-whoosh" from={0} durationInFrames={25} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-transform-morph.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.901571137606))*Math.max(0,Math.min(1,(24-f)/2))}/></Sequence>
+<Sequence name="S04-logo-settle" from={43} durationInFrames={5} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-impact-light-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.412097519097))}/></Sequence>
+</>}
+{scene==='S05' && <>
+<Sequence name="S05-iso-reveal" from={43} durationInFrames={17} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-whoosh-medium-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.588843655356))}/></Sequence>
+<Sequence name="S05-usb-arrive" from={124} durationInFrames={5} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-impact-light-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.412097519097))}/></Sequence>
+<Sequence name="S05-transfer" from={130} durationInFrames={9} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-swipe-medium-firm.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.457088189615))}/></Sequence>
+<Sequence name="S05-screen-reveal" from={169} durationInFrames={17} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-move-zoom-in.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.630957344480))*Math.max(0,Math.min(1,(16-f)/2))}/></Sequence>
+<Sequence name="S05-recovery-ready" from={192} durationInFrames={5} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-digital-blip-subtle.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.653130552647))}/></Sequence>
+</>}
+{scene==='S06' && <>
+<Sequence name="S06-app-reveal" from={4} durationInFrames={7} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-swipe-fast-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.776247116629))}/></Sequence>
+</>}
+{scene==='S07' && <>
+<Sequence name="S07-row-click" from={53} durationInFrames={6} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.281838293126))}/></Sequence>
+<Sequence name="S07-button-click" from={129} durationInFrames={6} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.281838293126))}/></Sequence>
+<Sequence name="S07-dialog-reveal" from={154} durationInFrames={2} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-pop-medium-in.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.237137370566))}/></Sequence>
+</>}
+{scene==='S08' && <>
+<Sequence name="S08-button-click" from={99} durationInFrames={6} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.281838293126))}/></Sequence>
+<Sequence name="S08-state-change" from={108} durationInFrames={5} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-digital-blip-subtle.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.732824533139))}/></Sequence>
+</>}
+{scene==='S09' && <>
+<Sequence name="S09-restart-mouse-click" from={51} durationInFrames={6} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.281838293126))}/></Sequence>
+<Sequence name="S09-restart-state-accent" from={78} durationInFrames={10} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-19.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.158489319246))}/></Sequence>
+</>}
+{scene==='S10' && <>
+<Sequence name="S10-login-typing" from={8} durationInFrames={37} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/keyboard-typing-01.wav")} volume={f=>Math.min(1,Math.max(0,volume/0.85*0.251188643151))*Math.max(0,Math.min(1,(36-f)/4))}/></Sequence>
+<Sequence name="S10-desktop-reveal" from={63} durationInFrames={7} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/wyzowl-swish-soft.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.524807460250))}/></Sequence>
+<Sequence name="S10-desktop-click" from={85} durationInFrames={6} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/mouse-click-02.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.316227766017))}/></Sequence>
+<Sequence name="S10-success-celebration" from={136} durationInFrames={30} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/dustyroom-cgs-18.wav")} volume={Math.min(1,Math.max(0,volume/0.85*0.316227766017))}/></Sequence>
+</>}
+</>;

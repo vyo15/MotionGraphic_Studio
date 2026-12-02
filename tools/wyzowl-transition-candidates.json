@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "repository": "wyzowl/sfx-kit",
+  "version": "1.0.0",
+  "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+  "license": "CC0-1.0",
+  "status": "pending-listening",
+  "assets": [
+    {
+      "id": "whoosh-fast-medium",
+      "path": "sounds/whooshes/whoosh-fast-medium.wav",
+      "category": "whooshes",
+      "group": "Air / slide",
+      "duration": 0.252,
+      "syncAt": 0.096,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -3,
+      "sha256": "b3cf3c589e738a62c1cc9bd3f620b69c831b64616427fdce57ba073d2a357a0d",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial"
+      ],
+      "suggestedUse": "Perpindahan panel atau slide"
+    },
+    {
+      "id": "whoosh-fast-soft",
+      "path": "sounds/whooshes/whoosh-fast-soft.wav",
+      "category": "whooshes",
+      "group": "Air / slide",
+      "duration": 0.25,
+      "syncAt": 0.099,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -2,
+      "sha256": "ecc83a9cab2342eba9fa71dc321776156ffefbdcda2c672298fda385a4e0a103",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Perpindahan panel atau slide"
+    },
+    {
+      "id": "whoosh-medium-medium",
+      "path": "sounds/whooshes/whoosh-medium-medium.wav",
+      "category": "whooshes",
+      "group": "Air / slide",
+      "duration": 0.517,
+      "syncAt": 0.209,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -3,
+      "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial"
+      ],
+      "suggestedUse": "Perpindahan panel atau slide"
+    },
+    {
+      "id": "whoosh-medium-soft",
+      "path": "sounds/whooshes/whoosh-medium-soft.wav",
+      "category": "whooshes",
+      "group": "Air / slide",
+      "duration": 0.543,
+      "syncAt": 0.229,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -2,
+      "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "air",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Perpindahan panel atau slide"
+    },
+    {
+      "id": "swish-medium",
+      "path": "sounds/swishes-and-zips/swish-medium.wav",
+      "category": "swishes-and-zips",
+      "group": "Swipe / zip",
+      "duration": 0.201,
+      "syncAt": 0.076,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -3,
+      "sha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial"
+      ],
+      "suggestedUse": "Typography / quick movement"
+    },
+    {
+      "id": "swish-soft",
+      "path": "sounds/swishes-and-zips/swish-soft.wav",
+      "category": "swishes-and-zips",
+      "group": "Swipe / zip",
+      "duration": 0.223,
+      "syncAt": 0.085,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -2,
+      "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Typography / quick movement"
+    },
+    {
+      "id": "swish-hard",
+      "path": "sounds/swishes-and-zips/swish-hard.wav",
+      "category": "swishes-and-zips",
+      "group": "Swipe / zip",
+      "duration": 0.175,
+      "syncAt": 0.054,
+      "syncMeets": "move-peak",
+      "underVoiceoverDb": -4,
+      "sha256": "9001fbba7c50c7a3a60841fc35936f59b53d42257cb505cf1f16d40963bb5a9f",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "strong"
+      ],
+      "suggestedUse": "Typography / quick movement"
+    },
+    {
+      "id": "zip-in-soft",
+      "path": "sounds/swishes-and-zips/zip-in-soft.wav",
+      "category": "swishes-and-zips",
+      "group": "Swipe / zip",
+      "duration": 0.414,
+      "syncAt": 0.294,
+      "syncMeets": "arrival",
+      "underVoiceoverDb": -2,
+      "sha256": "6717856c6d9b034cdb741b606060c3ba73b7d029b532fc1b5319870e73507d57",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft",
+        "zip-in"
+      ],
+      "suggestedUse": "Typography / quick movement"
+    },
+    {
+      "id": "zip-out-soft",
+      "path": "sounds/swishes-and-zips/zip-out-soft.wav",
+      "category": "swishes-and-zips",
+      "group": "Swipe / zip",
+      "duration": 0.307,
+      "syncAt": 0.032,
+      "syncMeets": "release",
+      "underVoiceoverDb": -2,
+      "sha256": "74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "swish",
+        "editorial",
+        "soft",
+        "zip-out"
+      ],
+      "suggestedUse": "Typography / quick movement"
+    },
+    {
+      "id": "swipe-fast-soft",
+      "path": "sounds/swipes/swipe-fast-soft.wav",
+      "category": "swipes",
+      "group": "Swipe / zip",
+      "duration": 0.206,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -1,
+      "sha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik"
+    },
+    {
+      "id": "swipe-medium-soft",
+      "path": "sounds/swipes/swipe-medium-soft.wav",
+      "category": "swipes",
+      "group": "Swipe / zip",
+      "duration": 0.293,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -1,
+      "sha256": "283b80027d256476b872fe711d116c5c7ac0f2c1095953bc6d0458c85276e5eb",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik"
+    },
+    {
+      "id": "swipe-medium-firm",
+      "path": "sounds/swipes/swipe-medium-firm.wav",
+      "category": "swipes",
+      "group": "Swipe / zip",
+      "duration": 0.279,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -1,
+      "sha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518",
+      "tags": [
+        "motion",
+        "transition",
+        "swipe",
+        "glass",
+        "editorial",
+        "strong"
+      ],
+      "suggestedUse": "Swipe kartu / layar, bukan klik fisik"
+    },
+    {
+      "id": "reverse-whoosh-short-soft",
+      "path": "sounds/reverse-whooshes/reverse-whoosh-short-soft.wav",
+      "category": "reverse-whooshes",
+      "group": "Reverse / zoom",
+      "duration": 0.509,
+      "syncAt": 0.336,
+      "syncMeets": "arrival",
+      "underVoiceoverDb": -3,
+      "sha256": "2fc7f9064b174d7d3be16797536f4bda51e4b3f497fe4558db190da2c555cb1d",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "reverse",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Collapse / antisipasi"
+    },
+    {
+      "id": "reverse-whoosh-short-strong",
+      "path": "sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+      "category": "reverse-whooshes",
+      "group": "Reverse / zoom",
+      "duration": 0.499,
+      "syncAt": 0.34,
+      "syncMeets": "arrival",
+      "underVoiceoverDb": -5,
+      "sha256": "975b6bd10bfa463165804760eb25e635096d7d46ef8ab1869afd33d5286974ad",
+      "tags": [
+        "motion",
+        "transition",
+        "whoosh",
+        "reverse",
+        "editorial",
+        "strong"
+      ],
+      "suggestedUse": "Collapse / antisipasi"
+    },
+    {
+      "id": "riser-1s-soft",
+      "path": "sounds/risers-and-fallers/riser-1s-soft.wav",
+      "category": "risers-and-fallers",
+      "group": "Riser",
+      "duration": 1.19,
+      "syncAt": 0.982,
+      "syncMeets": "arrival",
+      "underVoiceoverDb": -3,
+      "sha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61",
+      "tags": [
+        "motion",
+        "riser",
+        "anticipation",
+        "soft"
+      ],
+      "suggestedUse": "Reveal dengan ruang antisipasi cukup"
+    },
+    {
+      "id": "move-zoom-in",
+      "path": "sounds/bounce-spin-zoom/move-zoom-in.wav",
+      "category": "bounce-spin-zoom",
+      "group": "Reverse / zoom",
+      "duration": 0.566,
+      "syncAt": 0.489,
+      "syncMeets": "arrival",
+      "underVoiceoverDb": -3,
+      "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e",
+      "tags": [
+        "motion",
+        "transition",
+        "transform",
+        "zoom",
+        "editorial",
+        "zoom-in"
+      ],
+      "suggestedUse": "Zoom kamera"
+    },
+    {
+      "id": "move-zoom-out",
+      "path": "sounds/bounce-spin-zoom/move-zoom-out.wav",
+      "category": "bounce-spin-zoom",
+      "group": "Reverse / zoom",
+      "duration": 0.547,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -3,
+      "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac",
+      "tags": [
+        "motion",
+        "transition",
+        "transform",
+        "zoom",
+        "editorial",
+        "zoom-out"
+      ],
+      "suggestedUse": "Zoom kamera"
+    },
+    {
+      "id": "impact-light-soft",
+      "path": "sounds/impacts/impact-light-soft.wav",
+      "category": "impacts",
+      "group": "Landing / settle",
+      "duration": 0.166,
+      "syncAt": 0.012,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
+      "tags": [
+        "motion",
+        "impact",
+        "settle",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Landing / kontak"
+    },
+    {
+      "id": "impact-medium-soft",
+      "path": "sounds/impacts/impact-medium-soft.wav",
+      "category": "impacts",
+      "group": "Landing / settle",
+      "duration": 0.21,
+      "syncAt": 0.013,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -3,
+      "sha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f",
+      "tags": [
+        "motion",
+        "impact",
+        "settle",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Landing / kontak"
+    },
+    {
+      "id": "foley-paper-slide",
+      "path": "sounds/foley/foley-paper-slide.wav",
+      "category": "foley",
+      "group": "Paper / material",
+      "duration": 0.492,
+      "syncAt": 0.006,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -2,
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "tags": [
+        "foley",
+        "motion",
+        "paper",
+        "editorial",
+        "transition"
+      ],
+      "suggestedUse": "Tekstur kertas sintetis"
+    },
+    {
+      "id": "foley-paper-touch",
+      "path": "sounds/foley/foley-paper-touch.wav",
+      "category": "foley",
+      "group": "Paper / material",
+      "duration": 0.31,
+      "syncAt": 0.022,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360",
+      "tags": [
+        "foley",
+        "motion",
+        "paper",
+        "editorial"
+      ],
+      "suggestedUse": "Tekstur kertas sintetis"
+    },
+    {
+      "id": "pop-medium-in",
+      "path": "sounds/pops/pop-medium-in.wav",
+      "category": "pops",
+      "group": "Landing / settle",
+      "duration": 0.06,
+      "syncAt": 0.011,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511",
+      "tags": [
+        "motion",
+        "pop",
+        "reveal",
+        "editorial",
+        "settle"
+      ],
+      "suggestedUse": "Reveal / pop kecil"
+    },
+    {
+      "id": "pop-small-in",
+      "path": "sounds/pops/pop-small-in.wav",
+      "category": "pops",
+      "group": "Landing / settle",
+      "duration": 0.04,
+      "syncAt": 0.01,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+      "tags": [
+        "motion",
+        "pop",
+        "reveal",
+        "editorial",
+        "settle"
+      ],
+      "suggestedUse": "Reveal / pop kecil"
+    },
+    {
+      "id": "transform-morph",
+      "path": "sounds/shape-changes/transform-morph.wav",
+      "category": "shape-changes",
+      "group": "Morph / digital",
+      "duration": 0.803,
+      "syncAt": 0.002,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -3,
+      "sha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "morph"
+      ],
+      "suggestedUse": "Morph / perubahan bentuk"
+    },
+    {
+      "id": "transform-shrink",
+      "path": "sounds/shape-changes/transform-shrink.wav",
+      "category": "shape-changes",
+      "group": "Morph / digital",
+      "duration": 0.604,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -3,
+      "sha256": "bd86c87ce1c9f15cf42b0a979d2fddc13b4782a56f88f7e4148dedd2d87ffe97",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "shrink"
+      ],
+      "suggestedUse": "Morph / perubahan bentuk"
+    },
+    {
+      "id": "transform-stretch",
+      "path": "sounds/shape-changes/transform-stretch.wav",
+      "category": "shape-changes",
+      "group": "Morph / digital",
+      "duration": 0.599,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -3,
+      "sha256": "68d837207fdd9e569c3bd7b25080f14f05d6c810af16aa0d0e074edf30c7ef11",
+      "tags": [
+        "motion",
+        "transform",
+        "editorial",
+        "transition",
+        "stretch"
+      ],
+      "suggestedUse": "Morph / perubahan bentuk"
+    },
+    {
+      "id": "props-page-turn",
+      "path": "sounds/everyday-props/props-page-turn.wav",
+      "category": "everyday-props",
+      "group": "Paper / material",
+      "duration": 0.54,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -3,
+      "sha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef",
+      "tags": [
+        "foley",
+        "motion",
+        "transition",
+        "paper",
+        "editorial"
+      ],
+      "suggestedUse": "Page turn sintetis"
+    },
+    {
+      "id": "digital-blip-subtle",
+      "path": "sounds/digital/digital-blip-subtle.wav",
+      "category": "digital",
+      "group": "Morph / digital",
+      "duration": 0.137,
+      "syncAt": 0.011,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Digital state / glitch / scan"
+    },
+    {
+      "id": "digital-glitch-subtle",
+      "path": "sounds/digital/digital-glitch-subtle.wav",
+      "category": "digital",
+      "group": "Morph / digital",
+      "duration": 0.164,
+      "syncAt": 0.02,
+      "syncMeets": "instant",
+      "underVoiceoverDb": -2,
+      "sha256": "0d19e6785f156881ef01366b2677b7ad59b443893c166dc6cc08c9f3686c786c",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "motion",
+        "transition",
+        "transform",
+        "glitch",
+        "soft"
+      ],
+      "suggestedUse": "Digital state / glitch / scan"
+    },
+    {
+      "id": "digital-scan-subtle",
+      "path": "sounds/digital/digital-scan-subtle.wav",
+      "category": "digital",
+      "group": "Morph / digital",
+      "duration": 0.841,
+      "syncAt": 0.0,
+      "syncMeets": "action-start",
+      "underVoiceoverDb": -2,
+      "sha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f",
+      "tags": [
+        "technology",
+        "digital",
+        "editorial",
+        "soft"
+      ],
+      "suggestedUse": "Digital state / glitch / scan"
+    }
+  ]
+}

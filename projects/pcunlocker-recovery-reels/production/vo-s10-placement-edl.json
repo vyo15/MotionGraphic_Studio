@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "PLACEMENT_REVIEW_NOT_ASR",
+  "fps": 30,
+  "sampleRate": 48000,
+  "playbackRate": 1,
+  "pitchShiftSemitones": 0,
+  "groups": [
+    {
+      "activeFile": "public/audio/voiceover/result-s10.wav",
+      "activeSha256": "eeb8de4e2435083a72596427966af4238f05b74340500c577cb3618d35415ee8",
+      "globalStartFrame": 1500,
+      "globalEndFrameExclusive": 1616,
+      "terminalPaddingSamples": 128,
+      "gain": 0.8,
+      "clips": [
+        {
+          "original": "production/vo-original/s10-result.mp3",
+          "sha256": "5cc8034c53cb978b87f298614e1a8aad06a74bb773c84d082a687b70cf64097d",
+          "uploadedName": "tmp5b2q9osw.mp3",
+          "decodedSamples": 185472,
+          "durationSeconds": 3.864,
+          "peakDbfs": -1.1498476751215967,
+          "rmsDbfs": -19.879354041798415,
+          "globalStartFrame": 1500,
+          "activeStartSample": 0,
+          "sourceStartSample": 0
+        }
+      ],
+      "segmentSlices": [
+        {
+          "scene": "S10",
+          "localStartFrame": 0,
+          "durationInFrames": 116,
+          "sourceStartFrame": 0
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "No trimming, pitch or speed processing; original PCM decode retained plus terminal padding.",
+    "Silencedetect -35 dB: mid 1.927375\u20132.412187 s; tail 3.682937\u20133.864 s. Energy boundaries only; no semantic alignment.",
+    "VO begins with login; badge f1678 and success SFX f1691 occur after speech. Review pacing/hold before retime; preserve all visual ACC."
+  ]
+}

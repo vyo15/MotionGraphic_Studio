@@ -11,7 +11,7 @@ function fixture(t){
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const put=(p,s)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s);};
  const json=(p,o)=>put(p,JSON.stringify(o));
- for(const f of ['production-lock.mjs','start-studio.mjs','prod-preflight.mjs','check-sync-state.mjs','validate-library.mjs'])put('tools/'+f,fs.readFileSync(path.join(master,'tools',f)));
+ for(const f of ['production-lock.mjs','start-studio.mjs','prod-preflight.mjs','check-sync-state.mjs','validate-library.mjs','file-tree.mjs'])put('tools/'+f,fs.readFileSync(path.join(master,'tools',f)));
  const manifest={id:'Demo',slug:'demo',width:1080,height:1920,fps:30,durationInFrames:90,defaultProps:{title:'ok'}};
  json('projects/demo/motiongraphic-video.json',manifest);
  put('projects/demo/src/Video.tsx',"staticFile('videos/demo/asset.txt')");

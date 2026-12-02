@@ -254,12 +254,6 @@ Native source targets; GUI verification pending. Internal SVG path geometry sour
 | S10 — Explorer path | Text | `src/scenes/Scene10.tsx` |
 | S10 — Login akun | Text | `src/scenes/Scene10.tsx` |
 | S10 — Label simulasi | Text | `src/scenes/Scene10.tsx` |
-| S10 — Gallery label Foto keluarga | Text | `src/scenes/Scene10.tsx` |
-| S10 — Gallery label Kenangan | Text | `src/scenes/Scene10.tsx` |
-| S10 — Gallery label Dokumentasi | Text | `src/scenes/Scene10.tsx` |
-| S10 — Gallery label DOCX | Text | `src/scenes/Scene10.tsx` |
-| S10 — Gallery label XLSX | Text | `src/scenes/Scene10.tsx` |
-| S10 — Login berhasil label | Text | `src/scenes/Scene10.tsx` |
 | S10 — Subtitle 01 | Text | `src/scenes/Scene10.tsx` |
 | S10 — Subtitle 02 | Text | `src/scenes/Scene10.tsx` |
 | S12 — Cover judul | Text | `src/scenes/Scene12.tsx` |
@@ -288,10 +282,6 @@ Native source targets; GUI verification pending. Internal SVG path geometry sour
 | S03 — Windows Setup — panel | Visual | `src/scenes/Scene03.tsx` |
 | S03 — Windows Setup — ikon | Visual | `src/scenes/Scene03.tsx` |
 | S03 — Windows Setup — pemisah | Visual | `src/scenes/Scene03.tsx` |
-| S03 — Alert outline | Visual | `src/scenes/Scene03.tsx` |
-| S03 — Alert badge merah | Visual | `src/scenes/Scene03.tsx` |
-| S03 — Silang putih diagonal 1 | Visual | `src/scenes/Scene03.tsx` |
-| S03 — Silang putih diagonal 2 | Visual | `src/scenes/Scene03.tsx` |
 | S04 — Background | Visual | `src/scenes/Scene04.tsx` |
 | S04 — Spotlight | Visual | `src/scenes/Scene04.tsx` |
 | S04 — Ikon pemulihan | Visual | `src/scenes/Scene04.tsx` |
@@ -419,13 +409,6 @@ Native source targets; GUI verification pending. Internal SVG path geometry sour
 | S10 — Login wallpaper | Visual | `src/scenes/Scene10.tsx` |
 | S10 — Login avatar | Visual | `src/scenes/Scene10.tsx` |
 | S10 — Login field | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Gallery card Foto keluarga | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Gallery card Kenangan | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Gallery card Dokumentasi | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Gallery card DOCX | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Gallery card XLSX | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Login berhasil panel | Visual | `src/scenes/Scene10.tsx` |
-| S10 — Login berhasil centang | Visual | `src/scenes/Scene10.tsx` |
 | S12 — Cover Windows panes | Visual | `src/scenes/Scene12.tsx` |
 | S12 — Cover Panah | Visual | `src/scenes/Scene12.tsx` |
 | S12 — Cover Kunci | Visual | `src/scenes/Scene12.tsx` |
@@ -530,3 +513,20 @@ Camera pose/bridge: source-editable `src/components/OpeningCamera.tsx`; Studio S
 | S11 — Garis komentar 3 | Visual | `src/scenes/Scene11.tsx` |
 | S11 — Pesawat kertas — utama | Visual | `src/scenes/Scene11.tsx` |
 | S11 — Pesawat kertas — lipatan | Visual | `src/scenes/Scene11.tsx` |
+| S03 — Freeze dim | Visual | `src/scenes/Scene03.tsx` |
+| S03 — Pause kiri | Visual | `src/scenes/Scene03.tsx` |
+| S03 — Pause kanan | Visual | `src/scenes/Scene03.tsx` |
+| S03 — Stempel Jangan Dulu | Text | `src/scenes/Scene03.tsx` |
+
+### S10 Success Badge Celebration (B)
+
+| Native layer | Type | Source |
+|---|---|---|
+| S10 — Success label | Text | `src/scenes/Scene10.tsx` |
+| S10 — Celebration dim | Visual | `src/scenes/Scene10.tsx` |
+| S10 — Success badge | Visual | `src/scenes/Scene10.tsx` |
+| S10 — Success check | Visual | `src/scenes/Scene10.tsx` |
+| S10 — Celebration sparkle | Visual | `src/scenes/Scene10.tsx` |
+
+## Compact B native word-caption review
+`Final Caption` — custom native `Interactive.withSchema`, literal captions/style callsite `src/components/FinalCaptionTrack.tsx`, rendered by existing Master starter `FinalCaptionLayer`. No caption-owned audio. AST/style check separate from 510 pre-existing native text/visual targets; GUI editing not verified.

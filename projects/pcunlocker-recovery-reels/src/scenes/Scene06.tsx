@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame,Freeze,Img,staticFile} from 'remotion';
 import {VideoProps} from '../config/props';
+import {OpeningSoundA} from '../components/OpeningSoundA';
 import {Scene05} from './Scene05';
 import {FocusCamera} from '../components/FocusCamera';
 
@@ -11,7 +12,7 @@ return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgr
 {/* Style 01 (ACC): carry the exact final S05 pose for four frames, then cut.
     The outgoing laptop and incoming window are never mounted together.
     Frozen S05 is silent and has no subtitle; S06 owns the narration throughout. */}
-{frame<4 && <AbsoluteFill style={{pointerEvents:"none"}}><Freeze frame={239}><Scene05 {...p} showSubtitles={false} showVoGuide={false} showSfx={false}/></Freeze></AbsoluteFill>}
+{frame<4 && <AbsoluteFill style={{pointerEvents:"none"}}><Freeze frame={247}><Scene05 {...p} showSubtitles={false} showVoGuide={false} showSfx={false}/></Freeze></AbsoluteFill>}
 <Interactive.Div name="S06 — Label simulasi" style={{position:'absolute',left:60,top:350,width:940,height:35,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:24,fontWeight:400,color:'#777777',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'flex-start',whiteSpace:'nowrap',opacity:interpolate(frame,[34,46],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(0.42,0,0.58,1)})}}>Simulasi antarmuka</Interactive.Div>
 {/* Small uniform settle follows the selected preview, not a screen dive.
     The existing FocusCamera timeline starts its next focus move at f75. */}
@@ -83,6 +84,7 @@ return <AbsoluteFill style={{backgroundColor:p.backgroundColor??'#F7F7F5',backgr
 <Interactive.Div name="S06 — Fokus daftar akun" style={{position:'absolute',left:104,top:882,width:487,height:149,boxSizing:'border-box',border:'3px solid #DF805F',pointerEvents:'none',opacity:interpolate(frame,[100,112],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}></Interactive.Div>
 </FocusCamera>
 </Interactive.Div>}
-<Interactive.Div name="S06 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<75)?1:0,paddingTop:0}}>Setelah aplikasinya terbuka,</Interactive.Div>
-<Interactive.Div name="S06 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=75 && frame<180)?1:0,paddingTop:0}}>kamu bakal melihat daftar akun<br/>lokal Windows yang terdeteksi.</Interactive.Div>
+<Interactive.Div name="S06 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=2 && frame<57)?1:0,paddingTop:0}}>Setelah aplikasinya terbuka,</Interactive.Div>
+<Interactive.Div name="S06 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=57 && frame<151)?1:0,paddingTop:0}}>kamu bakal melihat daftar akun<br/>lokal Windows yang terdeteksi.</Interactive.Div>
+{p.showSfx!==false && <OpeningSoundA scene="S06" volume={p.sfxVolume??0.85}/>}
 </AbsoluteFill>};

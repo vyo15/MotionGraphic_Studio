@@ -2,6 +2,7 @@
 /** Source of truth: projects/<slug>/motiongraphic-video.json. No legacy src/videos registration. */
 import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
+import {listRegularFiles} from './file-tree.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import {validateAddon} from './validate-addon.mjs';
@@ -21,14 +22,6 @@ const folderName=(title,slug)=>{
  return readable||slug;
 };
 const safeRel=s=>typeof s==='string'&&s.length>0&&!path.isAbsolute(s)&&!s.includes('\\')&&s.split('/').every(t=>t&&t!=='.'&&t!=='..')&&/^[A-Za-z0-9_./-]+$/.test(s);
-function files(dir){
- if(!fs.existsSync(dir))return [];
- return fs.readdirSync(dir,{withFileTypes:true}).flatMap(x=>{
-  assert(!x.isSymbolicLink(),'Symlink tidak diizinkan: '+path.join(dir,x.name));
-  const p=path.join(dir,x.name);
-  return x.isDirectory()?files(p):x.isFile()?[p]:[];
- });
-}
 // Mirrors are generated independently; stage and rename so no half-copied asset is visible.
 const assetChanges=[];
 function syncAssets(project,slug){
@@ -39,7 +32,7 @@ function syncAssets(project,slug){
  try{
   fs.mkdirSync(next,{recursive:true});
   const origin=path.join(project,'public');
-  if(fs.existsSync(origin))for(const file of files(origin)){
+  if(fs.existsSync(origin))for(const file of listRegularFiles(origin,{symlinks:'reject'})){
    const relative=path.relative(origin,file),target=path.join(next,relative);
    fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
   }
@@ -184,7 +177,7 @@ function main(){
   const host=js(path.join(ROOT,'package.json'));
   const deps=fs.existsSync(path.join(folder,'package.json'))?js(path.join(folder,'package.json')).dependencies||{}:{};
   for(const name of Object.keys(deps))assert(Object.hasOwn({...host.dependencies,...host.devDependencies},name),'Dependency belum di Master: '+name);
-  for(const file of files(folder))assert(!path.relative(folder,file).split(path.sep).some(s=>['node_modules','.git','dist'].includes(s)),'Project berisi folder build: '+file);
+  for(const file of listRegularFiles(folder,{symlinks:'reject'}))assert(!path.relative(folder,file).split(path.sep).some(s=>['node_modules','.git','dist'].includes(s)),'Project berisi folder build: '+file);
   const projectFolder=folderName(m.studioFolderName||m.title,slug);
   assert(!folderNames.has(projectFolder),`Nama folder sidebar duplikat: ${projectFolder}. Perbarui judul video supaya berbeda.`);
   folderNames.add(projectFolder);

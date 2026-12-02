@@ -27,32 +27,32 @@ Tapi... emang bisa?
 Jawabannya bisa!
 
 8
-00:00:28,500 --> 00:00:31,033
-Pertama, siapkan shortcut
+00:00:28,500 --> 00:00:31,167
+Kalau belum ada shortcut aplikasi atau file,
 
 9
-00:00:31,033 --> 00:00:33,233
-aplikasi atau file yang mau
+00:00:31,167 --> 00:00:32,667
+cari di File Explorer,
 
 10
-00:00:33,233 --> 00:00:35,333
-dibuka otomatis.
+00:00:32,667 --> 00:00:34,667
+lalu klik kanan.
 
 11
-00:00:35,333 --> 00:00:37,533
-Kalau belum ada, cari aplikasi
+00:00:34,667 --> 00:00:37,167
+Pilih Show more options,
 
 12
-00:00:37,533 --> 00:00:39,667
-atau filenya di File Explorer,
+00:00:37,167 --> 00:00:39,333
+lalu Send to,
 
 13
-00:00:39,667 --> 00:00:42,000
-klik kanan, pilih Send to,
+00:00:39,333 --> 00:00:41,833
+Desktop (create shortcut).
 
 14
-00:00:42,000 --> 00:00:44,500
-lalu Desktop.
+00:00:41,833 --> 00:00:44,500
+Shortcut pun sudah siap.
 
 15
 00:00:44,500 --> 00:00:47,333
@@ -80,7 +80,7 @@ yang terbuka.
 
 21
 00:01:03,500 --> 00:01:06,867
-Selesai! Sekarang, setiap kali login Windows,
+Sekarang, setiap kali login Windows,
 
 22
 00:01:06,867 --> 00:01:09,667

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Audio,Interactive,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {Interactive,useCurrentFrame,useVideoConfig} from 'remotion';
 import {SceneBase} from '../components/SceneBase';
 import {Scene04Windows11} from '../components/Scene04Windows11';
 import {VideoProps} from '../config/props';
@@ -21,7 +21,7 @@ export const Scene04:React.FC<VideoProps>=(p)=>{
   <Interactive.Div name="S04 Keyboard — Ctrl C atau Ctrl V" style={{position:'absolute',top:505,left:0,width:1080,display:'flex',alignItems:'center',justifyContent:'center',gap:12,opacity:key,transform:`translateY(${(1-key)*12}px)`}}><div style={{background:'#fff',border:'1px solid #D1D5D9',borderBottomWidth:5,padding:'7px 18px',borderRadius:10,fontSize:30,fontWeight:720}}>Ctrl</div><span style={{fontSize:27,color:'#8A8A8A'}}>+</span><div style={{background:'#fff',border:'1px solid #D1D5D9',borderBottomWidth:5,padding:'7px 18px',borderRadius:10,fontSize:30,fontWeight:720}}>{keyC>=keyV?'C':'V'}</div></Interactive.Div>
   <Scene04Windows11 frame={f}/>
   <Interactive.Div name="S04 Teks — Hasil shortcut berhasil" style={{position:'absolute',top:1265,left:100,width:880,textAlign:'center',fontSize:36,fontWeight:690,color:'#455D6E',opacity:band(t,6.8,7.2,9.1,9.4)}}>Shortcut <span style={{color:'#DF805F'}}>berhasil ditempel.</span></Interactive.Div>
-  <Sequence name="S04 SFX — copy dan paste" from={0} durationInFrames={270} layout="none"><Audio src={staticFile('videos/sample-startup-windows-director/audio/sfx/scene04-preview-cues.wav')} volume={0.8}/></Sequence>
+
   {guide?<>
    <Interactive.Div name="S04 VO — Nah tinggal copy shortcut tadi" style={{position:'absolute',left:90,top:1377,width:900,textAlign:'center',fontFamily:'Arial, Helvetica, sans-serif',fontSize:39,fontWeight:590,lineHeight:1.25,color:'#343434',opacity:band(t,.1,.34,3.05,3.22)}}>Nah, tinggal copy shortcut tadi,</Interactive.Div>
    <Interactive.Div name="S04 VO — lalu paste ke folder Startup" style={{position:'absolute',left:90,top:1377,width:900,textAlign:'center',fontFamily:'Arial, Helvetica, sans-serif',fontSize:39,fontWeight:590,lineHeight:1.25,color:'#343434',opacity:band(t,3.22,3.42,6.2,6.4)}}>lalu paste ke folder Startup</Interactive.Div>

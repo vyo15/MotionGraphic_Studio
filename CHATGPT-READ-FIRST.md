@@ -18,7 +18,7 @@ Untuk daftar project/status, baca `PROJECT-LIFECYCLE.json` jika ada (snapshot sa
 | `docs/MOTION-PLAN-CONTRACT.md`, `docs/PRODUCTION-TOOLKIT.md` | build/retime/geometry video baru |
 | `docs/MOTION-DECISION-MATRIX.md`, `docs/MOTION-VOCABULARY.md` | ketika memilih gerak rumit atau troubleshooting continuity |
 | `docs/PORTRAIT-CAMERA-STANDARD.md` | UI landscape atau kamera virtual |
-| `docs/SOUND-DIRECTION-RULES.md`, `docs/SFX-LOCAL-FIRST.md`, `docs/SFX-SOFT-EDITORIAL.md` | sound plan/build/preview/mixing; modul sound, bukan director kedua |
+| `docs/SOUND-DIRECTION-RULES.md`, `docs/SFX-LOCAL-FIRST.md` | sound plan/build/preview/mixing; modul sound, bukan director kedua |
 | `docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md` | permintaan preview bergerak |
 | `docs/SCENE-VO-ACC-WORKFLOW.md`, `docs/WORKFLOW-VO-UNIVERSAL.md` | review, ACC, guide dan sync VO |
 | `docs/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md` | teknik naturalization, pacing, retime dan audit VO sesuai scope; workflow VO tetap pemilik generation lock |

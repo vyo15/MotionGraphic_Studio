@@ -366,18 +366,6 @@
       "source": "src/scenes/Scene06.tsx"
     },
     {
-      "name": "S05 CTA — label Excel",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — label Browser",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — label Explorer",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
       "name": "S05 CTA — teks ajakan komentar",
       "source": "src/scenes/Scene05.tsx"
     },
@@ -612,30 +600,6 @@
       "source": "src/scenes/Scene05.tsx"
     },
     {
-      "name": "S05 CTA — kartu Excel",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — kartu Browser",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — kartu Explorer",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — ikon Excel",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — ikon Browser",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 CTA — ikon Explorer",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
       "name": "S05 Windows — Windows 11 wallpaper",
       "source": "src/components/Scene05Windows11.tsx"
     },
@@ -650,5 +614,5 @@
   ],
   "propsTextTargets": [],
   "guiVerification": "not tested",
-  "notes": "S01/S02/S05: 19 independent literal JSX VO reference cues (native text callsites), no black box. Timing from vo-subtitle-cues.json; GUI Save/reload untested. Scene03/04 ACC unchanged."
+  "notes": "S01/S02/S05: 19 literal VO guide targets retained. S05 obsolete draft app cards removed; S01–S04 visual geometry preserved. GUI Save/reload untested."
 }

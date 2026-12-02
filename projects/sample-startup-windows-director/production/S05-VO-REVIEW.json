@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "scene": "S05",
+  "status": "REVIEW_AUDIO_ACTIVE_SYNC_PENDING",
+  "originals": [
+    {
+      "file": "production/vo-original/S05-part-01.mp3",
+      "sha256": "7bd28207bd79bc97a6e92ee79044c3e008ccf3e39d05bdc69ae2b7c725e399c2",
+      "samplesDecoded": 224640
+    },
+    {
+      "file": "production/vo-original/S05-part-02.mp3",
+      "sha256": "5ed2085dc473a174b42ced32a5b3d2df7d8c90fe77fc82a1137cc0989d3a65c1",
+      "samplesDecoded": 262656
+    }
+  ],
+  "active": {
+    "file": "public/audio/voiceover/s05-review.wav",
+    "sha256": "aefcc17a22a76227f4d55d7aaff8251e9bc8b3d503105f4a2a7cd216f2bc6c87"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "durationSeconds": 10.152,
+  "playbackRate": 1,
+  "sourceSamples": 487296,
+  "joinSample": 224640,
+  "joinSeconds": 4.68,
+  "joinEdgeSamples": [
+    0,
+    0
+  ],
+  "insertedSamples": 0,
+  "removedSamples": 0,
+  "pitchCorrectionSemitones": 0,
+  "gainCorrectionDb": 0,
+  "partMetrics": [
+    {
+      "durationSeconds": 4.68,
+      "integratedLUFS": -18.02,
+      "truePeakDbTP": -0.91,
+      "f0HzMedian": 107.58,
+      "f0HzP05": 98.3,
+      "f0HzP95": 163.29,
+      "samplePeakDbFS": -0.912,
+      "vadQuietCandidates": []
+    },
+    {
+      "durationSeconds": 5.472,
+      "integratedLUFS": -19.35,
+      "truePeakDbTP": -0.34,
+      "f0HzMedian": 126.86,
+      "f0HzP05": 95.36,
+      "f0HzP95": 203.91,
+      "samplePeakDbFS": -0.344,
+      "vadQuietCandidates": []
+    }
+  ],
+  "edl": [
+    {
+      "action": "copy",
+      "source": "production/vo-original/S05-part-01.mp3",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 224640,
+      "outputStartSample": 0
+    },
+    {
+      "action": "copy",
+      "source": "production/vo-original/S05-part-02.mp3",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 262656,
+      "outputStartSample": 224640
+    }
+  ],
+  "playbackWindowFrames": 305,
+  "integratedLUFS": -18.72,
+  "truePeakDbTP": -0.34,
+  "note": "Decoded PCM samples retained exactly in supplied result then CTA order. No added silence, trim, crossfade, pitch, gain or tempo edits. VAD mode 2 20ms, acoustic candidates only. Draft omission of Selesai! follows supplied filename, not verified ASR; CTA locked text unchanged. Native playback, listening and lexical alignment pending; full start 1905, segment start 0, visual 390 frames unchanged."
+}

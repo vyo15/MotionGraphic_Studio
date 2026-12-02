@@ -39,3 +39,6 @@ Buka `PCUnlockerRecoveryReels-S06` pada f4–24. Pilih `S06 — Match Cut camera
 
 ### S07–S08 — Continuous Camera Flow ACC (2026-11-27)
 Buka segmen `PCUnlockerRecoveryReels-S07` / `PCUnlockerRecoveryReels-S08`. Target UI, pointer, dialog, highlight dan subtitle tetap native callsite terpisah. `src/components/FocusCamera.tsx`: keyframe sumber kamera bersama, relatif awal S06, f276–326 (50 frame); kamera settle sebelum dialog S07 masuk pada f154. Opacity/scale grup dialog dikelola di Scene07/08, close S08 f128–144. Kamera/grup adalah source-editable, bukan handle GUI yang telah teruji; layer anak tetap memiliki target masing-masing. Jaga pose S06/S09 dan timing cue; audio preview dipertahankan, listening/VO sync pending.
+
+## Compact B — current controls
+`showFinalCaptions` controls native `Final Caption` in `src/components/FinalCaptionTrack.tsx` (118 candidate groups). `showVoGuide`/`showSubtitles` default OFF; enable both only after disabling word caption. S11 CTA typography is now independent of the guide flag. Original keyframes for S08/S10/S11 use explicit piecewise local clock maps; edit timing in scope and keep SFX/VO/guide/manifest in sync. Cover frame 1868. Earlier time/guide descriptions above are historical. Font setup and pending verification: `production/COMPACT-B-REVIEW.md`.

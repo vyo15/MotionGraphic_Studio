@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "projectId": "SampleStartupWindowsDirector",
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-02",
   "notes": "Sampel baru; tidak mengubah proyek lain. Naskah hook dan CTA diperoleh dari persetujuan sebelumnya.",
   "scenes": [
     {
       "id": "S01",
       "voText": "ACC",
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_REVIEW_SYNC_PENDING",
       "final": "NOT_FINAL",
       "sceneId": "S01",
       "startFrame": 0,
@@ -16,13 +16,13 @@
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "approved",
-      "notes": "Hook ACC tidak diubah. Clean Motion v3 (detik 17–26) ACC: tanpa ikon tanda tanya, folder, chips ERP/Excel/Gmail; pertanyaan dan jawaban terhubung ke title tutorial melalui aksen coral; native render/GUI edit belum diuji."
+      "notes": "Hook ACC tidak diubah. Clean Motion v3 (detik 17–26) ACC: tanpa ikon tanda tanya, folder, chips ERP/Excel/Gmail; pertanyaan dan jawaban terhubung ke title tutorial melalui aksen coral; native render/GUI edit belum diuji. Audit 2026-12-02: four question-mark layers remain in current source and 25 Nov patch README; conflicts with 24 Nov no-icon decision. Source preserved pending reference verification. VO S01 uploaded by user, active review WAV decoded from original MP3 (9.144s at 1x, no processing). Playback starts at frame 0; existing 855-frame visual and guide timings are not synchronized. No VO/sync/final ACC."
     },
     {
       "id": "S02",
       "voText": "DRAFT",
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_REVIEW_SYNC_PENDING",
       "final": "NOT_FINAL",
       "sceneId": "S02",
       "startFrame": 855,
@@ -30,13 +30,13 @@
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
-      "notes": "Preview Scene 02 Smooth v5, kursor natural v6, dan highlight shortcut v7 ACC pada 2026-11-25. Implementasi menjaga desktop stabil, gerakan cursor Bezier tetap, tanpa lompatan akibat menu tersembunyi, serta fokus ringan pada shortcut Excel setelah Explorer diminimalkan. Native GUI/render belum diuji."
+      "notes": "Preview Scene 02 Smooth v5, kursor natural v6, dan highlight shortcut v7 ACC pada 2026-11-25. Implementasi menjaga desktop stabil, gerakan cursor Bezier tetap, tanpa lompatan akibat menu tersembunyi, serta fokus ringan pada shortcut Excel setelah Explorer diminimalkan. Native GUI/render belum diuji. Draft VO revised against visual anchors; motion untouched; actual VO retime pending. 2026-12-02: two original MP3 supplied; decoded and concatenated without DSP or inserted silence, active review WAV 12.552s at 1x. Draft VO text includes pun per supplied recording label, pending lexical/listening review. No text/recording/sync/final ACC; original visual 480 frames unchanged."
     },
     {
       "id": "S03",
       "voText": "DRAFT",
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_REVIEW_SYNC_PENDING",
       "final": "NOT_FINAL",
       "sceneId": "S03",
       "startFrame": 1335,
@@ -44,13 +44,13 @@
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
-      "notes": "Scene03 preview Subtitle Teks Saja v2 ACC (10s). Windows11 Familiar, Win+R → shell:startup → Enter → folder Startup. 3 subtitle VO cue teks biasa tanpa background; native GUI Save/reload dan render Remotion belum diuji."
+      "notes": "Scene03 preview Subtitle Teks Saja v2 ACC (10s). Windows11 Familiar, Win+R → shell:startup → Enter → folder Startup. 3 subtitle VO cue teks biasa tanpa background; native GUI Save/reload dan render Remotion belum diuji. 2026-12-02: supplied MP3 retained; active review WAV 5.304s, decoded PCM16 mono 48 kHz at 1x; no pitch/gain/gap edits. Existing visual and guide timing unchanged; ASR/listening/sync pending. No new ACC."
     },
     {
       "id": "S04",
       "voText": "DRAFT",
       "visual": "ACC_REFERENCE_PENDING_NATIVE_QA",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_REVIEW_SYNC_PENDING",
       "final": "NOT_FINAL",
       "sceneId": "S04",
       "startFrame": 1635,
@@ -58,13 +58,13 @@
       "status": "approved",
       "visualApproval": "approved",
       "voTextApproval": "draft",
-      "notes": "Scene04 preview copy & paste Startup with Windows11 Familiar and plain text VO cues ACC. Native GUI/render not tested. S01-S03 unchanged."
+      "notes": "Scene04 preview copy & paste Startup with Windows11 Familiar and plain text VO cues ACC. Native GUI/render not tested. S01-S03 unchanged. 2026-12-02: supplied MP3 retained; active review WAV 4.344s, decoded PCM16 mono 48 kHz at 1x; no pitch/gain/gap edits. Existing visual and guide timing unchanged; ASR/listening/sync pending. No new ACC."
     },
     {
       "id": "S05",
       "voText": "CTA ACC / hasil DRAFT",
       "visual": "DRAFT",
-      "recordingSync": "NOT_RECORDED",
+      "recordingSync": "RECORDED_REVIEW_SYNC_PENDING",
       "final": "NOT_FINAL",
       "sceneId": "S05",
       "startFrame": 1905,
@@ -72,7 +72,7 @@
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "CTA teks ACC, hasil tutorial visual draft"
+      "notes": "CTA teks ACC, hasil tutorial visual draft 2026-12-02: draft result retained, CTA simplified to one question + comment prompt; no new ACC. 2026-12-02: result and CTA MP3 supplied; originals retained, decoded/concatenated review WAV 10.152s at 1x, no DSP or inserted gap. Draft result omits Selesai! per recording label; lexical review pending. CTA locked text unchanged; no retiming or new ACC."
     },
     {
       "id": "S06",
@@ -86,10 +86,10 @@
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "Draft visual; tidak termasuk revisi S01"
+      "notes": "Draft visual; tidak termasuk revisi S01 2026-12-02: silent login-to-Excel mini-demo then hero hold; no new ACC."
     }
   ],
-  "currentReview": "S01–S04 visual approved; S05 preview draft",
+  "currentReview": "S01–S05 recordings available for review; sync pending; S06 silent. S01–S04 visual ACC reference retained; S05/S06 DRAFT; no new ACC.",
   "slug": "sample-startup-windows-director",
   "workflow": "guided-approval-first-scene",
   "phase": "scene04-approved-scene05-preview",
@@ -97,7 +97,7 @@
   "storyboardApproval": "draft",
   "referenceSceneId": "SampleStartupWindowsDirector-S01",
   "referenceSceneApproval": "approved",
-  "voiceOverStatus": "not-recorded",
+  "voiceOverStatus": "all-s01-s02-s03-s04-s05-recorded-review-sync-pending",
   "fullVideoApproval": "draft",
   "decisionLog": [
     {

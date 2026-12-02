@@ -1,27 +1,27 @@
 1
-00:00:00,000 --> 00:00:02,533
-Pertama, siapkan shortcut
+00:00:00,000 --> 00:00:02,667
+Kalau belum ada shortcut aplikasi atau file,
 
 2
-00:00:02,533 --> 00:00:04,733
-aplikasi atau file yang mau
+00:00:02,667 --> 00:00:04,167
+cari di File Explorer,
 
 3
-00:00:04,733 --> 00:00:06,833
-dibuka otomatis.
+00:00:04,167 --> 00:00:06,167
+lalu klik kanan.
 
 4
-00:00:06,833 --> 00:00:09,033
-Kalau belum ada, cari aplikasi
+00:00:06,167 --> 00:00:08,667
+Pilih Show more options,
 
 5
-00:00:09,033 --> 00:00:11,167
-atau filenya di File Explorer,
+00:00:08,667 --> 00:00:10,833
+lalu Send to,
 
 6
-00:00:11,167 --> 00:00:13,500
-klik kanan, pilih Send to,
+00:00:10,833 --> 00:00:13,333
+Desktop (create shortcut).
 
 7
-00:00:13,500 --> 00:00:16,000
-lalu Desktop.
+00:00:13,333 --> 00:00:16,000
+Shortcut pun sudah siap.

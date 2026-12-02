@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Validasi katalog ↔ Root, source, dan staticFile literal. */
+import {listRegularFiles} from './file-tree.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,7 +13,6 @@ const registered=[...root.matchAll(/<Composition\b[\s\S]*?\/>/g)].map(m=>m[0].ma
 const registeredSet=new Set(registered);
 const known=new Set();
 const expectedSegments=new Map();
-function files(dir){if(!fs.existsSync(dir))return[];return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):e.isFile()?[path.join(dir,e.name)]:[])}
 for(const id of registered)if(registered.filter(x=>x===id).length>1)fail('Composition duplikat: '+id);
 for(const v of catalog.videos){
  let current=errors;
@@ -25,7 +25,7 @@ for(const v of catalog.videos){
   expectedSegments.set(seg.id,{project:v.id,startFrame:seg.startFrame,duration:seg.durationInFrames});
  }
  if(!fs.existsSync(path.join(ROOT,v.source)))fail('Source tidak ditemukan: '+v.source);
- for(const file of files(path.join(ROOT,v.projectDir||'src/videos/'+v.slug)).filter(f=>/\.[jt]sx?$/.test(f))){
+ for(const file of listRegularFiles(path.join(ROOT,v.projectDir||'src/videos/'+v.slug)).filter(f=>/\.[jt]sx?$/.test(f))){
   for(const match of fs.readFileSync(file,'utf8').matchAll(/staticFile\(\s*['"]([^'"`]+)['"]\s*\)/g)){
    assets++;
    const ref=match[1],prefix=`videos/${v.slug}/`;

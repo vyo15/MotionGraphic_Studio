@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill,Sequence} from 'remotion';
+import {AbsoluteFill,Sequence,Audio,staticFile} from 'remotion';
 import {Scene01} from './scenes/Scene01';
 import {Scene02} from './scenes/Scene02';
 import {Scene03} from './scenes/Scene03';
@@ -8,6 +8,7 @@ import {Scene05} from './scenes/Scene05';
 import {Scene06} from './scenes/Scene06';
 import {VideoProps,DEFAULT_PROPS} from './config/props';
 import {DESIGN} from './config/design';
+import {SoundCueTrack} from './components/SoundCueTrack';
 export const Video:React.FC<VideoProps>=(input)=>{
  const p={...DEFAULT_PROPS,...input};
  return <AbsoluteFill style={{backgroundColor:p.backgroundColor,fontFamily:DESIGN.font}}>
@@ -17,5 +18,11 @@ export const Video:React.FC<VideoProps>=(input)=>{
   <Sequence name="S04 — Copy & Paste" from={1635} durationInFrames={270}><Scene04 {...p}/></Sequence>
   <Sequence name="S05 — Hasil & CTA" from={1905} durationInFrames={390}><Scene05 {...p}/></Sequence>
   <Sequence name="S06 — Cover Reels" from={2295} durationInFrames={150}><Scene06 {...p}/></Sequence>
+  {p.voiceEnabled!==false && <Sequence name="VO S01 review" from={0} durationInFrames={275} layout="none"><Audio src={staticFile("videos/sample-startup-windows-director/audio/voiceover/s01-review.wav")} volume={1}/></Sequence>}
+  {p.voiceEnabled!==false && <Sequence name="VO S02 review" from={855} durationInFrames={377} layout="none"><Audio src={staticFile("videos/sample-startup-windows-director/audio/voiceover/s02-review.wav")} volume={1}/></Sequence>}
+  {p.voiceEnabled!==false && <Sequence name="VO S03 review" from={1335} durationInFrames={160} layout="none"><Audio src={staticFile("videos/sample-startup-windows-director/audio/voiceover/s03-review.wav")} volume={1}/></Sequence>}
+  {p.voiceEnabled!==false && <Sequence name="VO S04 review" from={1635} durationInFrames={131} layout="none"><Audio src={staticFile("videos/sample-startup-windows-director/audio/voiceover/s04-review.wav")} volume={1}/></Sequence>}
+  {p.voiceEnabled!==false && <Sequence name="VO S05 review" from={1905} durationInFrames={305} layout="none"><Audio src={staticFile("videos/sample-startup-windows-director/audio/voiceover/s05-review.wav")} volume={1}/></Sequence>}
+  <SoundCueTrack enabled={p.showSfx} gain={p.sfxGain}/>
  </AbsoluteFill>;
 };

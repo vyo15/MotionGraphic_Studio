@@ -1,0 +1,1172 @@
+{
+  "status": "COMPACT_B_APPLIED_FOR_NATIVE_REVIEW",
+  "baseZip": "MotionGraphic-Studio-Backup-v2.0.0-20261202-130553.zip",
+  "baseSha256": "44281481d93a46db46bbfe4b5a951e34710f2c7ab5711fa26c1722a5884cbec7",
+  "fps": 30,
+  "oldDurationFrames": 2193,
+  "newDurationFrames": 1898,
+  "scenes": [
+    {
+      "scene": "S01",
+      "oldStart": 0,
+      "oldDuration": 150,
+      "newStart": 0,
+      "newDuration": 128,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S02",
+      "oldStart": 150,
+      "oldDuration": 180,
+      "newStart": 128,
+      "newDuration": 145,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S03",
+      "oldStart": 330,
+      "oldDuration": 120,
+      "newStart": 273,
+      "newDuration": 120,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S04",
+      "oldStart": 450,
+      "oldDuration": 150,
+      "newStart": 393,
+      "newDuration": 143,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S05",
+      "oldStart": 600,
+      "oldDuration": 240,
+      "newStart": 536,
+      "newDuration": 248,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S06",
+      "oldStart": 840,
+      "oldDuration": 180,
+      "newStart": 784,
+      "newDuration": 165,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S07",
+      "oldStart": 1020,
+      "oldDuration": 180,
+      "newStart": 949,
+      "newDuration": 174,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S08",
+      "oldStart": 1200,
+      "oldDuration": 150,
+      "newStart": 1123,
+      "newDuration": 130,
+      "localMotionMapOldToNew": [
+        [
+          0,
+          0
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          92,
+          72
+        ],
+        [
+          119,
+          99
+        ],
+        [
+          150,
+          130
+        ]
+      ],
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S09",
+      "oldStart": 1350,
+      "oldDuration": 150,
+      "newStart": 1253,
+      "newDuration": 150,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S10",
+      "oldStart": 1500,
+      "oldDuration": 303,
+      "newStart": 1403,
+      "newDuration": 195,
+      "localMotionMapOldToNew": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          54,
+          44
+        ],
+        [
+          75,
+          63
+        ],
+        [
+          105,
+          85
+        ],
+        [
+          123,
+          101
+        ],
+        [
+          178,
+          123
+        ],
+        [
+          192,
+          137
+        ],
+        [
+          220,
+          165
+        ],
+        [
+          303,
+          195
+        ]
+      ],
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S11",
+      "oldStart": 1803,
+      "oldDuration": 270,
+      "newStart": 1598,
+      "newDuration": 180,
+      "localMotionMapOldToNew": [
+        [
+          0,
+          0
+        ],
+        [
+          95,
+          65
+        ],
+        [
+          173,
+          108
+        ],
+        [
+          254,
+          154
+        ],
+        [
+          270,
+          180
+        ]
+      ],
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    },
+    {
+      "scene": "S12",
+      "oldStart": 2073,
+      "oldDuration": 120,
+      "newStart": 1778,
+      "newDuration": 120,
+      "localMotionMapOldToNew": null,
+      "status": "APPLIED_FOR_NATIVE_REVIEW"
+    }
+  ],
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/opening-s01-s02.wav",
+      "sha256": "683e1ca15c867e07ad0204cb28bfc0986a99362de4647b4a0aeec11887fc2f11",
+      "oldStartFrame": 80,
+      "newStartFrame": 57,
+      "durationInFrames": 198,
+      "gain": 1,
+      "sourceStartFrame": 0,
+      "sampleCount": 316800
+    },
+    {
+      "file": "public/audio/voiceover/response-s03-s04.wav",
+      "sha256": "11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663",
+      "oldStartFrame": 330,
+      "newStartFrame": 273,
+      "durationInFrames": 251,
+      "gain": 0.8,
+      "sourceStartFrame": 0,
+      "sampleCount": 401600
+    },
+    {
+      "file": "public/audio/voiceover/prep-s05-s06.wav",
+      "sha256": "b6c097a9f4e2a22565f36cf0c254170a5b05a4558d03a791b28c97c74124ad60",
+      "oldStartFrame": 600,
+      "newStartFrame": 536,
+      "durationInFrames": 401,
+      "gain": 0.8,
+      "sourceStartFrame": 0,
+      "sampleCount": 641600
+    },
+    {
+      "file": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "sha256": "d23070ba80347deb926fad75f8060d92bcfdd73be6d4beae59efc1626605986f",
+      "oldStartFrame": 1041,
+      "newStartFrame": 959,
+      "durationInFrames": 361,
+      "gain": 0.8,
+      "sourceStartFrame": 0,
+      "sampleCount": 577600
+    },
+    {
+      "file": "public/audio/voiceover/result-s10.wav",
+      "sha256": "eeb8de4e2435083a72596427966af4238f05b74340500c577cb3618d35415ee8",
+      "oldStartFrame": 1500,
+      "newStartFrame": 1403,
+      "durationInFrames": 116,
+      "gain": 0.8,
+      "sourceStartFrame": 0,
+      "sampleCount": 185600
+    },
+    {
+      "file": "public/audio/voiceover/cta-s11.wav",
+      "sha256": "bed7a1d546de224361be7f00eda8791fdce7949ca099262a86611193f284c0a3",
+      "oldStartFrame": 1803,
+      "newStartFrame": 1598,
+      "durationInFrames": 155,
+      "gain": 0.8,
+      "sourceStartFrame": 0,
+      "sampleCount": 248000
+    }
+  ],
+  "segmentSlices": [
+    {
+      "scene": "S01",
+      "track": "public/audio/voiceover/opening-s01-s02.wav",
+      "localStart": 57,
+      "sourceStartFrame": 0,
+      "durationInFrames": 71
+    },
+    {
+      "scene": "S02",
+      "track": "public/audio/voiceover/opening-s01-s02.wav",
+      "localStart": 0,
+      "sourceStartFrame": 71,
+      "durationInFrames": 127
+    },
+    {
+      "scene": "S03",
+      "track": "public/audio/voiceover/response-s03-s04.wav",
+      "localStart": 0,
+      "sourceStartFrame": 0,
+      "durationInFrames": 120
+    },
+    {
+      "scene": "S04",
+      "track": "public/audio/voiceover/response-s03-s04.wav",
+      "localStart": 0,
+      "sourceStartFrame": 120,
+      "durationInFrames": 131
+    },
+    {
+      "scene": "S05",
+      "track": "public/audio/voiceover/prep-s05-s06.wav",
+      "localStart": 0,
+      "sourceStartFrame": 0,
+      "durationInFrames": 248
+    },
+    {
+      "scene": "S06",
+      "track": "public/audio/voiceover/prep-s05-s06.wav",
+      "localStart": 0,
+      "sourceStartFrame": 248,
+      "durationInFrames": 153
+    },
+    {
+      "scene": "S07",
+      "track": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "localStart": 10,
+      "sourceStartFrame": 0,
+      "durationInFrames": 164
+    },
+    {
+      "scene": "S08",
+      "track": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "localStart": 0,
+      "sourceStartFrame": 164,
+      "durationInFrames": 130
+    },
+    {
+      "scene": "S09",
+      "track": "public/audio/voiceover/demo-s07-s09-review.wav",
+      "localStart": 0,
+      "sourceStartFrame": 294,
+      "durationInFrames": 67
+    },
+    {
+      "scene": "S10",
+      "track": "public/audio/voiceover/result-s10.wav",
+      "localStart": 0,
+      "sourceStartFrame": 0,
+      "durationInFrames": 116
+    },
+    {
+      "scene": "S11",
+      "track": "public/audio/voiceover/cta-s11.wav",
+      "localStart": 0,
+      "sourceStartFrame": 0,
+      "durationInFrames": 155
+    }
+  ],
+  "soundCues": [
+    {
+      "id": "S01-A-typing-1",
+      "scene": "S01",
+      "action": "Ketikan password 1",
+      "startFrame": 3,
+      "impactFrame": 3,
+      "endFrame": 22,
+      "status": "ready",
+      "file": "audio/sfx/keyboard-typing-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Keychron K10 66WPM XY",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/789627/",
+        "originalFilename": "789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "originalSha256": "533672e07dc4fc503074060662f2d8d52bcdc72852638a0437af89afbcb6eb64",
+        "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
+      },
+      "gainDb": -19,
+      "assetId": "keyboard-typing-01",
+      "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S01-A-error-1",
+      "scene": "S01",
+      "action": "Feedback gagal 1",
+      "startFrame": 24,
+      "impactFrame": 24,
+      "endFrame": 35,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-27.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-27.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-27.wav",
+        "originalSha256": "44daa6ee6747cec7707450e300731f80fbe9015386db37391efc182f2e778a82",
+        "originalFile": "originals/DM-CGS-27.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -21,
+      "assetId": "dustyroom-cgs-27",
+      "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S01-A-typing-2",
+      "scene": "S01",
+      "action": "Ketikan password 2",
+      "startFrame": 42,
+      "impactFrame": 42,
+      "endFrame": 66,
+      "status": "ready",
+      "file": "audio/sfx/keyboard-typing-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Keychron K10 66WPM XY",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/789627/",
+        "originalFilename": "789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "originalSha256": "533672e07dc4fc503074060662f2d8d52bcdc72852638a0437af89afbcb6eb64",
+        "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
+      },
+      "gainDb": -19,
+      "assetId": "keyboard-typing-01",
+      "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S01-A-error-2",
+      "scene": "S01",
+      "action": "Feedback gagal 2",
+      "startFrame": 68,
+      "impactFrame": 68,
+      "endFrame": 79,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-27.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-27.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-27.wav",
+        "originalSha256": "44daa6ee6747cec7707450e300731f80fbe9015386db37391efc182f2e778a82",
+        "originalFile": "originals/DM-CGS-27.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -19,
+      "assetId": "dustyroom-cgs-27",
+      "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S01-A-typing-3",
+      "scene": "S01",
+      "action": "Ketikan password 3",
+      "startFrame": 84,
+      "impactFrame": 84,
+      "endFrame": 100,
+      "status": "ready",
+      "file": "audio/sfx/keyboard-typing-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Keychron K10 66WPM XY",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/789627/",
+        "originalFilename": "789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "originalSha256": "533672e07dc4fc503074060662f2d8d52bcdc72852638a0437af89afbcb6eb64",
+        "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
+      },
+      "gainDb": -19,
+      "assetId": "keyboard-typing-01",
+      "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S01-A-lockout",
+      "scene": "S01",
+      "action": "Feedback akun terkunci",
+      "startFrame": 102,
+      "impactFrame": 102,
+      "endFrame": 113,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-27.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-27.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-27.wav",
+        "originalSha256": "44daa6ee6747cec7707450e300731f80fbe9015386db37391efc182f2e778a82",
+        "originalFile": "originals/DM-CGS-27.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -16,
+      "assetId": "dustyroom-cgs-27",
+      "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S02-A-zoom-out",
+      "scene": "S02",
+      "action": "Blue reveal zoom-out",
+      "startFrame": 130,
+      "impactFrame": 132,
+      "endFrame": 148,
+      "status": "ready",
+      "file": "audio/sfx/transition-swoosh-adh-01.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "Transition Swoosh",
+        "creator": "adh.dreaming",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/adh.dreaming/sounds/632763/",
+        "originalFilename": "632763__adhdreaming__transition-swoosh.wav",
+        "originalSha256": "5b812846aa99c8d714003372ef3a7722ef91ee4a339688ee24ab4076c91500c1",
+        "originalFile": "originals/632763__adhdreaming__transition-swoosh.wav",
+        "rightsEvidence": "Original Freesound sound page explicitly lists Creative Commons 0; checked 2026-11-28. Uploaded WAV retained byte-for-byte. Designed effect classification; original recording method not independently confirmed."
+      },
+      "gainDb": -20,
+      "assetId": "transition-swoosh-adh-01",
+      "assetSha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S02-A-files",
+      "scene": "S02",
+      "action": "Aksen awal galeri file",
+      "startFrame": 156,
+      "impactFrame": 156,
+      "endFrame": 160,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-16.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-16.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-16.wav",
+        "originalSha256": "424e8f427d3943fac810b4a6fdb32fa76998f2c79af51ecb6f760811183db5a8",
+        "originalFile": "originals/DM-CGS-16.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -21,
+      "assetId": "dustyroom-cgs-16",
+      "assetSha256": "053098a7297305ffe48d5e846c5d7658921c443f6d992fc7e88c4d8ec759eb8e",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S02-center-slam",
+      "scene": "S02",
+      "action": "Center Slam Medium: kontak panel dengan galeri",
+      "startFrame": 221,
+      "impactFrame": 221,
+      "endFrame": 245,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-25.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-25.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-25.wav",
+        "originalSha256": "80faf3e5014b54311cca0648cb8411885e4dcfbba38e7979866355226713723f",
+        "originalFile": "originals/DM-CGS-25.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -19,
+      "assetId": "dustyroom-cgs-25",
+      "assetSha256": "93e8f0a6298cec2daf8cd096e7087746c031d94ead01911ef7a87364c9db6db2",
+      "previewTrimFadeFrames": 8
+    },
+    {
+      "id": "S03-panel-alert-tetot",
+      "scene": "S03",
+      "action": "Freeze accent candidate (replaces legacy tetot; old WAV preserved)",
+      "startFrame": 279,
+      "impactFrame": 279,
+      "endFrame": 291,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -22,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 3
+    },
+    {
+      "id": "S03-rejection-stamp",
+      "scene": "S03",
+      "action": "Kontak stempel JANGAN DULU",
+      "startFrame": 330,
+      "impactFrame": 330,
+      "endFrame": 354,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-23.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-23.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-23.wav",
+        "originalSha256": "d526089b4175bc1da7a39b943f31b0994fa59a863c9937b78ec433e07915a7b5",
+        "originalFile": "originals/DM-CGS-23.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -19,
+      "assetId": "dustyroom-cgs-23",
+      "assetSha256": "240a0214e74d037abdf8a1948d4f0ee5bbde2e62921e3c779e97ba57fc474551",
+      "previewTrimFadeFrames": 8
+    },
+    {
+      "id": "S04-shape-transform-whoosh",
+      "scene": "S04",
+      "action": "S03 carry collapse and shape match icon transform; single soft spatial whoosh",
+      "startFrame": 393,
+      "impactFrame": 395,
+      "endFrame": 416,
+      "status": "ready",
+      "file": "audio/sfx/transition-swoosh-adh-01.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "Transition Swoosh",
+        "creator": "adh.dreaming",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/adh.dreaming/sounds/632763/",
+        "originalFilename": "632763__adhdreaming__transition-swoosh.wav",
+        "originalSha256": "5b812846aa99c8d714003372ef3a7722ef91ee4a339688ee24ab4076c91500c1",
+        "originalFile": "originals/632763__adhdreaming__transition-swoosh.wav",
+        "rightsEvidence": "Original Freesound sound page explicitly lists Creative Commons 0; checked 2026-11-28. Uploaded WAV retained byte-for-byte. Designed effect classification; original recording method not independently confirmed."
+      },
+      "gainDb": -20,
+      "assetId": "transition-swoosh-adh-01",
+      "assetSha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1",
+      "previewTrimFadeFrames": 5
+    },
+    {
+      "id": "S04-logo-settle",
+      "scene": "S04",
+      "action": "Logo morph settles",
+      "startFrame": 436,
+      "impactFrame": 436,
+      "endFrame": 445,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -24,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S05-iso-reveal",
+      "scene": "S05",
+      "action": "ISO object emergence",
+      "startFrame": 579,
+      "impactFrame": 579,
+      "endFrame": 596,
+      "status": "ready",
+      "file": "audio/sfx/transition-swoosh-adh-01.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "Transition Swoosh",
+        "creator": "adh.dreaming",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/adh.dreaming/sounds/632763/",
+        "originalFilename": "632763__adhdreaming__transition-swoosh.wav",
+        "originalSha256": "5b812846aa99c8d714003372ef3a7722ef91ee4a339688ee24ab4076c91500c1",
+        "originalFile": "originals/632763__adhdreaming__transition-swoosh.wav",
+        "rightsEvidence": "Original Freesound sound page explicitly lists Creative Commons 0; checked 2026-11-28. Uploaded WAV retained byte-for-byte. Designed effect classification; original recording method not independently confirmed."
+      },
+      "gainDb": -24,
+      "assetId": "transition-swoosh-adh-01",
+      "assetSha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1",
+      "previewTrimFadeFrames": 4
+    },
+    {
+      "id": "S05-usb-arrive",
+      "scene": "S05",
+      "action": "USB settles",
+      "startFrame": 660,
+      "impactFrame": 660,
+      "endFrame": 665,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-16.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-16.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-16.wav",
+        "originalSha256": "424e8f427d3943fac810b4a6fdb32fa76998f2c79af51ecb6f760811183db5a8",
+        "originalFile": "originals/DM-CGS-16.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -24,
+      "assetId": "dustyroom-cgs-16",
+      "assetSha256": "053098a7297305ffe48d5e846c5d7658921c443f6d992fc7e88c4d8ec759eb8e",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S05-transfer",
+      "scene": "S05",
+      "action": "Transfer indicator movement",
+      "startFrame": 666,
+      "impactFrame": 666,
+      "endFrame": 676,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -25,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S05-screen-reveal",
+      "scene": "S05",
+      "action": "Laptop screen reveal",
+      "startFrame": 705,
+      "impactFrame": 705,
+      "endFrame": 723,
+      "status": "ready",
+      "file": "audio/sfx/transition-swoosh-adh-01.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "Transition Swoosh",
+        "creator": "adh.dreaming",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/adh.dreaming/sounds/632763/",
+        "originalFilename": "632763__adhdreaming__transition-swoosh.wav",
+        "originalSha256": "5b812846aa99c8d714003372ef3a7722ef91ee4a339688ee24ab4076c91500c1",
+        "originalFile": "originals/632763__adhdreaming__transition-swoosh.wav",
+        "rightsEvidence": "Original Freesound sound page explicitly lists Creative Commons 0; checked 2026-11-28. Uploaded WAV retained byte-for-byte. Designed effect classification; original recording method not independently confirmed."
+      },
+      "gainDb": -24,
+      "assetId": "transition-swoosh-adh-01",
+      "assetSha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1",
+      "previewTrimFadeFrames": 4
+    },
+    {
+      "id": "S05-recovery-ready",
+      "scene": "S05",
+      "action": "Recovery environment appears",
+      "startFrame": 728,
+      "impactFrame": 728,
+      "endFrame": 737,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -25,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S06-app-reveal",
+      "scene": "S06",
+      "action": "Application screen replaces preceding pose",
+      "startFrame": 788,
+      "impactFrame": 788,
+      "endFrame": 793,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-16.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-16.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-16.wav",
+        "originalSha256": "424e8f427d3943fac810b4a6fdb32fa76998f2c79af51ecb6f760811183db5a8",
+        "originalFile": "originals/DM-CGS-16.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -25,
+      "assetId": "dustyroom-cgs-16",
+      "assetSha256": "053098a7297305ffe48d5e846c5d7658921c443f6d992fc7e88c4d8ec759eb8e",
+      "previewTrimFadeFrames": 1
+    },
+    {
+      "id": "S07-row-click",
+      "scene": "S07",
+      "action": "Physical selection click",
+      "startFrame": 1002,
+      "impactFrame": 1002,
+      "endFrame": 1007,
+      "status": "ready",
+      "file": "audio/sfx/mouse-click-02.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Mouse Click 2",
+        "creator": "HunteR4708 (Patrick Hunt)",
+        "sourceUrl": "https://freesound.org/people/HunteR4708/sounds/256456/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+        "originalFilename": "256456__hunter4708__mouse-click-2.wav",
+        "mouseAction": "single-click",
+        "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
+      },
+      "gainDb": -17,
+      "assetId": "mouse-click-02",
+      "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+      "mouseAction": "single-click",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S07-button-click",
+      "scene": "S07",
+      "action": "Physical button click",
+      "startFrame": 1078,
+      "impactFrame": 1078,
+      "endFrame": 1083,
+      "status": "ready",
+      "file": "audio/sfx/mouse-click-02.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Mouse Click 2",
+        "creator": "HunteR4708 (Patrick Hunt)",
+        "sourceUrl": "https://freesound.org/people/HunteR4708/sounds/256456/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+        "originalFilename": "256456__hunter4708__mouse-click-2.wav",
+        "mouseAction": "single-click",
+        "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
+      },
+      "gainDb": -17,
+      "assetId": "mouse-click-02",
+      "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+      "mouseAction": "single-click",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S07-dialog-reveal",
+      "scene": "S07",
+      "action": "Dialog enters",
+      "startFrame": 1103,
+      "impactFrame": 1103,
+      "endFrame": 1112,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -24,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S08-button-click",
+      "scene": "S08",
+      "action": "Physical confirmation click",
+      "startFrame": 1222,
+      "impactFrame": 1222,
+      "endFrame": 1227,
+      "status": "ready",
+      "file": "audio/sfx/mouse-click-02.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Mouse Click 2",
+        "creator": "HunteR4708 (Patrick Hunt)",
+        "sourceUrl": "https://freesound.org/people/HunteR4708/sounds/256456/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+        "originalFilename": "256456__hunter4708__mouse-click-2.wav",
+        "mouseAction": "single-click",
+        "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
+      },
+      "gainDb": -17,
+      "assetId": "mouse-click-02",
+      "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+      "mouseAction": "single-click",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S08-state-change",
+      "scene": "S08",
+      "action": "State feedback",
+      "startFrame": 1231,
+      "impactFrame": 1231,
+      "endFrame": 1240,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -24,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S09-restart-mouse-click",
+      "scene": "S09",
+      "action": "Klik visual",
+      "startFrame": 1304,
+      "impactFrame": 1304,
+      "endFrame": 1309,
+      "status": "ready",
+      "file": "audio/sfx/mouse-click-02.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Mouse Click 2",
+        "creator": "HunteR4708 (Patrick Hunt)",
+        "sourceUrl": "https://freesound.org/people/HunteR4708/sounds/256456/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+        "originalFilename": "256456__hunter4708__mouse-click-2.wav",
+        "mouseAction": "single-click",
+        "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
+      },
+      "gainDb": -17,
+      "assetId": "mouse-click-02",
+      "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+      "mouseAction": "single-click"
+    },
+    {
+      "id": "S09-restart-state-accent",
+      "scene": "S09",
+      "action": "Perubahan state layar: aksen gerak halus",
+      "startFrame": 1331,
+      "impactFrame": 1333,
+      "endFrame": 1340,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -22,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75"
+    },
+    {
+      "id": "S10-login-typing",
+      "scene": "S10",
+      "action": "Keyboard typing",
+      "startFrame": 1411,
+      "impactFrame": 1411,
+      "endFrame": 1447,
+      "status": "ready",
+      "file": "audio/sfx/keyboard-typing-01.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Keychron K10 66WPM XY",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/789627/",
+        "originalFilename": "789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "originalSha256": "533672e07dc4fc503074060662f2d8d52bcdc72852638a0437af89afbcb6eb64",
+        "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
+      },
+      "gainDb": -17,
+      "assetId": "keyboard-typing-01",
+      "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
+      "previewTrimFadeFrames": 4
+    },
+    {
+      "id": "S10-desktop-reveal",
+      "scene": "S10",
+      "action": "Desktop revealed",
+      "startFrame": 1466,
+      "impactFrame": 1466,
+      "endFrame": 1475,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-19.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-19.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-19.wav",
+        "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
+        "originalFile": "originals/DM-CGS-19.wav"
+      },
+      "gainDb": -20,
+      "assetId": "dustyroom-cgs-19",
+      "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75",
+      "previewTrimFadeFrames": 2
+    },
+    {
+      "id": "S10-desktop-click",
+      "scene": "S10",
+      "action": "Physical desktop cursor arrival",
+      "startFrame": 1488,
+      "impactFrame": 1488,
+      "endFrame": 1493,
+      "status": "ready",
+      "file": "audio/sfx/mouse-click-02.wav",
+      "source": {
+        "kind": "real-recording",
+        "title": "Mouse Click 2",
+        "creator": "HunteR4708 (Patrick Hunt)",
+        "sourceUrl": "https://freesound.org/people/HunteR4708/sounds/256456/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+        "originalFilename": "256456__hunter4708__mouse-click-2.wav",
+        "mouseAction": "single-click",
+        "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
+      },
+      "gainDb": -15,
+      "assetId": "mouse-click-02",
+      "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
+      "mouseAction": "single-click",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S10-success-celebration",
+      "scene": "S10",
+      "action": "Check completes / celebration sparkle (selected B)",
+      "startFrame": 1539,
+      "impactFrame": 1539,
+      "endFrame": 1568,
+      "status": "ready",
+      "file": "audio/sfx/dustyroom-cgs-18.wav",
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-18.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-18.wav",
+        "originalSha256": "73d10801514141097a68269e0fc31681ea765cf826d74d0eed9208865b786683",
+        "originalFile": "originals/DM-CGS-18.wav",
+        "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
+      },
+      "gainDb": -10,
+      "assetId": "dustyroom-cgs-18",
+      "assetSha256": "1db44c05913e9faaeaf43bee7c78452e8924cc0d8f2aa9e444370d29ee2dd5bb",
+      "previewTrimFadeFrames": 0
+    },
+    {
+      "id": "S11-comment-omit",
+      "scene": "S11",
+      "action": "Reveal VO dan gerak simbol kirim; omit sesuai preview ACC tanpa audio",
+      "startFrame": 1598,
+      "impactFrame": 1711,
+      "endFrame": 1777,
+      "status": "omit"
+    },
+    {
+      "id": "S12-cover-omit",
+      "scene": "S12",
+      "action": "Crossfade CTA, build vektor cover dan hold; omit sesuai preview ACC tanpa audio",
+      "startFrame": 1778,
+      "impactFrame": 1807,
+      "endFrame": 1897,
+      "status": "omit"
+    }
+  ],
+  "metrics": {
+    "A": {
+      "frames": 2193,
+      "durationSeconds": 73.1,
+      "voPeakDbFS": -2.839,
+      "sfxPeakDbFS": -12.995,
+      "mixPeakDbFS": -2.839,
+      "clippingSamples": 0,
+      "coverPeak": 0.0
+    },
+    "B": {
+      "frames": 1898,
+      "durationSeconds": 63.266666666666666,
+      "voPeakDbFS": -2.839,
+      "sfxPeakDbFS": -12.995,
+      "mixPeakDbFS": -2.839,
+      "clippingSamples": 0,
+      "coverPeak": 0.0
+    }
+  },
+  "captionGroups": 118,
+  "unresolvedGroups": [
+    "di sini",
+    "ulang kan?"
+  ],
+  "sourceEditsRequired": [],
+  "sourceMutated": true,
+  "userDecision": "2026-12-02: user explicitly ACC candidate B and requested FILE CHANGE ONLY; apply timing/audio/caption review only; no final/listening ACC.",
+  "pendingVerification": [
+    "Native Remotion preview/render, visual continuity, GUI and listening QA",
+    "Official font provisioning from PC cache",
+    "Two candidate word groups not split without verified acoustic boundary",
+    "S09 first word begins one frame before visual scene boundary; caption remains continuous while legacy guide starts at S09",
+    "Final word-caption-v1 gate and receipt not enabled on legacy project"
+  ]
+}

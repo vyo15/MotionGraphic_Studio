@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "scene": "S01",
+  "status": "REVIEW_AUDIO_ACTIVE_SYNC_PENDING",
+  "original": {
+    "file": "production/vo-original/S01-original.mp3",
+    "sha256": "34b71967e88e1ba65ee30c1b9b6f74a3cff7ea93d7005ae9afde3b4636902c53"
+  },
+  "active": {
+    "file": "public/audio/voiceover/s01-review.wav",
+    "sha256": "4e9b7a7cbfdd2748a43646d2043811ad9d16f900c2b31f02f7c758fd547049b4"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "durationSeconds": 9.144,
+  "playbackRate": 1,
+  "sourceSamples": 438912,
+  "samplePeakDbFS": -0.8367,
+  "truePeakDbTP": -0.8,
+  "integratedLUFS": -20.7,
+  "f0HzPercentiles": {
+    "p05": 92.95,
+    "p50": 107.65,
+    "p95": 152.52
+  },
+  "vadQuietCandidate": {
+    "startSeconds": 6.96,
+    "endSeconds": 7.58,
+    "method": "WebRTC VAD mode 2, 20ms frames; not lexical alignment"
+  },
+  "pitchCorrectionSemitones": 0,
+  "gainCorrectionDb": 0,
+  "edl": [
+    {
+      "action": "copy",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 438912,
+      "outputStartSample": 0
+    }
+  ],
+  "note": "Original MP3 retained byte-identical; WAV PCM16 decode only. No verified lexical boundaries, ASR or perceptual listening sign-off; no pitch correction or gap edits. No final captions or retime. Full/S01 segment preview playback starts frame 0, existing visual timing 855 frames unchanged. S02–S06 unchanged."
+}

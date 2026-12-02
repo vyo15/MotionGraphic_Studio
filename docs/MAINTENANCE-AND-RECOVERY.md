@@ -11,17 +11,12 @@ Operasional normal memakai `npm run dev` dan `npm run zip` hanya bila handoff di
 - Startup/sync normal tidak menghapus backup. Review historis eksplisit tersedia; backup tidak dihapus oleh clean. Untuk penghapusan, verifikasi cadangan dan pilih file spesifik, jangan massal berdasarkan nama `backup` atau `frames`.
 
 
-## Kebersihan artefak dan perlindungan scene ACC
-
-Baca `docs/ARTIFACT-HYGIENE.md` sebelum menghapus file. `npm run clean` preview-only secara default dan hanya melaporkan file pada allowlist. Jangan menafsirkan file historis/backup/komponen dynamic sebagai sampah. Jangan hapus `PRODUCTION-STATE.json`, `src/config/narration.json`, ataupun `production/SCENE-VO-ACC-BOARD.md` dari ZIP Master bersama project. Jika memang ada penghapusan aman, berikan daftar file manual; ZIP FILE CHANGE ONLY dengan Replace tidak menghapus file lama.
-
-## Pembersihan yang disengaja
-
-Pemilik kebijakan cleanup: [Artifact Hygiene](ARTIFACT-HYGIENE.md). `npm run clean` default read-only; `--logs` memeriksa hanya log sistem, `--history` review backup tanpa delete. Apply log eksplisit setelah menutup Studio dan backup sesuai kebijakan. Tidak ada penghapusan dokumen berdasarkan nama atau backup massal. Untuk file obsolete gunakan daftar removal terpisah dengan hash dan arsip terverifikasi, bukan Replace ZIP.
+## Kebersihan artefak
+Klasifikasi, penamaan, checksum, cleanup dan daftar removal: [Artifact Hygiene](ARTIFACT-HYGIENE.md). `npm run clean` tidak menghapus source, ACC, backup atau arsip.
 
 ## Organisasi dan penamaan (lokasi CLI stabil)
 
-Kelompokkan **secara logis dahulu**, bukan rename massal: semua path existing adalah kompatibilitas CLI/import/fixture; lokasi root-resolver mengasumsikan `tools/` tingkat pertama. Nama baru: tools dan test lowercase-kebab-case (`*.test.mjs`), komponen PascalCase, dokumen UPPERCASE-KEBAB-CASE, slug lowercase-kebab-case. Jangan rename manifest, narration, state, board, Root, slug/ID, atau bukti ACC. Perpindahan fisik hanya jika import, path resolver, package scripts, export, discovery dan recovery telah diuji dan ada manfaat nyata. `npm test` dan startup berbagi recursive discovery `run-regression.mjs`; subfolder test baru tetap harus memakai path fixture yang benar.
+Kelompokkan **secara logis dahulu**, bukan rename massal: semua path existing adalah kompatibilitas CLI/import/fixture; lokasi root-resolver mengasumsikan `tools/` tingkat pertama. Penamaan baru mengikuti Artifact Hygiene. Jangan rename manifest, narration, state, board, Root, slug/ID, atau bukti ACC. Perpindahan fisik hanya jika import, path resolver, package scripts, export, discovery dan recovery telah diuji dan ada manfaat nyata. `npm test` dan startup berbagi recursive discovery `run-regression.mjs`; subfolder test baru tetap harus memakai path fixture yang benar.
 
 | Kelompok | Tool representative (path tetap di tools/) |
 |---|---|

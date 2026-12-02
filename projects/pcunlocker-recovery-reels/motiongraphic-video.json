@@ -8,13 +8,15 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 2193,
+  "durationInFrames": 1898,
   "defaultProps": {
-    "showSubtitles": true,
-    "showVoGuide": true,
+    "showSubtitles": false,
+    "showVoGuide": false,
     "showSfx": true,
     "backgroundColor": "#F7F7F5",
-    "sfxVolume": 0.85
+    "sfxVolume": 0.85,
+    "voiceEnabled": true,
+    "showFinalCaptions": true
   },
   "editableContract": "studio-direct-v4",
   "segments": [
@@ -22,74 +24,74 @@
       "id": "PCUnlockerRecoveryReels-S01",
       "title": "Masalah & konflik",
       "startFrame": 0,
-      "durationInFrames": 150
+      "durationInFrames": 128
     },
     {
       "id": "PCUnlockerRecoveryReels-S02",
       "title": "Memory Gallery",
-      "startFrame": 150,
-      "durationInFrames": 180
+      "startFrame": 128,
+      "durationInFrames": 145
     },
     {
       "id": "PCUnlockerRecoveryReels-S03",
       "title": "Respons",
-      "startFrame": 330,
+      "startFrame": 273,
       "durationInFrames": 120
     },
     {
       "id": "PCUnlockerRecoveryReels-S04",
       "title": "Solusi",
-      "startFrame": 450,
-      "durationInFrames": 150
+      "startFrame": 393,
+      "durationInFrames": 143
     },
     {
       "id": "PCUnlockerRecoveryReels-S05",
       "title": "Persiapan",
-      "startFrame": 600,
-      "durationInFrames": 240
+      "startFrame": 536,
+      "durationInFrames": 248
     },
     {
       "id": "PCUnlockerRecoveryReels-S06",
       "title": "Demonstrasi",
-      "startFrame": 840,
-      "durationInFrames": 180
+      "startFrame": 784,
+      "durationInFrames": 165
     },
     {
       "id": "PCUnlockerRecoveryReels-S07",
       "title": "Pemulihan",
-      "startFrame": 1020,
-      "durationInFrames": 180
+      "startFrame": 949,
+      "durationInFrames": 174
     },
     {
       "id": "PCUnlockerRecoveryReels-S08",
       "title": "Konfirmasi",
-      "startFrame": 1200,
-      "durationInFrames": 150
+      "startFrame": 1123,
+      "durationInFrames": 130
     },
     {
       "id": "PCUnlockerRecoveryReels-S09",
       "title": "Restart",
-      "startFrame": 1350,
+      "startFrame": 1253,
       "durationInFrames": 150
     },
     {
       "id": "PCUnlockerRecoveryReels-S10",
       "title": "Hasil",
-      "startFrame": 1500,
-      "durationInFrames": 303
+      "startFrame": 1403,
+      "durationInFrames": 195
     },
     {
       "id": "PCUnlockerRecoveryReels-S11",
       "title": "CTA",
-      "startFrame": 1803,
-      "durationInFrames": 270
+      "startFrame": 1598,
+      "durationInFrames": 180
     },
     {
       "id": "PCUnlockerRecoveryReels-S12",
       "title": "Cover Reels",
-      "startFrame": 2073,
+      "startFrame": 1778,
       "durationInFrames": 120
     }
   ],
-  "coverFrame": 2163
+  "coverFrame": 1868
 }

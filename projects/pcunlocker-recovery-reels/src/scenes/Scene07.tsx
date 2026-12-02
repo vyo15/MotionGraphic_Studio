@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame,Img,staticFile,Sequence,Audio} from 'remotion';
 import {VideoProps} from '../config/props';
+import {OpeningSoundA} from '../components/OpeningSoundA';
 import {FocusCamera} from '../components/FocusCamera';
 
 // Static illustrative UI; fictional sample accounts, no functioning controls.
@@ -87,7 +88,7 @@ export const Scene07:React.FC<VideoProps>=(p)=>{const frame=useCurrentFrame();re
 <Interactive.Div name="S07 — Tombol Cancel" style={{opacity:1,position:'absolute',left:652,top:937,width:204,height:52,boxSizing:'border-box',fontFamily:'Arial, Helvetica, sans-serif',fontSize:30,fontWeight:400,color:'#202020',lineHeight:1.12,display:'flex',alignItems:'center',justifyContent:'center',whiteSpace:'nowrap',backgroundImage:'linear-gradient(#fcfcf9,#d6d6cf)',border:'2px solid #8c8c8c'}}>Cancel</Interactive.Div>
 </div>
 </FocusCamera>
-<Interactive.Div name="S07 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=0 && frame<107)?1:0,paddingTop:0}}>Nah, di sini kamu tinggal pilih<br/>akun Windows kamu yang lupa password,</Interactive.Div>
-<Interactive.Div name="S07 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=107 && frame<180)?1:0,paddingTop:0}}>lalu klik Reset Password.</Interactive.Div>
-{p.showSfx!==false && <Sequence name="S07 SFX preview" from={0} durationInFrames={180} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/sfx/s07-preview.wav")} volume={p.sfxVolume??0.85}/></Sequence>}
+<Interactive.Div name="S07 — Subtitle 01" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=11 && frame<112)?1:0,paddingTop:0}}>Nah, di sini kamu tinggal pilih<br/>akun Windows kamu yang lupa password,</Interactive.Div>
+<Interactive.Div name="S07 — Subtitle 02" style={{position:'absolute',left:80,top:1440,width:920,height:125,fontFamily:'Arial, Helvetica, sans-serif',color:'#202020',fontSize:44,fontWeight:600,lineHeight:1.26,textAlign:'center',whiteSpace:'pre-line',opacity:(p.showSubtitles!==false && p.showVoGuide!==false && frame>=120 && frame<164)?1:0,paddingTop:0}}>lalu klik Reset Password.</Interactive.Div>
+{p.showSfx!==false && <OpeningSoundA scene="S07" volume={p.sfxVolume??0.85}/>}
 </AbsoluteFill>};

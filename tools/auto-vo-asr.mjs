@@ -51,7 +51,8 @@ function priorIndex(dir){const target=path.join(dir,'INDEX.json');if(!exists(tar
 function verify(dir,sha){
  if(!directory(dir)||!file(path.join(dir,'caption-asr.json'))||!file(path.join(dir,'final-vo.wav')))throw Error('Incomplete candidate; keep existing folder for inspection');
  const a=read(path.join(dir,'caption-asr.json'));
- if(a.schemaVersion!==1||a.status!=='TRANSCRIBED_UNVERIFIED'||a.provider!=='remotion-whisper-cpp'||a.language!=='id'||a.model!==model||a.originalAudioSha256!==sha||a.audioSha256!==hash(path.join(dir,'final-vo.wav'))||!Number.isFinite(a.durationMs)||a.durationMs<=0||!Array.isArray(a.words)||!a.words.length||!a.words.every(w=>typeof w.text==='string'&&w.text.trim()&&Number.isFinite(w.startMs)&&Number.isFinite(w.endMs)&&w.startMs>=0&&w.endMs>w.startMs))throw Error('Candidate hash/schema/timestamps invalid; keep existing folder for inspection');
+ if(a.schemaVersion!==1||a.status!=='TRANSCRIBED_UNVERIFIED'||a.provider!=='remotion-whisper-cpp'||a.language!=='id'||a.model!==model||a.originalAudioSha256!==sha||a.audioSha256!==hash(path.join(dir,'final-vo.wav'))||!Number.isFinite(a.durationMs)||a.durationMs<=0)throw Error('Candidate hash/schema/timestamps invalid; keep existing folder for inspection');
+ // Single owner of raw timestamp validation; zero-duration evidence is review-only.
  validateCandidateWords(a.words,a.durationMs);
  return a;
 }

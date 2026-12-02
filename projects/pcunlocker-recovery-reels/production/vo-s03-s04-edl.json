@@ -1,0 +1,37 @@
+{
+  "status": "PLACEMENT_REVIEW_NOT_ASR",
+  "fps": 30,
+  "sampleRate": 48000,
+  "activeFile": "public/audio/voiceover/response-s03-s04.wav",
+  "activeSha256": "11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663",
+  "globalStartFrame": 330,
+  "globalEndFrameExclusive": 581,
+  "clips": [
+    {
+      "original": "production/vo-original/s03-response.mp3",
+      "sha256": "e44ac93af56b07359940ee4f76a471f353a53d016605dfa9f9aef5cda4986387",
+      "decodedSamples": 170496,
+      "globalStartFrame": 330,
+      "activeStartSample": 0,
+      "sourceStartSample": 0,
+      "peakDbfs": -0.942,
+      "rmsDbfs": -18.486
+    },
+    {
+      "original": "production/vo-original/s04-solution.mp3",
+      "sha256": "36e26609d0f2eb407d884bdc631165047d8fc754fe9b3b963be8b0d384c730c1",
+      "decodedSamples": 208512,
+      "globalStartFrame": 450,
+      "activeStartSample": 192000,
+      "sourceStartSample": 0,
+      "peakDbfs": -1.249,
+      "rmsDbfs": -20.018
+    }
+  ],
+  "insertedGapSamples": 21504,
+  "terminalPaddingSamples": 1088,
+  "playbackRate": 1,
+  "pitchShiftSemitones": 0,
+  "playbackGain": 0.8,
+  "note": "Original speech PCM retained; no trim or prosody processing. Scene boundary gap is placement only. Guide phrase boundaries estimated from energy and supplied text, not ASR. Native review required."
+}

@@ -47,8 +47,8 @@ Lihat [User Flow](../PRODUCTION-RULES.md) untuk pembuatan bersama ChatGPT, dan [
 
 ## Pemulihan perubahan visual dan folder tidak terdaftar
 
-- Sebelum Studio dimulai, source aktif secara otomatis dibackup **di luar Master** (3 snapshot terakhir; tidak masuk ZIP Master), supaya penghapusan layer akibat `Delete` dapat dibandingkan/dipulihkan tanpa menimpa project lain. Lihat [Studio Editing & Recovery](STUDIO-EDITABILITY-AND-RECOVERY.md).
-- `npm run retire:unregistered` menampilkan folder video yang ada di disk tetapi tidak ada di katalog. `--apply` memindahkannya ke folder backup luar Master. Jangan jalankan apabila ingin mendaftarkannya ulang saat sync.
+- Sebelum Studio dimulai, source aktif secara otomatis dibackup **di luar Master** (3 snapshot terakhir; tidak masuk ZIP Master), supaya penghapusan layer akibat `Delete` dapat dibandingkan/dipulihkan tanpa menimpa project lain. Snapshot identik tidak digandakan. Jika `Deleted <Interactive.G>` tidak disengaja, tekan Ctrl+Z segera di Studio; jangan auto-restore elemen yang mungkin sengaja dihapus. Jika Studio sudah ditutup, bandingkan `git diff`/snapshot di `../MotionGraphic-Studio-Backups/EditorSnapshots/`, lalu pulihkan hanya file yang diperlukan sesuai ACC dan scope.
+- `npm run retire:unregistered` menampilkan folder video yang ada di disk tetapi tidak ada di katalog. `--apply` memindahkannya ke `../MotionGraphic-Studio-Backups/RetiredProjects/`; jalankan `npm run check:sync` setelahnya. Jangan jalankan apabila ingin mendaftarkannya ulang saat sync.
 - Sync manual adalah fallback diagnostik jika watcher bermasalah; jangan mengulangnya sebagai ritual harian.
 
 ## Render & publikasi native (pemilik workflow operasional)

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill,Audio,Interactive,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {AbsoluteFill,Interactive,useCurrentFrame,useVideoConfig} from 'remotion';
 import {VoGuide} from '../components/SceneBase';
 import {VideoProps} from '../config/props';
 import {AppPreviewCards,WorkDesktop} from '../components/WorkWindows';
@@ -95,8 +95,8 @@ export const Scene01:React.FC<VideoProps>=(p)=>{
    <div style={{padding:'18px 26px',color:'#777',fontSize:20}}>Nama　　　　　　　　　　　　 Jenis</div>
    <div style={{margin:'0 24px',padding:'14px 18px',background:'#E8F3FA',border:'1px solid #CBE3F2',borderRadius:5,fontSize:22,color:'#27333C'}}>🟩　Laporan Kerja.xlsx <span style={{fontSize:17,float:'right'}}>Microsoft Excel</span></div>
   </Interactive.Div>
-  <Sequence name="S01 SFX — Jawaban tegas" from={677} durationInFrames={13} layout="none"><Audio src={staticFile('videos/sample-startup-windows-director/audio/sfx/soft_editorial_tick.wav')} volume={0.20}/></Sequence>
-  <Sequence name="S01 SFX — Pengantar tutorial" from={732} durationInFrames={13} layout="none"><Audio src={staticFile('videos/sample-startup-windows-director/audio/sfx/soft_editorial_tick.wav')} volume={0.15}/></Sequence>
+
+
   <VoGuide scene="S01" props={p}/>
  </AbsoluteFill>;
 };

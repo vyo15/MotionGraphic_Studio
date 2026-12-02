@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generator": "auto-vo-asr-v1",
+  "status": "REVIEW_ONLY",
+  "model": "small",
+  "language": "id",
+  "note": "Current active playback sources and optional drop-folder inputs. Audio-local timestamps; see VO-TIMELINE.json for mapped candidate. No ACC or applied caption. Compare source SHA and listen before use.",
+  "entries": [
+    {
+      "file": "public/audio/voiceover/s01-review.wav",
+      "sourceSha256": "4e9b7a7cbfdd2748a43646d2043811ad9d16f900c2b31f02f7c758fd547049b4",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 9144,
+      "transcript": "Pernah gak sih kepikiran gimana kalau setiap mulai kerja semua aplikasi langsung kebuka sendiri tanpa harus buka satu-satu? Kayaknya praktis banget kan?",
+      "candidate": "production/vo-asr/4e9b7a7cbfdd2748a43646d2043811ad9d16f900c2b31f02f7c758fd547049b4-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "1e3597bcd70c8e2e5dcae671761ea25d8cf5230818807f04423c374f72299e1c",
+      "playbackSha256": "11cc85f4268e3d39ce3f6709eebf3125d275f8ab590c540e4601a7f19140b011"
+    },
+    {
+      "file": "public/audio/voiceover/s02-review.wav",
+      "sourceSha256": "c37313cb44ca52611c127641c08bc1a4eda8d102694cdaaf415b5fc6f4d3e404",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 12552,
+      "transcript": "Kalo belum ada shortcut aplikasi atau file, cari di file explorer. Lalu klik kanan, pilih show more options, lalu send to desktop, create shortcut. Shortcut pun sudah siap.",
+      "candidate": "production/vo-asr/c37313cb44ca52611c127641c08bc1a4eda8d102694cdaaf415b5fc6f4d3e404-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "9eaf467733d3538393fa85b3fb91264320a53e86c5d7aad54b51a61292c36984",
+      "playbackSha256": "493b436a961167364505bf82bc7d5cef97fa89f3bb5fb67598a00e2855099506"
+    },
+    {
+      "file": "public/audio/voiceover/s03-review.wav",
+      "sourceSha256": "929c37c5689b5ca445f0fdfdbe67572a0da1ea7fdc3c20d633d2a996b51598b4",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 5304,
+      "transcript": "Selanjutnya, tekan Windows+R ketik Shell.2 startup lalu Enter.",
+      "candidate": "production/vo-asr/929c37c5689b5ca445f0fdfdbe67572a0da1ea7fdc3c20d633d2a996b51598b4-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "b9087ccd542ad934cc36421fb2a4891e664bcdc4111e91ab4cc8c983fdec0a47",
+      "playbackSha256": "6d12dbf2b1e3a32b0d9166836e4aa43eac736689dbedcf07cd9d5f48e5abfa3f"
+    },
+    {
+      "file": "public/audio/voiceover/s04-review.wav",
+      "sourceSha256": "ac9a82c2f8b276c4e5e28a041dfbd892677a39fc49553472ed4444c2cea8b01d",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 4344,
+      "transcript": "Nah, tinggal copy shortcut ke tadi, lalu paste ke folder startup yang terbuka.",
+      "candidate": "production/vo-asr/ac9a82c2f8b276c4e5e28a041dfbd892677a39fc49553472ed4444c2cea8b01d-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "0c84508fa417df04c6c43133554176184db2723e013f11874f7a732d6f7e876b",
+      "playbackSha256": "41305e1b9aab366ebaa58df34f605b7b5c099558e40e280e3402a9fd9d66f9ff"
+    },
+    {
+      "file": "public/audio/voiceover/s05-review.wav",
+      "sourceSha256": "aefcc17a22a76227f4d55d7aaff8251e9bc8b3d503105f4a2a7cd216f2bc6c87",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 10152,
+      "transcript": "Sekarang setiap kali login Windows, aplikasi atau fail tadi bakal kebuka sendiri. Nah, kalau kamu aplikasi apa yang paling sering dibuka pas mulai kerja, coba tulis di komentar.",
+      "candidate": "production/vo-asr/aefcc17a22a76227f4d55d7aaff8251e9bc8b3d503105f4a2a7cd216f2bc6c87-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "230dd2e8005ad87fa9f0bba80b5f31cfea5cd12dbb8325341bda19fcf305b37e",
+      "playbackSha256": "ff1b11b7e466d01031b12123b28442b6be034f3547a83145e4b6497ef9c5e8ab"
+    }
+  ]
+}

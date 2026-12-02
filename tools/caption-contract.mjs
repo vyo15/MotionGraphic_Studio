@@ -31,10 +31,10 @@ export function validateWords(words,{durationMs,fps=30,manifest,narration}={}){
  }
  return words;
 }
-/** Unverified ASR can have overlapping/sub-frame words: preserve evidence, block apply until reviewed. */
+/** Unverified ASR can have overlapping, zero-duration or sub-frame words: preserve evidence, block apply until reviewed. */
 export function validateCandidateWords(words,durationMs){
  if(!Array.isArray(words)||!words.length||words.length>10000||!Number.isFinite(durationMs)||durationMs<=0)throw Error('No valid candidate words/duration');
- for(const [i,w] of words.entries())if(typeof w?.text!=='string'||!normalized(w.text)||![w.startMs,w.endMs].every(Number.isFinite)||w.startMs<0||w.endMs<=w.startMs||w.confidence!=null&&(!Number.isFinite(w.confidence)||w.confidence<0||w.confidence>1))throw Error('Invalid candidate word '+(i+1));
+ for(const [i,w] of words.entries())if(typeof w?.text!=='string'||!normalized(w.text)||![w.startMs,w.endMs].every(Number.isFinite)||w.startMs<0||w.endMs<w.startMs||w.confidence!=null&&(!Number.isFinite(w.confidence)||w.confidence<0||w.confidence>1))throw Error('Invalid candidate word '+(i+1));
  try{validateWords(words,{durationMs});return {status:'TIMING_REVIEW_REQUIRED',issues:[]};}catch(e){return {status:'TIMING_REVIEW_REQUIRED',issues:[e.message]};}
 }
 /** Remotion Caption[] output is already word-grouped by provider. Preserve its original whitespace/time in raw. Never split phrases by guessed duration. */

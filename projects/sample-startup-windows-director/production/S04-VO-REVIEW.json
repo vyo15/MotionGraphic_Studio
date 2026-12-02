@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scene": "S04",
+  "status": "REVIEW_AUDIO_ACTIVE_SYNC_PENDING",
+  "original": {
+    "file": "production/vo-original/S04-original.mp3",
+    "sha256": "2319c6c4b4aa45b599cfbad14e296fb7a098b8e35b6f9389267f428f81c0623a"
+  },
+  "active": {
+    "file": "public/audio/voiceover/s04-review.wav",
+    "sha256": "ac9a82c2f8b276c4e5e28a041dfbd892677a39fc49553472ed4444c2cea8b01d"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "durationSeconds": 4.344,
+  "playbackRate": 1,
+  "sourceSamples": 208512,
+  "samplePeakDbFS": -0.6093,
+  "truePeakDbTP": -0.61,
+  "integratedLUFS": -21.13,
+  "f0HzPercentiles": {
+    "p05": 93.87,
+    "p50": 108.31,
+    "p95": 189.64
+  },
+  "vadQuietCandidates": [],
+  "vadMethod": "WebRTC VAD mode 2, 20ms; not lexical alignment",
+  "pitchCorrectionSemitones": 0,
+  "gainCorrectionDb": 0,
+  "edl": [
+    {
+      "action": "copy",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 208512,
+      "outputStartSample": 0
+    }
+  ],
+  "playbackWindowFrames": 131,
+  "note": "Original MP3 byte-identical; active WAV is PCM16 decode/resample only. No pitch, gain, tempo or gap edits. No verified ASR/word boundaries or listening sign-off. Existing visual and guide timing unchanged; sync pending."
+}

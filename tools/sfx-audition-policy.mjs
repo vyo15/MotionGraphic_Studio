@@ -26,6 +26,9 @@ export function suggestedMotionGain(asset,hint,intensity='normal'){
  return Math.round(Math.max(-80,Math.min(0,asset.gainDb+scale+accent+correction))*10)/10;
 }
 export const pending=a=>['pending-listening','pending-function'].includes(a.reviewStatus);
+// User-authorized automatic draft use of the pinned Wyzowl pack; never Sound ACC.
+const wyzowl=JSON.parse(fs.readFileSync(new URL('./wyzowl-transition-candidates.json',import.meta.url),'utf8'));
+const wyzowlHashes=new Map(wyzowl.assets.map(a=>['wyzowl-'+a.id,a.sha256]));
 export const external=a=>!!a.rightsEvidence&&['cc0','cc0-1.0','public-domain'].includes(a.source?.license?.toLowerCase())&&!['own','earshot'].includes(a.source?.kind);
 export const roleOf=tags=>Object.keys(functions).filter(k=>functions[k].every(t=>tags?.includes(t)));
 const check=(v,m)=>{if(!v)throw Error(m)};
@@ -53,12 +56,90 @@ export function eligible(a,request,{audition=false}={}){
  const reviewed=!!p&&(!tags||tags.every(t=>a.tags.includes(t)||functions[role]?.includes(t)));
  if(audition&&request.candidateIds?.includes(a.id)&&categoryCandidate(a,role))return true;
  if(!exact&&!reviewed)return false;
- return audition||!pending(a)||reviewed;
+ const autoWyzowl=validMotionSound(request.motionSound)&&a.character==='synthetic'&&a.source?.license?.toLowerCase()==='cc0-1.0'&&a.upstream?.commit===wyzowl.commit&&wyzowlHashes.get(a.id)===a.sha256&&exact;
+ return audition||!pending(a)||reviewed||autoWyzowl;
 }
-export function ranked(assets,request,opts){return assets.filter(a=>eligible(a,request,opts)).sort((a,b)=>{
- const weight=x=>{const p=x.auditionPreferences?.find(e=>e.role===request.role);return p?.preference==='preferred'?2:p?.preference==='alternative'?1:0;};
- return weight(b)-weight(a)||(request.character==='either'?Number(b.character==='recorded')-Number(a.character==='recorded'):0)||(request.preferSoftEditorial?Number(b.tags.includes('soft')&&b.tags.includes('editorial'))-Number(a.tags.includes('soft')&&a.tags.includes('editorial')):0)||(request.targetDurationFrames?(request.motionSound?Math.floor(Math.abs(a.duration*request.fps-request.targetDurationFrames)/2)-Math.floor(Math.abs(b.duration*request.fps-request.targetDurationFrames)/2):Math.abs(a.duration*request.fps-request.targetDurationFrames)-Math.abs(b.duration*request.fps-request.targetDurationFrames)):0)||(request.motionSound&&request.usage? (request.usage.get(a.id)??0)-(request.usage.get(b.id)??0):0)||a.id.localeCompare(b.id);
- });}
+// Motion families are selection hints, not listening classifications. Explicit tags
+// take precedence over conservative bilingual keywords in the authoring reason.
+const families=[
+ ['paper',['paper'],/\b(paper|page turn|page flip|kertas|halaman|lembaran)\b/i],
+ ['zoom-in',['zoom-in'],/\b(zoom[ -]?in|zoom masuk|kamera mendekat|memperbesar)\b/i],
+ ['zoom-out',['zoom-out'],/\b(zoom[ -]?out|zoom keluar|kamera menjauh|memperkecil tampilan)\b/i],
+ ['zoom',['zoom'],/\bzoom\b/i],
+ ['reverse',['reverse'],/\b(reverse|collapse|suction|tersedot|menciut|menyusut)\b/i],
+ ['shrink',['shrink'],/\b(shrink|mengecilkan bentuk)\b/i],
+ ['stretch',['stretch'],/\b(stretch|meregang)\b/i],
+ ['morph',['morph'],/\b(morph(?:ing)?|transformasi|berubah bentuk|perubahan bentuk)\b/i],
+ ['digital',['digital','glitch','technology'],/\b(glitch|gangguan digital)\b/i],
+ ['swipe',['swipe','glass'],/\b(swipe|geser jari|finger swipe|drag layar)\b/i],
+ ['zip-in',['zip-in'],/\b(zip[ -]?in|zip masuk)\b/i],
+ ['zip-out',['zip-out'],/\b(zip[ -]?out|zip keluar)\b/i],
+ ['swish',['swish'],/\b(swish|whip pan|flick)\b/i],
+ ['air',['air'],/\b(smooth slide|slide smooth|smooth panel|panel smooth|slide halus|geser halus|perpindahan halus|soft air|air whoosh)\b/i],
+];
+function assetFamily(a){
+ // Direction and specific material/shape tags outrank broad whoosh/transition tags.
+ return families.find(([,tags])=>tags.some(t=>a.tags.includes(t)))?.[0]??'neutral';
+}
+function motionFamily(request){
+ const tags=request.tags??functions[request.role]??[];
+ const explicit=families.find(([,ts])=>ts.some(t=>tags.includes(t)))?.[0];
+ if(explicit&&explicit!=='zoom')return explicit;
+ const reason=request.motionSound.reason;
+ // Ignore locally negated mentions (e.g. "tanpa zoom"), not unrelated VO notes.
+ // Ambiguous specialized intent requires an explicit tag, rather than guessing.
+ const positive=rx=>{
+  const match=rx.exec(reason);if(!match)return false;
+  const prefix=reason.slice(0,match.index).split(/[,.!;:]/).at(-1);
+  return !/\b(no|not|without|avoid|bukan|tanpa|jangan|hindari|tidak)(?:\s+[\w-]+){0,2}\s*$/i.test(prefix);
+ };
+ let matches=families.filter(([, ,rx])=>positive(rx)).map(([f])=>f);
+ if(matches.includes('zoom-in')||matches.includes('zoom-out'))matches=matches.filter(f=>f!=='zoom');
+ if(explicit==='zoom')return matches.includes('zoom-in')!==matches.includes('zoom-out')?(matches.includes('zoom-in')?'zoom-in':'zoom-out'):'zoom';
+ if(matches.length>1)matches=matches.filter(f=>f!=='air');
+ if(matches.length===1)return matches[0];
+ return request.role==='transform'?'morph':'general';
+}
+function contextFits(a,family){
+ const actual=assetFamily(a);
+ if(family==='general')return ['air','swish','neutral'].includes(actual);
+ if(family==='air')return actual==='air'||(actual==='neutral'&&a.tags.includes('whoosh'));
+ if(family==='zoom')return ['zoom','zoom-in','zoom-out'].includes(actual);
+ return family===actual;
+}
+function intensityDistance(a,request){
+ const preference=a.auditionPreferences?.find(e=>e.role===request.role);
+ const actual=preference?.intensity??(a.tags.includes('strong')||a.tags.includes('hard')?'strong':a.tags.includes('soft')||a.tags.includes('subtle')?'subtle':'normal');
+ // Unspecified intensity permits soft and normal variants, but not gratuitous hard hits.
+ if(!request.intensity)return Number(actual==='strong');
+ return Math.abs(intensities.indexOf(actual)-intensities.indexOf(request.intensity));
+}
+export function ranked(assets,request,opts){
+ const auto=validMotionSound(request.motionSound)&&request.assetId===undefined&&!opts?.audition;
+ const contextual=auto&&['transition','whoosh','transform'].includes(request.role);
+ const family=contextual?motionFamily(request):null;
+ const motionIntensity=auto&&functions[request.role]?.includes('motion');
+ const transition=contextual&&request.motionSound.event==='transition';
+ const count=a=>request.usage?.get(a.id)??0;
+ const distance=a=>Math.abs(a.duration*request.fps-request.targetDurationFrames);
+ const weight=a=>{const p=a.auditionPreferences?.find(e=>e.role===request.role);return p?.preference==='preferred'?2:p?.preference==='alternative'?1:0;};
+ return assets.filter(a=>eligible(a,request,opts)&&(!contextual||contextFits(a,family))).sort((a,b)=>{
+  const preference=weight(b)-weight(a);
+  const recorded=request.character==='either'?Number(b.character==='recorded')-Number(a.character==='recorded'):0;
+  const editorial=request.preferSoftEditorial?Number(b.tags.includes('soft')&&b.tags.includes('editorial'))-Number(a.tags.includes('soft')&&a.tags.includes('editorial')):0;
+  const intensity=motionIntensity?intensityDistance(a,request)-intensityDistance(b,request):0;
+  if(transition){
+   // Context/character/intensity and comparable duration come BEFORE diversity.
+   // 150 ms bands are a provisional editorial heuristic, not a fit guarantee.
+   const band=Math.max(1,request.fps*0.15);
+   const duration=request.targetDurationFrames?Math.floor(distance(a)/band)-Math.floor(distance(b)/band):0;
+   const recent=Number(a.id===request.lastTransitionId)-Number(b.id===request.lastTransitionId);
+   return preference||recorded||intensity||editorial||duration||recent||count(a)-count(b)||(request.targetDurationFrames?distance(a)-distance(b):0)||a.id.localeCompare(b.id);
+  }
+  // Keep explicit audition and legacy ordering, including physical interaction roles.
+  return preference||recorded||intensity||editorial||(request.motionSound?.event==='transition'&&request.usage?count(a)-count(b):0)||(request.targetDurationFrames?(request.motionSound?Math.floor(distance(a)/2)-Math.floor(distance(b)/2):distance(a)-distance(b)):0)||(request.motionSound&&request.usage?count(a)-count(b):0)||a.id.localeCompare(b.id);
+ });
+}
 export function fit(a,impact,fps,segment){const startFrame=impact-Math.round(a.impactSample/a.sampleRate*fps);const endFrame=startFrame+Math.max(1,Math.ceil(a.duration*fps))-1;return startFrame>=segment.startFrame&&endFrame<segment.startFrame+segment.durationInFrames&&impact<=endFrame?{startFrame,endFrame}:null;}
 
 /** Approval identity is independent of visual/VO ACC; drift invalidates the cue only. */

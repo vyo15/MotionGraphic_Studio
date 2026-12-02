@@ -8,12 +8,12 @@ S01 jawaban (teks solusi yang telah disepakati, sekarang menyatu dengan opening)
 
 S01 pengantar tutorial: **visual/tulisan saja, tanpa VO tambahan**.
 
-S02: “Pertama, siapkan shortcut aplikasi atau file yang mau dibuka otomatis. Kalau belum ada, cari aplikasi atau filenya di File Explorer, klik kanan, pilih Send to, lalu Desktop.”
+S02: “Kalau belum ada shortcut aplikasi atau file, cari di File Explorer, lalu klik kanan. Pilih Show more options, lalu Send to, Desktop (create shortcut). Shortcut pun sudah siap.” (draft; timing panduan, bukan ASR).
 
 S03: “Selanjutnya, tekan Windows + R, ketik shell titik dua startup, lalu Enter.”
 
 S04: “Nah, tinggal copy shortcut tadi, lalu paste ke folder Startup yang terbuka.”
 
-S05: “Selesai! Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri. Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!” (CTA ACC.)
+S05: “Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri. Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!” (CTA ACC; hasil draft disesuaikan dengan label audio S05, belum verifikasi ASR.)
 
 S06: Cover, tanpa VO.

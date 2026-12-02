@@ -1,0 +1,46 @@
+{
+  "status": "HYBRID_PLACEMENT_REVIEW_NOT_FINAL_ASR",
+  "base": "134514 backup + S02 rerecord patch",
+  "fps": 30,
+  "sampleRate": 48000,
+  "activeFile": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
+  "activeSha256": "ec1122540f4640a281c7ea4b53f1a27bede641b1e6d43ce817c1a0aea2b346ad",
+  "globalStartFrame": 57,
+  "globalEndFrameExclusive": 261,
+  "clips": [
+    {
+      "source": "public/audio/voiceover/opening-s01-s02-rerecord-20261202.wav",
+      "sha256": "d10f17b1ea949df8b91e4fc4655a34fc2b52b5e03fcdc747e642f67ad11f6038",
+      "startSample": 0,
+      "endSampleExclusive": 113600,
+      "destinationStartSample": 0,
+      "scene": "S01"
+    },
+    {
+      "source": "public/audio/voiceover/opening-s01-s02-rerecord-20261202.wav",
+      "sha256": "d10f17b1ea949df8b91e4fc4655a34fc2b52b5e03fcdc747e642f67ad11f6038",
+      "startSample": 113600,
+      "endSampleExclusive": 214394,
+      "destinationStartSample": 113600,
+      "scene": "S02 new first phrase, energy-based cut near 2.10s"
+    },
+    {
+      "source": "public/audio/voiceover/opening-s01-s02.wav",
+      "sha256": "683e1ca15c867e07ad0204cb28bfc0986a99362de4647b4a0aeec11887fc2f11",
+      "startSample": 222400,
+      "endSampleExclusive": 315712,
+      "destinationStartSample": 232000,
+      "scene": "S02 old question exact PCM"
+    }
+  ],
+  "oldQuestionOriginalSha256": "c739af95316b3da3b756b6da5f04ad6bc8802eb448e91d03804597fe16aa38ac",
+  "spliceGapSamples": 17606,
+  "terminalPadSamples": 1088,
+  "playbackRate": 1,
+  "gain": 1,
+  "pitchShiftSemitones": 0,
+  "questionCaptionShiftFrames": 6,
+  "firstPhraseCaptionStatus": "WITHHELD_PENDING_ASR",
+  "questionCaptionStatus": "OLD_CANDIDATE_REUSED_SHIFTED_PENDING_LISTENING",
+  "note": "Both original recordings and both previous active WAV files preserved. Energy-based phrase cut not listening verified."
+}

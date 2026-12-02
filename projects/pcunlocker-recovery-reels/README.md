@@ -14,3 +14,6 @@ VO/caption mengikuti data aktual preview sebelumnya, bukan parafrase jawaban cha
 Revisi S10 V4: 303 frame, S09 handoff, CTA/cover bergeser 123 frame; native QA pending.
 
 Revisi penutup ACC: CTA 9 detik, cover 4 detik, single-track VO typography, semua visual utama named native layers. Buka segmen S11/S12 untuk edit; preview ACC adalah referensi eksternal, source native belum diuji.
+
+## Current — Compact B applied (2026-12-02)
+63.2667s / 1898 frames, 30 fps, 12 scenes. User approved scoped B timing application. See `production/COMPACT-B-REVIEW.md` for required local Open Sans setup and review limits. Earlier durations above are historical. Word captions active for regular full/segment preview; legacy guide off. Final caption/listening/native render approval pending.

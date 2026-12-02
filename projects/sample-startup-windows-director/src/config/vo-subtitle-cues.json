@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "fps": 30,
   "source": "src/config/narration.json",
-  "note": "S03 plain text ACC; S04 plain text subtitle ACC following approved copy-paste preview. Other scenes preserved.",
+  "note": "S02 and S05 draft text updated from recording labels; all existing cue frame intervals retained. Guide only, not ASR or actual sync.",
   "cues": [
     {
       "scene": "S01",
@@ -49,44 +49,44 @@
     {
       "scene": "S02",
       "startFrame": 855,
-      "endFrame": 931,
-      "text": "Pertama, siapkan shortcut"
+      "endFrame": 935,
+      "text": "Kalau belum ada shortcut aplikasi atau file,"
     },
     {
       "scene": "S02",
-      "startFrame": 931,
-      "endFrame": 997,
-      "text": "aplikasi atau file yang mau"
+      "startFrame": 935,
+      "endFrame": 980,
+      "text": "cari di File Explorer,"
     },
     {
       "scene": "S02",
-      "startFrame": 997,
-      "endFrame": 1060,
-      "text": "dibuka otomatis."
+      "startFrame": 980,
+      "endFrame": 1040,
+      "text": "lalu klik kanan."
     },
     {
       "scene": "S02",
-      "startFrame": 1060,
-      "endFrame": 1126,
-      "text": "Kalau belum ada, cari aplikasi"
+      "startFrame": 1040,
+      "endFrame": 1115,
+      "text": "Pilih Show more options,"
     },
     {
       "scene": "S02",
-      "startFrame": 1126,
-      "endFrame": 1190,
-      "text": "atau filenya di File Explorer,"
+      "startFrame": 1115,
+      "endFrame": 1180,
+      "text": "lalu Send to,"
     },
     {
       "scene": "S02",
-      "startFrame": 1190,
-      "endFrame": 1260,
-      "text": "klik kanan, pilih Send to,"
+      "startFrame": 1180,
+      "endFrame": 1255,
+      "text": "Desktop (create shortcut)."
     },
     {
       "scene": "S02",
-      "startFrame": 1260,
+      "startFrame": 1255,
       "endFrame": 1335,
-      "text": "lalu Desktop."
+      "text": "Shortcut pun sudah siap."
     },
     {
       "scene": "S03",
@@ -128,7 +128,7 @@
       "scene": "S05",
       "startFrame": 1905,
       "endFrame": 2006,
-      "text": "Selesai! Sekarang, setiap kali login Windows,"
+      "text": "Sekarang, setiap kali login Windows,"
     },
     {
       "scene": "S05",

@@ -5,9 +5,172 @@
   "fps": 30,
   "durationInFrames": 2445,
   "status": "STATIC_RESOLVED",
-  "tracks": [],
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/s01-review.wav",
+      "startFrame": 0,
+      "endFrame": 275,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s02-review.wav",
+      "startFrame": 855,
+      "endFrame": 1232,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-review.wav",
+      "startFrame": 1335,
+      "endFrame": 1495,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-review.wav",
+      "startFrame": 1635,
+      "endFrame": 1766,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s05-review.wav",
+      "startFrame": 1905,
+      "endFrame": 2210,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-review.wav",
+      "startFrame": 0,
+      "endFrame": 275,
+      "sourceStartFrame": 0,
+      "composition": "S01",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s02-review.wav",
+      "startFrame": 0,
+      "endFrame": 377,
+      "sourceStartFrame": 0,
+      "composition": "S02",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s03-review.wav",
+      "startFrame": 0,
+      "endFrame": 160,
+      "sourceStartFrame": 0,
+      "composition": "S03",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-review.wav",
+      "startFrame": 0,
+      "endFrame": 131,
+      "sourceStartFrame": 0,
+      "composition": "S04",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s05-review.wav",
+      "startFrame": 0,
+      "endFrame": 305,
+      "sourceStartFrame": 0,
+      "composition": "S05",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    }
+  ],
   "issues": [],
   "assets": [
+    {
+      "file": "production/vo-asr/4e9b7a7cbfdd2748a43646d2043811ad9d16f900c2b31f02f7c758fd547049b4-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 877902,
+      "sha256": "11cc85f4268e3d39ce3f6709eebf3125d275f8ab590c540e4601a7f19140b011"
+    },
+    {
+      "file": "production/vo-asr/929c37c5689b5ca445f0fdfdbe67572a0da1ea7fdc3c20d633d2a996b51598b4-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 509262,
+      "sha256": "6d12dbf2b1e3a32b0d9166836e4aa43eac736689dbedcf07cd9d5f48e5abfa3f"
+    },
+    {
+      "file": "production/vo-asr/ac9a82c2f8b276c4e5e28a041dfbd892677a39fc49553472ed4444c2cea8b01d-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 417102,
+      "sha256": "41305e1b9aab366ebaa58df34f605b7b5c099558e40e280e3402a9fd9d66f9ff"
+    },
+    {
+      "file": "production/vo-asr/aefcc17a22a76227f4d55d7aaff8251e9bc8b3d503105f4a2a7cd216f2bc6c87-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 974670,
+      "sha256": "ff1b11b7e466d01031b12123b28442b6be034f3547a83145e4b6497ef9c5e8ab"
+    },
+    {
+      "file": "production/vo-asr/c37313cb44ca52611c127641c08bc1a4eda8d102694cdaaf415b5fc6f4d3e404-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1205070,
+      "sha256": "493b436a961167364505bf82bc7d5cef97fa89f3bb5fb67598a00e2855099506"
+    },
+    {
+      "file": "production/vo-original/S01-original.mp3",
+      "role": "original",
+      "bytes": 219456,
+      "sha256": "34b71967e88e1ba65ee30c1b9b6f74a3cff7ea93d7005ae9afde3b4636902c53"
+    },
+    {
+      "file": "production/vo-original/S02-part-01.mp3",
+      "role": "original",
+      "bytes": 211968,
+      "sha256": "bfa5433c0fdfdcaee48958836d9e89b1af93dc2762d37cfc9e37e9581467d2cc"
+    },
+    {
+      "file": "production/vo-original/S02-part-02.mp3",
+      "role": "original",
+      "bytes": 89280,
+      "sha256": "94541fbcce1c59de8ac7d97dce6b08738146fb00b75d3c10a818bd39856d3e06"
+    },
+    {
+      "file": "production/vo-original/S03-original.mp3",
+      "role": "original",
+      "bytes": 127296,
+      "sha256": "9ef24f3b42e8cfef89e88320d36ce5830af9205fb8899c5e1ab59e94fd72767f"
+    },
+    {
+      "file": "production/vo-original/S04-original.mp3",
+      "role": "original",
+      "bytes": 104256,
+      "sha256": "2319c6c4b4aa45b599cfbad14e296fb7a098b8e35b6f9389267f428f81c0623a"
+    },
+    {
+      "file": "production/vo-original/S05-part-01.mp3",
+      "role": "original",
+      "bytes": 112320,
+      "sha256": "7bd28207bd79bc97a6e92ee79044c3e008ccf3e39d05bdc69ae2b7c725e399c2"
+    },
+    {
+      "file": "production/vo-original/S05-part-02.mp3",
+      "role": "original",
+      "bytes": 131328,
+      "sha256": "5ed2085dc473a174b42ced32a5b3d2df7d8c90fe77fc82a1137cc0989d3a65c1"
+    },
     {
       "file": "public/audio/sfx/double_click_realistic.wav",
       "role": "sfx-path",
@@ -37,6 +200,66 @@
       "role": "sfx-path",
       "bytes": 30764,
       "sha256": "68861e6c659ca264272eb34625517fa437b4990264cb3abe188c7da54352df4e"
+    },
+    {
+      "file": "public/audio/voiceover/s01-review.wav",
+      "role": "active-vo",
+      "bytes": 877902,
+      "sha256": "4e9b7a7cbfdd2748a43646d2043811ad9d16f900c2b31f02f7c758fd547049b4",
+      "media": {
+        "durationMs": 9144,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s02-review.wav",
+      "role": "active-vo",
+      "bytes": 1205036,
+      "sha256": "c37313cb44ca52611c127641c08bc1a4eda8d102694cdaaf415b5fc6f4d3e404",
+      "media": {
+        "durationMs": 12552,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s03-review.wav",
+      "role": "active-vo",
+      "bytes": 509262,
+      "sha256": "929c37c5689b5ca445f0fdfdbe67572a0da1ea7fdc3c20d633d2a996b51598b4",
+      "media": {
+        "durationMs": 5304,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s04-review.wav",
+      "role": "active-vo",
+      "bytes": 417102,
+      "sha256": "ac9a82c2f8b276c4e5e28a041dfbd892677a39fc49553472ed4444c2cea8b01d",
+      "media": {
+        "durationMs": 4344,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s05-review.wav",
+      "role": "active-vo",
+      "bytes": 974636,
+      "sha256": "aefcc17a22a76227f4d55d7aaff8251e9bc8b3d503105f4a2a7cd216f2bc6c87",
+      "media": {
+        "durationMs": 10152,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
     }
   ]
 }

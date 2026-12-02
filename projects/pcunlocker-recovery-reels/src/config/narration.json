@@ -1,203 +1,381 @@
 {
   "schemaVersion": 1,
-  "status": "cta-cover-preview-acc-vo-guide-draft-timing",
+  "status": "compact-b-s02-hybrid-alignment-pending",
   "voiceRecorded": false,
   "beats": [
     {
       "scene": "S01",
       "startFrame": 0,
-      "endFrame": 4,
+      "endFrame": 58,
       "text": "",
-      "note": "Jeda visual tanpa VO"
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S01",
-      "startFrame": 4,
-      "endFrame": 78,
+      "startFrame": 58,
+      "endFrame": 84,
       "text": "Password lupa,",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S01",
-      "startFrame": 78,
-      "endFrame": 117,
-      "text": "",
-      "note": "Jeda visual tanpa VO"
-    },
-    {
-      "scene": "S01",
-      "startFrame": 117,
-      "endFrame": 150,
+      "startFrame": 84,
+      "endFrame": 124,
       "text": "akun terkunci.",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S01",
+      "startFrame": 124,
+      "endFrame": 128,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S02",
-      "startFrame": 150,
-      "endFrame": 236,
+      "startFrame": 128,
+      "endFrame": 191,
       "text": "Mana banyak file penting di dalamnya.",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Hybrid S02 new first phrase; low-energy cut, provisional, word ASR pending"
     },
     {
       "scene": "S02",
-      "startFrame": 236,
-      "endFrame": 330,
+      "startFrame": 191,
+      "endFrame": 202,
+      "text": "",
+      "note": "Quiet splice placement; no word alignment claim"
+    },
+    {
+      "scene": "S02",
+      "startFrame": 202,
+      "endFrame": 261,
       "text": "Masa iya harus install ulang Windows?",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Old question original PCM reused, word candidates translated +6 frames; listening pending"
+    },
+    {
+      "scene": "S02",
+      "startFrame": 261,
+      "endFrame": 273,
+      "text": "",
+      "note": "Terminal hold"
     },
     {
       "scene": "S03",
-      "startFrame": 330,
-      "endFrame": 381,
+      "startFrame": 273,
+      "endFrame": 274,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S03",
+      "startFrame": 274,
+      "endFrame": 325,
       "text": "Eits, tenang dulu.",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S03",
+      "startFrame": 325,
+      "endFrame": 381,
+      "text": "Jangan buru-buru install ulang.",
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S03",
       "startFrame": 381,
-      "endFrame": 450,
-      "text": "Jangan buru-buru install ulang.",
-      "approval": "locked"
+      "endFrame": 393,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S04",
-      "startFrame": 450,
-      "endFrame": 531,
+      "startFrame": 393,
+      "endFrame": 394,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S04",
+      "startFrame": 394,
+      "endFrame": 457,
       "text": "Kamu bisa coba aplikasi yang satu ini,",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S04",
-      "startFrame": 531,
-      "endFrame": 600,
+      "startFrame": 457,
+      "endFrame": 473,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S04",
+      "startFrame": 473,
+      "endFrame": 520,
       "text": "namanya PCUnlocker.",
-      "approval": "locked"
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S04",
+      "startFrame": 520,
+      "endFrame": 536,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S05",
-      "startFrame": 600,
-      "endFrame": 645,
+      "startFrame": 536,
+      "endFrame": 537,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S05",
+      "startFrame": 537,
+      "endFrame": 576,
       "text": "Caranya cukup simpel.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S05",
+      "startFrame": 576,
+      "endFrame": 645,
+      "text": "Kamu tinggal download PCUnlocker,",
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S05",
       "startFrame": 645,
-      "endFrame": 711,
-      "text": "Kamu tinggal download PCUnlocker,",
-      "approval": "draft"
+      "endFrame": 654,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S05",
-      "startFrame": 711,
-      "endFrame": 759,
+      "startFrame": 654,
+      "endFrame": 700,
       "text": "buat flashdisk bootable,",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S05",
-      "startFrame": 759,
-      "endFrame": 840,
+      "startFrame": 700,
+      "endFrame": 781,
       "text": "lalu booting seperti biasa menggunakan flashdisk tadi.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S05",
+      "startFrame": 781,
+      "endFrame": 784,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S06",
-      "startFrame": 840,
-      "endFrame": 915,
+      "startFrame": 784,
+      "endFrame": 786,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S06",
+      "startFrame": 786,
+      "endFrame": 841,
       "text": "Setelah aplikasinya terbuka,",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S06",
-      "startFrame": 915,
-      "endFrame": 1020,
+      "startFrame": 841,
+      "endFrame": 935,
       "text": "kamu bakal melihat daftar akun lokal Windows yang terdeteksi.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S06",
+      "startFrame": 935,
+      "endFrame": 949,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S07",
-      "startFrame": 1020,
-      "endFrame": 1127,
+      "startFrame": 949,
+      "endFrame": 960,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S07",
+      "startFrame": 960,
+      "endFrame": 1061,
       "text": "Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password,",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S07",
-      "startFrame": 1127,
-      "endFrame": 1200,
+      "startFrame": 1061,
+      "endFrame": 1069,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S07",
+      "startFrame": 1069,
+      "endFrame": 1113,
       "text": "lalu klik Reset Password.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S07",
+      "startFrame": 1113,
+      "endFrame": 1123,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S08",
-      "startFrame": 1200,
-      "endFrame": 1292,
+      "startFrame": 1123,
+      "endFrame": 1205,
       "text": "Setelah itu, kamu bisa masukin password baru,",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
       "scene": "S08",
-      "startFrame": 1292,
-      "endFrame": 1350,
+      "startFrame": 1205,
+      "endFrame": 1233,
       "text": "lalu klik OK.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S08",
+      "startFrame": 1233,
+      "endFrame": 1253,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S09",
-      "startFrame": 1350,
-      "endFrame": 1500,
+      "startFrame": 1253,
+      "endFrame": 1319,
       "text": "Kalau sudah berhasil, tinggal restart komputernya.",
-      "approval": "draft"
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
     },
     {
-      "scene": "S10",
-      "startFrame": 1500,
-      "endFrame": 1650,
-      "text": "Nah, sekarang kamu bisa coba login lagi.",
-      "approval": "draft"
-    },
-    {
-      "scene": "S10",
-      "startFrame": 1650,
-      "endFrame": 1803,
-      "text": "Nggak perlu install ulang, kan?",
-      "approval": "draft"
-    },
-    {
-      "scene": "S11",
-      "startFrame": 1803,
-      "endFrame": 1899,
-      "text": "Kalau kamu pernah lupa password Windows,",
-      "approval": "locked"
-    },
-    {
-      "scene": "S11",
-      "startFrame": 1899,
-      "endFrame": 1977,
-      "text": "waktu itu ngatasinnya gimana?",
-      "approval": "locked"
-    },
-    {
-      "scene": "S11",
-      "startFrame": 1977,
-      "endFrame": 2058,
-      "text": "Coba tulis di kolom komentar.",
-      "approval": "locked"
-    },
-    {
-      "scene": "S11",
-      "startFrame": 2058,
-      "endFrame": 2073,
+      "scene": "S09",
+      "startFrame": 1319,
+      "endFrame": 1403,
       "text": "",
-      "note": "Hold CTA tanpa VO"
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S10",
+      "startFrame": 1403,
+      "endFrame": 1404,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S10",
+      "startFrame": 1404,
+      "endFrame": 1464,
+      "text": "Nah, sekarang kamu bisa coba login lagi.",
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S10",
+      "startFrame": 1464,
+      "endFrame": 1475,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S10",
+      "startFrame": 1475,
+      "endFrame": 1517,
+      "text": "Nggak perlu install ulang, kan?",
+      "approval": "draft",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S10",
+      "startFrame": 1517,
+      "endFrame": 1598,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1598,
+      "endFrame": 1599,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1599,
+      "endFrame": 1664,
+      "text": "Kalau kamu pernah lupa password Windows,",
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1664,
+      "endFrame": 1702,
+      "text": "waktu itu ngatasinnya gimana?",
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1702,
+      "endFrame": 1707,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1707,
+      "endFrame": 1753,
+      "text": "Coba tulis di kolom komentar.",
+      "approval": "locked",
+      "note": "Compact B phrase bounds from ASR DTW/VAD candidate; listening pending"
+    },
+    {
+      "scene": "S11",
+      "startFrame": 1753,
+      "endFrame": 1778,
+      "text": "",
+      "note": "Gap / visual hold; no guide"
     },
     {
       "scene": "S12",
-      "startFrame": 2073,
-      "endFrame": 2193,
+      "startFrame": 1778,
+      "endFrame": 1898,
       "text": "",
-      "note": "Cover tanpa VO"
+      "note": "Cover silent"
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scene": "S03",
+  "status": "REVIEW_AUDIO_ACTIVE_SYNC_PENDING",
+  "original": {
+    "file": "production/vo-original/S03-original.mp3",
+    "sha256": "9ef24f3b42e8cfef89e88320d36ce5830af9205fb8899c5e1ab59e94fd72767f"
+  },
+  "active": {
+    "file": "public/audio/voiceover/s03-review.wav",
+    "sha256": "929c37c5689b5ca445f0fdfdbe67572a0da1ea7fdc3c20d633d2a996b51598b4"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "durationSeconds": 5.304,
+  "playbackRate": 1,
+  "sourceSamples": 254592,
+  "samplePeakDbFS": -0.7411,
+  "truePeakDbTP": -0.74,
+  "integratedLUFS": -18.72,
+  "f0HzPercentiles": {
+    "p05": 93.26,
+    "p50": 122.1,
+    "p95": 150.26
+  },
+  "vadQuietCandidates": [],
+  "vadMethod": "WebRTC VAD mode 2, 20ms; not lexical alignment",
+  "pitchCorrectionSemitones": 0,
+  "gainCorrectionDb": 0,
+  "edl": [
+    {
+      "action": "copy",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 254592,
+      "outputStartSample": 0
+    }
+  ],
+  "playbackWindowFrames": 160,
+  "note": "Original MP3 byte-identical; active WAV is PCM16 decode/resample only. No pitch, gain, tempo or gap edits. No verified ASR/word boundaries or listening sign-off. Existing visual and guide timing unchanged; sync pending."
+}

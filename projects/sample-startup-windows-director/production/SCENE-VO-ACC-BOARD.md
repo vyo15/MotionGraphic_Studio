@@ -6,18 +6,18 @@
 - **Visual:** 0/6 LOCKED · 4/6 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** hook-cta-locked-scene01-reference-approved-erp; **Script approval (state):** partial-hook-and-cta
 - **Storyboard approval (state):** draft
-- **Rekaman:** not-recorded · **Final:** draft
+- **Rekaman:** all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** draft
 
 ## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI
 
 | Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |
 |---|---|---|---|---|---|
-| S01 | 0.00s–28.50s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| S02 | 28.50s–44.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| S03 | 44.50s–54.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| S04 | 54.50s–63.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| S05 | 63.50s–76.50s | DRAFT / REVIEW | BELUM ACC | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| S06 | 76.50s–81.50s | TANPA VO (visual saja) | BELUM ACC | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
+| S01 | 0.00s–28.50s | ACC TEKS | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
+| S02 | 28.50s–44.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
+| S03 | 44.50s–54.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
+| S04 | 54.50s–63.50s | DRAFT / REVIEW | ACC VISUAL (belum otomatis LOCKED) | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
+| S05 | 63.50s–76.50s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
+| S06 | 76.50s–81.50s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -25,61 +25,61 @@
 
 - **Waktu:** 0.00s–28.50s (855 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Pernah nggak sih kepikiran, gimana kalau setiap mulai kerja, semua aplikasi langsung kebuka sendiri tanpa harus buka satu-satu? Kayaknya praktis banget, kan? Tapi... emang bisa? Jawabannya bisa!”
 
-**Catatan dari state:** Hook ACC tidak diubah. Clean Motion v3 (detik 17–26) ACC: tanpa ikon tanda tanya, folder, chips ERP/Excel/Gmail; pertanyaan dan jawaban terhubung ke title tutorial melalui aksen coral; native render/GUI edit belum diuji.
+**Catatan dari state:** Hook ACC tidak diubah. Clean Motion v3 (detik 17–26) ACC: tanpa ikon tanda tanya, folder, chips ERP/Excel/Gmail; pertanyaan dan jawaban terhubung ke title tutorial melalui aksen coral; native render/GUI edit belum diuji. Audit 2026-12-02: four question-mark layers remain in current source and 25 Nov patch README; conflicts with 24 Nov no-icon decision. Source preserved pending reference verification. VO S01 uploaded by user, active review WAV decoded from original MP3 (9.144s at 1x, no processing). Playback starts at frame 0; existing 855-frame visual and guide timings are not synchronized. No VO/sync/final ACC.
 
 ### S02 — Membuat shortcut
 
 - **Waktu:** 28.50s–44.50s (480 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
-**VO asli:** “Pertama, siapkan shortcut aplikasi atau file yang mau dibuka otomatis. Kalau belum ada, cari aplikasi atau filenya di File Explorer, klik kanan, pilih Send to, lalu Desktop.”
+**VO asli:** “Kalau belum ada shortcut aplikasi atau file, cari di File Explorer, lalu klik kanan. Pilih Show more options, lalu Send to, Desktop (create shortcut). Shortcut pun sudah siap.”
 
-**Catatan dari state:** Preview Scene 02 Smooth v5, kursor natural v6, dan highlight shortcut v7 ACC pada 2026-11-25. Implementasi menjaga desktop stabil, gerakan cursor Bezier tetap, tanpa lompatan akibat menu tersembunyi, serta fokus ringan pada shortcut Excel setelah Explorer diminimalkan. Native GUI/render belum diuji.
+**Catatan dari state:** Preview Scene 02 Smooth v5, kursor natural v6, dan highlight shortcut v7 ACC pada 2026-11-25. Implementasi menjaga desktop stabil, gerakan cursor Bezier tetap, tanpa lompatan akibat menu tersembunyi, serta fokus ringan pada shortcut Excel setelah Explorer diminimalkan. Native GUI/render belum diuji. Draft VO revised against visual anchors; motion untouched; actual VO retime pending. 2026-12-02: two original MP3 supplied; decoded and concatenated without DSP or inserted silence, active review WAV 12.552s at 1x. Draft VO text includes pun per supplied recording label, pending lexical/listening review. No text/recording/sync/final ACC; original visual 480 frames unchanged.
 
 ### S03 — Membuka folder Startup
 
 - **Waktu:** 44.50s–54.50s (300 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Selanjutnya, tekan Windows + R, ketik shell titik dua startup, lalu Enter.”
 
-**Catatan dari state:** Scene03 preview Subtitle Teks Saja v2 ACC (10s). Windows11 Familiar, Win+R → shell:startup → Enter → folder Startup. 3 subtitle VO cue teks biasa tanpa background; native GUI Save/reload dan render Remotion belum diuji.
+**Catatan dari state:** Scene03 preview Subtitle Teks Saja v2 ACC (10s). Windows11 Familiar, Win+R → shell:startup → Enter → folder Startup. 3 subtitle VO cue teks biasa tanpa background; native GUI Save/reload dan render Remotion belum diuji. 2026-12-02: supplied MP3 retained; active review WAV 5.304s, decoded PCM16 mono 48 kHz at 1x; no pitch/gain/gap edits. Existing visual and guide timing unchanged; ASR/listening/sync pending. No new ACC.
 
 ### S04 — Salin shortcut ke Startup
 
 - **Waktu:** 54.50s–63.50s (270 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC VISUAL (belum otomatis LOCKED) (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Nah, tinggal copy shortcut tadi, lalu paste ke folder Startup yang terbuka.”
 
-**Catatan dari state:** Scene04 preview copy & paste Startup with Windows11 Familiar and plain text VO cues ACC. Native GUI/render not tested. S01-S03 unchanged.
+**Catatan dari state:** Scene04 preview copy & paste Startup with Windows11 Familiar and plain text VO cues ACC. Native GUI/render not tested. S01-S03 unchanged. 2026-12-02: supplied MP3 retained; active review WAV 4.344s, decoded PCM16 mono 48 kHz at 1x; no pitch/gain/gap edits. Existing visual and guide timing unchanged; ASR/listening/sync pending. No new ACC.
 
 ### S05 — Hasil & CTA
 
 - **Waktu:** 63.50s–76.50s (390 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
-**VO asli:** “Selesai! Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri. Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!”
+**VO asli:** “Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri. Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!”
 
-**Catatan dari state:** CTA teks ACC, hasil tutorial visual draft
+**Catatan dari state:** CTA teks ACC, hasil tutorial visual draft 2026-12-02: draft result retained, CTA simplified to one question + comment prompt; no new ACC. 2026-12-02: result and CTA MP3 supplied; originals retained, decoded/concatenated review WAV 10.152s at 1x, no DSP or inserted gap. Draft result omits Selesai! per recording label; lexical review pending. CTA locked text unchanged; no retiming or new ACC.
 
 ### S06 — Cover Reels
 
 - **Waktu:** 76.50s–81.50s (150 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-s01-s02-s03-s04-s05-recorded-review-sync-pending · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 
-**Catatan dari state:** Draft visual; tidak termasuk revisi S01
+**Catatan dari state:** Draft visual; tidak termasuk revisi S01 2026-12-02: silent login-to-Excel mini-demo then hero hold; no new ACC.
 
 ## PEMERIKSAAN DAN KONFLIK SUMBER
 
