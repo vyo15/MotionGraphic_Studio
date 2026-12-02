@@ -23,7 +23,7 @@
         "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
         "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
       },
-      "gainDb": -13,
+      "gainDb": -9.08,
       "assetId": "keyboard-typing-01",
       "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
       "previewTrimFadeFrames": 2
@@ -49,7 +49,7 @@
         "originalFile": "originals/DM-CGS-27.wav",
         "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
-      "gainDb": -15,
+      "gainDb": -6.33,
       "assetId": "dustyroom-cgs-27",
       "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
       "previewTrimFadeFrames": 0
@@ -75,7 +75,7 @@
         "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
         "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
       },
-      "gainDb": -13,
+      "gainDb": -9.08,
       "assetId": "keyboard-typing-01",
       "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
       "previewTrimFadeFrames": 3
@@ -101,7 +101,7 @@
         "originalFile": "originals/DM-CGS-27.wav",
         "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
-      "gainDb": -13,
+      "gainDb": -6.33,
       "assetId": "dustyroom-cgs-27",
       "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
       "previewTrimFadeFrames": 0
@@ -127,7 +127,7 @@
         "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
         "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
       },
-      "gainDb": -13,
+      "gainDb": -9.08,
       "assetId": "keyboard-typing-01",
       "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
       "previewTrimFadeFrames": 2
@@ -153,7 +153,7 @@
         "originalFile": "originals/DM-CGS-27.wav",
         "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
-      "gainDb": -10,
+      "gainDb": -6.33,
       "assetId": "dustyroom-cgs-27",
       "assetSha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9",
       "previewTrimFadeFrames": 0
@@ -178,7 +178,7 @@
         "originalSha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -3.0,
+      "gainDb": 0.0,
       "assetId": "wyzowl-move-zoom-out",
       "assetSha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac"
     },
@@ -202,7 +202,7 @@
         "originalSha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -10.5,
+      "gainDb": -2.9,
       "assetId": "wyzowl-pop-medium-in",
       "assetSha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
     },
@@ -226,7 +226,7 @@
         "originalSha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -5.8,
+      "gainDb": 0.0,
       "assetId": "wyzowl-impact-medium-soft",
       "assetSha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f"
     },
@@ -250,7 +250,7 @@
         "originalSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -2.7,
+      "gainDb": 0.0,
       "assetId": "wyzowl-digital-blip-subtle",
       "assetSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
     },
@@ -275,7 +275,7 @@
         "originalFile": "originals/DM-CGS-23.wav",
         "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
-      "gainDb": -12,
+      "gainDb": -6.33,
       "assetId": "dustyroom-cgs-23",
       "assetSha256": "240a0214e74d037abdf8a1948d4f0ee5bbde2e62921e3c779e97ba57fc474551",
       "previewTrimFadeFrames": 10
@@ -300,7 +300,7 @@
         "originalSha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -0.9,
+      "gainDb": 0.0,
       "assetId": "wyzowl-transform-morph",
       "assetSha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5",
       "previewTrimFadeFrames": 2
@@ -325,7 +325,7 @@
         "originalSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -7.7,
+      "gainDb": 0.0,
       "assetId": "wyzowl-impact-light-soft",
       "assetSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
     },
@@ -349,7 +349,7 @@
         "originalSha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -4.6,
+      "gainDb": 0.0,
       "assetId": "wyzowl-whoosh-medium-soft",
       "assetSha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
     },
@@ -373,7 +373,7 @@
         "originalSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -7.7,
+      "gainDb": 0.0,
       "assetId": "wyzowl-impact-light-soft",
       "assetSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
     },
@@ -397,7 +397,7 @@
         "originalSha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -6.8,
+      "gainDb": 0.0,
       "assetId": "wyzowl-swipe-medium-firm",
       "assetSha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518"
     },
@@ -421,7 +421,7 @@
         "originalSha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -4.0,
+      "gainDb": 0.0,
       "assetId": "wyzowl-move-zoom-in",
       "assetSha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e",
       "previewTrimFadeFrames": 2
@@ -446,7 +446,7 @@
         "originalSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -3.7,
+      "gainDb": 0.0,
       "assetId": "wyzowl-digital-blip-subtle",
       "assetSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
     },
@@ -470,7 +470,7 @@
         "originalSha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -2.2,
+      "gainDb": 0.0,
       "assetId": "wyzowl-swipe-fast-soft",
       "assetSha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8"
     },
@@ -495,7 +495,7 @@
         "mouseAction": "single-click",
         "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
       },
-      "gainDb": -11,
+      "gainDb": -7.94,
       "assetId": "mouse-click-02",
       "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
       "mouseAction": "single-click",
@@ -522,7 +522,7 @@
         "mouseAction": "single-click",
         "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
       },
-      "gainDb": -11,
+      "gainDb": -7.94,
       "assetId": "mouse-click-02",
       "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
       "mouseAction": "single-click",
@@ -548,7 +548,7 @@
         "originalSha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -12.5,
+      "gainDb": -2.9,
       "assetId": "wyzowl-pop-medium-in",
       "assetSha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
     },
@@ -573,7 +573,7 @@
         "mouseAction": "single-click",
         "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
       },
-      "gainDb": -11,
+      "gainDb": -7.94,
       "assetId": "mouse-click-02",
       "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
       "mouseAction": "single-click",
@@ -599,7 +599,7 @@
         "originalSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -2.7,
+      "gainDb": 0.0,
       "assetId": "wyzowl-digital-blip-subtle",
       "assetSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
     },
@@ -624,7 +624,7 @@
         "mouseAction": "single-click",
         "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
       },
-      "gainDb": -11,
+      "gainDb": -7.94,
       "assetId": "mouse-click-02",
       "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
       "mouseAction": "single-click"
@@ -649,7 +649,7 @@
         "originalSha256": "0a08009faca43ec5e8062173ed579eab2b154e5b3374dfdb8ce6a296ce961f13",
         "originalFile": "originals/DM-CGS-19.wav"
       },
-      "gainDb": -16,
+      "gainDb": -5.72,
       "assetId": "dustyroom-cgs-19",
       "assetSha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75"
     },
@@ -674,7 +674,7 @@
         "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac",
         "rightsEvidence": "Embedded FLAC comment: CC0 Public domain, Zoom H2n XY mode."
       },
-      "gainDb": -12,
+      "gainDb": -9.0,
       "assetId": "keyboard-typing-01",
       "assetSha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
       "previewTrimFadeFrames": 4
@@ -699,7 +699,7 @@
         "originalSha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
-      "gainDb": -5.6,
+      "gainDb": 0.0,
       "assetId": "wyzowl-swish-soft",
       "assetSha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
     },
@@ -724,7 +724,7 @@
         "mouseAction": "single-click",
         "rightsEvidence": "Embedded WAV metadata (artist Patrick Hunt, Recorded with Zoom H1, comment Licensed under Creative Commons 0) inspected via ffprobe; user-supplied Freesound download, matches pack listing name/duration. Individual web page unavailable in this session; CC0 declaration is embedded in supplied WAV. Pack: https://freesound.org/people/HunteR4708/packs/15732/"
       },
-      "gainDb": -10,
+      "gainDb": -7.0,
       "assetId": "mouse-click-02",
       "assetSha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787",
       "mouseAction": "single-click",
@@ -751,7 +751,7 @@
         "originalFile": "originals/DM-CGS-18.wav",
         "rightsEvidence": "CC0 expressly stated in supplied DM-CGS/license.pdf; creator official pack page. Designed effects; recording method per file unknown."
       },
-      "gainDb": -10,
+      "gainDb": -6.34,
       "assetId": "dustyroom-cgs-18",
       "assetSha256": "1db44c05913e9faaeaf43bee7c78452e8924cc0d8f2aa9e444370d29ee2dd5bb",
       "previewTrimFadeFrames": 0

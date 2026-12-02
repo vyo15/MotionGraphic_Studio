@@ -33,5 +33,6 @@ export const Video:React.FC<VideoProps>=(input)=>{const p={...DEFAULT_PROPS,...i
 {p.voiceEnabled!==false && <Sequence name="VO S07-S09" from={959} durationInFrames={361} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/voiceover/demo-s07-s09-review.wav")} volume={0.8}/></Sequence>}
 {p.voiceEnabled!==false && <Sequence name="VO S10" from={1403} durationInFrames={116} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/voiceover/result-s10.wav")} volume={0.8}/></Sequence>}
 {p.voiceEnabled!==false && <Sequence name="VO S11" from={1598} durationInFrames={155} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/voiceover/cta-s11.wav")} volume={0.8}/></Sequence>}
+{!isGuide && p.showMusic!==false && <Sequence name="BGM — Warm Focus & Uplifting" from={0} durationInFrames={1898} layout="none"><Audio src={staticFile("videos/pcunlocker-recovery-reels/audio/music/pcunlocker-warm-focus-uplift-ducked.wav")} volume={p.musicVolume??1}/></Sequence>}
 <FinalCaptionTrack enabled={!isGuide && p.showFinalCaptions!==false && p.voiceEnabled!==false}/>
 </AbsoluteFill>};

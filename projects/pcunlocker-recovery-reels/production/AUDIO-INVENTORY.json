@@ -4,7 +4,7 @@
   "slug": "pcunlocker-recovery-reels",
   "fps": 30,
   "durationInFrames": 1898,
-  "status": "STATIC_RESOLVED",
+  "status": "REVIEW_REQUIRED",
   "tracks": [
     {
       "file": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
@@ -160,7 +160,10 @@
       "gain": 0.8
     }
   ],
-  "issues": [],
+  "issues": [
+    "src/SegmentVideo.tsx:41 Audio role unresolved; no ASR",
+    "src/Video.tsx:36 Audio role unresolved; no ASR"
+  ],
   "assets": [
     {
       "file": "production/vo-asr/11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663-8a7d8f9e3818/final-vo.wav",
@@ -269,6 +272,12 @@
       "role": "original",
       "bytes": 123840,
       "sha256": "3d758f4a72721921ab9aeea277299b5dba066e4c12cfbf79d81bccc3b89498a8"
+    },
+    {
+      "file": "public/audio/music/pcunlocker-warm-focus-uplift-ducked.wav",
+      "role": "music-path",
+      "bytes": 18220902,
+      "sha256": "0785be02680291c79ad672140498a70168394ad363af2a226477f1db9d92cce4"
     },
     {
       "file": "public/audio/sfx/dustyroom-cgs-16.wav",

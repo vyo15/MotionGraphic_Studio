@@ -1067,6 +1067,8 @@
     }
   ],
   "issues": [
+    "src/SegmentVideo.tsx:41 Audio role unresolved; no ASR",
+    "src/Video.tsx:36 Audio role unresolved; no ASR",
     "Word outside source/playback: terdeteksi (public/audio/voiceover/prep-s05-s06.wav)"
   ]
 }

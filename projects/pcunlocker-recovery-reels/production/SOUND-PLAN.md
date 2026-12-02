@@ -101,3 +101,39 @@ Sound-only audition requested by user. Preserve all visual, VO Hybrid, captions,
 
 ## Living Editorial B — smooth tail refinement (user approved application)
 Keep all approved B asset IDs, cue onset/impact metadata and gains. No timing or VO/caption changes. Extend rejection stamp 25→30 frames (200 ms), fade 10 frames; soften three typing tails to 2/3/2 frames, morph tail to 2 frames, screen zoom tail to 2 frames. No onset fade on physical clicks/impact. S11/S12 remain silent SFX. Source WAV bytes unchanged; no time stretch. Native render/listening of refined revision pending.
+
+## 2026-12-02 — Warm Focus & Uplifting (BGM reference ACC; stronger SFX revision)
+User approved the warm focus uplift MP4 music. Exact 108 BPM original synthesized bed reproduced from approved audition, 0–2 s silent, smooth fade-in 2–9 s, precomputed VO/SFX ducking, tail fade. Separate music layer in full and segment; `showMusic` and `musicVolume`. SFX gains updated per cue (up to +3 dB versus preview, unity asset and mix headroom cap), no WAV/timing/VO/caption change. Native render and listening of stronger SFX pending.
+
+| Cue | Backup gain dB | Approved preview gain dB | New gain dB |
+|---|---:|---:|---:|
+| S01-A-typing-1 | -13 | -12.07 | -9.08 |
+| S01-A-error-1 | -15 | -9.33 | -6.33 |
+| S01-A-typing-2 | -13 | -12.07 | -9.08 |
+| S01-A-error-2 | -13 | -9.33 | -6.33 |
+| S01-A-typing-3 | -13 | -12.07 | -9.08 |
+| S01-A-lockout | -10 | -9.33 | -6.33 |
+| S02-A-zoom-out | -3.0 | 0.0 | 0.0 |
+| S02-A-files | -10.5 | -5.89 | -2.9 |
+| S02-center-slam | -5.8 | -1.12 | 0.0 |
+| S03-panel-alert-tetot | -2.7 | 0.0 | 0.0 |
+| S03-rejection-stamp | -12 | -9.33 | -6.33 |
+| S04-shape-transform-whoosh | -0.9 | 0.0 | 0.0 |
+| S04-logo-settle | -7.7 | -1.08 | 0.0 |
+| S05-iso-reveal | -4.6 | 0.0 | 0.0 |
+| S05-usb-arrive | -7.7 | -1.08 | 0.0 |
+| S05-transfer | -6.8 | 0.0 | 0.0 |
+| S05-screen-reveal | -4.0 | 0.0 | 0.0 |
+| S05-recovery-ready | -3.7 | 0.0 | 0.0 |
+| S06-app-reveal | -2.2 | 0.0 | 0.0 |
+| S07-row-click | -11 | -10.94 | -7.94 |
+| S07-button-click | -11 | -10.94 | -7.94 |
+| S07-dialog-reveal | -12.5 | -5.89 | -2.9 |
+| S08-button-click | -11 | -10.94 | -7.94 |
+| S08-state-change | -2.7 | 0.0 | 0.0 |
+| S09-restart-mouse-click | -11 | -10.94 | -7.94 |
+| S09-restart-state-accent | -16 | -8.71 | -5.72 |
+| S10-login-typing | -12 | -12.0 | -9.0 |
+| S10-desktop-reveal | -5.6 | 0.0 | 0.0 |
+| S10-desktop-click | -10 | -10.0 | -7.0 |
+| S10-success-celebration | -10 | -9.34 | -6.34 |
