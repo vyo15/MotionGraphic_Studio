@@ -1,5 +1,6 @@
 export type VideoProps = {
   voiceEnabled?: boolean;
+  showReviewCaptions?: boolean;
   showVoGuide?: boolean;
   showSubtitles?: boolean;
   showDraftCaptions?: boolean;
@@ -10,6 +11,7 @@ export type VideoProps = {
 // Clean motion default; native VO guide remains available via showSubtitles and VOGuide composition.
 export const DEFAULT_PROPS:Required<VideoProps>={
   voiceEnabled:true,
+  showReviewCaptions:true,
   showVoGuide:true,
   showSubtitles:false,
   showSfx:true,

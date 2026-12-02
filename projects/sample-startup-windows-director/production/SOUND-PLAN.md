@@ -1,19 +1,39 @@
-# SOUND PLAN — legacy preview, canonical playback (2 Desember 2026)
+# Sound plan — Living Editorial retime review
 
-Sound belum ACC. Source sebelum patch diputar oleh Sequence scene; sekarang satu SoundCueTrack template Master pada full dan segment. `showSfx:true`, `sfxGain:1` default. Gain diubah di metadata agar sama dengan **volume source lama**, bukan menurunkan/menguatkan bunyi. End frame inklusif. WAV asli tetap byte-identik. S03 composite hanya satu playback dari frame 1335 hingga 1634, dengan peristiwa Win+R pada 1409, Enter pada 1540 dan typing di antaranya (anchor source, bukan onset akustik terverifikasi). S04 composite satu playback 1635–1904, anchor copy 1693. Tidak ada bunyi baru, musik, atau VO.
+Existing library, no new ACC. End frame inclusive, full WAV tails preserved. One canonical track. VO PCM unchanged, playback gain 0.85 for headroom. Cover silent.
 
-| ID | Scene | Aksi | Window absolut | Impact | Gain | Status | File/alasan |
-|---|---|---|---|---|---|---|---|
-| s01-answer | S01 | Jawabannya BISA! muncul | 677–689 | 677 | -13.979 dB | ready | audio/sfx/soft_editorial_tick.wav |
-| s01-tutorial | S01 | Slide cara tutorial masuk | 732–744 | 732 | -16.478 dB | ready | audio/sfx/soft_editorial_tick.wav |
-| s02-right_click | S02 | Klik kanan file Excel | 985–988 | 985 | -14.895 dB | ready | audio/sfx/single_click_realistic.wav |
-| s02-more | S02 | Show more options | 1071–1074 | 1071 | -15.918 dB | ready | audio/sfx/single_click_realistic.wav |
-| s02-desktop | S02 | Desktop create shortcut | 1210–1213 | 1210 | -14.895 dB | ready | audio/sfx/single_click_realistic.wav |
-| s02-minimize | S02 | Minimize Explorer | 1268–1271 | 1268 | -16.478 dB | ready | audio/sfx/single_click_realistic.wav |
-| s03-win-r | S03 | Composite legacy WAV: Win+R, typing shell:startup, Enter (one playback) | 1335–1634 | 1409 | -0.915 dB | ready | audio/sfx/scene03-preview-cues.wav |
-| s04-vo-copy-paste | S04 | Keyboard copy and paste shortcut into Startup (composite 9s track) | 1635–1904 | 1693 | -1.938 dB | ready | audio/sfx/scene04-preview-cues.wav |
-| s05-result-omit | S05 | Login and Excel auto-launch | 1905–2090 | 1905 | — | omit | Draft review; no fake click or unreviewed asset. Consider CC0 motion texture after VO. |
-| s05-cta-omit | S05 | Question and comment CTA | 2091–2294 | 2091 | — | omit | Draft review; keep narration focus until sound audition. |
-| s06-cover-omit | S06 | Silent mini-demo and hero | 2295–2444 | 2295 | — | omit | Maintain silent cover decision. |
+| Cue | Scene | Action | Window | Impact | Gain | Status |
+|---|---|---|---|---|---|---|
+| s01-cards | S01 | Grouped application cards reveal | 77–78 | 77 | -23 | ready |
+| s01-desktop | S01 | Desktop reveal | 123–129 | 126 | -23 | ready |
+| s01-excel | S01 | Excel opens automatically | 145–146 | 145 | -21 | ready |
+| s01-gmail | S01 | Gmail opens automatically | 156–157 | 156 | -23 | ready |
+| s01-erp | S01 | ERP opens automatically | 170–174 | 170 | -23 | ready |
+| s01-question | S01 | Question hold | 276–276 | 276 | — | omit |
+| s01-answer | S01 | BISA answer appears | 322–326 | 322 | -20 | ready |
+| s01-tutorial | S01 | Tutorial entrance | 352–358 | 355 | -25 | ready |
+| s02-right-click | S02 | Right click | 591–591 | 591 | — | omit |
+| s02-more | S02 | Show more options click | 631–639 | 631 | -19 | ready |
+| s02-hover | S02 | Hover Send to | 668–668 | 668 | — | omit |
+| s02-desktop | S02 | Desktop create shortcut click | 699–704 | 699 | -20 | ready |
+| s02-minimize | S02 | Minimize Explorer | 743–751 | 743 | -22 | ready |
+| s02-result | S02 | Focus on new shortcut | 760–761 | 760 | -25 | ready |
+| s03-win-r | S03 | Win+R keys | 863–863 | 863 | — | omit |
+| s03-run | S03 | Run dialog appears | 883–884 | 883 | -23 | ready |
+| s03-typing | S03 | Typing shell:startup | 894–955 | 895 | -22 | ready |
+| s03-enter | S03 | Enter key | 966–966 | 966 | — | omit |
+| s03-folder | S03 | Startup folder appears | 978–979 | 978 | -23 | ready |
+| s04-select | S04 | Select shortcut | 1043–1048 | 1043 | -20 | ready |
+| s04-copy | S04 | Ctrl+C | 1053–1053 | 1053 | — | omit |
+| s04-focus | S04 | Folder focus click | 1081–1089 | 1081 | -22 | ready |
+| s04-paste | S04 | Ctrl+V | 1093–1093 | 1093 | — | omit |
+| s04-result | S04 | Shortcut appears in Startup | 1109–1110 | 1109 | -21 | ready |
+| s05-login | S05 | Login sequence | 1197–1197 | 1197 | — | omit |
+| s05-launch | S05 | Excel launches | 1252–1253 | 1252 | -22 | ready |
+| s05-result | S05 | Workbook ready | 1287–1291 | 1287 | -25 | ready |
+| s05-question | S05 | CTA question | 1317–1317 | 1317 | — | omit |
+| s05-comment | S05 | Comment card reveal | 1448–1449 | 1448 | -25 | ready |
+| s05-handoff | S05 | Coral handoff | 1497–1497 | 1497 | — | omit |
+| s06-cover-omit | S06 | Silent cover | 1509–1509 | 1509 | — | omit |
 
-S01 auto-open tanpa klik palsu; S02 legacy click asal internal/derived belum mempunyai provenance CC0 recorded yang cukup untuk production v2.4. S03/S04 composite tetap untuk continuity preview, tidak dinyatakan physical recording atau natural. Omit S05 sementara; S06 silent. Aset CC0 baru dipilih melalui audition sesuai aksi setelah VO/timing stabil. Right-click recorded belum tersedia dalam indeks HunteR; jangan substitusi synthetic atau single-click sebagai klik kanan final. SoundImplementationContract tidak diaktifkan sampai provenance/receipt dan review sesuai Master; track canonical digunakan sebagai persiapan kompatibilitas. Interactive Sound Review memerlukan native MP4 SFX OFF; jika tidak ada, audition WAV tanpa motion context. Tidak ada listening/ACC baru.
+S03 typing 2.06s full WAV retained. Native listening and render pending.

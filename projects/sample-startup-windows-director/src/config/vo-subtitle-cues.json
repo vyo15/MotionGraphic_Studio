@@ -2,156 +2,156 @@
   "schemaVersion": 1,
   "fps": 30,
   "source": "src/config/narration.json",
-  "note": "S02 and S05 draft text updated from recording labels; all existing cue frame intervals retained. Guide only, not ASR or actual sync.",
+  "note": "Rehearsal guide from original script; aligned to ASR where present. S01 question/answer not in raw ASR; guide only. Actual preview word captions are a separate ASR-only track; no final ACC.",
   "cues": [
     {
       "scene": "S01",
       "startFrame": 0,
-      "endFrame": 94,
+      "endFrame": 53,
       "text": "Pernah nggak sih kepikiran,"
     },
     {
       "scene": "S01",
-      "startFrame": 94,
-      "endFrame": 201,
+      "startFrame": 53,
+      "endFrame": 107,
       "text": "gimana kalau setiap mulai kerja,"
     },
     {
       "scene": "S01",
-      "startFrame": 201,
-      "endFrame": 355,
+      "startFrame": 107,
+      "endFrame": 167,
       "text": "semua aplikasi langsung kebuka sendiri"
     },
     {
       "scene": "S01",
-      "startFrame": 355,
-      "endFrame": 510,
+      "startFrame": 167,
+      "endFrame": 212,
       "text": "tanpa harus buka satu-satu?"
     },
     {
       "scene": "S01",
-      "startFrame": 510,
-      "endFrame": 578,
+      "startFrame": 212,
+      "endFrame": 276,
       "text": "Kayaknya praktis banget, kan?"
     },
     {
       "scene": "S01",
-      "startFrame": 578,
-      "endFrame": 631,
+      "startFrame": 276,
+      "endFrame": 313,
       "text": "Tapi... emang bisa?"
     },
     {
       "scene": "S01",
-      "startFrame": 631,
-      "endFrame": 711,
+      "startFrame": 313,
+      "endFrame": 348,
       "text": "Jawabannya bisa!"
     },
     {
       "scene": "S02",
-      "startFrame": 855,
-      "endFrame": 935,
+      "startFrame": 423,
+      "endFrame": 512,
       "text": "Kalau belum ada shortcut aplikasi atau file,"
     },
     {
       "scene": "S02",
-      "startFrame": 935,
-      "endFrame": 980,
+      "startFrame": 512,
+      "endFrame": 566,
       "text": "cari di File Explorer,"
     },
     {
       "scene": "S02",
-      "startFrame": 980,
-      "endFrame": 1040,
+      "startFrame": 566,
+      "endFrame": 613,
       "text": "lalu klik kanan."
     },
     {
       "scene": "S02",
-      "startFrame": 1040,
-      "endFrame": 1115,
+      "startFrame": 613,
+      "endFrame": 653,
       "text": "Pilih Show more options,"
     },
     {
       "scene": "S02",
-      "startFrame": 1115,
-      "endFrame": 1180,
+      "startFrame": 653,
+      "endFrame": 671,
       "text": "lalu Send to,"
     },
     {
       "scene": "S02",
-      "startFrame": 1180,
-      "endFrame": 1255,
+      "startFrame": 671,
+      "endFrame": 755,
       "text": "Desktop (create shortcut)."
     },
     {
       "scene": "S02",
-      "startFrame": 1255,
-      "endFrame": 1335,
+      "startFrame": 755,
+      "endFrame": 800,
       "text": "Shortcut pun sudah siap."
     },
     {
       "scene": "S03",
-      "startFrame": 1335,
-      "endFrame": 1420,
+      "startFrame": 819,
+      "endFrame": 891,
       "text": "Selanjutnya, tekan Windows + R,"
     },
     {
       "scene": "S03",
-      "startFrame": 1420,
-      "endFrame": 1536,
+      "startFrame": 891,
+      "endFrame": 962,
       "text": "ketik shell titik dua startup,"
     },
     {
       "scene": "S03",
-      "startFrame": 1536,
-      "endFrame": 1635,
+      "startFrame": 962,
+      "endFrame": 979,
       "text": "lalu Enter."
     },
     {
       "scene": "S04",
-      "startFrame": 1635,
-      "endFrame": 1731,
+      "startFrame": 1014,
+      "endFrame": 1078,
       "text": "Nah, tinggal copy shortcut tadi,"
     },
     {
       "scene": "S04",
-      "startFrame": 1731,
-      "endFrame": 1827,
+      "startFrame": 1078,
+      "endFrame": 1122,
       "text": "lalu paste ke folder Startup"
     },
     {
       "scene": "S04",
-      "startFrame": 1827,
-      "endFrame": 1905,
+      "startFrame": 1122,
+      "endFrame": 1145,
       "text": "yang terbuka."
     },
     {
       "scene": "S05",
-      "startFrame": 1905,
-      "endFrame": 2006,
+      "startFrame": 1176,
+      "endFrame": 1238,
       "text": "Sekarang, setiap kali login Windows,"
     },
     {
       "scene": "S05",
-      "startFrame": 2006,
-      "endFrame": 2090,
+      "startFrame": 1238,
+      "endFrame": 1314,
       "text": "aplikasi atau file tadi bakal kebuka sendiri."
     },
     {
       "scene": "S05",
-      "startFrame": 2090,
-      "endFrame": 2166,
+      "startFrame": 1314,
+      "endFrame": 1367,
       "text": "Nah, kalau kamu, aplikasi apa"
     },
     {
       "scene": "S05",
-      "startFrame": 2166,
-      "endFrame": 2240,
+      "startFrame": 1367,
+      "endFrame": 1447,
       "text": "yang paling sering dibuka pas mulai kerja?"
     },
     {
       "scene": "S05",
-      "startFrame": 2240,
-      "endFrame": 2295,
+      "startFrame": 1447,
+      "endFrame": 1481,
       "text": "Coba tulis di komentar!"
     }
   ]

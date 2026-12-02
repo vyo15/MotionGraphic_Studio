@@ -6,73 +6,73 @@
     {
       "scene": "S01",
       "startFrame": 0,
-      "endFrame": 510,
+      "endFrame": 212,
       "text": "Pernah nggak sih kepikiran, gimana kalau setiap mulai kerja, semua aplikasi langsung kebuka sendiri tanpa harus buka satu-satu?",
       "approval": "locked"
     },
     {
       "scene": "S01",
-      "startFrame": 510,
-      "endFrame": 631,
+      "startFrame": 212,
+      "endFrame": 313,
       "text": "Kayaknya praktis banget, kan? Tapi... emang bisa?",
       "approval": "locked"
     },
     {
       "scene": "S01",
-      "startFrame": 631,
-      "endFrame": 711,
+      "startFrame": 313,
+      "endFrame": 348,
       "text": "Jawabannya bisa!",
       "approval": "text-approved",
       "note": "Jawabannya bisa! — teks solusi tetap, dipindah sebagai respons pada akhir opening"
     },
     {
       "scene": "S01",
-      "startFrame": 711,
-      "endFrame": 855,
+      "startFrame": 348,
+      "endFrame": 423,
       "text": "",
       "note": "Title cara + visual pengantar langkah 1. Tanpa tambahan VO agar tidak mengubah naskah ACC."
     },
     {
       "scene": "S02",
-      "startFrame": 855,
-      "endFrame": 1040,
+      "startFrame": 423,
+      "endFrame": 613,
       "text": "Kalau belum ada shortcut aplikasi atau file, cari di File Explorer, lalu klik kanan."
     },
     {
       "scene": "S02",
-      "startFrame": 1040,
-      "endFrame": 1335,
+      "startFrame": 613,
+      "endFrame": 819,
       "text": "Pilih Show more options, lalu Send to, Desktop (create shortcut). Shortcut pun sudah siap."
     },
     {
       "scene": "S03",
-      "startFrame": 1335,
-      "endFrame": 1635,
+      "startFrame": 819,
+      "endFrame": 1014,
       "text": "Selanjutnya, tekan Windows + R, ketik shell titik dua startup, lalu Enter."
     },
     {
       "scene": "S04",
-      "startFrame": 1635,
-      "endFrame": 1905,
+      "startFrame": 1014,
+      "endFrame": 1176,
       "text": "Nah, tinggal copy shortcut tadi, lalu paste ke folder Startup yang terbuka."
     },
     {
       "scene": "S05",
-      "startFrame": 1905,
-      "endFrame": 2090,
+      "startFrame": 1176,
+      "endFrame": 1314,
       "text": "Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri."
     },
     {
       "scene": "S05",
-      "startFrame": 2090,
-      "endFrame": 2295,
+      "startFrame": 1314,
+      "endFrame": 1509,
       "text": "Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!",
       "approval": "locked"
     },
     {
       "scene": "S06",
-      "startFrame": 2295,
-      "endFrame": 2445,
+      "startFrame": 1509,
+      "endFrame": 1659,
       "text": "",
       "note": "Cover tanpa VO"
     }

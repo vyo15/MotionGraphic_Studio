@@ -25,3 +25,6 @@
 - Style tipografi VO: Arial 39px, weight 590, `#343434`, alignment center. Font jendela Windows tetap Segoe UI untuk realisme.
 - Teks yang **terlihat** pada S01/S02/S05 sekarang berupa JSX literal langsung di tiap `Interactive.Div`, sehingga memenuhi gate teks native; timing berasal dari `src/config/vo-subtitle-cues.json`. Setelah edit teks di Studio, **perbarui teks JSON/SRT secara terpisah** untuk mencegah ketidaksamaan; belum diuji Save/reload di Windows.
 - Default clean preview `showSubtitles:false`; aktifkan bersama `showVoGuide:true` untuk guide native. VOGuide khusus tetap terpisah. Cek `showSfx`/`sfxGain` untuk playback SFX.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

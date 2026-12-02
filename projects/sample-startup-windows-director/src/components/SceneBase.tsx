@@ -3,12 +3,13 @@ import {AbsoluteFill,Interactive,useCurrentFrame} from 'remotion';
 import {VideoProps} from '../config/props';
 import {DESIGN} from '../config/design';
 import cues from '../config/vo-subtitle-cues.json';
+import manifest from '../../motiongraphic-video.json';
 
 /** Editorial typography is shared across scenes; Windows UI has its own native Segoe UI. */
 export const SceneBase:React.FC<{section?:string,children:React.ReactNode,backgroundColor?:string}>=({children,backgroundColor})=>
  <AbsoluteFill style={{backgroundColor:backgroundColor??DESIGN.bg,fontFamily:DESIGN.font}}>{children}</AbsoluteFill>;
 
-const starts:Record<string,number>={S01:0,S02:855,S03:1335,S04:1635,S05:1905,S06:2295};
+const starts:Record<string,number>=Object.fromEntries(manifest.segments.map(s=>[s.id,s.startFrame]));
 /**
  * VO reference text only: no card, background, border, padding, or shadow.
  * One unique Interactive callsite with a literal JSX child per editable cue.

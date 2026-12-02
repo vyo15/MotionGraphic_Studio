@@ -614,5 +614,5 @@
   ],
   "propsTextTargets": [],
   "guiVerification": "not tested",
-  "notes": "S01/S02/S05: 19 literal VO guide targets retained. S05 obsolete draft app cards removed; S01–S04 visual geometry preserved. GUI Save/reload untested."
+  "notes": "S01/S02/S05: 19 literal VO guide targets retained. S05 obsolete draft app cards removed; S01–S04 visual geometry preserved. GUI Save/reload untested. ASR review: separate literal captionsSchema callsite in src/components/ReviewCaptionTrack.tsx; not counted by legacy blueprint validator; GUI pending."
 }

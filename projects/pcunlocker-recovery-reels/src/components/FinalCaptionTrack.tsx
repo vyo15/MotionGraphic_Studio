@@ -34,6 +34,48 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
     "confidence": null
   },
   {
+    "text": "Mana",
+    "startMs": 4300,
+    "endMs": 4670,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "banyak",
+    "startMs": 4670,
+    "endMs": 4940,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "file",
+    "startMs": 4940,
+    "endMs": 5190,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "penting",
+    "startMs": 5190,
+    "endMs": 5450,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "di",
+    "startMs": 5450,
+    "endMs": 5690,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "dalamnya",
+    "startMs": 5690,
+    "endMs": 6150,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
     "text": "masa",
     "startMs": 6800,
     "endMs": 7060,
@@ -106,13 +148,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "buru-buru",
     "startMs": 11200,
-    "endMs": 11820,
+    "endMs": 11766.666667,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "install",
-    "startMs": 11820,
+    "startMs": 11766.666667,
     "endMs": 11960,
     "timestampMs": null,
     "confidence": null
@@ -127,13 +169,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "kamu",
     "startMs": 13140,
-    "endMs": 13525,
+    "endMs": 13466.666667,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "bisa",
-    "startMs": 13525,
+    "startMs": 13466.666667,
     "endMs": 13670,
     "timestampMs": null,
     "confidence": null
@@ -330,13 +372,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "kamu",
     "startMs": 28026.666667,
-    "endMs": 28261.666667,
+    "endMs": 28233.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "bakal",
-    "startMs": 28261.666667,
+    "startMs": 28233.333333,
     "endMs": 28426.666667,
     "timestampMs": null,
     "confidence": null
@@ -400,13 +442,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "di sini",
     "startMs": 32251.666667,
-    "endMs": 32591.666667,
+    "endMs": 32533.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "kamu",
-    "startMs": 32591.666667,
+    "startMs": 32533.333333,
     "endMs": 32746.666667,
     "timestampMs": null,
     "confidence": null
@@ -589,13 +631,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "tinggal",
     "startMs": 42621.666667,
-    "endMs": 43071.666667,
+    "endMs": 43000.0,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "restart",
-    "startMs": 43071.666667,
+    "startMs": 43000.0,
     "endMs": 43186.666667,
     "timestampMs": null,
     "confidence": null
@@ -610,13 +652,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "Nah",
     "startMs": 46786.666667,
-    "endMs": 46946.666667,
+    "endMs": 47000.0,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "sekarang",
-    "startMs": 46946.666667,
+    "startMs": 47000.0,
     "endMs": 47436.666667,
     "timestampMs": null,
     "confidence": null
@@ -722,13 +764,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "Windows",
     "startMs": 54826.666667,
-    "endMs": 55456.666667,
+    "endMs": 55433.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "waktu",
-    "startMs": 55456.666667,
+    "startMs": 55433.333333,
     "endMs": 55626.666667,
     "timestampMs": null,
     "confidence": null
@@ -736,13 +778,13 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "itu",
     "startMs": 55626.666667,
-    "endMs": 55776.666667,
+    "endMs": 55833.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ngatasinnya",
-    "startMs": 55776.666667,
+    "startMs": 55833.333333,
     "endMs": 56276.666667,
     "timestampMs": null,
     "confidence": null
@@ -764,20 +806,20 @@ export const FinalCaptionTrack:React.FC<{enabled?:boolean;voiceEnabled?:boolean;
   {
     "text": "tulis",
     "startMs": 57226.666667,
-    "endMs": 57486.666667,
+    "endMs": 57433.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "di",
-    "startMs": 57486.666667,
-    "endMs": 57591.666667,
+    "startMs": 57433.333333,
+    "endMs": 57633.333333,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "kolom",
-    "startMs": 57591.666667,
+    "startMs": 57633.333333,
     "endMs": 57841.666667,
     "timestampMs": null,
     "confidence": null

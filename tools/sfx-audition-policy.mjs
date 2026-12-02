@@ -29,6 +29,15 @@ export const pending=a=>['pending-listening','pending-function'].includes(a.revi
 // User-authorized automatic draft use of the pinned Wyzowl pack; never Sound ACC.
 const wyzowl=JSON.parse(fs.readFileSync(new URL('./wyzowl-transition-candidates.json',import.meta.url),'utf8'));
 const wyzowlHashes=new Map(wyzowl.assets.map(a=>['wyzowl-'+a.id,a.sha256]));
+const ogsi=JSON.parse(fs.readFileSync(new URL('./ogsi-candidates.json',import.meta.url),'utf8'));
+const ogsiCandidates=new Map(ogsi.assets.map(a=>[a.id,a]));
+// Source hash is pinned; derived PCM hash is verified by loadLibrary. No new recording claim.
+function autoOgsi(a,request,exact){
+ const c=ogsiCandidates.get(a.id);if(!c||!exact||!validMotionSound(request.motionSound)||a.character!=='synthetic'||a.source?.license!=='CC0-1.0'||a.source?.originalSha256!==c.sha256||a.source?.sourceUrl!==c.source||a.upstream?.commit!==ogsi.commit||a.upstream?.repository!==ogsi.repository||a.upstream?.path!==c.path||a.originalVerification!=='verified'||!Array.isArray(a.tags)||a.tags.length!==c.tags.length||!c.tags.every(t=>a.tags.includes(t)))return false;
+ // Deliberate material/gesture tags prevent game-like accents entering generic transitions.
+ const roleOK=request.role===c.role||(c.specialTag==='swish'&&request.role==='whoosh');
+ return roleOK&&(request.assetId===a.id||!c.specialTag||request.tags?.includes(c.specialTag));
+}
 export const external=a=>!!a.rightsEvidence&&['cc0','cc0-1.0','public-domain'].includes(a.source?.license?.toLowerCase())&&!['own','earshot'].includes(a.source?.kind);
 export const roleOf=tags=>Object.keys(functions).filter(k=>functions[k].every(t=>tags?.includes(t)));
 const check=(v,m)=>{if(!v)throw Error(m)};
@@ -57,11 +66,16 @@ export function eligible(a,request,{audition=false}={}){
  if(audition&&request.candidateIds?.includes(a.id)&&categoryCandidate(a,role))return true;
  if(!exact&&!reviewed)return false;
  const autoWyzowl=validMotionSound(request.motionSound)&&a.character==='synthetic'&&a.source?.license?.toLowerCase()==='cc0-1.0'&&a.upstream?.commit===wyzowl.commit&&wyzowlHashes.get(a.id)===a.sha256&&exact;
- return audition||!pending(a)||reviewed||autoWyzowl;
+ return audition||!pending(a)||reviewed||autoWyzowl||autoOgsi(a,request,exact);
 }
 // Motion families are selection hints, not listening classifications. Explicit tags
 // take precedence over conservative bilingual keywords in the authoring reason.
 const families=[
+ ['window-expand',['window-expand'],/\b(window expand|window maximize|maximize|memaksimalkan jendela)\b/i],
+ ['window-collapse',['window-collapse'],/\b(window collapse|window minimize|minimize|meminimalkan jendela)\b/i],
+ ['panel-open',['panel-open'],/\b(panel opening|panel open|panel terbuka)\b/i],
+ ['panel-close',['panel-close'],/\b(panel closing|panel close|panel tertutup)\b/i],
+ ['cloth',['cloth'],/\b(cloth|fabric|kain)\b/i],
  ['paper',['paper'],/\b(paper|page turn|page flip|kertas|halaman|lembaran)\b/i],
  ['zoom-in',['zoom-in'],/\b(zoom[ -]?in|zoom masuk|kamera mendekat|memperbesar)\b/i],
  ['zoom-out',['zoom-out'],/\b(zoom[ -]?out|zoom keluar|kamera menjauh|memperkecil tampilan)\b/i],

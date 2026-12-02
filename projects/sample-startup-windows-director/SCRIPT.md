@@ -17,3 +17,6 @@ S04: “Nah, tinggal copy shortcut tadi, lalu paste ke folder Startup yang terbu
 S05: “Sekarang, setiap kali login Windows, aplikasi atau file tadi bakal kebuka sendiri. Nah, kalau kamu, aplikasi apa yang paling sering dibuka pas mulai kerja? Coba tulis di komentar!” (CTA ACC; hasil draft disesuaikan dengan label audio S05, belum verifikasi ASR.)
 
 S06: Cover, tanpa VO.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

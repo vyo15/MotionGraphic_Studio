@@ -248,3 +248,6 @@ Semua nilai di atas adalah anchor source/draft, bukan ASR. Full/segment, narrati
 4. Setelah audio dipilih, retime secara lokal mengikuti NATURAL TIMING LOCK, jaga continuous track satu sumber dan slice segment. Update manifest/full/segment, narration, cue guide, SFX timing, coverFrame, state serta motion/spatial plan bila berlaku; ASR ulang jika audio berubah. Final caption opt-in terpisah.
 
 **Status terbaru:** VO review S01–S05 tersedia. S05 hasil draft mengikuti label audio (tanpa Selesai!), CTA terkunci tetap; ASR aktual, listening, native render, retiming dan visual ACC S05/S06 masih pending. Guide bukan pengganti bukti tersebut.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

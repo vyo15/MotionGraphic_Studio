@@ -10,3 +10,6 @@ Master 2.0.0 / Remotion 4.0.538; legacy design + studio-direct-v4. ID `SampleSta
 
 ## Operasional
 Tutup Studio, backup folder target, cocokkan SHA base sesuai manifest delivery lalu copy **hanya file yang berubah** ke root Master. Jalankan `npm run dev` untuk sync dan review. Jangan edit generated Root/catalog/mirror/board manual. Jangan menjadikan SRT lama sebagai final caption atau finishing editor kedua. Lihat `PROJECT-SCOPE.md`, `SCRIPT.md`, `STORYBOARD.md`, `PANDUAN-EDIT-ASSET.md`, `QA-REPORT.md`, dan `production/SOUND-PLAN.md`. README patch bertanggal adalah bukti historis, bukan aturan aktif.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

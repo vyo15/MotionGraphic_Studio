@@ -3,6 +3,7 @@ import {Interactive,useCurrentFrame,useVideoConfig} from 'remotion';
 import {SceneBase,VoGuide} from '../components/SceneBase';
 import {Scene05Windows11} from '../components/Scene05Windows11';
 import {VideoProps} from '../config/props';
+import {motionFrame} from '../config/retime';
 
 const cl=(n:number)=>Math.max(0,Math.min(1,n));
 const smooth=(x:number)=>{const t=cl(x);return t*t*(3-2*t)};
@@ -10,7 +11,7 @@ const r=(t:number,a:number,b:number)=>smooth((t-a)/(b-a));
 const band=(t:number,a:number,b:number,c:number,d:number)=>r(t,a,b)*(1-r(t,c,d));
 /** 13 s, 390 frames. S04 visual ACC and CTA VO remain unchanged. */
 export const Scene05:React.FC<VideoProps>=(p)=>{
- const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;
+ const actualFrame=useCurrentFrame();const f=motionFrame('S05',actualFrame);const {fps}=useVideoConfig();const t=f/fps;
  const demo=1-r(t,5.88,6.38),cta=r(t,6.22,6.73),out=r(t,12.6,12.97);
  const startText=band(t,.28,.66,2.85,3.22),resultText=band(t,3.2,3.55,5.85,6.2);
  return <SceneBase backgroundColor={p.backgroundColor}>

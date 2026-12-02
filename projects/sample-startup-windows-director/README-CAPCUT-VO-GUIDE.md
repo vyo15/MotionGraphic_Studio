@@ -18,3 +18,6 @@ S02 VO review: `voiceEnabled:true` plays the combined source WAV on full (frame 
 S03/S04 VO review: `voiceEnabled:true` plays S03 at full frame 1335 and S04 at 1635 (segment local frame 0), windows 160 and 131 frames. Existing draft guide timing is not ASR alignment; S05 pending.
 
 S05 VO review: combined 10.152s at full frame 1905 / segment frame 0, 305-frame window. Result draft label update only; CTA text unchanged. All spoken scenes recorded for review; no actual retime. S06 silent.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 2445,
+  "durationInFrames": 1659,
   "defaultProps": {
     "showVoGuide": true,
     "showDraftCaptions": false,
@@ -16,7 +16,8 @@
     "showSubtitles": false,
     "showSfx": true,
     "sfxGain": 1,
-    "voiceEnabled": true
+    "voiceEnabled": true,
+    "showReviewCaptions": true
   },
   "editableContract": "studio-direct-v4",
   "segments": [
@@ -24,38 +25,38 @@
       "id": "S01",
       "title": "Hook — Buka satu-satu?",
       "startFrame": 0,
-      "durationInFrames": 855
+      "durationInFrames": 423
     },
     {
       "id": "S02",
       "title": "Membuat shortcut",
-      "startFrame": 855,
-      "durationInFrames": 480
+      "startFrame": 423,
+      "durationInFrames": 396
     },
     {
       "id": "S03",
       "title": "Membuka folder Startup",
-      "startFrame": 1335,
-      "durationInFrames": 300
+      "startFrame": 819,
+      "durationInFrames": 195
     },
     {
       "id": "S04",
       "title": "Salin shortcut ke Startup",
-      "startFrame": 1635,
-      "durationInFrames": 270
+      "startFrame": 1014,
+      "durationInFrames": 162
     },
     {
       "id": "S05",
       "title": "Hasil & CTA",
-      "startFrame": 1905,
-      "durationInFrames": 390
+      "startFrame": 1176,
+      "durationInFrames": 333
     },
     {
       "id": "S06",
       "title": "Cover Reels",
-      "startFrame": 2295,
+      "startFrame": 1509,
       "durationInFrames": 150
     }
   ],
-  "coverFrame": 2395
+  "coverFrame": 1609
 }

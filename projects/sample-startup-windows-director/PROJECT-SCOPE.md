@@ -13,3 +13,6 @@ Update VO S02: two supplied MP3 parts combined to one review WAV 12.552s, 1x, no
 Update VO S03/S04: original MP3 retained; review WAV 5.304s and 4.344s at 1x, decode only. Full/segment playback active; S01/S02 unchanged. No retiming or new ACC. S05 recording pending; S06 silent.
 
 Update VO S05: result then CTA, original MP3 pair preserved; combined 10.152s review WAV at 1x. Draft result omits Selesai! based on supplied label pending ASR, CTA text unchanged. All five spoken scenes have review audio; S06 silent. No sync/final ACC.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.

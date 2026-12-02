@@ -3,6 +3,7 @@ import {Interactive,useCurrentFrame,useVideoConfig} from 'remotion';
 import {SceneBase,VoGuide} from '../components/SceneBase';
 import {Scene02Windows11} from '../components/Scene02Windows11';
 import {VideoProps} from '../config/props';
+import {motionFrame} from '../config/retime';
 
 // Approved S02 v7: stable desktop, natural cursor and subtle shortcut highlight.
 // Each element remains native JSX/React, not an MP4 overlay.
@@ -11,7 +12,7 @@ const rise=(t:number,a:number,b:number)=>{const p=clamp((t-a)/(b-a));return p*p*
 const hold=(t:number,a:number,b:number,c:number,d:number)=>rise(t,a,b)*(1-rise(t,c,d));
 
 export const Scene02:React.FC<VideoProps>=(p)=>{
- const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;
+ const actualFrame=useCurrentFrame();const f=motionFrame('S02',actualFrame);const {fps}=useVideoConfig();const t=f/fps;
  return <SceneBase backgroundColor={p.backgroundColor}>
   <Interactive.Div name="S02 Teks — Siapkan shortcut" style={{position:'absolute',top:339,left:90,width:900,textAlign:'center',fontFamily:'Arial, Helvetica, sans-serif',fontWeight:780,letterSpacing:-2.75,lineHeight:1.12,color:'#202020',fontSize:75,opacity:hold(t,-.55,-.20,2.82,3.24),transform:`translateY(${(1-hold(t,-.55,-.20,2.82,3.24))*21}px)`}}>Siapkan <span style={{color:'#DF805F'}}>shortcut</span><br/>aplikasi atau file.</Interactive.Div>
   <Interactive.Div name="S02 Teks — Pilih file" style={{position:'absolute',top:339,left:90,width:900,textAlign:'center',fontFamily:'Arial, Helvetica, sans-serif',fontWeight:780,letterSpacing:-2.75,lineHeight:1.12,color:'#202020',fontSize:72,opacity:hold(t,3.03,3.45,4.79,5.22),transform:`translateY(${(1-hold(t,3.03,3.45,4.79,5.22))*21}px)`}}>Pilih file yang mau<br/><span style={{color:'#DF805F'}}>dibuka otomatis.</span></Interactive.Div>

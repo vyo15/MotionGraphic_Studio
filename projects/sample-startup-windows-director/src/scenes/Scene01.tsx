@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill,Interactive,useCurrentFrame,useVideoConfig} from 'remotion';
 import {VoGuide} from '../components/SceneBase';
 import {VideoProps} from '../config/props';
+import {motionFrame} from '../config/retime';
 import {AppPreviewCards,WorkDesktop} from '../components/WorkWindows';
 
 // S01: visual ACC review (2026-11-25). Frame-locked 855 frames, 30 FPS.
@@ -15,7 +16,7 @@ const hold=(t:number,a:number,b:number)=>ramp(t,a,a+.4)*(1-ramp(t,b-.36,b));
 const lift=(t:number,a:number)=>`${Math.round(24*(1-ramp(t,a,a+.44)))}px`;
 
 export const Scene01:React.FC<VideoProps>=(p)=>{
- const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;
+ const actualFrame=useCurrentFrame();const f=motionFrame('S01',actualFrame);const {fps}=useVideoConfig();const t=f/fps;
  // The previous app-card beat fully leaves BEFORE the Windows desktop enters.
  const proof=ramp(t,9.03,9.53)*(1-ramp(t,16.88,17.27));
  const signedIn=ramp(t,10.62,11.04);

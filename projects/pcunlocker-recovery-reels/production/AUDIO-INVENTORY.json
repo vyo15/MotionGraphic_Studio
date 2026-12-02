@@ -397,6 +397,72 @@
       "sha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1"
     },
     {
+      "file": "public/audio/sfx/wyzowl-digital-blip-subtle.wav",
+      "role": "sfx-path",
+      "bytes": 19856,
+      "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-impact-light-soft.wav",
+      "role": "sfx-path",
+      "bytes": 24030,
+      "sha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-impact-medium-soft.wav",
+      "role": "sfx-path",
+      "bytes": 30440,
+      "sha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-move-zoom-in.wav",
+      "role": "sfx-path",
+      "bytes": 163056,
+      "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-move-zoom-out.wav",
+      "role": "sfx-path",
+      "bytes": 157728,
+      "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-pop-medium-in.wav",
+      "role": "sfx-path",
+      "bytes": 8830,
+      "sha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-swipe-fast-soft.wav",
+      "role": "sfx-path",
+      "bytes": 29858,
+      "sha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-swipe-medium-firm.wav",
+      "role": "sfx-path",
+      "bytes": 40300,
+      "sha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-swish-soft.wav",
+      "role": "sfx-path",
+      "bytes": 64416,
+      "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-transform-morph.wav",
+      "role": "sfx-path",
+      "bytes": 115758,
+      "sha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-whoosh-medium-soft.wav",
+      "role": "sfx-path",
+      "bytes": 156440,
+      "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
+    },
+    {
       "file": "public/audio/voiceover/cta-s11.wav",
       "role": "active-vo",
       "bytes": 496044,

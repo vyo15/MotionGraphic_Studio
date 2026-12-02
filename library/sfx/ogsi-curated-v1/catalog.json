@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "ogsi-oga-rpg-pack-swing",
+      "file": "audio/ogsi-oga-rpg-pack-swing.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swish",
+        "whoosh"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swing.wav",
+        "creator": "artisticdude",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://opengameart.org/content/rpg-sound-pack",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "swing.wav",
+        "originalFile": "originals/ogsi-oga-rpg-pack-swing.wav",
+        "originalSha256": "c7d50b9cb20ccda5aee6c023f4450915594061e36f3f9e78af241ca9fde0f817"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://opengameart.org/content/rpg-sound-pack",
+      "impactSample": 2828,
+      "gainDb": -19,
+      "sha256": "4a4d164e971b06b94bdc34b4b049bd899b8aa24c9b5768df17802b00a441a21c",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Fast wipe; test against existing Wyzowl",
+      "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/oga-rpg-pack/RPG Sound Pack/battle/swing.wav",
+        "syncMeets": "move-peak",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "pcm_s24le",
+        "sourcePeakDbfs": -0.1004665353860564,
+        "attenuationDb": -2.8995334646139432,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "58afe78825be70c691c960f726e41d7aa95c3755db580deb5de760758908e622",
+        "onsetFrame": 1892,
+        "peakFrame": 2828,
+        "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-oga-rpg-pack-swing2",
+      "file": "audio/ogsi-oga-rpg-pack-swing2.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swish",
+        "whoosh"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swing2.wav",
+        "creator": "artisticdude",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://opengameart.org/content/rpg-sound-pack",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "swing2.wav",
+        "originalFile": "originals/ogsi-oga-rpg-pack-swing2.wav",
+        "originalSha256": "2e4064e294d136e06c40cc562df969493907e6873f39895ca86b4a6b2e034c6e"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://opengameart.org/content/rpg-sound-pack",
+      "impactSample": 1820,
+      "gainDb": -19,
+      "sha256": "4cca1a8b4ad1f32032b3c06baff37adbdb4261af9fe624dc9916d8c345d1e773",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Short flick",
+      "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/oga-rpg-pack/RPG Sound Pack/battle/swing2.wav",
+        "syncMeets": "move-peak",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "pcm_s24le",
+        "sourcePeakDbfs": -0.1004665353860564,
+        "attenuationDb": -2.8995334646139432,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "fa78a5cf5a4a9ffb433405d3f91748ef4fd8db18192c85d42dd63682d09ed6b0",
+        "onsetFrame": 924,
+        "peakFrame": 1820,
+        "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-oga-rpg-pack-swing3",
+      "file": "audio/ogsi-oga-rpg-pack-swing3.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "swish",
+        "whoosh"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "swing3.wav",
+        "creator": "artisticdude",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://opengameart.org/content/rpg-sound-pack",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "swing3.wav",
+        "originalFile": "originals/ogsi-oga-rpg-pack-swing3.wav",
+        "originalSha256": "d725421956c9958de6d7a17c4fca299abe583a1800c59eaec358ec2e82d79bae"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://opengameart.org/content/rpg-sound-pack",
+      "impactSample": 2726,
+      "gainDb": -19,
+      "sha256": "53cf14d793756e8029133aaca2e84e985b7f8e090c131e4a656588886a1993d0",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Quick typography movement",
+      "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/oga-rpg-pack/RPG Sound Pack/battle/swing3.wav",
+        "syncMeets": "move-peak",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "pcm_s24le",
+        "sourcePeakDbfs": -0.10046548790131038,
+        "attenuationDb": -2.899534512098689,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "a1bd62604341bf3bc724b6e1ab64bd7ada0fb13f1e9983c820c0506b76c57b56",
+        "onsetFrame": 1496,
+        "peakFrame": 2726,
+        "alignmentBasis": "Estimated from signal; move-peak; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-bookflip2",
+      "file": "audio/ogsi-rpg-audio-bookflip2.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "paper"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "bookFlip2.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "bookFlip2.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-bookflip2.ogg",
+        "originalSha256": "3409042acbfaebc24c1a6327dc073e36f9250841712e96c5040da566a97df73c"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 1776,
+      "gainDb": -19,
+      "sha256": "a45157b41f80822b80e93a5da2501458c2ed1f15a0743ff9a2038a1cf0110dea",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Page turn",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/bookFlip2.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -8.274157210146427,
+        "attenuationDb": 0,
+        "peakDbfs": -8.274159223377296,
+        "pcmSha256": "f8175aacd8a85b82f8cbc4400cecd176a70f30d1a76a219e2ac1fe893523591a",
+        "onsetFrame": 1776,
+        "peakFrame": 1815,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-bookflip3",
+      "file": "audio/ogsi-rpg-audio-bookflip3.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "paper"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "bookFlip3.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "bookFlip3.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-bookflip3.ogg",
+        "originalSha256": "c85db5dceb3f1df073e960630277eaa88a5afda0477c1ddd68dad707621767be"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 1536,
+      "gainDb": -19,
+      "sha256": "ae7b70ec52328d07890a7bbb5236f827c157fe453b414724641db846d39e4047",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Quick page reveal",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/bookFlip3.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -4.563812494086404,
+        "attenuationDb": 0,
+        "peakDbfs": -4.563814245203044,
+        "pcmSha256": "add0dd16a84bbfa7de3e156eeb0d8624f7b9490294ba6df18ed76ba1d0e56a05",
+        "onsetFrame": 1536,
+        "peakFrame": 1582,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-casino-audio-card-slide-4",
+      "file": "audio/ogsi-casino-audio-card-slide-4.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "paper"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "card-slide-4.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/casino-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "card-slide-4.ogg",
+        "originalFile": "originals/ogsi-casino-audio-card-slide-4.ogg",
+        "originalSha256": "b9c82bcdbe6b7d00a06e2546bd2683a9ab082ca5fd090a42882f33eddd925b7f"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/casino-audio",
+      "impactSample": 4532,
+      "gainDb": -19,
+      "sha256": "a822617a243cac08d3ebd17c6caa6d28291bcd6af2120bbcddcb70c6de935c45",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Card sliding on a surface",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/casino-audio/card-slide-4.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.6614517398829578,
+        "attenuationDb": -1.338548260117042,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "c58d4b28d5d0c45c687d54db2478c9486a166c1cdb46c2f660f66e004090f392",
+        "onsetFrame": 4532,
+        "peakFrame": 4663,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-casino-audio-card-place-2",
+      "file": "audio/ogsi-casino-audio-card-place-2.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "paper"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "card-place-2.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/casino-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "card-place-2.ogg",
+        "originalFile": "originals/ogsi-casino-audio-card-place-2.ogg",
+        "originalSha256": "903d5050718595e87864dd755643b476ab1a5533080dcc2dddc72570d33ba9f8"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/casino-audio",
+      "impactSample": 6556,
+      "gainDb": -19,
+      "sha256": "a952cbdd84116a6f814f2ca9a2231a2006144a5af13ec0c035d3e009ea8e21eb",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Card landing",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/casino-audio/card-place-2.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.7916895307366243,
+        "attenuationDb": -1.208310469263375,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "46a7a499d26d24ed70f65587d12c53b26e30fb931a74d791fe27a0727651e9ed",
+        "onsetFrame": 6556,
+        "peakFrame": 8744,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-cloth2",
+      "file": "audio/ogsi-rpg-audio-cloth2.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "cloth"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "cloth2.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "cloth2.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-cloth2.ogg",
+        "originalSha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 4368,
+      "gainDb": -19,
+      "sha256": "73e85ecf04f28c491ef443b52d1142180f4778500af4feea115d2c61a039b6fd",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Soft material movement",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/cloth2.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -7.938070079090849,
+        "attenuationDb": 0,
+        "peakDbfs": -7.938070079090849,
+        "pcmSha256": "63db41f16df86560b08bb80c6f6902dafc9574193a89bc7f60f2d9bfe001c18b",
+        "onsetFrame": 4368,
+        "peakFrame": 5501,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-cloth4",
+      "file": "audio/ogsi-rpg-audio-cloth4.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "cloth"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "cloth4.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "cloth4.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-cloth4.ogg",
+        "originalSha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 1440,
+      "gainDb": -19,
+      "sha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Fabric wipe texture",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/cloth4.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -14.636722969789917,
+        "attenuationDb": 0,
+        "peakDbfs": -14.636721573741344,
+        "pcmSha256": "244c74e8aa5d668b9990566cda72e45ae2ba2ee60fe77783da8c90cdc9e00c20",
+        "onsetFrame": 1440,
+        "peakFrame": 4361,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-metallatch",
+      "file": "audio/ogsi-rpg-audio-metallatch.wav",
+      "character": "synthetic",
+      "tags": [
+        "foley",
+        "latch"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "metalLatch.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "metalLatch.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-metallatch.ogg",
+        "originalSha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 2064,
+      "gainDb": -19,
+      "sha256": "81f36a33972e46d3d7465aaa8fedc8cf6c9dd8818766ba650bdf1fe7d329b8f8",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Lock or secure state",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/metalLatch.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": 1.6153259773502702,
+        "attenuationDb": -4.6153259773502695,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "26d3477818a52f1bf0a35eedebb5c123a41a3cfc1bd73479cf268242bca42e42",
+        "onsetFrame": 2064,
+        "peakFrame": 2163,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-rpg-audio-metalclick",
+      "file": "audio/ogsi-rpg-audio-metalclick.wav",
+      "character": "synthetic",
+      "tags": [
+        "foley",
+        "metal-click"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "metalClick.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "metalClick.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-metalclick.ogg",
+        "originalSha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio",
+      "impactSample": 4272,
+      "gainDb": -19,
+      "sha256": "9e0bd3d2d82b009c4988f907660a8368b2391147ea32ceabc79e956c3ff412ae",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Mechanical connection",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/rpg-audio/metalClick.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -6.929180279833393,
+        "attenuationDb": 0,
+        "peakDbfs": -6.929182004260047,
+        "pcmSha256": "1a4ff03e5e0801693451124f4d15b41444ad93326ec00e62adad2be1c90f2d2e",
+        "onsetFrame": 4272,
+        "peakFrame": 13032,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-maximize-001",
+      "file": "audio/ogsi-interface-sounds-maximize-001.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "window-expand"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "maximize_001.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "maximize_001.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-maximize-001.ogg",
+        "originalSha256": "fd3e75e1de2f2fda90aceeacaeb0427ac8bddd3b07a6ce2a8f9ba923df3771f9"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 1320,
+      "gainDb": -19,
+      "sha256": "bbb26a738aa72b185433085928a6aaa2095fede2cdfa343abc0c2d33163ade7a",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Window expansion",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/maximize_001.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9706828936196745,
+        "attenuationDb": -2.0293171063803253,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "df54d1903b225feb3ec381615526357883c459b8a3c77f273e57399672c0ad32",
+        "onsetFrame": 1320,
+        "peakFrame": 11371,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-minimize-001",
+      "file": "audio/ogsi-interface-sounds-minimize-001.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "window-collapse"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "minimize_001.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "minimize_001.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-minimize-001.ogg",
+        "originalSha256": "8481912bc7fa5828924a00ef15b6cd613b994956e0817bd3122065c9b2896d2d"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "ee1dc27b74080b9addf6756d7ee83acd2d7b96fa0a9b0024ae741ae22dd5c66b",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Window collapse",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/minimize_001.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9308044421171534,
+        "attenuationDb": -2.0691955578828463,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "ef4442a5ed29aac520fbc11e2380ed2c2295555117a2226b53f00f85523e09fd",
+        "onsetFrame": 0,
+        "peakFrame": 23,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-open-004",
+      "file": "audio/ogsi-interface-sounds-open-004.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "panel-open"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "open_004.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "open_004.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-open-004.ogg",
+        "originalSha256": "4e02b8287bc4d9e7bf7a889cb9e48613c8eb22a310dfb0bf29c2bfd0a1e4bea5"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 3476,
+      "gainDb": -19,
+      "sha256": "9835ea835b18083f59f5df1cb03c36f95dab92e113ba6ad40202c3e46779adb2",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Opening interface",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/open_004.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9510751492560067,
+        "attenuationDb": -2.048924850743993,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "0999c4c5fd60a9b7810a5c3a6b3c5289e80c851b71c1abffbdb56ea57482c128",
+        "onsetFrame": 3476,
+        "peakFrame": 14200,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-close-004",
+      "file": "audio/ogsi-interface-sounds-close-004.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "transition",
+        "panel-close"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "close_004.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "close_004.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-close-004.ogg",
+        "originalSha256": "41b41e01ac75f4bc5a9c8dc3b0de744fa7f877757463692783c12a8ae4bfae6b"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "1eb5232fb1ac898dca27cb7c8b150bb807c1fae8c2c7ed658f82f5afdabeb412",
+      "category": "transition",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Closing interface",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/close_004.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.0110645885440523,
+        "attenuationDb": -1.988935411455948,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "0cfe0ca23fdd3f3bce690fb96095943282ddf29a8f7f4cd9d65ee7043bd472ca",
+        "onsetFrame": 0,
+        "peakFrame": 38,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-confirmation-001",
+      "file": "audio/ogsi-interface-sounds-confirmation-001.wav",
+      "character": "synthetic",
+      "tags": [
+        "feedback",
+        "confirm"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "confirmation_001.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "confirmation_001.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-confirmation-001.ogg",
+        "originalSha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "df248d00667848397894b083e84bf39a54d35c0ae3b677be75d1b45fc3d50097",
+      "category": "tonal-feedback",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Confirmation; test tonal character",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/confirmation_001.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9297867887104307,
+        "attenuationDb": -2.070213211289569,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "ba127950c05170a2a2c1ed0bf6196947070c33fdce1da355f7a4b946d5735bbd",
+        "onsetFrame": 0,
+        "peakFrame": 30,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-interface-sounds-error-004",
+      "file": "audio/ogsi-interface-sounds-error-004.wav",
+      "character": "synthetic",
+      "tags": [
+        "feedback",
+        "warning"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "error_004.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "error_004.ogg",
+        "originalFile": "originals/ogsi-interface-sounds-error-004.ogg",
+        "originalSha256": "0b574cea597d96507e782ae9764f88482ce49f46e931e57054bf7150047f2d69"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/interface-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "8a2d5f44cf7eb6738aebb5e9c07804f55eadc6774a7078a90006a71bab31527c",
+      "category": "tonal-feedback",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Short negative feedback",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/interface-sounds/error_004.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.2510179051509698,
+        "attenuationDb": -1.74898209484903,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "b6ccdeda03c69f3208fb61d8369f764515edf9c61fdb6c4ce1c33b3ac4ab6615",
+        "onsetFrame": 0,
+        "peakFrame": 28,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-impact-sounds-impactglass-light-000",
+      "file": "audio/ogsi-impact-sounds-impactglass-light-000.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "glass"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impactGlass_light_000.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "impactGlass_light_000.ogg",
+        "originalFile": "originals/ogsi-impact-sounds-impactglass-light-000.ogg",
+        "originalSha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/impact-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "77c1f07a1153c30b83d43881add845478b56815ba584c87a95d929fd9c301c70",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Glass landing",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/impact-sounds/impactGlass_light_000.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.5631190873844525,
+        "attenuationDb": -1.4368809126155475,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "436719ee964f9638aacfc4230d7329cd80f3bfc237816bd43955843582551d91",
+        "onsetFrame": 0,
+        "peakFrame": 12,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-impact-sounds-impactmetal-light-004",
+      "file": "audio/ogsi-impact-sounds-impactmetal-light-004.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "metal"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impactMetal_light_004.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "impactMetal_light_004.ogg",
+        "originalFile": "originals/ogsi-impact-sounds-impactmetal-light-004.ogg",
+        "originalSha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/impact-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "9cc7909e146be551c499a8a26738523ea62d02758bc64d9bb873f37ca4cf2a77",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Metal landing",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/impact-sounds/impactMetal_light_004.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.2869375617187493,
+        "attenuationDb": -1.71306243828125,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "4a2a706516af3147a14260cc6e66b885e996611ec86caa6cc284b80f77b24519",
+        "onsetFrame": 0,
+        "peakFrame": 7,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-impact-sounds-impactwood-light-000",
+      "file": "audio/ogsi-impact-sounds-impactwood-light-000.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "wood"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impactWood_light_000.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "impactWood_light_000.ogg",
+        "originalFile": "originals/ogsi-impact-sounds-impactwood-light-000.ogg",
+        "originalSha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/impact-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "bfbd7a5209103ecee6a23eff804c480ddd702fbb9ed6421147375d9db2a43e75",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Wood landing",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/impact-sounds/impactWood_light_000.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.1181040913794917,
+        "attenuationDb": -1.8818959086205083,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "166b93a7d5a5918ae33e56a73b26d8eae9294fc89454068becb9bb6ee7ffb736",
+        "onsetFrame": 0,
+        "peakFrame": 48,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-impact-sounds-impactsoft-medium-001",
+      "file": "audio/ogsi-impact-sounds-impactsoft-medium-001.wav",
+      "character": "synthetic",
+      "tags": [
+        "motion",
+        "impact",
+        "soft-landing",
+        "soft"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "impactSoft_medium_001.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "impactSoft_medium_001.ogg",
+        "originalFile": "originals/ogsi-impact-sounds-impactsoft-medium-001.ogg",
+        "originalSha256": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/impact-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "c74d17a038e7792660bda3af67d4719a46cb92679f2d94c9d2b4c89d136cb401",
+      "category": "impact-low",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Soft landing",
+      "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/impact-sounds/impactSoft_medium_001.ogg",
+        "syncMeets": "instant",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9273232473558806,
+        "attenuationDb": -2.0726767526441194,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "ae51c46d2be53b66ca6e6eeade6c5e95a5ef1aeb00bb54527a6cfcdc581a7053",
+        "onsetFrame": 0,
+        "peakFrame": 235,
+        "alignmentBasis": "Estimated from signal; instant; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-sci-fi-sounds-dooropen-000",
+      "file": "audio/ogsi-sci-fi-sounds-dooropen-000.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "mechanical-open"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "doorOpen_000.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "doorOpen_000.ogg",
+        "originalFile": "originals/ogsi-sci-fi-sounds-dooropen-000.ogg",
+        "originalSha256": "5b7e07eccd4413ad9ef3720c2d14f9cc699f4c50111e9b2f48bd60e6f1a164c3"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/sci-fi-sounds",
+      "impactSample": 0,
+      "gainDb": -19,
+      "sha256": "f7117ee4c27e8d375780cc3ccdc93c09b71847259f6aa9db9b606a3d04baeeb1",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Mechanical panel opening; conditional",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/sci-fi-sounds/doorOpen_000.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.9332660889415292,
+        "attenuationDb": -2.0667339110584706,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "d134c0078e759d86ccbe171866a32c4716e2872fbb16475c3a2cb3103bf2690b",
+        "onsetFrame": 0,
+        "peakFrame": 62,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-sci-fi-sounds-doorclose-000",
+      "file": "audio/ogsi-sci-fi-sounds-doorclose-000.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "mechanical-close"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "doorClose_000.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "doorClose_000.ogg",
+        "originalFile": "originals/ogsi-sci-fi-sounds-doorclose-000.ogg",
+        "originalSha256": "c9134651ebbd7c016f90393aee495ff8120bd343bb7569b689a7506987ebd6c2"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/sci-fi-sounds",
+      "impactSample": 7480,
+      "gainDb": -19,
+      "sha256": "d061a744140a6d7fc35312b020a9657ea762be7a5483445a67194678300eb750",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Mechanical panel closing; conditional",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/sci-fi-sounds/doorClose_000.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -0.8614997202045261,
+        "attenuationDb": -2.1385002797954744,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "0adfba18b6ce0f4ab861f7af6070aa04c20ef77b1548e0a6e133e5915da65554",
+        "onsetFrame": 7480,
+        "peakFrame": 23381,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    },
+    {
+      "id": "ogsi-digital-audio-phaserup5",
+      "file": "audio/ogsi-digital-audio-phaserup5.wav",
+      "character": "synthetic",
+      "tags": [
+        "technology",
+        "digital-rise"
+      ],
+      "source": {
+        "kind": "licensed-other",
+        "title": "phaserUp5.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/digital-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "phaserUp5.ogg",
+        "originalFile": "originals/ogsi-digital-audio-phaserup5.ogg",
+        "originalSha256": "704433167121712c456fa7f06af96c975a28f9a022d91feb68196bb073704ea0"
+      },
+      "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/digital-audio",
+      "impactSample": 3916,
+      "gainDb": -19,
+      "sha256": "48583d09f79d694f38ffcb004d7f30e6fcae0fb19a9f689adeceab979cd2de77",
+      "category": "material-texture",
+      "reviewStatus": "pending-listening",
+      "suggestedUse": "Digital rise; conditional",
+      "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak.",
+      "upstream": {
+        "repository": "Mcamento8/open-game-sfx-index",
+        "commit": "34bbe8b525b5ceff3804915ea745532af11f6055",
+        "path": "audio/digital-audio/phaserUp5.ogg",
+        "syncMeets": "action-start",
+        "sourceCharacter": "unverified; conservative designed/non-recorded classification"
+      },
+      "processing": {
+        "method": "native rate/channels; float decode; peak attenuation only; PCM24",
+        "sourceCodec": "vorbis",
+        "sourcePeakDbfs": -1.1757685269171732,
+        "attenuationDb": -1.8242314730828266,
+        "peakDbfs": -3.0000009805991423,
+        "pcmSha256": "05859acd147c150d1ce3876f6b265b08be6ed63b270ac064d9cbcbed726d038a",
+        "onsetFrame": 3916,
+        "peakFrame": 4002,
+        "alignmentBasis": "Estimated from signal; action-start; review against visual. Sample peak, not true peak."
+      }
+    }
+  ]
+}

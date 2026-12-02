@@ -1,3 +1,18 @@
+# Storyboard — retime review 2026-12-02
+
+ASR-anchored review only. Source old motion keys are evaluated with `src/config/retime.ts`. Historical creative decisions below remain; old timestamps not current.
+
+| Scene | New global seconds | Review focus |
+|---|---|---|
+| S01 | 0.00–14.10 | Curiosity → auto-open proof → question/answer silent (ASR missing) → tutorial |
+| S02 | 14.10–27.30 | File Explorer → right click → Show more options → Send to → Desktop → result |
+| S03 | 27.30–33.80 | Win+R → typing → Enter → Startup hold |
+| S04 | 33.80–39.20 | Copy → focus Startup → paste → hold |
+| S05 | 39.20–50.30 | Login → Excel proof → CTA |
+| S06 | 50.30–55.30 | Silent cover unchanged |
+
+## Historical storyboard (old timeline, not active)
+
 # Storyboard — Opening Living Windows dengan 3 aplikasi (sumber produksi)
 
 **S01 visual referensi ACC oleh pengguna pada preview 17 detik; sinkronisasi render native Studio belum diuji.** Teks hook dan CTA tidak diubah. Semua timing adalah panduan sementara sampai VO direkam.

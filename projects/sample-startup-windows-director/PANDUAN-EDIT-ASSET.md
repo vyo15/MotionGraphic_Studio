@@ -26,3 +26,6 @@ Layer native baru/terkait pada `src/scenes/Scene01.tsx`:
 **Edit:** di Studio pilih target bernama untuk mencoba warna/posisi/ukuran. Perubahan teks atau timing nonlinear yang tidak disediakan kontrol GUI masih bisa dilakukan di source. `left/top/opacity/scale` bergerak mengikuti local frame (fungsi `ramp()`), sehingga mengganti posisi sebaiknya diuji di beberapa frame dan di-render ulang. Tidak ada ikon folder atau chip aplikasi pada rentang 17–26 detik.
 
 Scene 01 **tetap 855 frame** (28,5 detik, 30 FPS); pengantar shortcut di 26–28,5 detik dan Scene 02–04 visual tidak diganti; S05/S06 draft direvisi pada 2 Desember. VO review S01–S05 tersedia; guide belum sinkron dengan rekaman. Setelah merge jalankan `npm run dev`; preview komposisi `SampleStartupWindowsDirector` di 17–28,5 detik, lakukan uji klik/Save/reload di GUI sebelum klaim 100% drag-editable.
+
+
+**2026-12-02 retime review:** current timing is manifest + production/retime-review-map.json; older timings above historical. `showReviewCaptions:true` enables native ASR review when `showSubtitles:false` and VO enabled; `showSubtitles:true` switches to rehearsal guide. No final caption migration/ACC. S01 ASR missing last question and answer; script retained.
