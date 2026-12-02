@@ -8,6 +8,8 @@ Jalankan `npm run addon:validate -- <folder-addon> --production --syntax` untuk 
 ### Creative evidence & self-correction
 Untuk video baru dan aspek revisi terkait, gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md`: cek viewer promise/first visual, progres dan payoff, kejelasan fakta/prosedur, cognitive load, meaningful hold, continuity, visual–VO, CTA/cover. Review dari source/plan dan frame/MP4/audio/GUI sesuai tahap; jangan mengklaim render atau listening dari metadata. Catat scene/beat/frame, expected vs observed, severity, bukti, perbaikan dan recheck pada laporan QA existing. Koreksi dalam scope sebelum preview jika memungkinkan; ACC tetap terkunci. Rubrik editorial opsional bukan gate mesin dan tidak menggantikan gate teknis. Tanpa bukti gunakan BELUM DIUJI; source draft/diagnostik bukan review-ready.
 
+**First-preview evidence:** di QA-REPORT existing catat candidate/source fingerprint, composition/profile/Props, scope, evidence status, versi preview. Per scene/beat cek first frame, trigger, impact, respons, hasil/hold terbaca dan last frame; sample rapat sebelum/saat/sesudah aksi sulit. Pada handoff bandingkan state, posisi, scale, UI, kamera dan cursor; full/segment pada frame global dan Props sama. Hook dinilai dari perubahan yang terlihat, bukan adanya judul; hasil nyata terverifikasi atau contoh diberi label. Putar normal speed dan cek ukuran HP. Setelah VO aktual tersedia cek caption satu kata tanpa box, gap kosong, cover dan timing; motion-only caption OFF. Catat severity, expected/observed, bukti, perbaikan, open/closed, recheck dan coverage; re-render perubahan sebelum menyebut visual terverifikasi. GUI Save/reload dan listening bukti terpisah. Tidak ada critical/major yang diketahui untuk review-ready. Runtime tidak tersedia = DRAFT/diagnostik. Jumlah feedback user bukan jumlah bug; bandingkan milestone dan kompleksitas setara, tanpa skor fiktif. Lihat Creative Intelligence §5–7.
+
 ### Spatial evidence
 Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang memakai screen-space-v1 setelah sync; `--full` untuk coverage lengkap, `--mode final` untuk guide OFF. Validasi trace dengan `qa:spatial --trace ... --require-full --mode preview|final`. Catat jenis bukti, status, coverage, freshness, dan frame PNG. `PASS_SAMPLED` tidak setara full, `STALE` harus capture ulang setelah edit. Tidak tersedia runtime = NOT RUN/INCOMPLETE. Lihat Production Toolkit; jangan paksa capture untuk project ACC/legacy. Periksa pixel, GUI Save/reload, klik dan z-order secara manual sampai gate tersebut teruji.
 
@@ -16,7 +18,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] Brief dan satu pesan utama jelas; 8 tahap **naratif** (MASALAH, KONFLIK, REAKSI, SOLUSI, DEMONSTRASI, HASIL, CTA, COVER) terpetakan tanpa memaksa 8 scene.
 - [ ] Narasi/VO draft dan kata yang sudah ACC dibedakan; tidak mengubah hook/teks/scene LOCKED.
 - [ ] Storyboard punya PESAN→OBJEK→PEMICU→AKSI→REAKSI→HASIL→HOLD→TRANSISI untuk setiap beat penting.
-- [ ] Tahap tutorial/fakta UI/shortcut/angka dan konsekuensi tindakan diverifikasi dengan referensi sesuai konteks; tidak ada hasil “sukses” palsu, nilai fiktif, atau UI salah sasaran.
+- [ ] Tahap tutorial/fakta UI/shortcut/angka dan konsekuensi tindakan diverifikasi dengan referensi sesuai konteks; tidak ada hasil “sukses” palsu, nilai contoh yang disajikan sebagai aktual, atau UI salah sasaran.
 - [ ] Setiap scene punya *handoff* ke scene berikutnya; durasi, overlap, start-end frames, dan audio masuk/keluar dinyatakan eksplisit.
 
 ## B. Visual/brand
@@ -160,3 +162,6 @@ See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment 
 ## Final Caption — word-caption-v1
 
 Caption opt-in: word timing, font loaded, painted bounds termasuk outline, safe zone, min gap80, single track, full/segment parity, cover tanpa VO/subtitle, audio SHA, current receipt, loudness/listening. Social gate bukan human review. Untuk kandidat Expressive Caption, periksa bukti prosody, peak/scale, painted bounds pada aksen maksimum, continuity lintas scene, listening A/B dan status kandidat; jalur final otomatis masih baseline statis. Lihat `WORKFLOW-FINAL-CAPTION.md`.
+
+### QA-REPORT.md — process measurement (existing report)
+Record: candidate SHA/reference, duration and scene count; evidence type/path/frame; stage-specific PASS/FAIL/BELUM DIUJI/TIDAK RELEVAN; finding ID, category, severity, expected/observed, fix, recheck; separate internal iterations, user feedback rounds and preferences. First user preview receipt = actual delivered artifact/version; do not count draft source as preview. Compare 3–5 completed similar videos at same milestone (duration, complexity, native QA coverage); missing is N/A not zero. Final/VO/listening and ACC are separate. See Creative Intelligence §6 for metric ownership.

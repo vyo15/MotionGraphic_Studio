@@ -2,6 +2,55 @@
   "schemaVersion": 1,
   "videos": [
     {
+      "id": "CekSpesifikasiPc",
+      "slug": "cek-spesifikasi-pc",
+      "title": "Cek spesifikasi PC lewat System Information",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 720,
+      "assetPrefix": "videos/cek-spesifikasi-pc",
+      "source": "projects/cek-spesifikasi-pc/src/Video.tsx",
+      "projectDir": "projects/cek-spesifikasi-pc",
+      "exportName": "Video",
+      "defaultProps": {
+        "showSubtitles": false,
+        "showSfx": true,
+        "sfxGain": 1,
+        "showSafeZone": false,
+        "showFinalCaptions": false,
+        "showVoiceOver": false,
+        "voiceoverGain": 1
+      },
+      "segments": [
+        {
+          "id": "CekSpesifikasiPcS01",
+          "title": "S01 Hook",
+          "startFrame": 0,
+          "durationInFrames": 90
+        },
+        {
+          "id": "CekSpesifikasiPcS02",
+          "title": "S02 Demonstrasi",
+          "startFrame": 90,
+          "durationInFrames": 300
+        },
+        {
+          "id": "CekSpesifikasiPcS03",
+          "title": "S03 Hasil & CTA",
+          "startFrame": 390,
+          "durationInFrames": 180
+        },
+        {
+          "id": "CekSpesifikasiPcS04",
+          "title": "S04 Cover",
+          "startFrame": 570,
+          "durationInFrames": 150
+        }
+      ],
+      "voiceGuideCompositionId": "CekSpesifikasiPcVOGuide"
+    },
+    {
       "id": "FolderJadiDrive",
       "slug": "folder-jadi-drive",
       "title": "Mengubah Folder Menjadi Drive Baru",

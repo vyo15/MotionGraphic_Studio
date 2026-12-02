@@ -41,6 +41,10 @@ export function discoverPlayback(dir) {
         return modules.get(f); const ast = ts.createSourceFile(f, fs.readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX), env = new Map(), mod = { f, ast, env }; modules.set(f, mod); for (const n of ast.statements) {
         if (ts.isImportDeclaration(n) && n.moduleSpecifier.text.startsWith('.')) {
             const b = path.resolve(path.dirname(f), n.moduleSpecifier.text), target = [b, b + '.tsx', b + '.ts', path.join(b, 'index.tsx')].find(x => files.includes(x));
+            // Resolve only the already-read project manifest, not arbitrary JSON or executable imports.
+            // Starter full/segment share this timing source; unknown imports still require review.
+            if (b === path.resolve(dir, 'motiongraphic-video.json') && n.importClause?.name && !n.importClause.isTypeOnly)
+                env.set(n.importClause.name.text, m);
             if (target && n.importClause?.namedBindings && ts.isNamedImports(n.importClause.namedBindings))
                 for (const e of n.importClause.namedBindings.elements)
                     env.set(e.name.text, { imported: target, name: e.propertyName?.text ?? e.name.text });

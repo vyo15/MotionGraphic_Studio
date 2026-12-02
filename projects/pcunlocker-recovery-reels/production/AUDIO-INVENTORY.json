@@ -4,10 +4,43 @@
   "slug": "pcunlocker-recovery-reels",
   "fps": 30,
   "durationInFrames": 2193,
-  "status": "STATIC_RESOLVED",
+  "status": "REVIEW_REQUIRED",
   "tracks": [],
-  "issues": [],
+  "issues": [
+    "src/components/OpeningSoundA.tsx:13 Dynamic JSX map requires explicit review",
+    "src/scenes/Scene09.tsx:100 Dynamic JSX map requires explicit review"
+  ],
   "assets": [
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-16.wav",
+      "role": "sfx-path",
+      "bytes": 47246,
+      "sha256": "053098a7297305ffe48d5e846c5d7658921c443f6d992fc7e88c4d8ec759eb8e"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-19.wav",
+      "role": "sfx-path",
+      "bytes": 87614,
+      "sha256": "a6f77cf40772baae90b110b46d683c1a2f13de1a539829fc7c9745ffcdafbb75"
+    },
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-27.wav",
+      "role": "sfx-path",
+      "bytes": 105950,
+      "sha256": "4fa56c87297c3dc0632df0257caf8ad6cbb2d5b362457e00f3ab2475f9167bd9"
+    },
+    {
+      "file": "public/audio/sfx/keyboard-typing-01.wav",
+      "role": "sfx-path",
+      "bytes": 610604,
+      "sha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91"
+    },
+    {
+      "file": "public/audio/sfx/mouse-click-02.wav",
+      "role": "sfx-path",
+      "bytes": 77042,
+      "sha256": "19b54a43c923e7e4d780077d5461c17bbbf796f491475acd370163acaac01787"
+    },
     {
       "file": "public/audio/sfx/s01-preview.wav",
       "role": "sfx-path",
@@ -79,6 +112,12 @@
       "role": "sfx-path",
       "bytes": 441044,
       "sha256": "9917ffbbfbef5a079c5a00d2d524f1cb037ed882cc8ecc3f6edd8db70fbcc8a5"
+    },
+    {
+      "file": "public/audio/sfx/transition-swoosh-adh-01.wav",
+      "role": "sfx-path",
+      "bytes": 394796,
+      "sha256": "3be31b8fac74d133ede53cf52b9da31a284ebf37ce26ce62f39f633fe44458c1"
     }
   ]
 }

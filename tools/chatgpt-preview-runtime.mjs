@@ -75,7 +75,14 @@ try{
   try{const props=path.join(temp,'props.json');fs.writeFileSync(props,JSON.stringify(renderVisualProps(manifest.defaultProps,manifest.designContract,'preview',{instrumented:true})));
    run(process.execPath,[path.join(root,'node_modules','@remotion','cli','remotion-cli.js'),'render','src/index.ts',arg3,out,`--browser-executable=${browser}`,`--props=${props}`,'--scale=0.5',...encoderFlags('preview'),'--concurrency=2']);
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
-  run('ffprobe',['-v','error','-show_streams','-show_format',out]);run('ffmpeg',['-v','error','-i',out,'-f','null','-']);
+  const probe=spawnSync('ffprobe',['-v','error','-count_frames','-show_streams','-show_format','-of','json',out],{encoding:'utf8',maxBuffer:4*1024*1024,windowsHide:true});
+  if(probe.error||probe.status!==0)fail('Output probe failed: '+(probe.error?.message??probe.stderr));
+  const metadata=JSON.parse(probe.stdout),video=metadata.streams.find(s=>s.codec_type==='video');
+  const ratio=s=>{const [a,b]=String(s).split('/').map(Number);return a/b};
+  if(!video||video.width!==Math.round(manifest.width*.5)||video.height!==Math.round(manifest.height*.5)||!Number.isFinite(ratio(video.avg_frame_rate))||Math.abs(ratio(video.avg_frame_rate)-manifest.fps)>.001||Number(video.nb_read_frames)!==manifest.durationInFrames)fail('Output dimensions/FPS/frame count differs from manifest; diagnostic only');
+  if(!Number.isFinite(Number(metadata.format?.duration))||Math.abs(Number(metadata.format.duration)-manifest.durationInFrames/manifest.fps)>Math.max(.15,2/manifest.fps))fail('Output duration mismatch; diagnostic only');
+  console.log(JSON.stringify({composition:manifest.id,profile:'preview',outputSha256:hash(out),videoFrames:Number(video.nb_read_frames),width:video.width,height:video.height,fps:ratio(video.avg_frame_rate),duration:Number(metadata.format.duration),audioStream:metadata.streams.some(s=>s.codec_type==='audio')},null,2));
+  run('ffmpeg',['-v','error','-xerror','-i',out,'-f','null','-']);
   console.log('Native diagnostic output: '+out+'; visual/listening review still required.');
  }else fail('Unknown mode '+mode);
 }catch(e){console.error('[FAILED]',e.message);process.exitCode=1;}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "network": false,
+  "execution": "local-file-only",
+  "listeningQA": "not-tested",
+  "cues": [
+    {
+      "cueId": "run-window",
+      "assetId": "whoosh-metal-tea-strainer-01",
+      "character": "recorded",
+      "sha256": "a65a35b67e8f8d3d2a26ed5a5e0d4a4715dae5dabdaa2ebca4695c01442913c9",
+      "impactSample": 2622,
+      "sampleRate": 96000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Woosh Metal Tea Strainer 1",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/742832/",
+        "originalFilename": "742832__sadiquecat__woosh-metal-tea-strainer-1.wav",
+        "originalSha256": "6af3561faa6bc672d2d444d86614fda1a6e1f53e1127b3598c89df65466f9c55",
+        "originalFile": "originals/742832__sadiquecat__woosh-metal-tea-strainer-1.wav"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S02 — Run window",
+        "event": "reveal",
+        "scale": "large",
+        "required": true,
+        "reason": "Panel lebar, texture movement halus sepanjang reveal"
+      },
+      "gainDb": -15,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -7.587478799198552,
+      "startFrame": 143,
+      "impactFrame": 144,
+      "endFrame": 150
+    },
+    {
+      "cueId": "typing",
+      "assetId": "keyboard-typing-01",
+      "character": "recorded",
+      "sha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91",
+      "impactSample": 1121,
+      "sampleRate": 96000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Keychron K10 66WPM XY",
+        "creator": "Sadiquecat",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/789627/",
+        "originalFilename": "789627__sadiquecat__keychron-k10-66wpm-xy.flac",
+        "originalSha256": "533672e07dc4fc503074060662f2d8d52bcdc72852638a0437af89afbcb6eb64",
+        "originalFile": "originals/789627__sadiquecat__keychron-k10-66wpm-xy.flac"
+      },
+      "providerExecution": "local-file-only",
+      "originalVerification": "verified",
+      "motionSound": {
+        "target": "S02 — Input 8",
+        "event": "typing",
+        "scale": "small",
+        "required": true,
+        "reason": "Recorded typing burst 1.06 s; visual typing 200–228, audio 200–231; timing cluster provisional, per-key synchronization/listening pending"
+      },
+      "gainDb": -18,
+      "gainBasis": "explicit",
+      "shortRmsDb": -22.48520802420575,
+      "startFrame": 200,
+      "impactFrame": 200,
+      "endFrame": 231
+    },
+    {
+      "cueId": "info-reveal",
+      "assetId": "pop-cartoon-clean-01",
+      "character": "recorded",
+      "sha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb",
+      "impactSample": 237,
+      "sampleRate": 48000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Cartoon Pop (Clean)",
+        "creator": "unfa",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/unfa/sounds/245645/",
+        "originalFilename": "245645__unfa__cartoon-pop-clean.flac",
+        "originalSha256": "72cbd6cbe710a2746e88fb6c53bd5a36b17226f5ebb9288a1645cfb023f25624",
+        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S03 — Info window",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Reveal panel mini, pendek dan lebih ringan"
+      },
+      "gainDb": -17.6,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -12.411990457387569,
+      "startFrame": 390,
+      "impactFrame": 390,
+      "endFrame": 395
+    },
+    {
+      "cueId": "cover-result",
+      "assetId": "pop-cartoon-clean-01",
+      "character": "recorded",
+      "sha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb",
+      "impactSample": 237,
+      "sampleRate": 48000,
+      "source": {
+        "kind": "real-recording",
+        "title": "Cartoon Pop (Clean)",
+        "creator": "unfa",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://freesound.org/people/unfa/sounds/245645/",
+        "originalFilename": "245645__unfa__cartoon-pop-clean.flac",
+        "originalSha256": "72cbd6cbe710a2746e88fb6c53bd5a36b17226f5ebb9288a1645cfb023f25624",
+        "originalFile": "originals/245645__unfa__cartoon-pop-clean.flac"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S04 — Mini result",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Reveal panel mini, pendek dan lebih ringan"
+      },
+      "gainDb": -17.6,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -12.411990457387569,
+      "startFrame": 590,
+      "impactFrame": 590,
+      "endFrame": 595
+    },
+    {
+      "cueId": "cover-hero",
+      "assetId": "dustyroom-cgs-21",
+      "character": "synthetic",
+      "sha256": "84860b9aee86dba58da82e27308005ba0f56481762dfda78415c9bbd058a0d63",
+      "impactSample": 43,
+      "sampleRate": 44100,
+      "source": {
+        "kind": "licensed-other",
+        "title": "DM-CGS-21.wav",
+        "creator": "Dustyroom",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://dustyroom.com/free-casual-game-sounds/",
+        "originalFilename": "DM-CGS-21.wav",
+        "originalSha256": "c370437cb08ef19de05ea89a0c59d336bc85c26f3e46459139e9848ef295822f",
+        "originalFile": "originals/DM-CGS-21.wav"
+      },
+      "providerExecution": "local-file-only",
+      "motionSound": {
+        "target": "S04 — Hero",
+        "event": "reveal",
+        "scale": "medium",
+        "required": true,
+        "reason": "Aksen title reveal yang berbeda; kandidat dari keluarga D, belum listening"
+      },
+      "gainDb": -17.1,
+      "gainBasis": "provisional-scale-and-short-rms",
+      "shortRmsDb": -10.949709379205927,
+      "startFrame": 615,
+      "impactFrame": 615,
+      "endFrame": 618
+    }
+  ]
+}

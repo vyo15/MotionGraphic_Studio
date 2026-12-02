@@ -6,6 +6,9 @@ Gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md` untuk k
 
 **Brief retention internal:** audiens dan pengetahuan awal, viewer promise, hook terpilih + alasan (alternatif internal bila belum ACC), first visual, bukti akhir dan batas teknis. Simpan di STORYBOARD.md existing.
 
+## Continuity handoff (part of storyboard)
+For each boundary record previous end state → next start state: world/UI OS/version/theme/window identity, visible content/selection/input, object IDs and anchor, cursor hotspot/visibility, camera pose/zoom, focus, SFX tail/silence. Mark carry/match/cut and reason. Carry preserves world/state/cursor/camera unless a shown action changes it; cut/match explicitly explains context change. Do not duplicate timing: refer to narration/manifest. During QA compare last/first and neighboring actual frames using same native Props. If source differs, correct within scope before first review; ACC conflict is reported, not unlocked.
+
 ## 1. Struktur naratif 8 tahap (bukan 8 scene wajib)
 
 | Urutan | Nama | Pertanyaan kreatif | Bukti visual yang dicari |
@@ -112,6 +115,8 @@ Simpan dalam project baru: alokasi scene dan 8 tahap dalam `STORYBOARD.md`/`prod
 Untuk Project ChatGPT lintas chat, unggah file template ini ke **Project Sources** serta pasang instruksi ringkas dari `docs/CHATGPT-PROJECT-INSTRUCTIONS.md` pada **Project Instructions**. ZIP Master **hanya bisa dianalisis setelah dibuka**; file di PC bukan sumber instruksi akun ChatGPT secara otomatis.
 
 ## Motion Direction v3.0 — keputusan per beat sebelum build
+
+Sebelum build, catat untuk handoff antarscene: objek/ID yang diteruskan, state awal/akhir, koordinat/pose (jika carry/match), OS/tema/viewport, cursor hotspot, perubahan yang disengaja serta alasan cut. Jangan menyebut dua panel berbeda sebagai match move; gunakan motivated cut bila state berbeda. Bukti hasil mengacu QA Checklist.
 
 Lengkapi tabel scene dengan: beatIndex (narration), intent, focusTarget, motion choice + alasan, stateIn/stateOut, pose camera/world/viewport start–end bila relevan, aksi/reaksi/hold relatif beat, handoff ke beat berikutnya, protected bounds/reflow, cue/omit dan editable target. Silent/bridge/cover tetap dicatat. Gunakan `docs/MOTION-DECISION-MATRIX.md`, `docs/PORTRAIT-CAMERA-STANDARD.md` dan `docs/MOTION-PLAN-CONTRACT.md`. Untuk build baru simpan `production/motion-plan.json` dan deklarasikan `motionPlanContract: "focus-driven-v1"`. Draft boleh ditampilkan tanpa file saat diskusi. Jangan menambah gerakan untuk setiap frasa; hold juga keputusan. Jangan retrofit ACC.
 

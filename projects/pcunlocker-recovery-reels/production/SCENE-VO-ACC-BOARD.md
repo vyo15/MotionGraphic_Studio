@@ -3,7 +3,7 @@
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
 - **Project:** `pcunlocker-recovery-reels` · 30 FPS · 2193 frame (73.10s)
-- **Visual:** 11/12 LOCKED · 11/12 ACC/LOCKED · 0 hanya DIPILIH
+- **Visual:** 12/12 LOCKED · 12/12 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** cta-cover-preview-acc-vo-guide-draft-timing; **Script approval (state):** tidak tersedia
 - **Storyboard approval (state):** tidak tersedia
 - **Rekaman:** not-recorded · **Final:** draft
@@ -20,7 +20,7 @@
 | PCUnlockerRecoveryReels-S06 | 28.00s–34.00s | DRAFT / REVIEW | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
 | PCUnlockerRecoveryReels-S07 | 34.00s–40.00s | DRAFT / REVIEW | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
 | PCUnlockerRecoveryReels-S08 | 40.00s–45.00s | DRAFT / REVIEW | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S09 | 45.00s–50.00s | DRAFT / REVIEW | BELUM ACC | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S09 | 45.00s–50.00s | DRAFT / REVIEW | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
 | PCUnlockerRecoveryReels-S10 | 50.00s–60.10s | DRAFT / REVIEW | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
 | PCUnlockerRecoveryReels-S11 | 60.10s–69.10s | ACC TEKS | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
 | PCUnlockerRecoveryReels-S12 | 69.10s–73.10s | TANPA VO (visual saja) | ACC / LOCKED | VO GUIDE / BELUM DIREKAM | BELUM FINAL ACC |
@@ -35,7 +35,7 @@
 
 **VO asli:** “Password lupa, akun terkunci.”
 
-**Catatan dari state:** Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync.
+**Catatan dari state:** Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending.
 
 ### PCUnlockerRecoveryReels-S02 — Memory Gallery
 
@@ -45,7 +45,7 @@
 
 **VO asli:** “Mana banyak file penting di dalamnya. Masa iya harus install ulang Windows?”
 
-**Catatan dari state:** Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync.
+**Catatan dari state:** Pilihan 09 ACC untuk visual referensi; native source belum render. Visual LOCKED 2026-11-25; pertahankan source dan layer editable; perubahan hanya bila user membuka lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. User ACC preview 2026-11-26: POV Login Hook dan Connected Storytelling S01–S02. Source direkonstruksi; native render/GUI belum diuji. VO/durasi tetap; SFX lama dipertahankan sementara, perlu review sync. 2026-12-01: user approved Immersive Blue Reveal D reference and requested FILE CHANGE ONLY with Realistic Minimal SFX A. Source reconstructed as native editable layers, S01 full blue no laptop; S02 geometric reveal with original gallery preserved. VO and duration unchanged. Native render/GUI and final VO mix pending.
 
 ### PCUnlockerRecoveryReels-S03 — Respons
 
@@ -110,12 +110,12 @@
 ### PCUnlockerRecoveryReels-S09 — Restart
 
 - **Waktu:** 45.00s–50.00s (150 frame)
-- **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
+- **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** VO GUIDE / BELUM DIREKAM · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Kalau sudah berhasil, tinggal restart komputernya.”
 
-**Catatan dari state:** Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login.
+**Catatan dari state:** Visual preview dipertahankan sebagai referensi; native source belum diuji. Revisi layout fullscreen dan VO draft sesuai preview; review lanjut, belum lock. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Dynamic Focus plan ACC 2026-11-26: kamera world kontinu dan subtitle screen-space; VO, durasi, UI asli dan SFX dipertahankan. Native render/Studio Save belum diverifikasi. Handoff login S09→S10 disamakan untuk ACC S10 V4; S09 sendiri masih REVIEW. Technical review 2026-11-26 (native QA pending): Exclusive application/restart states; spinner/text fade before login; screen height matches login. 2026-12-01: user approves Fixed Frame Restart preview and requests implementation. Camera fixed at fit (frame 510), app and restart panel share identical bounds, local f58 opaque state change; f138 direct cut to original login pose. Original named layers, pointer keyframes, VO text and duration retained. S09 audition mouse click and separate state accent implemented; final sound ACC/listening and native QA pending.
 
 ### PCUnlockerRecoveryReels-S10 — Hasil
 

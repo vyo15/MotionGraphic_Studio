@@ -62,6 +62,8 @@ Tidak semua component JSX otomatis draggable. Jangan memaksa refaktor video yang
 
 World/UI/cursor dan screen-space subtitle/background dipisah. Pada carry gunakan pose global/offset scene yang sama pada full dan segment; sumber state awal tidak di-reset. Kamera yang computed bukan otomatis native-draggable; deklarasikan source/Props/native secara jujur, jaga one-callsite `Interactive` untuk tiap target. Uji edit target, camera framing, Save/reload dan render pada frame yang sama. Lihat `docs/PORTRAIT-CAMERA-STANDARD.md`. Motion plan hanya metadata, tidak menggantikan blueprint maupun source.
 
+**Full/segment timing authoring:** untuk add-on baru dengan segments eksplisit, gunakan timing manifest yang sama (starter aktual: `manifest.segments[i].startFrame/durationInFrames`); jangan duplikasi offset/durasi di SegmentVideo. Pertahankan call-site scene dan native layer literal, audio slice dan Props konsisten. Tidak berlaku retroaktif pada project legacy atau ACC; native frame parity dan GUI tetap diuji sesuai QA Checklist.
+
 ## Final Caption — word-caption-v1
 
 Untuk `word-caption-v1` saja, satu call-site native `FinalCaptionLayer` memakai `Interactive.withSchema` + `Interactive.captionsSchema` dan array literal Caption[]. Pengecualian caption schema, bukan flatten/wrapper berulang. Wajib GUI Save/reload/render. Kandidat expressive mengikuti rule review `WORKFLOW-FINAL-CAPTION.md`; jangan mengklaim aksen computed dapat diedit native atau disimpan melalui captionsSchema sebelum pengujian aktual. Jangan bake caption atau menambah renderer.

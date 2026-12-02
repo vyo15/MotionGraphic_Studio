@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "cek-spesifikasi-pc",
+  "fps": 30,
+  "durationInFrames": 720,
+  "status": "STATIC_RESOLVED",
+  "tracks": [],
+  "issues": [],
+  "assets": [
+    {
+      "file": "public/audio/sfx/dustyroom-cgs-21.wav",
+      "role": "sfx-path",
+      "bytes": 32168,
+      "sha256": "84860b9aee86dba58da82e27308005ba0f56481762dfda78415c9bbd058a0d63"
+    },
+    {
+      "file": "public/audio/sfx/keyboard-typing-01.wav",
+      "role": "sfx-path",
+      "bytes": 610604,
+      "sha256": "0147f18bb16a398fdb17772d5b7440ca5efe52946e64aa54b9b623ff64788a91"
+    },
+    {
+      "file": "public/audio/sfx/pop-cartoon-clean-01.wav",
+      "role": "sfx-path",
+      "bytes": 49568,
+      "sha256": "8af89f08c2730ece9cacf04dae4e5d0cf479a622a42dfc9e58b71b3346d31abb"
+    },
+    {
+      "file": "public/audio/sfx/whoosh-metal-tea-strainer-01.wav",
+      "role": "sfx-path",
+      "bytes": 72338,
+      "sha256": "a65a35b67e8f8d3d2a26ed5a5e0d4a4715dae5dabdaa2ebca4695c01442913c9"
+    }
+  ]
+}

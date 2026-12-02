@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "projectId": "CekSpesifikasiPc",
+  "slug": "cek-spesifikasi-pc",
+  "updatedAt": "2026-12-02",
+  "workflow": "motion-first",
+  "phase": "motion-preview-review",
+  "scriptApproval": "draft",
+  "storyboardApproval": "draft",
+  "voiceOverStatus": "not-recorded",
+  "scenes": [
+    {
+      "id": "S01",
+      "sceneId": "S01",
+      "voText": "DRAFT",
+      "visual": "DRAFT",
+      "recordingSync": "NOT_RECORDED",
+      "final": "NOT_FINAL",
+      "startFrame": 0,
+      "endFrameExclusive": 90,
+      "status": "draft",
+      "visualApproval": "draft",
+      "voTextApproval": "draft",
+      "notes": "No user approval; native preview not tested"
+    },
+    {
+      "id": "S02",
+      "sceneId": "S02",
+      "voText": "DRAFT",
+      "visual": "DRAFT",
+      "recordingSync": "NOT_RECORDED",
+      "final": "NOT_FINAL",
+      "startFrame": 90,
+      "endFrameExclusive": 390,
+      "status": "draft",
+      "visualApproval": "draft",
+      "voTextApproval": "draft",
+      "notes": "No user approval; native preview not tested"
+    },
+    {
+      "id": "S03",
+      "sceneId": "S03",
+      "voText": "DRAFT",
+      "visual": "DRAFT",
+      "recordingSync": "NOT_RECORDED",
+      "final": "NOT_FINAL",
+      "startFrame": 390,
+      "endFrameExclusive": 570,
+      "status": "draft",
+      "visualApproval": "draft",
+      "voTextApproval": "draft",
+      "notes": "No user approval; native preview not tested"
+    },
+    {
+      "id": "S04",
+      "sceneId": "S04",
+      "voText": "SILENT",
+      "visual": "DRAFT",
+      "recordingSync": "NOT_APPLICABLE",
+      "final": "NOT_FINAL",
+      "startFrame": 570,
+      "endFrameExclusive": 720,
+      "status": "draft",
+      "visualApproval": "draft",
+      "voTextApproval": "draft",
+      "notes": "No user approval; native preview not tested"
+    }
+  ],
+  "decisionLog": []
+}

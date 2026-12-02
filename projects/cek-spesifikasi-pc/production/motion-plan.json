@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "3faca41fd60fcdf9b37f2c0d8bfa903e7c82de9e46a2c8295eae3e2e59c9be28",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "introduce",
+      "motion": "progressive-build",
+      "focusTarget": "S01 — Komputer",
+      "reason": "Readout muncul berurutan di layar PC, memperlihatkan janji cek spesifikasi tanpa membuka casing",
+      "stateIn": "PC utuh",
+      "stateOut": "Readout terlihat di PC utuh",
+      "handoff": {
+        "type": "start",
+        "reason": "Pindah fokus sesuai langkah narasi"
+      },
+      "phases": {
+        "action": 9,
+        "reaction": 22,
+        "holdStart": 48
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S01 — Komputer"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "click",
+      "motion": "state-transform",
+      "focusTarget": "S02 — Windows key",
+      "reason": "Fokus pada perubahan informasi sesuai beat",
+      "stateIn": "Keyboard siap",
+      "stateOut": "Run terlihat",
+      "handoff": {
+        "type": "cut",
+        "reason": "Pindah fokus sesuai langkah narasi"
+      },
+      "phases": {
+        "action": 36,
+        "reaction": 54,
+        "holdStart": 66
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S02 — Windows key"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "type",
+      "motion": "natural-typing",
+      "focusTarget": "S02 — Input 8",
+      "reason": "Input literal progressive per karakter frame 200–228; burst recorded kandidat, cek sync aktual",
+      "stateIn": "Run kosong",
+      "stateOut": "msinfo32 lengkap",
+      "handoff": {
+        "type": "carry",
+        "reason": "State visual yang sama dilanjutkan"
+      },
+      "phases": {
+        "action": 10,
+        "reaction": 38,
+        "holdStart": 50
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S02 — Input 8"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "click",
+      "motion": "state-transform",
+      "focusTarget": "S02 — Enter key",
+      "reason": "Fokus pada perubahan informasi sesuai beat",
+      "stateIn": "Perintah lengkap",
+      "stateOut": "Enter ditekan",
+      "handoff": {
+        "type": "carry",
+        "reason": "State visual yang sama dilanjutkan"
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 20,
+        "holdStart": 25
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S02 — Enter key"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S03 — Info window",
+      "reason": "Fokus pada perubahan informasi sesuai beat",
+      "stateIn": "Run menjalankan perintah",
+      "stateOut": "System Summary terlihat",
+      "handoff": {
+        "type": "cut",
+        "reason": "Pindah fokus sesuai langkah narasi"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 0
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S03 — Info window"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "recap",
+      "motion": "result-hold",
+      "focusTarget": "S03 — CTA",
+      "reason": "Fokus pada perubahan informasi sesuai beat",
+      "stateIn": "Informasi tersedia",
+      "stateOut": "Ajakan simpan muncul",
+      "handoff": {
+        "type": "carry",
+        "reason": "State visual yang sama dilanjutkan"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 0
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S03 — CTA"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "recap",
+      "motion": "progressive-build",
+      "focusTarget": "S04 — Hero",
+      "reason": "Fokus pada perubahan informasi sesuai beat",
+      "stateIn": "Perintah mini",
+      "stateOut": "Hero hasil",
+      "handoff": {
+        "type": "cut",
+        "reason": "Pindah fokus sesuai langkah narasi"
+      },
+      "phases": {
+        "action": 20,
+        "reaction": 45,
+        "holdStart": 45
+      },
+      "camera": null,
+      "collisionPolicy": "Isi UI di dalam parent; caption terpisah",
+      "editableTargets": [
+        "S04 — Hero"
+      ]
+    }
+  ]
+}

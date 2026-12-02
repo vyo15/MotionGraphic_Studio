@@ -65,3 +65,6 @@ npm run qa:spatial -- projects/<slug> --trace qa-out/<slug>/social-full/trace.js
 ## Final Caption — word-caption-v1
 
 Caption CLI khusus diagnosis: `caption:setup`, `caption:font`, `vo:transcribe`, `vo:caption`, `qa:captions`, render `caption-review`/`social`. Setup optional cache luar Master. Lihat `WORKFLOW-FINAL-CAPTION.md`.
+
+## Reuse authoring (tanpa coupling runtime antarproject)
+Mulai dari starter `src/components/VisualGlyphs.tsx` (Windows, cursor, folder, PC, switch/router, readout progresif) dan `src/animations/interaction.ts` (hotspot/progress/interpolation). `templates/production-toolkit` memiliki PortraitCamera/WorldAssets dan helper camera. Copy lokal hanya bagian relevan, gunakan native literal Interactive call-site untuk objek/teks penting; glyph internal dekoratif bukan layer native independen. UI Windows yang berisi aksi/menu/hasil harus dibuat dengan state/label yang benar dan verifikasi versi OS; jangan menjadikan gambar generik pengganti demonstrasi. Gunakan komponen UI lokal yang sudah cocok pada video itu, bukan mengimpor project ACC. Tidak ada katalog/engine/template wajib kedua.

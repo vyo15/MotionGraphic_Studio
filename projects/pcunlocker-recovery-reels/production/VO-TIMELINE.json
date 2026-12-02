@@ -6,5 +6,8 @@
   "durationInFrames": 2193,
   "sources": [],
   "words": [],
-  "issues": []
+  "issues": [
+    "src/components/OpeningSoundA.tsx:13 Dynamic JSX map requires explicit review",
+    "src/scenes/Scene09.tsx:100 Dynamic JSX map requires explicit review"
+  ]
 }

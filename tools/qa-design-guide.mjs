@@ -5,6 +5,22 @@ import {resolveSpatialProfile} from './spatial-profiles.mjs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
+/** Static check of the actual caption glyph element, not proof of ancestor/pixel appearance. */
+export function inspectCaptionDecoration(source){
+ const ts=require('typescript'),sf=ts.createSourceFile('FinalCaptionLayer.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),errors=[];let count=0;
+ const visit=node=>{if(ts.isJsxOpeningElement(node)||ts.isJsxSelfClosingElement(node)){
+  const attrs=node.attributes.properties,attr=k=>attrs.find(p=>ts.isJsxAttribute(p)&&p.name.getText(sf)===k);
+  if(attr('data-qa-caption')){count++;const init=attr('style')?.initializer,style=init&&ts.isJsxExpression(init)?init.expression:null;
+   if(attr('className')||attrs.some(ts.isJsxSpreadAttribute)||!style||!ts.isObjectLiteralExpression(style)||style.properties.some(p=>!ts.isPropertyAssignment(p)&&!(ts.isShorthandPropertyAssignment(p)&&['fontSize','color'].includes(p.name.text))))errors.push('Caption glyph requires direct inline style, no class/spread');
+   else for(const p of style.properties){
+    if(!ts.isIdentifier(p.name)&&!ts.isStringLiteral(p.name)){errors.push('Caption glyph style property must be literal');continue;}
+    const raw=p.name.text,k=raw.replace(/-/g,'').toLowerCase(),v=p.initializer;const literal=v&&ts.isStringLiteral(v)?v.text.trim().toLowerCase():v&&ts.isNumericLiteral(v)?v.text:null;
+    if(/^(?:webkit|moz|ms|o)?(?:background|border|boxshadow|textshadow|padding|outline|filter|backdropfilter|animation|transition)/.test(k)&&!(k==='backgroundcolor'&&literal==='transparent')&&!(['boxshadow','textshadow','backgroundimage','border','outline','filter','backdropfilter'].includes(k)&&literal==='none')&&!(k.startsWith('padding')&&literal==='0'))errors.push('Caption decoration forbidden: '+raw);
+   }
+  }
+ }ts.forEachChild(node,visit);};visit(sf);
+ if(count!==1)errors.push('Exactly one caption glyph element required');return errors;
+}
 export function inspectDesignGuide(dir,manifest,files){
  const errors=[];const fail=m=>errors.push(m);
  try{
@@ -15,6 +31,7 @@ export function inspectDesignGuide(dir,manifest,files){
   const targets=new Set(narration.beats.filter(b=>captionMode(b)==='omit').map(b=>b.captionTarget)),typography=new Map();
   for(const e of validateCaptionPolicies(narration,{fps:manifest.fps,tracks:plan.tracks}))fail(e);
   if(narration.beats.some(b=>b.captionPolicy!==undefined)&&manifest.captionContract==='word-caption-v1'){const local=path.join(dir,'src/config/caption-policy.mjs');const canonical=new URL('./caption-policy.mjs',import.meta.url);if(!fs.existsSync(local)||!fs.readFileSync(local).equals(fs.readFileSync(canonical)))fail('Local caption policy resolver missing or differs from Master');const layer=path.join(dir,'src/components/FinalCaptionLayer.tsx');if(!fs.existsSync(layer)||!fs.readFileSync(layer,'utf8').includes('captionAtFrame(captions,frame,fps,narration)'))fail('FinalCaptionLayer must use narration policy resolver');}
+  if(manifest.captionContract==='word-caption-v1'&&manifest.productionStage!==undefined){const layer=path.join(dir,'src/components/FinalCaptionLayer.tsx');if(!fs.existsSync(layer))fail('FinalCaptionLayer missing');else for(const e of inspectCaptionDecoration(fs.readFileSync(layer,'utf8')))fail(e);}
   const {sy,reference}=resolveSpatialProfile(manifest);
   const attr=(node,key)=>node.attributes.properties.find(a=>ts.isJsxAttribute(a)&&a.name.text===key);
   const normalize=s=>s.replace(/\s+/g,' ').trim();
