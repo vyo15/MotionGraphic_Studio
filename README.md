@@ -1,6 +1,6 @@
 # MotionGraphic Studio Master v2.0.0 — Remotion Only
 
-> **Untuk ChatGPT saat menerima ZIP Master:** buka dan baca [`CHATGPT-READ-FIRST.md`](CHATGPT-READ-FIRST.md) terlebih dahulu, kemudian ikuti routing yang berlaku; jangan membaca semua panduan sekaligus. Agar aturan diikuti **sejak awal chat baru**, salin [`Project Instructions siap tempel`](docs/CHATGPT-PROJECT-INSTRUCTIONS.md) ke pengaturan Project ChatGPT. File ZIP tidak memasang instruksi akun otomatis. Semua pembuatan dan revisi = ZIP **FILE CHANGE ONLY** untuk ekstrak → copy–paste–Replace.
+> **Untuk ChatGPT saat menerima ZIP Master:** buka dan baca [`CHATGPT-READ-FIRST.md`](CHATGPT-READ-FIRST.md) terlebih dahulu, kemudian ikuti routing yang berlaku; jangan membaca semua panduan sekaligus. Agar aturan diikuti **sejak awal chat baru**, salin [`Project Instructions siap tempel`](docs/CHATGPT-PROJECT-INSTRUCTIONS.md) ke pengaturan Project ChatGPT. File ZIP tidak memasang instruksi akun otomatis. Delivery source pembuatan dan revisi = ZIP **FILE CHANGE ONLY** untuk ekstrak → copy–paste–Replace; review kreatif "preview" otomatis Concept Preview First (MP4 langsung, bukan patch pengganti), lihat Preview Contract. Native Remotion tetap produksi/final.
 
 **Standar kreatif video baru:** [`Design System v2.1`](docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md) · [`Motion Direction`](docs/MOTION-DIRECTION-RULES.md) · [`QA Visual & Motion`](docs/QA-VISUAL-MOTION-CHECKLIST.md). Semua file termasuk saat `npm run zip -- --studio` atau `--studio --with-projects` karena berada di `docs/`. Project/scene ACC tidak dimodifikasi otomatis.
 
@@ -16,7 +16,7 @@ Git dan Node.js LTS 22+ diperlukan. Jalankan dari root Master:
 - `npm run dev` — editing, persiapan environment, sync, static gate, snapshot dan regression.
 - `npm run prod` — preview cepat source yang sudah disinkronkan, bukan edit/Save/final QA.
 - `npm run menu` — render, review, backup, archive/recovery dan maintenance.
-- `npm run zip` — backup/handoff manual setelah source stabil dan Studio ditutup; unggah ZIP aktual setelah siap.
+- `npm run zip` — backup/handoff manual setelah source stabil dan Studio ditutup; runtime Linux offline ikut bila terverifikasi (SOURCE_ONLY bila tidak); unggah ZIP aktual setelah siap.
 
 `SETUP-WINDOWS.bat` adalah launcher dev yang sama. Setup, watcher, runtime pending, patch (tutup Studio, backup/base-check, ekstrak di luar Master dan Replace), serta lokasi output mengikuti [Panduan Operasional](docs/OPERASIONAL-STUDIO.md). Tidak perlu menjalankan semua CLI sebagai rutinitas.
 

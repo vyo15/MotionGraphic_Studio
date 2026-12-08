@@ -22,3 +22,11 @@ test('Starter draft keeps sound plan optional and existing sound-cues schema unc
  assert.match(p,/CTA/);assert.match(p,/hold/);assert.match(p,/planned/);
  assert.equal(q.schemaVersion,1);assert.ok(Array.isArray(q.cues));
 });
+
+test('Adaptive Audio Storytelling is routed into existing plan and QA without replacing cue contract',()=>{
+ const s=file('docs/SOUND-DIRECTION-RULES.md');
+ for(const term of ['Adaptive Audio Storytelling','Warm Professional Editorial','source-aware','key SFX','V2','V4','bukan final mix','cue-track-v1','Music direction','−14 ±2 LUFS']) assert.ok(s.toLowerCase().includes(term.toLowerCase()),term);
+ for(const rel of ['CHATGPT-READ-FIRST.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/STORYBOARD-TEMPLATE-UNIVERSAL.md','docs/QA-VISUAL-MOTION-CHECKLIST.md']) assert.match(file(rel),/Adaptive Audio Storytelling/);
+ assert.match(file('templates/addon-starter/production/SOUND-PLAN.md'),/Music direction/);
+ assert.equal(JSON.parse(file('contracts/studio-capabilities.json')).productionStandards.soundImplementationContract,'cue-track-v1');
+});

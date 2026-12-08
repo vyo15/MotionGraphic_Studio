@@ -2,8 +2,12 @@
 
 Checklist untuk **video baru dan revisi yang diminta**. Bukan janji semua pengujian tersedia. Gunakan status `PASS`, `FAIL`, `BELUM DIUJI`, `TIDAK RELEVAN` pada tiap pemeriksaan; lampirkan bukti (frame, timestamp, nama file, log) bila ada. Jangan menyebut “lulus QA” secara umum jika hanya source yang diperiksa.
 
+**Master Read Receipt:** catat pada QA-REPORT existing dan laporan delivery sesuai Mandatory Master Preflight Lock di `CHATGPT-READ-FIRST.md`: identitas ZIP/jenis/hash bila tersedia, versi Master/modul, path aktual yang dibaca dan cakupan, scope/modul diterapkan, blocker dan status VERIFIED atau PARTIAL/BLOCKED. Tidak menggantikan static/runtime/listening/ACC; audit read-only cukup di chat. Jangan membuat file receipt baru atau mengubah laporan project di luar scope.
+
 ## Pre-preview gate
-Jalankan `npm run addon:validate -- <folder-addon> --production --syntax` untuk video baru yang siap review; gate ini sudah memeriksa motion, spatial, native, sound dan syntax. Gunakan `qa:motion`, `qa:spatial`, `qa:native`, `qa:layers` dan `qa:sound --strict` sebagai diagnostik terarah jika diperlukan, bukan workflow kreatif kedua. Periksa contact sheet, preview full/segment bergerak, audio, dan GUI secara terpisah; koreksi error yang ditemukan sebelum menunjukkan preview jika bisa. Jangan menahan source yang diminta hanya karena runtime tidak tersedia: beri status belum diuji. Untuk final, ulangi gate setelah sync dan cek MP4/audio nyata.
+
+**Concept Preview First:** untuk review kreatif ikuti `docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md`: MP4 konsep aktual, probe/decode, contact sheet dari output sama, timing/VO/mix dan batas rekonstruksi dicatat. Status CONCEPT_PREVIEW DRAFT terpisah dari NATIVE_PREVIEW dan PREVIEW_BLOCKED. Preview konsep boleh dikirim tanpa native gate, tetapi bukan bukti production review-ready, full/segment parity, editable GUI, listening, atau FINAL ACC; gate produksi berikut tetap berlaku.
+Jalankan `npm run addon:validate -- <folder-addon> --production --syntax` untuk video baru yang siap production review; gate ini sudah memeriksa motion, spatial, native, sound dan syntax. Gunakan `qa:motion`, `qa:spatial`, `qa:native`, `qa:layers` dan `qa:sound --strict` sebagai diagnostik terarah jika diperlukan, bukan workflow kreatif kedua. Periksa contact sheet, preview full/segment bergerak, audio, dan GUI secara terpisah; koreksi error yang ditemukan sebelum menunjukkan preview jika bisa. Jangan menahan source yang diminta hanya karena runtime tidak tersedia: beri status belum diuji. Untuk final, ulangi gate setelah sync dan cek MP4/audio nyata.
 
 ### Creative evidence & self-correction
 Untuk video baru dan aspek revisi terkait, gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md`: cek viewer promise/first visual, progres dan payoff, kejelasan fakta/prosedur, cognitive load, meaningful hold, continuity, visual–VO, CTA/cover. Review dari source/plan dan frame/MP4/audio/GUI sesuai tahap; jangan mengklaim render atau listening dari metadata. Catat scene/beat/frame, expected vs observed, severity, bukti, perbaikan dan recheck pada laporan QA existing. Koreksi dalam scope sebelum preview jika memungkinkan; ACC tetap terkunci. Rubrik editorial opsional bukan gate mesin dan tidak menggantikan gate teknis. Tanpa bukti gunakan BELUM DIUJI; source draft/diagnostik bukan review-ready.
@@ -37,7 +41,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] Pada frame hook, aksi utama, hasil, CTA dan cover, **tidak ada** running header/footer, badge `01 — HOOK`, label produksi, progress bar dekoratif, garis coral melintang, border halaman atau metadata template yang tak punya makna bagi penonton.
 - [ ] Tiap elemen overlay punya **fungsi yang bisa dijelaskan** (petunjuk, target klik, hasil, status asli); yang hanya memanis dihapus. Progress/taskbar Windows yang asli **tidak dianggap** clutter.
 - [ ] Demo/objek utama berukuran dominan dan terbaca pada HP; **headline tidak menetap selama demonstrasi** dan tidak ada duplikasi headline + caption + subtitle untuk ucapan yang sama.
-- [ ] Latar awal off-white polos; jika grid/tekstur/ornamen dipakai, ada alasan fungsi dan tidak bersaing dengan UI. Teks yang sudah selesai fungsinya hilang tepat waktu.
+- [ ] Latar awal off-white polos untuk Tema 1; Tema 2 mengikuti UI asli, Tema 3 boleh full environment sesuai Design System; jika grid/tekstur/ornamen dipakai, ada alasan fungsi dan tidak bersaing dengan UI. Teks yang sudah selesai fungsinya hilang tepat waktu.
 - [ ] Audit **contact sheet semua scene** untuk overlay persisten, bukan hanya cek still pertama; source-only tidak boleh diberi status PASS render/visual.
 
 ### TEXT HIERARCHY & SUBTITLE LOCK v2.0 — gate wajib video baru
@@ -58,6 +62,15 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] Tidak ada objek/layer saling menumpuk secara tak sengaja, teks keluar frame, elemen penting hilang/terpotong saat transisi.
 - [ ] Screenshot/contact sheet semua scene berisi setidaknya frame awal, key action, hasil dan akhir; inspeksi rapat ± beberapa frame pada titik transisi dan tindakan sulit.
 
+### Tema 3 — QA khusus Immersive POV Flat Vector (conditional, bukan gate/flow kedua)
+
+- [ ] Profile, world/camera, identity/handedness/proporsi semua karakter, light direction dan target interaksi tercatat di storyboard/QA-REPORT; pilih POV karena fungsi cerita, bukan dekorasi. Tidak mengubah ACC atau narasi luar scope.
+- [ ] Contact sheet tiap scene dan frame rapat onset/impact/release: tangan/jari (termasuk ibu jari), bahu/leher/torso/siku/pinggul/lutut/kaki natural, tidak ada gap, bent joint patah, stretch, silhouette bertumpuk salah atau volume berubah. Occlusion anatomi benar pada grip dan pose ekstrem; cek karakter tambahan/arah mirror, kaki berpijak/tubuh disangga kursi, tidak sliding.
+- [ ] IK reachable atau re-pose; periksa target/contact error dalam screen-space (threshold sesuai shot), actual fingertip/key/grip dan respons objek sesudah kontak, bukan cuma jarak wrist. Tidak ada penetration, hover palsu atau tangan menembus layar; kontak/occlusion/z-order/shadow stabil. Untuk 2.5D, plane kontak sama dan skala/perspektif/focal point konsisten.
+- [ ] Base flat dominan, soft natural shading, highlight/contact shadow lembut dan lokal; arah cahaya, tint/material, warna kulit dan silhouette konsisten lintas pose/frame; tidak ada hard banding, glow, flicker, over-gradient atau outline kasar. Periksa malam/pagi dan karakter kedua di frame aktual, bukan hanya palet.
+- [ ] Camera subjective motivasional, depth/foreground/midground/background/anchor konsisten; transition POV↔UI menjaga identity/state, blink tidak menutup informasi. Semua foreground terdaftar, tangan/target/karakter penting, teks/caption dan crop sesuai compact-balanced-v1; tidak menandai foreground sebagai background. Cover silent.
+- [ ] Native named targets terpisah dan literal dengan blueprint, internal pose/lighting editable via source/Props; test Save/reload target yang dijanjikan dan matching full/segment frame. Validasi gate existing dan render MP4 native, playback ukuran HP/normal speed, audio kontak/listening jika relevan. Catat per-item PASS/FAIL/BELUM DIUJI; helper/unit/TS syntax bukan bukti anatomi visual/IK motion/GUI. Jangan promote DRAFT jika evidence belum cukup.
+
 ## D. VO, subtitle, musik, SFX
 
 **Sound QA (Sound Direction aktual):** rujuk `docs/SOUND-DIRECTION-RULES.md`. Isi status per baris dengan bukti; validator `qa:sound` menguji metadata/asset dan wiring statis pada kontrak cue-track-v1, bukan kualitas mix.
@@ -68,6 +81,7 @@ Gunakan `node tools/capture-spatial.mjs projects/<slug>` untuk project baru yang
 - [ ] Tail SFX pada batas scene tidak terpotong/digandakan; satu cue satu playback track (cek root vs scene/legacy scene-WAV).
 - [ ] Variasi texture/dinamika menjaga video hidup namun tidak monoton, berisik, atau menguras perhatian.
 - [ ] VO dominan; ducking, fade, headroom, klik tajam/peaking, musik dan ambience di-audisi bersama rekaman natural.
+- [ ] Adaptive Audio Storytelling (§5A): mood/bed legal atau omit, scoring per beat, musical accent/payoff, source-aware gain (metric/window tercatat), VO + key SFX protection, full/segment bed slice parity dan listening full mix. Jika kandidat dibandingkan, gunakan loudness sebanding; cek HP/mono/volume rendah. Catat hasil/limitasi di QA-REPORT existing, bukan ACC otomatis.
 - [ ] Aset audio ada/ter-decode, durasi WAV cocok dengan cue, path & lisensi benar; `planned` tidak disebut `ready`.
 - [ ] CTA tidak terpotong oleh cover; sound handoff cocok dengan objek yang diteruskan; hold thumbnail final tidak terganggu efek.
 - [ ] Audit MP4 akhir sesuai gate publikasi pada `OPERASIONAL-STUDIO.md` (loudness/true peak wajib untuk Social), speaker HP, headphone, mono, volume rendah, dan silent spots disengaja.

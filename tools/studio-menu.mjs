@@ -17,6 +17,8 @@ import {chooseInteractiveRenderProfile,RENDER_PROFILES,renderProfileChoices} fro
 import {classifyRenderProject} from './spatial-render-gate.mjs';
 import {completionStatus,approveCompletion} from './project-completion.mjs';
 import {exportPaths} from './export-paths.mjs';
+import {inspectRuntime} from './chatgpt-preview-runtime.mjs';
+import {printStartupProfile} from './studio-preflight.mjs';
 import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview} from './project-storage.mjs';
 import {printVideoList,completionNextAction} from './list-videos.mjs';
 import {driveMode,authorizeDesktopClient,driveSetupStatus,migrateDrivePolicy,listCloudArchives,migrateLocalProtection} from './drive-archive.mjs';
@@ -303,6 +305,7 @@ async function doManage(){
 }
 async function smartMaintenance(){
   console.log('\n=== SMART MAINTENANCE ===');
+  printStartupProfile(exportPaths().logs);
   const lock=workspaceStatus(ROOT);console.log('[LOCK] workspace: '+lock.status+' '+(lock.reason??''));
   if(['ACTIVE','UNKNOWN'].includes(lock.status)){runScript('doctor.mjs');return;}
   const unlock=enterWorkspace(ROOT);try{
@@ -314,6 +317,7 @@ async function smartMaintenance(){
   const {groups,projects}=storageOverview(ROOT);
   for(const g of groups)console.log(`[STORAGE] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);
   let errors=cleanupOk?0:1;const eligible=[];
+  let handoffOK=false;try{const r=inspectRuntime(ROOT);handoffOK=r.ok;console.log('[CHATGPT RUNTIME] '+r.status+(r.reason?' | '+redactSecrets(r.reason):' | '+(r.metadata.cacheBytes/1048576).toFixed(2)+' MiB; native cloud render NOT VERIFIED'));}catch(e){console.warn('[CHATGPT RUNTIME] PENDING: '+redactSecrets(e.message));}
   try{const external=externalStorageOverview(exportPaths().root);for(const g of external.groups)console.log(`[EXTERNAL] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);console.log(`[SNAPSHOTS] Duplicate asset potential: ${(external.duplicateSnapshotAssetBytes/1048576).toFixed(2)} MiB (read-only); invalid: ${external.invalidSnapshots}`);if(external.invalidSnapshots)errors++;}catch(e){errors++;console.warn('[STORAGE] '+redactSecrets(e.message));}
   console.log('[SECURITY] Git guard: '+hookStatus(ROOT));const ds=driveSetupStatus();console.log('[DRIVE] Shared profile: '+(ds.profile?'present':'not bound')+' | Local protection: '+ds.protection);console.log('[DRIVE] '+(ds.connected?'Configured locally (online not checked)':'Not connected')+(ds.issue?' | '+ds.issue:''));
   try{const d=duplicateAssetOverview(ROOT);console.log(`[STORAGE] Duplikat byte-identik: ${d.groups.length} kelompok, ${(d.potentialBytes/1048576).toFixed(2)} MiB potensi (audit saja; tidak dihapus).`);}catch(e){errors++;console.warn('[STORAGE] '+e.message);}
@@ -322,7 +326,7 @@ async function smartMaintenance(){
   if(eligible.length&&prepared&&tests&&!errors&&await ask('Ketik ARSIP ASR untuk memindahkan kandidat terverifikasi (Enter = lewati): ')==='ARSIP ASR'){
     for(const slug of eligible)if(!runScript('project-storage.mjs',['cleanup',slug,'--confirmed']))errors++;
   }else if(!eligible.length)console.log('[STORAGE] Tidak ada kandidat ASR aman; file produksi dipertahankan.');
-  console.log(prepared&&tests&&!errors?'[MAINTENANCE] Pemeriksaan selesai.':'[MAINTENANCE] Ada temuan. Baca log; jangan reset project.');
+  console.log(prepared&&tests&&!errors&&handoffOK?'[MAINTENANCE] Pemeriksaan selesai.':'[MAINTENANCE] Ada temuan. Baca log; jangan reset project.');
   console.log('[BACKUP] '+exportPaths().root);
 }finally{unlock();}
 }

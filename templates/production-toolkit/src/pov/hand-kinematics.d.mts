@@ -1,0 +1,11 @@
+import type {Point3} from './geometry.mjs';
+export type Digit='little'|'ring'|'middle'|'index'|'thumb';
+export type DigitProfile={base:Point3;lengths:readonly number[];splay:number;limits:readonly number[]};
+export type HandPose=Record<Digit,readonly number[]>;
+export type HandOptions={splayOffset?:number;thumbBase?:number;profile?:Record<Digit,DigitProfile>};
+export type FingerChain={joints:Point3[];tip:Point3;applied:number[]};
+export const handDigits:readonly Digit[];
+export const dorsalProfile:Readonly<Record<Digit,DigitProfile>>;
+export const handPoses:Readonly<Record<'relaxed'|'open'|'point'|'grip'|'typing',HandPose>>;
+export function fingerChain(digit:Digit,curls:readonly number[],options?:HandOptions):FingerChain;
+export function handSkeleton(pose:HandPose,options?:HandOptions):Record<Digit,FingerChain>;

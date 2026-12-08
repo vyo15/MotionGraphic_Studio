@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {ROOT} from './menu-helper.mjs';
 const portable='google-drive.portable.enc';
@@ -53,7 +54,11 @@ export function assertSafeFile(file,name,opts={}){
  if(st.size<=textLimit)return assertSafeBytes(name,fs.readFileSync(file),opts);
  const fd=fs.openSync(file,'r');try{const buf=Buffer.alloc(1024*1024);let n,carry=Buffer.alloc(0),first=true;while((n=fs.readSync(fd,buf,0,buf.length,null))>0){const chunk=buf.subarray(0,n);if(first&&!/\.(wav|mp3|mp4|m4a|flac|ogg|png|jpg|jpeg|webp|ttf|otf|woff2?)$/i.test(name))throw Error('Credential gate: oversized opaque/text file — '+redactSecrets(name));assertSafeBytes(name,Buffer.concat([carry,chunk]),opts);carry=Buffer.from(chunk.subarray(Math.max(0,n-4096)));first=false;}}finally{fs.closeSync(fd);}
 }
-export function assertSafeEntries(entries){for(const e of entries){if(sensitivePath(e.name))throw Error('Credential gate: blocked path — '+redactSecrets(e.name));if(!e.isDirectory)assertSafeFile(e.absolute,e.name);}}
+// Only exact public tarball bytes from the current lockfile may cross the opaque-file gate.
+// No npm cache index, config, log, nested ZIP or arbitrary path gets this exception.
+export function publicNpmDigests(lockFile){const lock=JSON.parse(fs.readFileSync(lockFile,'utf8')),out=new Set();if(lock.lockfileVersion!==3)throw Error('Public runtime requires npm lock v3');for(const [name,p] of Object.entries(lock.packages??{})){if(!name)continue;if(!name.startsWith('node_modules/')||name.split('/').includes('..')||p.link||!/^https:\/\/registry\.npmjs\.org\/[^?#]+$/.test(p.resolved??'')||!/^sha512-[A-Za-z0-9+/]{86}==$/.test(p.integrity??''))throw Error('Non-public or unpinned runtime package: '+name);const d=Buffer.from(p.integrity.slice(7),'base64');if(d.length!==64)throw Error('Invalid package integrity');out.add(d.toString('hex'));}if(!out.size)throw Error('Empty public package lock');return out;}
+export function verifyPublicNpmBlob(file,name,allowed){const m=/^CHATGPT-PREVIEW\/cache\/_cacache\/content-v2\/sha512\/([a-f0-9]{2})\/([a-f0-9]{2})\/([a-f0-9]{124})$/.exec(name);if(!m||!allowed.has(m[1]+m[2]+m[3]))throw Error('Public npm cache path/integrity not in lockfile');const st=fs.lstatSync(file);if(!st.isFile()||st.isSymbolicLink()||!st.size||st.size>256*1024**2)throw Error('Invalid public npm blob');const b=fs.readFileSync(file),digest=createHash('sha512').update(b).digest('hex');if(digest!==m[1]+m[2]+m[3])throw Error('Public npm cache checksum mismatch');if(b[0]!==0x1f||b[1]!==0x8b)throw Error('Public npm cache blob must be a gzip tarball');return digest;}
+export function assertSafeEntries(entries,{publicNpmLock}={}){const allowed=publicNpmLock?publicNpmDigests(publicNpmLock):null;for(const e of entries){if(sensitivePath(e.name))throw Error('Credential gate: blocked path — '+redactSecrets(e.name));if(!e.isDirectory){if(e.name.startsWith('CHATGPT-PREVIEW/cache/_cacache/')){if(!allowed)throw Error('Public npm cache export requires explicit lockfile');verifyPublicNpmBlob(e.absolute,e.name,allowed);}else assertSafeFile(e.absolute,e.name);}}}
 export function assertSafeTree(root){function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name),rel=path.relative(root,f).replaceAll('\\','/');if(sensitivePath(rel)||e.isSymbolicLink())throw Error('Credential gate: blocked path — '+redactSecrets(rel));if(e.isDirectory())walk(f);else assertSafeFile(f,rel);}}walk(root);}
 function git(args,root=ROOT){const r=spawnSync('git',args,{cwd:root,encoding:null,maxBuffer:128*1024*1024,windowsHide:true});if(r.status!==0||r.error)throw Error('Git credential check failed (inspect repository)');return r.stdout;}
 export function checkStaged(root=ROOT){const paths=git(['diff','--cached','--name-only','--diff-filter=ACMR','-z'],root).toString('utf8').split('\0').filter(Boolean);for(const p of paths)assertSafeBytes(p,git(['show',':'+p],root),{git:true});return paths.length;}

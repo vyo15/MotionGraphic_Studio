@@ -11,13 +11,13 @@ export function operationalMetadata(root){
  const menuItems=[...menu[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
  if(menuItems.length!==5)throw Error('Operational menu changed; review capabilities routing');
  return {projectRules:version('docs/CHATGPT-PROJECT-INSTRUCTIONS.md',/PROJECT RULES v(\d+\.\d+)/),soundDirection:version('docs/SOUND-DIRECTION-RULES.md',/SOUND DIRECTION SYSTEM v(\d+\.\d+)/),menuItems,
- masterZipDefault:'dated active Master backup (manual; context-only optional)',
+ masterZipDefault:'dated active Master backup + verified public npm cache when available (manual; context-only optional)',
  spatialManual:'npm run menu → '+menuItems[1]+'; diagnostic: node tools/auto-spatial.mjs <slug> sample|full|social',
  soundCommand:'npm run menu → '+menuItems[1]+' → Interactive Sound Review',
  archive:'npm run menu → '+menuItems[3]+' (external verified archive; compatible core snapshots)',
  storage:'npm run menu → '+menuItems[4]+' (read-only audit, confirmed ASR archive)',
- environment:'dev auto setup / '+menuItems[4]+' / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, maintenance browser/ASR smoke; native render separate',
- handoff:'npm run zip (manual dated backup); npm run zip -- --context new|<slug> (context only)'};
+ environment:'dev auto setup / '+menuItems[4]+' / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, first-install/browser/ASR smoke receipts, maintenance verification, Linux offline public dependency cache; native render separate',
+ handoff:'npm run zip (manual dated backup + CHATGPT-PREVIEW runtime or SOURCE_ONLY); npm run zip -- --context new|<slug> (context only)'};
 }
 export function syncOperationalCapabilities(caps,meta){
  return {...caps,masterZipDefault:meta.masterZipDefault,productionStandards:{...caps.productionStandards,projectRules:meta.projectRules,soundDirection:meta.soundDirection,actualGeometryCapture:{...caps.productionStandards.actualGeometryCapture,manualWorkflow:meta.spatialManual,scope:'Object-centered read-only advice, bounded reflow and pixel contribution candidates, exclusive queue and exact-scope gate; diagnostic ZIP via npm run zip -- --diagnostic; PC runtime verification separate.'},soundAudition:{...caps.productionStandards.soundAudition,command:meta.soundCommand,scope:'New compact-balanced-v1 or explicitly opted-in; legacy preserved; cue-track-v1 one-shot and canonical text-adaptive-v1 scene audition'}},operations:{...caps.operations,menuItems:meta.menuItems,handoff:meta.handoff,archive:meta.archive,storage:meta.storage,environment:meta.environment}};

@@ -52,7 +52,39 @@
     "default": "minimal-editorial",
     "rules": "docs/MOTION-DIRECTION-RULES.md",
     "mode": "reference-only",
-    "renderer": "remotion"
+    "renderer": "remotion",
+    "selection": "authoring per beat in storyboard; hybrid adaptive; no manifest/runtime selector",
+    "profiles": [
+      {
+        "id": "minimal-editorial",
+        "label": "Tema 1 — Minimal Editorial",
+        "status": "default-existing"
+      },
+      {
+        "id": "realistic-ui",
+        "label": "Tema 2 — Realistic UI / Living Screencast",
+        "status": "existing-technique-formalized"
+      },
+      {
+        "id": "immersive-pov-flat-vector",
+        "label": "Tema 3 — Immersive POV Flat Vector",
+        "status": "draft-authoring-toolkit-native-not-verified",
+        "toolkit": "templates/production-toolkit/src/pov/",
+        "rules": [
+          "docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md",
+          "docs/MOTION-DIRECTION-RULES.md",
+          "docs/QA-VISUAL-MOTION-CHECKLIST.md",
+          "docs/PRODUCTION-TOOLKIT.md",
+          "docs/PORTRAIT-CAMERA-STANDARD.md"
+        ],
+        "benchmark": {
+          "name": "Shutdown Otomatis — Soft Shadow POV",
+          "date": "2026-12-08",
+          "sha256": "8908026cc43a2874240f602775deb92a0ae3646f44d53d06663bb5667f806fac",
+          "status": "external non-native style reference only; not included, not ACC"
+        }
+      }
+    ]
   },
   "studioUserFlow": {
     "command": "npm run flow",
@@ -61,11 +93,11 @@
     "dailyCommand": "npm run dev (sync, static gates, backup, regression, Studio + auto sampling)",
     "quickPreviewCommand": "npm run prod (same Studio, last synced projects, lightweight readiness only; no Master watchers; not read-only UI or final QA)"
   },
-  "masterZipDefault": "dated active Master backup (manual; context-only optional)",
+  "masterZipDefault": "dated active Master backup + verified public npm cache when available (manual; context-only optional)",
   "productionStandards": {
     "motionDirection": "3.0",
     "motionPlanContract": "focus-driven-v1",
-    "projectRules": "2.5",
+    "projectRules": "2.9",
     "editableContract": "studio-direct-v4",
     "motionQA": "npm run qa:motion -- <folder-addon>",
     "motionQAAll": "npm run qa:motion -- --all",
@@ -77,7 +109,7 @@
     "spatialQA": "npm run qa:spatial -- <folder-addon>",
     "voAlignment": "npm run vo:align -- <folder-addon> <phrases.json>",
     "approvalQA": "npm run qa:approval",
-    "soundDirection": "2.4",
+    "soundDirection": "2.5",
     "soundImplementationContract": "cue-track-v1",
     "soundQA": "npm run qa:sound -- <folder-addon> --strict",
     "productionStage": [
@@ -178,14 +210,22 @@
       "mode": "explicit external candidate B; reviewed local timing and selection hashes; no auto apply or ACC",
       "rule": "docs/WORKFLOW-VO-UNIVERSAL.md",
       "verification": "PCM16 guarded gap splice and EDL; not ASR/VAD/alignment/listening; new ASR on selected audio"
+    },
+    "previewOutput": {
+      "owner": "docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md",
+      "defaultCreativeMode": "CONCEPT_PREVIEW",
+      "nativeMode": "NATIVE_PREVIEW",
+      "unavailableStatus": "PREVIEW_BLOCKED",
+      "productionRenderer": "remotion-native-only",
+      "scope": "Scratch moving MP4 with actual candidate audio; no native prerequisite for creative review; native production gates unchanged; preview-before-patch when requested; no auto-ACC or second runtime."
     }
   },
   "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance",
   "operations": {
-    "handoff": "npm run zip (manual dated backup); npm run zip -- --context new|<slug> (context only)",
+    "handoff": "npm run zip (manual dated backup + CHATGPT-PREVIEW runtime or SOURCE_ONLY); npm run zip -- --context new|<slug> (context only)",
     "archive": "npm run menu → Kelola Project (external verified archive; compatible core snapshots)",
     "storage": "npm run menu → Smart Maintenance (read-only audit, confirmed ASR archive)",
-    "environment": "dev auto setup / Smart Maintenance / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, maintenance browser/ASR smoke; native render separate",
+    "environment": "dev auto setup / Smart Maintenance / MG_AUTO_SETUP=0; Git and Node 22+ prerequisites; lock integrity/repair, media smoke, cache recovery, first-install/browser/ASR smoke receipts, maintenance verification, Linux offline public dependency cache; native render separate",
     "menuItems": [
       "Buka Remotion Studio",
       "Render & Review Video",

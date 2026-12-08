@@ -2,6 +2,10 @@
 
 **Scope:** UI landscape, diagram luas, atau objek yang memerlukan detail pada Reels portrait. Bukan aturan semua beat harus zoom. Tetap satu Master, 1080×1920 default, untuk video baru visual zone x=120..920, y=280..1360; guide terpisah y=1470..1540 (legacy mengikuti source ACC). Format lain: tetapkan viewport dan zona aman sesuai brief.
 
+## POV / 2.5D extension (Tema 3)
+
+Untuk environment manusia, gunakan world anchor dan depth konsisten; helper `projectAnchor` mengubah x/y/z ke posisi dan skala berdasarkan satu camera focal/position (hanya translasi/perspektif sederhana; pan/tilt besar perlu scene pose/view yang di-author). Pisahkan foreground/midground/background dan screen overlay; contact plane satu ruang, z-order manual, cek foreshortening dan occlusion. Jangan menerapkan paralaks berbeda pada tangan dan keyboard yang disentuh. Match screen bounds, focal point dan state ke PortraitCamera UI native existing saat handoff; jangan zoom caption. Safe zone/foreground existing tetap berlaku, tidak ada pengecualian otomatis. Baca Design System Tema 3 dan Motion Direction.
+
 ## Coordinate contract
 - **World space:** UI mempertahankan rasio asli, koordinat piksel konsisten untuk objek, menu/dialog, cursor dan hotspot. Satu `worldId` per world kontinu; ukuran world dan origin tetap. Camera pose `cx`, `cy` dalam world px dan `zoom` dalam screen px per world px, >0. Jangan menyebut 1.0 = fit kecuali benar.
 - **Screen space:** background, subtitle, supporting text yang dibutuhkan, safe area dan viewport tetap stabil. `viewport` adalah rect x/y/w/h dalam output px. UI ditempatkan di viewport dengan clipping teknis; bukan mask transition. Jangan potong label/target penting. Sediakan area subtitle terpisah, jangan ikut zoom.

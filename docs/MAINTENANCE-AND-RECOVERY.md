@@ -20,7 +20,7 @@ Kelompokkan **secara logis dahulu**, bukan rename massal: semua path existing ad
 
 | Kelompok | Tool representative (path tetap di tools/) |
 |---|---|
-| Environment | dependency-integrity, environment-setup, media-executables, font-library, prepare-studio |
+| Environment | dependency-integrity, environment-setup, media-executables, font-library, prepare-studio, chatgpt-preview-runtime (offline handoff) |
 | Studio | start-studio, sync-projects, auto-sync-watch, studio-props-bridge, studio-session-backup |
 | Production/ACC | validate-addon, scaffold-addon, production-scope, production-lock, approval-identity, scene-approval-board |
 | Motion/spatial | qa-motion-plan, auto-spatial, capture-spatial, spatial-* |
@@ -28,7 +28,7 @@ Kelompokkan **secara logis dahulu**, bukan rename massal: semua path existing ad
 | Render/QA | render-*, qa-render, studio-preflight, check-*, run-regression, check-release |
 | Storage | master-export-inputs, zip-*, export-paths, project-storage, project-completion, clean-master |
 | Recovery compatibility | import-inbox, import-video, normalize-project-assets, apply-addon-patch, reconcile-generated-state, retire-unregistered |
-| Diagnostics | chatgpt-preview-runtime (native Linux offline only), spatial-pilot, smoke-remotion, doctor |
+| Diagnostics | spatial-pilot, smoke-remotion, doctor |
 | Legacy retained | launch-studio.ps1, stop-studio.ps1 (shortcut eksternal belum terverifikasi); studio-history.mjs (test/riwayat editor lama); generate-starter-sfx.py (provenance) |
 
 Legacy tidak dipanggil dalam daily dev kecuali mekanisme kompatibilitas yang memang ada. Tidak ada retirement tanpa bukti shortcut, caller, history dan backup. Project history tetap di path asli; `production/HISTORY-INDEX.md` bila tersedia hanya indeks bukti, bukan rule aktif. Handoff lama, CapCut review lama dan catatan patch tidak menjadi workflow. Keputusan aktif hanya state/decisionLog + lock. Jangan deduplikasi aset portable atau hapus  source berdasarkan static import saja.

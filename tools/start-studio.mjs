@@ -14,12 +14,15 @@ if(flags.length && (flags.length!==1||!['--prod','--prepare'].includes(flags[0])
 const prod=flags[0]==='--prod';
 try{enterWorkspace(root);}catch(e){console.error('[STUDIO] '+e.message);process.exit(1);}
 if(prepare){
- const prep=spawn(process.execPath,[join(root,'tools','prepare-studio.mjs')],{cwd:root,stdio:'inherit',windowsHide:true});
+ const {terminateOwnedChild}=await import('./run-regression.mjs');
+ const {createPreparationHeartbeat}=await import('./studio-preflight.mjs');
+ const prep=spawn(process.execPath,[join(root,'tools','prepare-studio.mjs')],{cwd:root,stdio:['inherit','inherit','inherit','ipc'],windowsHide:true,detached:process.platform!=='win32'});
  trackWorkspaceChild(root,prep);
- let cancelled=false;const stop=()=>{if(cancelled)return;cancelled=true;console.log('[STUDIO] Pembatalan persiapan diminta; menunggu proses berhenti...');try{prep.kill('SIGTERM')}catch{}};
+ const heartbeat=createPreparationHeartbeat();prep.on('message',heartbeat.activity);const heartbeatTimer=setInterval(()=>heartbeat.tick(),1000);
+ let cancelled=false,stopTimer;const stop=()=>{if(cancelled)return;cancelled=true;console.log('[STUDIO] Pembatalan persiapan diminta; cleanup worker terlebih dahulu...');try{if(prep.connected)prep.send('cancel-preparation',()=>{});else prep.kill('SIGTERM')}catch{};stopTimer=setTimeout(()=>{console.warn('[STUDIO] Grace period expired; stopping owned preparation tree.');terminateOwnedChild(prep);},45000);};
  process.on('SIGINT',stop);process.on('SIGTERM',stop);
  const result=await new Promise(resolve=>{prep.once('error',e=>resolve({error:e}));prep.once('close',(code,signal)=>resolve({code,signal}));});
- process.off('SIGINT',stop);process.off('SIGTERM',stop);
+ clearInterval(heartbeatTimer);prep.off('message',heartbeat.activity);clearTimeout(stopTimer);process.off('SIGINT',stop);process.off('SIGTERM',stop);
  if(cancelled||result.code!==0){console.error('[STUDIO] Persiapan gagal/dibatalkan: '+(result.error?.message??result.signal??result.code));process.exit(cancelled||result.signal?130:1);}
 }
 if(prod){
@@ -40,7 +43,7 @@ try{if(!prod){
  const {startAutoVoAsr}=await import('./auto-vo-asr.mjs');
  watcher=startAutoSync({root,canRun:()=>!asr?.isBusy?.()&&!spatial?.isBusy?.()});
  console.log('[AUTO SYNC] Aktif: source projects/; FILE CHANGE ONLY dipasang sebelum membuka Studio.');
- asr=startAutoVoAsr({root,isIdle:()=>watcher.isIdle()});
+ asr=startAutoVoAsr({root,isIdle:()=>watcher.isIdle()&&!spatial?.isBusy?.()});
  console.log('[AUTO VO ASR] Aktif: VO playback terdeteksi + vo-inbox (fallback); kandidat review saja.');
  console.log('[CHATGPT] ZIP manual: npm run zip. Dev tidak membuat ZIP.');
  spatial=process.env.MOTION_STUDIO_AUTO_SPATIAL==='0'?null:startAutoSpatial({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});

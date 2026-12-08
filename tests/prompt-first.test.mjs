@@ -31,7 +31,7 @@ test('FILE CHANGE ONLY pilot registers draft and review, revises one file, prese
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-prompt-pilot-'));const root=path.join(tmp,'master');fs.mkdirSync(root);
  try{
   const entries=await masterEntries(ROOT);for(const e of entries){const dest=path.join(root,e.name.replace(/^MotionGraphic-Studio\//,''));if(e.isDirectory)fs.mkdirSync(dest,{recursive:true});else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(e.absolute,dest)}}
-  const env={...process.env,NODE_PATH:[path.join(ROOT,'node_modules'),process.env.NODE_PATH].filter(Boolean).join(path.delimiter),MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(tmp,'handoff'),MG_CAPTION_CACHE:path.join(tmp,'isolated-caption-cache')};
+  const env={...process.env,MG_AUTO_SETUP:'0',NODE_PATH:[path.join(ROOT,'node_modules'),process.env.NODE_PATH].filter(Boolean).join(path.delimiter),MOTIONGRAPHIC_STUDIO_EXPORT_DIR:path.join(tmp,'handoff'),MG_CAPTION_CACHE:path.join(tmp,'isolated-caption-cache')};
   const run=(tool,args=[])=>spawnSync(process.execPath,[path.join(root,'tools',tool),...args],{cwd:root,env,encoding:'utf8',timeout:120000});
   const ok=r=>assert.equal(r.status,0,r.stdout+'\n'+r.stderr);
   const old=fs.readdirSync(path.join(root,'projects'),{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('_')&&!e.name.startsWith('.')).map(e=>e.name);const original=Object.fromEntries(old.map(n=>[n,snapshot(path.join(root,'projects',n))]));
@@ -80,4 +80,32 @@ test('interaction helper math anchors cursor tip and clamps motion endpoints',as
  assert.deepEqual(mod.cursorHotspot(100,200),{left:98,top:198});
  assert.equal(mod.smoothProgress(-10,0,20),0);assert.equal(mod.smoothProgress(10,0,20),0.5);assert.equal(mod.smoothProgress(30,0,20),1);
  assert.deepEqual(mod.pointBetween({x:10,y:20},{x:30,y:60},0.5),{x:20,y:40});assert.throws(()=>mod.smoothProgress(0,1,1));
+});
+
+// Editorial preflight routing guard; this checks text wiring, not model obedience.
+test('Mandatory Master Preflight routes every Master upload and requires evidence without a second workflow',()=>{
+ const core=read('CHATGPT-READ-FIRST.md');
+ for(const term of ['Mandatory Master Preflight Lock','Master Read Receipt','tanpa perintah eksplisit','ZIP baru selalu preflight baru','PARTIAL/BLOCKED','VERIFIED','SHA-256','Adaptive Audio Storytelling','ACC/LOCK','tidak bisa memaksa'])assert.ok(core.includes(term),term);
+ assert.match(core,/`CHATGPT-READ-FIRST\.md` → `CHATGPT-HISTORY\.md` → `AGENTS\.md` → `PRODUCTION-RULES\.md`/);
+ for(const rel of ['AGENTS.md','PRODUCTION-RULES.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/QA-VISUAL-MOTION-CHECKLIST.md']){const s=read(rel);assert.match(s,/Mandatory Master Preflight Lock/);assert.match(s,/Master Read Receipt/);}
+ assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/PROJECT RULES v2\.9/);
+ assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.projectRules,'2.9');
+ assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.soundDirection,'2.5');
+});
+
+// Editorial routing consistency only: this is not a test of ChatGPT obedience or native video output.
+test('Concept Preview First routes ordinary creative previews without native prerequisite and preserves native production gates',()=>{
+ const contract=read('docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md');
+ for(const token of ['Concept Preview First','CONCEPT_PREVIEW','NATIVE_PREVIEW','PREVIEW_BLOCKED','bukan kewajiban native render dahulu','bukan engine kedua','FILE CHANGE ONLY','Jangan mencoba bypass'.toLowerCase()])assert.ok(contract.toLowerCase().includes(token.toLowerCase()),token);
+ for(const f of ['CHATGPT-READ-FIRST.md','PRODUCTION-RULES.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/QA-VISUAL-MOTION-CHECKLIST.md','docs/WORKFLOW-VO-UNIVERSAL.md','docs/SOUND-DIRECTION-RULES.md','docs/OPERASIONAL-STUDIO.md','README.md'])assert.match(read(f),/Concept Preview First/,f);
+ assert.match(contract,/MP4 aktual terlebih dahulu/);
+ assert.match(contract,/tahan FILE CHANGE ONLY/);
+ assert.match(contract,/Gate native tetap wajib/);
+ assert.match(contract,/bukan Interactive Sound Review|tidak memenuhi Interactive Sound Review/);
+ assert.match(contract,/tidak mencoba bypass|jangan mencoba bypass/);
+ assert.doesNotMatch(contract,/prototype non-native yang diminta eksplisit/);
+ const caps=JSON.parse(read('contracts/studio-capabilities.json'));
+ assert.equal(caps.productionStandards.previewOutput.defaultCreativeMode,'CONCEPT_PREVIEW');
+ assert.equal(caps.productionStandards.previewOutput.productionRenderer,'remotion-native-only');
+ assert.equal(caps.productionStandards.previewOutput.owner,'docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md');
 });

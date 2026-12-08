@@ -62,7 +62,7 @@ For each boundary record previous end state → next start state: world/UI OS/ve
 
 ## 3A. Sound plan storyboard (SEMUA VIDEO BARU)
 
-Untuk tiap beat dan sambungan scene, tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
+Untuk tiap beat dan sambungan scene, rencanakan Adaptive Audio Storytelling (Sound Direction §5A): mood, perubahan energi musik, accent/payoff, ruang VO, bed legal atau omit beralasan; tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
 
 ### CLEAN FOCUS v2.1 — budget visual sebelum menggambar storyboard
 
@@ -113,6 +113,10 @@ Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame 
 Simpan dalam project baru: alokasi scene dan 8 tahap dalam `STORYBOARD.md`/`production/`, status LOCK dalam `PRODUCTION-STATE.json`, timing VO per beat di config sesuai kontrak, dan `coverFrame` (jika diketahui). Tidak perlu membongkar proyek lama untuk menambahkan data ini.
 
 Untuk Project ChatGPT lintas chat, unggah file template ini ke **Project Sources** serta pasang instruksi ringkas dari `docs/CHATGPT-PROJECT-INSTRUCTIONS.md` pada **Project Instructions**. ZIP Master **hanya bisa dianalisis setelah dibuka**; file di PC bukan sumber instruksi akun ChatGPT secara otomatis.
+
+## Profil visual & POV handoff (authoring, opsional sesuai scene)
+
+Pilih `creativeProfile` di catatan storyboard per scene/beat: `minimal-editorial` (default), `realistic-ui`, `immersive-pov-flat-vector`; campuran dengan alasan. Untuk Tema 3 catat world/room ID, actor ID dan handedness, proporsi/pose in→out, camera/eye target/depth, sumber/arah cahaya dan material, anchor target kontak + fase reach/contact/release/hold, posisi jari/pijakan/occlusion, reaksi objek, carry/cut ke UI dan protected bounds. Rekam cue/omit dan target native/source/Props pada kolom existing; QA khusus di QA Checklist. Jangan menambah field manifest/narration atau flow. Cover dan caption tetap kontrak existing; VO/naskah ACC tidak berubah.
 
 ## Motion Direction v3.0 — keputusan per beat sebelum build
 

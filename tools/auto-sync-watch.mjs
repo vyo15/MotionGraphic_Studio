@@ -10,7 +10,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 
 const metadata=(f)=>{
-  try{const s=fs.statSync(f);return `${s.size}:${Math.floor(s.mtimeMs)}`}
+  try{const s=fs.statSync(f,{bigint:true});return `${s.size}:${s.mtimeNs}:${s.ctimeNs}:${s.ino}`}
   catch{return '-'}
 };
 const getPaths=root=>({projects:path.join(root,'projects'),inbox:path.join(root,'library','masuk')});

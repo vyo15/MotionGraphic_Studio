@@ -96,7 +96,7 @@ test('fresh clone media discovery reuses real resolver after simulated WinGet pa
 test('Windows setup entry delegates npm dependency install to canonical predev',()=>{
  const batch=fs.readFileSync(path.join(ROOT,'SETUP-WINDOWS.bat'),'utf8');const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  assert.match(batch,/^call npm run dev\s*$/m);assert.doesNotMatch(batch,/^call npm ci\b/m);assert.equal(pkg.scripts.predev,undefined);assert.equal(pkg.scripts.dev,'node tools/start-studio.mjs --prepare');
- assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/ensureDependencies\(root\)/);assert.match(fs.readFileSync(path.join(ROOT,'tools/dependency-integrity.mjs'),'utf8'),/'ci','--no-audit','--no-fund','--include=dev'/);
+ assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/ensureDependencies\(root,\{notify:log\.environmentLog\}\)/);assert.match(fs.readFileSync(path.join(ROOT,'tools/dependency-integrity.mjs'),'utf8'),/'ci','--no-audit','--no-fund','--include=dev'/);
 });
 
 // Regression for the supplied ASR log: zero-duration lexical word and EOF overshoot.

@@ -267,7 +267,7 @@ export function duplicateAssetOverview(root) {
 export function externalStorageOverview(store){
  const groups=[],snapshots=new Map();
  function bytes(f){const st=fs.lstatSync(f);if(st.isSymbolicLink())return 0;if(st.isFile())return st.size;if(!st.isDirectory())return 0;return fs.readdirSync(f).reduce((n,x)=>n+bytes(path.join(f,x)),0);}
- for(const rel of ['Master','Video-Editable','ArchivedProjects','EngineSnapshots','MP4','Completion','AudioHistory','EditorSnapshots','Logs','CredentialHistory']){const p=path.join(store,rel);groups.push({file:rel,bytes:fs.existsSync(p)?bytes(p):0});}
+ for(const rel of ['Master','Video-Editable','ArchivedProjects','EngineSnapshots','MP4','Completion','AudioHistory','EditorSnapshots','Logs','CredentialHistory','RuntimeCache']){const p=path.join(store,rel);groups.push({file:rel,bytes:fs.existsSync(p)?bytes(p):0});}
  const dir=path.join(store,'EngineSnapshots');let invalid=0;
  if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(!e.isDirectory()||!/^\w{64}$/.test(e.name))continue;const p=path.join(dir,e.name);try{verifyEngineSnapshot(p,e.name);for(const rel of ['library/fonts','library/sfx']){const d=path.join(p,rel);if(!fs.existsSync(d))continue;for(const [file,v] of Object.entries(regularTree(d).files)){const item=snapshots.get(v.sha256)??{bytes:v.bytes,count:0};item.count++;snapshots.set(v.sha256,item);}}}catch{invalid++;}}
  return {groups,duplicateSnapshotAssetBytes:[...snapshots.values()].reduce((n,v)=>n+v.bytes*(v.count-1),0),invalidSnapshots:invalid,policy:'READ_ONLY; verified snapshots only; no removal or repacking'};

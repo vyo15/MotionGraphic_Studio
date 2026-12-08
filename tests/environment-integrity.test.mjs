@@ -52,3 +52,19 @@ test('new cache install failure preserves partial bytes and rejects symlink pare
  const external=temp(t);put(path.join(external,'ggml-small.bin'),'outside');const parent=path.join(dir,'whisper-1.5.5');fs.mkdirSync(parent);fs.symlinkSync(external,path.join(parent,'models'),process.platform==='win32'?'junction':'dir');await assert.rejects(recoverCacheEntry(dir,path.join(parent,'models','ggml-small.bin'),{validate:()=>assert.fail(),repair:()=>assert.fail()}),/Unsafe cache parent/);assert.equal(fs.readFileSync(path.join(external,'ggml-small.bin'),'utf8'),'outside');
 });
 test('dependency repair refuses linked node_modules instead of modifying a shared install',t=>{const dir=temp(t),external=temp(t);put(path.join(external,'sentinel'),'untouched');fs.symlinkSync(external,path.join(dir,'node_modules'),process.platform==='win32'?'junction':'dir');assert.throws(()=>ensureDependencies(dir,{inspect:()=>({ok:false,repairable:true,issues:['missing']}),execute:()=>assert.fail('no install'),notify:()=>{}}),/Refusing npm ci/);assert.equal(fs.readFileSync(path.join(external,'sentinel'),'utf8'),'untouched');});
+
+test('editing provisioning hints reuse only unchanged verified trees; render and maintenance ignore hints',async t=>{
+ const dir=temp(t),cache=temp(t),hints=temp(t),old=process.env.MG_CAPTION_CACHE;process.env.MG_CAPTION_CACHE=cache;t.after(()=>{if(old===undefined)delete process.env.MG_CAPTION_CACHE;else process.env.MG_CAPTION_CACHE=old;});
+ for(const f of ['package-lock.json','tools/environment-setup.mjs','tools/startup-runtime-cache.mjs','tools/vo-caption.mjs','node_modules/@remotion/cli/remotion-cli.js','node_modules/.remotion/chrome-headless-shell/browser'])put(path.join(dir,f),'fixture');
+ for(const f of ['opensans/font','runtime-4.0.538/module','whisper-1.5.5/models/ggml-small.bin'])put(path.join(cache,f),'fixture');
+ const calls=[],opts={root:dir,editingHintsDir:hints,dependencies:()=>({ok:true}),media:()=>[{ok:true},{ok:true}],mediaSmoke:()=>{},execute:(_c,a)=>{calls.push(a);},fonts:()=>{},verify:()=>{},notify:()=>{}};
+ const first=await setupEnvironment(opts);assert.equal(first.ok,true);assert.ok(first.runtimeEvidence['caption-provisioning']);assert.ok(first.runtimeEvidence['browser-provisioning']);
+ calls.length=0;const second=await setupEnvironment(opts);assert.equal(second.ok,true);assert.equal(second.checks.find(c=>c.name==='Whisper / model / Open Sans').status,'REUSED');assert.equal(second.checks.find(c=>c.name==='Remotion browser').status,'REUSED');assert.deepEqual(second.runtimeEvidence,first.runtimeEvidence);assert.ok(!calls.some(a=>a.includes('setup')||a.includes('ensure')));
+ put(path.join(cache,'whisper-1.5.5/models/ggml-small.bin'),'changed');calls.length=0;const changed=await setupEnvironment(opts);assert.notEqual(changed.runtimeEvidence['caption-provisioning'],first.runtimeEvidence['caption-provisioning']);assert.ok(calls.some(a=>a.includes('setup')));
+ calls.length=0;await setupEnvironment({...opts,renderOnly:true});assert.ok(calls.some(a=>a.includes('ensure')));assert.ok(!calls.some(a=>a.includes('setup')));
+ calls.length=0;await setupEnvironment({...opts,verifyRuntime:true});assert.ok(calls.some(a=>a.includes('setup')));assert.ok(calls.some(a=>a.includes('ensure')));assert.ok(calls.some(a=>a.includes('smoke')));
+});
+
+test('dependency profiling preserves both actual probes and reports failed stages',t=>{
+ const dir=temp(t);npmFixture(dir);const calls=[],logs=[];const options={npm:'/fake/npm-cli.js',probe:(_exe,args)=>{calls.push(args);return {status:calls.length===2?1:0,stderr:'fixture failure'};},notify:s=>logs.push(s)};const r=inspectDependencies(dir,options);assert.equal(r.ok,false);assert.equal(calls.length,2);assert.match(r.issues.join(),/esbuild probe/);for(const phase of ['read lockfile','physical package versions','npm ls offline','runtime import and esbuild'])assert.ok(logs.some(s=>s.startsWith('[PROFILE] dependency/'+phase+' | ')));
+});

@@ -7,6 +7,7 @@ import {inspectLockFile,lockPath} from './production-lock.mjs';
 import {spawnSync} from 'node:child_process';
 import net from 'node:net';
 import {exportPaths} from './export-paths.mjs';
+import {printStartupProfile} from './studio-preflight.mjs';
 import os from 'node:os';
 const dir=path.join(ROOT,'projects');
 let problems=0,seen=new Set(),count=0;
@@ -17,6 +18,7 @@ for(const [label,file] of [['workspace',lockPath(ROOT,'workspace')],['vo-asr',lo
  if(r.status==='UNKNOWN'){problems++;console.log('  Do not remove while process identity is uncertain. Inspect related processes first.');}
 }
 console.log('[NODE] '+process.version+' '+process.platform+'/'+process.arch);
+  printStartupProfile(exportPaths().logs);
 const env=spawnSync(process.execPath,[path.join(ROOT,'tools/environment-setup.mjs'),'--check'],{cwd:ROOT,stdio:'inherit',windowsHide:true,timeout:120000});
 if(env.status!==0){problems++;console.warn('[ENV] PENDING / FAILED: '+(env.error?.message??env.signal??env.status));}
 const port=await new Promise(resolve=>{const socket=net.connect({host:'127.0.0.1',port:3000});const done=x=>{socket.destroy();resolve(x);};socket.setTimeout(1000,()=>done('UNKNOWN'));socket.once('connect',()=>done('IN USE (identity not verified)'));socket.once('error',e=>done(e.code==='ECONNREFUSED'?'FREE':'UNKNOWN '+e.code));});

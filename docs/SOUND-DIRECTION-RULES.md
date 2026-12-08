@@ -1,4 +1,4 @@
-# MOTIONGRAPHIC STUDIO — SOUND DIRECTION SYSTEM v2.4 — Living Editorial (motion-responsive refinement)
+# MOTIONGRAPHIC STUDIO — SOUND DIRECTION SYSTEM v2.5 — Living Editorial / Adaptive Audio Storytelling
 
 **Status:** standar default untuk **video baru** dan revisi sound yang diminta. **Tidak berlaku retroaktif** pada Easy2Boot, Shutdown Otomatis, VO, scene, atau sound yang sudah `ACC/LOCKED` tanpa permintaan pengguna. **Sumber aturan sound utama**: dokumen ini; cara implementasi: bagian berikut dan `docs/SFX-LOCAL-FIRST.md`; validator: `tools/qa-sound-cues.mjs`; quality gate: `docs/QA-VISUAL-MOTION-CHECKLIST.md`.
 
@@ -6,7 +6,7 @@
 
 ## 1. Prioritas dan workflow
 
-1. **Naskah DRAFT + storyboard lebih dulu.** Tentukan aksi yang *layak* mendapat SFX, serta tempat yang justru harus hening. Tulis rencana audio per beat meskipun belum ada audio.
+1. **Naskah DRAFT + storyboard lebih dulu.** Tentukan aksi yang *layak* mendapat SFX, serta tempat yang justru harus hening. Tulis rencana audio per beat (termasuk arah musik/omit dan ruang VO) meskipun belum ada audio; ikuti §5A.
 2. **Bangun motion + SFX aktual → preview bersuara + Interactive Sound Review/revisi → ACC visual dan Sound ACC terpisah.** Jangan meminta VO rekaman atau menambahkan musik final sebagai syarat awal.
 3. **Sejak build pertama**, tentukan cue per frame (`startFrame`, `impactFrame`, `endFrame`) dan aset sumber yang sah. `planned` hanya untuk storyboard/prototype belum selesai; sebelum delivery build pertama semua cue harus `ready` atau `omit` beralasan.
 4. **VO Guide** dipakai sebagai penanda urutan beat. Pengguna **baru merekam VO** setelah visual disetujui.
@@ -65,7 +65,7 @@ Durasi contoh, **bukan angka wajib**: UI click 40–120 ms; pop 80–250 ms; who
 
 ## 5. Sound hierarchy, mixing, dan kenyamanan menonton
 
-**Prioritas:** (1) VO jelas, (2) informasi aksi yang harus terdengar, (3) musik/ambience penunjang. Tidak wajib memakai musik; hindari SFX atau musik yang terus-menerus berbunyi sehingga menimbulkan kelelahan mendengar.
+**Prioritas:** (1) VO jelas, (2) informasi aksi yang harus terdengar, (3) musik/ambience penunjang. Untuk tutorial/edukasi baru, arahkan musik adaptif sebagai default kreatif; gunakan bed legal yang cocok atau putuskan omit beralasan (§5A). Musik tidak wajib jika tidak fit/tersedia atau silence lebih tepat. Hindari kelelahan mendengar.
 
 - Atur **gain per cue**, bukan satu volume sama untuk semua WAV. Evaluasi *perceived loudness* dan spektrum—suara klik tinggi dapat terasa lebih menusuk daripada thump walau peak sama.
 - **Ducking manual/otomatis berbasis timeline:** turunkan musik/SFX saat kata penting, naikkan kembali secara bertahap setelah VO. Jangan membuat pumping atau perubahan volume mendadak.
@@ -75,6 +75,38 @@ Durasi contoh, **bukan angka wajib**: UI click 40–120 ms; pop 80–250 ms; who
 - Gunakan **fade masuk/keluar** pada bed/tail bila perlu; jangan memberi fade yang membuat click atau impact kehilangan sinkronisasi. Cek attack asli dengan waveform saat tersedia.
 - Jangan sengaja menambah suara yang menyerupai notifikasi sistem/konfirmasi berhasil jika tidak ada perubahan state yang benar—untuk tutorial Windows realisme lebih penting daripada efek.
 - **Silence disengaja** pada jeda, hold hasil, pertanyaan, dan final cover boleh menjadi keputusan sound yang benar.
+
+## 5A. Adaptive Audio Storytelling — Warm Professional Editorial (2026-12-08)
+
+**Default kreatif otomatis** untuk konsep, storyboard, build, preview sound, mixing dan QA sesuai scope; ini penyempurnaan Living Editorial, bukan engine, track contract, workflow atau ACC baru. Motion First tetap berlaku. Video lama tidak dimigrasikan. Tujuan: musik memberi ritme dan suasana, SFX membuat aksi terasa nyata dan memberi kontras, VO memimpin informasi. Konsisten dalam kualitas, bukan mengulang lagu/tempo/cue setiap video.
+
+### Direction dan music scoring
+- Untuk tutorial teknologi/edukasi: modern, warm, friendly, confident, clean, profesional. Groove stabil dan perkusi ringan, harmoni hangat, melodi jarang/pendek, instrumental tanpa vokal; soft piano/electric piano, pad dan bass bulat sebagai opsi, bukan instrumen wajib. Hindari bouncy/comedy/cartoon, novelty bells, lead ramai, dramatic trailer, generic corporate loop, intro keras dan perubahan level mendadak. Tempo 85–110 BPM sebagai titik eksplorasi, adaptif terhadap VO/aksi; bukan speed target atau wajib sinkron semua frame ke beat musik.
+- Tentukan emotional arc dari naskah, motion dan hasil nyata. Gunakan adaptive music scoring: pilih section/phrase, intensitas, arrangement density, aksen dan envelope per beat. Bila stem musikal legal tersedia, vertical layering dapat mengurangi/menambah instrumen secara selektif; bila hanya satu bed, gunakan section/edit/fade/gain sesuai hak dan beat (jangan klaim stem terisolasi). Pertahankan tema/continuity; perubahan yang bermakna lebih penting daripada banyak potongan. Jangan retime motion/VO ACC mengikuti BPM.
+
+| Beat naratif (adaptif, bukan scene baru) | Arah musik | Arah SFX |
+|---|---|---|
+| Hook | Fade pendek, groove/energi muncul tanpa menghantam VO | Satu accent utama jika relevan |
+| Konflik/masalah | Kurangi density atau warna musik, jaga pulse | Respons aksi/state yang nyata |
+| Pertanyaan/antisipasi | Beri ruang, turunkan bed atau silence disengaja | Riser pendek hanya jika memiliki fungsi |
+| Jawaban/solusi | Musical accent pada titik perubahan, pulihkan groove | Reveal/impact selektif |
+| Demonstrasi | Pulse stabil dan melodi minimal; duck di interaksi penting | Foley fisik sesuai aksi, texture pendukung seperlunya |
+| Hasil/payoff | Harmonic resolve/aksen yang sesuai makna | Confirmation setelah hasil terbukti |
+| CTA/cover | Tutup phrase/fade natural, hormati cover/hold dan ACC | Omit atau outro sesuai kontrak; tanpa VO/subtitle pada cover |
+
+- Dalam SOUND-PLAN existing, pertahankan tabel cue/omit canonical; tambah catatan `Music direction` berisi mood, kandidat sumber/receipt atau alasan omit, per beat global frame/range (rujuk narration/manifest), perubahan energi/section, accent/duck/tail, serta playback owner dan kontrol gain. Jangan membuat timeline/manifest/schema baru. Tentukan aksi penting dan support terpisah; layer anticipation/movement/impact/texture hanya jika masing-masing memperkuat fungsi visual. Satu efek tepat lebih baik daripada banyak yang bertabrakan. Gunakan selector Local-First dan aturan Intelligent Selection di bawah; pilih berdasarkan material, skala, attack, tail, fit, dan provenance, bukan nama atau jumlah SFX.
+
+### Source-aware mixing dan VO protection
+1. Ukur aset dan track sebelum gain (decoded peak, RMS/short-term loudness pada window aktif, durasi, attack/tail; integrated LUFS untuk bed/VO atau full mix yang cukup panjang). Jangan bandingkan peak satu klik dengan LUFS seluruh lagu; metrik beda bukan rasio persepsi. Catat acuan/window/metric dan gain aktual. Evaluasi spektrum dan overlap; level sumber berbeda sehingga angka relatif **bukan gainDb siap tempel**.
+2. Jadikan VO terisolasi acuan. Kandidat awal pada window aktif yang sebanding: main SFX sekitar −4 sampai −8 dB relatif terhadap VO (transient dapat mendekati VO di ruang yang aman), supporting Foley sekitar −10 sampai −15 dB, bed sekitar −18 sampai −24 dB. Mulai lebih rendah jika musik menutupi artikulasi. Ini hipotesis gain staging, bukan gate numerik atau target wajib; nilai akhir dari actual listening dan headroom. Jangan naikkan gain cue di luar kontrak −80..0 dB atau mengubah WAV ACC/original; aset yang terlalu pelan perlu pemilihan kandidat lain atau turunan yang sah sesuai Local-First, bukan bypass gate.
+3. Duck bed berdasarkan VO aktual dan key SFX secara terpisah: VO kandidat reduksi 4–7 dB, tambahan key SFX sekitar 2–3 dB bila perlu, attack/release halus sesuai frasa/aksi (uji awal sekitar 50–150 ms attack dan 200–450 ms release). Batasi total reduksi agar tidak pumping; sesuaikan envelope manual atau berbasis analisis. Jangan menurunkan VO untuk membuat musik terdengar, atau melakukan EQ/gain destructif pada audio ACC. Bila perlu kurangi presence band musik (uji 1–4 kHz secara selektif), bass berlebihan atau instrumen padat; periksa di HP/mono/headphone. Proxy dari energi composite bukan VAD atau isolated sidechain; label keterbatasan, jangan klaim pemisahan stem.
+4. Implementasi native existing: bed lokal legal di `public/audio/music/` dengan receipt, `Audio`/`Sequence` Remotion yang sudah terpasang, literal staticFile, kontrol music terpisah dari showSfx/sfxGain dan VO. Gunakan satu bed playback owner per komposisi; full dan segment mengambil slice/frame global yang sama, guide OFF untuk bed jika mengganggu rekam, cover sesuai kontrak. Volume envelope deterministic menurut global frame atau bed ducked terpisah (baked review hanya jika parameter/rebuild dan original disimpan). Jangan flatten ke VO atau menambah dependency. `cue-track-v1` dan JSON SFX tetap canonical; music bukan one-shot cue. SFX OFF review mematikan cue SFX, bukan bed/VO. Setelah retime/VO berubah, rebuild/review envelope dan periksa freshness/ACC sesuai scope. Source/props aktual menentukan nama kontrol; jangan retrofit alias lama.
+5. Full mix: target publikasi tetap gate tunggal `docs/OPERASIONAL-STUDIO.md` (−14 ±2 LUFS, true peak ≤ −1 dBTP). Jangan normalize seluruh audio ACC hanya demi target. Bandingkan kandidat pada loudness yang sebanding untuk mencegah bias lebih keras = lebih bagus. Uji VO dapat dipahami pada volume rendah, SFX penting terdengar, musik membawa ritme tanpa masking, tidak ada pumping/clip/double playback, mono compatibility, full/segment dan cover. Jika musik gagal fit/lisensi/akses, pilih bed lain yang legal atau omit dengan alasan dan laporkan gap; jangan menyebut musik placeholder/sintetis eksperimental sebagai aset final. Tidak ada auto-ACC.
+
+### Benchmark dan review
+- Dua MP4 referensi user (8 Des 2026): teknik audiovisual dan karakter yang dicari; keduanya terukur −14,1 LUFS integrated dari mix final. Bukan bukti stem, BPM, jenis SFX asli atau listening yang tidak dilakukan. Jangan ekstrak/reuse audio referensi sebagai asset produksi.
+- Startup Windows V2 (`Startup-Windows-Music-Driven-V2.mp4`): user menyukai konsep musik mengikuti alur tetapi terlalu besar mengalahkan VO/SFX. V3 (`Startup-Windows-Adaptive-Sound-V3.mp4`) masih kurang dan musik dinilai terlalu playful. V4 (`Startup-Windows-Warm-Professional-V4.mp4`): kandidat karakter profesional 96 BPM, piano/pad/bass/perkusi ringan, envelope sesuai hook → pertanyaan → jawaban → demo → hasil; mix terukur −15,9 LUFS/−1,6 dBTP, RMS bed −12,2 dB dan tambahan SFX −8,9 dB relatif terhadap audio composite pada window aktif sebelum mastering. Ini **bukan** target stem/angka gain default; musik V4 eksperimental, SoundFont rights belum terverifikasi, listening sistem belum dilakukan. User menyetujui integrasi metode, bukan final mix, musik atau per-cue ACC. MP4 prototype non-native; tidak dibundel sebagai aset playback dan tidak disalin ke project. Jika referensi tak tersedia, gunakan deskripsi prinsip ini; jangan klaim mendengar ulang atau menyalin aransemen.
+- Untuk audit/revisi sound signifikan, gunakan kandidat A (original), B (mix/source level), C (adaptive scoring + expressive SFX) atau revisi target dari kandidat yang disukai; pertahankan frame/VO/ACC, sesuaikan hanya scope. Preview biasa tidak wajib tiga versi. Gunakan MP4 actual full mix dan Interactive Sound Review per scene untuk cue yang ditinjau; review musik sebagai bed terpisah, bukan per-cue ACC. Dalam QA-REPORT existing catat evidence, level sumber, gain/duck/section, hasil listening/HP/mono, perbandingan, status rights, scope, blocker dan revisi berikut. Tidak mengisi PASS, receipt atau decisionLog tanpa bukti/persetujuan eksplisit.
 
 ## 6. Aset dan lisensi
 
@@ -119,7 +151,7 @@ File: `projects/<slug>/production/sound-cues.json` (`schemaVersion: 1`). Minimal
 ## 9. Aturan keputusan untuk ChatGPT baru
 
 1. Baca dokumen ini setelah `CHATGPT-READ-FIRST.md` dan aturan produksi. Jangan meminta pengguna menjelaskan sound/style/VO dari awal jika sudah ada di Master.
-2. Saat **membuat video baru**, lakukan sound planning otomatis (termasuk `omit`), tanpa bertanya “mau sound effect?”; semua SFX aktual tetap dipilih berdasarkan tindakan dan ketersediaan lisensi.
+2. Saat **membuat video baru**, lakukan Adaptive Audio Storytelling otomatis (§5A; termasuk arah musik/omit), tanpa bertanya “mau sound effect?”; semua SFX aktual tetap dipilih berdasarkan tindakan dan ketersediaan lisensi.
 3. Saat **merevisi** sound/scene, ubah hanya file terkait; jangan mengubah scene, tempo VO, cue, sound assets atau narasi yang sudah ACC di project lain.
 4. Kirim revisi sebagai **FILE CHANGE ONLY** berisi file baru/berubah dengan path relatif Master agar pengguna copy–paste–Replace. Jika hanya audit/storyboard, jangan tulis source.
 5. Laporkan tiga status terpisah: `sound plan`, `asset/source implementation`, dan `audio rendering/listening QA`.
@@ -147,7 +179,7 @@ Ready typing cue has one PCM16 WAV no longer than one frame, plus `typing: {prop
 ## Interactive Sound Review — ACC 2026-11-28
 Auto Select → Listen → Compare → Replay → ACC → Remember. Gunakan `audition-v1` pada video baru compact-balanced-v1: pilih SFX eksternal CC0/Public Domain yang sesuai role, character, intensitas, durasi aksi dan batas segment; prioritaskan Preferred lalu Alternative. Pending-function/listening hanya kandidat audition, kecuali pack Wyzowl terverifikasi boleh auto-select untuk draft motionSound (bukan ACC); KEEP tidak berarti fungsi disetujui. Legacy sintetis tidak fallback otomatis; bila tidak cocok, omit beralasan. Mouse dan key tap tetap wajib rekaman fisik sesuai aksi.
 
-Setiap preview yang meninjau sound berisi MP4 aktual dan HTML Sound Review offline berbasis **render scene yang sama dengan showSfx:false**, tetap mempertahankan bed VO/music jika ada. HTML memutar WAV aktual, menyediakan Solo, A/B gain sama, replay motion, gain, silent, alternatif relevan, ACC per cue dan preferensi opsional. Jangan klaim waveform tiruan atau tombol mockup sebagai audio playable. Jika render tidak tersedia, beri WAV audition saja dan nyatakan motion context belum tersedia; jangan pakai animasi tiruan sebagai preview aktual.
+Setiap Interactive Sound Review native berisi MP4 aktual dan HTML Sound Review offline berbasis **render scene yang sama dengan showSfx:false**, tetap mempertahankan bed VO/music jika ada. HTML memutar WAV aktual, menyediakan Solo, A/B gain sama, replay motion, gain, silent, alternatif relevan, ACC per cue dan preferensi opsional. Jangan klaim waveform tiruan atau tombol mockup sebagai audio playable. Jika native render tidak tersedia, beri WAV audition per-cue dan nyatakan motion context native belum tersedia. Untuk review kreatif mix/VO/musik biasa, Concept Preview First di Preview Contract mengizinkan MP4 konsep dengan audio kandidat aktual; bukan Interactive Sound Review atau bukti native motion context.
 
 **Format review yang ACC (Sound-Audition-Interactive-Demo):** satu HTML self-contained offline per scene, preview portrait di kiri, kartu aksi/cue di kanan (mobile ditumpuk). Di bawah video ada Play motion + SFX, Pause, Stop/reset dan progress; tiap kartu memuat dropdown relevan/Silent, Play terpilih, A (awal) dan B (pilihan) dengan gain sama, gain slider, replay aksi, ACC eksplisit, serta preferensi opsional. Hasil pilihan/JSON terlihat dan bisa disalin atau diekspor; jangan meminta pengguna membuka Studio untuk audition. Katalog global 45 aset hanya opsional, bukan pengganti review scene. Gunakan video Remotion SFX OFF aktual; jika unsupported atau render gagal, laporkan dan beri audition WAV terpisah, bukan HTML mockup diklaim aktual. Tidak perlu mengirim full katalog pada setiap preview.
 

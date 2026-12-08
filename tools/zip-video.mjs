@@ -17,6 +17,7 @@ import {inspectZip} from './zip-preflight.mjs';
 import {verifyFontPack} from './font-library.mjs';
 import {loadLibrary} from './sfx-local.mjs';
 import {lifecycleSnapshot} from './list-videos.mjs';
+import {previewHandoff} from './chatgpt-preview-runtime.mjs';
 
 const IGNORE=exportIgnoreName;
 const controller=new AbortController();
@@ -122,7 +123,11 @@ async function chatgptZip(scope=null){
   const lifecycleFile=path.join(contextTemp,'PROJECT-LIFECYCLE.json');
   fs.writeFileSync(lifecycleFile,JSON.stringify({...lifecycle,exportedAt:new Date().toISOString()},null,2)+'\n');
   payload=[...payload,...await collectEntries([{absolute:lifecycleFile,name:'MotionGraphic-Studio/PROJECT-LIFECYCLE.json'}])];
-  await createZip(payload,pending,{signal:controller.signal,onProgress:report});
+  const runtime=await previewHandoff(ROOT,contextTemp,{signal:controller.signal});
+  console.log(`[CHATGPT] ${runtime.marker.status}${runtime.marker.reason?': '+runtime.marker.reason:''}`);
+  payload=[...payload,...runtime.entries];
+  await createZip(payload,pending,{signal:controller.signal,onProgress:report,publicNpmLock:path.join(ROOT,'package-lock.json')});
+  runtime.verify();
   assert(JSON.stringify(lifecycle)===JSON.stringify(lifecycleSnapshot(ROOT,store)),'Project lifecycle changed during export; retry');
   inspectZip(pending);
   validateHandoffAsr(ROOT);

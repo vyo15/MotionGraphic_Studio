@@ -73,7 +73,7 @@ test('real manual handoff creates dated backups, protects previous ZIP on invali
                 fs.copyFileSync(e.absolute, dest);
             }
         }
-        const run = () => spawnSync(process.execPath, [path.join(root, 'tools', 'zip-video.mjs')], { cwd: root, encoding: 'utf8', env: { ...process.env, MOTIONGRAPHIC_STUDIO_EXPORT_DIR: out, MG_CAPTION_CACHE: path.join(temp, "isolated-caption-cache") }, timeout: 120000 });
+        const run = () => spawnSync(process.execPath, [path.join(root, 'tools', 'zip-video.mjs')], { cwd: root, encoding: 'utf8', env: { ...process.env, MG_AUTO_SETUP:'0', MOTIONGRAPHIC_STUDIO_EXPORT_DIR: out, MG_CAPTION_CACHE: path.join(temp, "isolated-caption-cache") }, timeout: 120000 });
         // Isolated fixture uses installed TypeScript without copying all dependencies.
         const { createRequire } = await import('node:module');
         const modules = path.dirname(path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')));

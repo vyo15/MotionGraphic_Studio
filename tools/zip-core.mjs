@@ -52,10 +52,10 @@ export async function collectEntries(sources,{ignoreNames=new Set(),ignoreRelati
   return entries;
 }
 
-export async function createZip(entries,out,{signal,onProgress=()=>{},level=9}={}){
+export async function createZip(entries,out,{signal,onProgress=()=>{},level=9,publicNpmLock}={}){
   if(!Number.isInteger(level)||level<0||level>9)throw Error('Invalid ZIP compression level');
   if(!entries.length)throw Error('Tidak ada file untuk ZIP.');
-  assertSafeEntries(entries);
+  assertSafeEntries(entries,{publicNpmLock});
   await fsp.mkdir(path.dirname(out),{recursive:true});
   const partial=path.join(path.dirname(out),`.motiongraphic-${randomUUID()}.partial.zip`);
   const total=entries.filter(e=>!e.isDirectory).reduce((a,e)=>a+e.size,0);
@@ -103,8 +103,9 @@ export async function createZip(entries,out,{signal,onProgress=()=>{},level=9}={
         const source=fs.createReadStream(entry.absolute,{highWaterMark:128*1024});
         const compressor=createDeflateRaw({level});
         const hash=createHash('sha256'), dataStart=offset;
+        const publicBlob=publicNpmLock&&entry.name.startsWith('CHATGPT-PREVIEW/cache/_cacache/content-v2/sha512/');const npmHash=publicBlob?createHash('sha512'):null;
         source.on('data',chunk=>{
-          hash.update(chunk);running=crcUpdate(running,chunk);uncompressed+=chunk.length;
+          hash.update(chunk);npmHash?.update(chunk);running=crcUpdate(running,chunk);uncompressed+=chunk.length;
           processed+=chunk.length;
         });
         source.on('error',e=>compressor.destroy(e));
@@ -116,6 +117,7 @@ export async function createZip(entries,out,{signal,onProgress=()=>{},level=9}={
           }
         }finally{source.destroy();compressor.destroy()}
         crc=(running^0xffffffff)>>>0;
+        if(npmHash&&npmHash.digest('hex')!==entry.name.split('/').slice(-3).join(''))throw Error('Public npm blob changed during ZIP: '+entry.name);
         if(uncompressed!==entry.size)throw Error('File berubah saat ZIP berjalan: '+entry.name);
         if(compressed>MAX32)throw Error('Ukuran file terkompresi melebihi batas ZIP32: '+entry.name);
         const descriptor=Buffer.alloc(16);

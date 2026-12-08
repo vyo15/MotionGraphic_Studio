@@ -40,8 +40,18 @@ Gunakan viewer promise dan mini payoff dari storyboard, sesuai `docs/CHATGPT-AUD
 | KPI/Excel/data | Data Storytelling | Nilai nyata, skala/label jujur, satu insight setiap beat |
 | Jaringan/mekanisme | Precise Mechanism | Aliran, hubungan komponen, sebab→akibat bisa diikuti |
 | Hook konsep/angka | Swiss Motion | Grid, tipografi presisi, peralihan fokus terencana |
+| Pengalaman manusia / konflik sehari-hari | Immersive POV Flat Vector (Tema 3) | Subjective camera, anatomi seluruh tubuh, interaksi objek/karakter, soft shading dan continuity ruang; pindah ke UI asli jika perlu |
 
 Teknik boleh dicampur dengan selektif. Impact Stamp/Card Break/Fold & Unfold/Match Move dari Easy2Boot **opsional**, bukan preset wajib. Jangan menyalin aset referensi pihak ketiga.
+
+### Tema 3 — subjective camera & human choreography
+
+Pilih POV jika meningkatkan pemahaman/empati (bukan efek wajib); establish dunia yang sama, eye trace ke objek, aksi manusia → respons nyata → hasil → hold. Sudut third-person/cut bermotif jika harus menjelaskan postur atau memperlihatkan aktor lain. Jangan otomatis menambahkan karakter baru, dialog, tindakan atau waktu yang tidak ada di naskah. Untuk Shutdown Otomatis, eksperimen POV soft shadow hanya benchmark, bukan izin membuka scene ACC atau mengubah VO.
+
+- Per karakter tetapkan handedness, skala/proporsi, panjang tulang, silhouette, style dan pose awal/akhir. Gunakan FK/IK bounded untuk siku/lutut/tangan, batas sendi adaptif, weight transfer, center of mass/pijakan, anticipation/action/follow-through, overlap gerak dan breathing/blink seperlunya. Tidak meluruskan atau meregangkan ekstrem untuk mencapai target yang unreachable; ubah pose/posisi/kamera. Pergelangan dan lengan bergerak sebagai rantai yang sama; pertemuan kulit/pakaian overlap natural tanpa disk/garis keras. Jari/ibu jari mengikuti pegangan/tekanan, bukan translation seluruh tangan. Untuk pose sulit/side/back/grip, author contour dan occlusion order per view, cek anatomi aktor tambahan juga.
+- Interaction anchors: target permukaan tombol/key/mouse/USB/kabel/HP, sisi kontak jari/grip, orientasi dan kedalaman; reach → contact → force/action → object feedback → release → settle. Kunci target dan tangan dalam ruang koordinat yang sama; jangan parallax terpisah benda yang bersentuhan. Rencanakan contact frame, error posisi, hold, occlusion/collision, bayangan kontak; cek frame sebelum/saat/sesudah. Tidak boleh mengklaim IK/contact hanya dari metadata. Foot plant/seat support untuk full-body; tidak melayang/sliding.
+- POV camera sebagai arah pandang manusia: pan/tilt/reframe termotivasi, parallax selektif 2.5D, horizon dan ukuran perspektif stabil. Foreshortening dan arah tangan benar dari sudut mata; hindari shake, roll ekstrem, jump atau eye-blink flash. Eyelid/blink hanya bila bermakna (mis. mengantuk), jangan menutupi demonstrasi/teks wajib. Match move ke layar/UI yang benar dan kembali ke ruang dengan state sama; gunakan motivated cut bila perspektif berbeda. Pakai Portrait Camera Standard; caption tetap screen-space.
+- Layer environment/light dan aksi memakai frame deterministik dari `useCurrentFrame()+sceneOffset` sesuai manifest global untuk full/segment. Waktu aksi sesuai beat VO, bukan speed-up; simpan keputusan di storyboard dan motion/spatial plan existing. Tidak tambah vocabulary runtime; gunakan ID existing (establish/focus-handoff/state-transform/path-motion/hold/shared-element/motivated-cut), detail human action di alasan. Sound cue/omit aktual pada kontak, langkah, geser kursi, keyboard atau room tone sesuai Sound Direction (CC0/recorded yang sesuai), bukan whoosh setiap kedipan. Jangan paksa ambient stereo/foley atau mengganti audio ACC. Preview/QA tetap native sesuai Master.
 
 ## 4. Realisme, state, dan teknik Remotion
 
@@ -60,7 +70,7 @@ Sebelum scene diserahkan, tulis: waktu & frame, pesan, naskah/beat, visual masuk
 
 ## 6. Motion Decision System v3.0 (wajib pada video baru)
 
-Baca `docs/MOTION-DECISION-MATRIX.md`, `docs/MOTION-VOCABULARY.md`, `docs/PORTRAIT-CAMERA-STANDARD.md`, `docs/MOTION-PLAN-CONTRACT.md`. Gunakan otomatis berdasarkan tugas. Teknik di bagian 3 terinspirasi prinsip kreatif [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar), bukan kode, aset atau tema yang disalin. Tetap gunakan Minimal Editorial; tidak memasang engine lain.
+Baca `docs/MOTION-DECISION-MATRIX.md`, `docs/MOTION-VOCABULARY.md`, `docs/PORTRAIT-CAMERA-STANDARD.md`, `docs/MOTION-PLAN-CONTRACT.md`. Gunakan otomatis berdasarkan tugas. Teknik di bagian 3 terinspirasi prinsip kreatif [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar), bukan kode, aset atau tema yang disalin. Tetap gunakan identitas Minimal Editorial dan tiga profil kreatif di Design System; tidak memasang engine lain.
 
 - Tafsirkan makna beat VO, bukan kata kunci literal: intent → target fokus → state awal → gerak yang diperlukan (atau `hold`) → aksi → reaksi → hasil → hold → handoff. Satu fokus dominan. Pilih gerakan minimum yang memberi informasi baru.
 - Atur eye trace: titik akhir perhatian A menjadi titik masuk B. Untuk aplikasi yang sama, pertahankan world, UI state, posisi cursor, kamera, dan momentum; jangan reset scene hanya karena batas Sequence. Match/motivated cut jika konteks memang berubah.
