@@ -88,8 +88,8 @@ test('Mandatory Master Preflight routes every Master upload and requires evidenc
  for(const term of ['Mandatory Master Preflight Lock','Master Read Receipt','tanpa perintah eksplisit','ZIP baru selalu preflight baru','PARTIAL/BLOCKED','VERIFIED','SHA-256','Adaptive Audio Storytelling','ACC/LOCK','tidak bisa memaksa'])assert.ok(core.includes(term),term);
  assert.match(core,/`CHATGPT-READ-FIRST\.md` → `CHATGPT-HISTORY\.md` → `AGENTS\.md` → `PRODUCTION-RULES\.md`/);
  for(const rel of ['AGENTS.md','PRODUCTION-RULES.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/QA-VISUAL-MOTION-CHECKLIST.md']){const s=read(rel);assert.match(s,/Mandatory Master Preflight Lock/);assert.match(s,/Master Read Receipt/);}
- assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/PROJECT RULES v2\.9/);
- assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.projectRules,'2.9');
+ assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/PROJECT RULES v3\.1/);
+ assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.projectRules,'3.1');
  assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.soundDirection,'2.5');
 });
 

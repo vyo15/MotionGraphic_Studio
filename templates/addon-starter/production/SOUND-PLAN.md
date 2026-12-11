@@ -17,6 +17,6 @@ Visual onset/settle: Run fade-in 146–158, Mini Run 472–480, hero 492–508, 
 Pemilik metode: `docs/SOUND-DIRECTION-RULES.md` §5A. Contoh ini bukan jadwal musik wajib atau aset siap.
 - Mood/intent: Warm Professional Editorial; pilih groove/tempo/arrangement sesuai isi video.
 - Bed: OMIT pada starter contoh (belum ada aset musik legal yang dipilih); untuk video baru evaluasi kandidat lokal/eksternal sah dan receipt, atau catat alasan omit.
-- Beat/section: hook → masalah/pertanyaan → solusi/demo → hasil/CTA → cover; rujuk frame aktual narration/manifest, tentukan section, energi, accent, duck dan fade pada masing-masing beat yang ada.
+- Beat/section: ikuti arsitektur naratif adaptif terpilih, bukan urutan hook/konflik/solusi yang wajib; rujuk narrative intent, perubahan perhatian/pemahaman dan frame aktual narration/manifest. Tentukan section, energi, accent, duck dan fade per beat; jelaskan cue/omit dan music bed/omit. Cover tetap sesuai kontrak.
 - Mixing evidence: acuan/window/metric VO, level sumber SFX/bed, gain per cue, bed gain, envelope/duck VO + key SFX, source/path dan playback owner full/segment, rights/rebuild bila bed dipakai.
 - Review: full mix, SFX OFF scene + HTML jika cue ditinjau, VO clarity, music masking, HP/mono, loudness/true peak dan listening di QA-REPORT; belum diuji pada starter. Tidak ada ACC dari rencana ini.

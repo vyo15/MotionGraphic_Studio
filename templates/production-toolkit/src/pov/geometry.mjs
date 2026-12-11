@@ -31,6 +31,24 @@ export function limbPath(root,joint,end,radii){
 /** Fixed focal-length pinhole projection for authored spatial anchors. Camera looks along +z.
  * Draw geometry at projected depth; do not independently parallax a hand and its contact target. */
 export function projectAnchor(p,camera){finite(p.x,p.y,p.z,camera.x,camera.y,camera.z,camera.focal,camera.cx,camera.cy);const z=p.z-camera.z;if(z<=0||camera.focal<=0)throw Error('POV: anchor behind camera');const scale=camera.focal/z;return {x:camera.cx+(p.x-camera.x)*scale,y:camera.cy+(p.y-camera.y)*scale,scale};}
+/** Optional oriented pinhole anchor. World +x right, +y down, +z forward.
+ * yaw/pitch in degrees (+right/+down). No roll, clipping, depth sort or artwork deformation.
+ * Reject invalid/near/behind points; caller must reframe, clip explicitly or author a different view. */
+export function projectViewAnchor(p,camera){
+ const {x,y,z,focal,cx,cy,yaw=0,pitch=0,near=1e-3}=camera;
+ finite(p.x,p.y,p.z,x,y,z,focal,cx,cy,yaw,pitch,near);
+ if(focal<=0||near<=0||pitch<=-90||pitch>=90)throw Error('POV: invalid oriented camera');
+ const yr=yaw*Math.PI/180,pr=pitch*Math.PI/180;
+ const sy=Math.sin(yr),co=Math.cos(yr),sp=Math.sin(pr),cp=Math.cos(pr);
+ const dx=p.x-x,dy=p.y-y,dz=p.z-z;
+ // Orthonormal camera basis: right, down, forward. Apply inverse view rotation to world offset.
+ const right=co*dx-sy*dz, horizontal=sy*dx+co*dz;
+ const down=cp*dy-sp*horizontal,depth=sp*dy+cp*horizontal;
+ if(depth<=near)throw Error('POV: anchor at/behind near plane');
+ const scale=focal/depth,sx=cx+right*scale,screenY=cy+down*scale;
+ finite(scale,sx,screenY,depth);
+ return {x:sx,y:screenY,scale,depth};
+}
 export function contactError(a,b){return distance(a,b);}
 /** Deterministic bounded blink; pass authored frame onset, closed interval, and end. */
 export function blinkAt(frame,start,closedFrom,closedTo,end){finite(frame,start,closedFrom,closedTo,end);if(!(start<closedFrom&&closedFrom<=closedTo&&closedTo<end))throw Error('POV: invalid eyelid timing');if(frame<=start||frame>=end)return 0;if(frame<closedFrom)return smooth((frame-start)/(closedFrom-start));if(frame<=closedTo)return 1;return 1-smooth((frame-closedTo)/(end-closedTo));}

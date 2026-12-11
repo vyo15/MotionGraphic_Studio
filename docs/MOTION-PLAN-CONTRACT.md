@@ -30,3 +30,6 @@ Untuk video baru jalankan `npm run qa:motion -- <folder-addon>` dan `npm run qa:
 
 ## Production Toolkit v1.0 — Master 2.0.0
 See `docs/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO alignment and approval QA; production flow and gate are owned by `PRODUCTION-RULES.md`.
+
+### Tema 3 authoring metadata (conditional)
+Beat Tema 3 baru mencatat `pov` menurut `docs/POV-AUTHORING-STANDARD.md`. Existing `qa:motion` memeriksa deklarasi/samples; bukan sumber timeline baru, bukan bukti visual. Legacy tanpa deklarasi tetap kompatibel.

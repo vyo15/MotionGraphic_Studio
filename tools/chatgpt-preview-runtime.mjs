@@ -180,6 +180,10 @@ export function validatePreviewProbe(metadata,manifest,job,expectation,scale=.5)
  const duration=Number(metadata.format?.duration);if(!Number.isFinite(duration)||Math.abs(duration-job.frames/manifest.fps)>Math.max(.15,2/manifest.fps))fail('Output duration mismatch');
  if(expectation.expected&&!audio)fail('Expected active audio but no audio stream');return {videoFrames:Number(video.nb_read_frames),width:video.width,height:video.height,fps:ratio(video.avg_frame_rate),duration,audioStream:audio};
 }
+// Remotion defaults to headless-shell; full Chromium/Chrome needs modern headless.
+export function previewChromeMode(browser){
+ return /(?:^|[-_])headless[-_]shell(?:\.exe)?$/i.test(path.basename(browser))?'headless-shell':'chrome-for-testing';
+}
 async function render(root,id,out,args){
  if(!linux())fail('Cloud preview target Linux x64 glibc only');if(!id||!out||!out.endsWith('.mp4')||fs.existsSync(out)||fs.existsSync(out+'.receipt.json'))fail('Provide full project ID and new MP4 output');
  let scene='',profile='preview';for(let i=0;i<args.length;i+=2){if(!args[i+1])fail('Missing option value');if(args[i]==='--scene'&&!scene)scene=args[i+1];else if(args[i]==='--profile'&&profile==='preview')profile=args[i+1];else fail('Unknown preview option: '+args[i]);}
@@ -191,13 +195,13 @@ async function render(root,id,out,args){
   const ff=requireMediaTool('ffmpeg',{root}),fp=requireMediaTool('ffprobe',{root});
   const entries=await masterEntries(root),before=entrySignature(entries),sourceHash=crypto.createHash('sha256');for(const e of entries)if(!e.isDirectory)sourceHash.update(e.name+'\0'+hash(e.absolute)+'\0');const candidateSha256=sourceHash.digest('hex');
   temp=fs.mkdtempSync(path.join(path.dirname(out),'.mg-preview-'));const props=path.join(temp,'props.json'),pending=path.join(temp,'preview.mp4');fs.writeFileSync(props,JSON.stringify(job.props));
-  run(process.execPath,[path.join(root,'node_modules','@remotion','cli','remotion-cli.js'),'render','src/index.ts',job.id,pending,`--browser-executable=${browser}`,`--props=${props}`,'--scale=0.5',...encoderFlags(job.profile),'--concurrency=2'],root,{timeout:900000});
+  run(process.execPath,[path.join(root,'node_modules','@remotion','cli','remotion-cli.js'),'render','src/index.ts',job.id,pending,`--browser-executable=${browser}`,`--chrome-mode=${previewChromeMode(browser)}`,`--props=${props}`,'--scale=0.5',...encoderFlags(job.profile),'--concurrency=2'],root,{timeout:900000});
   const probe=spawnSync(fp.cmd,[...(fp.pre??[]),'-v','error','-count_frames','-show_streams','-show_format','-of','json',pending],{encoding:'utf8',maxBuffer:4*1024*1024,windowsHide:true,timeout:120000});if(probe.error||probe.status!==0)fail('Output probe failed: '+(probe.error?.message??probe.stderr));
   const measured=validatePreviewProbe(JSON.parse(probe.stdout),manifest,job,expectation);
   let audioPeakDb=null;if(measured.audioStream){const meter=spawnSync(ff.cmd,[...(ff.pre??[]),'-hide_banner','-nostats','-xerror','-i',pending,'-map','0:a:0','-vn','-af','volumedetect','-f','null','-'],{encoding:'utf8',maxBuffer:1024*1024,windowsHide:true,timeout:120000});if(meter.error||meter.status!==0)fail('Audio analysis failed');const match=meter.stderr.match(/max_volume:\s*(-?(?:[\d.]+|inf))\s*dB/i);if(!match)fail('Audio peak not reported');audioPeakDb=match[1]==='-inf'?-Infinity:Number(match[1]);if(expectation.expected&&audioPeakDb<=-60)fail('Expected audio but output is effectively silent');}
   run(ff.cmd,[...(ff.pre??[]),'-v','error','-xerror','-i',pending,'-f','null','-'],root);
   if(before!==entrySignature(await masterEntries(root)))fail('Candidate source changed during render');
-  const receipt={schemaVersion:1,status:'NATIVE_PREVIEW_TECHNICAL_PASS_REVIEW_PENDING',candidateSha256,engine:runtimeInfo(root),project:id,composition:job.id,frameOffset:job.offset,frames:job.frames,profile:job.profile,props:job.props,scale:.5,outputSha256:hash(pending),...measured,audioPeakDb:Number.isFinite(audioPeakDb)?audioPeakDb:null,audioExpectation:expectation,verification:'Decode/probe only; visual, listening, track content, full/segment parity, GUI and ACC not verified'};
+  const receipt={schemaVersion:1,status:'NATIVE_PREVIEW_TECHNICAL_PASS_REVIEW_PENDING',candidateSha256,engine:runtimeInfo(root),chromeMode:previewChromeMode(browser),project:id,composition:job.id,frameOffset:job.offset,frames:job.frames,profile:job.profile,props:job.props,scale:.5,outputSha256:hash(pending),...measured,audioPeakDb:Number.isFinite(audioPeakDb)?audioPeakDb:null,audioExpectation:expectation,verification:'Decode/probe only; visual, listening, track content, full/segment parity, GUI and ACC not verified'};
   const receiptPath=path.join(temp,'receipt.json');fs.writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n');fs.linkSync(pending,out);try{fs.linkSync(receiptPath,out+'.receipt.json');}catch(e){fs.unlinkSync(out);throw e;}console.log(JSON.stringify(receipt,null,2));
  }finally{if(temp)fs.rmSync(temp,{recursive:true,force:true});release();}
 }

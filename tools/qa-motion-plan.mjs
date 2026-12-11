@@ -58,6 +58,28 @@ export function inspectMotionPlan(manifest,narration,plan){
    need(noAction||action,tag+'action/reaction harus null keduanya atau offset berurutan dalam beat');
    need(Number.isInteger(ph.holdStart)&&ph.holdStart>=0&&ph.holdStart<=len&&(!action||ph.holdStart>=ph.reaction),tag+'holdStart tidak valid/lebih awal dari reaksi');
   }
+  // Conditional Theme 3 authoring samples, not a new timeline or visual proof.
+  if(Object.hasOwn(b,'pov')){
+   const v=b.pov;
+   if(need(object(v),tag+'pov harus object')){
+    for(const k of ['worldId','eyeTarget','poseIn','poseOut','assetStateIn','assetStateOut','cameraReason'])need(text(v[k]),tag+'pov.'+k+' wajib');
+    need(['none','contact','point'].includes(v.contactMode),tag+'pov.contactMode invalid');
+    need(['none','projected','ui-cut'].includes(v.screenMode),tag+'pov.screenMode invalid');
+    const pt=p=>object(p)&&finite(p.x)&&finite(p.y);
+    const sample=(key,required,check)=>{
+     const samples=v[key];if(!required&&samples===undefined)return;
+     if(!need(Array.isArray(samples)&&samples.length>=Math.min(2,len),tag+'pov.'+key+' perlu sample offset berbeda'))return;
+     const offsets=new Set();for(const q of samples){
+      if(!need(object(q)&&Number.isInteger(q.offset)&&q.offset>=0&&q.offset<len&&!offsets.has(q.offset)&&pos(q.tolerancePx)&&q.tolerancePx<=3,tag+'pov.'+key+' offset/tolerance invalid'))continue;
+      offsets.add(q.offset);check(q);
+     }
+    };
+    const closePt=(a,b,t)=>pt(a)&&pt(b)&&Math.hypot(a.x-b.x,a.y-b.y)<=t;
+    sample('contactSamples',v.contactMode==='contact',q=>need(q.reachable===true&&closePt(q.actual,q.target,q.tolerancePx),tag+'pov contact unreachable/mismatch at '+q.offset));
+    sample('screenSamples',v.screenMode==='projected',q=>need(Array.isArray(q.expected)&&q.expected.length===4&&Array.isArray(q.actual)&&q.actual.length===4&&q.expected.every((p,i)=>closePt(p,q.actual[i],q.tolerancePx)),tag+'pov display corner mismatch at '+q.offset));
+    warnings.push(tag+'POV declared samples metadata only; verify source, continuity, occlusion and rendered frame manually.');
+   }
+  }
   const c=b.camera;
   let validCamera=false;
   if(c!==null){

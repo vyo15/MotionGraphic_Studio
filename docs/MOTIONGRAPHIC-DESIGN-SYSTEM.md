@@ -18,6 +18,10 @@ Tema 1 adalah default lama; Tema 2 memformalkan teknik yang sudah didukung, buka
 
 ### Tema 3 — visual identity, anatomi dan soft shading (v1.0 authoring)
 
+**Style identity ≠ story identity.** Gunakan bahasa bentuk, proporsi dan shading yang konsisten, tetapi pilih karakter, lokasi, aset dan aksi berdasarkan kebutuhan cerita tiap topik; jangan menduplikasi benchmark atau memaksakan dialog/komposisi yang sama.
+
+**Connected Cartoon POV:** ikuti `docs/POV-AUTHORING-STANDARD.md` untuk model sheet, proporsi satu unit kepala, aset hierarchical, UI state dan risk-first review. Default Tema 3 baru adalah flat cartoon editorial sederhana (bukan semi-realistik); pertahankan style ACC/brief eksplisit. Helper/rasio adalah kandidat, bukan preset wajib.
+
 - Flat vector dominan (solid base, bentuk bersih, detail selektif); **soft natural shading** sebagai kandidat benchmark yang disukai user pada preview Shutdown Otomatis 2026-12-08, bukan ACC produksi atau bukti native. Tidak photoreal, outline hitam tebal, tekstur kulit, glow/airbrush/blur besar, bidang bayangan kasar atau highlight plastik. Setiap warna kulit adalah pilihan karakter, bukan satu warna wajib.
 - Satu palet per karakter/material: base dominan, highlight lembut, form shadow turunan base, contact shadow lokal. Arah cahaya world dicatat (key/ambient/fill bila relevan); arah gradient lokal mengikuti transform/mirror pose, bukan berpindah acak. `softPalette` mulai strength 0.22 (rentang dibatasi 0..0.45 pada helper, bukan fisika nyata), turunkan jika detail/warna terlalu kontras. Contoh kulit `#E4B394`, warna bayangan/hangat disesuaikan lingkungan; tidak hitam/putih murni pada kulit. Hindari gradient terpisah per tulang; gunakan satu medan warna dan kontur yang menyambung. Shading stabil lintas frame; saat malam→pagi perubahan motivasional dan konsisten pada kulit, pakaian, furnitur, kontak.
 - Anatomi untuk **semua manusia**: identitas dan proporsi tetap per karakter, kepala/leher/bahu/torso/pinggul/lengan/siku/pergelangan/tangan/kaki/lutut/pergelangan kaki/pijakan; ekspresi dan postur sesuai akting. Empat jari dengan 3 ruas, ibu jari 2 ruas + orientasi pangkal, handedness benar; telapak dan panjang relatif jari, foreshortening/occlusion natural. Tidak wajib semua lima jari terlihat bila memang tertutup objek. Bentuk menyatu, tidak joint disk, gap, bone stretch, siluet patah atau kuku/detail berlebihan. Perubahan pose menjaga volume dan sambungan baju/kulit; pose kompleks perlu kontur authored multi-angle, bukan sekadar memutar silhouette datar.
@@ -113,6 +117,8 @@ Batas komposisi untuk 1080×1920 (skala referensi, kecuali final word-caption te
 - **Pengecualian terkendali:** progress bar yang merepresentasikan proses sungguhan, menu asli software, state/status data, label keselamatan wajib, atau arahan brand yang diminta pengguna boleh ditampilkan; catat tujuan fungsionalnya. Jangan menambahkan elemen dekoratif hanya demi mengisi ruang kosong.
 
 **Pertanyaan QA tiap elemen:** “Kalau elemen ini dihapus, apakah penonton kehilangan informasi atau sulit mengikuti aksi?” Jika **tidak**, hapus dari render. Periksa terutama frame awal, saat aksi utama, akhir scene, dan cover: apakah ada lebih dari satu *focal point* atau chrome yang masih menempel?
+
+**Object-centered composition:** gunakan kejadian dan bukti yang dipilih di storyboard sebagai pusat hierarchy; jangan mengulang pola headline/diagram/card pada semua beat. Variasikan framing hanya untuk fungsi pemahaman. Uji first visual, aksi dan hasil pada skala HP; pastikan glyph aktual tidak rusak/tofu atau terpotong. Gunakan font lokal yang mendukung karakter, atau pemisah/ikon visual yang ekuivalen dan jelas tanpa mengubah makna/teks ACC. Token, safe zone, typography dan caption lock tetap berlaku.
 
 ## 5. Subtitle, audio, ritme, dan keterbacaan
 

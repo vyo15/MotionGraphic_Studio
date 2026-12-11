@@ -4,6 +4,10 @@
 
 ## POV / 2.5D extension (Tema 3)
 
+Untuk eye yaw/pitch dan projected screen baru gunakan helper `connected-pov.mjs` dan `ScreenPlane.tsx` sesuai `docs/POV-AUTHORING-STANDARD.md`. Empat corner display dari geometri yang sama, bukan affine tiga corner + clipping; UI source-space dan hotspot memakai satu mapping. Cut ke UI front-on jika tidak terbaca/invalid; safe zone tetap.
+
+Toolkit juga menyediakan `projectViewAnchor` pada `geometry.mjs` (world +y down, yaw/pitch derajat, +pitch menunduk), serta `lookAt`, `gazeBetween` dan `projectSurface` pada `staging.mjs`. Untuk world existing yang memakai konvensi ini, gunakan helper tersebut bersama secara konsisten. `projectEye` pada Connected Cartoon POV memakai +y up dan radian; jangan mencampur koordinat atau sudut antarkeduanya tanpa konversi eksplisit. Near/behind plane ditolak: reframe atau clip terencana. Urutan depth permukaan terpisah bukan occlusion otomatis untuk mesh bertumpuk.
+
 Untuk environment manusia, gunakan world anchor dan depth konsisten; helper `projectAnchor` mengubah x/y/z ke posisi dan skala berdasarkan satu camera focal/position (hanya translasi/perspektif sederhana; pan/tilt besar perlu scene pose/view yang di-author). Pisahkan foreground/midground/background dan screen overlay; contact plane satu ruang, z-order manual, cek foreshortening dan occlusion. Jangan menerapkan paralaks berbeda pada tangan dan keyboard yang disentuh. Match screen bounds, focal point dan state ke PortraitCamera UI native existing saat handoff; jangan zoom caption. Safe zone/foreground existing tetap berlaku, tidak ada pengecualian otomatis. Baca Design System Tema 3 dan Motion Direction.
 
 ## Coordinate contract

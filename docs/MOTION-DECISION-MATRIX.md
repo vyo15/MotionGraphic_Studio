@@ -20,6 +20,8 @@ Untuk semua topik, pilih teknik berdasarkan fungsi narasi dan state visual. Matr
 | bridge | Menyambung konteks berikutnya | shared-element | Carry/match move atau motivated cut jika dunia berbeda |
 | pause | Tidak ada informasi visual baru | hold | Stabil, tanpa efek tambahan |
 
+Input keputusan gerak adalah narrative intent, viewer state IN/OUT dan bukti visual di storyboard (Creative Intelligence v2.0). Pilih teknik yang memperjelas perubahan state/relasi; jika tidak ada informasi baru, gunakan hold atau omit gerak dekoratif yang beralasan. Matriks tidak memaksa satu teknik per jenis cerita.
+
 ## Aturan keputusan
 1. Tentukan target fokus dan apakah penonton sudah punya konteks. Bila target sudah besar, pilih selective-emphasis/hold, bukan zoom berulang.
 2. Bedakan fokus narasi (objek yang dibahas) dengan pointer (alat tindakan). Kamera mengikuti fokus, bukan setiap pixel cursor. Pan pada world yang sama; reframe ketika dialog mengubah ukuran target.

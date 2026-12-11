@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {offlineRuntimeInvocation,recoverLegacyRuntime,runtimeInfo,runtimeKey,ensureRuntime,inspectRuntime,previewHandoff,stageRuntimeHandoff,previewPlan,previewAudioExpectation,validatePreviewProbe} from '../tools/chatgpt-preview-runtime.mjs';
+import {offlineRuntimeInvocation,recoverLegacyRuntime,runtimeInfo,runtimeKey,ensureRuntime,inspectRuntime,previewHandoff,stageRuntimeHandoff,previewPlan,previewAudioExpectation,validatePreviewProbe,previewChromeMode} from '../tools/chatgpt-preview-runtime.mjs';
 import {setupEnvironment} from '../tools/environment-setup.mjs';
 import {collectEntries,createZip} from '../tools/zip-core.mjs';
 import {extractVerifiedZip,inspectZip} from '../tools/zip-preflight.mjs';
@@ -68,3 +68,10 @@ test('real npm ci offline installs one pinned tarball from content-only cache',t
 });
 
 test('legacy GNU tar migration copies only matching public blobs; preserves source archive',t=>{const f=fixture(t),source=f.builder(f.root,path.join(f.dir,'legacy')),archive=path.join(f.dir,'old.tar.gz'),dest=path.join(f.dir,'recovered');put(path.join(source,'_cacache','index-v5','secret'),'never exported');const parts=[];const add=(name,body,type='0')=>{const h=Buffer.alloc(512);h.write(name,0,100);h.write('0000644\0',100);h.write('0000000\0',108);h.write('0000000\0',116);h.write(body.length.toString(8).padStart(11,'0')+'\0',124);h.write('00000000000\0',136);h.fill(32,148,156);h.write(type,156);const sum=h.reduce((a,b)=>a+b,0);h.write(sum.toString(8).padStart(6,'0')+'\0 ',148);parts.push(h,body,Buffer.alloc((512-body.length%512)%512));};const rel=f.rel.split(path.sep).join('/');add('././@LongLink',Buffer.from(rel+'\0'),'L');add(rel.slice(0,100),f.blob);add('runtime-receipt.json',fs.readFileSync(path.join(source,'runtime-receipt.json')));add('_cacache/index-v5/secret',Buffer.from('never exported'));add('../../outside',Buffer.from('never extracted'));parts.push(Buffer.alloc(1024));const bytes=gzipSync(Buffer.concat(parts));put(archive,bytes);assert.equal(recoverLegacyRuntime(f.root,archive,dest),1);assert.deepEqual(fs.readFileSync(path.join(dest,f.rel)),f.blob);assert.equal(fs.existsSync(path.join(dest,'_cacache','index-v5')),false);assert.deepEqual(fs.readFileSync(archive),bytes);});
+
+test('approved full Chromium uses modern headless; dedicated shell retains shell mode',()=>{
+ assert.equal(previewChromeMode('/usr/bin/chromium'),'chrome-for-testing');
+ assert.equal(previewChromeMode('/usr/bin/google-chrome'),'chrome-for-testing');
+ assert.equal(previewChromeMode('/opt/chrome-headless-shell'),'headless-shell');
+ assert.equal(previewChromeMode('/usr/bin/chromium-headless-shell'),'headless-shell');
+});

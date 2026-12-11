@@ -18,6 +18,8 @@
   },
   "include": [
     "src",
-    "projects"
+    "projects",
+    "templates/addon-starter/src",
+    "templates/production-toolkit/src"
   ]
 }

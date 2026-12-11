@@ -8,6 +8,8 @@ export type VoiceGuideBeat = Readonly<{
   startFrame: number;
   endFrame: number;
   text: string;
+  // Narration metadata is preserved by sync and native Props; the guide reads only the required fields.
+  readonly [metadata: string]: unknown;
 }>;
 
 /** Split verbose script into successive legible cards without truncating words. */

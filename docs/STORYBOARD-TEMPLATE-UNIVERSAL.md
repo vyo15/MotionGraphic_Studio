@@ -1,15 +1,18 @@
-# MOTIONGRAPHIC STUDIO — TEMPLATE STORYBOARD UNIVERSAL v1.1
+# MOTIONGRAPHIC STUDIO — TEMPLATE STORYBOARD UNIVERSAL v1.2
 
 **Status:** default kreatif untuk **video BARU**, diadaptasi dari prinsip *storytelling* Easy2Boot yang sudah ACC. Bukan perintah mengubah Easy2Boot atau video existing. Ketentuan user terbaru, brief spesifik, dan ACC tetap diutamakan.
 
 Gunakan `docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md` untuk keputusan kreatif video baru; Social SEO memasok riset/intent dan fakta, bukan timeline baru.
 
-**Brief retention internal:** audiens dan pengetahuan awal, viewer promise, hook terpilih + alasan (alternatif internal bila belum ACC), first visual, bukti akhir dan batas teknis. Simpan di STORYBOARD.md existing.
+**Brief retention internal:** audiens/situasi/pengetahuan awal dan hipotesis, viewer promise, arsitektur naratif adaptif terpilih + alasan, hook audiovisual terpilih + alasan (3–5 alternatif internal yang berbeda secara kejadian bila belum ACC), first visual/action, bukti akhir dan batas teknis. Simpan di STORYBOARD.md existing.
+
+## Risk-first prototype (part of storyboard/build)
+Before building a new video, identify the hardest viewer-facing action, its failure mode and the evidence that would prove it works (e.g. click target → UI response → readable hold; physical contact → object response; data before → after). Record one chosen approach and why alternatives were rejected, only if the alternatives are meaningfully different. Prototype that beat first inside the same candidate/add-on or permitted scratch concept, using the actual aspect ratio and reusable local components. Inspect the result at phone scale; correct within scope, then extend the same world/state to adjacent beats. If tools are unavailable, record the prototype as source/plan only, not a visual PASS. Direct build proceeds without an extra user approval; small revisions need only their target and continuity. No additional file, timeline or workflow.
 
 ## Continuity handoff (part of storyboard)
 For each boundary record previous end state → next start state: world/UI OS/version/theme/window identity, visible content/selection/input, object IDs and anchor, cursor hotspot/visibility, camera pose/zoom, focus, SFX tail/silence. Mark carry/match/cut and reason. Carry preserves world/state/cursor/camera unless a shown action changes it; cut/match explicitly explains context change. Do not duplicate timing: refer to narration/manifest. During QA compare last/first and neighboring actual frames using same native Props. If source differs, correct within scope before first review; ACC conflict is reported, not unlocked.
 
-## 1. Struktur naratif 8 tahap (bukan 8 scene wajib)
+## 1. Arsitektur naratif adaptif — contoh problem–solution, bukan urutan wajib
 
 | Urutan | Nama | Pertanyaan kreatif | Bukti visual yang dicari |
 |---|---|---|---|
@@ -22,9 +25,9 @@ For each boundary record previous end state → next start state: world/UI OS/ve
 | 07 | **INTERAKSI / CTA** | Tanggapan apa yang relevan diminta? | CTA kontekstual dengan objek dari video |
 | 08 | **COVER REELS** | Satu visual apa yang mewakili keseluruhan konten? | Mini-explainer → hero frame judul → hold thumbnail |
 
-**Aturan:** Tahap 01–07 boleh digabung/dipecah menjadi 3–6 scene atau lebih bila tutorial memang perlu. **Tahap 08 menjadi scene terakhir terpisah setelah CTA untuk video baru** agar siap diekspor sebagai thumbnail. Jika user memilih format lain atau video lama sudah ACC, hormati keputusan itu.
+**Aturan:** tabel di atas hanya contoh problem–solution. Pilih bentuk dari Creative Intelligence §3 berdasarkan topik dan bukti; tahap boleh diurutkan ulang, digabung, dihilangkan jika tidak relevan (bukan langkah/prasyarat penting), atau diganti. Jangan memaksakan konflik/kejutan/pertanyaan atau jumlah scene. Untuk video baru **COVER REELS menjadi scene terakhir terpisah setelah CTA bila ada**, agar siap diekspor sebagai thumbnail. Jika user memilih format lain atau video lama sudah ACC, hormati keputusan itu.
 
-## 2. Rumus sutradara untuk SETIAP SCENE
+## 2. Rumus sutradara untuk beat penting (adaptif, bukan daftar efek wajib)
 
 **PESAN → OBJEK → PEMICU → AKSI → REAKSI → HASIL → HOLD → TRANSISI**
 
@@ -51,7 +54,7 @@ For each boundary record previous end state → next start state: world/UI OS/ve
 | Objek/layout | Nama objek dan X/Y/skala/z-index, safe zone, hirarki perhatian |
 | Pemicu/aksi | Apa pemicu gerak, apa yang dilakukan objek atau kursor |
 | Reaksi/hasil | Apa yang berubah dan bagaimana penonton memverifikasinya |
-| Progress / mini payoff | Pengetahuan sebelum → sesudah, bukti, pertanyaan yang tersisa; tidak wajib efek atau scene baru |
+| Progress / mini payoff | Viewer state IN → kejadian/bukti → OUT, motivasi beat berikutnya; hubungan kausal/prosedural/komparatif atau penemuan; pertanyaan tersisa bila ada, tanpa memaksa efek/scene baru |
 | Animasi | Masuk, easing, follow-through, overlap yang terkendali, kamera/zoom beralasan |
 | Hold | Lama diam setelah hasil, durasi baca di HP dan alasan pemahaman; bedakan meaningful hold dari repetisi |
 | Continuity/transisi | Objek/arah yang diteruskan, target posisi di scene berikutnya, range overlap |
@@ -62,7 +65,7 @@ For each boundary record previous end state → next start state: world/UI OS/ve
 
 ## 3A. Sound plan storyboard (SEMUA VIDEO BARU)
 
-Untuk tiap beat dan sambungan scene, rencanakan Adaptive Audio Storytelling (Sound Direction §5A): mood, perubahan energi musik, accent/payoff, ruang VO, bed legal atau omit beralasan; tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
+Untuk tiap beat dan sambungan scene, rencanakan Adaptive Audio Storytelling (Sound Direction §5A): narrative intent dan perubahan perhatian/emosi yang diharapkan, mood, perubahan energi musik, accent/payoff, ruang VO, bed legal atau omit beralasan; tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
 
 ### CLEAN FOCUS v2.1 — budget visual sebelum menggambar storyboard
 
@@ -110,13 +113,23 @@ Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame 
 
 ## 7. Pencatatan yang perlu ada untuk chat berikutnya
 
-Simpan dalam project baru: alokasi scene dan 8 tahap dalam `STORYBOARD.md`/`production/`, status LOCK dalam `PRODUCTION-STATE.json`, timing VO per beat di config sesuai kontrak, dan `coverFrame` (jika diketahui). Tidak perlu membongkar proyek lama untuk menambahkan data ini.
+Simpan dalam project baru: alokasi scene, arsitektur naratif terpilih dan viewer progression dalam `STORYBOARD.md`/`production/`, status LOCK dalam `PRODUCTION-STATE.json`, timing VO per beat di config sesuai kontrak, dan `coverFrame` (jika diketahui). Tidak perlu membongkar proyek lama untuk menambahkan data ini.
 
 Untuk Project ChatGPT lintas chat, unggah file template ini ke **Project Sources** serta pasang instruksi ringkas dari `docs/CHATGPT-PROJECT-INSTRUCTIONS.md` pada **Project Instructions**. ZIP Master **hanya bisa dianalisis setelah dibuka**; file di PC bukan sumber instruksi akun ChatGPT secara otomatis.
 
-## Profil visual & POV handoff (authoring, opsional sesuai scene)
+## Profil visual & POV handoff — POV authoring (conditional, sesuai scene)
+
+Untuk Tema 3 baru, catat model sheet/asset state/eye target dan risk shot berdasarkan Connected Cartoon POV (`docs/POV-AUTHORING-STANDARD.md`), metadata `pov` pada beat existing; tidak menambah timeline.
 
 Pilih `creativeProfile` di catatan storyboard per scene/beat: `minimal-editorial` (default), `realistic-ui`, `immersive-pov-flat-vector`; campuran dengan alasan. Untuk Tema 3 catat world/room ID, actor ID dan handedness, proporsi/pose in→out, camera/eye target/depth, sumber/arah cahaya dan material, anchor target kontak + fase reach/contact/release/hold, posisi jari/pijakan/occlusion, reaksi objek, carry/cut ke UI dan protected bounds. Rekam cue/omit dan target native/source/Props pada kolom existing; QA khusus di QA Checklist. Jangan menambah field manifest/narration atau flow. Cover dan caption tetap kontrak existing; VO/naskah ACC tidak berubah.
+
+**Cinematic Subjective POV — detail pada storyboard existing, bukan template isi:**
+- **World layout:** denah, skala, posisi mata, support/contact plane, arah cahaya, state benda dan jalur masuk/keluar karakter.
+- **Character model sheet:** identitas, handedness, proporsi serta kontur front/three-quarter/side/down yang diperlukan; bukan satu gambar frontal diputar.
+- **Camera blocking:** target perhatian, yaw/pitch/focal, framing, batas near plane, alasan cut dan handoff UI. Gunakan satu konvensi koordinat per world.
+- **Performance blocking:** key pose, pijakan, arah pandang, attachment dan actual contact anchor, aksi–reaksi–hasil–hold; sesuaikan dengan isi naskah.
+- **Risk-first animatic:** uji shot dengan risiko anatomi, kontak, depth atau UI tertinggi sebelum polish. Studi internal boleh digabung atau dilewati jika tidak relevan dan alasannya dicatat; bukan approval tambahan.
+- **Cross-topic validation:** saat mengubah helper/pola reusable, uji penerapan pada contoh topik yang berbeda (misalnya Wi-Fi, printer, HP pada fixture toolkit). Jangan memaksakan plot, karakter, dialog, benda, atau urutan shot contoh ke video lain. Bukti numerik bukan bukti kualitas visual; catat scope, evidence dan batas pada QA-REPORT. Tidak perlu membuat tiga video penuh untuk setiap produksi.
 
 ## Motion Direction v3.0 — keputusan per beat sebelum build
 

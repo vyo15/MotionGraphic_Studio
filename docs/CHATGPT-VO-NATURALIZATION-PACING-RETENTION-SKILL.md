@@ -35,6 +35,8 @@ version: 1.2.0
 - Pertahankan master control instruction VoxCPM2 yang disukai pengguna bila tersedia; utamakan target text dan punctuation, bukan mengganti karakter instruksi. Jangan diam-diam mengubah naskah ACC. Jika perlu bentuk baca fonetik (misalnya Win+R), buat varian TTS terpisah, catat mapping teks asli/subtitle.
 - Audio hasil TTS atau rekaman manual boleh berupa satu kalimat lintas beberapa scene. Batas scene bukan batas ucapan. Jangan memaksa jeda buatan.
 
+Untuk **naskah draft baru**, ikuti narrative intent dan viewer progression dari Creative Intelligence v2.0: buka dengan kejadian/manfaat spesifik, gunakan kalimat natural yang saling terkait, beri penekanan dan jeda sesuai makna, dan jelaskan hubungan yang tidak cukup terlihat oleh visual. Jangan mengulang setiap label UI atau memaksa pertanyaan/ketegangan. Cek hook–payoff tanpa mempercepat ucapan. Ini arahan penulisan sebelum ACC, bukan izin mengganti naskah ACC, Control Instruction, tempo, prosody, generation lock atau urutan motion-first.
+
 ## 4. Analisis dan pemrosesan aktual (di ChatGPT, bila tersedia)
 1. Buka audio asli yang ditunjuk; baca metadata sample rate/channel/duration, hash, cek clipping/noise, dan pisahkan track VO dari musik/SFX jika memang ada stem. Jangan melakukan naturalization pada mix final seolah itu VO terisolasi.
 2. Analisis energi, waveform, kandidat silence, kontur F0 dan dinamika. Gunakan VAD (Silero bila tersedia), ASR/forced alignment (Faster-Whisper/Stable-ts bila tersedia) untuk batas kata; cek dengan teks dan audio. Deteksi energi bukan bukti timestamp kata atau silence aman. Lindungi konsonan lemah, plosif/frikatif, napas fungsional, akhir kata, dan room tone.

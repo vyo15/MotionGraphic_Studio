@@ -70,12 +70,15 @@
         "label": "Tema 3 — Immersive POV Flat Vector",
         "status": "draft-authoring-toolkit-native-not-verified",
         "toolkit": "templates/production-toolkit/src/pov/",
+        "authoringRevision": "1.2",
+        "studyStatus": "three-topic-concept-animatic-draft-native-blocked",
         "rules": [
           "docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md",
           "docs/MOTION-DIRECTION-RULES.md",
           "docs/QA-VISUAL-MOTION-CHECKLIST.md",
           "docs/PRODUCTION-TOOLKIT.md",
-          "docs/PORTRAIT-CAMERA-STANDARD.md"
+          "docs/PORTRAIT-CAMERA-STANDARD.md",
+          "docs/STORYBOARD-TEMPLATE-UNIVERSAL.md"
         ],
         "benchmark": {
           "name": "Shutdown Otomatis — Soft Shadow POV",
@@ -97,7 +100,7 @@
   "productionStandards": {
     "motionDirection": "3.0",
     "motionPlanContract": "focus-driven-v1",
-    "projectRules": "2.9",
+    "projectRules": "3.1",
     "editableContract": "studio-direct-v4",
     "motionQA": "npm run qa:motion -- <folder-addon>",
     "motionQAAll": "npm run qa:motion -- --all",

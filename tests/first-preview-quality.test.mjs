@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {inspectCaptionDecoration} from '../tools/qa-design-guide.mjs';
 import {captionAtFrame} from '../tools/caption-policy.mjs';
 const root=path.resolve(import.meta.dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -27,4 +28,36 @@ test('starter shares manifest segments in full and segment; scene callsites rema
  assert.equal(m.segments.reduce((sum,x)=>sum+x.durationInFrames,0),m.durationInFrames);
  m.segments.forEach((x,i)=>{assert.ok(full.includes(`from={manifest.segments[${i}].startFrame} durationInFrames={manifest.segments[${i}].durationInFrames}`));assert.ok(seg.includes(`segmentIndex===${i}?<Scene`));});
  assert.ok(seg.includes('offset={segment.startFrame} frames={segment.durationInFrames}'));assert.ok(seg.includes('if(!segment)return null'));
+});
+
+test('strict typecheck includes active projects, starter and reusable toolkit',()=>{
+ const config=JSON.parse(read('tsconfig.json'));
+ assert.equal(config.compilerOptions.strict,true);
+ for(const scope of ['src','projects','templates/addon-starter/src','templates/production-toolkit/src'])assert.ok(config.include.includes(scope),scope);
+ const tsc=path.join(root,'node_modules','typescript','bin','tsc');
+ assert.ok(fs.existsSync(tsc),'Install the locked dependencies before regression');
+ const result=spawnSync(process.execPath,[tsc,'--noEmit','--pretty','false'],{cwd:root,encoding:'utf8',timeout:60000,maxBuffer:8*1024*1024});
+ assert.equal(result.status,0,[result.error?.message,result.stdout,result.stderr].filter(Boolean).join('\\n'));
+});
+
+// Editorial routing invariants only; no claims about model compliance, audience response, or rendered quality.
+test('adaptive storytelling is canonical across production, storyboard, social and QA; cover and scope survive',()=>{
+ const creative=read('docs/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md');
+ assert.match(creative,/^version: 2\.0\.0$/m);
+ const story=read('docs/STORYBOARD-TEMPLATE-UNIVERSAL.md');
+ assert.match(story,/COVER REELS menjadi scene terakhir terpisah/);
+ for(const f of ['PRODUCTION-RULES.md','docs/STORYBOARD-TEMPLATE-UNIVERSAL.md','docs/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md','docs/QA-VISUAL-MOTION-CHECKLIST.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md']){
+  const doc=read(f);assert.match(doc,/arsitektur naratif adaptif/i,f);assert.match(doc,/bukan urutan wajib/i.test(doc)?/bukan urutan wajib/i:/hanya opsi/i,f);
+  assert.doesNotMatch(doc,/Gunakan storyboard Master MASALAH|8 tahap \*\*naratif\*\*|alokasi scene dan 8 tahap/,f);
+ }
+ assert.match(creative,/bukan urutan wajib/);assert.match(creative,/tidak memaksa konflik/i);assert.match(creative,/Hook terkunci tetap dipakai/);
+ const caps=JSON.parse(read('contracts/studio-capabilities.json')).productionStandards;
+ assert.equal(caps.projectRules,'3.1');assert.equal(caps.soundImplementationContract,'cue-track-v1');assert.equal(caps.previewOutput.productionRenderer,'remotion-native-only');
+});
+test('concept correction evidence is routed into existing QA template with untested defaults',()=>{
+ const preview=read('docs/PREVIEW-VIDEO-OUTPUT-CONTRACT.md'),qa=read('docs/QA-VISUAL-MOTION-CHECKLIST.md'),report=read('templates/addon-starter/QA-REPORT.md');
+ for(const d of [preview,qa]){assert.match(d,/critical\/major/);assert.match(d,/glyph/);assert.match(d,/recheck/);assert.match(d,/blocker/i);}
+ assert.match(report,/Candidate before\/after version or SHA[^\n]*BELUM DIUJI/);
+ assert.match(report,/Known open critical\/major: BELUM DIUJI \(not zero\)/);
+ assert.doesNotMatch(report,/\| PASS \|/);
 });
