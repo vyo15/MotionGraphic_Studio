@@ -1,0 +1,9 @@
+import React from "react";
+import {AbsoluteFill,Interactive,interpolate,Easing,useCurrentFrame} from "remotion";
+import {Room,Photo,Parcel,Printer,Letter,Wallet,Coin,Notebook,Phone,Motor,Laptop,Brother,Arm,Fly} from "../components/Art";
+export const Scene08:React.FC=()=>{const frame=useCurrentFrame();const E=(a:number,b:number)=>interpolate(frame,[a,b],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:Easing.inOut(Easing.cubic)});const loss=frame>=37&&frame<65||frame>=100&&frame<130;const outline=frame>=37&&frame<55||frame>=100&&frame<119;const color=frame<65?"#4c737a":frame<130?"#b8bdbd":"#b66e4e";const pulse=.55+.45*Math.sin(frame*.28)**2;return <AbsoluteFill>
+<Interactive.Div name="S08 — Lingkungan" data-qa-track="S08 — Lingkungan" style={{position:"absolute",left:0,top:0,width:1080,height:1920,translate:"0px 0px",scale:1,rotate:"0deg"}}><Room lux={true} desk={false} two={false} night={0}/></Interactive.Div>
+<Interactive.Div name="S08 — Motor — state" data-qa-track="S08 — Motor — state" style={{position:"absolute",left:500,top:520,width:330,height:180,translate:"0px 0px",scale:1,rotate:"0deg",opacity:loss&&!outline?0:1}}><Motor color={color} missing={loss} pulse={pulse}/></Interactive.Div>
+<Interactive.Div name="S08 — Laptop — state" data-qa-track="S08 — Laptop — state" style={{position:"absolute",left:640,top:815,width:280,height:191,translate:"0px 0px",scale:1,rotate:"0deg",opacity:loss&&!outline?0:1}}><Laptop color={color} missing={loss} pulse={pulse}/></Interactive.Div>
+<Interactive.Div name="S08 — Indikator kehilangan" data-qa-track="S08 — Indikator kehilangan" style={{position:"absolute",left:415,top:780,width:180,height:70,translate:"0px 0px",scale:1,rotate:"0deg",opacity:loss?pulse:0}}><div style={{fontFamily:"MG Inter, Arial",fontSize:38,color:"#f8efe1",fontWeight:600,textAlign:"center"}}>{frame<65?"1×":"2×"}</div></Interactive.Div>
+</AbsoluteFill>;};

@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "d3f23ac622acc0f6c65dd300b0645f0d22137d4f26996386b023c03531114d9f",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "introduce",
+      "motion": "establish",
+      "focusTarget": "S01 — Surat beasiswa",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Opening — awal beat",
+      "stateOut": "Opening — hasil ditahan",
+      "handoff": {
+        "type": "start",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 140
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S01 — Surat beasiswa"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S02 — Foto keluarga",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Keluarga — awal beat",
+      "stateOut": "Keluarga — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 94
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S02 — Foto keluarga"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S03 — Dompet",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Ngirit — opsi C — awal beat",
+      "stateOut": "Ngirit — opsi C — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 102
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S03 — Dompet"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S04 — Abang — karakter soft",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Abang boros — awal beat",
+      "stateOut": "Abang boros — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 102
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S04 — Abang — karakter soft"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S05 — HP — satu notifikasi",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Permintaan uang — awal beat",
+      "stateOut": "Permintaan uang — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 132
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S05 — HP — satu notifikasi"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S06 — Celah kamar",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Kos berdua — awal beat",
+      "stateOut": "Kos berdua — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 72
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S06 — Celah kamar"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S07 — Abang — karakter soft",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Kos abang — awal beat",
+      "stateOut": "Kos abang — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 72
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S07 — Abang — karakter soft"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S08 — Motor — state",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Motor dan laptop — awal beat",
+      "stateOut": "Motor dan laptop — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 110
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S08 — Motor — state"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S08 — Motor — state",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Motor dan laptop — awal beat",
+      "stateOut": "Motor dan laptop — hasil ditahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 43
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S08 — Motor — state"
+      ]
+    },
+    {
+      "beatIndex": 9,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S09 — Surat beasiswa",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Beasiswa — awal beat",
+      "stateOut": "Beasiswa — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 93
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S09 — Surat beasiswa"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S10 — HP — panggilan Bapak",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Telepon Bapak — awal beat",
+      "stateOut": "Telepon Bapak — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 92
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S10 — HP — panggilan Bapak"
+      ]
+    },
+    {
+      "beatIndex": 11,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S10 — HP — panggilan Bapak",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Telepon Bapak — awal beat",
+      "stateOut": "Telepon Bapak — hasil ditahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 102
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S10 — HP — panggilan Bapak"
+      ]
+    },
+    {
+      "beatIndex": 12,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S11 — Gebrakan tangan",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Klimaks — awal beat",
+      "stateOut": "Klimaks — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 82
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S11 — Gebrakan tangan"
+      ]
+    },
+    {
+      "beatIndex": 13,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S12 — Foto keluarga",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Refleksi — awal beat",
+      "stateOut": "Refleksi — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 177
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S12 — Foto keluarga"
+      ]
+    },
+    {
+      "beatIndex": 14,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S12 — Foto keluarga",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Refleksi — awal beat",
+      "stateOut": "Refleksi — hasil ditahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 57
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S12 — Foto keluarga"
+      ]
+    },
+    {
+      "beatIndex": 15,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "S12 — Foto keluarga",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Refleksi — awal beat",
+      "stateOut": "Refleksi — hasil ditahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S12 — Foto keluarga"
+      ]
+    },
+    {
+      "beatIndex": 16,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "S13 — Judul cover",
+      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
+      "stateIn": "Cover silent — awal beat",
+      "stateOut": "Cover silent — hasil ditahan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 102
+      },
+      "camera": null,
+      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "editableTargets": [
+        "S13 — Judul cover"
+      ]
+    }
+  ]
+}

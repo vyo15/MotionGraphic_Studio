@@ -1,0 +1,107 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "KisahPerantauan",
+  "slug": "kisah-perantauan",
+  "title": "Kisah Perantauan",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1890,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showVoiceOver": false,
+    "voiceoverGain": 1,
+    "showReferenceAudio": true,
+    "referenceGain": 1
+  },
+  "editableContract": "studio-direct-v4",
+  "productionStage": "draft",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "designContract": "compact-balanced-v1",
+  "segments": [
+    {
+      "id": "KisahPerantauanS01",
+      "title": "S01 Opening",
+      "startFrame": 0,
+      "durationInFrames": 158
+    },
+    {
+      "id": "KisahPerantauanS02",
+      "title": "S02 Keluarga",
+      "startFrame": 158,
+      "durationInFrames": 112
+    },
+    {
+      "id": "KisahPerantauanS03",
+      "title": "S03 Ngirit — opsi C",
+      "startFrame": 270,
+      "durationInFrames": 120
+    },
+    {
+      "id": "KisahPerantauanS04",
+      "title": "S04 Abang boros",
+      "startFrame": 390,
+      "durationInFrames": 120
+    },
+    {
+      "id": "KisahPerantauanS05",
+      "title": "S05 Permintaan uang",
+      "startFrame": 510,
+      "durationInFrames": 150
+    },
+    {
+      "id": "KisahPerantauanS06",
+      "title": "S06 Kos berdua",
+      "startFrame": 660,
+      "durationInFrames": 90
+    },
+    {
+      "id": "KisahPerantauanS07",
+      "title": "S07 Kos abang",
+      "startFrame": 750,
+      "durationInFrames": 90
+    },
+    {
+      "id": "KisahPerantauanS08",
+      "title": "S08 Motor dan laptop",
+      "startFrame": 840,
+      "durationInFrames": 189
+    },
+    {
+      "id": "KisahPerantauanS09",
+      "title": "S09 Beasiswa",
+      "startFrame": 1029,
+      "durationInFrames": 111
+    },
+    {
+      "id": "KisahPerantauanS10",
+      "title": "S10 Telepon Bapak",
+      "startFrame": 1140,
+      "durationInFrames": 230
+    },
+    {
+      "id": "KisahPerantauanS11",
+      "title": "S11 Klimaks",
+      "startFrame": 1370,
+      "durationInFrames": 100
+    },
+    {
+      "id": "KisahPerantauanS12",
+      "title": "S12 Refleksi",
+      "startFrame": 1470,
+      "durationInFrames": 300
+    },
+    {
+      "id": "KisahPerantauanS13",
+      "title": "S13 Cover silent",
+      "startFrame": 1770,
+      "durationInFrames": 120
+    }
+  ]
+}

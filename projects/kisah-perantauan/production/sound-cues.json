@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "notes": "Cue review plan only; every new SFX explicitly omitted pending legal recording and listening. No sound ACC.",
+  "cues": [
+    {
+      "id": "cue-01",
+      "scene": "S01",
+      "action": "Printer & packing",
+      "status": "omit",
+      "startFrame": 0,
+      "endFrame": 0,
+      "impactFrame": 0,
+      "motionSound": {
+        "target": "S01 — Surat beasiswa",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-02",
+      "scene": "S02",
+      "action": "Foto keluarga",
+      "status": "omit",
+      "startFrame": 158,
+      "endFrame": 158,
+      "impactFrame": 158,
+      "motionSound": {
+        "target": "S02 — Foto keluarga",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    },
+    {
+      "id": "cue-03",
+      "scene": "S03",
+      "action": "Dompet, koin, pensil, lalat",
+      "status": "omit",
+      "startFrame": 270,
+      "endFrame": 270,
+      "impactFrame": 270,
+      "motionSound": {
+        "target": "S03 — Dompet",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-04",
+      "scene": "S04",
+      "action": "Abang",
+      "status": "omit",
+      "startFrame": 390,
+      "endFrame": 390,
+      "impactFrame": 390,
+      "motionSound": {
+        "target": "S04 — Abang — karakter soft",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    },
+    {
+      "id": "cue-05",
+      "scene": "S05",
+      "action": "Getar HP",
+      "status": "omit",
+      "startFrame": 510,
+      "endFrame": 510,
+      "impactFrame": 510,
+      "motionSound": {
+        "target": "S05 — HP — satu notifikasi",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-06",
+      "scene": "S06",
+      "action": "Kamar sempit",
+      "status": "omit",
+      "startFrame": 660,
+      "endFrame": 660,
+      "impactFrame": 660,
+      "motionSound": {
+        "target": "S06 — Celah kamar",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    },
+    {
+      "id": "cue-07",
+      "scene": "S07",
+      "action": "Kamar luas",
+      "status": "omit",
+      "startFrame": 750,
+      "endFrame": 750,
+      "impactFrame": 750,
+      "motionSound": {
+        "target": "S07 — Abang — karakter soft",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    },
+    {
+      "id": "cue-08",
+      "scene": "S08",
+      "action": "Hilang/pengganti",
+      "status": "omit",
+      "startFrame": 840,
+      "endFrame": 840,
+      "impactFrame": 840,
+      "motionSound": {
+        "target": "S08 — Motor — state",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-09",
+      "scene": "S09",
+      "action": "Surat",
+      "status": "omit",
+      "startFrame": 1029,
+      "endFrame": 1029,
+      "impactFrame": 1029,
+      "motionSound": {
+        "target": "S09 — Surat beasiswa",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-10",
+      "scene": "S10",
+      "action": "Telepon",
+      "status": "omit",
+      "startFrame": 1140,
+      "endFrame": 1140,
+      "impactFrame": 1140,
+      "motionSound": {
+        "target": "S10 — HP — panggilan Bapak",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-11",
+      "scene": "S11",
+      "action": "Gebrakan meja",
+      "status": "omit",
+      "startFrame": 1424,
+      "endFrame": 1424,
+      "impactFrame": 1424,
+      "motionSound": {
+        "target": "S11 — Gebrakan tangan",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": true
+    },
+    {
+      "id": "cue-12",
+      "scene": "S12",
+      "action": "Refleksi",
+      "status": "omit",
+      "startFrame": 1470,
+      "endFrame": 1470,
+      "impactFrame": 1470,
+      "motionSound": {
+        "target": "S12 — Foto keluarga",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    },
+    {
+      "id": "cue-13",
+      "scene": "S13",
+      "action": "Cover silent",
+      "status": "omit",
+      "startFrame": 1770,
+      "endFrame": 1770,
+      "impactFrame": 1770,
+      "motionSound": {
+        "target": "S13 — Judul cover",
+        "event": "hold",
+        "scale": "medium",
+        "required": false,
+        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+      },
+      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "assetGap": false
+    }
+  ]
+}

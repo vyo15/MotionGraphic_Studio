@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "nativeTextTargets": [
+    {
+      "name": "S13 — Judul cover",
+      "source": "src/scenes/Scene13.tsx"
+    }
+  ],
+  "nativeVisualTargets": [
+    {
+      "name": "S01 — Lingkungan",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Foto keluarga",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Surat beasiswa",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Printer thermal",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Paket utama",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Paket siap kirim",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Dompet tertutup",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S01 — Lengan packing",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "name": "S02 — Lingkungan",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S02 — Foto keluarga",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S02 — Printer thermal",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S02 — Surat beasiswa",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S02 — Paket",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S02 — Dompet tertutup",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "name": "S03 — Lingkungan",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Foto keluarga",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Printer thermal",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Dompet",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Receh Rp500",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Receh Rp200",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Catatan pengeluaran",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Tangan membuka dompet",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Pensil",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S03 — Lalat kecil",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "name": "S04 — Lingkungan",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S04 — Motor di parkiran",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S04 — Laptop",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S04 — Paket belanja",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S04 — Speaker",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S04 — Abang — karakter soft",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "name": "S05 — Lingkungan",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Foto keluarga",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — HP — satu notifikasi",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S06 — Lingkungan",
+      "source": "src/scenes/Scene06.tsx"
+    },
+    {
+      "name": "S06 — Celah kamar",
+      "source": "src/scenes/Scene06.tsx"
+    },
+    {
+      "name": "S07 — Lingkungan",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S07 — Motor di parkiran",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S07 — Laptop",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S07 — Paket belanja",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S07 — Speaker",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S07 — Abang — karakter soft",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "name": "S08 — Lingkungan",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "name": "S08 — Motor — state",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "name": "S08 — Laptop — state",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "name": "S08 — Indikator kehilangan",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "name": "S09 — Lingkungan",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Foto keluarga",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Printer thermal",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Paket",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Surat beasiswa",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Tangan kiri",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Tangan kanan",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S10 — Lingkungan",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Foto keluarga",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Printer thermal",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Surat beasiswa",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Paket",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — HP — panggilan Bapak",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Tangan HP",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S11 — Lingkungan",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Foto keluarga",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Printer thermal",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Surat setelah benturan",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Paket setelah benturan",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — HP diturunkan",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Gebrakan tangan",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S12 — Lingkungan",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Foto keluarga",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Printer thermal",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Surat setelah benturan",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Paket setelah benturan",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — HP setelah panggilan",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Ending fade",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S13 — Lingkungan",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — Foto keluarga",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — Printer thermal",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — Surat beasiswa",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — Paket",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — Dompet",
+      "source": "src/scenes/Scene13.tsx"
+    }
+  ],
+  "propsTextTargets": [
+    {
+      "name": "Catatan pengeluaran — source",
+      "source": "src/components/Art.tsx"
+    },
+    {
+      "name": "Notifikasi keluarga — source",
+      "source": "src/components/Art.tsx"
+    },
+    {
+      "name": "Guide narasi — source JSON",
+      "source": "src/components/Guide.tsx"
+    }
+  ],
+  "guiVerification": "unverified"
+}

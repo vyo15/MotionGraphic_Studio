@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "scene": "S01 Opening",
+      "startFrame": 0,
+      "endFrame": 158,
+      "text": "Gue dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantauan.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S02 Keluarga",
+      "startFrame": 158,
+      "endFrame": 270,
+      "text": "Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S03 Ngirit — opsi C",
+      "startFrame": 270,
+      "endFrame": 390,
+      "text": "Pas ekonomi keluarga jatuh, gue mati-matian ngirit.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S04 Abang boros",
+      "startFrame": 390,
+      "endFrame": 510,
+      "text": "Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S05 Permintaan uang",
+      "startFrame": 510,
+      "endFrame": 660,
+      "text": "Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S06 Kos berdua",
+      "startFrame": 660,
+      "endFrame": 750,
+      "text": "Di perantauan, gue ngekos di kamar sempit berdua sama temen.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S07 Kos abang",
+      "startFrame": 750,
+      "endFrame": 840,
+      "text": "Sedangkan abang gue ngekos di tempat luas sendirian.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S08 Motor dan laptop",
+      "startFrame": 840,
+      "endFrame": 968,
+      "text": "Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S08 Motor dan laptop",
+      "startFrame": 968,
+      "endFrame": 1029,
+      "text": "Tapi, Bapak tetap aja beliin.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S09 Beasiswa",
+      "startFrame": 1029,
+      "endFrame": 1140,
+      "text": "Sampai akhirnya, gue berhasil dapat beasiswa sambil jualan.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S10 Telepon Bapak",
+      "startFrame": 1140,
+      "endFrame": 1250,
+      "text": "Gue senang banget, langsung telepon Bapak buat kasih kabar baik.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S10 Telepon Bapak",
+      "startFrame": 1250,
+      "endFrame": 1370,
+      "text": "Tapi, responnya malah bilang, \"Jangan lupa kasih abang.\"",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S11 Klimaks",
+      "startFrame": 1370,
+      "endFrame": 1470,
+      "text": "Detik itu juga, gue nangis. Capek banget rasanya.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S12 Refleksi",
+      "startFrame": 1470,
+      "endFrame": 1665,
+      "text": "Sekarang, gue memaafkan. Mungkin ada alasan di balik sikap Bapak yang gak gue pahamin.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S12 Refleksi",
+      "startFrame": 1665,
+      "endFrame": 1740,
+      "text": "Tapi, sesaknya masih keingat sampai sekarang.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Draft guide; phrase alignment not verified"
+    },
+    {
+      "scene": "S12 Refleksi",
+      "startFrame": 1740,
+      "endFrame": 1770,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Silent hold/cover"
+    },
+    {
+      "scene": "S13 Cover silent",
+      "startFrame": 1770,
+      "endFrame": 1890,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Silent hold/cover"
+    }
+  ]
+}

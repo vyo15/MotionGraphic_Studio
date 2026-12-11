@@ -1,0 +1,2577 @@
+{
+  "schemaVersion": 1,
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "narrationHash": "d3f23ac622acc0f6c65dd300b0645f0d22137d4f26996386b023c03531114d9f",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S01 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Surat beasiswa",
+      "space": "screen",
+      "protected": true,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S01 — Surat beasiswa",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Paket utama",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 560,
+            "y": 985,
+            "w": 340,
+            "h": 204
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 560,
+            "y": 985,
+            "w": 340,
+            "h": 204
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Paket utama",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Paket siap kirim",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 700,
+            "y": 925,
+            "w": 220,
+            "h": 132
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 700,
+            "y": 925,
+            "w": 220,
+            "h": 132
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Paket siap kirim",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Dompet tertutup",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 160,
+            "y": 1190,
+            "w": 210,
+            "h": 121
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 160,
+            "y": 1190,
+            "w": 210,
+            "h": 121
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Dompet tertutup",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S01 — Lengan packing",
+      "space": "screen",
+      "protected": false,
+      "start": 0,
+      "end": 158,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 605,
+            "y": 1006,
+            "w": 190,
+            "h": 354
+          }
+        },
+        {
+          "frame": 157,
+          "value": {
+            "x": 605,
+            "y": 1006,
+            "w": 190,
+            "h": 354
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S01 — Lengan packing",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene01.tsx"
+    },
+    {
+      "id": "S02 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S02 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S02 — Foto keluarga",
+      "space": "screen",
+      "protected": true,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S02 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S02 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S02 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S02 — Surat beasiswa",
+      "space": "screen",
+      "protected": false,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S02 — Surat beasiswa",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S02 — Paket",
+      "space": "screen",
+      "protected": false,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S02 — Paket",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S02 — Dompet tertutup",
+      "space": "screen",
+      "protected": false,
+      "start": 158,
+      "end": 270,
+      "keys": [
+        {
+          "frame": 158,
+          "value": {
+            "x": 165,
+            "y": 1170,
+            "w": 240,
+            "h": 138
+          }
+        },
+        {
+          "frame": 269,
+          "value": {
+            "x": 165,
+            "y": 1170,
+            "w": 240,
+            "h": 138
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S02 — Dompet tertutup",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene02.tsx"
+    },
+    {
+      "id": "S03 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S03 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Dompet",
+      "space": "screen",
+      "protected": true,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 125,
+            "y": 890,
+            "w": 270,
+            "h": 155
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 125,
+            "y": 890,
+            "w": 270,
+            "h": 155
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S03 — Dompet",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Receh Rp500",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 200,
+            "y": 1090,
+            "w": 58,
+            "h": 40
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 200,
+            "y": 1090,
+            "w": 58,
+            "h": 40
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Receh Rp500",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Receh Rp200",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 270,
+            "y": 1110,
+            "w": 58,
+            "h": 40
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 270,
+            "y": 1110,
+            "w": 58,
+            "h": 40
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Receh Rp200",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Catatan pengeluaran",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 405,
+            "y": 865,
+            "w": 510,
+            "h": 415
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 405,
+            "y": 865,
+            "w": 510,
+            "h": 415
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S03 — Catatan pengeluaran",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Tangan membuka dompet",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 125,
+            "y": 975,
+            "w": 170,
+            "h": 315
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 125,
+            "y": 975,
+            "w": 170,
+            "h": 315
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Tangan membuka dompet",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Pensil",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 306,
+            "y": 1121,
+            "w": 150,
+            "h": 12
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 306,
+            "y": 1121,
+            "w": 150,
+            "h": 12
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Pensil",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S03 — Lalat kecil",
+      "space": "screen",
+      "protected": false,
+      "start": 270,
+      "end": 390,
+      "keys": [
+        {
+          "frame": 270,
+          "value": {
+            "x": 250,
+            "y": 850,
+            "w": 37,
+            "h": 27
+          }
+        },
+        {
+          "frame": 389,
+          "value": {
+            "x": 250,
+            "y": 850,
+            "w": 37,
+            "h": 27
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S03 — Lalat kecil",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene03.tsx"
+    },
+    {
+      "id": "S04 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S04 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S04 — Motor di parkiran",
+      "space": "screen",
+      "protected": false,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 565,
+            "y": 590,
+            "w": 190,
+            "h": 104
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 565,
+            "y": 590,
+            "w": 190,
+            "h": 104
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S04 — Motor di parkiran",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S04 — Laptop",
+      "space": "screen",
+      "protected": false,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 695,
+            "y": 815,
+            "w": 225,
+            "h": 154
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 695,
+            "y": 815,
+            "w": 225,
+            "h": 154
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S04 — Laptop",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S04 — Paket belanja",
+      "space": "screen",
+      "protected": false,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 680,
+            "y": 1140,
+            "w": 240,
+            "h": 144
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 680,
+            "y": 1140,
+            "w": 240,
+            "h": 144
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S04 — Paket belanja",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S04 — Speaker",
+      "space": "screen",
+      "protected": false,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 872,
+            "y": 825,
+            "w": 48,
+            "h": 100
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 872,
+            "y": 825,
+            "w": 48,
+            "h": 100
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S04 — Speaker",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S04 — Abang — karakter soft",
+      "space": "screen",
+      "protected": true,
+      "start": 390,
+      "end": 510,
+      "keys": [
+        {
+          "frame": 390,
+          "value": {
+            "x": 120,
+            "y": 595,
+            "w": 405,
+            "h": 765
+          }
+        },
+        {
+          "frame": 509,
+          "value": {
+            "x": 120,
+            "y": 595,
+            "w": 405,
+            "h": 765
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S04 — Abang — karakter soft",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene04.tsx"
+    },
+    {
+      "id": "S05 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 510,
+      "end": 660,
+      "keys": [
+        {
+          "frame": 510,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 659,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S05 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "id": "S05 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 510,
+      "end": 660,
+      "keys": [
+        {
+          "frame": 510,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 659,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S05 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "id": "S05 — HP — satu notifikasi",
+      "space": "screen",
+      "protected": true,
+      "start": 510,
+      "end": 660,
+      "keys": [
+        {
+          "frame": 510,
+          "value": {
+            "x": 330,
+            "y": 835,
+            "w": 285,
+            "h": 517
+          }
+        },
+        {
+          "frame": 659,
+          "value": {
+            "x": 330,
+            "y": 835,
+            "w": 285,
+            "h": 517
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S05 — HP — satu notifikasi",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "id": "S06 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 660,
+      "end": 750,
+      "keys": [
+        {
+          "frame": 660,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 749,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S06 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene06.tsx"
+    },
+    {
+      "id": "S06 — Celah kamar",
+      "space": "screen",
+      "protected": true,
+      "start": 660,
+      "end": 750,
+      "keys": [
+        {
+          "frame": 660,
+          "value": {
+            "x": 445,
+            "y": 1020,
+            "w": 190,
+            "h": 280
+          }
+        },
+        {
+          "frame": 749,
+          "value": {
+            "x": 445,
+            "y": 1020,
+            "w": 190,
+            "h": 280
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S06 — Celah kamar",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene06.tsx"
+    },
+    {
+      "id": "S07 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S07 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S07 — Motor di parkiran",
+      "space": "screen",
+      "protected": false,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 565,
+            "y": 590,
+            "w": 190,
+            "h": 104
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 565,
+            "y": 590,
+            "w": 190,
+            "h": 104
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S07 — Motor di parkiran",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S07 — Laptop",
+      "space": "screen",
+      "protected": false,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 695,
+            "y": 815,
+            "w": 225,
+            "h": 154
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 695,
+            "y": 815,
+            "w": 225,
+            "h": 154
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S07 — Laptop",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S07 — Paket belanja",
+      "space": "screen",
+      "protected": false,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 680,
+            "y": 1140,
+            "w": 240,
+            "h": 144
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 680,
+            "y": 1140,
+            "w": 240,
+            "h": 144
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S07 — Paket belanja",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S07 — Speaker",
+      "space": "screen",
+      "protected": false,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 872,
+            "y": 825,
+            "w": 48,
+            "h": 100
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 872,
+            "y": 825,
+            "w": 48,
+            "h": 100
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S07 — Speaker",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S07 — Abang — karakter soft",
+      "space": "screen",
+      "protected": true,
+      "start": 750,
+      "end": 840,
+      "keys": [
+        {
+          "frame": 750,
+          "value": {
+            "x": 120,
+            "y": 595,
+            "w": 405,
+            "h": 765
+          }
+        },
+        {
+          "frame": 839,
+          "value": {
+            "x": 120,
+            "y": 595,
+            "w": 405,
+            "h": 765
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S07 — Abang — karakter soft",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene07.tsx"
+    },
+    {
+      "id": "S08 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 840,
+      "end": 1029,
+      "keys": [
+        {
+          "frame": 840,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1028,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S08 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "id": "S08 — Motor — state",
+      "space": "screen",
+      "protected": true,
+      "start": 840,
+      "end": 1029,
+      "keys": [
+        {
+          "frame": 840,
+          "value": {
+            "x": 500,
+            "y": 520,
+            "w": 330,
+            "h": 180
+          }
+        },
+        {
+          "frame": 1028,
+          "value": {
+            "x": 500,
+            "y": 520,
+            "w": 330,
+            "h": 180
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S08 — Motor — state",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "id": "S08 — Laptop — state",
+      "space": "screen",
+      "protected": false,
+      "start": 840,
+      "end": 1029,
+      "keys": [
+        {
+          "frame": 840,
+          "value": {
+            "x": 640,
+            "y": 815,
+            "w": 280,
+            "h": 191
+          }
+        },
+        {
+          "frame": 1028,
+          "value": {
+            "x": 640,
+            "y": 815,
+            "w": 280,
+            "h": 191
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S08 — Laptop — state",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "id": "S08 — Indikator kehilangan",
+      "space": "screen",
+      "protected": false,
+      "start": 840,
+      "end": 1029,
+      "keys": [
+        {
+          "frame": 840,
+          "value": {
+            "x": 415,
+            "y": 780,
+            "w": 180,
+            "h": 70
+          }
+        },
+        {
+          "frame": 1028,
+          "value": {
+            "x": 415,
+            "y": 780,
+            "w": 180,
+            "h": 70
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S08 — Indikator kehilangan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "id": "S09 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S09 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S09 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S09 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Paket",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S09 — Paket",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Surat beasiswa",
+      "space": "screen",
+      "protected": true,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 320,
+            "y": 860,
+            "w": 410,
+            "h": 487
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 320,
+            "y": 860,
+            "w": 410,
+            "h": 487
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S09 — Surat beasiswa",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Tangan kiri",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 240,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 240,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S09 — Tangan kiri",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S09 — Tangan kanan",
+      "space": "screen",
+      "protected": false,
+      "start": 1029,
+      "end": 1140,
+      "keys": [
+        {
+          "frame": 1029,
+          "value": {
+            "x": 665,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        },
+        {
+          "frame": 1139,
+          "value": {
+            "x": 665,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S09 — Tangan kanan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "id": "S10 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S10 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S10 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S10 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — Surat beasiswa",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S10 — Surat beasiswa",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — Paket",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S10 — Paket",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — HP — panggilan Bapak",
+      "space": "screen",
+      "protected": true,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 360,
+            "y": 752,
+            "w": 335,
+            "h": 608
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 360,
+            "y": 752,
+            "w": 335,
+            "h": 608
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S10 — HP — panggilan Bapak",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S10 — Tangan HP",
+      "space": "screen",
+      "protected": false,
+      "start": 1140,
+      "end": 1370,
+      "keys": [
+        {
+          "frame": 1140,
+          "value": {
+            "x": 650,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        },
+        {
+          "frame": 1369,
+          "value": {
+            "x": 650,
+            "y": 1026,
+            "w": 180,
+            "h": 334
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S10 — Tangan HP",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "id": "S11 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S11 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S11 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S11 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — Surat setelah benturan",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S11 — Surat setelah benturan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — Paket setelah benturan",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S11 — Paket setelah benturan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — HP diturunkan",
+      "space": "screen",
+      "protected": false,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 420,
+            "y": 1000,
+            "w": 180,
+            "h": 327
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 420,
+            "y": 1000,
+            "w": 180,
+            "h": 327
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S11 — HP diturunkan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S11 — Gebrakan tangan",
+      "space": "screen",
+      "protected": true,
+      "start": 1370,
+      "end": 1470,
+      "keys": [
+        {
+          "frame": 1370,
+          "value": {
+            "x": 610,
+            "y": 970,
+            "w": 210,
+            "h": 390
+          }
+        },
+        {
+          "frame": 1469,
+          "value": {
+            "x": 610,
+            "y": 970,
+            "w": 210,
+            "h": 390
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S11 — Gebrakan tangan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "id": "S12 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S12 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — Foto keluarga",
+      "space": "screen",
+      "protected": true,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "primary-object",
+      "native": true,
+      "nativeName": "S12 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S12 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — Surat setelah benturan",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S12 — Surat setelah benturan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — Paket setelah benturan",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S12 — Paket setelah benturan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — HP setelah panggilan",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 420,
+            "y": 1000,
+            "w": 180,
+            "h": 327
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 420,
+            "y": 1000,
+            "w": 180,
+            "h": 327
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S12 — HP setelah panggilan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S12 — Ending fade",
+      "space": "screen",
+      "protected": false,
+      "start": 1470,
+      "end": 1770,
+      "keys": [
+        {
+          "frame": 1470,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1769,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "transition",
+      "native": true,
+      "nativeName": "S12 — Ending fade",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "id": "S13 — Lingkungan",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ],
+      "role": "background",
+      "native": true,
+      "nativeName": "S13 — Lingkungan",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Foto keluarga",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 425,
+            "y": 615,
+            "w": 155,
+            "h": 208
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S13 — Foto keluarga",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Printer thermal",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 630,
+            "y": 700,
+            "w": 290,
+            "h": 215
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S13 — Printer thermal",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Surat beasiswa",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 145,
+            "y": 870,
+            "w": 235,
+            "h": 280
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S13 — Surat beasiswa",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Paket",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 585,
+            "y": 985,
+            "w": 330,
+            "h": 198
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S13 — Paket",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Dompet",
+      "space": "screen",
+      "protected": false,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 160,
+            "y": 1190,
+            "w": 225,
+            "h": 130
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 160,
+            "y": 1190,
+            "w": 225,
+            "h": 130
+          }
+        }
+      ],
+      "role": "secondary-object",
+      "native": true,
+      "nativeName": "S13 — Dompet",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "id": "S13 — Judul cover",
+      "space": "screen",
+      "protected": true,
+      "start": 1770,
+      "end": 1890,
+      "keys": [
+        {
+          "frame": 1770,
+          "value": {
+            "x": 120,
+            "y": 300,
+            "w": 800,
+            "h": 185
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 120,
+            "y": 300,
+            "w": 800,
+            "h": 185
+          }
+        }
+      ],
+      "role": "headline",
+      "native": true,
+      "nativeName": "S13 — Judul cover",
+      "visibility": "mounted",
+      "source": "src/scenes/Scene13.tsx"
+    }
+  ],
+  "allowedOverlaps": [],
+  "notes": "DRAFT base rectangles only, not motion geometry or measured SVG bounds. Protected focus and static content boundaries checked; actual contact, dynamic transforms, guide, overlap and native render remain unverified."
+}
