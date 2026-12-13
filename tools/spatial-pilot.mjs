@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Optional, disposable staging pilot. Never overwrites or installs an active video. */
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync} from 'node:child_process';import {randomUUID} from 'node:crypto';import {fileURLToPath,pathToFileURL} from 'node:url';import {validateAddon} from './validate-addon.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),slug='spatial-qa-pilot',id='SpatialQaPilot';
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));const write=(f,v)=>fs.writeFileSync(f,JSON.stringify(v,null,2)+'\n');
@@ -35,11 +36,11 @@ const run=(tool,args)=>spawnSync(process.execPath,[path.join(ROOT,'tools',tool),
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{
  const [mode,fault]=process.argv.slice(2);
  if(mode==='--stage'){
-  const stage=path.join(ROOT,'exports/file-change-only',slug),active=path.join(ROOT,'projects',slug);if(fs.existsSync(stage)||fs.existsSync(active))throw Error('Pilot already staged/active; no overwrite');
+  const stage=path.join(ROOT,'exports/file-change-only',slug),active=projectDirectory(ROOT,slug,{allowMissing:true});if(fs.existsSync(stage)||fs.existsSync(active))throw Error('Pilot already staged/active; no overwrite');
   if(run('scaffold-addon.mjs',[slug,id,'Spatial QA Pilot — DRAFT']).status!==0)throw Error('Scaffold failed');
-  try{const dir=instrumentPilot(path.join(stage,'projects',slug)),v=validateAddon(dir,{root:ROOT,strict:true,syntax:true});if(!v.ok)throw Error(v.errors.join('; '));console.log('[PILOT STAGED] '+stage+' — copy projects/ to Master only if you want to register pilot; dev syncs.');}catch(e){fs.rmSync(stage,{recursive:true,force:true});throw e;}
+  try{const dir=instrumentPilot(path.join(stage,'projects','minimal-editorial',slug)),v=validateAddon(dir,{root:ROOT,strict:true,syntax:true});if(!v.ok)throw Error(v.errors.join('; '));console.log('[PILOT STAGED] '+stage+' — copy projects/ to Master only if you want to register pilot; dev syncs.');}catch(e){fs.rmSync(stage,{recursive:true,force:true});throw e;}
  }else if(mode==='--fault'&&Object.hasOwn(faults,fault)){
-  const dir=path.join(ROOT,'projects',slug),m=read(path.join(dir,'motiongraphic-video.json'));if(m.id!==id||m.productionStage!=='draft'||!Object.hasOwn(m.defaultProps,'qaPilotFault'))throw Error('Only the generated diagnostic draft may run faults');
+  const dir=projectDirectory(ROOT,slug),m=read(path.join(dir,'motiongraphic-video.json'));if(m.id!==id||m.productionStage!=='draft'||!Object.hasOwn(m.defaultProps,'qaPilotFault'))throw Error('Only the generated diagnostic draft may run faults');
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-pilot-props-')),props=path.join(temp,'props.json'),out=path.join(ROOT,'qa-out',slug,'fault-'+fault+'-'+randomUUID());
   try{write(props,{qaPilotFault:fault});run('capture-spatial.mjs',[dir,'--segment',m.segments[faults[fault].segment].id,'--props',props,'--out',out]);const report=read(path.join(out,'report.json'));const found=(report.issues??[]).some(i=>faults[fault].codes.includes(i.code));console.log('[PILOT FAULT]',fault,found?'EXPECTED_ISSUE_FOUND':'NOT_VERIFIED',out);process.exitCode=found?0:2;}finally{fs.rmSync(temp,{recursive:true,force:true});}
  }else throw Error('Use --stage or --fault overflow|cursor|guide|anchor|occlusion');

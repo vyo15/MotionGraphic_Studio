@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Read-only registration/manifest parity. Never writes source, Props or generated files. */
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -27,16 +28,16 @@ export async function inspectSyncState(root=ROOT){
   let props=null,metadata=null;
   if(state?.version===2){const {parseCompositions}=await import('./studio-props-bridge.mjs');({props,metadata}=parseCompositions(rootText));}
   const projects=path.join(root,'projects');
-  for(const entry of fs.readdirSync(projects,{withFileTypes:true})){
-   if(!entry.isDirectory()||entry.name.startsWith('_')||entry.name.startsWith('.'))continue;
-   const dir=path.join(projects,entry.name),file=path.join(dir,'motiongraphic-video.json');
+  for(const entry of projectFolders(root)){
+   const dir=entry.dir,file=entry.manifest;
    if(!fs.existsSync(file)){error('Manifest hilang: projects/'+entry.name);continue;}
    try{
     const m=read(file),slug=entry.name;found.add(slug);const v=registered.get(slug);
     if(!v){error('Project belum terdaftar: '+slug+' (jalankan npm run dev)');continue;}
     const mismatch=field=>error('Katalog belum sinkron dengan manifest: '+slug+' ('+field+')');
     for(const key of ['id','slug','title','width','height','fps','durationInFrames','exportName'])if(!isDeepStrictEqual(m[key],v[key]))mismatch(key);
-    if(m.entry!==undefined&&v.source!==`projects/${slug}/${m.entry}`)mismatch('source');
+    if(m.entry!==undefined&&v.source!==`${entry.relative}/${m.entry}`)mismatch('source');
+    if(v.projectDir!==undefined&&v.projectDir!==entry.relative)mismatch('projectDir');
     const segments=(m.segments??[]).map(segmentShape);
     let cursor=0;for(const seg of segments){if(!Number.isInteger(seg.startFrame)||seg.startFrame!==cursor||!Number.isInteger(seg.durationInFrames)||seg.durationInFrames<=0)throw Error('Segment timing tidak berurutan: '+seg.id);cursor+=seg.durationInFrames;}
     if(segments.length&&cursor!==m.durationInFrames)throw Error('Segment tidak menutupi durasi video');

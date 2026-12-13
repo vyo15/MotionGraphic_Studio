@@ -6,6 +6,7 @@
  * Tidak membuat/merombak komposisi Remotion.
  */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import {resolveSceneId,resolveStateRows} from './approval-identity.mjs';
 import path from 'node:path';
@@ -74,7 +75,7 @@ function agentsText(){
  `Saat ZIP project ini diunggah ke ChatGPT/agent:\n\n`+
  `1. Baca \`motiongraphic-video.json\`, \`PROJECT-SCOPE.md\`, \`SCRIPT.md\`, \`STORYBOARD.md\`, \`PRODUCTION-STATE.json\`, lalu source \`src/Video.tsx\` dan \`src/SegmentVideo.tsx\` bila ada.\n`+
  `2. Jika tersedia dalam Master, baca \`PRODUCTION-RULES.md\` dan \`AGENTS.md\` di root.\n`+
- `3. Baca juga production/SCENE-VO-ACC-BOARD.md jika tersedia: baca seluruh VO/status; tampilkan lengkap pada review/milestone atau awal chat, target pada revisi kecil sesuai docs/SCENE-VO-ACC-WORKFLOW.md; jangan menebak approval.\n`+
+ `3. Baca juga production/SCENE-VO-ACC-BOARD.md jika tersedia: baca seluruh VO/status; tampilkan lengkap pada review/milestone atau awal chat, target pada revisi kecil sesuai docs/audio/SCENE-VO-ACC-WORKFLOW.md; jangan menebak approval.\n`+
  `4. Review scene pertama bila pengguna meminta workflow bertahap; jika meminta langsung build, kerjakan add-on lengkap tanpa menunggu approval. Revisi hanya segmen diminta.\n`+
  `5. Video lengkap = preview/render gabungan, segmen = editing detail. Sumber komponen sama; jangan flatten visual menjadi video atau screenshot.\n`+
  `6. Kirim add-on jika video baru, atau **FILE CHANGE ONLY (copy-paste/Replace)** jika revisi. Jangan menimpa project lain atau Master secara sembarangan.\n`+
@@ -121,10 +122,10 @@ export function validateProjectProduction(projectDir,m){
 
 function cli(){
  const roots=path.join(ROOT,'projects');
- const dirs=fs.existsSync(roots)?fs.readdirSync(roots,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('_')&&!x.name.startsWith('.')):[];
+ const dirs=projectFolders(ROOT);
  let failed=false;
  for(const dir of dirs){
-  const projectDir=path.join(roots,dir.name),manifestFile=path.join(projectDir,'motiongraphic-video.json');
+  const projectDir=dir.dir,manifestFile=dir.manifest;
   if(!fs.existsSync(manifestFile))continue;
   const m=JSON.parse(fs.readFileSync(manifestFile,'utf8'));
   if(process.argv.includes('--init'))console.log(`[PRODUKSI] ${dir.name} +${ensureProjectProductionDocs(projectDir,m).length} dokumen baru`);

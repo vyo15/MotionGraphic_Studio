@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {staticGatePlan,STATIC_GATES} from '../tools/studio-preflight.mjs';
+import {staticGatePlan,STATIC_GATES,STATIC_GATE_TIMEOUT_MS} from '../tools/studio-preflight.mjs';
+import {runFullStaticAudit} from '../tools/studio-check.mjs';
 
 test('startup, handoff and maintenance share the static gate plan; review only gets production gate',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-shared-gates-'));
@@ -38,4 +39,13 @@ test('full gate extends daily gate without duplicating production checks',()=>{
   assert.equal(full.gates.filter(x=>x.script==='qa-spatial.mjs').length,2);
   assert.equal(new Set(full.gates.map(x=>JSON.stringify([x.script,x.args]))).size,full.gates.length);
  }finally{fs.rmSync(root,{recursive:true,force:true})}
+});
+
+test('full audit uses the same per-gate timeout, no aggregate child, and blocks invalid registration',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-full-run-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));const file=path.join(root,'audit.log');fs.writeFileSync(file,'');
+ assert.equal(STATIC_GATE_TIMEOUT_MS,300000);
+ const log={file,results:[],staticChecks(opts){assert.deepEqual(opts,{full:true,collect:true});this.results.push({script:'check-sync-state.mjs',status:'FAIL'},{script:'check-typescript.mjs',status:'BLOCKED'});}};
+ assert.throws(()=>runFullStaticAudit(log,{catalog(){assert.fail('Stale registry must not be read');}}),/Audit statis lengkap gagal/);
+ assert.match(fs.readFileSync(file,'utf8'),/BLOCKED.*QUALITY/);
+ const prepare=fs.readFileSync(new URL('../tools/prepare-studio.mjs',import.meta.url),'utf8');assert.match(prepare,/runFullStaticAudit\(log\)/);assert.doesNotMatch(prepare,/log\.run\([^\n]*studio-check\.mjs/);
 });

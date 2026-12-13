@@ -24,7 +24,7 @@ test('expressive review is explicitly a candidate, never silently enabled as a p
 test('canonical review rule is discoverable and keeps actual audio, caption safety and ACC protection explicit',()=>{
  const rule=read(c.expressiveReview.ruleOwner);
  for(const s of ['2,5 px','1,00–1,07','F0/pitch','SHA audio playback','half-open','y1470–1540','gap min 80 px','belum didukung jalur final otomatis','jangan mengarang prosody']) assert.ok(rule.includes(s),s);
- for(const f of ['docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/WORKFLOW-VO-UNIVERSAL.md','docs/QA-VISUAL-MOTION-CHECKLIST.md','docs/EDITABLE-CONTRACT.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md']){
+ for(const f of ['docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/audio/WORKFLOW-VO-UNIVERSAL.md','docs/production/QA-VISUAL-MOTION-CHECKLIST.md','docs/production/EDITABLE-CONTRACT.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md']){
   const text=read(f);assert.match(text,/WORKFLOW-FINAL-CAPTION\.md/);assert.match(text,/expressive|prosody/i);
  }
 });

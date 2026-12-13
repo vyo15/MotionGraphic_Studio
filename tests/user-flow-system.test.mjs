@@ -47,3 +47,13 @@ test('cleanup --logs removes only system log files, preserves video and catalog'
   assert.ok(fs.existsSync(path.join(root,'library','catalog.json')));
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
+
+ test('daily use needs only natural prompts and three existing commands; optional brief does not force build',()=>{
+ const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+ const pkg=JSON.parse(read('package.json')),caps=JSON.parse(read('contracts/studio-capabilities.json'));
+ assert.deepEqual(caps.studioUserFlow.primaryCommands,['npm run dev','npm run zip','npm run menu']);
+ for(const command of caps.studioUserFlow.primaryCommands){assert.ok(pkg.scripts[command.split(' ').at(-1)]);assert.ok(read('BACA-SAYA.md').includes(command));}
+ const flow=read('PRODUCTION-RULES.md');assert.match(flow,/Penggunaan prompt natural/);assert.match(flow,/default Project ChatGPT khusus channel/);assert.match(flow,/ACC tetap eksplisit/);
+ for(const file of ['PROJECT-V-TUTORIAL.md','PROJECT-TITIPKAN-KISAH.md'])assert.match(read('docs/chatgpt/'+file),/Cukup prompt natural/);
+ const result=run(['--new','Cerita anak rantau','--stdout']);assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/judul\/ide = konsep; langsung build bila diminta/);assert.doesNotMatch(result.stdout,/ikuti mode langsung build/);
+});

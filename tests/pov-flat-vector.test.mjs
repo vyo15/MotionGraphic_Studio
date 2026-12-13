@@ -16,7 +16,7 @@ test('three authoring profiles, existing default and unchanged engine contracts'
  assert.equal(caps.productionStandards.designContract,'compact-balanced-v1');assert.equal(caps.remotionVersion,'4.0.538');
  assert.equal(bridge.profiles[2].status,'draft-authoring-toolkit-native-not-verified');
  for(const p of bridge.profiles[2].rules){assert.ok(read(p).includes('Tema 3'),p);assert.ok(fs.existsSync(path.join(root,p)));}
- for(const p of ['CHATGPT-READ-FIRST.md','PRODUCTION-RULES.md','docs/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/STORYBOARD-TEMPLATE-UNIVERSAL.md'])assert.match(read(p),/POV/);
+ for(const p of ['CHATGPT-READ-FIRST.md','PRODUCTION-RULES.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'])assert.match(read(p),/POV/);
  assert.doesNotMatch(read('contracts/addon.schema.json'),/creativeProfile|immersive-pov-flat-vector/);
 });
 test('IK preserves both bone lengths, bend and limits across frame samples',()=>{
@@ -74,14 +74,14 @@ test('oriented projection keeps contact anchors identical and rejects near/behin
  for(const extra of [{pitch:90},{pitch:-90},{focal:0},{near:0},{yaw:NaN}])assert.throws(()=>projectViewAnchor({x:0,y:0,z:500},{...c,...extra}));
 });
 test('POV v1.1 authoring routes to existing owners, adaptive specificity and review evidence without new runtime contract',()=>{
- const routing=read('CHATGPT-READ-FIRST.md'),story=read('docs/STORYBOARD-TEMPLATE-UNIVERSAL.md'),qa=read('docs/QA-VISUAL-MOTION-CHECKLIST.md');
+ const routing=read('CHATGPT-READ-FIRST.md'),story=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'),qa=read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md');
  for(const term of ['Cinematic Subjective POV','Storyboard §POV authoring','Portrait Camera §POV','QA Checklist §Tema 3'])assert.ok(routing.includes(term),term);
  for(const term of ['World layout','Character model sheet','Camera blocking','Performance blocking','Risk-first animatic','Cross-topic validation','bukan template isi'])assert.ok(story.includes(term),term);
  for(const term of ['Subjective camera','World/perspective','Topic specificity','Physical interaction','Continuity','BELUM DIUJI','fresh recheck','tidak perlu render tiga video'])assert.ok(qa.toLowerCase().includes(term.toLowerCase()),term);
- assert.match(read('docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/Style identity ≠ story identity/);
- assert.match(read('docs/MOTION-DIRECTION-RULES.md'),/attachment/);
- assert.match(read('docs/PORTRAIT-CAMERA-STANDARD.md'),/projectViewAnchor/);
- assert.match(read('docs/PRODUCTION-TOOLKIT.md'),/tidak wajib melewati enam studi/);
+ assert.match(read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/Style identity ≠ story identity/);
+ assert.match(read('docs/motion/MOTION-DIRECTION-RULES.md'),/attachment/);
+ assert.match(read('docs/visual/PORTRAIT-CAMERA-STANDARD.md'),/projectViewAnchor/);
+ assert.match(read('docs/production/PRODUCTION-TOOLKIT.md'),/tidak wajib melewati enam studi/);
  assert.doesNotMatch(read('contracts/addon.schema.json'),/projectViewAnchor|creativeProfile|immersive-pov-flat-vector/);
 });
 

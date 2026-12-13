@@ -4,7 +4,7 @@
   "slug": "pcunlocker-recovery-reels",
   "fps": 30,
   "durationInFrames": 1898,
-  "status": "REVIEW_REQUIRED",
+  "status": "STATIC_RESOLVED",
   "tracks": [
     {
       "file": "public/audio/voiceover/opening-s01-s02-hybrid-20261202.wav",
@@ -160,10 +160,7 @@
       "gain": 0.8
     }
   ],
-  "issues": [
-    "src/SegmentVideo.tsx:41 Audio role unresolved; no ASR",
-    "src/Video.tsx:36 Audio role unresolved; no ASR"
-  ],
+  "issues": [],
   "assets": [
     {
       "file": "production/vo-asr/11cd7e7da580d95788f0a1172406dd11e6f32468c4fa138ede60a0bb2a2d4663-8a7d8f9e3818/final-vo.wav",

@@ -14,7 +14,7 @@ Frame absolut, 30 FPS; kandidat bukan ACC/listening. `planned` hanya untuk story
 Visual onset/settle: Run fade-in 146–158, Mini Run 472–480, hero 492–508, hold 508–599. WAV CC0 exact bytes; gain awal provisional, periksa playback, masking VO dan tail. Cover tanpa VO/subtitle; SFX mini-demo sesuai aksi.
 
 ## Music direction — draft (isi adaptif untuk video baru)
-Pemilik metode: `docs/SOUND-DIRECTION-RULES.md` §5A. Contoh ini bukan jadwal musik wajib atau aset siap.
+Pemilik metode: `docs/audio/SOUND-DIRECTION-RULES.md` §5A. Contoh ini bukan jadwal musik wajib atau aset siap.
 - Mood/intent: Warm Professional Editorial; pilih groove/tempo/arrangement sesuai isi video.
 - Bed: OMIT pada starter contoh (belum ada aset musik legal yang dipilih); untuk video baru evaluasi kandidat lokal/eksternal sah dan receipt, atau catat alasan omit.
 - Beat/section: ikuti arsitektur naratif adaptif terpilih, bukan urutan hook/konflik/solusi yang wajib; rujuk narrative intent, perubahan perhatian/pemahaman dan frame aktual narration/manifest. Tentukan section, energi, accent, duck dan fade per beat; jelaskan cue/omit dan music bed/omit. Cover tetap sesuai kontrak.

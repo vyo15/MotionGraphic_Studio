@@ -1,6 +1,7 @@
 /** Preserve "Save props to code" edits performed in native Remotion Studio.
  * Source of truth stays projects/<slug>/motiongraphic-video.json.
  * Only statically inspect JSX literals; NEVER evaluate source. Refuse conflicts. */
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -146,7 +147,16 @@ export function captureStudioProps(root){
    throw new Error('Props Remotion dan manifest sama-sama diubah untuk '+owner+'. Sync dibatalkan untuk menghindari kehilangan data.');
   }
   const combined=existing?.props??structuredClone(manifest.defaultProps??{});
+  let applied=false;
   for(const patch of diff(oldProps,props)){
+   // compact-balanced-v1 full/scene default is motion-only. A native
+   // preview toggle must not persist an invalid manifest or block next dev.
+   // Preserve all other legitimate edits; legacy projects keep their props.
+   if(manifest.designContract==='compact-balanced-v1'&&patch.path.length===1&&patch.path[0]==='showSubtitles'&&(patch.remove||patch.value!==false)){
+    console.warn('[VO GUIDE] '+owner+': showSubtitles is preview-only; default remains false. Use VO-Guide for persistent narration review.');
+    continue;
+   }
+   applied=true;
    let node=combined,baseline=manifest.defaultProps??{};
    for(const key of patch.path.slice(0,-1)){
     if(!plain(node[key]))node[key]={};
@@ -161,7 +171,7 @@ export function captureStudioProps(root){
    if(patch.remove)delete node[leaf];
    else node[leaf]=patch.value;
   }
-  changesByOwner.set(owner,{file:item,manifest,props:combined,id:owner});
+  if(applied)changesByOwner.set(owner,{file:item,manifest,props:combined,id:owner});
  }
  const changes=[...changesByOwner.values()];
  // All conflicts are checked before any narration or manifest file is written.
@@ -185,8 +195,8 @@ export function captureStudioProps(root){
 }
 function rootProjectManifest(root,id){
  const base=path.join(root,'projects');
- for(const e of fs.readdirSync(base,{withFileTypes:true})){if(!e.isDirectory())continue;
-  const f=path.join(base,e.name,'motiongraphic-video.json');
+ for(const e of projectFolders(root)){
+  const f=e.manifest;
   if(fs.existsSync(f)&&JSON.parse(fs.readFileSync(f,'utf8')).id===id)return f;
  }
  return null;

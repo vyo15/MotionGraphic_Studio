@@ -1,6 +1,6 @@
 /**
  * Minimal Editorial defaults for NEW add-ons (Design System v2.1).
- * Reference: docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md.
+ * Reference: docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md.
  * Important: Native Remotion Studio editing may require literal inline style props;
  * importing tokens here does not automatically make arbitrary JSX draggable.
  * Never replace an approved project's palette or font just to match this starter.

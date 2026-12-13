@@ -6,9 +6,11 @@ import path from 'node:path';
 import {backupTimestamp,availableFile} from '../tools/export-paths.mjs';
 import {setupEnvironment} from '../tools/environment-setup.mjs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
-test('five-menu routing keeps final approval exclusively in project completion',()=>{
+test('two-category menu keeps final approval exclusively in project completion',()=>{
  const s=read('tools/studio-menu.mjs');
- assert.match(s,/const mainItems=\['Buka Remotion Studio','Render & Review Video','Export & Backup','Kelola Project','Smart Maintenance'\]/);
+ assert.match(s,/const mainItems=\['Master','Project'\]/);
+ assert.match(s,/chooseZipArgs\(\{ask\}\)/);
+ assert.match(s,/runScript\('prepare-studio.mjs',\['--maintenance'\]\)/);
  assert.match(s,/if\(fullHq\)await reviewCompletion/);
  assert.match(s,/else if\(a==='3'\)await doProjectStatus\(\)/);
  assert.match(s,/else if\(a==='4'\)await doRestore\(\)/);
@@ -32,4 +34,12 @@ test('render setup skips Whisper but retains media/browser/font/SFX checks',asyn
  for(const f of ['node_modules/@remotion/cli/remotion-cli.js','node_modules/typescript/package.json']){const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,'fixture');}
  const calls=[];const result=await setupEnvironment({root,renderOnly:true,dependencies:()=>({ok:true}),mediaSmoke:()=>{},media:()=>[{ok:true},{ok:true}],execute:(_cmd,args)=>calls.push(args),fonts:async()=>{},verify:()=>{},notify:()=>{}});
  assert.equal(result.ok,true);assert.ok(calls.some(a=>a.includes('ensure')));assert.ok(calls.some(a=>a.includes('verify')));assert.ok(!calls.some(a=>a.includes('setup')));
+});
+
+test('ZIP selection asks only Master or Project; cancel safe and unknown choice rejected',async t=>{
+ const {chooseZipArgs,handoffProjects}=await import('../tools/menu-helper.mjs');const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-zip-choice-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const dir=path.join(root,'projects/demo');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'motiongraphic-video.json'),JSON.stringify({slug:'demo',id:'Demo',title:'Demo',creativeProfile:'realistic-ui'}));
+ const run=(...answers)=>chooseZipArgs({ask:async()=>answers.shift(),projects:()=>handoffProjects(root),print:()=>{}});
+ assert.deepEqual(await run('1'),['--master-context']);assert.deepEqual(await run('2','1'),['--context','new']);assert.deepEqual(await run('2','2'),['--context','demo']);assert.equal(await run('0'),null);assert.equal(await run('2','0'),null);await assert.rejects(run('2','9'),/tidak dikenal/);
+ fs.mkdirSync(path.join(root,'projects/unknown'));await assert.rejects(run('2','2'),/layout belum didukung/);
 });

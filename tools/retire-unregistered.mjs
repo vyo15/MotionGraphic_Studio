@@ -4,6 +4,7 @@
  * retired videos that still have folders under projects/.
  */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders, projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT} from './menu-helper.mjs';
@@ -18,11 +19,10 @@ if(!Array.isArray(catalog.videos))throw new Error('Catalog invalid');
 const registered=new Set(catalog.videos.map(v=>v.slug));
 const dir=path.join(ROOT,'projects');
 const choices=[];
-for(const e of fs.readdirSync(dir,{withFileTypes:true})){
- if(!e.isDirectory()||e.isSymbolicLink()||e.name.startsWith('_')||e.name.startsWith('.'))continue;
+for(const e of projectFolders(ROOT)){
  if(registered.has(e.name))continue;
  if(!/^[a-z][a-z0-9-]{1,48}$/.test(e.name))throw new Error('Unexpected project folder: '+e.name);
- const mf=path.join(dir,e.name,'motiongraphic-video.json');
+ const mf=e.manifest;
  if(!fs.existsSync(mf))throw new Error('Folder has no manifest, review manually: projects/'+e.name);
  const m=JSON.parse(fs.readFileSync(mf,'utf8'));
  if(m.slug!==e.name)throw new Error('Manifest slug mismatch: '+e.name);
@@ -35,7 +35,7 @@ if(!choices.length)process.exit(0);
 const external=path.join(exportRoot(),'RetiredProjects');
 fs.mkdirSync(external,{recursive:true});
 for(const name of choices){
- const source=path.join(dir,name);
+ const source=projectDirectory(ROOT,name);
  if(registered.has(name))throw Error('Project became active before move: '+name);
  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
  const dst=path.join(external,name+'-'+stamp);

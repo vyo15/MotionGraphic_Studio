@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "kisah-perantauan",
+  "fps": 30,
+  "durationInFrames": 1930,
+  "status": "STATIC_RESOLVED",
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "startFrame": 0,
+      "endFrame": 420,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 430,
+      "endFrame": 1050,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "startFrame": 1069,
+      "endFrame": 1508,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s12-clean.wav",
+      "startFrame": 1510,
+      "endFrame": 1752,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/Video.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "startFrame": 0,
+      "endFrame": 142,
+      "sourceStartFrame": 0,
+      "composition": "KisahPerantauanS01",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "startFrame": 0,
+      "endFrame": 162,
+      "sourceStartFrame": 142,
+      "composition": "KisahPerantauanS02",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "startFrame": 0,
+      "endFrame": 116,
+      "sourceStartFrame": 304,
+      "composition": "KisahPerantauanS03",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 0,
+      "endFrame": 156,
+      "sourceStartFrame": 0,
+      "composition": "KisahPerantauanS04",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 0,
+      "endFrame": 110,
+      "sourceStartFrame": 156,
+      "composition": "KisahPerantauanS05",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 0,
+      "endFrame": 111,
+      "sourceStartFrame": 266,
+      "composition": "KisahPerantauanS06",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 0,
+      "endFrame": 78,
+      "sourceStartFrame": 377,
+      "composition": "KisahPerantauanS07",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "startFrame": 0,
+      "endFrame": 165,
+      "sourceStartFrame": 455,
+      "composition": "KisahPerantauanS08",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "startFrame": 0,
+      "endFrame": 111,
+      "sourceStartFrame": 0,
+      "composition": "KisahPerantauanS09",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "startFrame": 0,
+      "endFrame": 222,
+      "sourceStartFrame": 111,
+      "composition": "KisahPerantauanS10",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "startFrame": 0,
+      "endFrame": 106,
+      "sourceStartFrame": 333,
+      "composition": "KisahPerantauanS11",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/s12-clean.wav",
+      "startFrame": 0,
+      "endFrame": 242,
+      "sourceStartFrame": 0,
+      "composition": "KisahPerantauanS12",
+      "source": "src/SegmentVideo.tsx",
+      "gain": 1
+    }
+  ],
+  "issues": [],
+  "assets": [
+    {
+      "file": "production/vo-asr/0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1983822,
+      "sha256": "557523f42b705961f21704ff057cc37b1414bfabc588ff49a258ae3f0839c8e6"
+    },
+    {
+      "file": "production/vo-asr/70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1403598,
+      "sha256": "ebd54bbd31293651630564ce8d87c95fa596c4dcf271c10ff257473f766fe910"
+    },
+    {
+      "file": "production/vo-asr/75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 771918,
+      "sha256": "d2f28c5fd75bf13797815036e305e6c2b113b49cfb82b801d769e9e759802c6f"
+    },
+    {
+      "file": "production/vo-asr/81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1342158,
+      "sha256": "4b83c7718ad8a247ea0e6da6a689a1d5a64078a28f5a34b8b89071a2bf395336"
+    },
+    {
+      "file": "production/vo-asr/d52042c1b56f3505905851795ff97e15320c613f8611f91de21db530f5eaa908-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1292622,
+      "sha256": "c03c688682b77fd3897faa25876e4b906cd11a149d4a4ea0166c27556d35b8db"
+    },
+    {
+      "file": "production/vo-original/s01-s03-original-take02.mp3",
+      "role": "original",
+      "bytes": 342720,
+      "sha256": "a5192b9209cff871a695d4f78c615989ab6d40a747639dcd0cc647c132bbe903"
+    },
+    {
+      "file": "production/vo-original/s01-s03-original.mp3",
+      "role": "original",
+      "bytes": 323136,
+      "sha256": "b8a445e474b73e16c612454ac8edb20eda49863abfe8c49cec4a44697b80a2d2"
+    },
+    {
+      "file": "production/vo-original/s04-s08-original.mp3",
+      "role": "original",
+      "bytes": 495936,
+      "sha256": "12dc80b8c2efcb48ddd9506b21620dc10d57750431cd7b2ed1b9c244a98cb6e3"
+    },
+    {
+      "file": "production/vo-original/s09-s11-original.mp3",
+      "role": "original",
+      "bytes": 377280,
+      "sha256": "026ca33bbd867a92a7cb88ba483a748f5e8c1c2eaaa9ac34e0666c5a31713b46"
+    },
+    {
+      "file": "production/vo-original/s12-original.mp3",
+      "role": "original",
+      "bytes": 192960,
+      "sha256": "6176ca6f9e8be7dd0b3844ad6f855c243459990b786b51fe5038830b6d406cea"
+    },
+    {
+      "file": "public/audio/music/opening-v12-support.wav",
+      "role": "music-path",
+      "bytes": 2064044,
+      "sha256": "0c6d5a5d8caeeb0fe1eec42857af5a0534e6f3480df0cf015a4f5a1c5db7f86c"
+    },
+    {
+      "file": "public/audio/music/v14-original-piano.wav",
+      "role": "music-path",
+      "bytes": 6176044,
+      "sha256": "d5c3fbccfa7596bdb23ac7a7ca2a24b72fcde97f6274a8fce9fdcb7874a62a4e"
+    },
+    {
+      "file": "public/audio/reference-mix.m4a",
+      "role": "unknown",
+      "bytes": 1166564,
+      "sha256": "cc354ebf376f771b665774dbe8098279b29e58c1bb5b4aa32e298a48548ab162"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-foley-paper-slide.wav",
+      "role": "sfx-path",
+      "bytes": 70972,
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-foley-paper-touch.wav",
+      "role": "sfx-path",
+      "bytes": 44764,
+      "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+    },
+    {
+      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "role": "active-vo",
+      "bytes": 2013222,
+      "sha256": "81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573",
+      "media": {
+        "durationMs": 13980,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s04-s08-clean.wav",
+      "role": "active-vo",
+      "bytes": 2975718,
+      "sha256": "0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0",
+      "media": {
+        "durationMs": 20664,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "role": "active-vo",
+      "bytes": 2105382,
+      "sha256": "70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d",
+      "media": {
+        "durationMs": 14620,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "file": "public/audio/voiceover/s12-clean.wav",
+      "role": "active-vo",
+      "bytes": 1157862,
+      "sha256": "75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff",
+      "media": {
+        "durationMs": 8039.999999999999,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s24le"
+      }
+    }
+  ]
+}

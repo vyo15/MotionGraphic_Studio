@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 const project = resolve('projects/easy2boot-multiboot-reels');
 const installed = existsSync(project);
 const scene = installed ? readFileSync(resolve(project,'src/scenes/Scene01Problem.tsx'), 'utf8') : null;
-const contract = readFileSync(resolve('docs/EDITABLE-CONTRACT.md'), 'utf8');
+const contract = readFileSync(resolve('docs/production/EDITABLE-CONTRACT.md'), 'utf8');
 
 test('S01 subtitle has five distinct direct native-text call sites', {skip:!installed}, () => {
   const names = [...scene.matchAll(/<Interactive\.Text\s+name="(S01 — Subtitle [^"]+)"/g)].map(x=>x[1]);

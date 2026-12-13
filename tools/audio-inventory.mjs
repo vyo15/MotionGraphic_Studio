@@ -30,7 +30,8 @@ function walk(d) { if (!fs.existsSync(d))
     return []; if (fs.lstatSync(d).isSymbolicLink())
     throw Error('Symlink ' + d); return fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(e => { const f = path.join(d, e.name); if (e.isSymbolicLink())
     throw Error('Symlink ' + f); return e.isDirectory() ? walk(f) : e.isFile() ? [f] : []; }); }
-export function discoverPlayback(dir) {
+export function discoverPlayback(dir, {previewProps, previewComposition} = {}) {
+    const preview=previewProps!==undefined;
     const ts = require('typescript'), m = read(path.join(dir, 'motiongraphic-video.json')), files = walk(path.join(dir, 'src')).filter(f => /\.tsx?$/.test(f)), modules = new Map(), issues = new Set(), tracks = [];
     if (!Number.isFinite(m.fps) || !Number.isInteger(m.durationInFrames))
         return { tracks, issues: ['Manifest timeline unavailable'] };
@@ -139,6 +140,7 @@ export function discoverPlayback(dir) {
                 case ts.SyntaxKind.MinusToken: return a - b;
                 case ts.SyntaxKind.LessThanEqualsToken: return a <= b;
                 case ts.SyntaxKind.GreaterThanToken: return a > b;
+                case ts.SyntaxKind.GreaterThanEqualsToken: return a >= b;
             }
         }
         if (ts.isPrefixUnaryExpression(n) && n.operator === ts.SyntaxKind.ExclamationToken) {
@@ -180,7 +182,7 @@ export function discoverPlayback(dir) {
         else
             p[a.name.getText()] = !a.initializer ? true : ts.isJsxExpression(a.initializer) ? val(a.initializer.expression, env) : val(a.initializer, env);
     } return p; }
-    function issue(mod, n, msg) { if (/(?:SoundCue|Scene03ReadableSfx)/.test(path.basename(mod.f)) && !/voiceover|voiceEnabled|\bVO\b/i.test(mod.ast.text))
+    function issue(mod, n, msg) { if (!preview && /(?:SoundCue|Scene03ReadableSfx)/.test(path.basename(mod.f)) && !/voiceover|voiceEnabled|\bVO\b/i.test(mod.ast.text))
         return; issues.add(rel(dir, mod.f) + ':' + (mod.ast.getLineAndCharacterOfPosition(n.getStart()).line + 1) + ' ' + msg); }
     function body(fn, props, ctx, depth) { if (depth > 35) {
         issues.add('Component recursion limit');
@@ -253,18 +255,19 @@ export function discoverPlayback(dir) {
             if (tag === 'Audio' || tag === 'Html5Audio') {
                 const raw = p.src, context = (ctx.name ?? '') + ' ' + n.getText() + ' ' + mod.f;
                 const voice = /voiceover|voiceOver|voiceEnabled|\bVO\b/i.test(context);
-                const sound = /\/sfx\/|SFX|musicFileName|SoundCue|Scene03ReadableSfx/i.test(context);
-                if (sound && !voice)
+                const music = typeof raw==='string' && /\/audio\/music\//i.test(raw);
+                const sound = music || /\/sfx\/|SFX|musicFileName|SoundCue|Scene03ReadableSfx/i.test(context);
+                if (sound && !voice && !preview)
                     return;
                 if (sound && voice) {
                     issue(mod, n, 'Conflicting VO/SFX role');
                     return;
                 }
-                if (!voice) {
-                    if (!sound)
-                        issue(mod, n, 'Audio role unresolved; no ASR');
+                if (!voice && !sound) {
+                    issue(mod, n, 'Audio role unresolved; no ASR');
                     return;
                 }
+                if(preview&&(p.muted===true||p.volume===0))return;
                 if (ctx.uncertain || typeof raw !== 'string' || !raw.startsWith('videos/' + m.slug + '/') || p.__unknown) {
                     issue(mod, n, 'VO playback unresolved; no ASR');
                     return;
@@ -280,7 +283,8 @@ export function discoverPlayback(dir) {
                     issue(mod, n, 'Empty VO range');
                     return;
                 }
-                tracks.push({ file: rel(dir, f), startFrame: ctx.start, endFrame: end, sourceStartFrame: trim, composition: ctx.composition, source: rel(dir, mod.f), gain: typeof p.volume === 'number' ? p.volume : null });
+                tracks.push({ file: rel(dir, f), startFrame: ctx.start, endFrame: end, sourceStartFrame: trim, composition: ctx.composition, source: rel(dir, mod.f), gain: typeof p.volume === 'number' ? p.volume : preview&&p.volume===undefined?1:null, ...(preview?{role:voice?'vo':music?'music':'sfx'}:{}) });
+                if(preview&&p.volume!==undefined&&typeof p.volume!=='number')issue(mod,n,'Audio gain unresolved');
                 return;
             }
             if (/^[A-Z]/.test(tag)) {
@@ -306,20 +310,20 @@ export function discoverPlayback(dir) {
         return false;
     } }
     const full = lookup(m.exportName ?? 'Video', load(entry).env, 0);
-    if (full?.node)
-        body(full, m.defaultProps ?? {}, { start: 0, end: m.durationInFrames, composition: 'full' }, 0);
-    else
-        issues.add('Video export unresolved');
+    if(!preview||previewComposition==='full'){
+      if (full?.node) body(full, preview?previewProps:m.defaultProps ?? {}, { start: 0, end: m.durationInFrames, composition: 'full' }, 0);
+      else issues.add('Video export unresolved');
+    }
     const seg = path.join(dir, 'src/SegmentVideo.tsx');
     if (files.includes(seg)) {
         const fn = lookup('SegmentVideo', load(seg).env, 0);
         if (fn?.node)
             for (const [i, s] of (m.segments ?? []).entries())
-                body(fn, { ...m.defaultProps, segmentIndex: i }, { start: 0, end: s.durationInFrames, composition: s.id }, 0);
+                if(!preview||previewComposition===s.id)body(fn, { ...(preview?previewProps:m.defaultProps), segmentIndex: i }, { start: 0, end: s.durationInFrames, composition: s.id }, 0);
     }
     // Detect literal voice source references not accounted for, rather than silently calling them unused.
     const resolved = new Set(tracks.map(t => t.file));
-    for (const f of files) {
+    for (const f of preview?[]:files) {
         const text = fs.readFileSync(f, 'utf8');
         for (const match of text.matchAll(/staticFile\(['"]videos\/[^/'"]+\/(audio\/voiceover\/[^'"]+)['"]\)/g)) {
             const p = 'public/' + match[1];

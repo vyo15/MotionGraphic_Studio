@@ -31,3 +31,15 @@ test('native Studio edit rejects conflicting external narration changes',()=>tmp
  assert.throws(()=>captureStudioProps(dir),/KONFLIK/);
  assert.equal(JSON.parse(fs.readFileSync(narr)).beats[0].text,'Changed outside Studio');
 }));
+
+test('compact preview subtitle toggle does not poison manifest; legitimate native props still persist',()=>tmp(dir=>{
+ const {root,props,component}=create(dir);
+ const mf=path.join(dir,'projects/test-project/motiongraphic-video.json');
+ const manifest=JSON.parse(fs.readFileSync(mf));manifest.designContract='compact-balanced-v1';manifest.defaultProps.showSubtitles=false;
+ fs.writeFileSync(mf,JSON.stringify(manifest));
+ const old={...props,showSubtitles:false};const original=component(old);fs.writeFileSync(root,original);
+ saveGeneratedState(dir,original,[{id:'TestProjectVOGuide',ownerId:'TestProject',kind:'voiceGuide',defaultProps:old}]);
+ fs.writeFileSync(root,component({...old,showSubtitles:true,title:'Updated'}));
+ assert.equal(captureStudioProps(dir),1);
+ assert.deepEqual(JSON.parse(fs.readFileSync(mf)).defaultProps,{title:'Updated',showSubtitles:false});
+}));

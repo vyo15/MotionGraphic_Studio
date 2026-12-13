@@ -1,17 +1,19 @@
 /** Read-only screen-space proposals. No source edits, no inverse transform assumptions. */
 import {resolveSpatialProfile} from './spatial-profiles.mjs';
 import {rectValid,intersection,gap} from './spatial-collision.mjs';
-import {overlapAllowed,requiresText} from './spatial-contract.mjs';
+import {overlapAllowed,requiresText,isPovContext} from './spatial-contract.mjs';
 const move=(r,dx,dy)=>({...r,x:r.x+dx,y:r.y+dy});
 const fits=(r,b)=>r.x>=b.x-.01&&r.y>=b.y-.01&&r.x+r.w<=b.x+b.w+.01&&r.y+r.h<=b.y+b.h+.01;
 const round=n=>Math.round(n*100)/100;
 const visible=a=>a?.state==='visible'&&a.opacity>0&&rectValid(a.rawBounds??a);
-const fixed=new Set(['background','container','dialog','cursor','connector','transition','vo-guide','subtitle','ui-control']);
+const fixed=new Set(['background','pov-context','container','dialog','cursor','connector','transition','vo-guide','subtitle','ui-control']);
 export function adviseLayout(m,plan,trace,report,{limit=100,narration=null}={}){
  const profile=resolveSpatialProfile(m),tracks=new Map(plan.tracks.map(t=>[t.id,t])),rows=trace.frames??[],out=[];
  const add=p=>{if(out.length<limit)out.push({...p,...(p.layerId?{nativeName:tracks.get(p.layerId)?.nativeName??null,source:tracks.get(p.layerId)?.source??null}:{}),applyPolicy:'manual-review-only',coordinateSpace:'composition-screen-px',confidence:'candidate; re-capture after any change'});};
  const anchorIds=new Set((plan.objectAnchors??[]).map(g=>g.anchorId)),followers=new Set((plan.objectAnchors??[]).flatMap(g=>g.headlineIds));
- const movable=t=>t?.native===true&&!anchorIds.has(t.id)&&t.space!=='world'&&!fixed.has(t.role)&&!t.parentId&&!plan.tracks.some(x=>x.parentId===t.id);
+ const povContext=plan.tracks.filter(isPovContext);
+ // No independent editorial translations/scale/centering of connected POV shots.
+ const movable=t=>t?.native===true&&!povContext.some(c=>c.start<t.end&&t.start<c.end)&&!anchorIds.has(t.id)&&t.space!=='world'&&!fixed.has(t.role)&&!t.parentId&&!plan.tracks.some(x=>x.parentId===t.id);
  const activeRows=t=>rows.filter(r=>r.frame>=t.start&&r.frame<t.end);
  // Validate a constant screen delta against ALL supplied frames where the track is visible.
  const safeDelta=(t,dx,dy)=>{let count=0;for(const row of activeRows(t)){const a=row.rects.find(x=>x.id===t.id);if(!a||!visible(a))continue;count++;const r=move(a.rawBounds??a,dx,dy);if(a.textBounds&&rectValid(a.textBounds)&&!fits(move(a.textBounds,dx,dy),profile.visual))return false;if(!fits(r,profile.visual))return false;for(const b of row.rects){const bt=tracks.get(b.id);if(b.id===t.id||!bt||bt.role==='background'||!visible(b)||overlapAllowed(plan,t,bt,row.frame))continue;const br=b.visibleBounds??b;const min=Math.max(t.minGap??0,bt.minGap??0);if(intersection(r,br)||gap(r,br)<min)return false;} }return count>0;};

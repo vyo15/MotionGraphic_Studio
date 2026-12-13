@@ -18,7 +18,7 @@ before(async()=>{
  sandbox=fs.mkdtempSync(path.join(os.tmpdir(),'mg-studio-test-'));
  const fixtureRoot=path.join(sandbox,'Master');
  const copy=rel=>{const dest=path.join(fixtureRoot,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(ROOT,rel),dest);};
- for(const rel of ['tools/menu-helper.mjs','tools/studio-history.mjs','tools/export-paths.mjs','tools/studio-quality.mjs','tools/spatial-profiles.mjs','contracts/spatial-profiles.json'])copy(rel);
+ for(const rel of ['tools/menu-helper.mjs','tools/project-paths.mjs','tools/studio-history.mjs','tools/export-paths.mjs','tools/studio-quality.mjs','tools/file-tree.mjs','tools/spatial-profiles.mjs','contracts/spatial-profiles.json'])copy(rel);
  // Use the installed host TypeScript package, not a download or Windows symlink.
  const tsRoot=path.dirname(createRequire(import.meta.url).resolve('typescript/package.json'));
  fs.cpSync(tsRoot,path.join(fixtureRoot,'node_modules','typescript'),{recursive:true});
@@ -80,4 +80,13 @@ legacyTest('output package has stable source audio references',()=>{
   assert.ok(m.defaultProps.audioTimeline.length>=1);
   for(const track of m.defaultProps.audioTimeline){assert.equal(track.enabled,false);if(track.src)assert.ok(fs.existsSync(path.join(ROOT,'projects',slug,'public',track.src)));}
  }
+});
+
+test('critical audio findings count even if geometry fills the 120-row display',()=>{
+ const file=path.join(temp,'motiongraphic-video.json'),original=fs.readFileSync(file,'utf8');
+ try{
+  const m=JSON.parse(original);m.defaultProps.audioTimeline=[{id:'missing',src:'not-present.wav',enabled:true,startFrame:0,durationFrames:30}];fs.writeFileSync(file,JSON.stringify(m));
+  fs.writeFileSync(source,'export const Video=()=> <>'+Array.from({length:121},(_,i)=>`<Interactive.Div name="Layer${i}" style={{left:1200,top:${200+i*150},width:100,height:100}}/>`).join('')+'</>');
+  const qa=checkQuality(slug);assert.equal(qa.issues.length,120);assert.equal(qa.issues.some(x=>x.level==='error'),false);assert.equal(qa.summary.errors,1);assert.ok(qa.summary.issues>=122);
+ }finally{fs.writeFileSync(file,original);}
 });

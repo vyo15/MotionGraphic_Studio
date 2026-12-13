@@ -1,5 +1,6 @@
 /** Session-scoped spatial QA. Reuses capture-spatial CLI; never edits project source. */
 import {trackWorkspaceChild} from './production-lock.mjs';
+import { registeredProjectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -14,7 +15,7 @@ export function spatialProjects(root){
  const catalog=read(path.join(root,'library/catalog.json'));
  return catalog.videos.map(v=>{
   if(!/^[a-z][a-z0-9-]{1,48}$/.test(v.slug))throw Error('Invalid project slug');
-  const dir=path.join(root,'projects',v.slug),m=read(path.join(dir,'motiongraphic-video.json'));
+  const dir=registeredProjectDirectory(root,v),m=read(path.join(dir,'motiongraphic-video.json'));
   const plan=path.join(dir,'production/spatial-plan.json');
   return {slug:v.slug,dir,m,eligible:fs.existsSync(plan)&&read(plan).geometryContract==='screen-space-v1'};
  });

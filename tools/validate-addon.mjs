@@ -77,6 +77,23 @@ function refsFromAST(sf,ts){
  };
  visit(sf);return result;
 }
+/** Static hint only: recognise imported Remotion timing APIs and frame values actually
+ * fed into a visual JSX expression. Never treats a comment/import/unused hook as motion.
+ * Does not prove animation, deterministic execution, continuity or native parity. */
+export function hasFrameMotionSignal(text,filename='scene.tsx'){
+ let ts;try{ts=require('typescript')}catch{return false;}
+ const sf=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),timing=new Set(),hooks=new Set();
+ for(const n of sf.statements)if(ts.isImportDeclaration(n)&&n.moduleSpecifier.text==='remotion'&&!n.importClause?.isTypeOnly){const bindings=n.importClause?.namedBindings;if(bindings&&ts.isNamedImports(bindings))for(const e of bindings.elements){if(e.isTypeOnly)continue;const name=e.propertyName?.text??e.name.text;if(['interpolate','spring'].includes(name))timing.add(e.name.text);if(name==='useCurrentFrame')hooks.add(e.name.text);}}
+ const call=(n,set)=>ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&set.has(n.expression.text);
+ const nodes=[];function walk(n){nodes.push(n);ts.forEachChild(n,walk);}walk(sf);
+ if(nodes.some(n=>call(n,timing)&&n.arguments.length>0))return true;
+ const owner=n=>{for(let p=n.parent;p;p=p.parent)if(ts.isFunctionLike(p))return p;return sf;};
+ const reads=(n,names)=>{let result=false;const visit=x=>{if(ts.isIdentifier(x)&&names.has(x.text)&&!(ts.isPropertyAccessExpression(x.parent)&&x.parent.name===x))result=true;else if(call(x,hooks))result=true;ts.forEachChild(x,visit);};visit(n);return result;};
+ const scopes=new Map();for(const n of nodes)if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.initializer&&call(n.initializer,hooks)){const f=owner(n);if(!scopes.has(f))scopes.set(f,new Set());scopes.get(f).add(n.name.text);}
+ for(const [f,names] of scopes){const decl=nodes.filter(n=>ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.initializer&&owner(n)===f);let changed=true;while(changed){changed=false;for(const n of decl)if(!names.has(n.name.text)&&reads(n.initializer,names)){names.add(n.name.text);changed=true;}}}
+ for(const n of nodes)if(ts.isJsxAttribute(n)&&n.initializer&&ts.isJsxExpression(n.initializer)&&n.initializer.expression){const opening=n.parent.parent,tag=opening.tagName?.getText(sf)??'';if(/(?:Guide|Caption|Subtitle|SpatialProbe|Audio|Sequence|SoundTrack|SoundCue)/i.test(tag))continue;const names=scopes.get(owner(n))??new Set();if(reads(n.initializer.expression,names))return true;}
+ return false;
+}
 export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,matchFolder=true,requireSyntax=false,production=false}={}){
  const errors=[],warnings=[];const issue=(level,msg)=>(level==='FAIL'?errors:warnings).push(msg);
  let manifest=null,files=[];
@@ -101,6 +118,7 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    assert(end===manifest.durationInFrames,'Narration baru wajib menutup seluruh durasi termasuk silent');
   }
   assert(validSlug(manifest.slug),'slug tidak valid');
+  if(Object.hasOwn(manifest,'channelProfile'))assert(['titipkan-kisah','teknologi'].includes(manifest.channelProfile),'channelProfile tidak didukung');
   assert(!matchFolder||path.basename(base)===manifest.slug,`Nama folder (${path.basename(base)}) tidak sama dengan slug (${manifest.slug})`);
   assert(/^[A-Z][A-Za-z0-9]{2,80}$/.test(manifest.id||''),'id tidak valid');
   assert(typeof manifest.title==='string'&&manifest.title.trim().length>0,'title wajib');
@@ -207,7 +225,7 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
     for(const pattern of [/\.setAttribute\s*\(/,/dangerouslySetInnerHTML/,/\.innerHTML\s*=/]){
       if(pattern.test(body))issue('FAIL','studio-direct-v4 melarang animasi DOM imperatif/HTML ter-flatten: '+pattern);
     }
-    if(!/\binterpolate\s*\(|\bspring\s*\(/.test(body))issue('WARN','Tidak ditemukan keyframe Remotion; cek apakah video memang butuh animasi');
+    if(!jsx.some(f=>hasFrameMotionSignal(fs.readFileSync(f,'utf8'),f)))issue('WARN','Tidak ditemukan sinyal motion berbasis frame Remotion; cek timing/animasi aktual');
   }
   const source=files.filter(f=>/\.(tsx?|jsx?|mjs|mts)$/.test(f));
   if(sourceCheck){

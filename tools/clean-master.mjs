@@ -22,6 +22,7 @@ export function cleanupPlan(root,{logs=false,history=false}={}){
   if(!fs.existsSync(dir))continue;if(dir!==root&&!safePath(root,dir).isDirectory())throw Error('Bukan folder log');
   for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(/\.(?:log|tmp|partial)$/i.test(e.name)){const f=path.join(dir,e.name);if(e.isSymbolicLink())throw Error('Symlink log dilarang: '+f);if(e.isFile())add(f);}
  }
+ const docs=path.join(root,'docs');if(fs.existsSync(docs)&&safePath(root,docs).isDirectory())for(const e of fs.readdirSync(docs,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){if(e.isFile()&&e.name!=='README.md'){const f=path.join(docs,e.name);safePath(root,f);retained.push({path:'docs/'+e.name,reason:'flat docs legacy candidate; SHA-256 '+sha(f)+'; compare canonical owner and backup before manual removal'});}}
  // No name-only legacy allowlist. Exact old hash remains a review hint, never auto-delete.
  const old=path.join(root,obsoleteTool);if(fs.existsSync(old)){safePath(root,old);retained.push({path:obsoleteTool,reason:sha(old)===obsoleteHash?'legacy exact hash; separate reviewed removal after backup':'local modification; retain'});}
  if(history&&fs.existsSync(path.join(root,'library','backups'))){safePath(root,path.join(root,'library','backups'));retained.push({path:'library/backups/',reason:'recovery history protected; use verified archive workflow'});}

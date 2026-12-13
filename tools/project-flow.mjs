@@ -15,13 +15,13 @@ const stages=()=>{
  return rows;
 };
 const usage=`Pakai:
-  npm run flow                        # panduan interaktif
+  npm run flow                        # panduan opsional, bukan prasyarat
   npm run flow -- --new "Judul video" [--audience "..."] [--cta "..."]
   npm run flow -- --new "Judul" --stdout   # tampilkan prompt tanpa menulis file
   npm run flow -- --status            # lihat jumlah project aktif (read-only)
   npm run flow -- --steps             # lihat seluruh alur
 `;
-const guide=(title,audience='Pengguna komputer Indonesia',cta='Ajak penonton berbagi pengalaman')=>{
+const guide=(title,audience='Belum ditentukan — sesuaikan channel dan brief',cta='Sesuai channel dan tujuan video')=>{
  const slug=slugify(title);
  return `# BRIEF CHATGPT → MOTIONGRAPHIC STUDIO
 
@@ -30,7 +30,7 @@ Slug usulan: ${slug}
 Audiens: ${audience.trim()}
 CTA: ${cta.trim()}
 
-Buat motion graphic sesuai Master aktual. Buka CHATGPT-READ-FIRST.md dan CHATGPT-HISTORY.md, ikuti mode langsung build dalam PRODUCTION-RULES.md. Satu ZIP FILE CHANGE ONLY dengan path projects/<slug>/, tidak mengubah Master. VO GUIDE mengikuti flow resmi. Jika runtime belum tersedia, laporkan batas uji.
+Buat motion graphic sesuai Master aktual. Buka CHATGPT-READ-FIRST.md dan CHATGPT-HISTORY.md, ikuti mode sesuai permintaan dalam PRODUCTION-RULES.md (judul/ide = konsep; langsung build bila diminta). Tentukan channel dan style sesuai PRODUCTION-RULES §1A. Jika diminta delivery source, satu ZIP FILE CHANGE ONLY dengan path projects/<style>/<slug>/, tidak mengubah Master. VO GUIDE mengikuti flow resmi. Jika runtime belum tersedia, laporkan batas uji.
 `;
 };
 const renderSteps=()=>console.log('\n=== USER FLOW MOTIONGRAPHIC STUDIO ===\n'+stages().map(([n,t])=>`${n}. ${t}`).join('\n')+'\n');
@@ -47,7 +47,7 @@ function savePrompt(prompt,title){
  const filename=slugify(title)+'-chatgpt.md';let dest=path.join(dir,filename),suffix=2;
  while(fs.existsSync(dest))dest=path.join(dir,`${slugify(title)}-chatgpt-${suffix++}.md`);
  fs.writeFileSync(dest,prompt,'utf8');console.log('[FLOW] Brief untuk ChatGPT: '+dest);
- console.log('[FLOW] Buka file, salin isinya ke Project ChatGPT Motion-Graphic, lalu lampirkan kontrak Master bila berubah.');
+ console.log('[FLOW] Opsional: salin brief ke V-Tutorial atau Titipkan Kisah. Prompt natural tanpa file brief juga cukup; unggah ZIP aktual bila diperlukan.');
 }
 function parse(args){
  const options={};
@@ -75,7 +75,7 @@ async function interactive(){
    const cta=await ask('CTA (Enter = default): ');
    savePrompt(guide(title,audience||undefined,cta||undefined),title);
   }else if(select==='2'){
-   console.log('\n[VALIDASI] ChatGPT menguji project sebelum delivery; startup memeriksa source.');
+   console.log('\n[VALIDASI] Periksa bukti QA delivery; startup memeriksa source sesuai profil editing.');
    console.log('[PASANG] Tutup Studio, backup, cek base hash dan ekstrak di luar Master; copy–paste–Replace ke root Master.');
    console.log('[STUDIO] npm run dev jika Studio belum berjalan; setelah copy selesai.');
   }else if(select==='3'){
@@ -86,10 +86,9 @@ async function interactive(){
    console.log('\n[VO GUIDE] Pilih komposisi <ID>VOGuide di Remotion Studio.');
    console.log('[VO] Setelah preview/revisi motion disetujui, rekam suara natural, lalu sesuaikan timing.');
   }else if(select==='5'){
-   console.log('\n[QA] Static gate otomatis saat dev; uji preview/GUI dan hasil render secara nyata.');
-   console.log('[RENDER] npm run menu → Render MP4');
-   console.log('[QA MP4] npm run qa:render -- out/nama.mp4 --src projects/<slug>');
-   console.log('[EXPORT] npm run zip (backup Master aktif); opsi engine-only khusus recovery di OPERASIONAL-STUDIO.md.');
+   console.log('\n[QA] Editing dev bukan final QA; render dan QA memakai gate sesuai profil, uji preview/GUI dan hasil aktual.');
+   console.log('[RENDER/QA] npm run menu → Project → Render Video / Quality Control.');
+   console.log('[EXPORT] npm run zip → Master atau Project (context); full backup lewat menu Master.');
   }else console.log('[FLOW] Selesai tanpa perubahan.');
  }finally{rl.close()}
 }

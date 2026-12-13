@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "original": "production/vo-original/s12-original.mp3",
+  "active": "public/audio/voiceover/s12-clean.wav",
+  "originalSha256": "6176ca6f9e8be7dd0b3844ad6f855c243459990b786b51fe5038830b6d406cea",
+  "activeSha256": "75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff",
+  "sampleRate": 48000,
+  "samples": 385920,
+  "durationSeconds": 8.04,
+  "processing": "Decode to PCM24 mono 48 kHz; preserve samples, gaps, pitch, gain and tempo; no denoise or dynamics edits.",
+  "removedSourceRangesSeconds": [],
+  "timeMapping": [
+    {
+      "sourceStartSample": 0,
+      "sourceEndSample": 385920,
+      "outputStartSample": 0,
+      "outputEndSample": 385920,
+      "operation": "retain"
+    }
+  ],
+  "frameBoundaries": [
+    1510,
+    1566,
+    1671,
+    1752,
+    1810
+  ],
+  "activeEndFrameExclusive": 1752,
+  "alignment": "Provisional acoustic pauses; no ASR/listening or native sync verification.",
+  "referencePlayback": "disabled",
+  "metrics": {
+    "integratedLufs": -17.2,
+    "truePeakDbtp": -2.9
+  }
+}

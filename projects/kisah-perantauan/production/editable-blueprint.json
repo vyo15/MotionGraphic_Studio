@@ -8,102 +8,6 @@
   ],
   "nativeVisualTargets": [
     {
-      "name": "S01 — Lingkungan",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Foto keluarga",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Surat beasiswa",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Printer thermal",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Paket utama",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Paket siap kirim",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Dompet tertutup",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S01 — Lengan packing",
-      "source": "src/scenes/Scene01.tsx"
-    },
-    {
-      "name": "S02 — Lingkungan",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S02 — Foto keluarga",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S02 — Printer thermal",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S02 — Surat beasiswa",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S02 — Paket",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S02 — Dompet tertutup",
-      "source": "src/scenes/Scene02.tsx"
-    },
-    {
-      "name": "S03 — Lingkungan",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Foto keluarga",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Printer thermal",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Dompet",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Receh Rp500",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Receh Rp200",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Catatan pengeluaran",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Tangan membuka dompet",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Pensil",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
-      "name": "S03 — Lalat kecil",
-      "source": "src/scenes/Scene03.tsx"
-    },
-    {
       "name": "S04 — Lingkungan",
       "source": "src/scenes/Scene04.tsx"
     },
@@ -116,11 +20,11 @@
       "source": "src/scenes/Scene04.tsx"
     },
     {
-      "name": "S04 — Paket belanja",
+      "name": "S04 — Speaker",
       "source": "src/scenes/Scene04.tsx"
     },
     {
-      "name": "S04 — Speaker",
+      "name": "S04 — Paket belanja",
       "source": "src/scenes/Scene04.tsx"
     },
     {
@@ -136,7 +40,31 @@
       "source": "src/scenes/Scene05.tsx"
     },
     {
+      "name": "S05 — Printer thermal",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Surat beasiswa",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Uang tunai",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Paket",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Paket siap kirim",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
       "name": "S05 — HP — satu notifikasi",
+      "source": "src/scenes/Scene05.tsx"
+    },
+    {
+      "name": "S05 — Getaran notifikasi",
       "source": "src/scenes/Scene05.tsx"
     },
     {
@@ -160,11 +88,11 @@
       "source": "src/scenes/Scene07.tsx"
     },
     {
-      "name": "S07 — Paket belanja",
+      "name": "S07 — Speaker",
       "source": "src/scenes/Scene07.tsx"
     },
     {
-      "name": "S07 — Speaker",
+      "name": "S07 — Paket belanja",
       "source": "src/scenes/Scene07.tsx"
     },
     {
@@ -184,6 +112,14 @@
       "source": "src/scenes/Scene08.tsx"
     },
     {
+      "name": "S08 — Speaker",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
+      "name": "S08 — Paket belanja",
+      "source": "src/scenes/Scene08.tsx"
+    },
+    {
       "name": "S08 — Indikator kehilangan",
       "source": "src/scenes/Scene08.tsx"
     },
@@ -200,7 +136,15 @@
       "source": "src/scenes/Scene09.tsx"
     },
     {
+      "name": "S09 — Uang tunai",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
       "name": "S09 — Paket",
+      "source": "src/scenes/Scene09.tsx"
+    },
+    {
+      "name": "S09 — Paket siap kirim",
       "source": "src/scenes/Scene09.tsx"
     },
     {
@@ -232,7 +176,15 @@
       "source": "src/scenes/Scene10.tsx"
     },
     {
+      "name": "S10 — Uang tunai",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
       "name": "S10 — Paket",
+      "source": "src/scenes/Scene10.tsx"
+    },
+    {
+      "name": "S10 — Paket siap kirim",
       "source": "src/scenes/Scene10.tsx"
     },
     {
@@ -256,11 +208,19 @@
       "source": "src/scenes/Scene11.tsx"
     },
     {
-      "name": "S11 — Surat setelah benturan",
+      "name": "S11 — Surat beasiswa",
       "source": "src/scenes/Scene11.tsx"
     },
     {
-      "name": "S11 — Paket setelah benturan",
+      "name": "S11 — Uang tunai",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Paket",
+      "source": "src/scenes/Scene11.tsx"
+    },
+    {
+      "name": "S11 — Paket siap kirim",
       "source": "src/scenes/Scene11.tsx"
     },
     {
@@ -268,7 +228,7 @@
       "source": "src/scenes/Scene11.tsx"
     },
     {
-      "name": "S11 — Gebrakan tangan",
+      "name": "S11 — Tangan melepas HP",
       "source": "src/scenes/Scene11.tsx"
     },
     {
@@ -284,11 +244,19 @@
       "source": "src/scenes/Scene12.tsx"
     },
     {
-      "name": "S12 — Surat setelah benturan",
+      "name": "S12 — Surat beasiswa",
       "source": "src/scenes/Scene12.tsx"
     },
     {
-      "name": "S12 — Paket setelah benturan",
+      "name": "S12 — Uang tunai",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Paket",
+      "source": "src/scenes/Scene12.tsx"
+    },
+    {
+      "name": "S12 — Paket siap kirim",
       "source": "src/scenes/Scene12.tsx"
     },
     {
@@ -316,12 +284,84 @@
       "source": "src/scenes/Scene13.tsx"
     },
     {
+      "name": "S13 — Uang tunai",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
       "name": "S13 — Paket",
       "source": "src/scenes/Scene13.tsx"
     },
     {
-      "name": "S13 — Dompet",
+      "name": "S13 — Paket siap kirim",
       "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "S13 — HP setelah panggilan",
+      "source": "src/scenes/Scene13.tsx"
+    },
+    {
+      "name": "Opening — Lingkungan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Kalender",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Tanaman dan ambalan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Paket siap kirim",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Meja dan bayangan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Foto keluarga",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Printer thermal",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Buku kuliah",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Gelas",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Spidol",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Lakban",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Surat beasiswa",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Paket utama dan resi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Dompet dan isi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Lengan packing",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Opening — Lengan dompet",
+      "source": "src/components/OpeningCinematicWorld.tsx"
     }
   ],
   "propsTextTargets": [
@@ -338,5 +378,5 @@
       "source": "src/components/Guide.tsx"
     }
   ],
-  "guiVerification": "unverified"
+  "guiVerification": "pending"
 }

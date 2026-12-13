@@ -6,6 +6,7 @@
  */
 import {enterWorkspace,trackWorkspaceChild} from './production-lock.mjs';
 import {spawnSync} from 'node:child_process';
+import { registeredProjectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -251,7 +252,7 @@ async function main(){
  fs.mkdirSync(outputDir,{recursive:true});fs.mkdirSync(logsDir,{recursive:true});
  let completed=0;const outputs=[];
  let propsDir=null,propsPath=null;
- const manifestPath=path.join(ROOT,'projects',video.slug,'motiongraphic-video.json');
+ const manifestPath=path.join(registeredProjectDirectory(ROOT,video),'motiongraphic-video.json');
  const quality=await import('./spatial-render-gate.mjs');
  const project=quality.classifyRenderProject(ROOT,video);
  const designContract=profile==='high'&&fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath,'utf8')).designContract:undefined;

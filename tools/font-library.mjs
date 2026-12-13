@@ -1,4 +1,5 @@
 /** One-time official OFL download and explicit new-project local font provisioning. No dependencies. */
+import { projectFolders, projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -30,14 +31,14 @@ export const LocalFonts:React.FC=()=>{const [handle]=useState(()=>delayRender('L
 export function provisionProjectFonts(root,dir){const mf=JSON.parse(fs.readFileSync(path.join(dir,'motiongraphic-video.json'),'utf8'));if(mf.designContract!=='compact-balanced-v1')return false;const local=path.join(dir,'public/fonts'),loader=path.join(dir,'src/components/LocalFonts.tsx');if(fs.existsSync(local)){verifyFontPack(local);return false;}if(!fs.existsSync(loader)||fs.readFileSync(loader,'utf8')!==STUB)throw Error('LocalFonts bukan placeholder resmi; tidak ditimpa: '+mf.slug);const source=path.join(root,'library/fonts/official');if(!fs.existsSync(source))return false;
  const statePath=path.join(dir,'PRODUCTION-STATE.json');if(fs.existsSync(statePath)){const state=JSON.parse(fs.readFileSync(statePath,'utf8'));if(state.scenes?.some(s=>/approved|locked|\bACC\b/i.test(String(s.visualApproval??s.status))||/approved|locked|\bACC\b/i.test(String(s.visual)))||/approved|locked|\bACC\b/i.test(String(state.fullVideoApproval)))throw Error('Font provisioning refused: visual already approved '+mf.slug);}
  verifyFontPack(source);fs.mkdirSync(path.dirname(local),{recursive:true});const stage=fs.mkdtempSync(path.join(path.dirname(local),'.font-copy-'));try{fs.cpSync(source,stage,{recursive:true,force:false,errorOnExist:true});verifyFontPack(stage);fs.renameSync(stage,local);try{fs.writeFileSync(loader,fontLoader(mf.slug));}catch(e){fs.rmSync(local,{recursive:true,force:true});throw e;}return true;}finally{fs.rmSync(stage,{recursive:true,force:true});}}
-export function prepareNewProjectFonts(root=ROOT){const source=path.join(root,'library/fonts/official');if(!fs.existsSync(source))return [];verifyFontPack(source);const out=[];for(const e of fs.readdirSync(path.join(root,'projects'),{withFileTypes:true})){if(!e.isDirectory()||e.name.startsWith('_')||e.name.startsWith('.'))continue;const dir=path.join(root,'projects',e.name),mf=path.join(dir,'motiongraphic-video.json');if(!fs.existsSync(mf))continue;if(provisionProjectFonts(root,dir))out.push(e.name);}return out;}
+export function prepareNewProjectFonts(root=ROOT){const source=path.join(root,'library/fonts/official');if(!fs.existsSync(source))return [];verifyFontPack(source);const out=[];for(const e of projectFolders(root)){const dir=e.dir,mf=e.manifest;if(!fs.existsSync(mf))continue;if(provisionProjectFonts(root,dir))out.push(e.name);}return out;}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{const arg=process.argv[2];if(arg==='--install'){console.log('[FONT]',await installFonts());}else if(arg==='--verify'){verifyFontPack(path.join(ROOT,'library/fonts/official'));console.log('[FONT] verified');}else throw Error('Gunakan --install (sekali) atau --verify');}catch(e){console.error('[FONT]',e.message);process.exitCode=1;}}
 
 /** Repair only this known missing asset pack, with the exact existing local loader.
  * Never rewrite source, manifest, an existing file or approval. Verify local OFL pack first. */
 export function restoreSharingPrinterFonts(root=ROOT){
  root=path.resolve(root);
- const slug='sharing-printer-lan',dir=path.join(root,'projects',slug),loader=path.join(dir,'src/components/LocalFonts.tsx'),dest=path.join(dir,'public/fonts'),source=path.join(root,'library/fonts/official');
+ const slug='sharing-printer-lan',dir=projectDirectory(root,slug,{allowMissing:true}),loader=path.join(dir,'src/components/LocalFonts.tsx'),dest=path.join(dir,'public/fonts'),source=path.join(root,'library/fonts/official');
  if(!fs.existsSync(loader))return false;
  // Refuse following symlinks for destination and source paths inside Master.
  const safe=p=>{let cur=p;while(cur!==root){try{if(fs.lstatSync(cur).isSymbolicLink())throw Error('Font recovery symlink refused: '+cur);}catch(e){if(e.code!=='ENOENT')throw e;}const next=path.dirname(cur);if(next===cur)throw Error('Font recovery outside root');cur=next;}};

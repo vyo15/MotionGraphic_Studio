@@ -1,9 +1,9 @@
 /** Supplied measured geometry, never a certificate of render provenance or glyph pixels. */
 import {validRect,contains,overlapArea} from '../templates/production-toolkit/src/animations/camera.mjs';
 import {beatAtFrame,captionMode,normalizeCoverage,validateCaptionPolicies} from './caption-policy.mjs';
-import {activeCaption,STYLE} from './caption-contract.mjs';
+import {activeCaption,STYLE,PHRASE_CONTRACT,PHRASE_STYLE} from './caption-contract.mjs';
 import {resolveSpatialProfile,resolveSocialSafeArea} from './spatial-profiles.mjs';
-import {overlapAllowed,isVisual,isContent,contentBounds,validateLayerContract,requiresText,fading} from './spatial-contract.mjs';
+import {overlapAllowed,isVisual,isContent,contentBounds,validateLayerContract,validatePovSpatialScope,isPovContext,requiresText,fading} from './spatial-contract.mjs';
 import {fingerprint} from './qa-motion-plan.mjs';
 import {rectValid,pointValid,validQuad,analyzeCollisionFrame,analyzeInteractions,intersection} from './spatial-collision.mjs';
 import {canonical} from './spatial-evidence.mjs';
@@ -28,7 +28,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
  try{
   need([1,2,3].includes(trace?.schemaVersion)&&trace.narrationHash===fingerprint(n.beats)&&trace.width===m.width&&trace.height===m.height&&trace.fps===m.fps,'Trace dimensions/FPS/hash mismatch');
   need(typeof trace.source==='string'&&trace.source.trim()&&Array.isArray(trace.frames)&&trace.frames.length>0,'Trace requires source and measured frames');
-  scope=inspectTraceScope(m,trace,{partial});validateLayerContract(plan,m.durationInFrames);
+  scope=inspectTraceScope(m,trace,{partial});validateLayerContract(plan,m.durationInFrames);validatePovSpatialScope(m,plan);
   if(plan.intelligenceContract==='visual-intelligence-v1'&&!advanced)throw Error('Enhanced plan requires schemaVersion 3 actual trace');
   const tracks=new Map(plan.tracks.map(t=>[t.id,t])),worlds=new Map(plan.worlds.map(w=>[w.id,w]));
   const profile=resolveSpatialProfile(m),guideEnabled=actual?(trace.evidence?.context?.props?.showSubtitles??m.defaultProps?.showSubtitles??plan.tracks.some(t=>t.role==='vo-guide'))===true:(m.defaultProps?.showSubtitles??plan.tracks.some(t=>t.role==='vo-guide'))===true;
@@ -54,6 +54,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
      need(a.state==='visible'&&validRect(a.rawBounds)&&rectValid(a.visibleBounds,true)&&Number.isFinite(a.opacity)&&a.opacity>0&&a.opacity<=1&&Array.isArray(a.textRects)&&typeof a.clipped==='boolean','Incomplete actual geometry '+a.id);
      need(sameRect(a,a.rawBounds)&&within(a.rawBounds,a.visibleBounds)&&within(canvas,a.visibleBounds),'Inconsistent measured/visible bounds '+a.id);
      need(a.textRects.every(r=>rectValid(r))&&(a.textBounds===null||validRect(a.textBounds)),'Invalid text bounds/rectangles '+a.id);
+     if(isPovContext(t)&&(a.textBounds||a.textRects.length||a.textVisibleBounds))emit('POV_CONTEXT_CONTAINS_TEXT',[a.id]);
      if(a.textRects.length)need(a.textBounds&&sameRect(union(a.textRects),a.textBounds),'Text rectangle union mismatch '+a.id);
      if(a.textVisibleBounds!=null)need(a.textBounds&&rectValid(a.textVisibleBounds,true)&&within(a.textBounds,a.textVisibleBounds)&&within(canvas,a.textVisibleBounds),'Invalid visible text bounds '+a.id);
      if(a.hotspot!=null)need(pointValid(a.hotspot),'Invalid cursor hotspot '+a.id);if(advanced&&a.hotspotHits!=null)need(Array.isArray(a.hotspotHits)&&new Set(a.hotspotHits).size===a.hotspotHits.length&&a.hotspotHits.every(id=>tracks.has(id)),'Invalid cursor hit stack '+a.id);
@@ -67,6 +68,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
       need(a.fontRuns.every(r=>typeof r.family==='string'&&typeof r.weight==='string'&&Number.isFinite(r.fontSize)&&r.fontSize>0&&Number.isFinite(r.effectiveFontSize)&&r.effectiveFontSize>0&&typeof r.fontReady==='boolean'&&Number.isFinite(r.lineCount)&&r.lineCount>=1),'Invalid font measurement '+a.id);
       if(requiresText(t)&&!a.fontRuns.length)emit('FONT_MEASUREMENT_MISSING',[a.id],{},'incomplete');
       if(a.textRects.length){need(Array.isArray(a.textVisibleRects)&&a.textVisibleRects.every(r=>rectValid(r)&&within(canvas,r)&&a.textRects.some(raw=>within(raw,r))),'Invalid visible text rectangles '+a.id);if(a.textVisibleRects.length)need(a.textVisibleBounds&&sameRect(union(a.textVisibleRects),a.textVisibleBounds),'Visible text union mismatch '+a.id);if(t.protected&&a.textVisibleRects.reduce((sum,r)=>sum+r.w*r.h,0)<a.textRects.reduce((sum,r)=>sum+r.w*r.h,0)-2)emit('TEXT_LINE_CLIP',[a.id]);}
+      if(isPovContext(t)&&(a.fontRuns.length||a.lineCount>0))emit('POV_CONTEXT_CONTAINS_TEXT',[a.id]);
       if(a.fontRuns.some(r=>!r.fontReady))emit('FONT_NOT_READY',[a.id],{},'incomplete');
       if(t.fontFamily&&a.fontRuns.some(r=>normalizeFamily(r.family)!==normalizeFamily(t.fontFamily)))emit('FONT_FAMILY_MISMATCH',[a.id]);
       if(t.fontWeight!==undefined&&a.fontRuns.some(r=>Number(r.weight==='normal'?400:r.weight==='bold'?700:r.weight)!==t.fontWeight))emit('FONT_WEIGHT_MISMATCH',[a.id]);
@@ -86,7 +88,7 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
      }
     }
     if(t.role==='vo-guide'&&!guideEnabled)emit('UNEXPECTED_GUIDE',[a.id]);
-    measured.set(a.id,a);const clip=t.space==='world'?worlds.get(t.worldId)?.viewport:t.role==='background'?canvas:plan.safeRect;need(validRect(clip),'Invalid clip region '+a.id);
+    measured.set(a.id,a);const clip=t.space==='world'?worlds.get(t.worldId)?.viewport:t.role==='background'||isPovContext(t)?canvas:plan.safeRect;need(validRect(clip),'Invalid clip region '+a.id);
     if(t.protected&&!contains(clip,a))emit('CLIP',[t.id],{bounds:a.rawBounds??a,region:clip});
     if(actual&&a.textBounds&&validRect(a.textBounds)&&t.protected&&!contains(a,a.textBounds,-1))emit('TEXT_OVERFLOW',[a.id],{textBounds:a.textBounds});
     if(actual&&t.protected&&a.textBounds&&a.textVisibleBounds&&(a.textVisibleBounds.w<a.textBounds.w-1||a.textVisibleBounds.h<a.textBounds.h-1))emit('TEXT_CLIP',[a.id]);
@@ -109,18 +111,21 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
      const gb=contentBounds(g.measured)??g.r;adsCheck(g.t.id,gb,f);
      if(!contains(guide,gb))emit('SUBTITLE_ISOLATION',[g.t.id],{bounds:gb,region:guide});
      for(const a of content)if(gb.y-(a.b.y+a.b.h)<profile.guideGap-.001)emit(g.t.role==='vo-guide'?'VO_GUIDE_GAP':'SUBTITLE_GAP',[a.id,g.t.id],{minimum:profile.guideGap,gap:gb.y-a.b.y-a.b.h});
+     for(const a of visible.filter(v=>isPovContext(v.t)))if(overlapArea(gb,a.r)>0)emit('POV_CONTEXT_CAPTION_OVERLAP',[a.t.id,g.t.id]);
     }
    }
-   if(m.captionContract==='word-caption-v1'){
+   if(['word-caption-v1',PHRASE_CONTRACT].includes(m.captionContract)){
+    const phrase=m.captionContract===PHRASE_CONTRACT,style=phrase?PHRASE_STYLE:STYLE;
+    if(phrase&&captionEnabled&&trace.evidence?.context?.mode==='final')emit('CINEMATIC_PREVIEW_NOT_FINAL');
     const cap=activeCaption(captionEnabled?captionWords:[],f,m.fps,n),caps=row.captions;
     if(captionEnabled&&!Array.isArray(caps))emit('CAPTION_GEOMETRY_MISSING',[],{},'incomplete');
     else if(Array.isArray(caps)){
      if(caps.length!==(cap?1:0))emit('CAPTION_WORD_COUNT',[],{expected:cap?.text??null,count:caps.length});
-     if(cap&&caps.length===1){const c=caps[0],b=c.bounds,v=c.visible;if(c.text!==cap.text.trim().toLocaleUpperCase('id')||c.startMs!==cap.startMs||c.endMs!==cap.endMs)emit('CAPTION_WORD_TIMING');
-      if(!c.fontReady||c.fontFamily!==STYLE.fontFamily||c.fontWeight!==700||Math.abs(c.fontSize-46)>.5||Math.abs(c.stroke-2)>.25||c.color!=='rgb(239, 252, 0)'||c.strokeColor!=='rgb(32, 32, 32)'||c.lines!==1||c.hidden||c.opacity<.99||c.complex||c.shapeUncertain)emit('CAPTION_STYLE_OR_VISIBILITY');
-      if(!validRect(b)||!validRect(v)||!sameRect(b,v)||!validRect(c.box)||Math.abs(c.box.x+c.box.w/2-520)>2||Math.abs(c.box.y+c.box.h/2-1505)>2||b.w>800||!contains(profile.caption??profile.safe,b))emit('CAPTION_SAFE_ZONE_OR_CLIP');
+     if(cap&&caps.length===1){const c=caps[0],b=c.bounds,v=c.visible;if(c.text!==(phrase?cap.text:cap.text.trim().toLocaleUpperCase('id'))||c.startMs!==cap.startMs||c.endMs!==cap.endMs)emit('CAPTION_WORD_TIMING');
+      if(!c.fontReady||c.fontFamily!==style.fontFamily||c.fontWeight!==style.fontWeight||Math.abs(c.fontSize-style.fontSize)>.5||Math.abs(c.stroke-style.stroke)>.25||c.color!==(phrase?'rgb(248, 244, 234)':'rgb(239, 252, 0)')||c.strokeColor!=='rgb(32, 32, 32)'||(phrase?c.lines<1||c.lines>2:c.lines!==1)||c.hidden||c.opacity<(phrase?.49:.99)||c.complex||c.shapeUncertain)emit('CAPTION_STYLE_OR_VISIBILITY');
+      if(!validRect(b)||!validRect(v)||!sameRect(b,v)||!validRect(c.box)||Math.abs(c.box.x+c.box.w/2-520)>2||Math.abs(c.box.y+c.box.h/2-1505)>2||b.w>800||!contains(phrase?{x:120,y:1450,w:800,h:110}:profile.caption??profile.safe,b))emit('CAPTION_SAFE_ZONE_OR_CLIP');
       else for(const [id,a] of measured){if(a.state==='hidden'||!isContent(tracks.get(id)))continue;const cb=contentBounds(a),minimum=profile.guideGap||80;if(cb&&b.y-(cb.y+cb.h)<minimum-.001)emit('CAPTION_OBJECT_GAP',[id],{minimum,gap:b.y-cb.y-cb.h});}
-      if(validRect(b))adsCheck('final-caption',b,f);
+      if(validRect(b)){adsCheck('final-caption',b,f);for(const a of visible.filter(v=>isPovContext(v.t)))if(overlapArea(b,a.r)>0)emit('POV_CONTEXT_CAPTION_OVERLAP',[a.t.id,'final-caption']);}
       if(visible.some(x=>['subtitle','vo-guide'].includes(x.t.role)))emit('CAPTION_DUPLICATE_TRACK');
      }
     }

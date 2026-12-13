@@ -1,7 +1,12 @@
-export const visualRoles=new Set(['visual','background','container','headline','text','primary-object','secondary-object','ui-control','dialog','cursor','connector','subtitle','transition']);
-export const isVisual=t=>visualRoles.has(t.role)&&t.role!=='background'&&t.role!=='subtitle';
-// All tracked foreground content, including labels, cursor, connectors and text inside UI.
-// Background paint is exempt. An intentional overlap does not waive caption isolation.
+export const visualRoles=new Set(['visual','background','pov-context','container','headline','text','primary-object','secondary-object','ui-control','dialog','cursor','connector','subtitle','transition']);
+export const isPovContext=t=>t?.role==='pov-context';
+export const isVisual=t=>visualRoles.has(t.role)&&t.role!=='background'&&t.role!=='subtitle'&&!isPovContext(t);
+export function validatePovSpatialScope(manifest,plan){
+ if(plan.tracks.some(isPovContext)&&manifest.designContract!=='compact-balanced-v1')throw Error('POV context requires compact-balanced-v1');
+}
+// Information-bearing foreground, including labels, cursor, connectors and text inside UI.
+// Only explicit nonessential POV context and background paint are excluded from the editorial region.
+// POV context still participates in measured overlap/occlusion and must not intersect caption bounds.
 export const isContent=t=>isVisual(t);
 export function contentBounds(rect){
  const base=rect.visibleBounds??rect;
@@ -24,6 +29,9 @@ export function validateLayerContract(plan,duration){
   if(t.source!==undefined&&(typeof t.source!=='string'||!/^src\/[A-Za-z0-9_.\/-]+\.(tsx|jsx)$/.test(t.source)||t.source.split('/').includes('..')))throw Error('Invalid track source '+t.id);
   if(t.textRequired!==undefined&&typeof t.textRequired!=='boolean')throw Error('Invalid textRequired '+t.id);
   if(t.role!==undefined&&!visualRoles.has(t.role)&&t.role!=='vo-guide')throw Error('Unknown track role '+t.id);
+  if(isPovContext(t)){
+   if(!advanced||t.space!=='screen'||t.protected!==false||t.textRequired===true||!['environment-surface','peripheral-body'].includes(t.povContextKind)||typeof t.povContextReason!=='string'||!t.povContextReason.trim()||['minFontSize','maxLines','fontFamily','fontWeight'].some(k=>t[k]!==undefined))throw Error('Invalid POV context track '+t.id);
+  }else if(t.povContextKind!==undefined||t.povContextReason!==undefined)throw Error('POV context metadata on non-context track '+t.id);
   if(t.nativeName!==undefined||strict&&t.native!==false){if(typeof t.nativeName!=='string'||!t.nativeName.trim()||native.has(t.nativeName))throw Error('Missing/duplicate nativeName '+t.id);native.add(t.nativeName);}
   if(advanced&&(!t.role||t.role==='visual'||!['visible','mounted'].includes(t.visibility)||typeof t.native!=='boolean'))throw Error('Specific role/native/visibility required '+t.id);
   if(t.minOpacity!==undefined&&(!Number.isFinite(t.minOpacity)||t.minOpacity<=0||t.minOpacity>1))throw Error('Invalid minOpacity '+t.id);
@@ -67,7 +75,8 @@ export function validateInteractions(plan,duration,ids=new Map(plan.tracks.map(t
  for(const e of events){const c=ids.get(e.cursorId),t=ids.get(e.targetId);
   if(typeof e.id!=='string'||!e.id||seen.has(e.id)||!['click','double-click','drag','selection'].includes(e.type)||!c||c.role!=='cursor'||!t||t.id===c.id||!Number.isInteger(e.frame)||!active(c,e.frame)||!active(t,e.frame))throw Error('Invalid interaction '+e.id);seen.add(e.id);
   if(e.type!=='click'&&(!Number.isInteger(e.endFrame)||e.endFrame<=e.frame||e.endFrame>=duration||!active(c,e.endFrame)))throw Error('Invalid interaction end '+e.id);
-  const end=e.endFrame??e.frame;if(!active(ids.get(e.endTargetId??e.targetId)??{start:Infinity,end:-Infinity},end))throw Error('End target inactive '+e.id);
+  const end=e.endFrame??e.frame;if([t,ids.get(e.endTargetId),ids.get(e.response?.layerId)].some(isPovContext))throw Error('POV context cannot be interaction target or response '+e.id);
+  if(!active(ids.get(e.endTargetId??e.targetId)??{start:Infinity,end:-Infinity},end))throw Error('End target inactive '+e.id);
   if(e.requireActionMarker!==undefined&&typeof e.requireActionMarker!=='boolean')throw Error('Invalid action marker policy '+e.id);
   if(e.soundCueId!==undefined&&(typeof e.soundCueId!=='string'||!e.soundCueId.trim()))throw Error('Invalid sound cue ID '+e.id);
   if(e.endTargetId!==undefined&&(!ids.has(e.endTargetId)||!active(ids.get(e.endTargetId),end)))throw Error('Invalid end target '+e.id);

@@ -2,6 +2,7 @@
 /** Soft delete: keluarkan dari Root/catalog dan pindahkan source+asset ke library/sampah. */
 import {enterWorkspace} from './production-lock.mjs';
 import fs from 'node:fs';
+import {registeredProjectDirectory} from './project-paths.mjs';
 import path from 'node:path';
 import {ROOT,readCatalog,writeCatalog,selectVideo,confirm,uniqueDir} from './menu-helper.mjs';
 import {spawnSync} from 'node:child_process';
@@ -12,7 +13,7 @@ try{
  const catalog=readCatalog();const v=await selectVideo(catalog.videos,process.argv.slice(2));
  if(v.projectDir){
   if(!process.argv.includes('--confirmed')&&!await confirm(`\nKetik HAPUS untuk mengarsipkan ${v.id}: `)){console.log('Dibatalkan.');process.exit(0)}
-  const source=path.join(ROOT,v.projectDir);
+  const source=registeredProjectDirectory(ROOT,v);
   if(!fs.existsSync(source))throw Error('Folder project tidak ditemukan: '+v.projectDir);
   folder=uniqueDir(path.join(ROOT,'library/sampah'),`${new Date().toISOString().slice(0,10)}-${v.id}`);
   fs.mkdirSync(folder,{recursive:true});

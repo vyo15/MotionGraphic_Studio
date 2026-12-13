@@ -64,3 +64,12 @@ test('strict validator rejects non-contiguous segments',()=>sandbox(root=>{
  fs.writeFileSync(path.join(dir,'motiongraphic-video.json'),JSON.stringify(manifest));
  assert.match(validateAddon(dir,{root,strict:true}).errors.join('|'),/StartFrame segment/);
 }));
+
+test('frame-driven motion hint detects visual frame usage, not comments, imports or unused hooks',async()=>{
+ const {hasFrameMotionSignal}=await import('../tools/validate-addon.mjs');const prefix="import {useCurrentFrame,interpolate} from 'remotion';";
+ assert.equal(hasFrameMotionSignal(prefix+"const Scene=()=>{const frame=useCurrentFrame();return <World frame={frame+12}/>;}"),true);
+ assert.equal(hasFrameMotionSignal(prefix+"const Scene=()=>{const f=useCurrentFrame();const x=f*f;return <div style={{left:x}}/>;}"),true);
+ assert.equal(hasFrameMotionSignal(prefix+"const Scene=()=>{const frame=useCurrentFrame();return <Guide frame={frame}/>;}"),false);
+ assert.equal(hasFrameMotionSignal(prefix+"// interpolate(0)\nconst Scene=()=>{const frame=useCurrentFrame();return <div/>;}"),false);
+ assert.equal(hasFrameMotionSignal(prefix+"const Scene=()=>{const x=interpolate(0,[0,1],[0,2]);return <div style={{left:x}}/>;}"),true);
+});

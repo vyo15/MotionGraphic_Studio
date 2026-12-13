@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /** CLI fallback to edit VO text without opening JSON; Studio Props remains primary. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';import path from 'node:path';import {createInterface} from 'node:readline/promises';import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 try{
  enterWorkspace(ROOT);
  const [slug,...args]=process.argv.slice(2);
  if(!/^[a-z][a-z0-9-]{1,48}$/.test(slug||''))throw Error('Pakai: npm run vo:edit -- <slug> [--beat <1-based-index> --text "narasi"]');
- const project=path.join(ROOT,'projects',slug),file=path.join(project,'src/config/narration.json');
+ const project=projectDirectory(ROOT,slug),file=path.join(project,'src/config/narration.json');
  if(!fs.existsSync(file))throw Error('narration.json belum ada. Jalankan: npm run vo:init -- '+slug);
  const data=JSON.parse(fs.readFileSync(file,'utf8'));
  if(data.schemaVersion!==1||!Array.isArray(data.beats))throw Error('Format naskah tidak valid');

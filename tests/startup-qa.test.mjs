@@ -21,3 +21,45 @@ test('actual startup regression receipt lifecycle: unchanged reuse, project sele
 test('changed source during regression fails without publishing receipt; disabled environment forces full',async t=>{const f=fixture(t);f.put(keys[0],pure);let calls=0;const opt={...f,environmentReady:true,notify:()=>{},fingerprintFn:()=>calls++?{...a,project:hash('d')}:a};await assert.rejects(runStartupRegression(opt),/Source changed/);assert.equal(fs.existsSync(path.join(f.store,'receipt.json')),false);assert.equal((await runStartupRegression({...opt,environmentReady:false})).plan.mode,'FULL');});
 test('snapshot verifies bytes/tree before reuse; corrupt/missing/extra bytes create new without deleting originals',t=>{const f=fixture(t),base=path.join(f.home,'snapshots');f.put('library/catalog.json',JSON.stringify({videos:[{projectDir:'projects/demo'}]}));f.put('projects/demo/motiongraphic-video.json','{}');f.put('projects/demo/src/Video.tsx','source');f.put('projects/demo/production/state.json','{}');const run=()=>snapshotEditorSource({root:f.root,base,notify:()=>{}});const first=run();assert.equal(first.status,'CREATED');assert.equal(run().dest,first.dest);fs.writeFileSync(path.join(first.dest,'files/projects/demo/src/Video.tsx'),'corrupt');const second=run();assert.equal(second.status,'CREATED');assert.notEqual(second.dest,first.dest);fs.unlinkSync(path.join(second.dest,'files/projects/demo/production/state.json'));const third=run();assert.equal(third.status,'CREATED');fs.writeFileSync(path.join(third.dest,'files/extra.txt'),'extra');const fourth=run();assert.equal(fourth.status,'CREATED');assert.equal(run().dest,fourth.dest);assert.equal(fs.readdirSync(base).length,4);});
 test('runner file watchdog interrupts CPU-bound fixture and global cancellation prevents success',async t=>{const f=fixture(t),bad=f.put('tests/bad.test.mjs',"import {test} from 'node:test';test('blocked',()=>{for(;;){}});");const output={write:()=>{}};const opts={root:f.root,tests:[bad],logFile:f.sessionLog,testTimeoutMs:10000,fileTimeoutMs:1000,globalTimeoutMs:10000,output};const r=await runRegression(opts);assert.equal(r.ok,false);assert.match(fs.readFileSync(f.sessionLog,'utf8'),/file watchdog timeout 1000ms/);const good=f.put('tests/good.test.mjs',pure),controller=new AbortController();controller.abort();const aborted=await runRegression({...opts,tests:[good],signal:controller.signal});assert.equal(aborted.ok,false);});
+
+test('daily editing defers only project change or optional runtime pending; no reuse claimed',()=>{
+ const now=Date.now(),receipt={version:1,fullAt:now,fingerprint:a,files:Object.fromEntries(keys.map(k=>[k,result]))};
+ const plan=(extra={})=>planStartupRegression({fingerprint:a,receipt,keys,now,editing:true,...extra});
+ assert.equal(plan().mode,'REUSE');
+ const project=plan({fingerprint:{...a,project:hash('d')}});
+ assert.equal(project.mode,'DEFERRED');assert.deepEqual(project.run,[]);assert.deepEqual(project.reuse,[]);
+ assert.equal(plan({fingerprint:{...a,engine:hash('d')}}).mode,'FULL');
+ assert.equal(plan({fingerprint:{...a,runtime:hash('d')}}).mode,'FULL');
+ assert.equal(plan({receipt:null}).mode,'FULL');assert.equal(plan({now:now+MAX_RECEIPT_AGE}).mode,'FULL');
+ assert.equal(plan({environmentReady:false}).mode,'DEFERRED');
+ assert.equal(plan({environmentReady:false,force:true}).mode,'FULL');
+});
+test('daily project deferral preserves historical evidence without running or publishing tests',async t=>{
+ const f=fixture(t);for(const k of keys)f.put(k,pure);
+ const options={...f,environmentReady:true,fingerprintFn:()=>a,notify:()=>{}};
+ await runStartupRegression(options);
+ const file=path.join(f.store,'receipt.json'),before=fs.readFileSync(file,'utf8');
+ const forbid=()=>{throw Error('unexpected runner');};
+ const r=await runStartupRegression({...options,editing:true,fingerprintFn:()=>({...a,project:hash('d')}),runner:forbid});
+ assert.equal(r.plan.mode,'DEFERRED');assert.equal(r.regressionVerified,false);assert.equal(fs.readFileSync(file,'utf8'),before);
+ const pending=await runStartupRegression({...options,editing:true,environmentReady:false,runner:forbid});
+ assert.equal(pending.plan.mode,'DEFERRED');assert.equal(fs.readFileSync(file,'utf8'),before);
+});
+
+test('generated registry backup created by a project sync does not invalidate the engine baseline',t=>{
+ const f=fixture(t);f.put('package-lock.json','{}');f.put('node_modules/demo/index.js','a');f.put('tools/engine.mjs','a');
+ const before=fingerprintStartup(f.root,{env:{}});
+ f.put('library/backups/Root-generated.txt','generated registry backup');
+ const after=fingerprintStartup(f.root,{env:{}});
+ assert.equal(before.engine,after.engine);assert.equal(before.runtime,after.runtime);assert.notEqual(before.project,after.project);
+});
+
+test('optional runtime cannot mask engine change or missing baseline, and forced maintenance produces reusable evidence',async t=>{
+ const f=fixture(t);for(const k of keys)f.put(k,pure);
+ const opt={...f,environmentReady:true,fingerprintFn:()=>a,notify:()=>{}};
+ const r=await runStartupRegression({...opt,force:true});assert.equal(r.plan.mode,'FULL');
+ assert.equal((await runStartupRegression(opt)).plan.mode,'REUSE');
+ const pending=await runStartupRegression({...opt,editing:true,environmentReady:false,fingerprintFn:()=>({...a,engine:hash('d')})});
+ assert.equal(pending.plan.mode,'FULL');assert.equal(fs.existsSync(path.join(f.store,'receipt.json')),false);
+ assert.equal(planStartupRegression({fingerprint:a,receipt:null,keys,editing:true,environmentReady:false}).mode,'FULL');
+});

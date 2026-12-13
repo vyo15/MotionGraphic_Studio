@@ -8,16 +8,15 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 1890,
+  "durationInFrames": 1930,
   "defaultProps": {
     "showSubtitles": false,
+    "showScene01Subtitles": true,
     "showSfx": true,
     "sfxGain": 1,
     "showSafeZone": false,
-    "showVoiceOver": false,
-    "voiceoverGain": 1,
-    "showReferenceAudio": true,
-    "referenceGain": 1
+    "showVoiceover": true,
+    "showCinematicSubtitles": true
   },
   "editableContract": "studio-direct-v4",
   "productionStage": "draft",
@@ -29,78 +28,78 @@
       "id": "KisahPerantauanS01",
       "title": "S01 Opening",
       "startFrame": 0,
-      "durationInFrames": 158
+      "durationInFrames": 142
     },
     {
       "id": "KisahPerantauanS02",
       "title": "S02 Keluarga",
-      "startFrame": 158,
-      "durationInFrames": 112
+      "startFrame": 142,
+      "durationInFrames": 162
     },
     {
       "id": "KisahPerantauanS03",
       "title": "S03 Ngirit — opsi C",
-      "startFrame": 270,
-      "durationInFrames": 120
+      "startFrame": 304,
+      "durationInFrames": 126
     },
     {
       "id": "KisahPerantauanS04",
       "title": "S04 Abang boros",
-      "startFrame": 390,
-      "durationInFrames": 120
+      "startFrame": 430,
+      "durationInFrames": 156
     },
     {
       "id": "KisahPerantauanS05",
       "title": "S05 Permintaan uang",
-      "startFrame": 510,
-      "durationInFrames": 150
+      "startFrame": 586,
+      "durationInFrames": 110
     },
     {
       "id": "KisahPerantauanS06",
       "title": "S06 Kos berdua",
-      "startFrame": 660,
-      "durationInFrames": 90
+      "startFrame": 696,
+      "durationInFrames": 111
     },
     {
       "id": "KisahPerantauanS07",
       "title": "S07 Kos abang",
-      "startFrame": 750,
-      "durationInFrames": 90
+      "startFrame": 807,
+      "durationInFrames": 78
     },
     {
       "id": "KisahPerantauanS08",
       "title": "S08 Motor dan laptop",
-      "startFrame": 840,
-      "durationInFrames": 189
+      "startFrame": 885,
+      "durationInFrames": 184
     },
     {
       "id": "KisahPerantauanS09",
       "title": "S09 Beasiswa",
-      "startFrame": 1029,
+      "startFrame": 1069,
       "durationInFrames": 111
     },
     {
       "id": "KisahPerantauanS10",
       "title": "S10 Telepon Bapak",
-      "startFrame": 1140,
-      "durationInFrames": 230
+      "startFrame": 1180,
+      "durationInFrames": 222
     },
     {
       "id": "KisahPerantauanS11",
       "title": "S11 Klimaks",
-      "startFrame": 1370,
-      "durationInFrames": 100
+      "startFrame": 1402,
+      "durationInFrames": 108
     },
     {
       "id": "KisahPerantauanS12",
       "title": "S12 Refleksi",
-      "startFrame": 1470,
+      "startFrame": 1510,
       "durationInFrames": 300
     },
     {
       "id": "KisahPerantauanS13",
       "title": "S13 Cover silent",
-      "startFrame": 1770,
+      "startFrame": 1810,
       "durationInFrames": 120
     }
   ]

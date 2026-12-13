@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Project/archive lifecycle using one external backup root. No automatic project removal. */
+import { projectFolders, projectDirectory, parseProjectPath, assertProjectDestination } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
@@ -71,7 +72,7 @@ finally {
     fs.rmSync(stage, { recursive: true, force: true });
 } }
 export function verifyEngineSnapshot(folder, engineId) { need(/^[a-f0-9]{64}$/.test(engineId) && fs.existsSync(folder) && fs.lstatSync(folder).isDirectory() && !fs.lstatSync(folder).isSymbolicLink() && digest(coreProof(folder)) === engineId, 'Required engine snapshot missing/corrupt'); return engineId; }
-export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.lstatSync(f).isDirectory() && !fs.lstatSync(f).isSymbolicLink(), 'Unsafe archive'); const m = read(path.join(f, 'archive-manifest.json')); need(m.schemaVersion === 1 && m.generator === 'project-storage-v1' && /^[a-f0-9]{64}$/.test(m.engineId), 'Invalid archive manifest'); const project = path.join(f, 'project'), actual = manifest(project); need(actual.id === m.id && actual.slug === m.slug && same(regularTree(project), m.projectProof), 'Archive project bytes/identity mismatch'); const core = path.join(path.dirname(path.dirname(f)), 'EngineSnapshots', m.engineId); verifyEngineSnapshot(core, m.engineId); return m; }
+export function verifyArchive(folder) { const f = path.resolve(folder); need(fs.lstatSync(f).isDirectory() && !fs.lstatSync(f).isSymbolicLink(), 'Unsafe archive'); const m = read(path.join(f, 'archive-manifest.json')); need(m.schemaVersion === 1 && m.generator === 'project-storage-v1' && /^[a-f0-9]{64}$/.test(m.engineId), 'Invalid archive manifest'); if(m.projectDir!==undefined)need(parseProjectPath(m.projectDir)?.slug===m.slug,'Invalid archived project location'); const project = path.join(f, 'project'), actual = manifest(project); need(actual.id === m.id && actual.slug === m.slug && same(regularTree(project), m.projectProof), 'Archive project bytes/identity mismatch'); const core = path.join(path.dirname(path.dirname(f)), 'EngineSnapshots', m.engineId); verifyEngineSnapshot(core, m.engineId); return m; }
 function sync(root) { const r = spawnSync(process.execPath, [path.join(root, 'tools/sync-projects.mjs')], { cwd: root, stdio: 'inherit', timeout: 120000, windowsHide: true }); if (r.status !== 0)
     throw Error('Sync failed: ' + (r.error?.message ?? r.status)); }
 function checkRegistered(root, slug, id, present) { const v = read(path.join(root, 'library/catalog.json')).videos; need(v.some(x => x.slug === slug && x.id === id) === present, 'Catalog not updated'); }
@@ -93,7 +94,7 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
     need(/^[a-z][a-z0-9-]{1,48}$/.test(slug), 'Invalid slug');
     return operation(root, () => {
         store = external(root, store);
-        const source = path.join(root, 'projects', slug);
+        const source = projectDirectory(root,slug);
         need(inside(root, fs.realpathSync(source)) && !fs.lstatSync(source).isSymbolicLink(), 'Unsafe project path');
         let m = manifest(source);
         need(m.slug === slug, 'Project slug mismatch');
@@ -120,7 +121,7 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
                 if (!e.isDirectory() || !e.name.startsWith(slug + '-')) continue;
                 const f = path.join(base,e.name); let prior;
                 try { prior = read(path.join(f,'archive-manifest.json')); } catch { continue; }
-                if (prior.id === m.id && prior.engineId === engineId && prior.storageDecision?.disposition === disposition && same(prior.projectProof,proof)) {
+                if (prior.id === m.id && (prior.projectDir??'projects/'+slug)===path.relative(root,source).replaceAll('\\','/') && prior.engineId === engineId && prior.storageDecision?.disposition === disposition && same(prior.projectProof,proof)) {
                     verifyArchive(f); target = f; break;
                 }
             }
@@ -130,7 +131,7 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
             target = path.join(base, name);
             try {
                 copyTree(source, path.join(stage, 'project'), proof);
-                json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof, storageDecision });
+                json(path.join(stage, 'archive-manifest.json'), { schemaVersion: 1, generator: 'project-storage-v1', id: m.id, slug, title: m.title, engineId, createdAt: new Date().toISOString(), projectProof: proof, projectDir:path.relative(root,source).replaceAll('\\','/'), storageDecision });
                 fs.renameSync(stage, target);
                 verifyArchive(target);
             }
@@ -149,7 +150,7 @@ export function archiveProject({ root, store, slug, confirmed = false, dispositi
         try {
             need(same(regularTree(source), proof), 'Source changed after backup');
             if (!manual && state.finalCompletion) need(completionStatus(root, store, slug).status === 'COMPLETED', 'Completion became stale after backup');
-            json(path.join(pending, 'restore.json'), { type: 'folder', video: { id: m.id, slug, title: m.title }, projectDir: 'projects/' + slug });
+            json(path.join(pending, 'restore.json'), { type: 'folder', video: { id: m.id, slug, title: m.title }, projectDir: path.relative(root,source).replaceAll('\\','/') });
             fs.renameSync(source, moved);
             syncFn(root);
             checkRegistered(root, slug, m.id, false);
@@ -197,17 +198,13 @@ export function restoreArchive({ root, folder, syncFn = sync, allowMetadataOnly 
         const compat=archiveCompatibility(root,folder);
         need(compat.status==='EXACT'||allowMetadataOnly&&compat.status==='METADATA_ONLY_CANDIDATE'||allowOperationalOnly&&compat.status==='OPERATIONAL_ONLY_CANDIDATE','Engine snapshot differs ('+compat.status+': '+compat.changed.join(', ')+'); use compatible Master from EngineSnapshots; no implicit migration');
         assertSafeTree(path.join(folder,'project'));
-        const target = path.join(root, 'projects', m.slug);
-        need(!fs.existsSync(target), 'Project slug already exists');
+        const relative=m.projectDir??'projects/'+m.slug;
+        need(parseProjectPath(relative)?.slug===m.slug,'Invalid archive project path');
+        const target=assertProjectDestination(root,relative);
+        need(!fs.existsSync(target)&&!projectFolders(root).some(p=>p.name===m.slug), 'Project slug already exists');
         const ids = read(path.join(root, 'library/catalog.json')).videos;
         need(!ids.some(v => v.id === m.id || v.slug === m.slug), 'ID/slug conflict');
-        for (const e of fs.readdirSync(path.join(root, 'projects'), { withFileTypes: true })) {
-            if (e.isDirectory() && !e.name.startsWith('.')) {
-                const f = path.join(root, 'projects', e.name, 'motiongraphic-video.json');
-                if (fs.existsSync(f))
-                    need(manifest(path.dirname(f)).id !== m.id, 'Project ID conflict');
-            }
-        }
+        for (const e of projectFolders(root)) if(fs.existsSync(e.manifest)) need(manifest(e.dir).id!==m.id,'Project ID conflict');
         const trash = path.join(root, 'library/sampah');
         fs.mkdirSync(trash, { recursive: true });
         const stage = fs.mkdtempSync(path.join(trash, 'restore-pending-'));
@@ -215,6 +212,7 @@ export function restoreArchive({ root, folder, syncFn = sync, allowMetadataOnly 
         let installed = false;
         try {
             copyTree(path.join(folder, 'project'), candidate, m.projectProof);
+            fs.mkdirSync(path.dirname(target),{recursive:true});
             fs.renameSync(candidate, target);
             installed = true;
             syncFn(root);
@@ -226,7 +224,7 @@ export function restoreArchive({ root, folder, syncFn = sync, allowMetadataOnly 
         catch (e) {
             if (installed && fs.existsSync(target)) { // Preserve the restored/possibly modified copy for manual recovery, never delete it.
                 fs.renameSync(target, candidate);
-                json(path.join(stage, 'restore.json'), { type: 'folder', video: { id: m.id, slug: m.slug, title: m.title }, projectDir: 'projects/' + m.slug });
+                json(path.join(stage, 'restore.json'), { type: 'folder', video: { id: m.id, slug: m.slug, title: m.title }, projectDir: relative });
                 try {
                     syncFn(root);
                 }
@@ -247,7 +245,7 @@ export function storageOverview(root) { const dirs = ['projects', 'library/sfx',
     return 0; const s = fs.lstatSync(d); if (s.isSymbolicLink())
     return 0; if (s.isFile())
     return s.size; if (!s.isDirectory())
-    return 0; return fs.readdirSync(d).reduce((n, x) => n + sum(path.join(d, x)), 0); }; return { groups: dirs.map(file => ({ file, bytes: sum(path.join(root, file)) })), projects: fs.readdirSync(path.join(root, 'projects'), { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('.')).map(e => ({ slug: e.name, bytes: sum(path.join(root, 'projects', e.name)), finalClaim: finalClaim(path.join(root, 'projects', e.name)) })) }; }
+    return 0; return fs.readdirSync(d).reduce((n, x) => n + sum(path.join(d, x)), 0); }; return { groups: dirs.map(file => ({ file, bytes: sum(path.join(root, file)) })), projects: projectFolders(root).map(e=>({slug:e.name,bytes:sum(e.dir),finalClaim:finalClaim(e.dir)})) }; }
 /** Exact-byte duplicate audit only. No deletion, relinking, or quality conversion. */
 export function duplicateAssetOverview(root) {
     const groups = new Map();
@@ -288,7 +286,7 @@ export function cleanupPlan(dir) { const inventory = inspectAudio(dir), idxFile 
         continue;
     candidates.push({ relative, bytes: Object.values(proof.files).reduce((n, f) => n + f.bytes, 0), reason: 'Owned historical ASR candidate not current or text-referenced; archive only', proof });
 } return candidates; }
-export function archiveAudioCandidates({ root, store, slug, confirmed = false }) { need(confirmed, 'Explicit cleanup confirmation required'); need(/^[a-z][a-z0-9-]{1,48}$/.test(slug), 'Invalid slug'); return operation(root, () => { const dir = path.join(root, 'projects', slug); need(!fs.lstatSync(dir).isSymbolicLink() && inside(root, fs.realpathSync(dir)), 'Unsafe project'); store = external(root, store); const plan = cleanupPlan(dir); for (const c of plan) {
+export function archiveAudioCandidates({ root, store, slug, confirmed = false }) { need(confirmed, 'Explicit cleanup confirmation required'); need(/^[a-z][a-z0-9-]{1,48}$/.test(slug), 'Invalid slug'); return operation(root, () => { const dir = projectDirectory(root,slug); need(!fs.lstatSync(dir).isSymbolicLink() && inside(root, fs.realpathSync(dir)), 'Unsafe project'); store = external(root, store); const plan = cleanupPlan(dir); for (const c of plan) {
     const source = path.join(dir, c.relative), id = digest(c.proof), base = path.join(store, 'AudioHistory'), target = path.join(base, id);
     fs.mkdirSync(base, { recursive: true });
     if (!fs.existsSync(target)) {
@@ -316,11 +314,11 @@ async function main() { const [cmd, value, flag, disposition, ...extra] = proces
 else if (cmd === 'duplicates') console.log(JSON.stringify(duplicateAssetOverview(ROOT), null, 2));
 else if (cmd === 'inventory') {
     need(/^[a-z][a-z0-9-]{1,48}$/.test(value), 'Invalid slug');
-    console.log(JSON.stringify(inspectAudio(path.join(ROOT, 'projects', value), { probe: true }), null, 2));
+    console.log(JSON.stringify(inspectAudio(projectDirectory(ROOT,value), { probe: true }), null, 2));
 }
 else if (cmd === 'cleanup') {
     need(/^[a-z][a-z0-9-]{1,48}$/.test(value), 'Invalid slug');
-    console.log(JSON.stringify(flag === '--confirmed' ? archiveAudioCandidates({ root: ROOT, store, slug: value, confirmed: true }) : cleanupPlan(path.join(ROOT, 'projects', value)), null, 2));
+    console.log(JSON.stringify(flag === '--confirmed' ? archiveAudioCandidates({ root: ROOT, store, slug: value, confirmed: true }) : cleanupPlan(projectDirectory(ROOT,value)), null, 2));
 }
 else if (cmd === 'archive') {
     const {driveMode,migrateDrivePolicy} = await import('./drive-archive.mjs');

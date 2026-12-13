@@ -42,10 +42,11 @@ test('viewport and declared target clipping checked',()=>{
 });
 test('routing docs and vocabulary are consistent with validator',()=>{
  const root=new URL('../',import.meta.url);const read=p=>fs.readFileSync(new URL(p,root),'utf8');
- const matrix=read('docs/MOTION-DECISION-MATRIX.md'),vocab=read('docs/MOTION-VOCABULARY.md');
+ const direction=read('docs/motion/MOTION-DIRECTION-RULES.md');
+ const [matrix,vocab]=direction.split('## Lampiran A — Motion Decision Matrix v1.0')[1].split('## Lampiran B — Motion Vocabulary v1.0');
  for(const v of INTENTS)assert.ok(matrix.includes(`| ${v} |`),v);
  for(const v of MOTIONS)assert.ok(vocab.includes(`| ${v} |`),v);
- for(const p of ['docs/MOTION-DECISION-MATRIX.md','docs/MOTION-VOCABULARY.md','docs/PORTRAIT-CAMERA-STANDARD.md','docs/MOTION-PLAN-CONTRACT.md'])assert.ok(read('CHATGPT-READ-FIRST.md').includes(p),p);
+ for(const p of ['docs/motion/MOTION-DIRECTION-RULES.md','docs/visual/PORTRAIT-CAMERA-STANDARD.md','docs/motion/MOTION-PLAN-CONTRACT.md'])assert.ok(read('CHATGPT-READ-FIRST.md').includes(p),p);
 });
 test('strict add-on gate opt-in; legacy remains accepted; read-only',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-motion-'));

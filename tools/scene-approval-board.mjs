@@ -6,6 +6,7 @@
  * `--write` updates ONLY production/SCENE-VO-ACC-BOARD.md, not source/approval.
  */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders, projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import {inspectCaptionProject} from './caption-contract.mjs';
 import {soundApprovalRows} from './sfx-audition-policy.mjs';
@@ -177,11 +178,11 @@ function main() {
  if(args.includes('--write')&&args.includes('--check'))throw Error('Pilih satu: --write atau --check');
  const projects=path.join(ROOT,'projects'), selected=args.find(a=>!a.startsWith('--'));
  if(selected&&!safeSlug(selected))throw Error('Slug tidak aman: '+selected);
- const slugs=selected?[selected]:fs.readdirSync(projects,{withFileTypes:true}).filter(d=>d.isDirectory()&&!d.name.startsWith('_')&&!d.name.startsWith('.')).map(d=>d.name).sort();
+ const slugs=selected?[selected]:projectFolders(ROOT).map(d=>d.name);
  const boards=[];let stale=0;
  for(const slug of slugs) {
   if(!safeSlug(slug))throw Error('Folder project tidak aman: '+slug);
-  const dir=path.join(projects,slug);
+  const dir=projectDirectory(ROOT,slug);
   if(fs.lstatSync(dir).isSymbolicLink())throw Error('Symlink project ditolak: '+slug);
   if(!fs.existsSync(path.join(dir,'motiongraphic-video.json')))throw Error('Project tidak ada: '+slug);
   const data=analyze(dir),body=markdown(data),target=path.join(dir,'production',BOARD);

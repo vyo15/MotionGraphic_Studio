@@ -2,6 +2,7 @@
 /** Opt-in capture via existing Remotion renderer and composition, not a new renderer.
  * Requires synced project, installed dependencies, and explicit instrumentation. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';
 import {reviewPngFiles} from './spatial-pixel-review.mjs';
 import {inspectCaptionProject} from './caption-contract.mjs';
@@ -17,7 +18,7 @@ try{
  const opt={mode:'preview'};for(let i=0;i<args.length;i++){const a=args[i];if(a==='--full')opt.full=true;else if(a==='--no-wait')opt.noWait=true;else if(['--segment','--mode','--profile','--props','--out','--browser'].includes(a)&&args[i+1]&&!args[i+1].startsWith('--'))opt[a.slice(2)]=args[++i];else throw Error('Unknown/missing option '+a);}
  if(!['preview','final'].includes(opt.mode))throw Error('Invalid mode');
  const dir=path.resolve(arg),read=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')),m=read('motiongraphic-video.json'),n=read('src/config/narration.json'),p=read('production/spatial-plan.json'),motion=read('production/motion-plan.json');
- if(path.resolve(root,'projects',m.slug)!==dir)throw Error('Capture only registered project in Master projects/');
+ if(path.resolve(projectDirectory(root,m.slug))!==dir)throw Error('Capture only registered project in Master projects/');
  if(p.geometryContract!=='screen-space-v1')throw Error('NOT RUN: project not instrumented; legacy stays unchanged');
  const declared=validateSpatial(dir);if(!declared.ok)throw Error('Declared spatial QA failed: '+JSON.stringify(declared));for(const t of p.tracks)if(!t.source&&declared.sourceMap?.[t.id])t.source=declared.sourceMap[t.id];
  const segment=opt.segment?m.segments?.find(s=>s.id===opt.segment):null;if(opt.segment&&!segment)throw Error('Unknown segment ID');

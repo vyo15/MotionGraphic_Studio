@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Restore hasil soft-delete dari trash, tanpa menimpa video yang sudah ada. */
 import {enterWorkspace} from './production-lock.mjs';
+import { parseProjectPath, projectFolders, assertProjectDestination } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
@@ -24,9 +25,10 @@ try{
  const m=item.m,v=m.video,catalog=readCatalog(),rootFile=path.join(ROOT,'src/Root.tsx');
  if(m.type==='folder'){
   if(catalog.videos.some(x=>x.id===v.id||x.slug===v.slug))throw Error('Video sudah aktif atau ID/slug bentrok.');
-  if(!/^[a-z][a-z0-9-]{1,48}$/.test(v.slug)||m.projectDir!=='projects/'+v.slug)throw Error('Unsafe restore metadata');
+  if(!/^[a-z][a-z0-9-]{1,48}$/.test(v.slug)||parseProjectPath(m.projectDir)?.slug!==v.slug)throw Error('Unsafe restore metadata');
   const target=path.join(ROOT,m.projectDir);
-  if(fs.existsSync(target))throw Error('Folder tujuan sudah ada; tidak ditimpa: '+m.projectDir);
+  if(fs.existsSync(target)||projectFolders(ROOT).some(p=>p.name===v.slug||fs.existsSync(p.manifest)&&JSON.parse(fs.readFileSync(p.manifest,'utf8')).id===v.id))throw Error('Folder/ID tujuan sudah ada; tidak ditimpa: '+m.projectDir);
+  assertProjectDestination(ROOT,m.projectDir);
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.renameSync(path.join(item.folder,'project'),target);
   const r=spawnSync(process.execPath,[path.join(ROOT,'tools/sync-projects.mjs')],{cwd:ROOT,stdio:'inherit'});

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Import ZIP/folder add-on ke projects/<slug>/, tidak lagi menaruh source di src/videos. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -64,7 +65,7 @@ try{
     assert(fs.existsSync(path.join(dir,m.entry)),'Entry tidak ditemukan');
     const catalog=JSON.parse(fs.readFileSync(path.join(ROOT,'library/catalog.json'),'utf8'));
     assert(!catalog.videos.some(v=>v.id===m.id&&v.slug!==m.slug||v.id!==m.id&&v.slug===m.slug),'ID/slug bentrok; project lama aman');
-    const target=path.join(ROOT,'projects',m.slug);
+    const target=projectDirectory(ROOT,m.slug,{allowMissing:true});
     if(fs.existsSync(target)){
       throw Error('Project sudah ada, tidak ditimpa: '+m.slug+'; gunakan FILE CHANGE ONLY dengan backup dan base hash.');
     }else{

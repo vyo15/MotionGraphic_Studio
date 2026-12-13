@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -22,11 +23,8 @@ export function completionNextAction(status){
 export function lifecycleSnapshot(root,store){
  const workspace=[],issues=[],archived=new Map();
  const projects=path.join(root,'projects');
- for(const e of fs.readdirSync(projects,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-  if(e.name.startsWith('.'))continue;
-  if(e.isSymbolicLink()){issues.push({kind:'workspace',name:e.name,reason:'Unsafe project link'});continue;}
-  if(!e.isDirectory())continue;
-  const f=path.join(projects,e.name,'motiongraphic-video.json');if(!fs.existsSync(f))continue;
+ for(const e of projectFolders(root)){
+  const f=e.manifest;if(!fs.existsSync(f))continue;
   try{
    const m=JSON.parse(fs.readFileSync(f,'utf8'));
    if(m.slug!==e.name||!m.id||!m.title)throw Error('Project identity mismatch');

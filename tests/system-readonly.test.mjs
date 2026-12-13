@@ -18,6 +18,7 @@ test('sync-state audit is read-only on isolated fixture',()=>{
  try{
   for(const d of ['tools','projects/sample','library','src'])fs.mkdirSync(path.join(root,d),{recursive:true});
   fs.copyFileSync(path.join(ROOT,'tools/check-sync-state.mjs'),path.join(root,'tools/check-sync-state.mjs'));
+  fs.copyFileSync(path.join(ROOT,'tools/project-paths.mjs'),path.join(root,'tools/project-paths.mjs'));
   fs.writeFileSync(path.join(root,'projects/sample/motiongraphic-video.json'),JSON.stringify({id:'SampleVideo',slug:'sample',width:1080,height:1920,fps:30,durationInFrames:30}));
   fs.writeFileSync(path.join(root,'library/catalog.json'),JSON.stringify({videos:[{id:'SampleVideo',slug:'sample',width:1080,height:1920,fps:30,durationInFrames:30}]}));
   fs.writeFileSync(path.join(root,'src/Root.tsx'),'// fixture');
@@ -29,7 +30,8 @@ test('sync-state audit is read-only on isolated fixture',()=>{
 });
 test('studio-check no longer invokes project sync',()=>{
  const code=fs.readFileSync(path.join(ROOT,'tools/studio-check.mjs'),'utf8');
- assert.match(code,/staticGatePlan\(ROOT,\{full:true\}\)/);
+ assert.match(code,/log\.staticChecks\(\{full:true,collect:true\}\)/);
+ assert.match(fs.readFileSync(path.join(ROOT,'tools/prepare-studio.mjs'),'utf8'),/runFullStaticAudit\(log\)/);
  const preflight=fs.readFileSync(path.join(ROOT,'tools/studio-preflight.mjs'),'utf8');
  assert.match(preflight,/check-sync-state\.mjs/);
  assert.doesNotMatch(preflight,/sync-projects\.mjs/);

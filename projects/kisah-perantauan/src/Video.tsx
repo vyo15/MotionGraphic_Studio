@@ -6,6 +6,7 @@ import {SafeZoneGuide} from './components/SafeZoneGuide';
 import {SpatialProbe} from './qa/SpatialProbe';
 import {Guide} from './components/Guide';
 import {SoundCueTrack} from './components/SoundCueTrack';
+import {OpeningSoundTrack} from './components/OpeningSoundTrack';
 import {Scene01} from "./scenes/Scene01";
 import {Scene02} from "./scenes/Scene02";
 import {Scene03} from "./scenes/Scene03";
@@ -19,19 +20,22 @@ import {Scene10} from "./scenes/Scene10";
 import {Scene11} from "./scenes/Scene11";
 import {Scene12} from "./scenes/Scene12";
 import {Scene13} from "./scenes/Scene13";
-export type Props={showSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showReferenceAudio?:boolean;referenceGain?:number;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
+export type Props={showSubtitles?:boolean;showScene01Subtitles?:boolean;showCinematicSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showVoiceover?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
 export const Video:React.FC<Props>=(p)=>{const frame=useCurrentFrame();return <AbsoluteFill data-qa-root="composition"><LocalFonts/>
-<Sequence from={0} durationInFrames={158} name="S01"><Scene01/></Sequence>
-<Sequence from={158} durationInFrames={112} name="S02"><Scene02/></Sequence>
-<Sequence from={270} durationInFrames={120} name="S03"><Scene03/></Sequence>
-<Sequence from={390} durationInFrames={120} name="S04"><Scene04/></Sequence>
-<Sequence from={510} durationInFrames={150} name="S05"><Scene05/></Sequence>
-<Sequence from={660} durationInFrames={90} name="S06"><Scene06/></Sequence>
-<Sequence from={750} durationInFrames={90} name="S07"><Scene07/></Sequence>
-<Sequence from={840} durationInFrames={189} name="S08"><Scene08/></Sequence>
-<Sequence from={1029} durationInFrames={111} name="S09"><Scene09/></Sequence>
-<Sequence from={1140} durationInFrames={230} name="S10"><Scene10/></Sequence>
-<Sequence from={1370} durationInFrames={100} name="S11"><Scene11/></Sequence>
-<Sequence from={1470} durationInFrames={300} name="S12"><Scene12/></Sequence>
-<Sequence from={1770} durationInFrames={120} name="S13"><Scene13/></Sequence>
-{p.showReferenceAudio!==false?<Sequence from={0} durationInFrames={1770} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/reference-mix.m4a')} volume={p.referenceGain??1}/></Sequence>:null}<SoundCueTrack enabled={p.showSfx} gain={p.sfxGain}/><Guide frame={frame} enabled={p.showSubtitles}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation}/></AbsoluteFill>;};
+<Sequence from={manifest.segments[0].startFrame} durationInFrames={manifest.segments[0].durationInFrames} name="S01"><Scene01/></Sequence>
+<Sequence from={manifest.segments[1].startFrame} durationInFrames={manifest.segments[1].durationInFrames} name="S02"><Scene02/></Sequence>
+<Sequence from={manifest.segments[2].startFrame} durationInFrames={manifest.segments[2].durationInFrames} name="S03"><Scene03/></Sequence>
+<Sequence from={430} durationInFrames={156} name="S04"><Scene04/></Sequence>
+<Sequence from={586} durationInFrames={110} name="S05"><Scene05/></Sequence>
+<Sequence from={696} durationInFrames={111} name="S06"><Scene06/></Sequence>
+<Sequence from={807} durationInFrames={78} name="S07"><Scene07/></Sequence>
+<Sequence from={885} durationInFrames={184} name="S08"><Scene08/></Sequence>
+<Sequence from={1069} durationInFrames={111} name="S09"><Scene09/></Sequence>
+<Sequence from={1180} durationInFrames={222} name="S10"><Scene10/></Sequence>
+<Sequence from={1402} durationInFrames={108} name="S11"><Scene11/></Sequence>
+<Sequence from={1510} durationInFrames={300} name="S12"><Scene12/></Sequence>
+<Sequence from={1810} durationInFrames={120} name="S13"><Scene13/></Sequence>
+{p.showVoiceover!==false?<Sequence name="VO S01-S03" from={0} durationInFrames={420} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} volume={1}/></Sequence>:null}
+{p.showVoiceover!==false?<Sequence name="VO S04-S08" from={430} durationInFrames={620} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} volume={1}/></Sequence>:null}
+{p.showVoiceover!==false?<Sequence name="VO S09-S11" from={1069} durationInFrames={439} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-clean.wav')} volume={1}/></Sequence>:null}
+{p.showVoiceover!==false?<Sequence name="VO S12" from={1510} durationInFrames={242} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} volume={1}/></Sequence>:null}<OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain}/><Guide frame={frame} enabled={p.showCinematicSubtitles??(frame<manifest.segments[0].durationInFrames?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation}/></AbsoluteFill>;};

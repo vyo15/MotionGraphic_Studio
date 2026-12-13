@@ -5,7 +5,7 @@ import {validRect,validPose,validateKeys,sampleKeys,projectRect,contains,overlap
 import {fingerprint,inspectMotionPlan} from './qa-motion-plan.mjs';
 import {evidenceStatus} from './spatial-evidence.mjs';
 import {resolveSpatialProfile} from './spatial-profiles.mjs';
-import {validateLayerContract,overlapAllowed,isVisual,isContent,visualRoles,inspectInteractionSound} from './spatial-contract.mjs';
+import {validateLayerContract,validatePovSpatialScope,isPovContext,overlapAllowed,isVisual,isContent,visualRoles,inspectInteractionSound} from './spatial-contract.mjs';
 import {beatAtFrame,captionMode,validateCaptionPolicies} from './caption-policy.mjs';
 import {inspectCaptionProject} from './caption-contract.mjs';
 import {inspectSpatialTrace,compareSpatialTraces} from './qa-spatial-trace.mjs';
@@ -24,7 +24,7 @@ export function inspectSpatial(m,n,p,motion=null){
   need(Array.isArray(p.allowedOverlaps??[]),'Invalid allowed overlaps');
   const worlds=new Map();for(const w of p.worlds){need(typeof w.id==='string'&&w.id&&!worlds.has(w.id)&&validRect(w.viewport)&&contains(safe,w.viewport),'Invalid world/viewport');validateKeys(w.keys,validPose);worlds.set(w.id,w);}
   const ids=new Set();for(const t of p.tracks){need(typeof t.id==='string'&&t.id&&!ids.has(t.id),'Duplicate/invalid track');ids.add(t.id);need(Number.isInteger(t.start)&&Number.isInteger(t.end)&&t.start>=0&&t.end>t.start&&t.end<=m.durationInFrames,'Invalid track range '+t.id);need(['world','screen'].includes(t.space)&&typeof t.protected==='boolean'&&(t.space==='screen'||worlds.has(t.worldId)),'Invalid track space/protection '+t.id);if(compact)need((visualRoles.has(t.role)||t.role==='vo-guide')&&(!['vo-guide','subtitle'].includes(t.role)||(t.protected&&t.space==='screen')),'Compact track requires role visual/vo-guide: '+t.id);validateKeys(t.keys,validRect);need(t.keys[0].frame<=t.start&&t.keys.at(-1).frame>=t.end-1,'Track keys must cover active range '+t.id);}
-  validateLayerContract(p,m.durationInFrames);
+  validateLayerContract(p,m.durationInFrames);validatePovSpatialScope(m,p);
   const policyErrors=validateCaptionPolicies(n,{fps:m.fps,tracks:p.tracks});need(!policyErrors.length,policyErrors.join('; '));
   need(p.tracks.some(t=>t.protected),'At least one protected track required');
   if(motion){
@@ -45,11 +45,11 @@ export function inspectSpatial(m,n,p,motion=null){
   const issue=(key,frame)=>{const r=issues.get(key);if(r){r.last=frame;r.count++;}else issues.set(key,{issue:key,first:frame,last:frame,count:1});};
   need(m.durationInFrames*p.tracks.length*p.tracks.length<=100000000,'Spatial workload too large; split plan');
   for(let f=0;f<m.durationInFrames;f++){
-   const visible=[];for(const t of p.tracks){if(f<t.start||f>=t.end)continue;let r=sampleKeys(t.keys,f,['x','y','w','h']);let clip=t.role==='background'?canvas:safe;
+   const visible=[];for(const t of p.tracks){if(f<t.start||f>=t.end)continue;let r=sampleKeys(t.keys,f,['x','y','w','h']);let clip=t.role==='background'||isPovContext(t)?canvas:safe;
     if(t.space==='world'){const w=worlds.get(t.worldId);r=projectRect(r,sampleKeys(w.keys,f,['cx','cy','zoom']),w.viewport);clip=w.viewport;}
     if(t.protected&&!contains(clip,r))issue('CLIP '+t.id,f);
     if(compact){const zone=t.role==='vo-guide'?guideZone:t.role==='subtitle'?profile.caption:t.role==='background'?canvas:visualZone;if(t.protected&&!contains(zone,r))issue('DESIGN CLIP '+t.id,f);}
-    // Keep foreground content (even an unprotected label) out of the caption band.
+    // Keep information-bearing foreground (even an unprotected label) out of the caption band.
     // A world track is clipped by its real viewport, a screen track by the canvas.
     if(compact&&isContent(t)){
      const viewport=t.space==='world'?clip:canvas;
@@ -67,7 +67,10 @@ export function inspectSpatial(m,n,p,motion=null){
     const subtitles=visible.filter(a=>a.t.role==='subtitle');
     if(guides.length+subtitles.length>1)issue('DUPLICATE SUBTITLE',f);
     if(!spoken&&subtitles.length)issue(mode==='omit'?'TYPOGRAPHY DUPLICATE SUBTITLE':'SILENT SUBTITLE',f);
-    for(const g of [...guides,...subtitles])for(const a of visible.filter(v=>isVisual(v.t)))if(g.r.y-(a.r.y+a.r.h)<profile.guideGap-.001)issue((g.t.role==='vo-guide'?'VO GUIDE GAP ':'SUBTITLE GAP ')+a.t.id,f);
+    for(const g of [...guides,...subtitles]){
+     for(const a of visible.filter(v=>isVisual(v.t)))if(g.r.y-(a.r.y+a.r.h)<profile.guideGap-.001)issue((g.t.role==='vo-guide'?'VO GUIDE GAP ':'SUBTITLE GAP ')+a.t.id,f);
+     for(const a of visible.filter(v=>isPovContext(v.t)))if(overlapArea(g.r,a.r)>0)issue('POV CONTEXT CAPTION OVERLAP '+a.t.id,f);
+    }
    }
    const byId=new Map(visible.map(x=>[x.t.id,x]));const advanced=p.intelligenceContract==='visual-intelligence-v1';
    if(advanced)for(const child of visible){if(!child.t.parentId||child.t.containment==='overflow-allowed')continue;const parent=byId.get(child.t.parentId);if(!parent||!contains(parent.r,child.r,-1))issue('CONTAINMENT '+child.t.id,f);}

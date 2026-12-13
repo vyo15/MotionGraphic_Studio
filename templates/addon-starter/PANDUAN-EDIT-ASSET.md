@@ -2,7 +2,7 @@
 
 Pilih layer bernama pada timeline atau preview, ubah teks/style/keyframe yang didukung. Klik Save lalu reload dan bandingkan hasil render sebelum menyebutnya editable. Nilai yang computed/diakses lewat JSX biasa tidak otomatis dapat diedit pada kanvas.
 
-Aset video asli disimpan di `public/` add-on dan diakses melalui `staticFile('videos/<slug>/...')` setelah sync. Gunakan `src/config/narration.json` untuk VO Guide, bukan untuk subtitle final. Dokumentasikan setiap layer penting di `EDITABLE-LAYER-MAP.md`. Lihat `docs/EDITABLE-CONTRACT.md` di Master.
+Aset video asli disimpan di `public/` add-on dan diakses melalui `staticFile('videos/<slug>/...')` setelah sync. Gunakan `src/config/narration.json` untuk VO Guide, bukan untuk subtitle final. Dokumentasikan setiap layer penting di `EDITABLE-LAYER-MAP.md`. Lihat `docs/production/EDITABLE-CONTRACT.md` di Master.
 
 Preview motion bersih (`showSubtitles: false`); contoh guide lama hanya diagnostik, tidak wajib dibuat pada project baru. Word caption setelah rekaman aktual/ASR, typography omit dan cover silent. Jangan tumpuk guide dan word caption; naskah VO tetap utuh.
 
@@ -10,4 +10,4 @@ Font/ukuran/weight/lineHeight/spacing/posisi per native layer tetap literal; gui
 
 ## Final Caption — word-caption-v1
 
-Gunakan native FinalCaptionLayer literal setelah apply ASR. Save/reload dan review ulang; jangan overwrite edit dengan raw. Style lock, perubahan membuat receipt stale. Lihat `docs/WORKFLOW-FINAL-CAPTION.md`.
+Gunakan native FinalCaptionLayer literal setelah apply ASR. Save/reload dan review ulang; jangan overwrite edit dengan raw. Style lock, perubahan membuat receipt stale. Lihat `docs/caption/WORKFLOW-FINAL-CAPTION.md`.

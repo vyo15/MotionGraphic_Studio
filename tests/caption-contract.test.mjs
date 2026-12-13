@@ -22,3 +22,34 @@ test('clean display removes sentence dots commas ellipsis but preserves technica
  const raw=[word('Tenang,',100,500),word('otomatis.',600,1300)];const before=JSON.stringify(raw);const native=readNativeCaptions(captionSource(m.slug,raw,2000));assert.deepEqual(JSON.parse(JSON.stringify(native.words)),[word('Tenang',100,500),word('otomatis',600,1300)]);assert.equal(JSON.stringify(raw),before);
  const player=fs.readFileSync(path.join(root,'templates/caption-review/player.html'),'utf8');assert.ok(player.includes(cleanCaptionText.toString()));
 });
+
+import {PHRASE_CONTRACT,PHRASE_STYLE,makePhrase,phraseAtFrame,validatePhraseProposal,phraseCaptionSource,cinematicLayerSource} from '../tools/caption-contract.mjs';
+test('cinematic grouping helpers match offline player; explicit native preset preserves case and punctuation',()=>{
+ const player=fs.readFileSync(path.join(root,'templates/caption-review/player.html'),'utf8');
+ assert.ok(player.includes(makePhrase.toString()));assert.ok(player.includes(phraseAtFrame.toString()));
+ const reviewedWords=[word('Aku,',100,350),word('rindu.',400,850)],pn={schemaVersion:1,beats:[{scene:'S01',startFrame:0,endFrame:450,text:'Aku, rindu.'},{scene:'Cover',startFrame:450,endFrame:600,text:''}]};
+ const raw={durationMs:2000,words:reviewedWords};const proposal={schemaVersion:1,reviewKind:'cinematic-phrase-review',status:'REVIEW_CANDIDATE_ONLY',globalOffset:0,narrationPolicy:pn,reviewedWords,phrases:[makePhrase(reviewedWords,0,1,1)]};const grouped=validatePhraseProposal(proposal,raw,m,pn);
+ assert.deepEqual(grouped.captions,[word('Aku, rindu.',100,850)]);assert.deepEqual(grouped.accents,[{start:5,length:6}]);
+ const s=phraseCaptionSource(m.slug,grouped,2000);assert.match(s,/trimBefore=\{offset\}/);assert.match(s,/"Aku, rindu\."/);assert.doesNotMatch(s,/CaptionFont/);assert.deepEqual(JSON.parse(JSON.stringify(readNativeCaptions(s).words)),grouped.captions);assert.equal(PHRASE_STYLE.fontFamily,'MG Inter');
+ assert.doesNotMatch(phraseCaptionSource(m.slug,grouped,2000,{mapped:true}),/<Audio\b/);
+ assert.throws(()=>validatePhraseProposal({...proposal,globalOffset:1},raw,m,pn),/global offset/);assert.throws(()=>validatePhraseProposal({...proposal,phrases:[makePhrase(reviewedWords,0,0,null)]},raw,m,pn),/Missing phrase coverage/);
+ const bad=structuredClone(proposal);bad.phrases[0].endMs+=20;assert.throws(()=>validatePhraseProposal(bad,raw,m,pn),/altered/);
+});
+test('cinematic opt-in applies only to its own native preview, reuses actual WAV, preserves source and blocks ACC/social',{skip:!testFFmpeg.ok},async t=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-phrase-native-'));t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));const dir=path.join(tmp,m.slug);fs.cpSync(starter,dir,{recursive:true});
+ const manifest={...m,captionContract:PHRASE_CONTRACT};const mf=path.join(dir,'motiongraphic-video.json');json(mf,manifest);
+ const pn={schemaVersion:1,beats:[{scene:'S01',startFrame:0,endFrame:450,text:'Aku, rindu.'},{scene:'Cover',startFrame:450,endFrame:600,text:''}]};const narration=path.join(dir,'src/config/narration.json');json(narration,pn);
+ const candidate=path.join(tmp,'candidate');fs.mkdirSync(candidate);const wav=path.join(candidate,'final-vo.wav');assert.equal(spawnSync(testFFmpeg.cmd,['-v','error','-f','lavfi','-i','sine=frequency=440','-t','2','-ar','48000','-ac','1','-c:a','pcm_s16le',wav]).status,0);
+ const reviewedWords=[word('Aku,',100,350),word('rindu.',400,850)],rawFile=path.join(candidate,'caption-asr.json');json(rawFile,{schemaVersion:1,provider:'external-asr',language:'id',audioSha256:hashFile(wav),durationMs:2000,words:reviewedWords});
+ const proposal={schemaVersion:1,reviewKind:'cinematic-phrase-review',status:'REVIEW_CANDIDATE_ONLY',globalOffset:0,narrationPolicy:pn,reviewedWords,phrases:[makePhrase(reviewedWords,0,1,1)],audioSha256:hashFile(wav),asrSha256:hashFile(rawFile)};const review=path.join(tmp,'review.json');json(review,proposal);
+ const fake=Buffer.alloc(1200);fake.writeUInt32BE(0x00010000);await installFonts(tmp,async u=>new Response(u.endsWith('OFL.txt')?'Copyright fixture; SIL OPEN FONT LICENSE fixture only':fake));assert.equal(provisionProjectFonts(tmp,dir),true);
+ const before=[mf,narration,path.join(dir,'src/Video.tsx'),path.join(dir,'src/SegmentVideo.tsx')].map(hashFile);
+ assert.equal(inspectCaptionProject(dir).status,'DRAFT');
+ assert.equal(applyCandidate(dir,candidate,review).status,'NATIVE_PREVIEW_ONLY');assert.deepEqual([mf,narration,path.join(dir,'src/Video.tsx'),path.join(dir,'src/SegmentVideo.tsx')].map(hashFile),before);
+ assert.equal(fs.readFileSync(path.join(dir,files.layer),'utf8'),cinematicLayerSource());assert.equal(hashFile(path.join(dir,files.audio)),hashFile(wav));
+ assert.equal(inspectCaptionProject(dir).status,'NATIVE_PREVIEW_ONLY');assert.equal(inspectCaptionProject(dir,{final:true}).ok,false);
+ const project={dir,m:manifest,eligible:true,legacy:false},job={kind:'full',id:m.id,frames:m.durationInFrames};assert.doesNotThrow(()=>checkRenderInput(project,manifest,job,'caption-review'));assert.throws(()=>checkRenderInput(project,manifest,job,'social'),/preview only/);
+ assert.throws(()=>applyCandidate(dir,candidate,review),/Track already edited/);const backup=path.join(tmp,'external-backup');assert.equal(applyCandidate(dir,candidate,review,{replace:true,backup}).status,'NATIVE_PREVIEW_ONLY');assert.ok(fs.existsSync(path.join(backup,files.track)));
+ const track=path.join(dir,files.track);fs.appendFileSync(track,'\n// edited in Studio\n');assert.equal(inspectCaptionProject(dir).status,'STALE');
+ json(path.join(dir,files.receipt),{status:'ACC'});assert.throws(()=>applyCandidate(dir,candidate,review,{replace:true,backup:path.join(tmp,'backup2')}),/ACC protected/);
+});

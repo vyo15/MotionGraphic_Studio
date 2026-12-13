@@ -8,13 +8,13 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2),idIndex=args.indexOf('--still');
 const id=idIndex>=0?args[idIndex+1]:null;
-const cli=path.join(root,'node_modules','.bin',process.platform==='win32'?'remotion.cmd':'remotion');
+const cli=path.join(root,'node_modules','@remotion','cli','remotion-cli.js');
 if(!fs.existsSync(cli)){
  console.error('[SMOKE BLOKIR] Remotion CLI tidak ada; jalankan npm ci. Ini BELUM lolos bundling/render.');
  process.exit(2);
 }
 const go=(cmd)=>{
- const r=spawnSync(cli,cmd,{cwd:root,stdio:'inherit',shell:process.platform==='win32',timeout:180000});
+ const r=spawnSync(process.execPath,[cli,...cmd],{cwd:root,stdio:'inherit',shell:false,windowsHide:true,timeout:180000});
  if(r.error)throw r.error;
  if(r.status!==0)throw Error('Remotion keluar dengan status '+String(r.status)+(r.signal?' / '+r.signal:''));
 };

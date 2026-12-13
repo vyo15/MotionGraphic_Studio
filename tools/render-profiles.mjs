@@ -85,7 +85,7 @@ export const isPreviewProfile=profile=>['preview','caption-review'].includes(pro
 /** Keep capture and exported pixels in the same visual state; probe differs only for capture. */
 export function renderVisualProps(defaultProps,designContract,profile,{instrumented=false}={}){
  const key=resolveRenderProfile(profile);const selected=key==='capcut'?capcutOverrides(defaultProps).props:key==='high'?finalGuideOverrides(defaultProps,designContract).props:structuredClone(defaultProps);
- if(['caption-review','social'].includes(key)){if(!Object.hasOwn(selected,'showFinalCaptions'))throw Error('Project does not opt in to word-caption-v1');Object.assign(selected,{showFinalCaptions:true,showVoiceOver:true,showSubtitles:false,showSafeZone:false});}
+ if(['caption-review','social'].includes(key)){if(!Object.hasOwn(selected,'showFinalCaptions'))throw Error('Project does not expose caption review props');Object.assign(selected,{showFinalCaptions:true,showVoiceOver:true,showSubtitles:false,showSafeZone:false});}
  if(selected.showFinalCaptions===true)selected.showSubtitles=false;
  delete selected.qaSpatialIsolation;
  if(Object.hasOwn(selected,'qaSpatialCapture'))selected.qaSpatialCapture=false;

@@ -10,23 +10,14 @@
  * It NEVER rewrites project source.
  */
 import {createRequire} from 'node:module';
-import {existsSync,readdirSync,readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {listRegularFiles} from './file-tree.mjs';
 import {dirname,join,resolve,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ts=createRequire(import.meta.url)('typescript');
 const base=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const projects=join(base,'projects');
-const all=[];
-const walk=(dir)=>{
- if(!existsSync(dir))return;
- for(const ent of readdirSync(dir,{withFileTypes:true})){
-  if(ent.isSymbolicLink())continue;
-  const at=join(dir,ent.name);
-  if(ent.isDirectory())walk(at);
-  else if(ent.isFile() && ent.name.endsWith('.tsx'))all.push(at);
- }
-};
-walk(projects);
+const all=listRegularFiles(projects).filter(f=>f.endsWith('.tsx'));
 let fail=0,flowNodes=0,warnings=0;
 for(const file of all){
  const sf=ts.createSourceFile(file,readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Read-only metadata QA. No render, no automatic motion selection, no write. */
 import {resolveSpatialProfile} from './spatial-profiles.mjs';
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -116,9 +117,8 @@ export function validateMotionPlan(dir){
 }
 export function inspectProjectMotionPlans(projectsDir){
  const results=[];
- for(const ent of fs.readdirSync(projectsDir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-  if(!ent.isDirectory()||ent.name.startsWith('.')||ent.name.startsWith('_'))continue;
-  const dir=path.join(projectsDir,ent.name);
+ for(const ent of projectFolders(path.dirname(projectsDir),{projectsDir})){
+  const dir=ent.dir;
   try{
    const m=read(dir,'motiongraphic-video.json');
    if(!object(m))throw Error('Manifest harus object');

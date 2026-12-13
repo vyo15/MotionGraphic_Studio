@@ -1,39 +1,54 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "d3f23ac622acc0f6c65dd300b0645f0d22137d4f26996386b023c03531114d9f",
+  "narrationHash": "e65af4335c8ae5495f6d52cedeedb86afefe3fa262f5b2d49f1ccc869f9421c1",
   "beats": [
     {
       "beatIndex": 0,
       "intent": "introduce",
-      "motion": "establish",
-      "focusTarget": "S01 — Surat beasiswa",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Opening — awal beat",
-      "stateOut": "Opening — hasil ditahan",
+      "motion": "camera-pan",
+      "focusTarget": "Opening — Paket siap kirim",
+      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "stateIn": "Packing already in progress",
+      "stateOut": "Rack reveal hold",
       "handoff": {
         "type": "start",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 140
+        "action": 0,
+        "reaction": 46,
+        "holdStart": 104
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S01 — Surat beasiswa"
+        "Opening — Lingkungan",
+        "Opening — Kalender",
+        "Opening — Tanaman dan ambalan",
+        "Opening — Paket siap kirim",
+        "Opening — Meja dan bayangan",
+        "Opening — Foto keluarga",
+        "Opening — Printer thermal",
+        "Opening — Buku kuliah",
+        "Opening — Gelas",
+        "Opening — Spidol",
+        "Opening — Lakban",
+        "Opening — Surat beasiswa",
+        "Opening — Paket utama dan resi",
+        "Opening — Dompet dan isi",
+        "Opening — Lengan packing",
+        "Opening — Lengan dompet"
       ]
     },
     {
       "beatIndex": 1,
       "intent": "result",
       "motion": "result-hold",
-      "focusTarget": "S02 — Foto keluarga",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Keluarga — awal beat",
-      "stateOut": "Keluarga — hasil ditahan",
+      "focusTarget": "Opening — Foto keluarga",
+      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "stateIn": "Side rack revealed; cut to graduation photo",
+      "stateOut": "Photo held; return to desk",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -41,35 +56,65 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 94
+        "holdStart": 1
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S02 — Foto keluarga"
+        "Opening — Lingkungan",
+        "Opening — Kalender",
+        "Opening — Tanaman dan ambalan",
+        "Opening — Paket siap kirim",
+        "Opening — Meja dan bayangan",
+        "Opening — Foto keluarga",
+        "Opening — Printer thermal",
+        "Opening — Buku kuliah",
+        "Opening — Gelas",
+        "Opening — Spidol",
+        "Opening — Lakban",
+        "Opening — Surat beasiswa",
+        "Opening — Paket utama dan resi",
+        "Opening — Dompet dan isi",
+        "Opening — Lengan packing",
+        "Opening — Lengan dompet"
       ]
     },
     {
       "beatIndex": 2,
       "intent": "change",
       "motion": "state-transform",
-      "focusTarget": "S03 — Dompet",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Ngirit — opsi C — awal beat",
-      "stateOut": "Ngirit — opsi C — hasil ditahan",
+      "focusTarget": "Opening — Dompet dan isi",
+      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "stateIn": "Return to same desk, wallet closed",
+      "stateOut": "Wallet opened; money visible",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 102
+        "action": 46,
+        "reaction": 72,
+        "holdStart": 95
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S03 — Dompet"
+        "Opening — Lingkungan",
+        "Opening — Kalender",
+        "Opening — Tanaman dan ambalan",
+        "Opening — Paket siap kirim",
+        "Opening — Meja dan bayangan",
+        "Opening — Foto keluarga",
+        "Opening — Printer thermal",
+        "Opening — Buku kuliah",
+        "Opening — Gelas",
+        "Opening — Spidol",
+        "Opening — Lakban",
+        "Opening — Surat beasiswa",
+        "Opening — Paket utama dan resi",
+        "Opening — Dompet dan isi",
+        "Opening — Lengan packing",
+        "Opening — Lengan dompet"
       ]
     },
     {
@@ -77,9 +122,9 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S04 — Abang — karakter soft",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Abang boros — awal beat",
-      "stateOut": "Abang boros — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Kamar abang dan fasilitas, abang duduk pada kasur.",
+      "stateOut": "Pandangan kamar stabil.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -87,11 +132,16 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 102
+        "holdStart": 138
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
+        "S04 — Lingkungan",
+        "S04 — Motor di parkiran",
+        "S04 — Laptop",
+        "S04 — Speaker",
+        "S04 — Paket belanja",
         "S04 — Abang — karakter soft"
       ]
     },
@@ -100,147 +150,9 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S05 — HP — satu notifikasi",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Permintaan uang — awal beat",
-      "stateOut": "Permintaan uang — hasil ditahan",
-      "handoff": {
-        "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 132
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S05 — HP — satu notifikasi"
-      ]
-    },
-    {
-      "beatIndex": 5,
-      "intent": "result",
-      "motion": "result-hold",
-      "focusTarget": "S06 — Celah kamar",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Kos berdua — awal beat",
-      "stateOut": "Kos berdua — hasil ditahan",
-      "handoff": {
-        "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 72
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S06 — Celah kamar"
-      ]
-    },
-    {
-      "beatIndex": 6,
-      "intent": "result",
-      "motion": "result-hold",
-      "focusTarget": "S07 — Abang — karakter soft",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Kos abang — awal beat",
-      "stateOut": "Kos abang — hasil ditahan",
-      "handoff": {
-        "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 72
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S07 — Abang — karakter soft"
-      ]
-    },
-    {
-      "beatIndex": 7,
-      "intent": "change",
-      "motion": "state-transform",
-      "focusTarget": "S08 — Motor — state",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Motor dan laptop — awal beat",
-      "stateOut": "Motor dan laptop — hasil ditahan",
-      "handoff": {
-        "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 110
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S08 — Motor — state"
-      ]
-    },
-    {
-      "beatIndex": 8,
-      "intent": "change",
-      "motion": "state-transform",
-      "focusTarget": "S08 — Motor — state",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Motor dan laptop — awal beat",
-      "stateOut": "Motor dan laptop — hasil ditahan",
-      "handoff": {
-        "type": "carry",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 43
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S08 — Motor — state"
-      ]
-    },
-    {
-      "beatIndex": 9,
-      "intent": "result",
-      "motion": "result-hold",
-      "focusTarget": "S09 — Surat beasiswa",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Beasiswa — awal beat",
-      "stateOut": "Beasiswa — hasil ditahan",
-      "handoff": {
-        "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
-      },
-      "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 93
-      },
-      "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
-      "editableTargets": [
-        "S09 — Surat beasiswa"
-      ]
-    },
-    {
-      "beatIndex": 10,
-      "intent": "result",
-      "motion": "result-hold",
-      "focusTarget": "S10 — HP — panggilan Bapak",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Telepon Bapak — awal beat",
-      "stateOut": "Telepon Bapak — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Close-up HP pada meja sebelah paket kecil.",
+      "stateOut": "Pesan tampil; cincin notifikasi singkat.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -251,9 +163,187 @@
         "holdStart": 92
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S10 — HP — panggilan Bapak"
+        "S05 — Lingkungan",
+        "S05 — Foto keluarga",
+        "S05 — Printer thermal",
+        "S05 — Surat beasiswa",
+        "S05 — Uang tunai",
+        "S05 — Paket",
+        "S05 — Paket siap kirim",
+        "S05 — HP — satu notifikasi",
+        "S05 — Getaran notifikasi"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S06 — Celah kamar",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Kamar kos dengan dua kasur dan jalur sempit.",
+      "stateOut": "Dorongan kamera kecil, furnitur tetap.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 93
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S06 — Lingkungan",
+        "S06 — Celah kamar"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S07 — Abang — karakter soft",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Kamar abang seperti S04.",
+      "stateOut": "Fokus pada ruang dan fasilitas.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 60
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S07 — Lingkungan",
+        "S07 — Motor di parkiran",
+        "S07 — Laptop",
+        "S07 — Speaker",
+        "S07 — Paket belanja",
+        "S07 — Abang — karakter soft"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S08 — Motor — state",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Motor dan laptop di ruang yang sama.",
+      "stateOut": "Dua siklus hilang dan penggantian; outline ketika hilang.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 90
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S08 — Lingkungan",
+        "S08 — Motor — state",
+        "S08 — Laptop — state",
+        "S08 — Speaker",
+        "S08 — Paket belanja",
+        "S08 — Indikator kehilangan"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S08 — Motor — state",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Motor dan laptop di ruang yang sama.",
+      "stateOut": "Dua siklus hilang dan penggantian; outline ketika hilang.",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 58
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S08 — Lingkungan",
+        "S08 — Motor — state",
+        "S08 — Laptop — state",
+        "S08 — Speaker",
+        "S08 — Paket belanja",
+        "S08 — Indikator kehilangan"
+      ]
+    },
+    {
+      "beatIndex": 9,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S09 — Surat beasiswa",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Surat di meja dan kedua lengan di luar frame.",
+      "stateOut": "Surat diangkat dengan dua lengan hingga hold.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 93
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S09 — Lingkungan",
+        "S09 — Foto keluarga",
+        "S09 — Printer thermal",
+        "S09 — Uang tunai",
+        "S09 — Paket",
+        "S09 — Paket siap kirim",
+        "S09 — Surat beasiswa",
+        "S09 — Tangan kiri",
+        "S09 — Tangan kanan"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "result",
+      "motion": "result-hold",
+      "focusTarget": "S10 — HP — panggilan Bapak",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "HP di meja kanan.",
+      "stateOut": "HP diangkat; kontak Bapak, calling, connected; kamera kembali.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 89
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S10 — Lingkungan",
+        "S10 — Foto keluarga",
+        "S10 — Printer thermal",
+        "S10 — Surat beasiswa",
+        "S10 — Uang tunai",
+        "S10 — Paket",
+        "S10 — Paket siap kirim",
+        "S10 — HP — panggilan Bapak",
+        "S10 — Tangan HP"
       ]
     },
     {
@@ -261,9 +351,9 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S10 — HP — panggilan Bapak",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Telepon Bapak — awal beat",
-      "stateOut": "Telepon Bapak — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "HP di meja kanan.",
+      "stateOut": "HP diangkat; kontak Bapak, calling, connected; kamera kembali.",
       "handoff": {
         "type": "carry",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -271,22 +361,30 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 102
+        "holdStart": 97
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S10 — HP — panggilan Bapak"
+        "S10 — Lingkungan",
+        "S10 — Foto keluarga",
+        "S10 — Printer thermal",
+        "S10 — Surat beasiswa",
+        "S10 — Uang tunai",
+        "S10 — Paket",
+        "S10 — Paket siap kirim",
+        "S10 — HP — panggilan Bapak",
+        "S10 — Tangan HP"
       ]
     },
     {
       "beatIndex": 12,
       "intent": "change",
       "motion": "state-transform",
-      "focusTarget": "S11 — Gebrakan tangan",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Klimaks — awal beat",
-      "stateOut": "Klimaks — hasil ditahan",
+      "focusTarget": "S11 — HP diturunkan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "HP dalam genggaman di pose akhir S10.",
+      "stateOut": "HP turun dan lengan membuat gesture kepalan singkat lalu keluar.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -294,12 +392,20 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 82
+        "holdStart": 90
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S11 — Gebrakan tangan"
+        "S11 — Lingkungan",
+        "S11 — Foto keluarga",
+        "S11 — Printer thermal",
+        "S11 — Surat beasiswa",
+        "S11 — Uang tunai",
+        "S11 — Paket",
+        "S11 — Paket siap kirim",
+        "S11 — HP diturunkan",
+        "S11 — Tangan melepas HP"
       ]
     },
     {
@@ -307,9 +413,9 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S12 — Foto keluarga",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Refleksi — awal beat",
-      "stateOut": "Refleksi — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Meja kembali diam.",
+      "stateOut": "Pandangan terangkat menuju foto/jendela; fade gelap di screen space.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -317,12 +423,20 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 177
+        "holdStart": 38
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S12 — Foto keluarga"
+        "S12 — Lingkungan",
+        "S12 — Foto keluarga",
+        "S12 — Printer thermal",
+        "S12 — Surat beasiswa",
+        "S12 — Uang tunai",
+        "S12 — Paket",
+        "S12 — Paket siap kirim",
+        "S12 — HP setelah panggilan",
+        "S12 — Ending fade"
       ]
     },
     {
@@ -330,55 +444,102 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S12 — Foto keluarga",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Refleksi — awal beat",
-      "stateOut": "Refleksi — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Meja kembali diam.",
+      "stateOut": "Pandangan terangkat menuju foto/jendela; fade gelap di screen space.",
       "handoff": {
         "type": "carry",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+        "reason": "Same reflection shot; phrase change only"
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 57
+        "holdStart": 87
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S12 — Foto keluarga"
+        "S12 — Lingkungan",
+        "S12 — Foto keluarga",
+        "S12 — Printer thermal",
+        "S12 — Surat beasiswa",
+        "S12 — Uang tunai",
+        "S12 — Paket",
+        "S12 — Paket siap kirim",
+        "S12 — HP setelah panggilan",
+        "S12 — Ending fade"
       ]
     },
     {
       "beatIndex": 15,
-      "intent": "pause",
-      "motion": "hold",
+      "intent": "result",
+      "motion": "result-hold",
       "focusTarget": "S12 — Foto keluarga",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Refleksi — awal beat",
-      "stateOut": "Refleksi — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Meja kembali diam.",
+      "stateOut": "Pandangan terangkat menuju foto/jendela; fade gelap di screen space.",
       "handoff": {
         "type": "carry",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+        "reason": "Same reflection shot; phrase change only"
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 63
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
-        "S12 — Foto keluarga"
+        "S12 — Lingkungan",
+        "S12 — Foto keluarga",
+        "S12 — Printer thermal",
+        "S12 — Surat beasiswa",
+        "S12 — Uang tunai",
+        "S12 — Paket",
+        "S12 — Paket siap kirim",
+        "S12 — HP setelah panggilan",
+        "S12 — Ending fade"
       ]
     },
     {
       "beatIndex": 16,
       "intent": "pause",
       "motion": "hold",
+      "focusTarget": "S12 — Foto keluarga",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Meja kembali diam.",
+      "stateOut": "Pandangan terangkat menuju foto/jendela; fade gelap di screen space.",
+      "handoff": {
+        "type": "carry",
+        "reason": "Same reflection shot; phrase change only"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 40
+      },
+      "camera": null,
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "editableTargets": [
+        "S12 — Lingkungan",
+        "S12 — Foto keluarga",
+        "S12 — Printer thermal",
+        "S12 — Surat beasiswa",
+        "S12 — Uang tunai",
+        "S12 — Paket",
+        "S12 — Paket siap kirim",
+        "S12 — HP setelah panggilan",
+        "S12 — Ending fade"
+      ]
+    },
+    {
+      "beatIndex": 17,
+      "intent": "pause",
+      "motion": "hold",
       "focusTarget": "S13 — Judul cover",
-      "reason": "Draft rekonstruksi: lihat storyboard; batas frasa dan kontak belum diverifikasi",
-      "stateIn": "Cover silent — awal beat",
-      "stateOut": "Cover silent — hasil ditahan",
+      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
+      "stateIn": "Komposisi akhir S12.",
+      "stateOut": "Fade masuk dan judul cover muncul.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
@@ -389,8 +550,16 @@
         "holdStart": 102
       },
       "camera": null,
-      "collisionPolicy": "Foreground dan guide perlu inspeksi frame native; overlap tangan/objek disengaja.",
+      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
+        "S13 — Lingkungan",
+        "S13 — Foto keluarga",
+        "S13 — Printer thermal",
+        "S13 — Surat beasiswa",
+        "S13 — Uang tunai",
+        "S13 — Paket",
+        "S13 — Paket siap kirim",
+        "S13 — HP setelah panggilan",
         "S13 — Judul cover"
       ]
     }

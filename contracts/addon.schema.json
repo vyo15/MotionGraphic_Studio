@@ -32,6 +32,13 @@
       "type": "string",
       "minLength": 1
     },
+    "channelProfile": {
+      "description": "Optional editorial metadata; no renderer selector or legacy migration",
+      "enum": [
+        "titipkan-kisah",
+        "teknologi"
+      ]
+    },
     "entry": {
       "type": "string",
       "pattern": "^src/[A-Za-z0-9_./-]+\\.(tsx|jsx)$"
@@ -111,7 +118,8 @@
     "captionContract": {
       "type": "string",
       "enum": [
-        "word-caption-v1"
+        "word-caption-v1",
+        "cinematic-phrase-preview-v1"
       ]
     }
   },

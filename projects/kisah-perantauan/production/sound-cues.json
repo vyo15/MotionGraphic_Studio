@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "Cue review plan only; every new SFX explicitly omitted pending legal recording and listening. No sound ACC.",
+  "notes": "S01–S03 use independent DRAFT support stem (piano + paper foley); original VO unchanged. No additional ready cue; all legacy omit statuses retained. No sound ACC.",
   "cues": [
     {
       "id": "cue-01",
@@ -12,13 +12,13 @@
       "endFrame": 0,
       "impactFrame": 0,
       "motionSound": {
-        "target": "S01 — Surat beasiswa",
+        "target": "Opening — Surat beasiswa",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
       "assetGap": true
     },
     {
@@ -26,35 +26,35 @@
       "scene": "S02",
       "action": "Foto keluarga",
       "status": "omit",
-      "startFrame": 158,
-      "endFrame": 158,
-      "impactFrame": 158,
+      "startFrame": 142,
+      "endFrame": 142,
+      "impactFrame": 142,
       "motionSound": {
-        "target": "S02 — Foto keluarga",
+        "target": "Opening — Foto keluarga",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
       "assetGap": false
     },
     {
       "id": "cue-03",
       "scene": "S03",
-      "action": "Dompet, koin, pensil, lalat",
+      "action": "Dompet dan koin",
       "status": "omit",
-      "startFrame": 270,
-      "endFrame": 270,
-      "impactFrame": 270,
+      "startFrame": 304,
+      "endFrame": 304,
+      "impactFrame": 304,
       "motionSound": {
-        "target": "S03 — Dompet",
+        "target": "Opening — Dompet dan isi",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
       "assetGap": true
     },
     {
@@ -62,15 +62,15 @@
       "scene": "S04",
       "action": "Abang",
       "status": "omit",
-      "startFrame": 390,
-      "endFrame": 390,
-      "impactFrame": 390,
+      "startFrame": 430,
+      "endFrame": 430,
+      "impactFrame": 430,
       "motionSound": {
         "target": "S04 — Abang — karakter soft",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": false
@@ -80,15 +80,15 @@
       "scene": "S05",
       "action": "Getar HP",
       "status": "omit",
-      "startFrame": 510,
-      "endFrame": 510,
-      "impactFrame": 510,
+      "startFrame": 586,
+      "endFrame": 586,
+      "impactFrame": 586,
       "motionSound": {
         "target": "S05 — HP — satu notifikasi",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": true
@@ -98,15 +98,15 @@
       "scene": "S06",
       "action": "Kamar sempit",
       "status": "omit",
-      "startFrame": 660,
-      "endFrame": 660,
-      "impactFrame": 660,
+      "startFrame": 696,
+      "endFrame": 696,
+      "impactFrame": 696,
       "motionSound": {
         "target": "S06 — Celah kamar",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": false
@@ -116,15 +116,15 @@
       "scene": "S07",
       "action": "Kamar luas",
       "status": "omit",
-      "startFrame": 750,
-      "endFrame": 750,
-      "impactFrame": 750,
+      "startFrame": 807,
+      "endFrame": 807,
+      "impactFrame": 807,
       "motionSound": {
         "target": "S07 — Abang — karakter soft",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": false
@@ -134,15 +134,15 @@
       "scene": "S08",
       "action": "Hilang/pengganti",
       "status": "omit",
-      "startFrame": 840,
-      "endFrame": 840,
-      "impactFrame": 840,
+      "startFrame": 885,
+      "endFrame": 885,
+      "impactFrame": 885,
       "motionSound": {
         "target": "S08 — Motor — state",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": true
@@ -152,15 +152,15 @@
       "scene": "S09",
       "action": "Surat",
       "status": "omit",
-      "startFrame": 1029,
-      "endFrame": 1029,
-      "impactFrame": 1029,
+      "startFrame": 1069,
+      "endFrame": 1069,
+      "impactFrame": 1069,
       "motionSound": {
         "target": "S09 — Surat beasiswa",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": true
@@ -170,15 +170,15 @@
       "scene": "S10",
       "action": "Telepon",
       "status": "omit",
-      "startFrame": 1140,
-      "endFrame": 1140,
-      "impactFrame": 1140,
+      "startFrame": 1180,
+      "endFrame": 1180,
+      "impactFrame": 1180,
       "motionSound": {
         "target": "S10 — HP — panggilan Bapak",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": true
@@ -188,15 +188,15 @@
       "scene": "S11",
       "action": "Gebrakan meja",
       "status": "omit",
-      "startFrame": 1424,
-      "endFrame": 1424,
-      "impactFrame": 1424,
+      "startFrame": 1456,
+      "endFrame": 1456,
+      "impactFrame": 1456,
       "motionSound": {
         "target": "S11 — Gebrakan tangan",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": true
@@ -206,15 +206,15 @@
       "scene": "S12",
       "action": "Refleksi",
       "status": "omit",
-      "startFrame": 1470,
-      "endFrame": 1470,
-      "impactFrame": 1470,
+      "startFrame": 1510,
+      "endFrame": 1510,
+      "impactFrame": 1510,
       "motionSound": {
         "target": "S12 — Foto keluarga",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": false
@@ -224,15 +224,15 @@
       "scene": "S13",
       "action": "Cover silent",
       "status": "omit",
-      "startFrame": 1770,
-      "endFrame": 1770,
-      "impactFrame": 1770,
+      "startFrame": 1810,
+      "endFrame": 1810,
+      "impactFrame": 1810,
       "motionSound": {
         "target": "S13 — Judul cover",
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Reference mix sudah mengandung musik; belum ada isolated VO dan aset rekaman terpilih."
+        "reason": "Isolated VO available; SFX omitted pending audition and listening."
       },
       "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
       "assetGap": false

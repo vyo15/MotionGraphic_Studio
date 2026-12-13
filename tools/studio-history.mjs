@@ -1,6 +1,7 @@
 /** Transactional edit history, shared by the Easy Editor, Visual Editor and Hub.
  * Content is stored outside the Master so ZIP exports don't carry undo internals.
  */
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,7 @@ const writeAtomic=(file,text)=>{fs.mkdirSync(path.dirname(file),{recursive:true}
 const validate=(slug,items)=>{
  if(!/^[a-z][a-z0-9-]{1,48}$/.test(slug))throw Error('Slug tidak valid');
  if(!Array.isArray(items)||!items.length||items.length>20)throw Error('Transaksi kosong atau terlalu besar');
- for(const it of items){const f=path.resolve(it.file),project=path.join(ROOT,'projects',slug);if(!f.startsWith(project+path.sep))throw Error('Operasi di luar project ditolak');
+ for(const it of items){const f=path.resolve(it.file),project=projectDirectory(ROOT,slug);if(!f.startsWith(project+path.sep))throw Error('Operasi di luar project ditolak');
  if(!fs.existsSync(f)||fs.lstatSync(f).isSymbolicLink())throw Error('File tidak ada atau symlink');
  if(typeof it.before!=='string'||typeof it.after!=='string'||it.after.length>2_000_000)throw Error('Isi tidak valid');
  if(fs.readFileSync(f,'utf8')!==it.before)throw Error('File berubah dari editor lain; muat ulang sebelum menyimpan');

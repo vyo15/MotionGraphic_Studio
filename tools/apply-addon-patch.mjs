@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Conflict-safe patch. Never overwrites unrelated files or projects. Includes rollback. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -53,7 +54,7 @@ function applyDirectoryPatch(folder,{root,dryRun}){
   assert(patch.schemaVersion===1,'schemaVersion patch harus 1');
   assert(validSlug(patch.slug),'slug patch tidak valid');
   assert(Array.isArray(patch.files)&&patch.files.length>0&&patch.files.length<2000,'files patch tidak valid');
-  const project=path.join(root,'projects',patch.slug);
+  const project=projectDirectory(root,patch.slug);
   assert(fs.existsSync(path.join(project,'motiongraphic-video.json')),'Target project tidak ada');
   const mf=JSON.parse(fs.readFileSync(path.join(project,'motiongraphic-video.json'),'utf8'));
   assert(mf.slug===patch.slug, 'Slug manifest tidak sesuai');

@@ -1,4 +1,5 @@
 /** Shared runtime gates. No test suite, render, cleanup or approval mutation. */
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -6,16 +7,16 @@ import {spawnSync} from 'node:child_process';
 import {redactSecrets} from './credential-security.mjs';
 import {ROOT} from './menu-helper.mjs';
 import {ensureExportDirs} from './export-paths.mjs';
-export const STATIC_GATES=[['Registrasi','check-sync-state.mjs'],['Source dan aset','validate-library.mjs'],['Sintaks','check-source-syntax.mjs'],['Teks dan style','check-direct-studio-text.mjs'],['Native editable','qa-native-editable.mjs'],['Layout','check-layout-flow.mjs']];
+export const STATIC_GATE_TIMEOUT_MS=300000;
+export const STATIC_GATES=[['Creative module integrity','check-skill-integrity.mjs'],['Registrasi','check-sync-state.mjs'],['Strict TypeScript','check-typescript.mjs'],['Source dan aset','validate-library.mjs'],['Sintaks','check-source-syntax.mjs'],['Teks dan style','check-direct-studio-text.mjs'],['Native editable','qa-native-editable.mjs'],['Layout','check-layout-flow.mjs']];
 /** Shared read-only gate plan for startup, handoff and full maintenance QA. */
 export function staticGatePlan(root=ROOT,{full=false}={}){
  const gates=STATIC_GATES.map(([label,script])=>({label,script,args:[]}));
  const drafts=[];
  const extra=[];
  const projects=path.join(root,'projects');
- if(fs.existsSync(projects))for(const d of fs.readdirSync(projects,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-  if(!d.isDirectory()||d.name.startsWith('.')||d.name.startsWith('_'))continue;
-  const dir=path.join(projects,d.name),mf=path.join(dir,'motiongraphic-video.json');
+ for(const d of projectFolders(root)){
+  const dir=d.dir,mf=d.manifest;
   if(!fs.existsSync(mf))continue;
   const stage=JSON.parse(fs.readFileSync(mf,'utf8')).productionStage;
   if(stage==='review')gates.push({label:'Production gate '+d.name,script:'validate-addon.mjs',args:[dir,'--production','--syntax']});
@@ -52,26 +53,37 @@ export function createPreparationHeartbeat({notify=console.log,now=Date.now,inte
   else if(event.action==='end'){label=null;last=now();}
  },tick(){const t=now();if(!label||t-last<intervalMs)return;last=t;notify(`[STUDIO] CHECKING ${label} | ${((t-started)/1000).toFixed(1)}s elapsed | waiting for actual result`);}};
 }
-export function createPreflightLog(name='Studio-startup.log',{activity=()=>{}}={}){
+export function createPreflightLog(name='Studio-startup.log',{activity=()=>{},compact=false}={}){
  const file=path.join(ensureExportDirs().logs,name.replace(/\.log$/, '')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8)+'.log');
  fs.writeFileSync(file,`[${new Date().toISOString()}] ${name}\n`);
+ const results=[];
  const run=(label,script,args=[])=>{
-  const started=Date.now();console.log('[STUDIO] '+label+'...');activity('begin',label);
-  try{const r=spawnSync(process.execPath,[path.join(ROOT,'tools',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,timeout:300000});
+  const started=Date.now();if(!compact)console.log('[STUDIO] '+label+'...');activity('begin',label);
+  try{const r=spawnSync(process.execPath,[path.join(ROOT,'tools',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,timeout:STATIC_GATE_TIMEOUT_MS});
   fs.appendFileSync(file,`\n=== ${label} ===\n${redactSecrets([r.stdout,r.stderr,r.error?.message].filter(Boolean).join('\n'))}\nexit=${r.status}\n`);
-  if(r.status!==0){console.error(`[GAGAL] ${label}\n${redactSecrets([r.stdout,r.stderr,r.error?.message,r.signal].filter(Boolean).join('\n')||'Proses berhenti')}\nLog: ${file}`);throw Error(`${label} gagal`)}
+  const ok=r.status===0&&!r.error&&!r.signal;
+  results.push({label,script,status:ok?'PASS':'FAIL',durationSeconds:(Date.now()-started)/1000,exitCode:r.status,signal:r.signal??null,output:redactSecrets([r.stdout,r.stderr,r.error?.message,r.signal].filter(Boolean).join('\n'))});
+  if(!ok){if(!compact)console.error(`[GAGAL] ${label}\n${redactSecrets([r.stdout,r.stderr,r.error?.message,r.signal].filter(Boolean).join('\n')||'Proses berhenti')}\nLog: ${file}`);throw Object.assign(Error(`${label} gagal`),{gateResult:results.at(-1)})}
   const warning=redactSecrets(r.stderr).trim();
-  if(warning)console.warn(`[PERHATIAN] ${label}:\n${warning}`);
-  const secs=((Date.now()-started)/1000).toFixed(2);console.log('[STUDIO] '+label+' OK | '+secs+'s');fs.appendFileSync(file,'duration_s='+secs+'\n'+`[PROFILE] gate/${label} | ${secs}s\n`);
+  if(warning&&!compact)console.warn(`[PERHATIAN] ${label}:\n${warning}`);
+  const secs=((Date.now()-started)/1000).toFixed(2);if(!compact)console.log('[STUDIO] '+label+' OK | '+secs+'s');fs.appendFileSync(file,'duration_s='+secs+'\n'+`[PROFILE] gate/${label} | ${secs}s\n`);
   return r;
   }finally{activity('end',label);}
  };
  const profile=(label,seconds)=>{const text=`[PROFILE] ${label} | ${seconds.toFixed(3)}s`;console.log(text);fs.appendFileSync(file,text+'\n');};
  const measure=async(label,fn)=>{const start=Date.now();activity('begin',label);try{return await fn();}finally{activity('end',label);profile(label,(Date.now()-start)/1000);}};
  const environmentLog=s=>{console.log(s);activity('pulse');if(s.startsWith('[PROFILE] '))fs.appendFileSync(file,s+'\n');};
- return {file,run,profile,measure,environmentLog,staticChecks(){
-  const {gates,drafts}=staticGatePlan();
-  for(const {label,script,args} of gates)run(label,script,args);
-  for(const name of drafts)console.log('[DRAFT] '+name+' — bukan preview produksi yang tervalidasi.');
+ return {file,run,profile,measure,environmentLog,results,staticChecks({collect=false,full=false}={}){
+  let plan;try{plan=staticGatePlan(ROOT,{full});}catch(e){if(!collect)throw e;results.push({label:'Static gate discovery',status:'FAIL',output:redactSecrets(e.message)});plan={gates:STATIC_GATES.map(([label,script])=>({label,script,args:[]})),drafts:[]};}
+  const {gates,drafts}=plan;
+  for(const {label,script,args} of gates){
+   // Registry consumers cannot produce trustworthy readiness on stale inputs.
+   if(collect&&results.some(r=>r.script==='check-sync-state.mjs'&&r.status==='FAIL'&&r.phase!=='EARLIER_ATTEMPT')&&['check-typescript.mjs','validate-library.mjs','check-layout-flow.mjs'].includes(script)){
+    const message='Registrasi gagal; periksa ulang setelah sync. Tidak dijalankan.';results.push({label,script,status:'BLOCKED',output:message});fs.appendFileSync(file,`\n=== ${label} ===\n[BLOCKED] ${message}\n`);continue;
+   }
+   try{run(label,script,args);}catch(e){if(!collect||!e.gateResult)throw e;}
+  }
+  if(!compact)for(const name of drafts)console.log('[DRAFT] '+name+' — bukan preview produksi yang tervalidasi.');
+  return results;
  }};
 }

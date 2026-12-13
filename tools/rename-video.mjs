@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Rename project dengan transaksi/rollback. ID komposisi tidak berubah. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -14,10 +15,8 @@ const slugify=s=>{let r=s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLow
 const fail=message=>{throw Error(message)};
 function scan(){
   if(!fs.existsSync(PROJECTS))return [];
-  return fs.readdirSync(PROJECTS,{withFileTypes:true})
-    .filter(d=>d.isDirectory()&&!d.name.startsWith('.')&&!d.name.startsWith('_'))
-    .map(d=>{
-      const dir=path.join(PROJECTS,d.name), manifest=path.join(dir,'motiongraphic-video.json');
+  return projectFolders(ROOT).map(d=>{
+      const dir=d.dir, manifest=d.manifest;
       if(!fs.existsSync(manifest))return {dir,name:d.name,missing:true};
       return {dir,name:d.name,manifest,config:JSON.parse(fs.readFileSync(manifest,'utf8'))};
     });
@@ -108,7 +107,7 @@ async function main(){
   if(!newTitle)fail('Judul tidak boleh kosong.');
   if(!validSlug(newSlug))fail('Slug hasil normalisasi tidak valid (gunakan nama yang diawali huruf dan maksimal 49 karakter): '+newSlug);
   const finalFolder=mode==='title'?project.name:newSlug;
-  const destination=path.join(PROJECTS,finalFolder);
+  const destination=path.join(path.dirname(project.dir),finalFolder);
   if(projects.some(p=>p!==project&&(p.name===finalFolder||p.config?.slug===newSlug||p.config?.id===project.config.id)))fail('Folder, ID, atau slug sudah dipakai project lain. Tidak ada perubahan.');
   if(destination!==project.dir&&fs.existsSync(destination))fail('Tujuan sudah ada: projects/'+finalFolder);
   console.log(`\nPROJECT ID TETAP : ${project.config.id}`);

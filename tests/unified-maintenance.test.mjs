@@ -24,6 +24,7 @@ test('merged AST audit preserves v2 inline and v3/v4 direct text policies',()=>{
  try{
   fs.mkdirSync(path.join(tmp,'tools'));fs.mkdirSync(path.join(tmp,'projects','demo','src'),{recursive:true});
   const tool=path.join(tmp,'tools','check-direct-studio-text.mjs');fs.copyFileSync(path.join(root,'tools','check-direct-studio-text.mjs'),tool);
+  for(const f of ['project-paths.mjs','file-tree.mjs'])fs.copyFileSync(path.join(root,'tools',f),path.join(tmp,'tools',f));
   const project=path.join(tmp,'projects','demo');
   const tsModule=createRequire(import.meta.url).resolve('typescript');
   const nodePath=path.dirname(path.dirname(path.dirname(tsModule)));

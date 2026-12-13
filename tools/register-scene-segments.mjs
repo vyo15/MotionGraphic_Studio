@@ -10,6 +10,7 @@
  * Tidak mengeksekusi TS/JS sumber dan tidak mengarang timing apabila ambigu.
  */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -147,9 +148,9 @@ function jsxSequences(folder,m) {
 export function registerMissingSceneSegments(root=MASTER) {
   const projects=path.join(root,'projects');if(!fs.existsSync(projects))return 0;
   const updatePlan=[],allIds=new Set(),waiting=[];
-  const dirs=fs.readdirSync(projects,{withFileTypes:true}).filter(d=>d.isDirectory()&&!d.name.startsWith('.')&&!d.name.startsWith('_'));
+  const dirs=projectFolders(root);
   for(const dir of dirs) {
-    const folder=path.join(projects,dir.name),manifest=path.join(folder,'motiongraphic-video.json');
+    const folder=dir.dir,manifest=dir.manifest;
     if(!fs.existsSync(manifest))continue; // sync utama menangani folder tidak valid
     const original=fs.readFileSync(manifest,'utf8');
     const m=JSON.parse(original);

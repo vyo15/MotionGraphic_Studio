@@ -1,4 +1,5 @@
 /** Full HQ evidence and explicit FINAL ACC, using existing external storage and state. */
+import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
@@ -12,7 +13,7 @@ const fileSha=f=>{const s=fs.lstatSync(f);need(s.isFile()&&!s.isSymbolicLink(),'
 const inside=(base,f)=>{const r=path.relative(base,f);return r!==''&&r!=='..'&&!r.startsWith('..'+path.sep)&&!path.isAbsolute(r);};
 const validSlug=s=>typeof s==='string'&&/^[a-z][a-z0-9-]{1,48}$/.test(s);
 function tree(base,skip=[]){const rows=[];if(!fs.existsSync(base))return rows;function walk(dir){const st=fs.lstatSync(dir);need(st.isDirectory()&&!st.isSymbolicLink(),'Unsafe directory: '+dir);for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){const f=path.join(dir,e.name),r=path.relative(base,f).replaceAll('\\','/');if(skip.includes(r))continue;need(!e.isSymbolicLink(),'Unsafe link: '+f);if(e.isDirectory())walk(f);else{need(e.isFile(),'Unsafe entry: '+f);rows.push([r,fileSha(f)]);}}}walk(base);return rows;}
-function project(root,slug){need(validSlug(slug),'Invalid slug');const dir=path.join(root,'projects',slug);need(inside(fs.realpathSync(root),fs.realpathSync(dir))&&!fs.lstatSync(dir).isSymbolicLink(),'Unsafe project');const m=read(path.join(dir,'motiongraphic-video.json'));need(m.slug===slug,'Project slug mismatch');return {dir,m};}
+function project(root,slug){need(validSlug(slug),'Invalid slug');const dir=projectDirectory(root,slug);need(inside(fs.realpathSync(root),fs.realpathSync(dir))&&!fs.lstatSync(dir).isSymbolicLink(),'Unsafe project');const m=read(path.join(dir,'motiongraphic-video.json'));need(m.slug===slug,'Project slug mismatch');return {dir,m};}
 function storePath(root,store,rel){need(typeof rel==='string'&&!rel.includes('\\')&&!rel.split('/').some(p=>!p||p==='.'||p==='..'),'Unsafe relative path');const base=path.resolve(store),f=path.resolve(base,rel);need(inside(base,f)&&!inside(root,base)&&base!==path.resolve(root),'Unsafe external receipt path');let existing=f;while(!fs.existsSync(existing))existing=path.dirname(existing);const resolved=path.resolve(fs.realpathSync(existing),path.relative(existing,f));need(!inside(fs.realpathSync(root),resolved)&&resolved!==fs.realpathSync(root),'External path resolves inside Master');if(fs.existsSync(base))need(inside(fs.realpathSync(base),resolved),'External path escapes backup root');return f;}
 const stateFile=dir=>path.join(dir,'PRODUCTION-STATE.json');
 function stateOf(dir){const f=stateFile(dir);return fs.existsSync(f)?read(f):{};}

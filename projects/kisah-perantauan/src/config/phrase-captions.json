@@ -1,0 +1,247 @@
+{
+  "status": "ASR_CANDIDATE_UNVERIFIED",
+  "source": "production/VO-TIMELINE.json",
+  "notes": "Script text normalized to ASR token order; compound anak-laki-laki split, transcript misspellings corrected. Timing requires listening review; not FINAL caption ACC.",
+  "cues": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "Gue dapat beasiswa",
+      "accent": "beasiswa"
+    },
+    {
+      "start": 31,
+      "end": 76,
+      "text": "dan jualan kecil-kecilan",
+      "accent": ""
+    },
+    {
+      "start": 76,
+      "end": 142,
+      "text": "demi bertahan hidup\ndi perantauan.",
+      "accent": "bertahan hidup"
+    },
+    {
+      "start": 142,
+      "end": 210,
+      "text": "Sebagai anak bungsu,",
+      "accent": "anak bungsu"
+    },
+    {
+      "start": 210,
+      "end": 251,
+      "text": "gue cuma sempat ngerasain",
+      "accent": ""
+    },
+    {
+      "start": 251,
+      "end": 304,
+      "text": "masa jaya orang tua sebentar.",
+      "accent": "masa jaya"
+    },
+    {
+      "start": 304,
+      "end": 365,
+      "text": "Pas ekonomi keluarga jatuh,",
+      "accent": "ekonomi keluarga jatuh"
+    },
+    {
+      "start": 365,
+      "end": 418,
+      "text": "gue mati-matian ngirit.",
+      "accent": "mati-matian ngirit"
+    },
+    {
+      "start": 432,
+      "end": 474,
+      "text": "Sementara abang gue,",
+      "accent": ""
+    },
+    {
+      "start": 474,
+      "end": 511,
+      "text": "anak laki-laki satu-satunya",
+      "accent": ""
+    },
+    {
+      "start": 511,
+      "end": 546,
+      "text": "yang paling disayang,",
+      "accent": "paling disayang"
+    },
+    {
+      "start": 546,
+      "end": 581,
+      "text": "hidupnya tetap boros.",
+      "accent": "boros"
+    },
+    {
+      "start": 581,
+      "end": 615,
+      "text": "Dia sering minta uang",
+      "accent": ""
+    },
+    {
+      "start": 615,
+      "end": 652,
+      "text": "ke kakak gue dan gue juga,",
+      "accent": ""
+    },
+    {
+      "start": 652,
+      "end": 695,
+      "text": "dan gak pernah dibalikin.",
+      "accent": "gak pernah dibalikin"
+    },
+    {
+      "start": 695,
+      "end": 723,
+      "text": "Di perantauan,",
+      "accent": ""
+    },
+    {
+      "start": 723,
+      "end": 766,
+      "text": "gue ngekos di kamar sempit",
+      "accent": "kamar sempit"
+    },
+    {
+      "start": 766,
+      "end": 801,
+      "text": "berdua sama temen.",
+      "accent": "berdua"
+    },
+    {
+      "start": 801,
+      "end": 831,
+      "text": "Sedangkan abang gue",
+      "accent": ""
+    },
+    {
+      "start": 831,
+      "end": 880,
+      "text": "ngekos di tempat luas sendirian.",
+      "accent": "luas sendirian"
+    },
+    {
+      "start": 880,
+      "end": 934,
+      "text": "Padahal, motor sama laptopnya aja",
+      "accent": ""
+    },
+    {
+      "start": 934,
+      "end": 965,
+      "text": "udah dua kali hilang",
+      "accent": "dua kali hilang"
+    },
+    {
+      "start": 965,
+      "end": 997,
+      "text": "karena dia lalai.",
+      "accent": ""
+    },
+    {
+      "start": 997,
+      "end": 1049,
+      "text": "Tapi, Bapak tetap aja beliin.",
+      "accent": "tetap aja beliin"
+    },
+    {
+      "start": 1071,
+      "end": 1100,
+      "text": "Sampai akhirnya,",
+      "accent": ""
+    },
+    {
+      "start": 1100,
+      "end": 1147,
+      "text": "gue berhasil dapat beasiswa",
+      "accent": "berhasil"
+    },
+    {
+      "start": 1147,
+      "end": 1178,
+      "text": "sambil jualan.",
+      "accent": ""
+    },
+    {
+      "start": 1178,
+      "end": 1208,
+      "text": "Gue senang banget,",
+      "accent": "senang banget"
+    },
+    {
+      "start": 1208,
+      "end": 1248,
+      "text": "langsung telepon Bapak",
+      "accent": ""
+    },
+    {
+      "start": 1248,
+      "end": 1295,
+      "text": "buat kasih kabar baik.",
+      "accent": "kabar baik"
+    },
+    {
+      "start": 1295,
+      "end": 1352,
+      "text": "Tapi, responnya malah bilang:",
+      "accent": ""
+    },
+    {
+      "start": 1352,
+      "end": 1406,
+      "text": "\"Jangan lupa kasih abang.\"",
+      "accent": "kasih abang"
+    },
+    {
+      "start": 1406,
+      "end": 1464,
+      "text": "Detik itu juga, gue nangis.",
+      "accent": "gue nangis"
+    },
+    {
+      "start": 1464,
+      "end": 1508,
+      "text": "Capek banget rasanya.",
+      "accent": "Capek banget"
+    },
+    {
+      "start": 1512,
+      "end": 1576,
+      "text": "Sekarang, gue memaafkan.",
+      "accent": "memaafkan"
+    },
+    {
+      "start": 1576,
+      "end": 1610,
+      "text": "Mungkin ada alasan",
+      "accent": ""
+    },
+    {
+      "start": 1610,
+      "end": 1634,
+      "text": "di balik sikap Bapak",
+      "accent": ""
+    },
+    {
+      "start": 1634,
+      "end": 1677,
+      "text": "yang gak gue pahamin.",
+      "accent": ""
+    },
+    {
+      "start": 1677,
+      "end": 1724,
+      "text": "Tapi, sesaknya masih keingat",
+      "accent": "sesaknya"
+    },
+    {
+      "start": 1724,
+      "end": 1752,
+      "text": "sampai sekarang.",
+      "accent": "sampai sekarang"
+    }
+  ]
+}

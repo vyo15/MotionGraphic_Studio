@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /** Source of truth: projects/<slug>/motiongraphic-video.json. No legacy src/videos registration. */
 import {enterWorkspace} from './production-lock.mjs';
+import { projectFolders, parseProjectPath } from './project-paths.mjs';
 import fs from 'node:fs';
-import {listRegularFiles} from './file-tree.mjs';
+import {listRegularFiles,assetTreesMatch} from './file-tree.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import {validateAddon} from './validate-addon.mjs';
@@ -27,11 +28,12 @@ const assetChanges=[];
 function syncAssets(project,slug){
  const base=path.join(ROOT,'public/videos'),mirror=path.join(base,slug);
  fs.mkdirSync(base,{recursive:true});
+ const origin=path.join(project,'public');
+ if(assetTreesMatch(origin,mirror)){console.log('[ASSET SYNC] '+slug+' — unchanged bytes; mirror reused.');return;}
  const tag=process.pid+'-'+Date.now();
  const next=path.join(base,'.stage-'+slug+'-'+tag),old=path.join(base,'.backup-'+slug+'-'+tag);
  try{
   fs.mkdirSync(next,{recursive:true});
-  const origin=path.join(project,'public');
   if(fs.existsSync(origin))for(const file of listRegularFiles(origin,{symlinks:'reject'})){
    const relative=path.relative(origin,file),target=path.join(next,relative);
    fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
@@ -44,27 +46,25 @@ function syncAssets(project,slug){
 }
 function preflightAllProjects(){
  if(!fs.existsSync(PROJECTS))return;
- for(const entry of fs.readdirSync(PROJECTS,{withFileTypes:true})){
-  if(!entry.isDirectory()||entry.name.startsWith('_')||entry.name.startsWith('.'))continue;
-  const dir=path.join(PROJECTS,entry.name);
+ for(const entry of projectFolders(ROOT)){
+  const dir=entry.dir;
   const result=validateAddon(dir,{root:ROOT,sourceCheck:false});
-  assert(result.ok,`Preflight project ${entry.name} gagal: ${result.errors.join('; ')}`);
+  if(!result.ok){const error=Error(`Preflight project ${entry.name} gagal: ${result.errors.join('; ')}`);if(result.errors.length&&result.errors.every(m=>m.startsWith('Native editable: Target native hilang:')))error.code='NATIVE_EDITABLE_PENDING';throw error;}
  }
 }
 // Save generated files and manifest state; restore on failure without touching video scene source.
 function rollbackSnapshot(){
  const registry=[ROOT_FILE,CATALOG_FILE,path.join(ROOT,'library','.studio-generated-state.json')];
- if(fs.existsSync(PROJECTS))for(const d of fs.readdirSync(PROJECTS,{withFileTypes:true})){
-  if(!d.isDirectory()||d.name.startsWith('_')||d.name.startsWith('.'))continue;
-  registry.push(path.join(PROJECTS,d.name,'motiongraphic-video.json'));
-  registry.push(path.join(PROJECTS,d.name,'src/config/narration.json'));
+ for(const d of projectFolders(ROOT)){
+  registry.push(d.manifest);
+  registry.push(path.join(d.dir,'src/config/narration.json'));
  }
  return registry.map(file=>({file,bytes:fs.existsSync(file)?fs.readFileSync(file):null}));
 }
 function restoreSnapshot(snapshot){
  for(const {file,bytes} of snapshot){
-  if(bytes===null)fs.rmSync(file,{force:true});
-  else{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes)}
+  if(bytes===null){if(fs.existsSync(file))fs.rmSync(file,{force:true});}
+  else if(!fs.existsSync(file)||!fs.readFileSync(file).equals(bytes)){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes)}
  }
 }
 function finishAssets(commit){
@@ -82,16 +82,15 @@ function archiveContains(slug,id){
  return fs.readdirSync(trash,{withFileTypes:true}).filter(x=>x.isDirectory()).some(x=>{
   const file=path.join(trash,x.name,'restore.json');
   if(!fs.existsSync(file))return false;
-  try{const data=js(file);return data.type==='folder'&&data.video?.id===id&&data.projectDir===`projects/${slug}`&&fs.existsSync(path.join(trash,x.name,'project','motiongraphic-video.json'))}
+  try{const data=js(file);return data.type==='folder'&&data.video?.id===id&&parseProjectPath(data.projectDir)?.slug===slug&&fs.existsSync(path.join(trash,x.name,'project','motiongraphic-video.json'))}
   catch{return false}
  });
 }
 function preflightProjectSafety(old){
  // Must run BEFORE captureStudioProps() and any source/catalog/asset mutation.
  const currentIds=new Set();
- for(const entry of fs.existsSync(PROJECTS)?fs.readdirSync(PROJECTS,{withFileTypes:true}):[]){
-  if(!entry.isDirectory()||entry.name.startsWith('_')||entry.name.startsWith('.'))continue;
-  const m=path.join(PROJECTS,entry.name,'motiongraphic-video.json');
+ for(const entry of projectFolders(ROOT)){
+  const m=entry.manifest;
   if(fs.existsSync(m))currentIds.add(js(m).id); // Preserve ID across legitimate rename.
  }
  const missing=old.videos.filter(v=>v.projectDir&&!currentIds.has(v.id)&&!archiveContains(v.slug,v.id));
@@ -132,11 +131,11 @@ function main(){
  assert(!old.videos.some(v=>!v.projectDir),'Katalog masih berisi project legacy; migrasikan dulu ke projects/<slug>/');
  preflightProjectSafety(old);
   preflightAllProjects(); // before any capture, auto-registration or source/catalog/asset mutation
+  baseline=rollbackSnapshot(); // read-only preflight failures must not rewrite identical source or reset watcher retries
   // Empty Master imports can legitimately contain a stale generated-state snapshot from an old
   // Master backup. Only bypass props capture if BOTH catalog and projects are empty, and Root
   // is the exact known empty registry. Never bypass the guard for a real/editable composition.
-  const activeFolders=fs.readdirSync(PROJECTS,{withFileTypes:true})
-    .filter(e=>e.isDirectory()&&!e.name.startsWith('_')&&!e.name.startsWith('.'));
+  const activeFolders=projectFolders(ROOT);
   const initialEmptyRoot=[
     "import React from 'react';",
     "import {Folder} from 'remotion';",
@@ -160,10 +159,10 @@ function main(){
     }
   }
  registerMissingSceneSegments(ROOT);
- const dirs=fs.readdirSync(PROJECTS,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('_')&&!x.name.startsWith('.')).sort((a,b)=>a.name.localeCompare(b.name));
+ const dirs=projectFolders(ROOT);
  const entries=[],imports=[],segmentDeclarations=[],comps=[],ids=new Set(),slugs=new Set(),folderNames=new Set(),allCompositions=[];
  for(const dir of dirs){
-  const slug=dir.name,folder=path.join(PROJECTS,slug),manifest=path.join(folder,'motiongraphic-video.json');
+  const slug=dir.name,folder=dir.dir,manifest=dir.manifest;
   assert(fs.existsSync(manifest),`Folder projects/${slug} tanpa motiongraphic-video.json`);
   const m=js(manifest);
   assert(/^[a-z][a-z0-9-]{1,48}$/.test(m.slug||'')&&m.slug===slug, `Nama folder dan slug berbeda pada projects/${slug} (slug manifest: ${m.slug}). Jangan ubah manifest manual. Jalankan: npm run rename -- ${m.id} --adopt-folder (mengikuti nama folder), atau npm run rename -- ${m.id} --repair (mengikuti slug manifest).`);
@@ -208,8 +207,8 @@ function main(){
   if(!old.videos.some(v=>v.id===m.id))initialNarration(folder,m);
   const guideBeats=readNarration(folder,m);
   const props=m.defaultProps&&typeof m.defaultProps==='object'&&!Array.isArray(m.defaultProps)?m.defaultProps:{};
-  imports.push(`import {${m.exportName} as ${alias}} from '../projects/${slug}/${m.entry.replace(/\.(tsx|jsx)$/,'')}';`);
-  if(directSegments)imports.push(`import {SegmentVideo as ${alias}_editable} from '../projects/${slug}/src/SegmentVideo';`);
+  imports.push(`import {${m.exportName} as ${alias}} from '../${dir.relative}/${m.entry.replace(/\.(tsx|jsx)$/,'')}';`);
+  if(directSegments)imports.push(`import {SegmentVideo as ${alias}_editable} from '../${dir.relative}/src/SegmentVideo';`);
   const fullAlias=alias+'_full';
   segmentDeclarations.push(`const ${fullAlias} = createFullPreviewComposition(${alias}, ${m.durationInFrames});`);
   const guideAlias=alias+'_voice_guide';
@@ -238,10 +237,11 @@ function main(){
   const parts=[`        <Folder name="Full-Video">`,fullPart,'        </Folder>'];
   if(guidePart)parts.push(guidePart);
   if(sceneParts.length)parts.push('        <Folder name="Scenes">',...sceneParts,'        </Folder>');
-  comps.push(`      <Folder name=${JSON.stringify(projectFolder)}>\n${parts.join('\n')}\n      </Folder>`);
-  entries.push({id:m.id,slug,title:m.title,width:m.width,height:m.height,fps:m.fps,durationInFrames:m.durationInFrames,assetPrefix:`videos/${slug}`,source:`projects/${slug}/${m.entry}`,projectDir:`projects/${slug}`,exportName:m.exportName,defaultProps:props,segments,...(guidePart?{voiceGuideCompositionId:guideId}:{})});
+  comps.push({style:dir.style,text:`      <Folder name=${JSON.stringify(projectFolder)}>\n${parts.join('\n')}\n      </Folder>`});
+  entries.push({id:m.id,slug,title:m.title,width:m.width,height:m.height,fps:m.fps,durationInFrames:m.durationInFrames,assetPrefix:`videos/${slug}`,source:`${dir.relative}/${m.entry}`,projectDir:dir.relative,exportName:m.exportName,defaultProps:props,segments,...(guidePart?{voiceGuideCompositionId:guideId}:{})});
  }
- const rootText=`import React from 'react';\nimport {Composition, Folder} from 'remotion';\nimport {createSegmentComposition,createEditableSegmentComposition} from './SegmentComposition';\nimport {createFullPreviewComposition} from './FullPreviewComposition';\n// AUTO-FOLDER-IMPORTS:START\n${imports.join('\n')}\n// AUTO-FOLDER-IMPORTS:END\n${segmentDeclarations.join('\n')}\n\n/** AUTO-GENERATED via npm run sync — jangan edit manual. */\nexport const Root: React.FC = () => (\n  <Folder name="Videos">\n    {/* AUTO-FOLDER-COMPOSITIONS:START */}\n${comps.join('\n')}\n    {/* AUTO-FOLDER-COMPOSITIONS:END */}\n  </Folder>\n);\n`;
+ const groupedComps=[...comps.filter(c=>!c.style).map(c=>c.text),...Object.entries({'minimal-editorial':'01 - Minimal Editorial','realistic-ui':'02 - Realistic UI','immersive-pov-flat-vector':'03 - Immersive POV Flat Vector'}).flatMap(([style,label])=>{const list=comps.filter(c=>c.style===style);return list.length?[`      <Folder name=${JSON.stringify(label)}>`,...list.map(c=>c.text.split('\n').map(line=>'  '+line).join('\n')),'      </Folder>']:[];})];
+ const rootText=`import React from 'react';\nimport {Composition, Folder} from 'remotion';\nimport {createSegmentComposition,createEditableSegmentComposition} from './SegmentComposition';\nimport {createFullPreviewComposition} from './FullPreviewComposition';\n// AUTO-FOLDER-IMPORTS:START\n${imports.join('\n')}\n// AUTO-FOLDER-IMPORTS:END\n${segmentDeclarations.join('\n')}\n\n/** AUTO-GENERATED via npm run sync — jangan edit manual. */\nexport const Root: React.FC = () => (\n  <Folder name="Videos">\n    {/* AUTO-FOLDER-COMPOSITIONS:START */}\n${groupedComps.join('\n')}\n    {/* AUTO-FOLDER-COMPOSITIONS:END */}\n  </Folder>\n);\n`;
  const catalogText=JSON.stringify({schemaVersion:1,videos:entries},null,2)+'\n';
  const previousRoot=fs.existsSync(ROOT_FILE)?fs.readFileSync(ROOT_FILE,'utf8'):'';
  const previousCatalog=fs.existsSync(CATALOG_FILE)?fs.readFileSync(CATALOG_FILE,'utf8'):'';
@@ -266,8 +266,8 @@ function main(){
   }
  }
  saveGeneratedState(ROOT,rootText,allCompositions);
- for(const {slug} of entries){
-  const dir=path.join(PROJECTS,slug);
+ for(const {slug,projectDir} of entries){
+  const dir=path.join(ROOT,projectDir);
   syncAssets(dir,slug);
   const manifest=js(path.join(dir,'motiongraphic-video.json'));
   const added=ensureProjectProductionDocs(dir,manifest);
@@ -288,12 +288,11 @@ function main(){
 let baseline=null;
 try{
  enterWorkspace(ROOT);
- baseline=rollbackSnapshot();
  main();
  finishAssets(true);
  if(process.argv.includes('--validate')){const r=spawnSync(process.execPath,[path.join(ROOT,'tools/validate-library.mjs')],{cwd:ROOT,stdio:'inherit',timeout:300000});if(r.status!==0)process.exitCode=1;}
 }catch(e){
  try{if(baseline){finishAssets(false);restoreSnapshot(baseline)}}
  catch(rollbackError){console.error('[ROLLBACK ERROR] '+rollbackError.message)}
- console.error('[FOLDER SYNC ERROR] '+e.message);process.exitCode=1;
+ console.error('[FOLDER SYNC ERROR] '+e.message);process.exitCode=e.code==='NATIVE_EDITABLE_PENDING'&&baseline===null?65:1;
 }

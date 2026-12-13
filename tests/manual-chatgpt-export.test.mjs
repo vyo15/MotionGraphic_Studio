@@ -5,11 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { inflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { startAutoSync, stableFiles } from '../tools/auto-sync-watch.mjs';
 import { inspectZip } from '../tools/zip-preflight.mjs';
 import { masterEntries, entrySignature } from '../tools/master-export-inputs.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Inspect the actual compressed report, not only the entry name.
+function zipJson(file,name){const entry=inspectZip(file).records.find(r=>r.name==='MotionGraphic-Studio/'+name);assert.ok(entry,name);const fd=fs.openSync(file,'r');try{const b=Buffer.alloc(entry.compressed);assert.equal(fs.readSync(fd,b,0,b.length,entry.start),b.length);return JSON.parse((entry.method===8?inflateRawSync(b):b).toString('utf8'));}finally{fs.closeSync(fd);}}
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const delay = ms => new Promise(r => setTimeout(r, ms));
 test('registry watcher does not report idle after failed sync; a changed source can recover', async () => {
@@ -41,7 +44,7 @@ test('startup-ready import refuses a partially copied ZIP', () => {
     try {
         const tools = path.join(root, 'tools');
         fs.mkdirSync(tools);
-        for (const f of ['import-inbox.mjs', 'auto-sync-watch.mjs', 'production-lock.mjs'])
+        for (const f of ['import-inbox.mjs', 'auto-sync-watch.mjs', 'project-paths.mjs', 'production-lock.mjs'])
             fs.copyFileSync(path.join(ROOT, 'tools', f), path.join(tools, f));
         const inbox = path.join(root, 'library', 'masuk');
         fs.mkdirSync(inbox, { recursive: true });
@@ -73,10 +76,11 @@ test('real manual handoff creates dated backups, protects previous ZIP on invali
                 fs.copyFileSync(e.absolute, dest);
             }
         }
-        const run = () => spawnSync(process.execPath, [path.join(root, 'tools', 'zip-video.mjs')], { cwd: root, encoding: 'utf8', env: { ...process.env, MG_AUTO_SETUP:'0', MOTIONGRAPHIC_STUDIO_EXPORT_DIR: out, MG_CAPTION_CACHE: path.join(temp, "isolated-caption-cache") }, timeout: 120000 });
-        // Isolated fixture uses installed TypeScript without copying all dependencies.
+        const run = (args=[]) => spawnSync(process.execPath, [path.join(root, 'tools', 'zip-video.mjs'),...args], { cwd: root, encoding: 'utf8', env: { ...process.env, MG_AUTO_SETUP:'0', MOTIONGRAPHIC_STUDIO_EXPORT_DIR: out, MG_CAPTION_CACHE: path.join(temp, "isolated-caption-cache") }, timeout: 120000 });
+        // Fixture links the already installed dependency tree read-only for real TypeScript module resolution; production npm ci never uses this fixture.
         const { createRequire } = await import('node:module');
         const modules = path.dirname(path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')));
+        fs.symlinkSync(modules,path.join(root,'node_modules'),process.platform==='win32'?'junction':'dir');
         const old = process.env.NODE_PATH;
         process.env.NODE_PATH = [modules, old].filter(Boolean).join(path.delimiter);
         try {
@@ -87,6 +91,8 @@ test('real manual handoff creates dated backups, protects previous ZIP on invali
             assert.equal(names().length,1);
             const latest=path.join(folder,names()[0]);
             const first = sha(latest);
+            const good=zipJson(latest,'CHATGPT-HANDOFF-REPORT.json');assert.equal(good.status,'STATIC_HANDOFF_PASS');assert.equal(good.productionApproval,false);assert.equal(good.summary.FAIL,0);assert.ok(good.checks.some(c=>c.script==='check-sync-state.mjs'&&c.status==='PASS'));
+            const historicalLog=path.join(out,'Logs','Studio-startup-historical.log');fs.writeFileSync(historicalLog,'historical evidence');
             const paths = inspectZip(latest).paths;
             assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HISTORY.md'));
             assert.ok(paths.includes('MotionGraphic-Studio/PROJECT-LIFECYCLE.json'));
@@ -105,11 +111,13 @@ test('real manual handoff creates dated backups, protects previous ZIP on invali
             const last = sha(newer);
             fs.writeFileSync(path.join(root, 'src', 'Root.tsx'), 'broken source');
             r = run();
-            assert.notEqual(r.status, 0);
+            assert.equal(r.status, 0, r.stdout+r.stderr);
+            const diagnostics=fs.readdirSync(folder).filter(n=>n.includes('-DIAGNOSTIC-')&&n.endsWith('.zip'));assert.equal(diagnostics.length,1);assert.ok(!fs.existsSync(path.join(out,'Diagnostic')));const diagnostic=inspectZip(path.join(folder,diagnostics[0]));assert.ok(diagnostic.paths.includes('MotionGraphic-Studio/DIAGNOSTIC-NOT-PRODUCTION.json'));assert.ok(diagnostic.paths.includes('MotionGraphic-Studio/CHATGPT-HANDOFF-REPORT.json'));assert.ok(paths.includes('MotionGraphic-Studio/CHATGPT-HANDOFF-REPORT.json'));assert.equal(fs.readdirSync(path.join(out,'Logs')).filter(n=>/^ChatGPT-(export|diagnostic)-.*\.log$/.test(n)).length,0);
+            const bad=zipJson(path.join(folder,diagnostics[0]),'CHATGPT-HANDOFF-REPORT.json');assert.equal(bad.status,'REPAIR_ONLY');assert.equal(bad.productionApproval,false);assert.ok(bad.summary.FAIL>0);assert.ok(bad.checks.some(c=>c.script==='check-sync-state.mjs'&&c.status==='FAIL'&&c.output));assert.equal(fs.readFileSync(historicalLog,'utf8'),'historical evidence');
             assert.equal(sha(newer), last);
             assert.equal(sha(latest),first);
             assert.notEqual(entrySignature(await masterEntries(root)), before);
-            assert.deepEqual(fs.readdirSync(path.join(out, 'Master')).sort(), [...names(),'manual-backup.zip'].sort());
+            assert.deepEqual(fs.readdirSync(path.join(out, 'Master')).sort(), [...names(),...diagnostics,'manual-backup.zip'].sort());
         }
         finally {
             if (old === undefined)

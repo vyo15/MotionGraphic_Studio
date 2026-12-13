@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "original": "production/vo-original/s04-s08-original.mp3",
+  "active": "public/audio/voiceover/s04-s08-clean.wav",
+  "originalSha256": "12dc80b8c2efcb48ddd9506b21620dc10d57750431cd7b2ed1b9c244a98cb6e3",
+  "activeSha256": "0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0",
+  "sampleRate": 48000,
+  "samples": 991872,
+  "durationSeconds": 20.664,
+  "processing": "Decode PCM24 mono 48 kHz; no cuts, gain, denoise, pitch or tempo change.",
+  "timeMapping": [
+    {
+      "sourceStartSample": 0,
+      "sourceEndSample": 991872,
+      "outputStartSample": 0,
+      "outputEndSample": 991872,
+      "operation": "identity"
+    }
+  ],
+  "frameBoundaries": [
+    430,
+    586,
+    696,
+    807,
+    885,
+    993,
+    1069
+  ],
+  "activeEndFrameExclusive": 1050,
+  "referenceResumeGlobalFrame": 1069,
+  "referenceResumeSourceFrame": 1029,
+  "alignment": "Provisional phrase boundaries from acoustic pauses; ASR and native playback pending."
+}

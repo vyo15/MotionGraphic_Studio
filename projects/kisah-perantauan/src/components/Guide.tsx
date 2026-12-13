@@ -1,3 +1,39 @@
 import React from 'react';
-import narration from '../config/narration.json';
-export const Guide:React.FC<{frame:number;enabled?:boolean}>=({frame,enabled})=>{if(!enabled)return null;const beat=narration.beats.find(b=>frame>=b.startFrame&&frame<b.endFrame&&b.text);if(!beat)return null;const words=beat.text.split(' '),chunks:string[]=[];let line='';for(const w of words){if((line+' '+w).trim().length>39&&line){chunks.push(line);line=w;}else line=(line+' '+w).trim();}if(line)chunks.push(line);const idx=Math.min(chunks.length-1,Math.floor((frame-beat.startFrame)/(beat.endFrame-beat.startFrame)*chunks.length));return <div style={{position:'absolute',left:120,top:1483.4,width:800,height:43.2,fontFamily:'MG Inter, Inter, Arial',fontSize:36,fontWeight:500,lineHeight:1.2,textAlign:'center',color:'#f7f4ec',whiteSpace:'nowrap',textShadow:'0 1px 3px #302923'}}>{chunks[idx]}</div>;};
+import phrases from '../config/phrase-captions.json';
+
+// One global timeline; opening layout is the V15 concept baseline (SVG baselines).
+// Use the same component for native full/segment and concept preview, no extra track.
+export const OpeningCaption: React.FC<{frame:number}> = ({frame}) => {
+  if (frame < 0 || frame >= 430) return null;
+  const cue = phrases.cues.find(c => frame >= c.start && frame < c.end);
+  if (!cue) return null;
+  const lines = cue.text.split('\n');
+  const photo = frame >= 142 && frame < 304;
+  const primary = photo ? '#493B30' : '#F8F4EA';
+  const accent = photo ? '#735022' : '#F2D4A0';
+  const opacity = Math.min(1, (frame-cue.start+1)/3, (cue.end-frame)/3);
+  return <g data-qa-caption="active" data-caption-start={cue.start*1000/30} data-caption-end={cue.end*1000/30} opacity={opacity} fontFamily="MG Inter, Inter, Arial, sans-serif" fontSize={34} fontWeight={500} textAnchor="middle" style={{color:primary}}>
+    {lines.map((line,i)=>{
+      const j = cue.accent ? line.indexOf(cue.accent) : -1;
+      return <text key={i} x={520} y={1518+(i-(lines.length-1)/2)*35} fill={primary}>{j<0 ? line : <>{line.slice(0,j)}<tspan fill={accent} fontWeight={600}>{cue.accent}</tspan>{line.slice(j+cue.accent.length)}</>}</text>;
+    })}
+  </g>;
+};
+
+// Existing ASR candidate phrase cues, on one global timeline for all scenes. Listening review pending.
+export const Guide: React.FC<{frame:number;enabled?:boolean}> = ({frame,enabled}) => {
+  if (!enabled) return null;
+  if (frame >= 0 && frame < 430) return <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position:'absolute',left:0,top:0,pointerEvents:'none'}}><OpeningCaption frame={frame}/></svg>;
+  if (frame >= 0) {
+    const cue = phrases.cues.find(c => frame >= c.start && frame < c.end);
+    if (!cue) return null;
+    const opacity = Math.min(1, (frame-cue.start+1)/3, (cue.end-frame)/3);
+    const photo = frame >= 142 && frame < 304;
+    const accentStart = cue.accent ? cue.text.indexOf(cue.accent) : -1;
+    const content = accentStart < 0 ? cue.text : <>{cue.text.slice(0,accentStart)}<span style={{color:photo?'#735022':'#F2D4A0',fontWeight:600}}>{cue.accent}</span>{cue.text.slice(accentStart+cue.accent.length)}</>;
+    return <div style={{position:'absolute',left:120,top:1470,width:800,height:70,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none',opacity}}>
+      <div data-qa-caption="active" data-caption-start={cue.start*1000/30} data-caption-end={cue.end*1000/30} style={{position:'relative',fontFamily:'MG Inter, Inter, Arial, sans-serif',fontSize:34,fontWeight:500,lineHeight:'35px',textAlign:'center',color:photo?'#493B30':'#F8F4EA',whiteSpace:'pre-line'}}>{content}</div>
+    </div>;
+  }
+  return null;
+};

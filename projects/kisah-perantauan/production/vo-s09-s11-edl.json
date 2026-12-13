@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "original": "production/vo-original/s09-s11-original.mp3",
+  "active": "public/audio/voiceover/s09-s11-clean.wav",
+  "originalSha256": "026ca33bbd867a92a7cb88ba483a748f5e8c1c2eaaa9ac34e0666c5a31713b46",
+  "activeSha256": "70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d",
+  "sampleRate": 48000,
+  "samples": 701760,
+  "durationSeconds": 14.62,
+  "processing": "PCM24 mono 48kHz, no pitch/speed/gain/denoise change; remove 700ms and 400ms low-energy gaps, 5ms fade at splice edges",
+  "removedSourceRangesSeconds": [
+    [
+      3.6,
+      4.3
+    ],
+    [
+      7.95,
+      8.35
+    ]
+  ],
+  "timeMapping": [
+    {
+      "sourceStartSample": 0,
+      "sourceEndSample": 172800,
+      "outputStartSample": 0,
+      "outputEndSample": 172800,
+      "operation": "retain; 5ms edge fade only at silent splice"
+    },
+    {
+      "sourceStartSample": 206400,
+      "sourceEndSample": 381600,
+      "outputStartSample": 172800,
+      "outputEndSample": 348000,
+      "operation": "retain; 5ms edge fade only at silent splice"
+    },
+    {
+      "sourceStartSample": 400800,
+      "sourceEndSample": 754560,
+      "outputStartSample": 348000,
+      "outputEndSample": 701760,
+      "operation": "retain; 5ms edge fade only at silent splice"
+    }
+  ],
+  "frameBoundaries": [
+    1069,
+    1180,
+    1287,
+    1402,
+    1510
+  ],
+  "activeEndFrameExclusive": 1508,
+  "referenceResumeGlobalFrame": 1510,
+  "referenceResumeSourceFrame": 1470,
+  "alignment": "Provisional based on acoustic silence; no ASR or native listening verification."
+}

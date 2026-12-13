@@ -13,7 +13,7 @@ import {installFonts,verifyFontPack} from './font-library.mjs';
 import {provisionWithHint,treeIdentity,sha256} from './startup-runtime-cache.mjs';
 import {ensureRuntime,runtimeStore} from './chatgpt-preview-runtime.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export function requireNode(version=process.versions.node){if(Number(version.split('.')[0])<22)throw Error('Node.js 22+ required; install an approved LTS release before npm.');}
+export function requireNode(version=process.versions.node){const [major,minor]=version.split('.').map(Number);if(![22,24].includes(major)||(major===22&&!(minor>=16)))throw Error('Node.js 22 or 24 LTS required (22.16.0 minimum on 22); use an approved release. Other majors are not supported until tested.');}
 const envValue=(env,key)=>env[key]??Object.entries(env).find(([k])=>k.toUpperCase()===key.toUpperCase())?.[1];
 const unquote=v=>String(v??'').trim().replace(/^"(.*)"$/,'$1');
 const probeOptions=env=>({cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe'],windowsHide:true,shell:false,timeout:15000,maxBuffer:1024*1024,env});
@@ -89,7 +89,7 @@ export function systemPreflight(root,{platform=process.platform,arch=process.arc
  }
  return {platform,arch,node:process.version,volumes,warnings:[...(!['win32','linux','darwin'].includes(platform)?['Platform not verified by Master']:[]),...(!['x64','arm64'].includes(arch)?['Architecture not verified by Master']:[]),...volumes.filter(v=>v.error||v.freeBytes<2*1024**3||!v.writable).map(v=>v.name+': '+(v.error??(!v.writable?'write access check failed':'less than 2 GiB free; provisioning may need more')))]};
 }
-export async function setupEnvironment({root=ROOT,checkOnly=false,renderOnly=false,verifyRuntime=false,media=()=>mediaSetup({notify}),execute=run,fonts=installFonts,verify=verifyFontPack,dependencies=inspectDependencies,mediaSmoke=verifyMediaRuntime,inspectAsr=async()=> (await import('./vo-caption.mjs')).captionIntegrity('small'),notify=console.log,preflight=systemPreflight(root),editingHintsDir=null,previewRuntime=root===ROOT?ensureRuntime:null,signal}={}){
+export async function setupEnvironment({root=ROOT,checkOnly=false,renderOnly=false,verifyRuntime=false,media=()=>mediaSetup({notify}),execute=run,fonts=installFonts,verify=verifyFontPack,dependencies=inspectDependencies,mediaSmoke=verifyMediaRuntime,inspectAsr=async()=> (await import('./vo-caption.mjs')).captionIntegrity('small'),notify=console.log,preflight=systemPreflight(root),editingHintsDir=null,editingOnly=false,previewRuntime=root===ROOT?ensureRuntime:null,signal}={}){
  requireNode();const issues=[],checks=[],runtimeEvidence={};const record=(name,status,detail)=>{checks.push({name,status,...(detail?{detail}:{})});notify('[ENV] '+name+' '+status+(detail?': '+detail:''));};
  const step=async(name,fn)=>{const started=Date.now();try{const r=await fn();record(name,r?.reused?'REUSED':'READY');return true;}catch(e){const status=/disabled by operator|policy|permission denied|EACCES|EPERM/i.test(e.message)?'BLOCKED':/checksum|invalid.*(?:cache|file size)|cache invalid/i.test(e.message)?'INVALID':/version.*differ|!=|incompatible/i.test(e.message)?'INCOMPATIBLE':'PENDING';issues.push({name,error:e.message,status});record(name,status,e.message);return false;}finally{notify(`[PROFILE] env/${name} | ${((Date.now()-started)/1000).toFixed(3)}s`);}};
  notify('[ENV] System preflight '+JSON.stringify(preflight));
@@ -107,7 +107,7 @@ export async function setupEnvironment({root=ROOT,checkOnly=false,renderOnly=fal
  const depsOK=await step('Node/npm dependencies',()=>{const r=dependencies(root);if(!r.ok)throw Error(r.issues.slice(0,5).join('; ')+'; run npm run dev for locked dependency repair.');});
  let tools;
  const mediaOK=await step('FFmpeg / FFprobe',()=>{tools=checkOnly?['ffmpeg','ffprobe'].map(n=>discoverMediaTool(n)):media();for(const t of tools)if(!t.ok)throw Error(mediaToolDetails(t).error);});
- if(mediaOK&&!checkOnly)await step('Media encode/probe smoke',()=>mediaSmoke(tools));else record('Media encode/probe smoke',mediaOK?'NOT VERIFIED':'SKIPPED','No functional media claim');
+ if(mediaOK&&!checkOnly&&!editingOnly)await step('Media encode/probe smoke',()=>mediaSmoke(tools));else record('Media encode/probe smoke',mediaOK?'NOT VERIFIED':'SKIPPED','No functional media claim');
  await step('SFX library',()=>execute(process.execPath,[path.join(root,'tools/sfx-local.mjs'),'verify'],{cwd:root}));
  await step('Local font library',async()=>{const dest=path.join(root,'library/fonts/official');if(!fs.existsSync(dest)&&!checkOnly)await fonts(root);verify(dest);});
  if(checkOnly){await step('ASR cache integrity',async()=>{const d=await inspectAsr();notify('[ENV] ASR cache '+JSON.stringify(d));if(!d.ok)throw Error(d.issues.join('; '));});record('Remotion browser','NOT VERIFIED','No download or launch in --check');}
@@ -115,10 +115,10 @@ export async function setupEnvironment({root=ROOT,checkOnly=false,renderOnly=fal
   if(!renderOnly){const cache=path.resolve(process.env.MG_CAPTION_CACHE??path.join(os.homedir(),'.motiongraphic-caption'));
    await step('Whisper / model / Open Sans',()=>hint('caption-provisioning',[path.join(cache,'opensans'),path.join(cache,'runtime-4.0.538'),path.join(cache,'whisper-1.5.5'),...(tools??[]).filter(t=>t.ok&&t.cmd).map(t=>fs.realpathSync(t.cmd))],()=>execute(process.execPath,[path.join(root,'tools/vo-caption.mjs'),'setup','small'],{cwd:root})));}else record('Whisper / model / Open Sans','SKIPPED','Render-only setup');
   if(depsOK){const browser=await step('Remotion browser',()=>hint('browser-provisioning',[path.join(root,'node_modules/.remotion/chrome-headless-shell'),cli],()=>execute(process.execPath,[cli,'browser','ensure'],{cwd:root})));
-   if(browser&&(verifyRuntime||editingHintsDir&&!renderOnly))await step('Browser launch smoke',()=>hint('browser-smoke',browserPaths,()=>execute(process.execPath,['--input-type=module','-e',"import {openBrowser} from '@remotion/renderer'; const b=await openBrowser('chrome',{}); await b.close({silent:true});"],{cwd:root,timeout:90000})));
+   if(browser&&!editingOnly&&(verifyRuntime||editingHintsDir&&!renderOnly))await step('Browser launch smoke',()=>hint('browser-smoke',browserPaths,()=>execute(process.execPath,['--input-type=module','-e',"import {openBrowser} from '@remotion/renderer'; const b=await openBrowser('chrome',{}); await b.close({silent:true});"],{cwd:root,timeout:90000})));
    else record('Browser launch smoke','NOT VERIFIED','Provisioning is not a launch or render test');
   }else record('Remotion browser','SKIPPED','Dependency integrity failed');
-  if(!renderOnly&&(verifyRuntime||editingHintsDir)&&!issues.some(x=>x.name==='Whisper / model / Open Sans'))await step('ASR smoke (silent fixture)',()=>hint('asr-smoke',[...captionPaths,...(tools??[]).filter(t=>t.ok&&t.cmd).map(t=>fs.realpathSync(t.cmd))],()=>execute(process.execPath,[path.join(root,'tools/vo-caption.mjs'),'smoke'],{cwd:root,timeout:180000})));
+  if(!renderOnly&&!editingOnly&&(verifyRuntime||editingHintsDir)&&!issues.some(x=>x.name==='Whisper / model / Open Sans'))await step('ASR smoke (silent fixture)',()=>hint('asr-smoke',[...captionPaths,...(tools??[]).filter(t=>t.ok&&t.cmd).map(t=>fs.realpathSync(t.cmd))],()=>execute(process.execPath,[path.join(root,'tools/vo-caption.mjs'),'smoke'],{cwd:root,timeout:180000})));
   else record('ASR smoke','NOT VERIFIED','Use Smart Maintenance; no speech accuracy or listening claim');
  }
  let handoff={ok:false,status:'NOT CHECKED'};

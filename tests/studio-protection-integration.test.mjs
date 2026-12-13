@@ -13,7 +13,7 @@ function fixture(){
  fs.mkdirSync(path.join(root,'library'),{recursive:true});
  fs.mkdirSync(path.join(root,'projects','active'),{recursive:true});
  fs.mkdirSync(path.join(root,'projects','old'),{recursive:true});
- for(const name of ['menu-helper.mjs','export-paths.mjs','retire-unregistered.mjs','production-lock.mjs'])fs.copyFileSync(path.join(sourceRoot,'tools',name),path.join(root,'tools',name));
+ for(const name of ['menu-helper.mjs','export-paths.mjs','retire-unregistered.mjs','project-paths.mjs','production-lock.mjs'])fs.copyFileSync(path.join(sourceRoot,'tools',name),path.join(root,'tools',name));
  fs.writeFileSync(path.join(root,'library','catalog.json'),JSON.stringify({videos:[{id:'ActiveReels',slug:'active',projectDir:'projects/active'}]}));
  for(const slug of ['active','old'])fs.writeFileSync(path.join(root,'projects',slug,'motiongraphic-video.json'),JSON.stringify({id:slug==='active'?'ActiveReels':'OldReels',slug}));
  return {temp,root,out,run:(args=[])=>spawnSync(process.execPath,[path.join(root,'tools','retire-unregistered.mjs'),...args],{cwd:root,encoding:'utf8',env:{...process.env,MOTIONGRAPHIC_STUDIO_EXPORT_DIR:out}})};
@@ -35,6 +35,11 @@ test('Remotion Studio launcher and typecheck use Node CLI directly, no shell:tru
  const check=fs.readFileSync(path.join(sourceRoot,'tools','studio-check.mjs'),'utf8');
  assert.match(start,/spawn\(process\.execPath/);
  assert.doesNotMatch(start,/shell:\s*process\.platform\s*===\s*['"]win32/);
- assert.match(check,/typescript/);
+ const preflight=fs.readFileSync(path.join(sourceRoot,'tools','studio-preflight.mjs'),'utf8');
+ const typecheck=fs.readFileSync(path.join(sourceRoot,'tools','check-typescript.mjs'),'utf8');
+ assert.match(check,/log\.staticChecks\(\{full:true,collect:true\}\)/);
+ assert.match(preflight,/check-typescript\.mjs/);assert.match(preflight,/spawnSync\(process\.execPath/);
+ assert.match(typecheck,/spawn\(process\.execPath/);assert.match(typecheck,/shell:false/);
+ assert.doesNotMatch(preflight,/shell:\s*true/);
  assert.doesNotMatch(check,/shell:\s*process\.platform\s*===\s*['"]win32/);
 });

@@ -11,10 +11,10 @@ const starter=p=>read(`templates/addon-starter/${p}`);
 test('Text hierarchy is owned by design system and reachable from entrypoints',()=>{
  for(const p of ['AGENTS.md','PRODUCTION-RULES.md']) assert.match(read(p),/MOTIONGRAPHIC-DESIGN-SYSTEM\.md/,p);
  assert.match(read('CHATGPT-READ-FIRST.md'),/MOTIONGRAPHIC-DESIGN-SYSTEM\.md/);
- for(const p of ['docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/QA-VISUAL-MOTION-CHECKLIST.md']) assert.match(read(p),/TEXT HIERARCHY & SUBTITLE LOCK v2\.0/,p);
- assert.match(read('docs/CHATGPT-PROJECT-INSTRUCTIONS.md'),/subtitle draft OFF/);
- assert.doesNotMatch(read('docs/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/Subtitle opsional/);
- const storyboard=read('docs/STORYBOARD-TEMPLATE-UNIVERSAL.md');
+ for(const p of ['docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/production/QA-VISUAL-MOTION-CHECKLIST.md']) assert.match(read(p),/TEXT HIERARCHY & SUBTITLE LOCK v2\.0/,p);
+ assert.match(read('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md'),/subtitle draft OFF/);
+ assert.doesNotMatch(read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/Subtitle opsional/);
+ const storyboard=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md');
  assert.match(storyboard,/Cue subtitle \(bawah\)/);
  assert.match(storyboard,/Supporting text \(atas\/dekat objek\)/);
 });

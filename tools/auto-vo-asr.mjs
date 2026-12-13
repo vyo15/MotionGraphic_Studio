@@ -1,5 +1,6 @@
 /** Active VO discovery and optional drop-folder ASR. Reuses the official ASR CLI; never applies a candidate. */
 import {trackWorkspaceChild} from './production-lock.mjs';
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -20,9 +21,9 @@ function directory(f,create=false){let s=exists(f);if(!s&&create){fs.mkdirSync(f
 function file(f){const s=exists(f);return s?.isFile()&&!s.isSymbolicLink()?s:null;}
 function scan(root,create=false){
  const projects=path.join(root,'projects'),list=[];if(!directory(projects))return list;
- for(const ent of fs.readdirSync(projects,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-  if(!ent.isDirectory()||ent.isSymbolicLink()||!/^[a-z][a-z0-9-]{1,48}$/.test(ent.name))continue;
-  const dir=path.join(projects,ent.name),manifest=path.join(dir,'motiongraphic-video.json');if(!file(manifest))continue;
+ for(const ent of projectFolders(root)){
+  if(!/^[a-z][a-z0-9-]{1,48}$/.test(ent.name))continue;
+  const dir=ent.dir,manifest=ent.manifest;if(!file(manifest))continue;
   try{if(read(manifest).slug!==ent.name)continue}catch{continue}
   if(!directory(path.join(dir,'production'),create))continue;
   const inbox=path.join(dir,INBOX);if(!directory(inbox,create))continue;
@@ -42,7 +43,7 @@ function scan(root,create=false){
  }
  return list;
 }
-const signature=list=>JSON.stringify(list.map(p=>[p.slug,p.entries.map(e=>[e.relative,e.stamp]),p.playback,p.assetStamp]));
+const signature=list=>JSON.stringify(list.map(p=>[p.slug,p.dir,p.entries.map(e=>[e.relative,e.stamp]),p.playback,p.assetStamp]));
 // Detect candidate/INDEX edits even when inbox is unchanged. Stat polling is advisory;
 // verify() still reads candidate bytes whenever a batch is revalidated.
 const evidenceStamp=paths=>JSON.stringify([...paths].sort().map(f=>{const s=exists(f);return [f,s?[s.size,s.mtimeMs,s.ctimeMs,s.ino,s.mode]:null]}));

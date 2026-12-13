@@ -17,6 +17,8 @@ import {makeRenderPlan} from './render-plan.mjs';
 import {renderVisualProps,encoderFlags,isPreviewProfile,resolveRenderProfile} from './render-profiles.mjs';
 import {requireMediaTool} from './media-executables.mjs';
 import {masterEntries,entrySignature} from './master-export-inputs.mjs';
+import {candidateInventory,createPreviewCandidate,recoverPreviewCandidate} from './preview-candidate.mjs';
+import {discoverPlayback} from './audio-inventory.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const fail=s=>{throw Error(s)};
@@ -166,13 +168,15 @@ export function previewPlan(manifest,{scene='',profile='preview'}={}){
  const p=resolveRenderProfile(profile);if(!isPreviewProfile(p))fail('Cloud preview accepts preview or caption-review only; final gate remains local Master');
  const job=makeRenderPlan(manifest,scene?'scene':'full',scene)[0];return {...job,offset:scene?manifest.segments.find(s=>s.id===job.id).startFrame:0,profile:p,props:renderVisualProps(manifest.defaultProps,manifest.designContract,p,{instrumented:true})};
 }
-// Source-based VO expectation; SFX cues are checked only when their canonical plan is readable.
+// Reuse the existing static playback interpreter, with actual render Props and composition.
+// Metadata fallback for dynamic canonical SFX is only an expectation, not listening or silence proof.
 export function previewAudioExpectation(project,job,manifest){
- const props=job.props,start=job.offset,end=start+job.frames,issues=[];let vo=false,sfx=false;
- const voiceOn=props.showVoiceOver!==false&&props.voiceEnabled!==false;
- if(voiceOn){try{const n=read(path.join(project,'src/config/narration.json'));vo=n.voiceRecorded===true&&n.beats.some(b=>b.text?.trim()&&b.startFrame<end&&b.endFrame>start);}catch{issues.push('VO expectation unresolved');}}
- if(props.showSfx!==false&&Number(props.sfxGain??1)>0){try{const d=read(path.join(project,'production/sound-cues.json'));sfx=d.cues.some(c=>(c.assetId||c.file)&&c.status==='ready'&&Number.isInteger(c.startFrame)&&Number.isInteger(c.endFrame)&&c.startFrame<end&&c.endFrame>=start);}catch{issues.push('SFX expectation unresolved');}}
- const music=props.showMusic===true&&Number(props.musicVolume??1)>0;return {expected:vo||sfx||music,vo,sfx,music,issues};
+ const props=job.props,start=job.offset,end=start+job.frames,issues=[];let tracks=[];
+ try{const result=discoverPlayback(project,{previewProps:props,previewComposition:job.id===manifest.id?'full':job.id});tracks=result.tracks;issues.push(...result.issues);}catch(e){issues.push('Playback discovery unresolved: '+redactSecrets(e.message));}
+ const active=tracks.filter(t=>t.startFrame<job.frames&&t.endFrame>0&&typeof t.gain==='number'&&t.gain>0);
+ const vo=active.some(t=>t.role==='vo'),music=active.some(t=>t.role==='music');let sfx=active.some(t=>t.role==='sfx');
+ if(props.showSfx!==false&&Number(props.sfxGain??1)>0){try{const d=read(path.join(project,'production/sound-cues.json'));const entry=job.id===manifest.id?(manifest.entry??'src/Video.tsx'):'src/SegmentVideo.tsx';const body=fs.readFileSync(path.join(project,entry),'utf8');if(/<SoundCueTrack\b/.test(body)&&d.cues.some(c=>(c.assetId||c.file)&&c.status==='ready'&&Number.isInteger(c.startFrame)&&Number.isInteger(c.endFrame)&&c.startFrame>=start&&c.endFrame<end)){sfx=true;issues.push('Canonical SFX expectation from cue metadata; actual playback/listening unverified');}}catch{issues.push('SFX expectation unresolved');}}
+ return {expected:vo||sfx||music,vo,sfx,music,tracks:active,issues,status:vo||sfx||music?'EXPECTED_AUDIO':issues.length?'UNRESOLVED':'NO_RESOLVED_ACTIVE_AUDIO',verification:'Static expectation only; not proof of silence, listening or track parity'};
 }
 export function validatePreviewProbe(metadata,manifest,job,expectation,scale=.5){
  const video=metadata.streams?.find(s=>s.codec_type==='video'),audio=metadata.streams?.some(s=>s.codec_type==='audio');const ratio=s=>{const [a,b]=String(s).split('/').map(Number);return a/b;};
@@ -185,12 +189,13 @@ export function previewChromeMode(browser){
  return /(?:^|[-_])headless[-_]shell(?:\.exe)?$/i.test(path.basename(browser))?'headless-shell':'chrome-for-testing';
 }
 async function render(root,id,out,args){
- if(!linux())fail('Cloud preview target Linux x64 glibc only');if(!id||!out||!out.endsWith('.mp4')||fs.existsSync(out)||fs.existsSync(out+'.receipt.json'))fail('Provide full project ID and new MP4 output');
- let scene='',profile='preview';for(let i=0;i<args.length;i+=2){if(!args[i+1])fail('Missing option value');if(args[i]==='--scene'&&!scene)scene=args[i+1];else if(args[i]==='--profile'&&profile==='preview')profile=args[i+1];else fail('Unknown preview option: '+args[i]);}
+ if(!linux())fail('Cloud preview target Linux x64 glibc only');if(!id||!out||!out.endsWith('.mp4')||fs.existsSync(out)||fs.existsSync(out+'.receipt.json')||fs.existsSync(out+'.candidate.zip'))fail('Provide full project ID and new MP4 output');
+ let scene='',profile='preview',baseProject=null,scope='';for(let i=0;i<args.length;i+=2){if(!args[i+1])fail('Missing option value');if(args[i]==='--scene'&&!scene)scene=args[i+1];else if(args[i]==='--profile'&&profile==='preview')profile=args[i+1];else if(args[i]==='--base-project'&&!baseProject)baseProject=path.resolve(args[i+1]);else if(args[i]==='--scope'&&!scope)scope=args[i+1];else fail('Unknown preview option: '+args[i]);}
  const release=enterWorkspace(root);let temp;try{
   verifyTree(root,root);npm(['run','sync'],root);const catalog=read(path.join(root,'library/catalog.json')),video=catalog.videos.find(v=>v.id===id);if(!video?.projectDir)fail('Full project ID not found in synced catalog: '+id);
   const project=path.resolve(root,video.projectDir),manifest=read(path.join(project,'motiongraphic-video.json'));if(JSON.stringify(manifest.segments??[])!==JSON.stringify(video.segments??[])||JSON.stringify(manifest.defaultProps)!==JSON.stringify(video.defaultProps))fail('Catalog differs from manifest');
-  const job=previewPlan(manifest,{scene,profile}),expectation=previewAudioExpectation(project,job,manifest);
+  const job=previewPlan(manifest,{scene,profile}),expectation=previewAudioExpectation(project,job,manifest),projectBefore=candidateInventory(project);
+  const outRelative=path.relative(fs.realpathSync(root),path.resolve(fs.realpathSync(path.dirname(out)),path.basename(out)));if(!outRelative||!path.isAbsolute(outRelative)&&outRelative!=='..'&&!outRelative.startsWith('..'+path.sep))fail('Preview output must be outside Master');
   const browser=process.env.MG_PREVIEW_BROWSER?path.resolve(process.env.MG_PREVIEW_BROWSER):['/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/chromium-browser'].find(p=>fs.existsSync(p));if(process.env.MG_PREVIEW_BROWSER&&(!path.isAbsolute(process.env.MG_PREVIEW_BROWSER)||!fs.existsSync(browser)))fail('Invalid approved MG_PREVIEW_BROWSER path');if(!browser)fail('System Chromium/Chrome missing; use approved browser provision, no policy bypass');
   const ff=requireMediaTool('ffmpeg',{root}),fp=requireMediaTool('ffprobe',{root});
   const entries=await masterEntries(root),before=entrySignature(entries),sourceHash=crypto.createHash('sha256');for(const e of entries)if(!e.isDirectory)sourceHash.update(e.name+'\0'+hash(e.absolute)+'\0');const candidateSha256=sourceHash.digest('hex');
@@ -202,12 +207,14 @@ async function render(root,id,out,args){
   run(ff.cmd,[...(ff.pre??[]),'-v','error','-xerror','-i',pending,'-f','null','-'],root);
   if(before!==entrySignature(await masterEntries(root)))fail('Candidate source changed during render');
   const receipt={schemaVersion:1,status:'NATIVE_PREVIEW_TECHNICAL_PASS_REVIEW_PENDING',candidateSha256,engine:runtimeInfo(root),chromeMode:previewChromeMode(browser),project:id,composition:job.id,frameOffset:job.offset,frames:job.frames,profile:job.profile,props:job.props,scale:.5,outputSha256:hash(pending),...measured,audioPeakDb:Number.isFinite(audioPeakDb)?audioPeakDb:null,audioExpectation:expectation,verification:'Decode/probe only; visual, listening, track content, full/segment parity, GUI and ACC not verified'};
-  const receiptPath=path.join(temp,'receipt.json');fs.writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n');fs.linkSync(pending,out);try{fs.linkSync(receiptPath,out+'.receipt.json');}catch(e){fs.unlinkSync(out);throw e;}console.log(JSON.stringify(receipt,null,2));
+  const archived=await createPreviewCandidate({root,base:baseProject,candidate:project,preview:pending,out:path.join(temp,'source.candidate.zip'),mode:'NATIVE_PREVIEW',scope:scope||`Native composition ${job.id}; no ACC`,engine:receipt.engine,expectedInventory:projectBefore});
+  receipt.sourceRecovery={revisionId:archived.revisionId,projectCandidateSha256:archived.candidateSha256,baseSha256:archived.baseSha256,archiveSha256:archived.archiveSha256,archive:path.basename(out)+'.candidate.zip'};
+  const receiptPath=path.join(temp,'receipt.json');fs.writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n');const published=[];try{for(const [from,to] of [[archived.archive,out+'.candidate.zip'],[receiptPath,out+'.receipt.json'],[pending,out]]){fs.linkSync(from,to);published.push(to);}}catch(e){for(const p of published.reverse())fs.unlinkSync(p);throw e;}console.log(JSON.stringify(receipt,null,2));
  }finally{if(temp)fs.rmSync(temp,{recursive:true,force:true});release();}
 }
 async function main(signal){
  const [mode='help',rootArg='.',arg3,arg4,...rest]=process.argv.slice(2),root=path.resolve(rootArg);
- if(mode==='help'){console.log('plan|status|ensure <Master>\npack <Master> [legacy-output.tar.gz]\ninstall <candidate-copy> [extracted-cache-dir]\nrender <candidate-copy> <FullProjectID> <output.mp4> [--scene <number|ID>] [--profile preview|caption-review]');return;}
+ if(mode==='help'){console.log('plan|status|ensure <Master>\npack <Master> [legacy-output.tar.gz]\ninstall <candidate-copy> [extracted-cache-dir]\nrender <candidate-copy> <FullProjectID> <output.mp4> [--scene <number|ID>] [--profile preview|caption-review] [--base-project <exact-base>] [--scope <scope>]\ncandidate <Master> <base-project|-> <candidate-project> <preview.mp4> <new.zip> <scope>\nrecover-candidate <Master> <base-project|-> <candidate.zip> <preview.mp4> <new-scratch-folder>');return;}
  if(Number(process.versions.node.split('.')[0])<22)fail('Node 22+ required');const info=runtimeInfo(root);console.log(JSON.stringify(info,null,2));
  if(mode==='plan')return;
  if(mode==='status'||mode==='ensure'){const r=await ensureRuntime(root,{checkOnly:mode==='status',signal});console.log(JSON.stringify(r,null,2));if(!r.ok)process.exitCode=1;return;}
@@ -217,6 +224,8 @@ async function main(signal){
    const invocation=offlineRuntimeInvocation(temp,cache);npm(invocation.args,root,{env:invocation.env});verifyTree(root,root);const check=inspectDependencies(root);if(!check.ok)fail(check.issues.join('; '));run(process.execPath,[path.join(root,'node_modules','@remotion','cli','remotion-cli.js'),'versions'],root);console.log('Offline Linux dependency/import smoke PASS; browser/render still unverified');
   }finally{if(temp)fs.rmSync(temp,{recursive:true,force:true});release();}return;
  }
+ if(mode==='candidate'){if(rest.length!==3||!arg3||!arg4)fail('Candidate requires base (or -), candidate, MP4, new ZIP and scope');const result=await createPreviewCandidate({root,base:arg3==='-'?null:path.resolve(arg3),candidate:path.resolve(arg4),preview:path.resolve(rest[0]),out:path.resolve(rest[1]),scope:rest[2],engine:info});console.log(JSON.stringify(result,null,2));return;}
+ if(mode==='recover-candidate'){if(rest.length!==2||!arg3||!arg4)fail('Recovery requires base (or -), archive, MP4 and new scratch destination');const result=await recoverPreviewCandidate({root,base:arg3==='-'?null:path.resolve(arg3),archive:path.resolve(arg4),preview:path.resolve(rest[0]),dest:path.resolve(rest[1])});console.log(JSON.stringify({status:result.status,revisionId:result.revisionId,candidateSha256:result.candidateSha256},null,2));return;}
  if(mode==='render'){if(!arg4)fail('Missing MP4 output');await render(root,arg3,path.resolve(arg4),rest);return;}fail('Unknown mode '+mode);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const c=new AbortController(),cancel=()=>c.abort();process.on('SIGINT',cancel);process.on('SIGTERM',cancel);try{await main(c.signal);}catch(e){console.error('[FAILED]',redactSecrets(e.message));process.exitCode=c.signal.aborted?130:1;}finally{process.off('SIGINT',cancel);process.off('SIGTERM',cancel);}}

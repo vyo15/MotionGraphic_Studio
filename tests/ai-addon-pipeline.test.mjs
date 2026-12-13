@@ -67,7 +67,21 @@ test('scaffold creates separate validated add-on without editing projects',()=>t
  const r=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-video','TesVideo','Tutorial','Test'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});
  assert.equal(r.status,0,r.stderr);
  assert.equal(fs.readdirSync(path.join(root,'projects')).length,0);
- assert.equal(validateAddon(path.join(root,'exports/file-change-only/tes-video/projects/tes-video'),{root,strict:true}).ok,true);
+ assert.equal(validateAddon(path.join(root,'exports/file-change-only/tes-video/projects/minimal-editorial/tes-video'),{root,strict:true}).ok,true);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(root,'exports/file-change-only/tes-video/projects/minimal-editorial/tes-video/motiongraphic-video.json'),'utf8')).captionContract,undefined);
+ const explicit=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-caption','TesCaption','Caption','--word-caption'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});
+ assert.equal(explicit.status,0,explicit.stderr);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(root,'exports/file-change-only/tes-caption/projects/minimal-editorial/tes-caption/motiongraphic-video.json'),'utf8')).captionContract,'word-caption-v1');
+ const phrase=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-phrase','TesPhrase','Cinematic','--cinematic-preview'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});
+ assert.equal(phrase.status,0,phrase.stderr);assert.equal(JSON.parse(fs.readFileSync(path.join(root,'exports/file-change-only/tes-phrase/projects/minimal-editorial/tes-phrase/motiongraphic-video.json'),'utf8')).captionContract,'cinematic-phrase-preview-v1');
+ const run=(...args)=>spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),...args],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});
+ const manifestFor=slug=>JSON.parse(fs.readFileSync(path.join(root,'exports/file-change-only',slug,'projects/minimal-editorial',slug,'motiongraphic-video.json'),'utf8'));
+ assert.equal(manifestFor('tes-video').channelProfile,undefined);
+ for(const [slug,id,channel,captionFlag,expected] of [['story-neutral','StoryNeutral','titipkan-kisah',null,undefined],['tech-neutral','TechNeutral','teknologi',null,undefined],['story-word','StoryWord','titipkan-kisah','--word-caption','word-caption-v1'],['tech-phrase','TechPhrase','teknologi','--cinematic-preview','cinematic-phrase-preview-v1']]){
+  const result=run(slug,id,'Test title','--channel='+channel,...(captionFlag?[captionFlag]:[]));assert.equal(result.status,0,result.stderr);const m=manifestFor(slug);assert.equal(m.channelProfile,channel);assert.equal(m.title,'Test title');assert.equal(m.captionContract,expected);assert.equal(m.defaultProps.showFinalCaptions,false);assert.equal(m.productionStage,'draft');
+ }
+ for(const options of [['--channel=other'],['--channel='],['--channel=teknologi','--channel=titipkan-kisah'],['--channel','teknologi']]){const result=run('bad-channel','BadChannel','Title',...options);assert.notEqual(result.status,0);assert.equal(fs.existsSync(path.join(root,'exports/file-change-only/bad-channel')),false);}
+ const conflict=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-conflict','TesConflict','Conflict','--word-caption','--cinematic-preview'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});assert.notEqual(conflict.status,0);assert.match(conflict.stderr,/Choose one caption opt-in/);
 }));
 
 test('revision patch can be loaded directly from a ZIP file',()=>tmp(async root=>{

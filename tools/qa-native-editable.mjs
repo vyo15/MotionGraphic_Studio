@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /** Validate declared native-editing targets. Legacy projects without a v4 blueprint are informational, not verified. */
+import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {inspectNativeEditable} from './validate-addon.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const argv=process.argv.slice(2),strict=!argv.includes('--advisory');
 const src=argv.find(x=>!x.startsWith('--'));
-const projects=src?[path.resolve(src)]:fs.readdirSync(path.join(ROOT,'projects'),{withFileTypes:true})
- .filter(x=>x.isDirectory()&&!x.isSymbolicLink()).map(x=>path.join(ROOT,'projects',x.name));
+const projects=src?[path.resolve(src)]:projectFolders(ROOT).map(x=>x.dir);
 let failures=0,warning=0,info=0;
 for(const project of projects){
  const manifestFile=path.join(project,'motiongraphic-video.json');if(!fs.existsSync(manifestFile))continue;

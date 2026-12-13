@@ -87,3 +87,41 @@ test('layout composition tokens stay synchronized; invalid regions and Ads margi
  for(const mutate of [x=>x.profiles['compact-balanced-v1'].composition.supportBottom=1400,x=>x.profiles['compact-balanced-v1'].composition.supportTop=1200,x=>x.socialPlacements['instagram-reels-ads'].marginFraction.bottom=1]){const p=structuredClone(spatialProfiles);mutate(p);assert.throws(()=>validateSpatialProfiles(p));}
  const guide=fs.readFileSync('templates/addon-starter/src/components/SafeZoneGuide.tsx','utf8');assert.match(guide,/!enabled \|\| !environment.isStudio \|\| environment.isRendering/);assert.match(guide,/COMPOSITION_ZONES.supportTop/);assert.match(guide,/pointerEvents:'none'/);
 });
+
+test('POV context trace: peripheral crop is allowed for either channel, text and caption intersections are not',()=>{
+ const manifest={...m,designContract:'compact-balanced-v1',defaultProps:{showSubtitles:false}};
+ const focus=track('focus','primary-object'),context=track('sleeve','pov-context',{protected:false,povContextKind:'peripheral-body',povContextReason:'near-camera nonessential sleeve'});
+ const p=plan([focus,context]);p.safeRect=rect(120,280,800,1290);
+ const raw=rect(-30,1600,250,400),visible=rect(0,1600,220,320);const sleeve=metrics('sleeve',raw,{visibleBounds:visible,clipped:true});
+ const tr=rows=>trace(rows,{evidence:{context:{compositionId:m.id,mode:'preview',props:{showSubtitles:false},environment}}});
+ const rows=[row(0,[metrics('focus'),sleeve])];for(const channelProfile of ['titipkan-kisah','teknologi'])assert.equal(inspectSpatialTrace({...manifest,channelProfile},n,p,tr(rows)).ok,true);
+ const textContext=text('sleeve',rect(200,1600,220,100));has(inspectSpatialTrace(manifest,n,p,tr([row(0,[metrics('focus'),textContext])])),'POV_CONTEXT_CONTAINS_TEXT');
+ const ordinary=plan([focus,track('sleeve','secondary-object',{protected:false})]);ordinary.safeRect=p.safeRect;has(inspectSpatialTrace(manifest,n,ordinary,tr(rows)),'CONTENT_BOUNDARY');
+ const caption=track('caption','subtitle');const cp=plan([focus,context,caption],[permit('sleeve','caption')]);cp.safeRect=p.safeRect;cp.subtitlePolicy={preview:'optional',high:'optional',capcut:'optional'};
+ const cap=text('caption',rect(350,1475,300,50));const a=metrics('sleeve',rect(300,1450,300,400));has(inspectSpatialTrace(manifest,n,cp,tr([row(0,[metrics('focus'),a,cap],[allFront('sleeve','caption')])])),'POV_CONTEXT_CAPTION_OVERLAP');
+ for(const invalid of [{protected:true},{space:'world'},{textRequired:true},{povContextReason:''},{povContextKind:'active-hand'},{fontFamily:'x'}])assert.throws(()=>validateLayerContract(plan([focus,{...context,...invalid}]),6),/POV context/);
+ assert.throws(()=>validateLayerContract(plan([focus,context,track('cursor','cursor')],[],[{id:'click',type:'click',cursorId:'cursor',targetId:'sleeve',frame:1}]),6),/POV context cannot be interaction/);
+});
+
+test('POV context does not waive final word caption intersection; connected shot receives no independent editorial movement advice',()=>{
+ const manifest={...m,captionContract:'word-caption-v1',designContract:'compact-balanced-v1'};
+ const a=track('a','primary-object',{native:true,nativeName:'Actor'}),c=track('sleeve','pov-context',{protected:false,povContextKind:'peripheral-body',povContextReason:'nonessential sleeve crop'});
+ const p=plan([a,c]);p.safeRect=rect(120,280,800,1290);
+ const words=[{text:'Narasi',startMs:0,endMs:100}],b=rect(440,1480,160,50);
+ const cap={text:'NARASI',startMs:0,endMs:100,bounds:b,visible:b,box:b,fontFamily:'MG Open Sans',fontWeight:700,fontSize:46,stroke:2,color:'rgb(239, 252, 0)',strokeColor:'rgb(32, 32, 32)',lines:1,fontReady:true,opacity:1,hidden:false,complex:false,shapeUncertain:false};
+ const evidence={context:{compositionId:m.id,mode:'preview',renderProfile:'preview',props:{showSubtitles:false,showFinalCaptions:true},environment}};
+ const frame=(s)=>({...row(0,[metrics('a',rect(200,500,200,300)),metrics('sleeve',s)]),captions:[cap]});
+ const check=r=>inspectSpatialTrace(manifest,n,p,trace([r],{evidence}),{captionWords:words});
+ assert.ok(check(frame(rect(50,1600,200,200))).ok);has(check(frame(rect(420,1460,210,300))),'POV_CONTEXT_CAPTION_OVERLAP');
+ const r=frame(rect(50,1600,200,200));const result=adviseLayout(manifest,p,trace([r],{evidence}),{issues:[],coverage:'sampled-only'});assert.ok(!(result.proposals??result.recommendations??result).some(x=>['optical-center','size-fit-review','translation','headline-follows-object'].includes(x.kind)));
+});
+
+test('cinematic native preview checks case, two-line bounds and final exclusion without relaxing word captions',()=>{
+ const manifest={...m,captionContract:'cinematic-phrase-preview-v1',designContract:'compact-balanced-v1'},p=plan([track('a')]);p.subtitlePolicy={preview:'none',high:'none',capcut:'none'};
+ const words=[{text:'Aku, rindu.',startMs:0,endMs:100}],b=rect(350,1459,340,92);
+ const c={text:'Aku, rindu.',startMs:0,endMs:100,bounds:b,visible:b,box:rect(120,1459,800,92),fontFamily:'MG Inter',fontWeight:600,fontSize:40,stroke:0,color:'rgb(248, 244, 234)',strokeColor:'rgb(32, 32, 32)',lines:2,fontReady:true,opacity:.5,hidden:false,complex:false,shapeUncertain:false};
+ const ctx={context:{compositionId:m.id,mode:'preview',renderProfile:'caption-review',props:{showSubtitles:false,showFinalCaptions:true},environment}};
+ const check=(r,evidence=ctx)=>inspectSpatialTrace(manifest,n,p,trace([r],{evidence}),{captionWords:words});const r={...row(0,[metrics('a',rect(200,500,200,300))]),captions:[c]};
+ const ok=check(r);assert.ok(!codes(ok).some(x=>x.startsWith('CAPTION_')),JSON.stringify(ok));
+ has(check({...r,captions:[{...c,text:'AKU RINDU'}]}),'CAPTION_WORD_TIMING');has(check({...r,captions:[{...c,lines:3}]}),'CAPTION_STYLE_OR_VISIBILITY');has(check({...r,captions:[{...c,bounds:rect(350,1440,340,92)}]}),'CAPTION_SAFE_ZONE_OR_CLIP');has(check({...r,rects:[metrics('a',rect(200,1260,200,150))]}),'CAPTION_OBJECT_GAP');has(check(r,{context:{...ctx.context,mode:'final',renderProfile:'social'}}),'CINEMATIC_PREVIEW_NOT_FINAL');
+});

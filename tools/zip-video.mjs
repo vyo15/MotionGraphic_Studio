@@ -4,16 +4,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
-import {ROOT,readCatalog} from './menu-helper.mjs';
+import {registeredProjectDirectory, projectFolders} from './project-paths.mjs';
+import {ROOT,readCatalog,chooseZipArgs} from './menu-helper.mjs';
+import {createInterface} from 'node:readline/promises';
 import {ensureExportDirs,availableFile,timestamp,backupTimestamp} from './export-paths.mjs';
 import {collectEntries,createZip,progressLogger} from './zip-core.mjs';
 import {inspectRelease} from './check-release.mjs';
 import {createPreflightLog} from './studio-preflight.mjs';
-import {masterSources,masterEntries,entrySignature,exportIgnoreName,engineSourceNames,verifyEngineAssets,ignoreRelative,selectContextEntries} from './master-export-inputs.mjs';
+import {masterSources,masterEntries,entrySignature,exportIgnoreName,engineSourceNames,verifyEngineAssets,ignoreRelative,selectContextEntries,contextIdentity,masterAuditEntries,masterAuditInventory} from './master-export-inputs.mjs';
 import {randomUUID} from 'node:crypto';
 import {refreshAutoVoAsr,validateHandoffAsr} from './auto-vo-asr.mjs';
 import {acquireProductionLock,enterWorkspace} from './production-lock.mjs';
 import {inspectZip} from './zip-preflight.mjs';
+import {redactSecrets} from './credential-security.mjs';
 import {verifyFontPack} from './font-library.mjs';
 import {loadLibrary} from './sfx-local.mjs';
 import {lifecycleSnapshot} from './list-videos.mjs';
@@ -23,8 +26,58 @@ const IGNORE=exportIgnoreName;
 const controller=new AbortController();
 process.on('SIGINT',()=>{console.error('\n[ZIP] Permintaan batal diterima, membersihkan file sementara...');controller.abort()});
 const report=progressLogger();
+let activeHandoffLog=null;
 const assert=(ok,message)=>{if(!ok)throw Error(message)};
 const exportDirs=()=>ensureExportDirs();
+// Only quality/preflight failures may produce a repair-only handoff. Unsafe
+// source, lock conflicts, cancellation, packing and integrity failures remain fatal.
+class HandoffValidationError extends Error {constructor(message,log,sourceSignature){super(message);this.log=log;this.sourceSignature=sourceSignature;}}
+function validationFailure(log,message,sourceSignature=null){throw new HandoffValidationError(message,log,sourceSignature);}
+function failed(log){return log.results.some(r=>r.phase!=='EARLIER_ATTEMPT'&&['FAIL','BLOCKED'].includes(r.status));}
+function checkForHandoff(log,{release=false}={}){
+ if(release)try{log.run('Versi Master','check-release.mjs');}catch(e){if(!e.gateResult)throw e;}
+ log.staticChecks({collect:true});
+}
+async function handoff(scope=null,options={}){
+ try{return await chatgptZip(scope,options)}catch(e){
+  if(!(e instanceof HandoffValidationError)||controller.signal.aborted)throw e;
+  console.warn('[ZIP] Ada temuan validasi; laporan lengkap akan disertakan. Finalisasi belum lulus.');
+  return diagnosticZip(scope,{...options,existingLog:e.log,expectedSignature:e.sourceSignature,reason:e.message});
+ }
+}
+// One destination policy for normal and repair handoff. Historical archives remain untouched.
+function handoffLocation(scope,{masterOnly=false,repair=false}={}){
+ const dirs=exportDirs();
+ const style=scope&&scope!=='new'?projectFolders(ROOT).find(p=>p.slug===scope)?.style??null:null;
+ const parts=masterOnly||scope===null?['Master']:['Projects',...(style?[style]:[]),scope==='new'?'New-Project':scope];
+ let dest=dirs.root;
+ for(const part of parts){dest=path.join(dest,part);fs.mkdirSync(dest,{recursive:true});const st=fs.lstatSync(dest);assert(st.isDirectory()&&!st.isSymbolicLink(),'Unsafe handoff destination: '+dest);}
+ const label=masterOnly?'MASTER':scope??'FULL';
+ const base=repair?`CHATGPT-${label.toUpperCase()}-DIAGNOSTIC-${backupTimestamp()}`:masterOnly?`CHATGPT-MASTER-v${readMetadata('package.json')?.version??'unknown'}-${backupTimestamp()}`:scope===null?`MotionGraphic-Studio-Backup-v${readMetadata('package.json')?.version??'unknown'}-${backupTimestamp()}`:`CHATGPT-CONTEXT-${scope}-${backupTimestamp()}`;
+ return {style,dest,out:availableFile(dest,base,'.zip')};
+}
+function readMetadata(rel){try{return JSON.parse(fs.readFileSync(path.join(ROOT,rel),'utf8'));}catch{return null;}}
+function contextDocument(scope,masterOnly,style,selected,identity,repair=false){
+ const pkg=readMetadata('package.json'),caps=readMetadata('contracts/studio-capabilities.json');
+ return {schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',packageType:masterOnly?'MASTER_CONTEXT':scope==='new'?'NEW_PROJECT_CONTEXT':'PROJECT_CONTEXT',scope:masterOnly?'master':scope,style,masterVersion:pkg?.version??null,remotionVersion:pkg?.dependencies?.remotion??null,identity,creativeModuleHashes:caps?.creativeModuleIntegrity?.modules??null,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:masterOnly?'Master source, shared library and unclassified safe workspace files retained for audit; exclusions listed in MASTER-EXPORT-INVENTORY.json; project sources omitted.':'Active shared audition WAVs, catalogs, fonts and selected project bytes retained losslessly. Shared SFX archival originals omitted; paths/hashes are not evidence of local availability.',omittedAssets:selected.omittedAssets,omittedAssetBytes:selected.omittedAssetBytes,...(masterOnly?{exportInventory:'MASTER-EXPORT-INVENTORY.json'}:{}),repairOnly:repair,validationReport:'CHATGPT-HANDOFF-REPORT.json',usage:'Read CHATGPT-READ-FIRST.md and CHATGPT-HANDOFF-REPORT.json. FILE CHANGE ONLY against actual source; do not replace Master with this context. Full backup required for cross-project audit.'};
+}
+async function jsonEntry(temp,name,doc){const file=path.join(temp,name);fs.writeFileSync(file,JSON.stringify(doc,null,2)+'\n');return collectEntries([{absolute:file,name:'MotionGraphic-Studio/'+name}]);}
+// Only static checks are rerun below; unresolved ASR findings are not retired.
+function earlierAttempt(log){for(const r of log.results)if(!['ASR refresh','ASR freshness'].includes(r.label))r.phase='EARLIER_ATTEMPT';}
+async function reportEntries(temp,log,{scope,masterOnly,identity,selected,repair,reason,runtime}){
+ const checks=log.results.map(r=>({...r,output:redactSecrets(r.output??'')}));
+ const current=checks.filter(r=>r.phase!=='EARLIER_ATTEMPT');
+ const doc={schemaVersion:1,createdAt:new Date().toISOString(),scope:masterOnly?'master':scope??'full',packageType:masterOnly?'MASTER_CONTEXT':scope==='new'?'NEW_PROJECT_CONTEXT':scope?'PROJECT_CONTEXT':repair?'FULL_DIAGNOSTIC':'FULL_BACKUP',identity,omittedProjects:selected?.omittedProjects??[],status:repair?'REPAIR_ONLY':'STATIC_HANDOFF_PASS',productionApproval:false,reason:reason??null,validationScope:'Global shared static checks on exporting PC, not just the selected project. Other project source may be omitted.',checks,summary:Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,current.filter(r=>r.status===s).length])),runtime:runtime??'NOT_PROVISIONED_DIAGNOSTIC',notRun:['Full regression','Native render / GUI / listening',...(repair?['ASR refresh / runtime provisioning not certified for repair snapshot']:[])],transcript:redactSecrets(fs.readFileSync(log.file,'utf8')),routing:'Start from current FAIL/BLOCKED and source owner; earlier attempts are history. Group related failures only after checking source and dependencies. Compare verified fixes before repeating; do not edit generated registry or reset ACC. If source is omitted request selected Project ZIP, not a speculative fix.'};
+ return jsonEntry(temp,'CHATGPT-HANDOFF-REPORT.json',doc);
+}
+function publishedHandoff(log,out,repair){
+ const current=log.results.filter(r=>r.phase!=='EARLIER_ATTEMPT');
+ const fail=current.filter(r=>r.status==='FAIL').length,blocked=current.filter(r=>r.status==='BLOCKED').length;
+ console.log(`[ZIP BERHASIL] ${out}\n[QA] ${fail} pemeriksaan FAIL, ${blocked} BLOCKED. ${repair?'Perlu perbaikan; bukan production PASS.':'Static handoff selesai; bukan final QA.'}\n[ZIP] Laporan pemeriksaan ada di dalam ZIP. Upload paket ini ke ChatGPT.`);
+ // Only this operation's temporary preflight transcript, after verified publication.
+ // Preserve prior logs, startup/regression receipts, QA evidence, and failed export logs.
+ try{fs.unlinkSync(log.file);}catch(e){console.warn('[ZIP] Log sementara tetap disimpan: '+log.file+' ('+e.code+')');}
+}
 async function pack(sources,out,{lean=false}={}){
   const collect=()=>collectEntries(sources,{ignoreNames:IGNORE,ignoreRelative:name=>ignoreRelative(name,lean)});
   const entries=await collect(),before=entrySignature(entries);
@@ -38,7 +91,7 @@ async function pack(sources,out,{lean=false}={}){
 }
 async function videoZip(video){
   assert(video.projectDir,'Video tidak berada dalam projects/. Jalankan npm run sync.');
-  const origin=path.resolve(ROOT,video.projectDir);
+  const origin=registeredProjectDirectory(ROOT,video);
   const projectRoot=path.join(ROOT,'projects')+path.sep;
   assert(origin.startsWith(projectRoot),'Path project di luar projects/: '+video.projectDir);
   assert(fs.existsSync(path.join(origin,'motiongraphic-video.json')),'Manifest video tidak ditemukan: '+video.slug);
@@ -97,27 +150,43 @@ async function studioZip({full=false}={}){
   return pack(sources,out,{lean:!full});
 }
 // Dated Master backup doubles as manual ChatGPT handoff; never replace previous backups.
-async function chatgptZip(scope=null){
- const log=createPreflightLog('ChatGPT-export.log');
- log.run('Versi Master','check-release.mjs');
- const initial=entrySignature(await masterEntries(ROOT));
- log.staticChecks();
- assert(initial===entrySignature(await masterEntries(ROOT)),'Source changed during initial static gate');
- await refreshAutoVoAsr(ROOT);
+async function chatgptZip(scope=null,{masterOnly=false}={}){
+ const log=createPreflightLog('ChatGPT-export.log',{compact:true});activeHandoffLog=log;
+ console.log('[ZIP] Memeriksa source dan aturan Master...');
+ // Capture the raw source before checks (even if lifecycle/evidence is stale).
+ const audit=()=>masterAuditEntries(ROOT);
+ const raw=async()=>masterOnly?(await audit()).entries:collectEntries(masterSources(ROOT),{ignoreNames:IGNORE,ignoreRelative:n=>ignoreRelative(n,true)});
+ const current=async()=>masterOnly?(await audit()).entries:masterEntries(ROOT);
+ const initialRaw=entrySignature(await raw());
+ checkForHandoff(log,{release:true});
+ assert(initialRaw===entrySignature(await raw()),'Source changed during initial static gate');
+ if(failed(log))validationFailure(log,'Static handoff checks FAIL/BLOCKED',initialRaw);
+ const initial=entrySignature(await current());
+ try{await refreshAutoVoAsr(ROOT)}catch(e){
+  // Explicit ASR pending is a repairable condition; unknown errors and locks stay fatal.
+  if(!/^ASR belum stabil atau sedang berjalan\./.test(e.message))throw e;
+  log.results.push({label:'ASR refresh',status:'BLOCKED',output:redactSecrets(e.message)});validationFailure(log,'ASR pending');
+ }
  const release=acquireProductionLock(ROOT,'vo-asr');
  try{
- const before=entrySignature(await masterEntries(ROOT));
- validateHandoffAsr(ROOT);
- if(before!==initial)log.staticChecks();
- const entries=await masterEntries(ROOT);
+ const before=entrySignature(await current());
+ try{validateHandoffAsr(ROOT);}catch(e){log.results.push({label:'ASR freshness',status:'FAIL',output:redactSecrets(e.message)});validationFailure(log,'ASR freshness FAIL');}
+ if(before!==initial){earlierAttempt(log);checkForHandoff(log,{release:true});if(failed(log))validationFailure(log,'Static gate after ASR refresh FAIL/BLOCKED');}
+ const auditSnapshot=masterOnly?await audit():null;
+ const entries=auditSnapshot?.entries??await current();
  assert(before===entrySignature(entries),'Source berubah selama validasi; ekspor ditunda.');
- const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
- const out=availableFile(exportDirs().master,scope===null?`MotionGraphic-Studio-Backup-v${pkg.version}-${backupTimestamp()}`:`CHATGPT-CONTEXT-${scope}-${backupTimestamp()}`,'.zip');
+ const {style:targetStyle,out}=handoffLocation(scope,{masterOnly});
  const contextTemp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-'));
  const pending=path.join(path.dirname(out),`.chatgpt-${randomUUID()}.zip`);
  try{
-  let payload=entries;
-  if(scope!==null){const selected=selectContextEntries(entries,scope);const marker=path.join(contextTemp,'CHATGPT-CONTEXT.json');fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,status:'CONTEXT_ONLY_NOT_BACKUP',scope,omittedProjects:selected.omittedProjects,generatedRegistryOmitted:true,assetPolicy:'All active shared audition WAVs, catalogs, fonts and selected project bytes retained losslessly. Shared SFX archival originals omitted; their paths/hashes are not evidence of local availability. Full backup retains originals. No local files removed.',omittedAssets:selected.omittedAssets,omittedAssetBytes:selected.omittedAssetBytes,usage:'Read CHATGPT-READ-FIRST.md. Create FILE CHANGE ONLY against actual source; do not replace Master with this context. Request full backup for cross-project or Master-wide audit if needed.'},null,2));payload=[...selected.entries,...await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/CHATGPT-CONTEXT.json'}])];}
+  let payload=entries, identity=null, selected=null;
+  if(scope!==null||masterOnly){
+   selected=selectContextEntries(entries,scope,{masterOnly});identity=await contextIdentity(selected.entries);
+   payload=[...selected.entries,...await jsonEntry(contextTemp,'CHATGPT-CONTEXT.json',contextDocument(scope,masterOnly,targetStyle,selected,identity))];
+  }
+  const inventory=auditSnapshot?masterAuditInventory(auditSnapshot,selected):null;
+  if(inventory){payload.push(...await jsonEntry(contextTemp,'MASTER-EXPORT-INVENTORY.json',inventory));console.log(`[ZIP AUDIT] ${inventory.unclassifiedRoots.length} root tambahan, ${inventory.legacyFlatDocs.length} dokumen datar perlu audit, ${inventory.omitted.length} batas pengecualian; lihat MASTER-EXPORT-INVENTORY.json`);}
+  identity??=await contextIdentity(entries);
   const store=exportDirs().root;
   const lifecycle=lifecycleSnapshot(ROOT,store);
   const lifecycleFile=path.join(contextTemp,'PROJECT-LIFECYCLE.json');
@@ -125,42 +194,61 @@ async function chatgptZip(scope=null){
   payload=[...payload,...await collectEntries([{absolute:lifecycleFile,name:'MotionGraphic-Studio/PROJECT-LIFECYCLE.json'}])];
   const runtime=await previewHandoff(ROOT,contextTemp,{signal:controller.signal});
   console.log(`[CHATGPT] ${runtime.marker.status}${runtime.marker.reason?': '+runtime.marker.reason:''}`);
-  payload=[...payload,...runtime.entries];
+  payload=[...payload,...runtime.entries,...await reportEntries(contextTemp,log,{scope,masterOnly,identity,selected,repair:false,runtime:runtime.marker.status})];
   await createZip(payload,pending,{signal:controller.signal,onProgress:report,publicNpmLock:path.join(ROOT,'package-lock.json')});
   runtime.verify();
   assert(JSON.stringify(lifecycle)===JSON.stringify(lifecycleSnapshot(ROOT,store)),'Project lifecycle changed during export; retry');
   inspectZip(pending);
+  assert(identity.payloadSha256===(await contextIdentity(selected?.entries??entries)).payloadSha256,'Handoff bytes changed during export');
   validateHandoffAsr(ROOT);
-  assert(before===entrySignature(await masterEntries(ROOT)),'Source berubah saat ekspor; ZIP lama dipertahankan.');
+  assert(before===entrySignature(await current()),'Source berubah saat ekspor; ZIP lama dipertahankan.');
+  if(inventory){const latest=await audit();assert(JSON.stringify(inventory)===JSON.stringify(masterAuditInventory(latest,selectContextEntries(latest.entries,scope,{masterOnly}))), 'Master audit inventory changed during export');}
+  assert(!controller.signal.aborted,'Export cancelled');
   fs.linkSync(pending,out);
-  console.log((scope===null?'[BACKUP MASTER]':'[CONTEXT ONLY — BUKAN BACKUP]')+' ZIP siap upload ke ChatGPT: '+out);
+  publishedHandoff(log,out,false);
  }finally{fs.rmSync(pending,{force:true});if(contextTemp)fs.rmSync(contextTemp,{recursive:true,force:true});}
  }finally{release();}
 }
-// Explicit diagnostic snapshot: no static gate bypass for normal handoff, no overwrite of valid ZIP.
-async function diagnosticZip(){
- const sources=masterSources(ROOT),collect=()=>collectEntries(sources,{ignoreNames:IGNORE,ignoreRelative:n=>ignoreRelative(n,true)});
- const entries=await collect(),before=entrySignature(entries);
+// Repair-only snapshot, same selected scope. Never mark a failed gate PASS.
+// Deliberately does not refresh ASR, regenerate registry or provision runtime.
+async function diagnosticZip(scope=null,{masterOnly=false,existingLog=null,expectedSignature=null,reason='Explicit diagnostic request'}={}){
+ const audit=()=>masterAuditEntries(ROOT);
+ const collect=async()=>masterOnly?(await audit()).entries:collectEntries(masterSources(ROOT),{ignoreNames:IGNORE,ignoreRelative:n=>ignoreRelative(n,true)});
+ const auditSnapshot=masterOnly?await audit():null;
+ const entries=auditSnapshot?.entries??await collect(),before=entrySignature(entries);
+ if(expectedSignature!==null)assert(before===expectedSignature,'Source changed after failed gate; rerun ZIP on quiet source');
+ const selected=(scope!==null||masterOnly)?selectContextEntries(entries,scope,{masterOnly}):null;
+ const payload=selected?.entries??entries,identity=await contextIdentity(payload);
+ const {style,out}=handoffLocation(scope,{masterOnly,repair:true});
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-diagnostic-'));
- const out=availableFile(exportDirs().master,'CHATGPT-DIAGNOSTIC-'+timestamp(),'.zip');
  const pending=path.join(path.dirname(out),'.diagnostic-'+randomUUID()+'.zip');
  try{
-  const log=createPreflightLog('ChatGPT-diagnostic.log');let validation='STATIC_PASS';
-  try{log.run('Versi Master','check-release.mjs');log.staticChecks();}catch(e){validation='STATIC_FAIL: '+e.message;}
+  const log=existingLog??createPreflightLog('ChatGPT-diagnostic.log',{compact:true});activeHandoffLog=log;
+  if(!existingLog||expectedSignature===null){if(existingLog){earlierAttempt(log);fs.appendFileSync(log.file,'\n[DIAGNOSTIC] Rechecking static gates against final snapshot after ASR/phase change. Earlier entries remain historical attempts.\n');}checkForHandoff(log,{release:true});}
   assert(before===entrySignature(await collect()),'Source changed during diagnostic preflight');
-  const marker=path.join(temp,'DIAGNOSTIC-NOT-PRODUCTION.json');fs.writeFileSync(marker,JSON.stringify({status:'DIAGNOSTIC_ONLY',validation,verification:'Source snapshot for repair. Not a valid production handoff or approval.'},null,2));
-  const additions=await collectEntries([{absolute:marker,name:'MotionGraphic-Studio/DIAGNOSTIC-NOT-PRODUCTION.json'},{absolute:log.file,name:'MotionGraphic-Studio/diagnostic-static-report.txt'}]);
-  await createZip([...entries,...additions],pending,{signal:controller.signal});
-  assert(before===entrySignature(await collect()),'Source changed during diagnostic ZIP');
-  // Hard-link publication is exclusive; never replace another archive.
-  fs.linkSync(pending,out);console.log('[DIAGNOSTIC ONLY] '+out);
+  assert(!controller.signal.aborted,'Export cancelled');
+  const doc={schemaVersion:1,status:'DIAGNOSTIC_ONLY',validation:log.results.some(r=>r.phase!=='EARLIER_ATTEMPT'&&!['ASR refresh','ASR freshness'].includes(r.label)&&['FAIL','BLOCKED'].includes(r.status))?'STATIC_FAIL':failed(log)?'HANDOFF_FAIL':'STATIC_CHECKS_PASS_DIAGNOSTIC_ONLY',reason,scope:masterOnly?'master':scope??'full',packageType:masterOnly?'MASTER_CONTEXT':scope==='new'?'NEW_PROJECT_CONTEXT':scope?'PROJECT_CONTEXT':'FULL_DIAGNOSTIC',identity,omittedProjects:selected?.omittedProjects??[],omittedAssets:selected?.omittedAssets??[],generatedRegistryOmitted:Boolean(selected),checks:log.results.map(({output,...r})=>r),notRun:['Native render / GUI / listening','Full regression','ASR refresh / runtime provisioning not certified'],verification:'Repair input only. Not production approval, not QA PASS, not automatic apply. Read CHATGPT-HANDOFF-REPORT.json and canonical Master files. Other project source intentionally omitted when scope is selected.'};
+  const additions=[...await jsonEntry(temp,'DIAGNOSTIC-NOT-PRODUCTION.json',doc),...await reportEntries(temp,log,{scope,masterOnly,identity,selected,repair:true,reason})];
+  if(selected)additions.push(...await jsonEntry(temp,'CHATGPT-CONTEXT.json',contextDocument(scope,masterOnly,style,selected,identity,true)));
+  const inventory=auditSnapshot?masterAuditInventory(auditSnapshot,selected):null;
+  if(inventory){additions.push(...await jsonEntry(temp,'MASTER-EXPORT-INVENTORY.json',inventory));console.log(`[ZIP AUDIT] ${inventory.unclassifiedRoots.length} root tambahan, ${inventory.legacyFlatDocs.length} dokumen datar perlu audit, ${inventory.omitted.length} batas pengecualian; lihat MASTER-EXPORT-INVENTORY.json`);}
+  await createZip([...payload,...additions],pending,{signal:controller.signal});
+  inspectZip(pending);
+  const after=await collect();assert(before===entrySignature(after),'Source changed during diagnostic ZIP');
+  const selectedAfter=(scope!==null||masterOnly)?selectContextEntries(after,scope,{masterOnly}).entries:after;
+  assert(identity.payloadSha256===(await contextIdentity(selectedAfter)).payloadSha256,'Diagnostic source bytes changed during export');
+  if(inventory){const latest=await audit();assert(JSON.stringify(inventory)===JSON.stringify(masterAuditInventory(latest,selectContextEntries(latest.entries,scope,{masterOnly}))), 'Master audit inventory changed during diagnostic export');}
+  assert(!controller.signal.aborted,'Export cancelled');
+  fs.linkSync(pending,out);publishedHandoff(log,out,true);
  }finally{fs.rmSync(pending,{force:true});fs.rmSync(temp,{recursive:true,force:true});}
 }
 function matchVideo(videos,input){return videos.find((v,i)=>input===String(i+1)||input===v.id||input===v.slug)}
 async function run(){
-  const args=process.argv.slice(2);
-  if(!args.length||args.length===1&&args[0]==='--chatgpt')return chatgptZip();
-  if(args[0]==='--context'){assert(args.length===2&&(args[1]==='new'||/^[a-z][a-z0-9-]{1,48}$/.test(args[1])),'Pakai --context new atau --context <slug>');return chatgptZip(args[1]);}
+  let args=process.argv.slice(2);
+  if(!args.length&&process.stdin.isTTY){const rl=createInterface({input:process.stdin,output:process.stdout});try{args=await chooseZipArgs({ask:q=>rl.question(q)});}finally{rl.close();}if(!args)return;}
+  if(!args.length||args.length===1&&args[0]==='--chatgpt')return handoff(); // legacy non-interactive full backup
+  if(args.length===1&&args[0]==='--master-context')return handoff(null,{masterOnly:true});
+  if(args[0]==='--context'){assert(args.length===2&&(args[1]==='new'||/^[a-z][a-z0-9-]{1,48}$/.test(args[1])),'Pakai --context new atau --context <slug>');return handoff(args[1]);}
   if(args.length===1&&args[0]==='--diagnostic')return diagnosticZip();
   if(args.includes('--studio')||args.includes('--master')){
     const release=inspectRelease(ROOT);assert(release.ok,'Versi release tidak konsisten: '+release.errors.join('; '));
@@ -180,4 +268,4 @@ async function run(){
   }
 
 }
-try{enterWorkspace(ROOT);await run()}catch(e){console.error('[ERROR ZIP] '+(e?.message||e));process.exitCode=e?.transientHandoff?75:1}
+try{enterWorkspace(ROOT);await run()}catch(e){console.error('[ERROR ZIP] '+(e?.message||e));if(activeHandoffLog&&fs.existsSync(activeHandoffLog.file))console.error('[ZIP] Log kegagalan disimpan: '+activeHandoffLog.file);process.exitCode=e?.transientHandoff?75:1}

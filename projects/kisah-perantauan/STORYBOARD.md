@@ -4,19 +4,37 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 
 | Scene | Frame [start,end) | Aksi / hasil |
 |---|---|---|
-| S01 Opening | 0–158 | Printer & packing |
-| S02 Keluarga | 158–270 | Foto keluarga |
-| S03 Ngirit — opsi C | 270–390 | Dompet, koin, pensil, lalat |
-| S04 Abang boros | 390–510 | Abang |
-| S05 Permintaan uang | 510–660 | Getar HP |
-| S06 Kos berdua | 660–750 | Kamar sempit |
-| S07 Kos abang | 750–840 | Kamar luas |
-| S08 Motor dan laptop | 840–1029 | Hilang/pengganti |
-| S09 Beasiswa | 1029–1140 | Surat |
-| S10 Telepon Bapak | 1140–1370 | Telepon |
-| S11 Klimaks | 1370–1470 | Gebrakan meja |
-| S12 Refleksi | 1470–1770 | Refleksi |
-| S13 Cover silent | 1770–1890 | Cover silent |
+| S01 Opening | 0–142 | Meratakan resi; lirikan printer berkesinambungan ke rak samping berisi paket bertumpuk; hold singkat |
+| S02 Keluarga | 142–304 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
+| S03 Ngirit — opsi C | 304–430 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
+| S04 Abang boros | 430–586 | Abang |
+| S05 Permintaan uang | 586–696 | Getar HP |
+| S06 Kos berdua | 696–807 | Kamar sempit |
+| S07 Kos abang | 807–885 | Kamar luas |
+| S08 Motor dan laptop | 885–1069 | Hilang/pengganti |
+| S09 Beasiswa | 1069–1180 | Surat |
+| S10 Telepon Bapak | 1180–1402 | Telepon |
+| S11 Klimaks | 1402–1510 | Gebrakan meja |
+| S12 Refleksi | 1510–1810 | Refleksi |
+| S13 Cover silent | 1810–1930 | Cover silent |
 
-S03: pilihan V17-C, dompet tertutup; dua koin dan Rp2.000 baru terlihat saat dibuka; catatan Kos Wajib, Makan Hemat, Kebutuhan kuliah Wajib, Jajan Tunda, Belanja Tunda; coret dua baris terakhir. Lalat aksen. Nominal ilustratif. Tidak memakai simulasi anggaran V18.
+S03 V15 DRAFT: dompet tertutup; dua koin dan Rp2.000 ilustratif terlihat saat dibuka. Mengikuti kandidat V14 dokumen terakhir; tidak ada catatan/pensil/lalat.
 S08 dua siklus outline → kosong → pengganti; S11 impact → settle; S12 posisi benda dipertahankan. Shot geometry saat ini planar stylized, bukan parity world-space V8. Contact/IK, camera projection, pacing, native visual QA belum selesai.
+
+2026-12-12: S01–S03 isolated VO; S02 extended 40 frames, later local animation unchanged. Boundaries provisional, no ASR or native listening verification.
+
+2026-12-12: S04–S08 isolated VO, local phrase retime; S09 onward and final duration unchanged. Draft guide, word alignment pending.
+
+2026-12-12: isolated VO S09–S11; S10/S11 boundary adjusted; local visual source retained; native sync pending.
+
+2026-12-12: isolated VO S12 (8.04 s) in existing 300-frame reflection; all reference mix playback removed; preserve final hold, cover and scene animation. Phrase timing provisional.
+
+S01 revision review: muted warm color, shared camera, one parcel, continuous anchored sleeve, label contact and draft phrase captions. No VO/timing changes or new ACC. Native render/listening pending.
+
+S01 composition refinement (DRAFT): V5 reference, existing OpeningArt, visible desk edge, restored props and revised label contact geometry. Original 158 frames, camera phases, VO and Guide retained. S02 layout handoff pending review; no other scene changed.
+
+### 2026-12-13 — Depth & continuity revision (supersedes previous visual notes)
+S01–S03: identical desk set, front edge, props and five-person family portrait; focus on packing, nostalgia, then budget. S04/S07: matched single room, seated brother, grounded desk laptop and motor outside window. S05: phone on same desk; camera focuses on message. S06: two beds with floor contact and visible bed sides. S08: two smooth loss and replacement cycles. S09: lift and replace scholarship letter with shared grip targets. S10/S11: same phone and hand target, call followed by lowering phone (no table slam). S12: stationary family photo, camera reflection and fade. S13: same desk and props, fade-in cover. VO, narration and scene frame durations unchanged; draft cinematic phrase captions enabled separately.
+
+### 2026-12-13 — V15 opening (current S01–S03)
+Port kandidat visual V14 dokumen ke source Remotion; kalender, tanaman, label, gelas dan rak diberi depth lembut. Cut visual mengikuti cue 142/304; S04–S13 dan total durasi tidak berubah. Semua visual dan sinkronisasi DRAFT.
