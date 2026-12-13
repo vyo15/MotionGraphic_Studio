@@ -26,3 +26,19 @@ test('POV context declared: peripheral crop is opt-in; information boundary and 
  const unsafe=structuredClone(plan);unsafe.tracks[0].keys.forEach(k=>k.value.x=10);assert.ok(inspectSpatial(manifest,narration,unsafe).issues.some(i=>i.issue.includes('DESIGN CLIP')));
  const spoke={beats:[{text:'Halo',startFrame:0,endFrame:2}]};const cap=layer('caption','subtitle',{x:350,y:1475,w:300,h:50});const overlap=structuredClone(plan);overlap.narrationHash=fingerprint(spoke.beats);overlap.tracks.push(cap);overlap.tracks[1].keys.forEach(k=>k.value={x:300,y:1450,w:300,h:400});overlap.allowedOverlaps.push({a:'sleeve',b:'caption',type:'other',startFrame:0,endFrame:2,reason:'must not waive caption safety'});assert.ok(inspectSpatial(manifest,spoke,overlap).issues.some(i=>i.issue.includes('POV CONTEXT CAPTION OVERLAP')));
 });
+
+test('explicit full-bleed world keeps protected focus and caption strict; legacy viewport still rejected',()=>{
+ const manifest={...m,durationInFrames:2,defaultProps:{showSubtitles:false}},narration={beats:[{scene:'Scene01',text:'',startFrame:0,endFrame:2}]};
+ const layer=(id,role,box,other={})=>({id,role,space:'world',worldId:'room',protected:true,native:false,visibility:'visible',start:0,end:2,keys:[{frame:0,value:box},{frame:1,value:box}],...other});
+ const focus=layer('focus','primary-object',{x:300,y:500,w:200,h:200});
+ const context=layer('sleeve','pov-context',{x:-50,y:1600,w:320,h:400},{protected:false,povContextKind:'peripheral-body',povContextReason:'Near-camera sleeve'});
+ const world={id:'room',framing:'pov-full-bleed',framingReason:'room fills frame',viewport:{x:0,y:0,w:1080,h:1920},keys:[{frame:0,value:{cx:540,cy:960,zoom:1}},{frame:2,value:{cx:540,cy:960,zoom:1}}]};
+ const plan={schemaVersion:1,narrationHash:fingerprint(narration.beats),geometryContract:'screen-space-v1',intelligenceContract:'visual-intelligence-v1',safeRect:resolveSpatialProfile(manifest).safe,worlds:[world],tracks:[focus,context],allowedOverlaps:[]};
+ const result=inspectSpatial(manifest,narration,plan);assert.equal(result.ok,true,JSON.stringify(result));
+ const camera={worldId:'room',framing:world.framing,framingReason:world.framingReason,world:{w:1080,h:1920},viewport:world.viewport,start:world.keys[0].value,end:world.keys[1].value,focusSamples:[{offset:0,pose:world.keys[0].value,target:focus.keys[0].value}]};
+ const mp={schemaVersion:1,status:'draft',narrationHash:fingerprint(narration.beats),beats:[{beatIndex:0,intent:'introduce',motion:'establish',focusTarget:'focus',reason:'test',stateIn:'a',stateOut:'b',collisionPolicy:'avoid',editableTargets:['focus'],handoff:{type:'start',reason:'initial'},phases:{action:null,reaction:null,holdStart:0},camera,pov:{worldId:'room',eyeTarget:'focus',poseIn:'still',poseOut:'still',assetStateIn:'initial',assetStateOut:'initial',cameraReason:'establish',contactMode:'none',screenMode:'none'}}]};
+ const linked=inspectSpatial(manifest,narration,plan,mp);assert.equal(linked.ok,true,JSON.stringify(linked));const missing=structuredClone(mp);missing.beats[0].camera=null;assert.match(inspectSpatial(manifest,narration,plan,missing).errors.join(' '),/requires matching camera/);
+ const old=structuredClone(plan);delete old.worlds[0].framing;assert.match(inspectSpatial(manifest,narration,old).errors.join(' '),/Invalid world\/viewport/);
+ const unsafe=structuredClone(plan);unsafe.tracks[0].keys.forEach(k=>k.value.x=10);assert.ok(inspectSpatial(manifest,narration,unsafe).issues.some(i=>i.issue.includes('DESIGN CLIP')));
+ const bad=structuredClone(plan);delete bad.worlds[0].framingReason;assert.match(inspectSpatial(manifest,narration,bad).errors.join(' '),/Invalid POV world framing/);
+});

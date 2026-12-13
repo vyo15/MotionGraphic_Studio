@@ -66,7 +66,7 @@ test('cleanup keeps locally modified obsolete validator and refuses parent symli
  const elsewhere=fs.mkdtempSync(path.join(os.tmpdir(),'mg-clean-parent-'));
  try{fs.writeFileSync(path.join(elsewhere,'CLEANUP-ARTEFAK-LEGACY.md'),'outside');
   try{fs.symlinkSync(elsewhere,path.join(root,'docs'),'dir')}catch{return}
-  assert.equal(run(root).status,0);assert.ok(fs.existsSync(path.join(elsewhere,'CLEANUP-ARTEFAK-LEGACY.md')));
+  const blocked=run(root);assert.notEqual(blocked.status,0);assert.match(blocked.stderr,/Symlink dilarang/);assert.ok(fs.existsSync(path.join(elsewhere,'CLEANUP-ARTEFAK-LEGACY.md')));
  }finally{fs.rmSync(elsewhere,{recursive:true,force:true})}
 }));
 test('cleanup preview is read-only under an active workspace lease; apply fails closed and succeeds after release',async()=>fixture(root=>{

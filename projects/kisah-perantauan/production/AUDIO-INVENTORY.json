@@ -214,10 +214,22 @@
       "sha256": "6176ca6f9e8be7dd0b3844ad6f855c243459990b786b51fe5038830b6d406cea"
     },
     {
+      "file": "public/audio/music/opening-v12-foley.wav",
+      "role": "music-path",
+      "bytes": 2064044,
+      "sha256": "675ea86c411a3f3b33a8a5e4841a2634ac33b7ef88d215102df232b8f9b0aa57"
+    },
+    {
       "file": "public/audio/music/opening-v12-support.wav",
       "role": "music-path",
       "bytes": 2064044,
       "sha256": "0c6d5a5d8caeeb0fe1eec42857af5a0534e6f3480df0cf015a4f5a1c5db7f86c"
+    },
+    {
+      "file": "public/audio/music/story-score-v1.wav",
+      "role": "music-path",
+      "bytes": 9264044,
+      "sha256": "816ea3f2e767bbf8caa9b0d6cdcb979501ef998d1e1366f95027eb282ce3a613"
     },
     {
       "file": "public/audio/music/v14-original-piano.wav",
@@ -230,6 +242,24 @@
       "role": "unknown",
       "bytes": 1166564,
       "sha256": "cc354ebf376f771b665774dbe8098279b29e58c1bb5b4aa32e298a48548ab162"
+    },
+    {
+      "file": "public/audio/sfx/ogsi-rpg-audio-cloth2.wav",
+      "role": "sfx-path",
+      "bytes": 119582,
+      "sha256": "73e85ecf04f28c491ef443b52d1142180f4778500af4feea115d2c61a039b6fd"
+    },
+    {
+      "file": "public/audio/sfx/ogsi-rpg-audio-cloth4.wav",
+      "role": "sfx-path",
+      "bytes": 110732,
+      "sha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-digital-blip-subtle.wav",
+      "role": "sfx-path",
+      "bytes": 19856,
+      "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
     },
     {
       "file": "public/audio/sfx/wyzowl-foley-paper-slide.wav",

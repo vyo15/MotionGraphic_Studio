@@ -61,7 +61,65 @@ export function verifyPublicNpmBlob(file,name,allowed){const m=/^CHATGPT-PREVIEW
 export function assertSafeEntries(entries,{publicNpmLock}={}){const allowed=publicNpmLock?publicNpmDigests(publicNpmLock):null;for(const e of entries){if(sensitivePath(e.name))throw Error('Credential gate: blocked path — '+redactSecrets(e.name));if(!e.isDirectory){if(e.name.startsWith('CHATGPT-PREVIEW/cache/_cacache/')){if(!allowed)throw Error('Public npm cache export requires explicit lockfile');verifyPublicNpmBlob(e.absolute,e.name,allowed);}else assertSafeFile(e.absolute,e.name);}}}
 export function assertSafeTree(root){function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name),rel=path.relative(root,f).replaceAll('\\','/');if(sensitivePath(rel)||e.isSymbolicLink())throw Error('Credential gate: blocked path — '+redactSecrets(rel));if(e.isDirectory())walk(f);else assertSafeFile(f,rel);}}walk(root);}
 function git(args,root=ROOT){const r=spawnSync('git',args,{cwd:root,encoding:null,maxBuffer:128*1024*1024,windowsHide:true});if(r.status!==0||r.error)throw Error('Git credential check failed (inspect repository)');return r.stdout;}
-export function checkStaged(root=ROOT){const paths=git(['diff','--cached','--name-only','--diff-filter=ACMR','-z'],root).toString('utf8').split('\0').filter(Boolean);for(const p of paths)assertSafeBytes(p,git(['show',':'+p],root),{git:true});return paths.length;}
+export function checkStaged(root=ROOT){const paths=git(['diff','--cached','--name-only','--diff-filter=ACMR','-z'],root).toString('utf8').split('\0').filter(Boolean);for(const p of paths){const size=Number(git(['cat-file','-s',':'+p],root).toString().trim());if(!Number.isSafeInteger(size)||size>100*1024**2)throw Error('Git size gate: file >100 MiB or invalid; archive to Drive before commit — '+redactSecrets(p));assertSafeBytes(p,git(['show',':'+p],root),{git:true});}return paths.length;}
+// Validate the outgoing commit trees (including intermediate commits), not only the staged index.
+export function checkOutgoing(root=ROOT,input=''){
+ const seen=new Set(),commits=new Set();const oid=s=>/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(s),zero=s=>/^0+$/.test(s);
+ for(const line of input.trim().split(/\r?\n/).filter(Boolean)){
+  const fields=line.trim().split(/\s+/);if(fields.length!==4)throw Error('Git push gate: invalid update');const [localRef,local,remoteRef,remote]=fields;
+  if(!oid(local)||!oid(remote)||zero(local))throw Error('Git push gate: invalid/deletion update; review manually');
+  if(local===remote)continue;
+  if(!zero(remote)&&remoteRef.startsWith('refs/heads/')){const ff=spawnSync('git',['merge-base','--is-ancestor',remote,local],{cwd:root,windowsHide:true});if(ff.status!==0)throw Error('Git push gate: non-fast-forward or missing remote base; fetch/review first (no force)');}
+  const range=[local,...(!zero(remote)?['^'+remote]:[])];for(const c of git(['rev-list',...range],root).toString().trim().split(/\s+/).filter(Boolean))commits.add(c);
+ }
+ for(const c of commits)for(const entry of git(['ls-tree','-r','-z',c],root).toString('utf8').split('\0').filter(Boolean)){
+  const m=/^(\d+) (blob|commit) ([a-f0-9]+)\t([\s\S]+)$/.exec(entry);if(!m)throw Error('Git push gate: invalid tree entry');const [,mode,type,hash,name]=m;
+  if(type!=='blob'||mode==='120000')throw Error('Git push gate: linked/submodule path requires manual review');const key=hash+'\0'+name;if(seen.has(key))continue;seen.add(key);
+  const size=Number(git(['cat-file','-s',hash],root).toString().trim());if(!Number.isSafeInteger(size)||size>100*1024**2)throw Error('Git size gate: file >100 MiB or invalid; archive to Drive before push — '+redactSecrets(name));assertSafeBytes(name,git(['cat-file','blob',hash],root),{git:true});
+ }
+ return {commits:commits.size,blobs:seen.size};
+}
+const pushHook='#!/bin/sh\nnode tools/credential-security.mjs outgoing\n';
+export function pushHookStatus(root=ROOT){try{const custom=spawnSync('git',['config','--get','core.hooksPath'],{cwd:root,encoding:'utf8'});if(custom.status===0)return 'CUSTOM (verify manually)';const target=path.resolve(root,git(['rev-parse','--git-path','hooks/pre-push'],root).toString().trim());return !fs.existsSync(target)?'NOT INSTALLED':fs.readFileSync(target,'utf8')===pushHook?'INSTALLED':'CUSTOM (verify manually)';}catch{return 'NOT A GIT WORKSPACE / UNKNOWN';}}
+export function installPushHook(root=ROOT){const status=pushHookStatus(root);if(status==='INSTALLED')return false;if(status!=='NOT INSTALLED')throw Error('Existing pre-push hook/hooksPath preserved; integrate node tools/credential-security.mjs outgoing manually');const target=path.resolve(root,git(['rev-parse','--git-path','hooks/pre-push'],root).toString().trim());fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,pushHook,{flag:'wx',mode:0o755});return true;}
+/** Local-only migration overview: upstream refs may be stale; no fetch, push or mutation. */
+export function gitPortabilityStatus(root=ROOT){try{
+ const count=args=>git(args,root).toString('utf8').split('\0').filter(Boolean).length;
+ const trackedChanges=count(['diff','--name-only','-z','HEAD']);
+ const untracked=count(['ls-files','--others','--exclude-standard','-z']);
+ const ignoredProjectFiles=count(['ls-files','--others','--ignored','--exclude-standard','-z','--','projects']);
+ let ahead=null,behind=null;try{const n=git(['rev-list','--left-right','--count','HEAD...@{upstream}'],root).toString().trim().split(/\s+/).map(Number);if(n.length===2&&n.every(Number.isSafeInteger))[ahead,behind]=n;}catch{}
+ return {status:'LOCAL_ONLY',trackedChanges,untracked,ignoredProjectFiles,ahead,behind,preCommit:hookStatus(root),prePush:pushHookStatus(root),remote:'NOT_FETCHED_OR_VERIFIED'};
+ }catch{return {status:'UNAVAILABLE',remote:'NOT_VERIFIED'};}}
 export function hookStatus(root=ROOT){try{const target=path.resolve(root,git(['rev-parse','--git-path','hooks/pre-commit'],root).toString().trim());const custom=spawnSync('git',['config','--get','core.hooksPath'],{cwd:root,encoding:'utf8'});if(custom.status===0)return 'CUSTOM (verify manually)';if(!fs.existsSync(target))return 'NOT INSTALLED';return fs.readFileSync(target,'utf8')==='#!/bin/sh\nnode tools/credential-security.mjs staged\n'?'INSTALLED':'CUSTOM (verify manually)';}catch{return 'NOT A GIT WORKSPACE / UNKNOWN';}}
 export function installHook(root=ROOT){const target=path.resolve(root,git(['rev-parse','--git-path','hooks/pre-commit'],root).toString().trim());const custom=spawnSync('git',['config','--get','core.hooksPath'],{cwd:root,encoding:'utf8'});if(custom.status===0)throw Error('Custom hooksPath active; integrate node tools/credential-security.mjs staged manually');const hook='#!/bin/sh\nnode tools/credential-security.mjs staged\n';if(fs.existsSync(target)){if(fs.readFileSync(target,'utf8')===hook)return false;throw Error('Existing pre-commit hook preserved; integrate node tools/credential-security.mjs staged manually');}fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,hook,{flag:'wx',mode:0o755});return true;}
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{const cmd=process.argv[2];if(cmd==='staged')console.log('[SECURITY] staged files checked: '+checkStaged());else if(cmd==='status')console.log('[SECURITY] Git guard: '+hookStatus());else if(cmd==='install-hook')console.log('[SECURITY] hook '+(installHook()?'installed':'already present'));else throw Error('Usage: credential-security.mjs staged | install-hook');}catch(e){console.error(redactSecrets(e.message));process.exitCode=1;}}
+/** Push current branch only, after remote fetch and outgoing credential validation. No implicit stage/commit. */
+/** Install only missing Master-owned hooks in the actual checkout, never in a parent repo. */
+export function ensureGitGuards(root=ROOT){
+ const top=spawnSync('git',['rev-parse','--show-toplevel'],{cwd:root,encoding:'utf8',windowsHide:true});
+ if(top.status!==0||fs.realpathSync(top.stdout.trim())!==fs.realpathSync(root))return {status:'NOT A GIT CHECKOUT',preCommit:'N/A',prePush:'N/A'};
+ const errors=[];
+ for(const name of ['pre-commit','pre-push']){const f=path.resolve(root,git(['rev-parse','--git-path','hooks/'+name],root).toString().trim());if([f,path.dirname(f)].some(p=>fs.existsSync(p)&&fs.lstatSync(p).isSymbolicLink()))return {status:'REVIEW REQUIRED',preCommit:hookStatus(root),prePush:pushHookStatus(root),errors:['Linked hook path preserved']};}
+ for(const [status,install] of [[hookStatus,installHook],[pushHookStatus,installPushHook]]){
+  try{if(status(root)==='NOT INSTALLED')install(root);}catch(e){errors.push(redactSecrets(e.message));}
+ }
+ const preCommit=hookStatus(root),prePush=pushHookStatus(root);
+ return {status:preCommit==='INSTALLED'&&prePush==='INSTALLED'?'READY':'REVIEW REQUIRED',preCommit,prePush,errors};
+}
+export function syncCurrentBranch(root=ROOT,{confirmed=false}={}){
+ if(!confirmed)throw Error('Explicit sync confirmation required');
+ const invoke=args=>{const r=spawnSync('git',args,{cwd:root,encoding:'utf8',timeout:120000,windowsHide:true,env:{...process.env,GIT_TERMINAL_PROMPT:'0'},maxBuffer:8*1024*1024});if(r.status!==0||r.error)throw Error('Git sync command failed: '+args[0]+' (check authentication/network/upstream)');return r.stdout.trim();};
+ const out=invoke;
+ if(out(['status','--porcelain','--untracked-files=all']))throw Error('Working tree not clean; commit reviewed source first; no auto-stage');
+ const branch=out(['symbolic-ref','--short','HEAD']);const remote=out(['config','--get','branch.'+branch+'.remote']);const ref=out(['config','--get','branch.'+branch+'.merge']);
+ if(!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(remote)||!ref.startsWith('refs/heads/')||out(['remote','get-url',remote])!==out(['remote','get-url','--push','--all',remote]))throw Error('Use a configured branch upstream with matching fetch/push remote');
+ const local=out(['rev-parse','HEAD']);const remoteHead=()=>{const result=out(['ls-remote','--exit-code',remote,ref]).split(/\s+/);if(result.length!==2||result[1]!==ref||!/^[a-f0-9]{40,64}$/.test(result[0]))throw Error('Remote branch identity unavailable');return result[0];};
+ const before=remoteHead();invoke(['fetch','--no-tags',remote,ref]);const fetched=out(['rev-parse','FETCH_HEAD']);if(before!==fetched)throw Error('Remote changed during fetch; retry after review');
+ checkOutgoing(root,`refs/heads/${branch} ${local} ${ref} ${before}`);
+ if(out(['rev-parse','HEAD'])!==local||out(['status','--porcelain','--untracked-files=all']))throw Error('Local source changed; retry');
+ if(remoteHead()!==before)throw Error('Remote changed before push; retry after review');
+ if(local!==before)invoke(['push','--porcelain','--no-follow-tags','--recurse-submodules=no',remote,local+':'+ref]);
+ if(remoteHead()!==local)throw Error('Remote verification failed; inspect before retry');
+ return {status:local===before?'SKIP':'PUSHED',commit:local,ref};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{const cmd=process.argv[2];if(cmd==='staged')console.log('[SECURITY] staged files checked: '+checkStaged());else if(cmd==='outgoing'){const result=checkOutgoing(ROOT,fs.readFileSync(0,'utf8'));console.log('[SECURITY] outgoing commits '+result.commits+' | checked blobs '+result.blobs);}else if(cmd==='status')console.log('[SECURITY] Git guard: '+hookStatus()+' | pre-push: '+pushHookStatus());else if(cmd==='install-hook'){console.log('[SECURITY] pre-commit '+(installHook()?'installed':'already present'));console.log('[SECURITY] pre-push '+(installPushHook()?'installed':'already present'));}else throw Error('Usage: credential-security.mjs staged | install-hook');}catch(e){console.error(redactSecrets(e.message));process.exitCode=1;}}

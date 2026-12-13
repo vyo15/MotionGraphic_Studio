@@ -19,11 +19,13 @@ import {classifyRenderProject} from './spatial-render-gate.mjs';
 import {completionStatus,approveCompletion} from './project-completion.mjs';
 import {exportPaths} from './export-paths.mjs';
 import {inspectRuntime} from './chatgpt-preview-runtime.mjs';
+import {preservePreviewCandidate,recoverStoredPreviewCandidate} from './preview-candidate.mjs';
 import {printStartupProfile} from './studio-preflight.mjs';
-import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview} from './project-storage.mjs';
+import {editorSnapshotOverview,recoverEditorSnapshot} from './studio-session-backup.mjs';
+import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview,createMigrationCopy,verifyMigrationCopy,rebindMigrationLineage,archiveProject} from './project-storage.mjs';
 import {printVideoList,completionNextAction} from './list-videos.mjs';
-import {driveMode,authorizeDesktopClient,driveSetupStatus,migrateDrivePolicy,listCloudArchives,migrateLocalProtection} from './drive-archive.mjs';
-import {redactSecrets,hookStatus} from './credential-security.mjs';
+import {driveMode,authorizeDesktopClient,driveSetupStatus,migrateDrivePolicy,listCloudArchives,migrateLocalProtection,syncConnectedCheckpoint} from './drive-archive.mjs';
+import {redactSecrets,hookStatus,pushHookStatus,gitPortabilityStatus,syncCurrentBranch} from './credential-security.mjs';
 import {createPortable,openPortable,PORTABLE_NAME,rotatePortable} from './drive-portable-credential.mjs';
 
 if(!process.stdin.isTTY){
@@ -31,7 +33,7 @@ if(!process.stdin.isTTY){
   process.exit(1);
 }
 
-const mainItems=['Master','Project'];
+const mainItems=['Master','Project','Simpan & Sinkronkan'];
 const showMenu=items=>items.forEach((label,i)=>console.log(` ${String(i+1).padStart(2)}. ${label}`));
 // Satu sesi input untuk semua menu: tidak berganti readline antar proses.
 let hideInput=false;
@@ -89,12 +91,83 @@ async function doZip(){
  const args=await chooseZipArgs({ask});if(args)runScript('zip-video.mjs',args);
 }
 async function masterBackup(){
- console.log('\n=== BACKUP & RESTORE ===');showMenu(['Full Backup Master + project aktif (ChatGPT)','Snapshot perbaikan (Master)','Backup Video Editable','Pulihkan Project','ZIP handoff']);
+ console.log('\n=== BACKUP & RESTORE ===');showMenu(['Full Backup Master + project aktif (ChatGPT)','Snapshot perbaikan (Master)','Backup Video Editable','Pulihkan Project','ZIP handoff','Pulihkan snapshot editing (salinan eksternal)','Cek kesiapan pindah komputer (read-only)','Buat salinan pindah komputer (privat, drive eksternal)','Verifikasi salinan pindah komputer','Simpan kandidat preview + base + MP4','Pulihkan kandidat preview tersimpan']);
  const a=await ask('Pilih (Enter = kembali): ');
  if(a==='1')runScript('zip-video.mjs',['--chatgpt']);
  else if(a==='2')runScript('zip-video.mjs',['--diagnostic']);
  else if(a==='3'){const v=await chooseVideo();if(v)runScript('zip-video.mjs',[v.id]);}
- else if(a==='4')await doRestore();else if(a==='5')await doZip();
+ else if(a==='4')await doRestore();else if(a==='5')await doZip();else if(a==='6')await recoverEditing();else if(a==='7')await migrationReadiness();else if(a==='8')await migrationCopy();else if(a==='9'){const dest=await ask('Folder salinan migrasi: ');if(dest){const copy=dest.replace(/^\"|\"$/g,'');const report=verifyMigrationCopy(copy);console.log('[MIGRATION VERIFIED]',report);if(report.lineage.length&&await ask('Setelah Master dan Backups disalin persis ke PC ini, ketik LINEAGE untuk memulihkan asal revisi (Enter = hanya verifikasi): ')==='LINEAGE')console.log('[MIGRATION LINEAGE]',rebindMigrationLineage({root:ROOT,store:exportPaths().root,copy,confirmed:true}));}}
+ else if(a==='10')await savePreviewCandidate();else if(a==='11')await restorePreviewCandidate();
+}
+async function savePreviewCandidate(){
+ const archive=await ask('Path ZIP kandidat (Enter = batal): ');if(!archive)return;
+ const preview=await ask('Path MP4 pasangan kandidat (Enter = batal): ');if(!preview)return;
+ const base=await ask('Folder project BASE exact dari handoff (ketik - hanya jika kandidat standalone, Enter = batal): ');if(!base)return;
+ const clean=s=>s.replace(/^"|"$/g,'');const unlock=enterWorkspace(ROOT);try{const result=await preservePreviewCandidate({root:ROOT,store:path.join(exportPaths().root,'PreviewCandidates'),base:base==='-'?null:clean(base),archive:clean(archive),preview:clean(preview)});console.log('[PREVIEW RECOVERY] '+JSON.stringify(result)+' | DRAFT, source aktif tidak diubah.');}finally{unlock();}
+}
+async function restorePreviewCandidate(){
+ const store=path.join(exportPaths().root,'PreviewCandidates'),base=path.join(store,'revisions');if(!fs.existsSync(base))return console.log('[PREVIEW RECOVERY] Belum ada kandidat tersimpan.');
+ const ids=fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&/^[a-f0-9]{64}$/.test(e.name)).map(e=>e.name);
+ const revisionId=await choose(ids,'KANDIDAT TERSIMPAN (recovery only):',x=>x,x=>[x]);if(!revisionId)return;
+ const unlock=enterWorkspace(ROOT);try{const dest=path.join(store,'Recovered',revisionId+'-'+Date.now());const doc=await recoverStoredPreviewCandidate({root:ROOT,store,revisionId,dest});console.log('[PREVIEW RECOVERY] '+doc.project.slug+' | '+dest+' | checksum verified, source aktif tidak diubah.');}finally{unlock();}
+}
+async function migrationCopy(){
+ const dest=await ask('Folder BARU pada disk tujuan (parent harus sudah ada, Enter = batal): ');if(!dest)return;
+ console.log('Salinan privat offline: Master aktif + backup eksternal termasuk object v3, kandidat dan arsip. Cache/credential path dikecualikan. Bukan paket aman upload; jangan bagikan.');
+ if(await ask('Tutup Studio dan proses backup lain. Ketik MIGRASI: ')!=='MIGRASI')return;
+ const result=createMigrationCopy({root:ROOT,store:exportPaths().root,dest:dest.replace(/^"|"$/g,''),confirmed:true});
+ console.log('[MIGRATION VERIFIED]',verifyMigrationCopy(result.dest));
+ console.log('Di PC baru salin Master dan Backups ke folder sibling MotionGraphic_Studio dan MotionGraphic-Studio-Backups; simpan salinan ini sebagai backup. Sebelum edit, menu Backup & Restore > 9 untuk verifikasi dan rebind LINEAGE jika ada. Reconnect OAuth, npm run dev. Jangan overwrite workspace existing.');
+}
+async function unifiedSync(){
+ console.log('\n=== SIMPAN & SINKRONKAN ===');
+ console.log('Pilih arsip project selesai yang akan diverifikasi di Drive sebelum push commit Git yang sudah direview. Tidak auto-stage, force push atau menghapus file.');
+ const archive=await choose(listArchives(),'ARSIP LOKAL:',f=>path.basename(f),f=>[path.basename(f)]);if(!archive)return;
+ const m=verifyArchive(archive),cloud=(await listCloudArchives()).filter(r=>r.key.replace(/-\d{8}-\d{6}-[a-f0-9]{8}$/,'')===m.slug);
+ if(cloud.length>1)throw Error('Beberapa arsip cloud; selesaikan konflik melalui menu Drive dahulu');
+ const previous=cloud[0];const replace=previous&&previous.key!==path.basename(archive);
+ console.log('[SYNC PLAN] '+m.slug+' | '+(replace?'UPDATE jika berbeda; versi sebelumnya diproteksi':previous?'VERIFY/SKIP':'CREATE')+' | Git current upstream; source harus clean dan sudah di-commit.');
+ if(await ask('Ketik SYNC untuk arsip cloud kemudian push Git (Enter = batal): ')!=='SYNC')return;
+ const unlock=enterWorkspace(ROOT);let driveStatus='NOT_VERIFIED';
+ try{
+  if(!runScript('drive-archive.mjs',replace?['replace',archive,previous.key,previous.sha256]:['upload',archive]))throw Error('Drive belum terverifikasi; Git tidak dipush');
+  driveStatus='VERIFIED';const g=syncCurrentBranch(ROOT,{confirmed:true});console.log('[SYNC COMPLETE] Drive '+driveStatus+' | Git '+g.status+' '+g.commit);
+ }catch(e){console.error('[SYNC PARTIAL] Drive '+driveStatus+' | Git NOT VERIFIED; source/arsip lokal dipertahankan. '+redactSecrets(e.message));}
+ finally{unlock();}
+}
+async function syncActiveProject(){
+ const v=await chooseVideo();if(!v)return;const store=exportPaths().root;
+ console.log('[SYNC ACTIVE] Backup lengkap project aktif termasuk aset; source/ACC tetap di tempat. Google Drive verified dahulu, lalu push commit Git yang sudah direview. Tidak auto-stage atau delete.');
+ if(await ask('Tutup Studio. Ketik SYNC (Enter = batal): ')!=='SYNC')return;
+ const unlock=enterWorkspace(ROOT);let driveStatus='NOT_VERIFIED';try{
+  const archive=archiveProject({root:ROOT,store,slug:v.slug,confirmed:true,disposition:'active-checkpoint',retainActive:true});
+  await syncConnectedCheckpoint({root:ROOT,store,archive});driveStatus='VERIFIED';const result=syncCurrentBranch(ROOT,{confirmed:true});console.log('[SYNC COMPLETE] Active checkpoint Drive '+driveStatus+' | Git '+result.status+' '+result.commit);
+ }catch(e){console.error('[SYNC PARTIAL] Drive '+driveStatus+' | Git NOT VERIFIED; source/checkpoint lokal dipertahankan. '+redactSecrets(e.message));}finally{unlock();}
+}
+async function migrationReadiness(){
+ const unlock=enterWorkspace(ROOT);try{
+  console.log('\n=== CEK PINDAH KOMPUTER (READ-ONLY) ===');
+  const release=runScript('check-release.mjs'),modules=runScript('check-skill-integrity.mjs');
+  const git=gitPortabilityStatus(ROOT),drive=driveSetupStatus(),store=exportPaths().root;
+  console.log('[GIT LOCAL] '+JSON.stringify(git)+' | Remote not checked; ignored project files need separate backup.');
+  console.log('[DRIVE LOCAL] '+(drive.connected?'configured':'not connected')+' | '+(drive.profile?'shared profile present':'profile not bound')+' | remote not checked; '+(drive.issue??'reconnect on new PC if required'));
+  console.log('[TRANSFER] Master root: '+ROOT+' | external backup root: '+store);
+  let invalid=0,archiveCount=0;for(const archive of listArchives()){try{verifyArchive(archive);archiveCount++;}catch(e){invalid++;console.warn('[ARCHIVE INVALID] '+path.basename(archive)+': '+redactSecrets(e.message));}}
+  const ed=editorSnapshotOverview(path.join(store,'EditorSnapshots'));const storage=externalStorageOverview(store);
+  console.log('[LOCAL ARCHIVE] '+archiveCount+' verified project archives, '+invalid+' invalid; '+storage.invalidSnapshots+' invalid engine snapshots; '+ed.verified.length+' verified editor snapshots, '+ed.invalid.length+' invalid.');
+  for(const g of storage.groups.filter(g=>g.bytes>0))console.log('[TRANSFER INVENTORY] '+g.file+': '+(g.bytes/1048576).toFixed(2)+' MiB');
+  console.log('[NEXT] Full Backup Master (menu 1) + copy complete required external store (including EditorSnapshots/.objects-v3, candidates and original/ACC evidence); never copy raw OAuth tokens. Preserve portable encrypted envelope separately or via Git, reconnect with same account.');
+  console.log('[MIGRATION] '+(!release||!modules||invalid||ed.invalid.length||storage.invalidSnapshots?'LOCAL CHECK FAIL':'LOCAL CHECK ONLY')+' — no migration, remote verification, candidate coverage or Windows restore proved.');
+ }finally{unlock();}
+}
+async function recoverEditing(){
+ const unlock=enterWorkspace(ROOT);try{
+  const store=exportPaths().root,base=path.join(store,'EditorSnapshots'),report=editorSnapshotOverview(base);
+  if(report.invalid.length)console.warn('[EDIT BACKUP] '+report.invalid.length+' snapshot tidak terverifikasi; dipertahankan untuk investigasi.');
+  const row=await choose(report.verified,'SNAPSHOT SOURCE (bukan backup aset lengkap):',v=>`${v.createdAt??v.name} | ${v.files} file | v${v.version}`,v=>[v.name]);
+  if(!row)return;const dest=path.join(store,'RecoveredEditorSnapshots',row.name+'-'+Date.now());
+  const result=recoverEditorSnapshot({root:ROOT,base,name:row.name,dest});console.log('[RECOVERY] '+result.files+' file terverifikasi: '+result.dest+' | Source aktif dan ACC tidak diubah. Bandingkan dan pulihkan sesuai scope.');
+ }finally{unlock();}
 }
 async function doRender(target=null,fullHq=false){
   let unlock=enterWorkspace(ROOT);try{
@@ -149,9 +222,15 @@ async function doRename(){
   if(confirmation!=='RENAME')return console.log('[MENU] Rename dibatalkan; tidak ada perubahan.');
   runScript('rename-video.mjs',[...args,'--yes']);
 }
-function archiveConfirmed(video,disposition="final-acc"){
+async function archiveConfirmed(video,disposition="final-acc"){
   console.log(driveMode()?'[ARSIP] Google Drive wajib terverifikasi sebelum source dikeluarkan.':'[ARSIP] Mode lokal eksternal.');
-  const ok=runScript('project-storage.mjs',['archive',video.slug,'--confirmed',disposition]);
+  let replacement=[];
+  if(driveMode()){
+   const cloud=(await listCloudArchives()).filter(r=>r.key.replace(/-\d{8}-\d{6}-[a-f0-9]{8}$/,'')===video.slug);
+   if(cloud.length>1){console.warn('[ARSIP] Konflik duplikat cloud; source tetap aktif.');return false;}
+   if(cloud.length===1){console.log('[ARSIP] Existing cloud '+cloud[0].key+'; data identik di-skip, jika berbeda versi lama dipertahankan.');if(await ask('Ketik TIMPA untuk mengizinkan update file yang sama (Enter = batal): ')!=='TIMPA')return false;replacement=[cloud[0].key,cloud[0].sha256];}
+  }
+  const ok=runScript('project-storage.mjs',['archive',video.slug,'--confirmed',disposition,...replacement]);
   if(ok)console.log('[ARCHIVED] Mentahan terverifikasi di '+path.join(exportPaths().root,'ArchivedProjects')+' dan dikeluarkan dari daftar aktif. Pulihkan melalui Kelola Project > Pulihkan Project.');
   else console.log('[ARSIP BELUM SELESAI] Periksa error di atas; jangan hapus source manual. Tidak ada persetujuan produksi baru dari proses penyimpanan.');
   return ok;
@@ -189,7 +268,7 @@ async function doProjectStatus(){
     const answer=await ask('Ketik SELESAI jika semua selesai, UPLOAD jika semua sudah dipublikasikan (Enter = batal): ');
     if(!['SELESAI','UPLOAD'].includes(answer))return;
     const disposition=answer==='UPLOAD'?'operator-published':'operator-finished';
-    let count=0;for(const v of selected){if(!archiveConfirmed(v,disposition))break;count++;}
+    let count=0;for(const v of selected){if(!await archiveConfirmed(v,disposition))break;count++;}
     console.log(`[ARSIP] ${count}/${selected.length} berhasil. Project yang belum diproses tetap aktif.`);return;
   }
   console.log('Jalur FINAL ACC: HQ otomatis jika belum ada bukti terkini.');
@@ -204,7 +283,7 @@ async function doProjectStatus(){
     if(status.receipt)console.log('MP4: '+path.join(store,status.receipt.mp4));
     if(status.status==='FINAL ACC LEGACY')console.log('FINAL ACC historis tanpa receipt HQ; bukan bukti render terkini.');
     console.log('Tutup Studio. Mentahan akan disalin dan diverifikasi di luar Master sebelum dikeluarkan dari workspace. MP4 tetap tersimpan.');
-    if(await ask('Arsipkan project yang sudah FINAL ACC? (1 = ya, Enter = kembali): ')==='1')archiveConfirmed(video);
+    if(await ask('Arsipkan project yang sudah FINAL ACC? (1 = ya, Enter = kembali): ')==='1')await archiveConfirmed(video);
     return;
   }
   if(status.status==='UNVERIFIED')return console.log('[BELUM SIAP] Bukti tidak dapat diverifikasi. Periksa penyebab di atas; tidak ada perubahan.');
@@ -267,7 +346,7 @@ async function firstRunDrive(){try{migrateDrivePolicy();if(migrateLocalProtectio
 async function doDrive(){
   console.log('\n=== GOOGLE DRIVE ARCHIVE ===');
   const setup=driveSetupStatus();console.log('Mode: '+(setup.required?'CLOUD REQUIRED':'LOCAL ONLY'));if(setup.issue)console.warn('[DRIVE] '+setup.issue+'; gunakan reconnect atau mode lokal eksplisit.');
-  showMenu(['Hubungkan / hubungkan ulang (OAuth Desktop JSON)','Aktifkan cloud wajib sebelum arsip','Mode lokal saja (offline)','Status koneksi & folder','Upload arsip lokal yang sudah ada','Daftar arsip cloud','Download arsip cloud (tanpa restore)','Buat credential portable terenkripsi','Hubungkan dari credential portable','Rotasi credential portable (backup lama)','Pasang Git credential guard (lokal)','Ikat folder arsip bersama untuk PC/laptop (non-secret)']);
+  showMenu(['Hubungkan / hubungkan ulang (OAuth Desktop JSON)','Aktifkan cloud wajib sebelum arsip','Mode lokal saja (offline)','Status koneksi & folder','Upload arsip lokal yang sudah ada','Daftar arsip cloud','Download arsip cloud (tanpa restore)','Buat credential portable terenkripsi','Hubungkan dari credential portable','Rotasi credential portable (backup lama)','Pasang Git credential & size guard (lokal)','Ikat folder arsip bersama untuk PC/laptop (non-secret)','Perbarui arsip cloud existing (ID file tetap; backup lama dilindungi)','Audit revisi cloud & ukuran pin (read-only)','Download revisi historis terverifikasi']);
   const a=await ask('Pilih (Enter = kembali): ');
   if(a==='1'){const f=await ask('Path OAuth Desktop client JSON di luar Master (Enter = kembali): ');if(f)runScript('drive-archive.mjs',['reconnect',f.replace(/^["']|["']$/g,'')]);}
   else if(a==='2'){if(await ask('Ketik CLOUD untuk mewajibkan upload sebelum arsip: ')==='CLOUD')runScript('drive-archive.mjs',['enable']);}
@@ -290,6 +369,13 @@ async function doDrive(){
     if(await ask('Ketik ROTASI untuk mengganti envelope dengan backup lama: ')!=='ROTASI')return;
     const backup=rotatePortable(ROOT,f.replace(/^["']|["']$/g,''),password,exportPaths().root);console.log('[DRIVE] Portable rotated; encrypted backup: '+backup+'. Reconnect menggunakan menu 9.');
   }else if(a==='11'){runScript('credential-security.mjs',['install-hook']);}else if(a==='12'){if(await ask('Ketik BIND untuk mengikat folder Drive saat ini ke profil Git: ')==='BIND')runScript('drive-archive.mjs',['bind-profile']);}
+  else if(a==='13'){
+    const archive=await choose(listArchives(),'ARSIP LOKAL TERBARU:',f=>path.basename(f),f=>[path.basename(f)]);if(!archive)return;
+    const selected=await chooseCloud();if(!selected)return;
+    console.log('Lokal: '+path.basename(archive)+' | Remote lama: '+selected.key+'; versi lama dipin dan tetap memakai kuota. Tutup produksi di PC lain.');
+    if(await ask('Ketik TIMPA untuk mengganti isi file cloud yang sama: ')==='TIMPA')runScript('drive-archive.mjs',['replace',archive,selected.key,selected.sha256]);
+  }else if(a==='14'){const selected=await chooseCloud();if(selected)runScript('drive-archive.mjs',['revision-audit',selected.key]);}
+  else if(a==='15'){const selected=await chooseCloud();if(selected&&runScript('drive-archive.mjs',['revision-audit',selected.key])){const revision=await ask('ID revisi historis yang dipin (Enter = kembali): ');if(revision)runScript('drive-archive.mjs',['revision-download',selected.key,revision]);}}
 
 }
 async function doManage(){
@@ -319,7 +405,8 @@ async function smartMaintenance(){
   let errors=cleanupOk?0:1;const eligible=[];
   let handoffOK=false;try{const r=inspectRuntime(ROOT);handoffOK=r.ok;console.log('[CHATGPT RUNTIME] '+r.status+(r.reason?' | '+redactSecrets(r.reason):' | '+(r.metadata.cacheBytes/1048576).toFixed(2)+' MiB; native cloud render NOT VERIFIED'));}catch(e){console.warn('[CHATGPT RUNTIME] PENDING: '+redactSecrets(e.message));}
   try{const external=externalStorageOverview(exportPaths().root);for(const g of external.groups)console.log(`[EXTERNAL] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);console.log(`[SNAPSHOTS] Duplicate asset potential: ${(external.duplicateSnapshotAssetBytes/1048576).toFixed(2)} MiB (read-only); invalid: ${external.invalidSnapshots}`);if(external.invalidSnapshots)errors++;}catch(e){errors++;console.warn('[STORAGE] '+redactSecrets(e.message));}
-  console.log('[SECURITY] Git guard: '+hookStatus(ROOT));const ds=driveSetupStatus();console.log('[DRIVE] Shared profile: '+(ds.profile?'present':'not bound')+' | Local protection: '+ds.protection);console.log('[DRIVE] '+(ds.connected?'Configured locally (online not checked)':'Not connected')+(ds.issue?' | '+ds.issue:''));
+  try{const ed=editorSnapshotOverview(path.join(exportPaths().root,'EditorSnapshots'));console.log(`[EDIT BACKUP] ${ed.verified.length} snapshot terverifikasi, ${ed.invalid.length} tidak valid; penghematan payload v3 ${(ed.savedPayloadBytes/1048576).toFixed(2)} MiB; ${ed.olderReview.length} lebih lama dari 3 snapshot terakhir (review saja, semua dipertahankan).`);if(ed.invalid.length)errors++;}catch(e){errors++;console.warn('[EDIT BACKUP] '+redactSecrets(e.message));}
+  console.log('[SECURITY] Git guard: '+hookStatus(ROOT)+' | pre-push: '+pushHookStatus(ROOT));const ds=driveSetupStatus();console.log('[DRIVE] Shared profile: '+(ds.profile?'present':'not bound')+' | Local protection: '+ds.protection);console.log('[DRIVE] '+(ds.connected?'Configured locally (online not checked)':'Not connected')+(ds.issue?' | '+ds.issue:''));
   try{const d=duplicateAssetOverview(ROOT);console.log(`[STORAGE] Duplikat byte-identik: ${d.groups.length} kelompok, ${(d.potentialBytes/1048576).toFixed(2)} MiB potensi (audit saja; tidak dihapus).`);}catch(e){errors++;console.warn('[STORAGE] '+e.message);}
   for(const p of projects){try{const plan=cleanupPlan(projectDirectory(ROOT,p.slug));if(plan.length){eligible.push(p.slug);console.log(`[ASR] ${p.slug}: ${plan.length} kandidat, ${(plan.reduce((n,c)=>n+c.bytes,0)/1048576).toFixed(2)} MiB`);}}catch(e){errors++;console.warn('[STORAGE] '+p.slug+': '+e.message);}}
   for(const f of listArchives()){try{verifyArchive(f);}catch(e){errors++;console.warn('[ARCHIVE] '+f+': '+e.message);}}
@@ -337,7 +424,7 @@ async function handle(choice){
  }else if(choice==='2'){
   console.log('\n=== PROJECT ===');showMenu(['Render Video','Sound Review','Quality Control','Manage Project']);
   const a=await ask('Pilih (Enter = kembali): ');if(a==='1')await doRender();else if(a==='2')await doSound();else if(a==='3')runScript('studio-check.mjs');else if(a==='4')await doManage();
- }else console.log('[MENU] Pilihan tidak dikenal.');
+ }else if(choice==='3'){console.log('\n=== SIMPAN & SINKRONKAN ===');showMenu(['Sinkronkan arsip Drive + push Git','Buat salinan pindah komputer','Cek kesiapan pindah komputer','Simpan project aktif ke Drive + push Git']);const a=await ask('Pilih (Enter = kembali): ');if(a==='1')await unifiedSync();else if(a==='2')await migrationCopy();else if(a==='3')await migrationReadiness();else if(a==='4')await syncActiveProject();}else console.log('[MENU] Pilihan tidak dikenal.');
 }
 
 try{

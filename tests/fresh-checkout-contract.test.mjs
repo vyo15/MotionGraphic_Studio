@@ -52,6 +52,12 @@ test('creative module integrity detects missing/stale content without repair',t=
  const modified=structuredClone(caps);modified.creativeModuleIntegrity.modules[extra]='a'.repeat(64);fs.writeFileSync(capPath,JSON.stringify(modified));
  assert.throws(()=>checkSkillIntegrity(dir),/Noncanonical creative module inventory entry/);
  fs.writeFileSync(capPath,JSON.stringify(caps));assert.equal(checkSkillIntegrity(dir),Object.keys(caps.creativeModuleIntegrity.modules).length); // extra file stays evidence, not active rule
+ const visual='docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md', visualPath=path.join(dir,visual);
+ assert.ok(Object.hasOwn(caps.creativeModuleIntegrity.modules,visual));
+ const withoutVisual=structuredClone(caps);delete withoutVisual.creativeModuleIntegrity.modules[visual];fs.writeFileSync(capPath,JSON.stringify(withoutVisual));
+ assert.throws(()=>checkSkillIntegrity(dir),/inventory incomplete/);fs.writeFileSync(capPath,JSON.stringify(caps));
+ fs.appendFileSync(visualPath,'stale');assert.throws(()=>checkSkillIntegrity(dir),/SHA-256 mismatch/);fs.copyFileSync(path.join(root,visual),visualPath);
+ assert.equal(checkSkillIntegrity(dir),Object.keys(caps.creativeModuleIntegrity.modules).length);
  const p=path.join(dir,'docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md');fs.appendFileSync(p,'stale');assert.throws(()=>checkSkillIntegrity(dir),/SHA-256 mismatch/);assert.match(fs.readFileSync(p,'utf8'),/stale$/);
  fs.unlinkSync(p);assert.throws(()=>checkSkillIntegrity(dir),/ENOENT/);assert.equal(fs.existsSync(p),false);
 });
@@ -72,7 +78,7 @@ test('early shared gates precede runtime provisioning, backup and full regressio
  assert.ok(prepare.indexOf('log.staticChecks()')<prepare.indexOf("log.run('Backup source'"));
  assert.ok(prepare.indexOf('log.staticChecks()')<prepare.indexOf('()=>runStartupRegression('));
  const wf=read('.github/workflows/fresh-checkout.yml');
- assert.match(wf,/windows-latest/);assert.match(wf,/ubuntu-latest/);assert.match(wf,/npm: '12'/);assert.match(wf,/npm run ci:check/);assert.equal(JSON.parse(read("package.json")).scripts["ci:check"],"node tools/prepare-studio.mjs --ci");assert.match(wf,/run: npm test/);
+ assert.match(wf,/windows-latest/);assert.match(wf,/ubuntu-latest/);assert.match(wf,/npm: '12'/);assert.match(wf,/npm run ci:check/);assert.equal(JSON.parse(read("package.json")).scripts["ci:check"],"node tools/prepare-studio.mjs --ci");assert.match(wf,/run: npm test/);assert.match(wf,/addon:scaffold -- ci-native-smoke CiNativeSmoke/);assert.doesNotMatch(wf,/--still KisahPerantauan/);assert.match(wf,/fs\.cpSync\('exports\/file-change-only\/ci-native-smoke/);
 });
 
 test('locked repair preserves browser cache without overriding a new cache or deleting recovery',t=>{

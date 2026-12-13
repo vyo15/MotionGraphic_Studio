@@ -6,9 +6,9 @@ import path from 'node:path';
 import {backupTimestamp,availableFile} from '../tools/export-paths.mjs';
 import {setupEnvironment} from '../tools/environment-setup.mjs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
-test('two-category menu keeps final approval exclusively in project completion',()=>{
+test('three-category menu keeps final approval exclusively in project completion',()=>{
  const s=read('tools/studio-menu.mjs');
- assert.match(s,/const mainItems=\['Master','Project'\]/);
+ assert.match(s,/const mainItems=\['Master','Project','Simpan & Sinkronkan'\]/);
  assert.match(s,/chooseZipArgs\(\{ask\}\)/);
  assert.match(s,/runScript\('prepare-studio.mjs',\['--maintenance'\]\)/);
  assert.match(s,/if\(fullHq\)await reviewCompletion/);

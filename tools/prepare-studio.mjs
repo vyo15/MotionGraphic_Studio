@@ -12,6 +12,7 @@ import {runStartupRegression} from './startup-qa.mjs';
 import {assertSafeEditingRegistry,isEditingQualityFailure} from './prod-preflight.mjs';
 import {startupReceiptDir} from './run-regression.mjs';
 import {ensureDependencies,inspectNpmVersion} from './dependency-integrity.mjs';
+import {ensureGitGuards} from './credential-security.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const render=process.argv.includes('--render'),maintenance=process.argv.includes('--maintenance'),ci=process.argv.includes('--ci');
 const editing=!render&&!maintenance&&!ci;
@@ -39,6 +40,7 @@ try{
  console.log('[STUDIO] Memeriksa dependency berdasarkan package-lock (npm ls/import probe)...');
  await log.measure('dependency integrity/repair',()=>ensureDependencies(root,{notify:log.environmentLog}));checkCancelled();
  console.log('[STUDIO] Dependency siap.');
+ if(editing||maintenance){const guards=ensureGitGuards(root);console.log('[GIT GUARD] '+guards.status+' | '+guards.preCommit+' | '+guards.prePush);if(guards.status==='REVIEW REQUIRED')console.warn('[GIT GUARD] Custom/unavailable hook preserved; verify before push. '+(guards.errors??[]).join('; '));}
 }catch(e){fs.appendFileSync(log.file,'[STARTUP ERROR] '+e.message+'\n');console.error('[STUDIO] '+e.message+' | Log: '+log.file);process.exit(1);}
 try{
  const fonts=await log.measure('project font preparation',()=>{if(restoreSharingPrinterFonts(root))console.log('[FONT] Sharing Printer: missing local pack restored from verified library.');return prepareNewProjectFonts(root);});

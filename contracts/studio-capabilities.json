@@ -219,12 +219,14 @@
         "ruleOwner": "docs/caption/WORKFLOW-FINAL-CAPTION.md",
         "player": "templates/caption-review/player.html",
         "proposal": "cinematic-phrase-proposal.json",
-        "scope": "Explicit cinematic-phrase-preview-v1 opt-in, same native track and apply transaction; no ACC/final/social. Measured preview and GUI/listening still required.",
-        "finalSupported": false,
+        "scope": "Preview contract remains preview-only; cinematic-phrase-v1 explicitly opts into final review, same native track and apply transaction. Native, GUI/listening and full measured social QA required.",
+        "finalSupported": true,
+        "finalContract": "cinematic-phrase-v1",
+        "finalGate": "Separate explicit opt-in; actual human review receipt bound to source, full measured spatial/social gate; no native acceptance implied",
         "contract": "cinematic-phrase-preview-v1",
         "layerTemplate": "templates/caption-review/CinematicCaptionLayer.tsx"
       },
-      "optIn": "Explicit word-caption-v1 (--word-caption) or cinematic-phrase-preview-v1 (--cinematic-preview, preview only); generic scaffold no contract; channel is not runtime selector"
+      "optIn": "Explicit word-caption-v1 (--word-caption) or cinematic-phrase-preview-v1 (--cinematic-preview, preview only) or cinematic-phrase-v1 (--cinematic-final); generic scaffold no contract; channel is not runtime selector"
     },
     "voPacing": {
       "tool": "tools/vo-pacing.mjs",
@@ -248,9 +250,9 @@
     },
     "povContextTrack": {
       "role": "pov-context",
-      "scope": "opt-in compact-balanced-v1 + screen-space-v1 + visual-intelligence-v1; projected screen-space nonessential environment-surface or peripheral-body only",
-      "fields": "protected:false, space:screen, povContextKind, povContextReason; ordinary tracking identity and timing",
-      "limits": "No text, interaction target/response or caption intersection; focus safe area, gap80, world viewport, overlap/occlusion and ACC unchanged; native capture required."
+      "scope": "opt-in compact-balanced-v1 + screen-space-v1 + visual-intelligence-v1; nonessential environment-surface or peripheral-body only; projected screen or explicit full-bleed world",
+      "fields": "protected:false, space:screen or world with explicit framing, povContextKind, povContextReason; ordinary tracking identity and timing",
+      "limits": "No text, interaction target/response or caption intersection; focus safe area, gap80, overlap/occlusion and ACC unchanged; opt-in world/camera framing matches, focus samples required; native capture required."
     }
   },
   "delivery": "FILE CHANGE ONLY root-relative for new project, revision, Master maintenance",
@@ -261,36 +263,39 @@
     "environment": "dev auto setup / Master → Maintenance & Repair / MG_AUTO_SETUP=0; Git, Node 22/24 and npm 10–12 prerequisites; locked repair, creative integrity/sync safety, editing QA deferred, strict static gates and media/browser/ASR smoke in maintenance/render as required, Linux offline public dependency cache; native render separate",
     "menuItems": [
       "Master",
-      "Project"
-    ]
+      "Project",
+      "Simpan & Sinkronkan"
+    ],
+    "cloudSync": "confirmed verified completed archive before push current clean committed upstream; no auto-stage/commit/force; private local migration copy separate; live remote QA required"
   },
   "creativeModuleIntegrity": {
     "mode": "master-documents-only; no local agent or account skill installation",
     "routing": "CHATGPT-READ-FIRST.md",
     "modules": {
-      "CHATGPT-READ-FIRST.md": "8e07baacbaed2d363000d18d80ea671d16a4d1e8652dcf99381cb5235aa68579",
+      "CHATGPT-READ-FIRST.md": "2c8c1f0b9b5de1bf42f5afd1008c43b62cf80fde8c571c489d8d70c90f48f7e5",
       "AGENTS.md": "d401fd492bc0d4a98eb8009b8db322e8e04a74c658d6c348171985151ba9c678",
-      "PRODUCTION-RULES.md": "4f042262483be37a71e02c8024dff72bf5d33b53503b0ce597e7e07ce20c20c5",
+      "PRODUCTION-RULES.md": "6c148d307fa4b5020fe009963b8bd7398e2dfbc066ff89d393bc39572a584b53",
       "docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md": "95a7176a9a3bfb8e1af0eb66957b2f0c72d3d81846839a8fba1b68a22e30e50c",
       "docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md": "c1ed31e1ba7b84a271bec4d6f4a2c6faecb21ea579767ecc4e7d8e6f95fb04fb",
       "docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md": "b14c7105361a1be393675c58dfaa0bd3c7c716f883f94ab60391fea31d6ac2a0",
       "docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md": "acb489f916e91c721380e02505ffa6d224244ab199dc592cb3b0da07bbc67f50",
-      "docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md": "8774a20bc23d7cb1ca6a9811f0a4c6c369973c73e117d0cd0d1d50ad170f2082",
+      "docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md": "e256022b2da2d25e5672c7c32937f769bb4e059b75e8fd5726f39eca8f290ed5",
+      "docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md": "c5be00c35be9fde5b90d1041f11fc1778355af7aecf01034fb69d40c9a74e245",
       "docs/motion/MOTION-DIRECTION-RULES.md": "dd097cede2ceebf163814004595f662f860f6df64ec90f9a4f87edb560b23c6d",
       "docs/audio/SOUND-DIRECTION-RULES.md": "bd6aaab258b8c69d5e49f9bb638e958fb9cc8ba5268f433c5222550831ad7bca",
       "docs/audio/SFX-LOCAL-FIRST.md": "4d09c787cd8ceabb209f9d5f78b00bcb2ab242d7d5b586725a57e00303cc3c04",
-      "docs/visual/POV-AUTHORING-STANDARD.md": "9a3b7636e091812dfac276bb1a213266a6714bff391155ebc730f055fbddcfa1",
+      "docs/visual/POV-AUTHORING-STANDARD.md": "41cb1cfb90d99fa7c932a6b4f6c26e452293d89e9b2ef9aa88ba572ea6bf8d65",
       "docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md": "3e4f37d3e9756e0a49793336836b5b0ab911512428bed914f778a87d71e56d25",
-      "docs/production/QA-VISUAL-MOTION-CHECKLIST.md": "8a1a73870e4d97f066b917b492c7cb6d79f93aa30be4ca97098a947e4c99c075",
-      "docs/production/PRODUCTION-TOOLKIT.md": "28aa5c1ee2d066a14f44d5719dcbd39cc97f28510f988518c32a677295504da9",
-      "docs/visual/PORTRAIT-CAMERA-STANDARD.md": "5efaf2f1774fc1999169aeb8764ef0926d797175afa9f361988ab35a43241568",
-      "docs/production/EDITABLE-CONTRACT.md": "4dd69289084e5bcbdd6e8423a1798b97efd97439b614b9338f7eeb1d2c9e761d",
-      "docs/motion/MOTION-PLAN-CONTRACT.md": "e838bf1de8ae7a595358c70768486182498ca6cad0324047010029b72afd6a40",
+      "docs/production/QA-VISUAL-MOTION-CHECKLIST.md": "72325e3290abe5547c1a06e540764ca136b78b32329ffba313efdb4af416f423",
+      "docs/production/PRODUCTION-TOOLKIT.md": "a6755df2e52845abd1d40f26033e502c5d43604889ef0667e08b41fdf0c18ed5",
+      "docs/visual/PORTRAIT-CAMERA-STANDARD.md": "afa3c9ef114182fcbe3ac81e673828e86612f7d65117e4d077691febd4cb0bb3",
+      "docs/production/EDITABLE-CONTRACT.md": "4f4de13d1933d18dd79b23aca92ff9bc3ff1a6f6f97104d6e26521216ae3f078",
+      "docs/motion/MOTION-PLAN-CONTRACT.md": "2c4672caff96c43eb98a441932c40f4e34c22dedc867d3d9ddc9c75c04bafa74",
       "docs/audio/WORKFLOW-VO-UNIVERSAL.md": "aaa7c2e2b3c6f1e2676077f6549c7ab804b73968c8951bed56cbd1d70731e930",
       "docs/audio/SCENE-VO-ACC-WORKFLOW.md": "d1da050897d02233e5e8ebfa404e7f780b8eeb2d0378c303ca75185078ae6b6d",
-      "docs/caption/WORKFLOW-FINAL-CAPTION.md": "8a096ec9aa762d2ca8fc83507813bc07d3a97849d504eebfc7c48bb56c600d65",
-      "docs/production/PREVIEW-VIDEO-OUTPUT-CONTRACT.md": "a9c64ee0af902f29bb95f2117469b80be8418543b0389eb4a85c1a1e93487e36",
-      "docs/README.md": "5c3a4ab26588e8fd70b15d2402f21e9a3da044391885550081587d9a635a9ceb",
+      "docs/caption/WORKFLOW-FINAL-CAPTION.md": "b5091030ced411a08d37a9fa0fe7d57266693a514e84b8af450aa88f06a72233",
+      "docs/production/PREVIEW-VIDEO-OUTPUT-CONTRACT.md": "5b3f6a4f9a4decf3ac5969608610c6dc52ca30af6b401eea14a3e07941c08da8",
+      "docs/README.md": "dbc32bb62d74eec7bcbcf898ce6f844b5495b9edcff36ce9c899ef725d8a368a",
       "docs/chatgpt/PROJECT-TITIPKAN-KISAH.md": "9d53a26b2efcb629c6995de06fd0f6afe322ea1b9cd6f88c9d0cbd5668e4e5b6",
       "docs/chatgpt/PROJECT-V-TUTORIAL.md": "db88d9c08c2b5c68bcd0485df03af4feb6caf53c1d17b7a753f719f5fc5c0868"
     }

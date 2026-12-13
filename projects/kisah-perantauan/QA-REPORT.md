@@ -125,3 +125,20 @@ Master Read Receipt — PARTIAL: base MotionGraphic-Studio-Backup-v2.0.0-2026121
 - PASS: syntax (83 source files, 0 errors); addon static validation (0 FAIL, 1 WARN no detected Remotion keyframe); native editable AST (95 targets, 0 FAIL/WARN); motion plan metadata.
 - Browser diagnostic: 52 frames (4 per scene), using source JSX transpilation and a lightweight React/Remotion stub, not a Remotion render. All 1,930 source frames evaluated without numeric rectangle errors.
 - Spatial QA FAIL: 67 issue types, 0 validation/identity errors, all 1,930 frames; no protected CLIP or DESIGN CLIP issues. Content boundaries and intentional foreground/contact/occlusion remain; no new overlap exemptions. Native bundle/render, full-motion smoothness, visual occlusion/collision review, GUI and VO listening not verified.
+
+
+## Sound Direction V1 — DRAFT
+Master 162333, project 162417, last parity patch overlay. Read receipt PARTIAL: core, sound direction v2.5, local-first, preview and QA relevant sections; no native evidence. All visual scene source and four VO WAV unchanged. Audio-only candidate with two music/foley stems and four local cues. Prior spatial findings remain open. Native sound review/listening and actual S04–S13 visual parity not verified.
+
+
+## V7.0 — S01–S05 editable port (DRAFT; 2026-12-14)
+
+Master Read Receipt: PARTIAL. Actual PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261214-001741.zip`, SHA-256 `c55ca3d04e9a91c43ed41308b193b04e7840c7c381b16964d2c1224847563336`, Master 2.0.0 / Remotion 4.0.538. Root READ-FIRST, HISTORY, AGENTS, PRODUCTION-RULES and context/handoff inspected (core output partially truncated); relevant passages of Design System 2.1, Motion Direction 3.0, Cinematic Organic Vector Lighting Depth 1.1, QA 2.0, Preview Contract and project AGENTS, manifest, state, source, narration/board files inspected; not full module coverage. No full runtime, no new workflow. Scope S01–05, 0–696 exclusive. No new ACC; original VO is protected.
+
+- S01–03: existing source matches V15 Studio Parity; preserved animation and geometry, grade only.
+- S04: port V6.9 recovery s04.svg and frame equations to named Interactive.G JSX; fixed camera, phone grip, gesture and expression. No flattened playback. S05: restore V4 candidate request branch on shared opening world; same opening geometry on non-request path.
+- Grade: sRGB matrices estimated from paired decoded V7.0 frames (100, 495, 640), applied to art only. Not the exact FFmpeg filter; native color parity unverified. Caption remains single Guide, existing ASR cue text/timing retained; S04 layout matches concept baseline location, S05 SVG layout. Early adjacent-scene cue remains pending listening.
+- Syntax: 95 files, zero parse errors. Motion plan metadata PASS; native editable AST 97 targets 0 FAIL/0 WARN; layer instance static PASS. No strict runtime typecheck / GUI / full-segment render proof in this environment.
+- Spatial declared geometry FAIL: 1930 frames, 109 issue categories (full project); 24 categories refer to S04 or S05. New S04 bounds conservative, not measured. Safe-zone/content/overlap conflicts remain including intentional background layering; not waived. Native spatial trace, source/preview parity, lip-sync, listening, caption alignment and final review pending. No native QA PASS claim.
+- Source delivery patch is reconstructed editable port of scratch concept plus candidate branch, not native-rendered V7.0. Preview historical file `KisahPerantauan-S01-S05-V7.0-Color-Polish-Concept-Preview.mp4` SHA-256 `28b202cb9549389d0aacf006acc4c84e6fae5e62c87abc2fbadda078af2c5df1`.
+- Scope proof: root-relative allowlist checked separately by Master verifyDeliveryScope, protected audio/VO, other scenes and manifest unchanged. Close Studio, backup actual PC project before Replace, verify base context matches.

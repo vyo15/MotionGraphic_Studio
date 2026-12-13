@@ -6,9 +6,11 @@
 |---|---|
 | `npm run dev` | Buka Studio untuk editing/preview. |
 | `npm run zip` | Tutup Studio dahulu. Pilih **Master** untuk sistem/rule atau **Project** untuk video target; unggah ZIP terbaru secara manual ke Project ChatGPT yang sesuai. |
-| `npm run menu` | Render, Sound Review, QA, backup, restore, arsip dan maintenance. |
+| `npm run menu` | Render, QA, arsip, backup, restore, **Simpan & Sinkronkan**, dan maintenance. |
 
 **FILE CHANGE ONLY:** tutup Studio → backup + cek base hash → ekstrak di luar Master → copy isi ke root dan Replace → `npm run dev`. Tidak ada auto-apply atau installer tambahan. Jika hanya ingin konsep/preview, jangan menerapkan patch sebelum diminta/disetujui.
+
+Pindah PC: menu **Simpan & Sinkronkan → Buat salinan pindah komputer**, pilih disk eksternal privat, verifikasi salinan di PC baru; jangan unggah salinan privat. Clone terpisah untuk Git history, jangan overwrite source yang berbeda. Hubungkan kembali Drive bila diperlukan.
 
 PC baru: Git + Node.js LTS 22 (minimum 22.16.0) atau 24 + npm 10–12, clone repository, masuk root, jalankan `npm run dev` (atau `SETUP-WINDOWS.bat`). Jangan jalankan npm run install atau npm audit fix --force. Command lain, termasuk `npm run flow`, tetap tersedia sebagai alat opsional/diagnostik; bukan langkah harian.
 

@@ -3,6 +3,12 @@ export const isPovContext=t=>t?.role==='pov-context';
 export const isVisual=t=>visualRoles.has(t.role)&&t.role!=='background'&&t.role!=='subtitle'&&!isPovContext(t);
 export function validatePovSpatialScope(manifest,plan){
  if(plan.tracks.some(isPovContext)&&manifest.designContract!=='compact-balanced-v1')throw Error('POV context requires compact-balanced-v1');
+ for(const w of plan.worlds??[]){
+  if(w.framing===undefined)continue;
+  if(w.framing!=='pov-full-bleed'||manifest.designContract!=='compact-balanced-v1'||plan.intelligenceContract!=='visual-intelligence-v1'||typeof w.framingReason!=='string'||!w.framingReason.trim()||!plan.tracks.some(t=>t.space==='world'&&t.worldId===w.id&&t.protected&&isVisual(t)))throw Error('Invalid POV world framing '+w.id);
+  if(w.viewport.x<0||w.viewport.y<0||w.viewport.x+w.viewport.w>manifest.width+.001||w.viewport.y+w.viewport.h>manifest.height+.001)throw Error('POV viewport outside canvas '+w.id);
+ }
+ for(const t of plan.tracks.filter(isPovContext))if(t.space==='world'&&!(plan.worlds??[]).some(w=>w.id===t.worldId&&w.framing==='pov-full-bleed'))throw Error('World POV context requires explicit POV viewport '+t.id);
 }
 // Information-bearing foreground, including labels, cursor, connectors and text inside UI.
 // Only explicit nonessential POV context and background paint are excluded from the editorial region.
@@ -30,7 +36,7 @@ export function validateLayerContract(plan,duration){
   if(t.textRequired!==undefined&&typeof t.textRequired!=='boolean')throw Error('Invalid textRequired '+t.id);
   if(t.role!==undefined&&!visualRoles.has(t.role)&&t.role!=='vo-guide')throw Error('Unknown track role '+t.id);
   if(isPovContext(t)){
-   if(!advanced||t.space!=='screen'||t.protected!==false||t.textRequired===true||!['environment-surface','peripheral-body'].includes(t.povContextKind)||typeof t.povContextReason!=='string'||!t.povContextReason.trim()||['minFontSize','maxLines','fontFamily','fontWeight'].some(k=>t[k]!==undefined))throw Error('Invalid POV context track '+t.id);
+   if(!advanced||!['screen','world'].includes(t.space)||t.space==='world'&&!(plan.worlds??[]).some(w=>w.id===t.worldId&&w.framing==='pov-full-bleed')||t.protected!==false||t.textRequired===true||!['environment-surface','peripheral-body'].includes(t.povContextKind)||typeof t.povContextReason!=='string'||!t.povContextReason.trim()||['minFontSize','maxLines','fontFamily','fontWeight'].some(k=>t[k]!==undefined))throw Error('Invalid POV context track '+t.id);
   }else if(t.povContextKind!==undefined||t.povContextReason!==undefined)throw Error('POV context metadata on non-context track '+t.id);
   if(t.nativeName!==undefined||strict&&t.native!==false){if(typeof t.nativeName!=='string'||!t.nativeName.trim()||native.has(t.nativeName))throw Error('Missing/duplicate nativeName '+t.id);native.add(t.nativeName);}
   if(advanced&&(!t.role||t.role==='visual'||!['visible','mounted'].includes(t.visibility)||typeof t.native!=='boolean'))throw Error('Specific role/native/visibility required '+t.id);

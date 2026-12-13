@@ -10,15 +10,15 @@ let createdPackage=null;
 try{
  const [slug,id,...args]=process.argv.slice(2);
  const wordCaption=args.includes('--word-caption');
- const phraseCaption=args.includes('--cinematic-preview');
- if(wordCaption&&phraseCaption)throw Error('Choose one caption opt-in');
+ const phraseCaption=args.includes('--cinematic-preview'),phraseFinal=args.includes('--cinematic-final');
+ if([wordCaption,phraseCaption,phraseFinal].filter(Boolean).length>1)throw Error('Choose one caption opt-in');
  const channelArgs=args.filter(x=>x.startsWith('--channel='));
  if(channelArgs.length>1)throw Error('Choose one channel profile');
  const channelProfile=channelArgs[0]?.slice('--channel='.length);
  if(channelArgs.length&&!['titipkan-kisah','teknologi'].includes(channelProfile))throw Error('channelProfile tidak didukung');
- const words=args.filter(x=>!['--word-caption','--cinematic-preview'].includes(x)&&!x.startsWith('--channel='));
+ const words=args.filter(x=>!['--word-caption','--cinematic-preview','--cinematic-final'].includes(x)&&!x.startsWith('--channel='));
  if(words.some(x=>x.startsWith('--')))throw Error('Unknown scaffold option');
- if(!validSlug(slug)||!/^[A-Z][A-Za-z0-9]{2,80}$/.test(id||'')||!words.length)throw Error('Pakai: npm run addon:scaffold -- <slug> <IdUnik> <judul bebas> [--channel=teknologi | --channel=titipkan-kisah] [--word-caption | --cinematic-preview]');
+ if(!validSlug(slug)||!/^[A-Z][A-Za-z0-9]{2,80}$/.test(id||'')||!words.length)throw Error('Pakai: npm run addon:scaffold -- <slug> <IdUnik> <judul bebas> [--channel=teknologi | --channel=titipkan-kisah] [--word-caption | --cinematic-preview | --cinematic-final]');
  const title=words.join(' ');
  const packageRoot=path.join(ROOT,'exports/file-change-only',slug);
  const destination=path.join(packageRoot,'projects','minimal-editorial',slug);
@@ -35,7 +35,8 @@ try{
  delete manifest.channelProfile;
  if(channelProfile)manifest.channelProfile=channelProfile;
  // The demo template is explicitly opted in; a new project is not.
- if(phraseCaption)manifest.captionContract='cinematic-phrase-preview-v1';
+ if(phraseFinal)manifest.captionContract='cinematic-phrase-v1';
+ else if(phraseCaption)manifest.captionContract='cinematic-phrase-preview-v1';
  else if(!wordCaption)delete manifest.captionContract;
  manifest.segments=manifest.segments.map(s=>({...s,id:s.id.replace(oldId,id)}));
  const map=path.join(destination,'src/components/SoundAssets.ts');fs.writeFileSync(map,fs.readFileSync(map,'utf8').replaceAll('videos/'+oldSlug+'/','videos/'+slug+'/'));
@@ -44,5 +45,5 @@ try{
  const v=validateAddon(destination,{root:ROOT,strict:true});
  if(!v.ok)throw Error('Scaffold gagal validasi: '+v.errors.join('; '));
  console.log('[SCAFFOLD] '+packageRoot);
- console.log('Draft contoh kerja; sesuaikan seluruh cerita dan metadata. Starter contoh Minimal Editorial (Win + R), bukan starter POV/UI atau video siap produksi. Channel: ' + (channelProfile??'belum dipilih') + '. Jika primary style berbeda, author source sesuai style dan path aktual; metadata channel tidak mengganti visual. Caption opt-in via --word-caption atau --cinematic-preview (DRAFT native review only). Paket produksi FILE CHANGE ONLY: projects/minimal-editorial/<slug>/; copy ke root Master setelah backup.');
+ console.log('Draft contoh kerja; sesuaikan seluruh cerita dan metadata. Starter contoh Minimal Editorial (Win + R), bukan starter POV/UI atau video siap produksi. Channel: ' + (channelProfile??'belum dipilih') + '. Jika primary style berbeda, author source sesuai style dan path aktual; metadata channel tidak mengganti visual. Caption opt-in via --word-caption, --cinematic-preview (preview-only), atau --cinematic-final (review/ACC gate wajib). Paket produksi FILE CHANGE ONLY: projects/minimal-editorial/<slug>/; copy ke root Master setelah backup.');
 }catch(e){if(createdPackage)fs.rmSync(createdPackage,{recursive:true,force:true});console.error('[SCAFFOLD ERROR] '+e.message);process.exitCode=1}

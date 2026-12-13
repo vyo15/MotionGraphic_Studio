@@ -54,7 +54,7 @@ export async function createPreviewCandidate({root,base=null,candidate,preview,o
   return {revisionId:doc.revisionId,baseSha256:doc.baseSha256,candidateSha256:doc.candidateSha256,previewSha256:doc.previewSha256,changed:changed.map(r=>r.path),removed:doc.removed,archive:target,archiveSha256:hash(target)};
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }
-export async function recoverPreviewCandidate({root,base=null,archive,preview,dest}){
+export async function recoverPreviewCandidate({root,base=null,archive,preview,dest,expectedRevisionId=null,expectedProject=null}){
  const target=outside(dest,[root,base]);need(!fs.existsSync(target),'Recovery target must be a new scratch directory');
  regular(archive);regular(preview);
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-candidate-recover-'));
@@ -63,7 +63,7 @@ export async function recoverPreviewCandidate({root,base=null,archive,preview,de
   const doc=read(path.join(extracted,'PREVIEW-CANDIDATE.json'));
   need(doc.schemaVersion===1&&doc.status==='RECOVERY_ONLY_NOT_APPLIED'&&['CONCEPT_PREVIEW','NATIVE_PREVIEW'].includes(doc.mode)&&typeof doc.scope==='string'&&doc.scope.trim()&&validSlug(doc.project?.slug)&&typeof doc.project.id==='string','Invalid candidate receipt');
   verifyRows(doc.baseEntries);verifyRows(doc.candidateEntries);verifyRows(doc.payload);
-  need(doc.revisionId===revision(doc)&&doc.candidateSha256===fingerprint(doc.candidateEntries)&&doc.previewSha256===hash(preview),'Candidate/preview receipt mismatch');
+  need(doc.revisionId===revision(doc)&&doc.candidateSha256===fingerprint(doc.candidateEntries)&&doc.previewSha256===hash(preview)&&(!expectedRevisionId||doc.revisionId===expectedRevisionId)&&(!expectedProject||same(doc.project,expectedProject)),'Candidate/preview receipt mismatch');
   need(base?doc.baseSha256===fingerprint(doc.baseEntries)&&same(candidateInventory(base),doc.baseEntries)&&same(identity(base),doc.project):doc.baseSha256===null&&doc.baseEntries.length===0,'Exact retained base required; do not reconstruct from another revision');
   need(same(doc.payload,delta(doc.baseEntries,doc.candidateEntries))&&same(doc.removed,removed(doc.baseEntries,doc.candidateEntries)),'Invalid candidate delta');
   const payloadDir=path.join(extracted,'files');const actual=fs.existsSync(payloadDir)?candidateInventory(payloadDir):[];need(same(actual,doc.payload),'Candidate payload checksum mismatch');
@@ -75,4 +75,33 @@ export async function recoverPreviewCandidate({root,base=null,archive,preview,de
   fs.mkdirSync(target);try{fs.cpSync(staged,target,{recursive:true,errorOnExist:true,force:false});need(same(candidateInventory(target),doc.candidateEntries),'Recovery copy mismatch');}catch(e){fs.rmSync(target,{recursive:true,force:true});throw e;}
   return doc;
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
+}
+
+/** Private recovery vault. Copies a verified base once; keeps exact MP4 and candidate ZIP together.
+ * No active source overwrite, network upload, deletion or ACC inferred. */
+function vaultDir(dir){fs.mkdirSync(dir,{recursive:true});const s=fs.lstatSync(dir);need(s.isDirectory()&&!s.isSymbolicLink(),'Unsafe candidate vault directory');return dir;}
+function vaultChild(parent,name){need(/^[a-f0-9]{64}$/.test(name),'Invalid candidate vault hash');const dest=path.join(parent,name);if(fs.existsSync(dest))need(fs.lstatSync(dest).isDirectory()&&!fs.lstatSync(dest).isSymbolicLink(),'Unsafe candidate vault entry');return dest;}
+export async function preservePreviewCandidate({root,store,base=null,archive,preview}){
+ const vault=outside(store,[root,base]);need(![archive,preview].some(f=>path.relative(vault,resolved(f))===''),'Invalid vault path');vaultDir(vault);const bases=vaultDir(path.join(vault,'bases')),revisions=vaultDir(path.join(vault,'revisions'));
+ const temp=fs.mkdtempSync(path.join(vault,'.preserve-'));
+ try{
+  const staged=path.join(temp,'candidate');const doc=await recoverPreviewCandidate({root,base,archive,preview,dest:staged});
+  let storedBase=null,baseReused=false;
+  if(doc.baseSha256){storedBase=vaultChild(bases,doc.baseSha256);baseReused=fs.existsSync(storedBase);if(!baseReused){const copy=path.join(temp,'base');fs.mkdirSync(copy);for(const row of doc.baseEntries){const to=path.join(copy,row.path);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(base,row.path),to,fs.constants.COPYFILE_EXCL);}need(same(candidateInventory(copy),doc.baseEntries),'Base copy changed');try{fs.renameSync(copy,storedBase);}catch(e){if(!fs.existsSync(storedBase))throw e;}}
+   need(same(candidateInventory(storedBase),doc.baseEntries),'Stored base checksum differs');}
+  const target=vaultChild(revisions,doc.revisionId),reused=fs.existsSync(target);
+  if(!reused){const group=path.join(temp,'group');fs.mkdirSync(group);const az=path.join(group,'candidate.zip'),mp=path.join(group,'preview.mp4');fs.copyFileSync(archive,az,fs.constants.COPYFILE_EXCL);fs.copyFileSync(preview,mp,fs.constants.COPYFILE_EXCL);
+   const verified=await recoverPreviewCandidate({root,base:storedBase,archive:az,preview:mp,dest:path.join(temp,'verified')});need(verified.revisionId===doc.revisionId,'Candidate changed during preservation');
+   fs.writeFileSync(path.join(group,'recovery.json'),JSON.stringify({schemaVersion:1,revisionId:doc.revisionId,baseSha256:doc.baseSha256,archiveSha256:hash(az),previewSha256:hash(mp),project:doc.project,status:'RECOVERY_ONLY_NOT_APPLIED'},null,2)+'\n',{flag:'wx'});
+   try{fs.renameSync(group,target);}catch(e){if(!fs.existsSync(target))throw e;}}
+  const verified=await recoverStoredPreviewCandidate({root,store:vault,revisionId:doc.revisionId,dest:path.join(temp,'recheck')});need(verified.revisionId===doc.revisionId,'Stored candidate differs');
+  return {revisionId:doc.revisionId,baseSha256:doc.baseSha256,path:target,reused,baseReused,status:'VERIFIED_RECOVERY_ONLY'};
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+}
+export async function recoverStoredPreviewCandidate({root,store,revisionId,dest}){
+ const vault=outside(store,[root]);const target=path.join(vault,'revisions',revisionId);need(/^[a-f0-9]{64}$/.test(revisionId),'Invalid candidate revision ID');for(const d of [vault,path.join(vault,'revisions'),target])need(fs.lstatSync(d).isDirectory()&&!fs.lstatSync(d).isSymbolicLink(),'Unsafe candidate vault directory');
+ const metadata=path.join(target,'recovery.json'),archive=path.join(target,'candidate.zip'),preview=path.join(target,'preview.mp4');regular(metadata);regular(archive);regular(preview);const receipt=read(metadata);
+ need(receipt.schemaVersion===1&&receipt.revisionId===revisionId&&receipt.status==='RECOVERY_ONLY_NOT_APPLIED'&&receipt.archiveSha256===hash(archive)&&receipt.previewSha256===hash(preview),'Stored candidate receipt mismatch');
+ let base=null;if(receipt.baseSha256!==null){need(/^[a-f0-9]{64}$/.test(receipt.baseSha256),'Invalid stored base hash');need(!fs.lstatSync(path.join(vault,'bases')).isSymbolicLink(),'Linked candidate base directory');base=vaultChild(path.join(vault,'bases'),receipt.baseSha256);need(fingerprint(candidateInventory(base))===receipt.baseSha256,'Stored base checksum differs');}
+ const result=await recoverPreviewCandidate({root,base,archive,preview,dest,expectedRevisionId:revisionId,expectedProject:receipt.project});need(result.revisionId===revisionId&&result.baseSha256===receipt.baseSha256&&same(result.project,receipt.project),'Stored candidate identity mismatch');return result;
 }

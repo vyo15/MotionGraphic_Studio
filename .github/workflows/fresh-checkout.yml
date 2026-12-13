@@ -52,8 +52,12 @@ jobs:
           node-version: '24'
       - run: npm run ci:check
       - run: node tools/environment-setup.mjs --render
-      - name: Native Remotion bundle and first-frame smoke
-        run: npm run qa:smoke -- --still KisahPerantauan
+      - name: Native Remotion bundle and first-frame smoke (disposable starter)
+        run: |
+          npm run addon:scaffold -- ci-native-smoke CiNativeSmoke "CI Native Smoke" --channel=teknologi
+          node -e "const fs=require('node:fs'); const dst='projects/minimal-editorial/ci-native-smoke'; if(fs.existsSync(dst)) throw Error('CI fixture already exists'); fs.mkdirSync('projects/minimal-editorial',{recursive:true}); fs.cpSync('exports/file-change-only/ci-native-smoke/'+dst,dst,{recursive:true,force:false,errorOnExist:true});"
+          npm run sync
+          npm run qa:smoke -- --still CiNativeSmoke
   dependency-security:
     name: dependency-security (high or critical)
     runs-on: ubuntu-latest

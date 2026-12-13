@@ -119,7 +119,8 @@
       "type": "string",
       "enum": [
         "word-caption-v1",
-        "cinematic-phrase-preview-v1"
+        "cinematic-phrase-preview-v1",
+        "cinematic-phrase-v1"
       ]
     }
   },

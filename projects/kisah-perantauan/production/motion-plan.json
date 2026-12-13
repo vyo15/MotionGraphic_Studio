@@ -119,61 +119,68 @@
     },
     {
       "beatIndex": 3,
-      "intent": "result",
+      "intent": "compare",
       "motion": "result-hold",
       "focusTarget": "S04 — Abang — karakter soft",
-      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
-      "stateIn": "Kamar abang dan fasilitas, abang duduk pada kasur.",
-      "stateOut": "Pandangan kamar stabil.",
+      "reason": "V6.9 fixed shot, constrained organic gesture, emotional listening hold; no native proof.",
+      "stateIn": "Abang duduk di kamar komputer dengan HP di telinga.",
+      "stateOut": "Gestur mereda; mendengarkan sebelum cut.",
       "handoff": {
         "type": "cut",
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 138
+        "action": 20,
+        "reaction": 45,
+        "holdStart": 114
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
         "S04 — Lingkungan",
-        "S04 — Motor di parkiran",
-        "S04 — Laptop",
-        "S04 — Speaker",
-        "S04 — Paket belanja",
+        "S04 — Jam dinding",
+        "S04 — Ambalan dan tanaman",
+        "S04 — Meja komputer",
+        "S04 — Monitor dan keyboard",
+        "S04 — Gelas",
         "S04 — Abang — karakter soft"
       ]
     },
     {
       "beatIndex": 4,
-      "intent": "result",
-      "motion": "result-hold",
+      "intent": "change",
+      "motion": "focus-handoff",
       "focusTarget": "S05 — HP — satu notifikasi",
-      "reason": "V14 baseline reconstruction. Beat phases are draft planning anchors, not measured alignment.",
-      "stateIn": "Close-up HP pada meja sebelah paket kecil.",
-      "stateOut": "Pesan tampil; cincin notifikasi singkat.",
+      "reason": "Kembali ke meja opening yang sama; notifikasi pada cue existing, pandangan bergeser ke dompet tanpa zoom. Pesan ilustratif.",
+      "stateIn": "Paket, surat, printer dan dompet terbuka tetap pada anchor opening; HP di meja.",
+      "stateOut": "Pesan terlihat dan pandangan menahan dompet.",
       "handoff": {
         "type": "cut",
-        "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
+        "reason": "Kembali ke POV adik; kontras isi dompet dan permintaan uang."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 92
+        "action": 10,
+        "reaction": 19,
+        "holdStart": 97
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
       "editableTargets": [
         "S05 — Lingkungan",
+        "S05 — Kalender",
+        "S05 — Tanaman dan ambalan",
+        "S05 — Paket siap kirim",
+        "S05 — Meja dan bayangan",
         "S05 — Foto keluarga",
         "S05 — Printer thermal",
+        "S05 — Buku kuliah",
+        "S05 — Gelas",
+        "S05 — Spidol",
+        "S05 — Lakban",
         "S05 — Surat beasiswa",
-        "S05 — Uang tunai",
-        "S05 — Paket",
-        "S05 — Paket siap kirim",
-        "S05 — HP — satu notifikasi",
-        "S05 — Getaran notifikasi"
+        "S05 — Paket utama dan resi",
+        "S05 — Dompet dan isi",
+        "S05 — HP — satu notifikasi"
       ]
     },
     {

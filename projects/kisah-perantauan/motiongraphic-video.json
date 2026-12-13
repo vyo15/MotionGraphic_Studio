@@ -16,7 +16,9 @@
     "sfxGain": 1,
     "showSafeZone": false,
     "showVoiceover": true,
-    "showCinematicSubtitles": true
+    "showCinematicSubtitles": true,
+    "showMusic": true,
+    "musicGain": 1
   },
   "editableContract": "studio-direct-v4",
   "productionStage": "draft",

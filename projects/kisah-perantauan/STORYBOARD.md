@@ -7,8 +7,8 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S01 Opening | 0–142 | Meratakan resi; lirikan printer berkesinambungan ke rak samping berisi paket bertumpuk; hold singkat |
 | S02 Keluarga | 142–304 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
 | S03 Ngirit — opsi C | 304–430 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
-| S04 Abang boros | 430–586 | Abang |
-| S05 Permintaan uang | 586–696 | Getar HP |
+| S04 Abang boros | 430–586 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
+| S05 Permintaan uang | 586–696 | Cut ke meja opening, dompet Rp2.000, satu pesan grup keluarga, hold |
 | S06 Kos berdua | 696–807 | Kamar sempit |
 | S07 Kos abang | 807–885 | Kamar luas |
 | S08 Motor dan laptop | 885–1069 | Hilang/pengganti |
@@ -38,3 +38,5 @@ S01–S03: identical desk set, front edge, props and five-person family portrait
 
 ### 2026-12-13 — V15 opening (current S01–S03)
 Port kandidat visual V14 dokumen ke source Remotion; kalender, tanaman, label, gelas dan rak diberi depth lembut. Cut visual mengikuti cue 142/304; S04–S13 dan total durasi tidak berubah. Semua visual dan sinkronisasi DRAFT.
+
+V7.0 DRAFT: grade S01–S05 saja; S04 port geometri dan acting V6.9, S05 continuity V4; pesan ilustratif. Native parity dan listening pending.

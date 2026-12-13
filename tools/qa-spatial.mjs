@@ -22,7 +22,7 @@ export function inspectSpatial(m,n,p,motion=null){
   if(compact||m.width===1080&&m.height===1920)need(contains(profile.safe,safe),'Safe rect outside portrait safe zone');
   need(Array.isArray(p.worlds)&&Array.isArray(p.tracks)&&p.tracks.length>0&&p.tracks.length<=100,'Invalid tracks/worlds');
   need(Array.isArray(p.allowedOverlaps??[]),'Invalid allowed overlaps');
-  const worlds=new Map();for(const w of p.worlds){need(typeof w.id==='string'&&w.id&&!worlds.has(w.id)&&validRect(w.viewport)&&contains(safe,w.viewport),'Invalid world/viewport');validateKeys(w.keys,validPose);worlds.set(w.id,w);}
+  const worlds=new Map();for(const w of p.worlds){need(typeof w.id==='string'&&w.id&&!worlds.has(w.id)&&validRect(w.viewport)&&contains(w.framing==='pov-full-bleed'?canvas:safe,w.viewport),'Invalid world/viewport');validateKeys(w.keys,validPose);worlds.set(w.id,w);}
   const ids=new Set();for(const t of p.tracks){need(typeof t.id==='string'&&t.id&&!ids.has(t.id),'Duplicate/invalid track');ids.add(t.id);need(Number.isInteger(t.start)&&Number.isInteger(t.end)&&t.start>=0&&t.end>t.start&&t.end<=m.durationInFrames,'Invalid track range '+t.id);need(['world','screen'].includes(t.space)&&typeof t.protected==='boolean'&&(t.space==='screen'||worlds.has(t.worldId)),'Invalid track space/protection '+t.id);if(compact)need((visualRoles.has(t.role)||t.role==='vo-guide')&&(!['vo-guide','subtitle'].includes(t.role)||(t.protected&&t.space==='screen')),'Compact track requires role visual/vo-guide: '+t.id);validateKeys(t.keys,validRect);need(t.keys[0].frame<=t.start&&t.keys.at(-1).frame>=t.end-1,'Track keys must cover active range '+t.id);}
   validateLayerContract(p,m.durationInFrames);validatePovSpatialScope(m,p);
   const policyErrors=validateCaptionPolicies(n,{fps:m.fps,tracks:p.tracks});need(!policyErrors.length,policyErrors.join('; '));
@@ -33,8 +33,10 @@ export function inspectSpatial(m,n,p,motion=null){
    for(const [i,b] of motion.beats.entries()){
     const beat=n.beats[i],c=b.camera;
     need(p.tracks.some(t=>t.protected&&t.start<beat.endFrame&&t.end>beat.startFrame),'Missing protected track at beat '+i);
+    const fullWorlds=[...worlds.values()].filter(w=>w.framing==='pov-full-bleed'&&p.tracks.some(t=>t.space==='world'&&t.worldId===w.id&&t.start<beat.endFrame&&t.end>beat.startFrame));
+    for(const w of fullWorlds)need(c?.worldId===w.id&&c.framing===w.framing&&p.tracks.some(t=>t.space==='world'&&t.worldId===w.id&&t.protected&&isVisual(t)&&t.start<beat.endFrame&&t.end>beat.startFrame),'POV world requires matching camera and protected focus at beat '+i);
     if(!c)continue;
-    const w=worlds.get(c.worldId);need(w&&close(w.viewport,c.viewport,['x','y','w','h']),'World/viewport mismatch beat '+i);
+    const w=worlds.get(c.worldId);need(w&&close(w.viewport,c.viewport,['x','y','w','h'])&&(w.framing??null)===(c.framing??null),'World/viewport mismatch beat '+i);
     const sample=f=>sampleKeys(w.keys,f,['cx','cy','zoom']);
     need(w.keys[0].frame<=beat.startFrame&&w.keys.at(-1).frame>=beat.endFrame,'Camera keys must cover beat boundary '+i);
     need(close(sample(beat.startFrame),c.start,['cx','cy','zoom'])&&close(sample(beat.endFrame),c.end,['cx','cy','zoom']),'Camera boundary pose mismatch beat '+i);

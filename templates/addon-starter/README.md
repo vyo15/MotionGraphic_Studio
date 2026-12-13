@@ -11,6 +11,6 @@ Pertahankan penanda `data-qa-track` pada target native dan pasangan `nativeName`
 
 ## Final Caption — word-caption-v1
 
-Template demo ini secara eksplisit memilih `word-caption-v1`; scaffold project baru netral kecuali flag `--word-caption` atau `--cinematic-preview` (salah satu, hanya setelah pilihan user). Caption/VO OFF sampai apply candidate; cinematic phrase memakai DRAFT review player dan native preview-only layer, bukan mengganti preset word existing. Ikuti Master `docs/caption/WORKFLOW-FINAL-CAPTION.md`; sesuaikan segment offset/timeline saat build, satu track di luar scene. Jangan nyalakan final sebelum QA.
+Template demo ini secara eksplisit memilih `word-caption-v1`; scaffold project baru netral kecuali flag `--word-caption`, `--cinematic-preview`, atau `--cinematic-final` (salah satu, hanya setelah pilihan user). Caption/VO OFF sampai apply candidate; cinematic phrase memakai DRAFT review player dan native layer; `--cinematic-preview` tidak dapat menjadi final, sedangkan `--cinematic-final` wajib review aktual, receipt ACC dan final QA. Tidak mengganti preset word existing. Ikuti Master `docs/caption/WORKFLOW-FINAL-CAPTION.md`; sesuaikan segment offset/timeline saat build, satu track di luar scene. Jangan nyalakan final sebelum QA.
 
 Adaptive caption: narration.json memuat visualMode/captionPolicy/captionReason dan captionTarget pada omit. S01/S03 typography lengkap; S02 UI caption show, S04 silent.

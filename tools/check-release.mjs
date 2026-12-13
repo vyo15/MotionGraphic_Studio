@@ -9,7 +9,7 @@ export function operationalMetadata(root){
  const menu=text('tools/studio-menu.mjs').match(/const mainItems=\[([^\]]+)\];/);
  if(!menu)throw Error('Cannot read canonical menu labels');
  const menuItems=[...menu[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
- if(JSON.stringify(menuItems)!==JSON.stringify(['Master','Project']))throw Error('Operational menu changed; review capabilities routing');
+ if(JSON.stringify(menuItems)!==JSON.stringify(['Master','Project','Simpan & Sinkronkan']))throw Error('Operational menu changed; review capabilities routing');
  return {projectRules:version('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md',/PROJECT RULES v(\d+\.\d+)/),soundDirection:version('docs/audio/SOUND-DIRECTION-RULES.md',/SOUND DIRECTION SYSTEM v(\d+\.\d+)/),menuItems,
  masterZipDefault:'interactive Master / Project context; full dated backup via Master > Backup & Restore; legacy explicit CLI preserved',
  spatialManual:'npm run menu → Project → Render Video; diagnostic: node tools/auto-spatial.mjs <slug> sample|full|social',

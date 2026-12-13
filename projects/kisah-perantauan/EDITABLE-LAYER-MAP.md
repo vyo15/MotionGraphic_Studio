@@ -1,24 +1,31 @@
 # V15 opening + existing scene layers — native AST candidates, GUI unverified
 
-90 named targets. S01–S03 share one deterministic global-frame SVG world with semantic Interactive.G groups. Micro-detail, label lettering, camera and captions are source/data editable; not claimed native text-editable. S04–S13 retain their existing targets.
+97 named targets. S01–S03 share one deterministic global-frame SVG world with semantic Interactive.G groups. Micro-detail, label lettering, camera and captions are source/data editable; not claimed native text-editable. S04–S05 updated to V6.9/V4 request; S06–S13 retain their existing targets.
 
 | Layer | Source |
 |---|---|
-| S04 — Lingkungan | src/scenes/Scene04.tsx |
-| S04 — Motor di parkiran | src/scenes/Scene04.tsx |
-| S04 — Laptop | src/scenes/Scene04.tsx |
-| S04 — Speaker | src/scenes/Scene04.tsx |
-| S04 — Paket belanja | src/scenes/Scene04.tsx |
-| S04 — Abang — karakter soft | src/scenes/Scene04.tsx |
-| S05 — Lingkungan | src/scenes/Scene05.tsx |
-| S05 — Foto keluarga | src/scenes/Scene05.tsx |
-| S05 — Printer thermal | src/scenes/Scene05.tsx |
-| S05 — Surat beasiswa | src/scenes/Scene05.tsx |
-| S05 — Uang tunai | src/scenes/Scene05.tsx |
-| S05 — Paket | src/scenes/Scene05.tsx |
-| S05 — Paket siap kirim | src/scenes/Scene05.tsx |
-| S05 — HP — satu notifikasi | src/scenes/Scene05.tsx |
-| S05 — Getaran notifikasi | src/scenes/Scene05.tsx |
+| S04 — Lingkungan | src/components/BrotherRoomOrganic.tsx |
+| S04 — Jam dinding | src/components/BrotherRoomOrganic.tsx |
+| S04 — Ambalan dan tanaman | src/components/BrotherRoomOrganic.tsx |
+| S04 — Meja komputer | src/components/BrotherRoomOrganic.tsx |
+| S04 — Monitor dan keyboard | src/components/BrotherRoomOrganic.tsx |
+| S04 — Gelas | src/components/BrotherRoomOrganic.tsx |
+| S04 — Abang — karakter soft | src/components/BrotherRoomOrganic.tsx |
+| S05 — Lingkungan | src/components/OpeningCinematicWorld.tsx |
+| S05 — Kalender | src/components/OpeningCinematicWorld.tsx |
+| S05 — Tanaman dan ambalan | src/components/OpeningCinematicWorld.tsx |
+| S05 — Paket siap kirim | src/components/OpeningCinematicWorld.tsx |
+| S05 — Meja dan bayangan | src/components/OpeningCinematicWorld.tsx |
+| S05 — Foto keluarga | src/components/OpeningCinematicWorld.tsx |
+| S05 — Printer thermal | src/components/OpeningCinematicWorld.tsx |
+| S05 — Buku kuliah | src/components/OpeningCinematicWorld.tsx |
+| S05 — Gelas | src/components/OpeningCinematicWorld.tsx |
+| S05 — Spidol | src/components/OpeningCinematicWorld.tsx |
+| S05 — Lakban | src/components/OpeningCinematicWorld.tsx |
+| S05 — Surat beasiswa | src/components/OpeningCinematicWorld.tsx |
+| S05 — Paket utama dan resi | src/components/OpeningCinematicWorld.tsx |
+| S05 — Dompet dan isi | src/components/OpeningCinematicWorld.tsx |
+| S05 — HP — satu notifikasi | src/components/OpeningCinematicWorld.tsx |
 | S06 — Lingkungan | src/scenes/Scene06.tsx |
 | S06 — Celah kamar | src/scenes/Scene06.tsx |
 | S07 — Lingkungan | src/scenes/Scene07.tsx |

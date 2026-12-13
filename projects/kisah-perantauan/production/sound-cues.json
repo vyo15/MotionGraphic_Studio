@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "S01–S03 use independent DRAFT support stem (piano + paper foley); original VO unchanged. No additional ready cue; all legacy omit statuses retained. No sound ACC.",
+  "notes": "DRAFT sound-first review; opening paper stem separated exactly from V12, global score continuous; local CC0 synthetic foley, pending listening and shot recheck. No sound ACC. Cover silent.",
   "cues": [
     {
       "id": "cue-01",
@@ -16,9 +16,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
+        "reason": "Foley kertas V12 existing dipertahankan; mesin printer autentik belum tersedia."
       },
-      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
+      "reason": "Foley kertas V12 existing dipertahankan; mesin printer autentik belum tersedia.",
       "assetGap": true
     },
     {
@@ -34,9 +34,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
+        "reason": "Nostalgia foto: music bed, tidak ada aksi fisik baru."
       },
-      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
+      "reason": "Nostalgia foto: music bed, tidak ada aksi fisik baru.",
       "assetGap": false
     },
     {
@@ -52,10 +52,52 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO now available; SFX remains omitted pending audition; no sound ACC."
+        "reason": "Gerak lengan diberi tekstur kain terpisah; bunyi dompet/koin asli belum tersedia."
       },
-      "reason": "Independent candidate V12 piano/paper stem retained; no additional cue, no sound ACC.",
+      "reason": "Gerak lengan diberi tekstur kain terpisah; bunyi dompet/koin asli belum tersedia.",
       "assetGap": true
+    },
+    {
+      "id": "sound-s03-cloth2",
+      "scene": "S03",
+      "action": "Gerak lengan saat membuka dompet",
+      "status": "ready",
+      "startFrame": 353,
+      "impactFrame": 356,
+      "endFrame": 365,
+      "file": "audio/sfx/ogsi-rpg-audio-cloth2.wav",
+      "gainDb": -10,
+      "assetId": "ogsi-rpg-audio-cloth2",
+      "assetSha256": "73e85ecf04f28c491ef443b52d1142180f4778500af4feea115d2c61a039b6fd",
+      "source": {
+        "kind": "licensed-other",
+        "title": "cloth2.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "cloth2.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-cloth2.ogg",
+        "originalSha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
+        "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio"
+      },
+      "motionSound": {
+        "target": "Opening — Lengan dompet",
+        "event": "move",
+        "scale": "small",
+        "required": false,
+        "reason": "Tekstur kain sintetis sangat lembut untuk lengan yang bergerak; bukan rekaman dompet/koin."
+      },
+      "auditionIntent": {
+        "role": "transition",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "transition",
+          "cloth"
+        ],
+        "intensity": "subtle"
+      }
     },
     {
       "id": "cue-04",
@@ -70,9 +112,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Kontras gaya hidup melalui score dan narasi; tidak ada aksi kontak jelas."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Kontras gaya hidup melalui score dan narasi; tidak ada aksi kontak jelas.",
       "assetGap": false
     },
     {
@@ -88,10 +130,50 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Getaran ponsel autentik belum tersedia; aksen pesan digital terpisah sebagai ilustrasi."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Getaran ponsel autentik belum tersedia; aksen pesan digital terpisah sebagai ilustrasi.",
       "assetGap": true
+    },
+    {
+      "id": "sound-s05-subtle",
+      "scene": "S05",
+      "action": "Satu notifikasi pesan",
+      "status": "ready",
+      "startFrame": 596,
+      "impactFrame": 596,
+      "endFrame": 600,
+      "file": "audio/sfx/wyzowl-digital-blip-subtle.wav",
+      "gainDb": -5,
+      "assetId": "wyzowl-digital-blip-subtle",
+      "assetSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
+      "source": {
+        "kind": "licensed-other",
+        "title": "digital-blip-subtle",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-blip-subtle.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "digital-blip-subtle.wav",
+        "originalSha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
+        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
+      },
+      "motionSound": {
+        "target": "S05 — HP — satu notifikasi",
+        "event": "reveal",
+        "scale": "small",
+        "required": false,
+        "reason": "Aksen digital pendek saat UI pesan muncul; ilustrasi notifikasi, bukan rekaman ponsel asli."
+      },
+      "auditionIntent": {
+        "role": "technology",
+        "character": "synthetic",
+        "tags": [
+          "technology",
+          "digital"
+        ],
+        "intensity": "subtle"
+      }
     },
     {
       "id": "cue-06",
@@ -106,10 +188,10 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Ruangan sempit: VO dan music bed saja; ambience autentik belum tersedia."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
-      "assetGap": false
+      "reason": "Ruangan sempit: VO dan music bed saja; ambience autentik belum tersedia.",
+      "assetGap": true
     },
     {
       "id": "cue-07",
@@ -124,9 +206,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Kontras kamar: tidak perlu efek cut."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Kontras kamar: tidak perlu efek cut.",
       "assetGap": false
     },
     {
@@ -142,10 +224,10 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Kehilangan dan penggantian barang bukan bunyi benturan; VO/score."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
-      "assetGap": true
+      "reason": "Kehilangan dan penggantian barang bukan bunyi benturan; VO/score.",
+      "assetGap": false
     },
     {
       "id": "cue-09",
@@ -160,10 +242,50 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Gesekan surat memakai cue terpisah; tidak ada success chime."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
-      "assetGap": true
+      "reason": "Gesekan surat memakai cue terpisah; tidak ada success chime.",
+      "assetGap": false
+    },
+    {
+      "id": "sound-s09-slide",
+      "scene": "S09",
+      "action": "Surat mulai diangkat",
+      "status": "ready",
+      "startFrame": 1078,
+      "impactFrame": 1078,
+      "endFrame": 1092,
+      "file": "audio/sfx/wyzowl-foley-paper-slide.wav",
+      "gainDb": -1,
+      "assetId": "wyzowl-foley-paper-slide",
+      "assetSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "source": {
+        "kind": "licensed-other",
+        "title": "foley-paper-slide",
+        "creator": "Wyzowl / SFX Kit",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+        "originalFilename": "foley-paper-slide.wav",
+        "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
+      },
+      "motionSound": {
+        "target": "S09 — Surat beasiswa",
+        "event": "move",
+        "scale": "small",
+        "required": false,
+        "reason": "Gesekan kertas sintetis mengikuti awal pengangkatan surat."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "synthetic",
+        "tags": [
+          "foley",
+          "paper"
+        ],
+        "intensity": "subtle"
+      }
     },
     {
       "id": "cue-10",
@@ -178,10 +300,52 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Nada panggilan autentik belum tersedia; fokus pada VO dan penurunan musik."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Nada panggilan autentik belum tersedia; fokus pada VO dan penurunan musik.",
       "assetGap": true
+    },
+    {
+      "id": "sound-s11-cloth4",
+      "scene": "S11",
+      "action": "Lengan bergerak menurunkan HP",
+      "status": "ready",
+      "startFrame": 1413,
+      "impactFrame": 1414,
+      "endFrame": 1424,
+      "file": "audio/sfx/ogsi-rpg-audio-cloth4.wav",
+      "gainDb": -10,
+      "assetId": "ogsi-rpg-audio-cloth4",
+      "assetSha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac",
+      "source": {
+        "kind": "licensed-other",
+        "title": "cloth4.ogg",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "cloth4.ogg",
+        "originalFile": "originals/ogsi-rpg-audio-cloth4.ogg",
+        "originalSha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b",
+        "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio"
+      },
+      "motionSound": {
+        "target": "S11 — Tangan melepas HP",
+        "event": "move",
+        "scale": "small",
+        "required": false,
+        "reason": "Tekstur lengan ringan, bukan benturan atau tangisan; hening setelahnya."
+      },
+      "auditionIntent": {
+        "role": "transition",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "transition",
+          "cloth"
+        ],
+        "intensity": "subtle"
+      }
     },
     {
       "id": "cue-11",
@@ -196,10 +360,10 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
-      "assetGap": true
+      "reason": "Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening.",
+      "assetGap": false
     },
     {
       "id": "cue-12",
@@ -214,9 +378,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Refleksi: musik kembali lembut, tidak ada efek foto."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Refleksi: musik kembali lembut, tidak ada efek foto.",
       "assetGap": false
     },
     {
@@ -232,9 +396,9 @@
         "event": "hold",
         "scale": "medium",
         "required": false,
-        "reason": "Isolated VO available; SFX omitted pending audition and listening."
+        "reason": "Cover silent: musik dan SFX berhenti sebelum frame 1810."
       },
-      "reason": "Tidak menumpuk SFX sebelum audition dan listening; DRAFT, bukan sound ACC.",
+      "reason": "Cover silent: musik dan SFX berhenti sebelum frame 1810.",
       "assetGap": false
     }
   ]

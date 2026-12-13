@@ -43,12 +43,12 @@ export function lifecycleSnapshot(root,store){
     try{
      const m=verifyArchive(path.join(base,e.name));
      const disposition=m.storageDecision?.disposition??'final-acc';
-     if(!['final-acc','operator-finished','operator-published'].includes(disposition))throw Error('Invalid disposition');
+     if(!['final-acc','operator-finished','operator-published','active-checkpoint'].includes(disposition))throw Error('Invalid disposition');
      const same=workspace.some(w=>w.slug===m.slug&&w.id===m.id);
      const conflict=workspace.some(w=>(w.slug===m.slug||w.id===m.id)&&!(w.slug===m.slug&&w.id===m.id));
      if(conflict){issues.push({kind:'archive',name:e.name,reason:'Identity conflicts with workspace'});continue;}
      const key=m.slug+'\0'+m.id;
-     const item={slug:m.slug,id:m.id,title:m.title,category:same?'HISTORICAL_COPY':'ARCHIVED',disposition,archivedAt:m.createdAt,archiveName:e.name,engineId:m.engineId,productionStatus:m.storageDecision?.productionStatus??'LEGACY',publication:m.storageDecision?.publication??'NOT_ASSERTED',copies:1};
+     const item={slug:m.slug,id:m.id,title:m.title,category:same?'HISTORICAL_COPY':disposition==='active-checkpoint'?'ACTIVE_CHECKPOINT':'ARCHIVED',disposition,archivedAt:m.createdAt,archiveName:e.name,engineId:m.engineId,productionStatus:m.storageDecision?.productionStatus??'LEGACY',publication:m.storageDecision?.publication??'NOT_ASSERTED',copies:1};
      const old=archived.get(key);
      if(old){item.copies=old.copies+1;if(String(old.archivedAt)>String(item.archivedAt)){old.copies=item.copies;continue;}}
      archived.set(key,item);
@@ -57,7 +57,7 @@ export function lifecycleSnapshot(root,store){
   }
  }catch{archiveScan='UNVERIFIED';issues.push({kind:'archive',name:'ArchivedProjects',reason:'Archive inventory unavailable'});}
  const archives=[...archived.values()];
- return {schemaVersion:1,generator:'project-lifecycle-v1',scope:'WORKSPACE_AND_EXTERNAL_ARCHIVE_AT_EXPORT',archiveScan,workspace,archives,issues,counts:{pending:workspace.filter(w=>w.category==='PENDING').length,completedInWorkspace:workspace.filter(w=>w.category==='COMPLETED_IN_WORKSPACE').length,archived:archives.filter(w=>w.category==='ARCHIVED').length,historicalCopies:archives.filter(w=>w.category==='HISTORICAL_COPY').length,unverified:issues.length}};
+ return {schemaVersion:1,generator:'project-lifecycle-v1',scope:'WORKSPACE_AND_EXTERNAL_ARCHIVE_AT_EXPORT',archiveScan,workspace,archives,issues,counts:{pending:workspace.filter(w=>w.category==='PENDING').length,completedInWorkspace:workspace.filter(w=>w.category==='COMPLETED_IN_WORKSPACE').length,archived:archives.filter(w=>w.category==='ARCHIVED').length,activeCheckpoints:archives.filter(w=>w.category==='ACTIVE_CHECKPOINT').length,historicalCopies:archives.filter(w=>w.category==='HISTORICAL_COPY').length,unverified:issues.length}};
 }
 export function printVideoList(videos,store=exportPaths().root,{completedOnly=false}={}){
  const view=lifecycleSnapshot(root,store);
@@ -76,7 +76,8 @@ export function printVideoList(videos,store=exportPaths().root,{completedOnly=fa
  print('COMPLETED_IN_WORKSPACE','PROJECT SELESAI — MENUNGGU ARSIP');
  console.log('\n=== PROJECT ARSIP TERVERIFIKASI ===');
  for(const a of view.archives.filter(x=>x.category==='ARCHIVED'))console.log(`  ARCHIVED | ${a.title} [${a.slug}] | ${a.disposition} | ${a.archiveName} | ${a.copies} copy`);
- if(!view.counts.archived)console.log('(Tidak ada arsip terverifikasi pada lokasi ini)');
+ if(!view.counts.archived)console.log('(Tidak ada arsip selesai terverifikasi pada lokasi ini)');
+ if(!completedOnly)for(const a of view.archives.filter(x=>x.category==='ACTIVE_CHECKPOINT'))console.log(`  CHECKPOINT | ${a.title} [${a.slug}] | ${a.archiveName} | Pulihkan untuk melanjutkan; bukan FINAL ACC.`);
  for(const issue of view.issues)console.log('  UNVERIFIED | '+issue.name+' | '+issue.reason);
  console.log(`\nBelum selesai: ${view.counts.pending} | Selesai menunggu arsip: ${view.counts.completedInWorkspace} | Arsip: ${view.counts.archived} | Salinan historis: ${view.counts.historicalCopies}`);
  console.log('Lokasi arsip: '+path.join(store,'ArchivedProjects')+' | '+view.archiveScan+'\n');

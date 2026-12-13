@@ -124,4 +124,5 @@ test('cinematic native preview checks case, two-line bounds and final exclusion 
  const check=(r,evidence=ctx)=>inspectSpatialTrace(manifest,n,p,trace([r],{evidence}),{captionWords:words});const r={...row(0,[metrics('a',rect(200,500,200,300))]),captions:[c]};
  const ok=check(r);assert.ok(!codes(ok).some(x=>x.startsWith('CAPTION_')),JSON.stringify(ok));
  has(check({...r,captions:[{...c,text:'AKU RINDU'}]}),'CAPTION_WORD_TIMING');has(check({...r,captions:[{...c,lines:3}]}),'CAPTION_STYLE_OR_VISIBILITY');has(check({...r,captions:[{...c,bounds:rect(350,1440,340,92)}]}),'CAPTION_SAFE_ZONE_OR_CLIP');has(check({...r,rects:[metrics('a',rect(200,1260,200,150))]}),'CAPTION_OBJECT_GAP');has(check(r,{context:{...ctx.context,mode:'final',renderProfile:'social'}}),'CINEMATIC_PREVIEW_NOT_FINAL');
+ const final=inspectSpatialTrace({...manifest,captionContract:'cinematic-phrase-v1'},n,p,trace([r],{evidence:{context:{...ctx.context,mode:'final',renderProfile:'social'}}}),{captionWords:words});assert.ok(!codes(final).includes('CINEMATIC_PREVIEW_NOT_FINAL'));assert.ok(!codes(final).some(x=>x.startsWith('CAPTION_')),JSON.stringify(final));
 });

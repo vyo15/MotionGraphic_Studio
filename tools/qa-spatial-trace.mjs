@@ -1,7 +1,7 @@
 /** Supplied measured geometry, never a certificate of render provenance or glyph pixels. */
 import {validRect,contains,overlapArea} from '../templates/production-toolkit/src/animations/camera.mjs';
 import {beatAtFrame,captionMode,normalizeCoverage,validateCaptionPolicies} from './caption-policy.mjs';
-import {activeCaption,STYLE,PHRASE_CONTRACT,PHRASE_STYLE} from './caption-contract.mjs';
+import {activeCaption,STYLE,PHRASE_CONTRACT,isPhraseContract,PHRASE_STYLE} from './caption-contract.mjs';
 import {resolveSpatialProfile,resolveSocialSafeArea} from './spatial-profiles.mjs';
 import {overlapAllowed,isVisual,isContent,contentBounds,validateLayerContract,validatePovSpatialScope,isPovContext,requiresText,fading} from './spatial-contract.mjs';
 import {fingerprint} from './qa-motion-plan.mjs';
@@ -114,9 +114,9 @@ export function inspectSpatialTrace(m,n,plan,trace,{partial=false,captionWords}=
      for(const a of visible.filter(v=>isPovContext(v.t)))if(overlapArea(gb,a.r)>0)emit('POV_CONTEXT_CAPTION_OVERLAP',[a.t.id,g.t.id]);
     }
    }
-   if(['word-caption-v1',PHRASE_CONTRACT].includes(m.captionContract)){
-    const phrase=m.captionContract===PHRASE_CONTRACT,style=phrase?PHRASE_STYLE:STYLE;
-    if(phrase&&captionEnabled&&trace.evidence?.context?.mode==='final')emit('CINEMATIC_PREVIEW_NOT_FINAL');
+   if((m.captionContract==='word-caption-v1'||isPhraseContract(m.captionContract))){
+    const phrase=isPhraseContract(m.captionContract),style=phrase?PHRASE_STYLE:STYLE;
+    if(m.captionContract===PHRASE_CONTRACT&&captionEnabled&&trace.evidence?.context?.mode==='final')emit('CINEMATIC_PREVIEW_NOT_FINAL');
     const cap=activeCaption(captionEnabled?captionWords:[],f,m.fps,n),caps=row.captions;
     if(captionEnabled&&!Array.isArray(caps))emit('CAPTION_GEOMETRY_MISSING',[],{},'incomplete');
     else if(Array.isArray(caps)){

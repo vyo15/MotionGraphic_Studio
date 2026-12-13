@@ -1,0 +1,13 @@
+import React from 'react';
+const clamp=(n:number)=>Math.min(1,Math.max(0,n));
+const ease=(f:number,a:number,b:number)=>{const t=clamp((f-a)/(b-a));return t*t*t*(10+t*(-15+6*t));};
+export const FamilyRequestPhone:React.FC<{frame:number}>=({frame:f})=>{
+ const id='kp-family-phone-'+React.useId().replace(/[^\w-]/g,''); const arrive=ease(f,10,19); const pulse=(ease(f,10,13)-ease(f,14,18))*1.3;
+ return <g transform={`translate(${pulse} 0)`}><defs><linearGradient id={`${id}-screen`} x2=".2" y2="1"><stop stopColor="#eef0e4"/><stop offset="1" stopColor="#d7e1d5"/></linearGradient><linearGradient id={`${id}-case`} x2=".9" y2="1"><stop stopColor="#829b98"/><stop offset=".42" stopColor="#536f73"/><stop offset="1" stopColor="#2e4448"/></linearGradient><filter id={`${id}-shadow`} x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+ <rect x="7" y="15" width="294" height="390" rx="32" fill="#43382b" opacity=".23" filter={`url(#${id}-shadow)`}/><rect x="3" y="7" width="295" height="391" rx="32" fill="#504235" opacity=".12"/><rect x="3" y="5" width="294" height="390" rx="31" fill="#263b3d"/><rect x="0" y="0" width="294" height="390" rx="31" fill={`url(#${id}-case)`}/><rect x="10" y="9" width="274" height="370" rx="24" fill={`url(#${id}-screen)`}/><path d="M18 24V355" stroke="#f3f6e8" strokeWidth="2" opacity=".35" strokeLinecap="round"/><path d="M18 383Q147 391 278 382" stroke="#a8bcb2" strokeWidth="2.5" opacity=".38" strokeLinecap="round" fill="none"/><path d="M10 39Q10 9 34 9H260Q284 9 284 39V61H10Z" fill="#5b7a70"/><rect x="111" y="16" width="72" height="9" rx="5" fill="#314d49"/>
+ <text x="26" y="48" fill="#edf0e3" fontSize="22" fontWeight="600">Grup keluarga</text><path d="M27 79H267" stroke="#c6d2c4" strokeWidth="2"/>
+ <g opacity={1-arrive}><text x="147" y="154" fill="#6f8176" textAnchor="middle" fontSize="20">Percakapan keluarga</text></g>
+ <g opacity={arrive} transform={`translate(0 ${6*(1-arrive)})`}><rect x="23" y="91" width="247" height="133" rx="16" fill="#faf7eb"/><path d="M32 118L20 107L32 101Z" fill="#faf7eb"/><text x="39" y="119" fontSize="21" fill="#59766c" fontWeight="600">Abang</text><text x="39" y="153" fontSize="24" fill="#3e4f48">Kak, Dik,</text><text x="39" y="183" fontSize="24" fill="#3e4f48">pinjam uang dulu ya?</text><text x="252" y="211" textAnchor="end" fontSize="15" fill="#87958c">Baru saja</text></g>
+ <rect x="26" y="330" width="242" height="31" rx="15" fill="#f5f2e7"/><text x="43" y="351" fontSize="16" fill="#929c90">Tulis pesan</text><rect x="111" y="367" width="72" height="4" rx="2" fill="#b0bdb1"/>
+ </g>;
+};

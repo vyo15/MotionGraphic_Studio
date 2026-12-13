@@ -88,13 +88,15 @@ export function inspectMotionPlan(manifest,narration,plan){
    if(validCamera){
     const canvas={x:0,y:0,w:manifest.width,h:manifest.height};
     need(inRect(c.viewport,canvas),tag+'viewport keluar canvas');
-    if(manifest.designContract==='compact-balanced-v1'||manifest.width===1080&&manifest.height===1920)need(inRect(c.viewport,resolveSpatialProfile(manifest).safe),tag+'viewport di luar safe zone');
+    const povFull=c.framing==='pov-full-bleed';
+    if(c.framing!==undefined)need(povFull&&manifest.designContract==='compact-balanced-v1'&&object(b.pov)&&b.pov.worldId===c.worldId&&text(c.framingReason)&&Array.isArray(c.focusSamples)&&c.focusSamples.length>0,tag+'explicit POV full-bleed framing requires POV metadata and focus samples');
+    if(!povFull&&(manifest.designContract==='compact-balanced-v1'||manifest.width===1080&&manifest.height===1920))need(inRect(c.viewport,resolveSpatialProfile(manifest).safe),tag+'viewport di luar safe zone');
     if(c.focusSamples!==undefined){
      if(need(Array.isArray(c.focusSamples),tag+'focusSamples harus array'))for(const [j,s] of c.focusSamples.entries()){
       const st=tag+`focusSample ${j}: `;
       if(need(object(s)&&Number.isInteger(s.offset)&&s.offset>=0&&s.offset<len&&pose(s.pose)&&rect(s.target),st+'sample tidak valid')){
        need(inRect(s.target,{x:0,y:0,w:c.world.w,h:c.world.h}),st+'target di luar world');
-       need(inRect(projectRect(s.target,s.pose,c.viewport),c.viewport),st+'target terpotong viewport');
+       need(inRect(projectRect(s.target,s.pose,c.viewport),c.viewport),st+'target terpotong viewport');if(povFull)need(inRect(projectRect(s.target,s.pose,c.viewport),resolveSpatialProfile(manifest).visual),st+'POV focus outside visual zone');
        if(s.offset===0)need(close(s.pose,c.start,['cx','cy','zoom']),st+'pose offset 0 berbeda dari camera.start');
       }
      }
@@ -105,7 +107,7 @@ export function inspectMotionPlan(manifest,narration,plan){
   if(hand?.type==='carry'&&previous){
    const p=previous.camera;
    if(c===null||p===null)need(c===null&&p===null,tag+'carry tidak boleh reset/menghilangkan kamera');
-   else if(validCamera&&previous.validCamera)need(c.worldId===p.worldId&&close(c.world,p.world,['w','h'])&&close(c.viewport,p.viewport,['x','y','w','h'])&&close(c.start,p.end,['cx','cy','zoom']),tag+'carry camera discontinuity');
+   else if(validCamera&&previous.validCamera)need(c.worldId===p.worldId&&(c.framing??null)===(p.framing??null)&&close(c.world,p.world,['w','h'])&&close(c.viewport,p.viewport,['x','y','w','h'])&&close(c.start,p.end,['cx','cy','zoom']),tag+'carry camera discontinuity');
   }
   previous={camera:c,validCamera};
  }

@@ -6,6 +6,7 @@ import {SafeZoneGuide} from './components/SafeZoneGuide';
 import {SpatialProbe} from './qa/SpatialProbe';
 import {Guide} from './components/Guide';
 import {SoundCueTrack} from './components/SoundCueTrack';
+import {MusicTrack} from './components/MusicTrack';
 import {OpeningSoundTrack} from './components/OpeningSoundTrack';
 import {Scene01} from "./scenes/Scene01";
 import {Scene02} from "./scenes/Scene02";
@@ -20,7 +21,7 @@ import {Scene10} from "./scenes/Scene10";
 import {Scene11} from "./scenes/Scene11";
 import {Scene12} from "./scenes/Scene12";
 import {Scene13} from "./scenes/Scene13";
-export type Props={showSubtitles?:boolean;showScene01Subtitles?:boolean;showCinematicSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showVoiceover?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
+export type Props={showSubtitles?:boolean;showScene01Subtitles?:boolean;showCinematicSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showMusic?:boolean;musicGain?:number;showVoiceover?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
 export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const frame=useCurrentFrame();const segmentIndex=p.segmentIndex;const s=manifest.segments[segmentIndex];if(!s)return null;return <AbsoluteFill data-qa-root="composition"><LocalFonts/>
 {p.segmentIndex===0?<Scene01/>:null}
 {p.segmentIndex===1?<Scene02/>:null}
@@ -46,4 +47,4 @@ export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const fr
 {p.showVoiceover!==false&&p.segmentIndex===8?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-clean.wav')} startFrom={0} endAt={111} volume={1}/>:null}
 {p.showVoiceover!==false&&p.segmentIndex===9?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-clean.wav')} startFrom={111} endAt={333} volume={1}/>:null}
 {p.showVoiceover!==false&&p.segmentIndex===10?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-clean.wav')} startFrom={333} endAt={439} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} startFrom={0} endAt={242} volume={1}/>:null}<OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};
+{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} startFrom={0} endAt={242} volume={1}/>:null}<MusicTrack enabled={p.showMusic!==false} gain={p.musicGain??1} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};

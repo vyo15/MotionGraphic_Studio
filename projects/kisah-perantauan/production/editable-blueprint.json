@@ -8,66 +8,6 @@
   ],
   "nativeVisualTargets": [
     {
-      "name": "S04 — Lingkungan",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S04 — Motor di parkiran",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S04 — Laptop",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S04 — Speaker",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S04 — Paket belanja",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S04 — Abang — karakter soft",
-      "source": "src/scenes/Scene04.tsx"
-    },
-    {
-      "name": "S05 — Lingkungan",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Foto keluarga",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Printer thermal",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Surat beasiswa",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Uang tunai",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Paket",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Paket siap kirim",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — HP — satu notifikasi",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
-      "name": "S05 — Getaran notifikasi",
-      "source": "src/scenes/Scene05.tsx"
-    },
-    {
       "name": "S06 — Lingkungan",
       "source": "src/scenes/Scene06.tsx"
     },
@@ -361,6 +301,94 @@
     },
     {
       "name": "Opening — Lengan dompet",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S04 — Lingkungan",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Jam dinding",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Ambalan dan tanaman",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Meja komputer",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Monitor dan keyboard",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Gelas",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S04 — Abang — karakter soft",
+      "source": "src/components/BrotherRoomOrganic.tsx"
+    },
+    {
+      "name": "S05 — Lingkungan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Kalender",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Tanaman dan ambalan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Paket siap kirim",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Meja dan bayangan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Foto keluarga",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Printer thermal",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Buku kuliah",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Gelas",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Spidol",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Lakban",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Surat beasiswa",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Paket utama dan resi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — Dompet dan isi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "S05 — HP — satu notifikasi",
       "source": "src/components/OpeningCinematicWorld.tsx"
     }
   ],

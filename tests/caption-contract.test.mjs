@@ -23,7 +23,7 @@ test('clean display removes sentence dots commas ellipsis but preserves technica
  const player=fs.readFileSync(path.join(root,'templates/caption-review/player.html'),'utf8');assert.ok(player.includes(cleanCaptionText.toString()));
 });
 
-import {PHRASE_CONTRACT,PHRASE_STYLE,makePhrase,phraseAtFrame,validatePhraseProposal,phraseCaptionSource,cinematicLayerSource} from '../tools/caption-contract.mjs';
+import {PHRASE_CONTRACT,PHRASE_FINAL_CONTRACT,PHRASE_STYLE,makePhrase,phraseAtFrame,validatePhraseProposal,phraseCaptionSource,cinematicLayerSource} from '../tools/caption-contract.mjs';
 test('cinematic grouping helpers match offline player; explicit native preset preserves case and punctuation',()=>{
  const player=fs.readFileSync(path.join(root,'templates/caption-review/player.html'),'utf8');
  assert.ok(player.includes(makePhrase.toString()));assert.ok(player.includes(phraseAtFrame.toString()));
@@ -50,6 +50,11 @@ test('cinematic opt-in applies only to its own native preview, reuses actual WAV
  assert.equal(inspectCaptionProject(dir).status,'NATIVE_PREVIEW_ONLY');assert.equal(inspectCaptionProject(dir,{final:true}).ok,false);
  const project={dir,m:manifest,eligible:true,legacy:false},job={kind:'full',id:m.id,frames:m.durationInFrames};assert.doesNotThrow(()=>checkRenderInput(project,manifest,job,'caption-review'));assert.throws(()=>checkRenderInput(project,manifest,job,'social'),/preview only/);
  assert.throws(()=>applyCandidate(dir,candidate,review),/Track already edited/);const backup=path.join(tmp,'external-backup');assert.equal(applyCandidate(dir,candidate,review,{replace:true,backup}).status,'NATIVE_PREVIEW_ONLY');assert.ok(fs.existsSync(path.join(backup,files.track)));
+ // Separate opt-in fixture only: no real project migration or actual listening claimed.
+ const finalRoot=path.join(tmp,'final-contract'),finalDir=path.join(finalRoot,m.slug);fs.mkdirSync(finalRoot);fs.cpSync(dir,finalDir,{recursive:true});const finalManifest={...manifest,captionContract:PHRASE_FINAL_CONTRACT};json(path.join(finalDir,'motiongraphic-video.json'),finalManifest);
+ const {approve}=await import('../tools/vo-caption.mjs');assert.equal(inspectCaptionProject(finalDir).status,'NEEDS_REVIEW');assert.equal(inspectCaptionProject(finalDir,{final:true}).ok,false);assert.throws(()=>approve(finalDir,[]),/Explicit human review/);
+ approve(finalDir,['--listened','--style-reviewed','--motion-reviewed','--studio-reviewed']);assert.equal(inspectCaptionProject(finalDir,{final:true}).status,'ACC');assert.equal(JSON.parse(fs.readFileSync(path.join(finalDir,files.receipt))).captionContract,PHRASE_FINAL_CONTRACT);
+ fs.appendFileSync(path.join(finalDir,files.track),'\n// altered source\n');assert.equal(inspectCaptionProject(finalDir,{final:true}).ok,false);
  const track=path.join(dir,files.track);fs.appendFileSync(track,'\n// edited in Studio\n');assert.equal(inspectCaptionProject(dir).status,'STALE');
  json(path.join(dir,files.receipt),{status:'ACC'});assert.throws(()=>applyCandidate(dir,candidate,review,{replace:true,backup:path.join(tmp,'backup2')}),/ACC protected/);
 });
