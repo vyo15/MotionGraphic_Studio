@@ -36,7 +36,7 @@
 
 **VO asli:** “Gue dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantauan.”
 
-**Catatan dari state:** V15 opening candidate port; all visual/recording sync DRAFT. Original VO preserved.
+**Catatan dari state:** V7.0 concept direction accepted for delivery; editable source port DRAFT, native parity/listening pending. Original VO preserved; no new component ACC.
 
 ### KisahPerantauanS02 — S02 Keluarga
 
@@ -46,7 +46,7 @@
 
 **VO asli:** “Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.”
 
-**Catatan dari state:** V15 opening candidate port; all visual/recording sync DRAFT. Original VO preserved.
+**Catatan dari state:** V7.0 concept direction accepted for delivery; editable source port DRAFT, native parity/listening pending. Original VO preserved; no new component ACC.
 
 ### KisahPerantauanS03 — S03 Ngirit — opsi C
 
@@ -56,7 +56,7 @@
 
 **VO asli:** “Pas ekonomi keluarga jatuh, gue mati-matian ngirit.”
 
-**Catatan dari state:** V15 opening candidate port; all visual/recording sync DRAFT. Original VO preserved.
+**Catatan dari state:** V7.0 concept direction accepted for delivery; editable source port DRAFT, native parity/listening pending. Original VO preserved; no new component ACC.
 
 ### KisahPerantauanS04 — S04 Abang boros
 
@@ -66,7 +66,7 @@
 
 **VO asli:** “Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V7.0 concept direction accepted for delivery; editable source port DRAFT, native parity/listening pending. Original VO preserved; no new component ACC.
 
 ### KisahPerantauanS05 — S05 Permintaan uang
 
@@ -76,7 +76,7 @@
 
 **VO asli:** “Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V7.0 concept direction accepted for delivery; editable source port DRAFT, native parity/listening pending. Original VO preserved; no new component ACC.
 
 ### KisahPerantauanS06 — S06 Kos berdua
 
