@@ -1,7 +1,7 @@
 {
   "status": "ASR_CANDIDATE_UNVERIFIED",
   "source": "production/VO-TIMELINE.json",
-  "notes": "Script text normalized to ASR token order; compound anak-laki-laki split, transcript misspellings corrected. Timing requires listening review; not FINAL caption ACC.",
+  "notes": "User ACC 2026-12-14 for source VO and existing clean cinematic subtitle baseline; explicit timing/emotional refinement requested. Current candidate preserves wording, typography, palette, existing accent phrases, fade, audio and duration. Four current WAV hashes matched VO-TIMELINE. ASR remains candidate (word outside playback: rasanya; final EOF timing review), acoustic frame RMS and dialogue EDL used to identify pauses and split anchor. No new sync/final ACC; listening/native review pending.",
   "cues": [
     {
       "start": 1,
@@ -22,7 +22,7 @@
       "accent": "bertahan hidup"
     },
     {
-      "start": 142,
+      "start": 168,
       "end": 210,
       "text": "Sebagai anak bungsu,",
       "accent": "anak bungsu"
@@ -40,16 +40,16 @@
       "accent": "masa jaya"
     },
     {
-      "start": 304,
+      "start": 327,
       "end": 365,
       "text": "Pas ekonomi keluarga jatuh,",
-      "accent": "ekonomi keluarga jatuh"
+      "accent": "jatuh"
     },
     {
       "start": 365,
       "end": 418,
       "text": "gue mati-matian ngirit.",
-      "accent": "mati-matian ngirit"
+      "accent": "mati-matian"
     },
     {
       "start": 432,
@@ -76,7 +76,7 @@
       "accent": "boros"
     },
     {
-      "start": 581,
+      "start": 586,
       "end": 615,
       "text": "Dia sering minta uang",
       "accent": ""
@@ -94,7 +94,7 @@
       "accent": "gak pernah dibalikin"
     },
     {
-      "start": 695,
+      "start": 699,
       "end": 723,
       "text": "Di perantauan,",
       "accent": ""
@@ -109,10 +109,10 @@
       "start": 766,
       "end": 801,
       "text": "berdua sama temen.",
-      "accent": "berdua"
+      "accent": ""
     },
     {
-      "start": 801,
+      "start": 803,
       "end": 831,
       "text": "Sedangkan abang gue",
       "accent": ""
@@ -120,13 +120,13 @@
     {
       "start": 831,
       "end": 880,
-      "text": "ngekos di tempat luas sendirian.",
+      "text": "ngekos di tempat\nluas sendirian.",
       "accent": "luas sendirian"
     },
     {
-      "start": 880,
+      "start": 890,
       "end": 934,
-      "text": "Padahal, motor sama laptopnya aja",
+      "text": "Padahal, motor sama\nlaptopnya aja",
       "accent": ""
     },
     {
@@ -166,7 +166,7 @@
       "accent": ""
     },
     {
-      "start": 1178,
+      "start": 1184,
       "end": 1208,
       "text": "Gue senang banget,",
       "accent": "senang banget"
@@ -179,50 +179,50 @@
     },
     {
       "start": 1248,
-      "end": 1295,
+      "end": 1284,
       "text": "buat kasih kabar baik.",
       "accent": "kabar baik"
     },
     {
       "start": 1295,
-      "end": 1352,
+      "end": 1344,
       "text": "Tapi, responnya malah bilang:",
       "accent": ""
     },
     {
-      "start": 1352,
-      "end": 1406,
-      "text": "\"Jangan lupa kasih abang.\"",
+      "start": 1344,
+      "end": 1379,
+      "text": "\"Jangan lupa",
+      "accent": ""
+    },
+    {
+      "start": 1379,
+      "end": 1405,
+      "text": "kasih abang.\"",
       "accent": "kasih abang"
     },
     {
-      "start": 1406,
-      "end": 1464,
+      "start": 1405,
+      "end": 1459,
       "text": "Detik itu juga, gue nangis.",
-      "accent": "gue nangis"
+      "accent": ""
     },
     {
-      "start": 1464,
+      "start": 1469,
       "end": 1508,
       "text": "Capek banget rasanya.",
       "accent": "Capek banget"
     },
     {
       "start": 1512,
-      "end": 1576,
+      "end": 1573,
       "text": "Sekarang, gue memaafkan.",
       "accent": "memaafkan"
     },
     {
-      "start": 1576,
-      "end": 1610,
-      "text": "Mungkin ada alasan",
-      "accent": ""
-    },
-    {
-      "start": 1610,
+      "start": 1573,
       "end": 1634,
-      "text": "di balik sikap Bapak",
+      "text": "Mungkin ada alasan\ndi balik sikap Bapak",
       "accent": ""
     },
     {
@@ -241,7 +241,7 @@
       "start": 1724,
       "end": 1752,
       "text": "sampai sekarang.",
-      "accent": "sampai sekarang"
+      "accent": ""
     }
   ]
 }

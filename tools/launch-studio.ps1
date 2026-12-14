@@ -5,10 +5,13 @@ $runtime = Join-Path (Split-Path -Parent $root) 'MotionGraphic-Studio-Backups\Ru
 New-Item -ItemType Directory -Force -Path $runtime | Out-Null
 $processFile = Join-Path $runtime 'studio-process.json'
 $url = 'http://127.0.0.1:3000'
-function Is-Ready {
+function Is-Ready($record) {
   try {
-    $response = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 2
-    return ($response.StatusCode -eq 200 -and $response.Content -match 'remotion')
+    if (!$record.session) {return $false}
+    $proof = Get-Content -LiteralPath (Join-Path $root 'tmp\studio-source-revision.json') -Raw | ConvertFrom-Json
+    $response = Invoke-WebRequest -Uri ($url + '/__mg-studio-revision.json?v=' + [guid]::NewGuid()) -UseBasicParsing -TimeoutSec 2
+    $build = $response.Content | ConvertFrom-Json
+    return ($response.StatusCode -eq 200 -and $build.session -eq $record.session -and $proof.data.session -eq $record.session -and $build.buildId -eq $proof.data.buildId -and $build.revision -eq $proof.data.revision -and $build.stable -eq $true -and $build.mismatchedInputs -eq 0 -and $build.entryObserved -eq $true)
   } catch {return $false}
 }
 function Same-Process($record) {
@@ -22,10 +25,14 @@ if(Test-Path -LiteralPath $processFile){
   try {$record=Get-Content -LiteralPath $processFile -Raw | ConvertFrom-Json} catch {}
 }
 if (Same-Process $record) {
-  if (Is-Ready) {Start-Process $url;exit 0}
+  if (!$record.session) {Write-Host 'Legacy session: tutup Studio lama sebelum membuka ulang.';exit 1}
+  if (Is-Ready $record) {Start-Process $url;exit 0}
   Write-Host 'Remotion Studio sedang disiapkan...' -ForegroundColor Yellow
 } else {
-  if (Is-Ready) {
+  $occupied=$false
+  $client=New-Object Net.Sockets.TcpClient
+  try {$client.Connect('127.0.0.1',3000);$occupied=$true} catch {} finally {$client.Dispose()}
+  if ($occupied) {
     Write-Host 'Port 3000 sudah berisi Remotion Studio lain. Tutup server lama sebelum membuka Master ini.' -ForegroundColor Yellow
     Read-Host 'Tekan Enter untuk menutup'
     exit 1
@@ -35,12 +42,14 @@ if (Same-Process $record) {
   $stdout = Join-Path $runtime "remotion-$stamp.out.log"
   $stderr = Join-Path $runtime "remotion-$stamp.err.log"
   $env:MOTION_STUDIO_LAUNCHER='1'
+  $session=[guid]::NewGuid().ToString()
+  $env:MG_STUDIO_SESSION=$session
   $p=Start-Process -FilePath $cmd -ArgumentList '/d','/c','npm run dev' -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
-  @{pid=$p.Id;root=$root;started=$p.StartTime.ToUniversalTime().ToString('o');stdout=$stdout;stderr=$stderr} | ConvertTo-Json | Set-Content -LiteralPath $processFile -Encoding UTF8
+  @{pid=$p.Id;root=$root;session=$session;started=$p.StartTime.ToUniversalTime().ToString('o');stdout=$stdout;stderr=$stderr} | ConvertTo-Json | Set-Content -LiteralPath $processFile -Encoding UTF8
   $record=Get-Content -LiteralPath $processFile -Raw | ConvertFrom-Json
 }
 for($i=0;$i -lt 150;$i++) {
-  if(Is-Ready){Start-Process $url;exit 0}
+  if(Is-Ready $record){Start-Process $url;exit 0}
   Start-Sleep -Seconds 2
   if(!(Same-Process $record)){break}
 }

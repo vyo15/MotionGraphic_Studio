@@ -6,25 +6,25 @@
 - **Visual:** 0/13 LOCKED · 0/13 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** draft
 - **Storyboard approval (state):** draft
-- **Rekaman:** all-recorded-S01-S12-review · **Final:** tidak tersedia
+- **Rekaman:** all-recorded-S01-S12-user-ACC-sync-review · **Final:** tidak tersedia
 
 ## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI
 
 | Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |
 |---|---|---|---|---|---|
-| KisahPerantauanS01 | 0.00s–4.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS02 | 4.73s–10.13s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS03 | 10.13s–14.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS04 | 14.33s–19.53s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS05 | 19.53s–23.20s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS06 | 23.20s–26.90s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS07 | 26.90s–29.50s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS08 | 29.50s–35.63s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS09 | 35.63s–39.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS12 | 50.33s–60.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
-| KisahPerantauanS13 | 60.33s–64.33s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-review | BELUM FINAL ACC |
+| KisahPerantauanS01 | 0.00s–4.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS02 | 4.73s–10.13s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS03 | 10.13s–14.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS04 | 14.33s–19.53s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS05 | 19.53s–23.20s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS06 | 23.20s–26.90s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS07 | 26.90s–29.50s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS08 | 29.50s–35.63s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS09 | 35.63s–39.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS12 | 50.33s–60.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS13 | 60.33s–64.33s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -32,7 +32,7 @@
 
 - **Waktu:** 0.00s–4.73s (142 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Gue dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantauan.”
 
@@ -42,7 +42,7 @@
 
 - **Waktu:** 4.73s–10.13s (162 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.”
 
@@ -52,7 +52,7 @@
 
 - **Waktu:** 10.13s–14.33s (126 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Pas ekonomi keluarga jatuh, gue mati-matian ngirit.”
 
@@ -62,7 +62,7 @@
 
 - **Waktu:** 14.33s–19.53s (156 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.”
 
@@ -72,7 +72,7 @@
 
 - **Waktu:** 19.53s–23.20s (110 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.”
 
@@ -82,7 +82,7 @@
 
 - **Waktu:** 23.20s–26.90s (111 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Di perantauan, gue ngekos di kamar sempit berdua sama temen.”
 
@@ -92,7 +92,7 @@
 
 - **Waktu:** 26.90s–29.50s (78 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sedangkan abang gue ngekos di tempat luas sendirian.”
 
@@ -102,7 +102,7 @@
 
 - **Waktu:** 29.50s–35.63s (184 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai. Tapi, Bapak tetap aja beliin.”
 
@@ -112,7 +112,7 @@
 
 - **Waktu:** 35.63s–39.33s (111 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sampai akhirnya, gue berhasil dapat beasiswa sambil jualan.”
 
@@ -122,7 +122,7 @@
 
 - **Waktu:** 39.33s–46.73s (222 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Gue senang banget, langsung telepon Bapak buat kasih kabar baik. Tapi, responnya malah bilang: "Jangan lupa kasih abang."”
 
@@ -132,7 +132,7 @@
 
 - **Waktu:** 46.73s–50.33s (108 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Detik itu juga, gue nangis. Capek banget rasanya.”
 
@@ -142,7 +142,7 @@
 
 - **Waktu:** 50.33s–60.33s (300 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sekarang, gue memaafkan. Mungkin ada alasan di balik sikap Bapak yang gak gue pahamin. Tapi, sesaknya masih keingat sampai sekarang.”
 
@@ -152,7 +152,7 @@
 
 - **Waktu:** 60.33s–64.33s (120 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 

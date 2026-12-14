@@ -85,3 +85,14 @@ test('official archived project may be removed by sync; surviving project remain
   assert.ok(fs.existsSync(path.join(tmp,'projects/active-one/motiongraphic-video.json')));
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
+
+test('VO Guide isolation handles actual project caption switches without changing original props',async()=>{
+ const {createRequire}=await import('node:module');const require=createRequire(import.meta.url);
+ const {buildSync}=require('esbuild');const result=buildSync({entryPoints:[path.join(ROOT,'src/FullPreviewComposition.tsx')],bundle:true,platform:'node',format:'cjs',packages:'external',write:false});
+ const module={exports:{}};new Function('module','exports','require',result.outputFiles[0].text)(module,module.exports,require);
+ const {voiceGuideVideoProps}=module.exports;
+ const p={showSubtitles:false,showScene01Subtitles:true,showCinematicSubtitles:true,showFinalCaptions:true,showVoiceOver:true,voiceoverGain:.7,showSfx:true,title:'LOCKED'};
+ const actual=voiceGuideVideoProps(p);assert.deepEqual(actual,{...p,showScene01Subtitles:false,showCinematicSubtitles:false,showFinalCaptions:false});assert.equal(p.showCinematicSubtitles,true);
+ assert.deepEqual(voiceGuideVideoProps({showOnScreenCaptions:true,showSubtitles:false,scene01ShowCaptions:true,scene03ShowTextVO:true,showCaptions:true,showMusic:true}),{showOnScreenCaptions:false,showSubtitles:true,scene01ShowCaptions:false,scene03ShowTextVO:false,showCaptions:false,showMusic:true});
+ assert.deepEqual(voiceGuideVideoProps({title:'No toggles'}),{title:'No toggles'});
+});

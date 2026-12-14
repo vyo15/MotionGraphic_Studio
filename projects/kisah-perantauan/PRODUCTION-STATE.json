@@ -7,7 +7,7 @@
   "phase": "motion-preview-review",
   "scriptApproval": "draft",
   "storyboardApproval": "draft",
-  "voiceOverStatus": "all-recorded-S01-S12-review",
+  "voiceOverStatus": "all-recorded-S01-S12-user-ACC-sync-review",
   "scenes": [
     {
       "id": "KisahPerantauanS01",
@@ -192,7 +192,7 @@
       "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
     }
   ],
-  "notes": "User explicitly accepted the VoxCPM recordings only (2026-12-13); all visual scenes are DRAFT, VO sync and captions not ACC. V14 Concept Preview is the visual reconstruction reference, not a native approval.",
+  "notes": "User explicitly accepted the VoxCPM recordings only (2026-12-13); all visual scenes are DRAFT, VO sync and captions not ACC. V14 Concept Preview is the visual reconstruction reference, not a native approval.\n2026-12-14: user explicitly ACC VO and existing clean VO subtitles. Accepted recording bytes and subtitle design/wording retained; user opened timing/emotional synchronization refinement. New timing and motion remain DRAFT, not visual/sync/final ACC.",
   "decisionLog": [
     {
       "date": "2026-12-12",
@@ -238,6 +238,11 @@
       "date": "2026-12-14",
       "scope": "S06 V7.9 Humble Living + blank hotfix",
       "decision": "User requested FILE CHANGE ONLY after reviewing live coding. Replace S06 vector component with same geometry/camera/materials; eliminate duplicate lens ID, preserve existing caption/VO/timing and all other scenes. No native visual or sync ACC."
+    },
+    {
+      "date": "2026-12-14",
+      "scope": "S01–S12 VO and clean subtitle baseline ACC; emotional sync refinement",
+      "decision": "User: \"oke untuk vo dan subtitle vo sudah acc sekarang sesuaikan agar sesuai dengan vo untuk subtitlenya pas feelnya biar makin kena.\" Preserve accepted WAV, exact caption wording and clean style, record baseline caption SHA and audio SHA in QA report; new timing/grouping and S10 reaction candidate for review. No visual or final ACC, no native listening claim."
     }
   ]
 }

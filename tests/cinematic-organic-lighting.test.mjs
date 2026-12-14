@@ -18,3 +18,41 @@ test('receiver shadow continuously leaves contact on lift, follows light and ret
 test('local light transforms reverse object rotation and mirror, not the actual world light',()=>{
  for(const mirror of [true,false])for(const angle of [-90,0,45,180]){const w=worldLight(),d=localLightDirection(w.direction,angle,mirror),a=angle*Math.PI/180,x=d.x*(mirror?-1:1);near(x*Math.cos(a)-d.y*Math.sin(a),w.direction.x);near(x*Math.sin(a)+d.y*Math.cos(a),w.direction.y);}
 });
+
+// Adaptive color is opt-in; numeric behavior does not certify visual/emotional quality.
+import {mixColor,mixPerceptualColor,gradeMaterialColor} from '../templates/production-toolkit/src/pov/shading.mjs';
+const hexPattern=/^#[0-9a-f]{6}$/i;
+const gray=n=>'#'+n.toString(16).padStart(2,'0').repeat(3);
+test('legacy RGB mixer remains unchanged; perceptual blend endpoints, neutral and identity',()=>{
+ assert.equal(mixColor('#000000','#ffffff',.5),'#808080');
+ assert.equal(mixPerceptualColor('#000000','#ffffff',.5),'#636363');
+ assert.equal(mixPerceptualColor('#F0A060','#102030',-1),'#F0A060');
+ assert.equal(mixPerceptualColor('#F0A060','#102030',2),'#102030');
+ assert.equal(mixPerceptualColor('#AaBbCc','#aabbcc',.5),'#AaBbCc');
+ assert.throws(()=>mixPerceptualColor('#fff','#ffffff',0));assert.throws(()=>mixPerceptualColor('#000000','#ffffff',NaN));
+});
+test('material grade preserves identity/protected colors, validates finite parameters',()=>{
+ for(const base of ['#000000','#FFFFFF','#D4A485','#527D91','#B58A62','#EDE3D0']){
+  assert.equal(gradeMaterialColor(base),base);
+  assert.equal(gradeMaterialColor(base,{midtone:.1,contrast:.5,chroma:1.4,strength:0}),base);
+  assert.equal(gradeMaterialColor(base,{midtone:.12,contrast:.5,chroma:1.4}),gradeMaterialColor(base,{midtone:12,contrast:5,chroma:14}));
+ }
+ for(const key of ['midtone','contrast','chroma','strength'])assert.throws(()=>gradeMaterialColor('#abcdef',{[key]:Infinity}));
+ assert.throws(()=>gradeMaterialColor('red'));assert.equal(gradeMaterialColor('#000000',{midtone:.12}),'#000000');assert.equal(gradeMaterialColor('#ffffff',{midtone:-.12,contrast:.5}),'#ffffff');
+});
+test('bounded tonal controls keep grayscale neutral, monotonic and endpoints intact',()=>{
+ for(const midtone of [-.12,0,.12])for(const contrast of [-.5,0,.5]){
+  let last=-1;for(let i=0;i<=255;i++){
+   const out=gradeMaterialColor(gray(i),{midtone,contrast,chroma:1.4});assert.match(out,/^#([0-9a-f]{2})\1\1$/);
+   const n=parseInt(out.slice(1,3),16);assert.ok(n>=last,`${midtone},${contrast},${i}: ${n}<${last}`);last=n;
+  }assert.equal(last,255);
+ }
+});
+test('perceptual and grade outputs remain in sRGB gamut, deterministic across risk colors and transition direction',()=>{
+ const samples=['#ff0000','#00ff00','#0000ff','#00ffff','#ff00ff','#ffff00','#E4B394','#514B47','#F5E8D0'];
+ for(const a of samples)for(const b of samples)for(let i=0;i<=20;i++){
+  const t=i/20,c=mixPerceptualColor(a,b,t);assert.match(c,hexPattern);assert.equal(c,mixPerceptualColor(a,b,t));
+  const reverse=mixPerceptualColor(b,a,1-t);for(const j of [1,3,5])assert.ok(Math.abs(parseInt(c.slice(j,j+2),16)-parseInt(reverse.slice(j,j+2),16))<=1);
+  const g=gradeMaterialColor(c,{midtone:.12,contrast:.5,chroma:1.4,strength:t});assert.match(g,hexPattern);assert.equal(g,gradeMaterialColor(c,{midtone:.12,contrast:.5,chroma:1.4,strength:t}));
+ }
+});

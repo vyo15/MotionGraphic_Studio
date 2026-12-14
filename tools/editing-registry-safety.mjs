@@ -1,25 +1,6 @@
-/** Fast, non-mutating readiness checks for the existing Studio registry.
- * No installs, sync, QA, backup or export. Not a proof of visual quality or asset freshness. */
+/** Editing-only registry safety; never a production QA receipt. */
 import fs from 'node:fs';
 import path from 'node:path';
-import {spawnSync} from 'node:child_process';
-
-export function checkProdReady(root){
- const file=p=>path.join(root,p);
- if(fs.existsSync(file('motiongraphic-video.json')))throw Error('Manifest video ditemukan di root Master; periksa lokasi project dan backup.');
- for(const p of ['node_modules/@remotion/cli/remotion-cli.js','src/index.ts','src/Root.tsx','library/catalog.json','library/.studio-generated-state.json']){
-  if(!fs.existsSync(file(p)))throw Error('File persiapan belum ada: '+p);
- }
- // Unsaved-to-manifest native Props edits must not be silently treated as synced.
- const state=JSON.parse(fs.readFileSync(file('library/.studio-generated-state.json'),'utf8'));
- const normalize=s=>s.replace(/\r\n/g,'\n');
- if(typeof state.rootText!=='string'||normalize(state.rootText)!==normalize(fs.readFileSync(file('src/Root.tsx'),'utf8')))throw Error('Registrasi Root berubah sejak sync terakhir.');
- for(const [script,args] of [['check-sync-state.mjs',[]],['validate-library.mjs',['--require-mirror']]]){
-  const r=spawnSync(process.execPath,[file('tools/'+script),...args],{cwd:root,stdio:'inherit',windowsHide:true});
-  if(r.error)throw r.error;
-  if(r.status!==0)throw Error('Pemeriksaan kesiapan gagal: '+script);
- }
-}
 
 /** Editing-only fallback after a read-only project preflight failure. Last registry is not proof of current scene parity. */
 export function assertSafeEditingRegistry(root){

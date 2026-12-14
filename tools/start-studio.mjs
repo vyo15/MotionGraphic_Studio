@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /** Single editor: native Remotion Studio. Master preparation and the native session share one workspace lease. */
 import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+import {assertStudioPortFree,prepareStudioRevision,observeStudioRevision,studioPort} from './studio-source-integrity.mjs';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve,join} from 'node:path';
 import {enterWorkspace,trackWorkspaceChild} from './production-lock.mjs';
@@ -9,8 +11,10 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 // On Windows this avoids DEP0190 and argument quoting issues.
 const cli=join(root,'node_modules','@remotion','cli','remotion-cli.js');
 const flags=process.argv.slice(2);
-if(flags.length && (flags.length!==1||!['--prod','--prepare'].includes(flags[0]))){console.error('[STUDIO] Opsi tidak dikenal. Gunakan npm run dev.');process.exit(1);}
+if(flags.length && (flags.length!==1||flags[0]!=='--prepare')){console.error('[STUDIO] Opsi tidak dikenal. Gunakan npm run dev.');process.exit(1);}
 let syncPending=false;
+try{await assertStudioPortFree();}catch(e){console.error('[STUDIO] '+e.message);process.exit(1);}
+for(const name of ['remotion.config.ts','remotion.config.js'])if(fs.existsSync(join(root,name))){console.error('[STUDIO] Custom config found: '+name+'; review integration before using verified dev config. Existing config preserved.');process.exit(1);}
 try{enterWorkspace(root);}catch(e){console.error('[STUDIO] '+e.message);process.exit(1);}
 {
  const {terminateOwnedChild}=await import('./run-regression.mjs');
@@ -24,12 +28,14 @@ try{enterWorkspace(root);}catch(e){console.error('[STUDIO] '+e.message);process.
  clearInterval(heartbeatTimer);prep.off('message',heartbeat.activity);clearTimeout(stopTimer);process.off('SIGINT',stop);process.off('SIGTERM',stop);
  if(cancelled||result.code!==0){console.error('[STUDIO] Persiapan gagal/dibatalkan: '+(result.error?.message??result.signal??result.code));process.exit(cancelled||result.signal?130:1);}
 }
-const args=['studio','src/index.ts','--port','3000'];
+let revision;
+try{await assertStudioPortFree();revision=prepareStudioRevision(root);}catch(e){console.error('[STUDIO] '+e.message);process.exit(1);}
+const args=['studio','src/index.ts','--port',String(studioPort),...revision.args];
 if(process.env.MOTION_STUDIO_LAUNCHER==='1')args.push('--no-open');
-console.log('[REMOTION STUDIO] Satu editor: http://127.0.0.1:3000');
+console.log('[REMOTION STUDIO] Workspace: '+fs.realpathSync(root)+' | target http://127.0.0.1:'+studioPort+' | menunggu bukti native build.');
 console.log('[REMOTION STUDIO] Tidak menjalankan Hub, Visual Editor, atau Easy Editor.');
-let watcher=null,spatial=null,asr=null;
-function closeWatchers(){asr?.close();spatial?.close();watcher?.close()}
+let watcher=null,spatial=null,asr=null,observer=null;
+function closeWatchers(){observer?.close();asr?.close();spatial?.close();watcher?.close()}
 try{
  const {startAutoSync}=await import('./auto-sync-watch.mjs');
  const {startAutoSpatial}=await import('./auto-spatial.mjs');
@@ -42,11 +48,13 @@ try{
  spatial=process.env.MOTION_STUDIO_AUTO_SPATIAL==='0'?null:startAutoSpatial({root,isIdle:()=>watcher.isIdle()&&asr.isIdle()});
  console.log(spatial?'[AUTO SPATIAL] Sampling otomatis setelah source stabil; full/final melalui menu.':'[AUTO SPATIAL] Nonaktif.');
 }catch(e){closeWatchers();console.error('[STUDIO] Watcher gagal: '+e.message);process.exitCode=1;throw e;}
-const child=spawn(process.execPath,[cli,...args],{cwd:root,stdio:'inherit',windowsHide:false});
+const child=spawn(process.execPath,[cli,...args],{cwd:root,stdio:'inherit',windowsHide:false,env:{...process.env,MG_STUDIO_SESSION:revision.session,MG_STUDIO_CACHE_BYPASS:revision.disableCache?'1':'0'}});
 trackWorkspaceChild(root,child);
+console.log('[REMOTION STUDIO] Native PID: '+child.pid);
+observer=observeStudioRevision(root,revision.session);
 let stopping=false;
 child.on('error',e=>{closeWatchers();console.error('[REMOTION] Gagal memulai: '+e.message);process.exitCode=1});
-child.on('close',(code,signal)=>{closeWatchers();process.exitCode=stopping||signal?130:code??1});
+child.on('close',(code,signal)=>{closeWatchers();process.exitCode=stopping||signal?130:code===0&&!observer?.hasMatched()?1:code??1;if(!stopping&&code===0&&!observer?.hasMatched())console.error('[STUDIO] Native process exited without verified build.')});
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{
  if(stopping)return;stopping=true;closeWatchers();
  if(child.pid)try{child.kill(signal);}catch(e){console.warn('[STUDIO] Stop pending: '+e.message);}

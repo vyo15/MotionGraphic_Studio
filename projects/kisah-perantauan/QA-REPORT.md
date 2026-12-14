@@ -178,3 +178,148 @@ Master Read Receipt PARTIAL: same PROJECT_CONTEXT ZIP SHA-256 7eed8b69f7504fc628
 - Master Read Receipt PARTIAL, same ZIP identity as prior review; re-opened READ-FIRST, HISTORY, AGENTS, PRODUCTION-RULES, project AGENTS, Preview Contract and QA Checklist delivery sections, state, recovery inventory, target/shared source diff and sound cue inventory. Master 2.0.0 / Remotion 4.0.549. Prior visual module receipt retained; no new creative build. Scope S09–S13, [1069,1930). Shared branches and caption routing reviewed for non-ending paths; native pixel parity outside scope still not tested. Manifest, scene 01–08 files, VO/audio assets, narration, state and Master unchanged. No generated board, deletion, renderer or new ACC.
 - Actual static validator: 109 files, 0 FAIL/0 WARN. Motion-plan metadata PASS, static layer-instance check 0 FAIL/0 WARN. Prior V8.3 target TypeScript PASS from preview; not repeated here. Strict production gate initially 174 FAIL, after five sound inventory name documentation corrections 169 FAIL/0 WARN (whole project, not pixel defects). Remaining: draft stage, subtitle preset, cover anchor policy, invalid spatial capture identity, stale/missing bindings and declared boundary/overlap issues. Native spatial recapture, production stage, full/segment render parity, GUI Save/reload, sync/listening and full regression not verified. No fabricated spatial refresh, no validator bypass; DRAFT source delivery only, not production-ready.
 - Use only against unchanged base PC project; close Studio and back up before copying root-relative changed files. Native review after Replace is required. Scope proof performed on isolated context copies; no PC files or actual installed runtime were accessed.
+
+## 2026-12-14 — Clean Cinematic VO Caption (FILE CHANGE ONLY, DRAFT)
+- Master Read Receipt PARTIAL: actual PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261214-184344(1).zip`, SHA-256 `971e333d87ecf2db0a73b33770f34ab66f635dbb544445eaf8e2a5324bc7277e`; Master 2.0.0, Remotion 4.0.549. READ-FIRST → HISTORY → root AGENTS → PRODUCTION-RULES reopened, project AGENTS/manifest/scope/script/storyboard/state/board/narration and active Video/SegmentVideo/Guide/phrase cues inspected; context/handoff headers, Design System v2.1 caption section, Final Caption Workflow (cinematic/legacy sections), QA Checklist v2.0 and Preview Contract delivery sections applied. Targeted scope only; native, listening, GUI and unrelated creative modules not verified; new VO, motion redesign, SEO and final ACC N/A.
+- Scope: S01–S12 subtitle presentation and caption-specific backing gradients in S04/S07/S08. S13 silent cover unchanged. One SVG screen-space track, Inter 40px/500 and selective 600 accent, center (520,1505) with central baseline and 48px line separation, 3-frame soft opacity fade, transparent/no backing gradient/shadow/stroke. Existing ivory/gold and photo-adaptive brown palette retained at cue boundaries. Removed the two explicitly caption-only gradient definitions and overlays from BrotherRoomOrganic and ConnectedRoomOrganic; keep world vignette, materials, camera, contact/cast shadows and lighting. Narrowed S03 accents; removed redundant accents on three cues; 20 of 40 accented. Two additional semantic two-line wraps, no spoken text change. No scene, VO, audio, narration, manifest, production-state or Master change. No caption contract migration or ACC.
+- PASS source/type: offline dependency install from included cache; target-project strict tsc exit 0; `node tools/validate-addon.mjs projects/kisah-perantauan --syntax` 109 files, 0 FAIL, 0 WARN. `qa-captions` returns LEGACY (not final caption certification).
+- PASS source-level deterministic React SSR test for all 1,930 global frames: 1,711 active, 219 empty; exactly one active caption when expected, no stroke/shadow/gradient/rect/filter in Guide, one font size/anchor, disabled always empty, lines match cue data, all silent and cover frames empty. 40 cue intervals and normalized texts equal base; local Inter variable font width estimate maximum 516.3px under 800px, valid accents and at most two lines. Full and segment call same Guide with global offset in unchanged source. Native pixel parity NOT verified.
+- BELUM DIUJI visual/technical: native Remotion bundle succeeded in isolated scratch registration of existing Video and SegmentVideo; Chromium selectComposition failed `net::ERR_BLOCKED_BY_ADMINISTRATOR` at localhost:3000, before frame render. No bypass, screenshots/MP4/GUI evidence or native render PASS. Actual text/background contrast, overlap, motion and visual adaptation need native review. Existing spatial metadata/capture identity not regenerated; known whole-project strict QA blockers not claimed resolved. Audio/listening NOT VERIFIED; all 40 ASR candidate times retained, including six scene-crossing cues and short reading-time candidates, to avoid inventing alignment/retiming the approved VO. Timing/group-duration refinement remains pending actual listening review. Creative/audience/visual quality remains DRAFT, not a retention or ACC claim.
+- Direct source delivery requested; no preview requested in this turn. Back up current PC project and close Studio before Replace, only against matching context base; five changed files, no generated files/deletions, exact root-relative paths. Scope verified against pristine ZIP via existing verifyDeliveryScope prior to packaging.
+
+## 2026-12-14 — S10 replacement dialogue (DRAFT FILE CHANGE ONLY)
+- Master Read Receipt PARTIAL: PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261214-200445.zip`, SHA-256 `b0e97296e7f76168bd89faa67bfdd4e519cd28d1cbbf32230cabd3f887fab15d`, Master 2.0.0 / Remotion 4.0.549. Core READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, project scope/manifest/script/storyboard/state/board/narration, active Video/SegmentVideo/Guide/EndingCinematicWorld, VO timeline/EDL/ASR index, VO Universal Workflow, VO Naturalization v1.2.0, Sound Direction v2.5, Scene VO ACC v1.0, Final Caption Workflow and QA delivery sections reviewed for this scope. No new ACC. Unrelated visual/SEO/creative production N/A.
+- User supplied replacement MP3 for “Jangan lupa kasih abang.” Original input and exact pre-edit active WAV backed up in production/vo-original. Decode MP3 48 kHz mono; gentle zero-phase 70 Hz high-pass, gain -0.215 dB matched to old dialogue active RMS, remove 390 ms low-energy internal gap (0.970–1.360 s) with 8 ms edge fades; 12 ms head / 25 ms tail fades. No speed, pitch, formant change or blanket processing; no aggressive noise gate/denoise because stationary noise not established. MP3 conversion to PCM does not restore lost information. Residual reverb/noise and subjective naturalness not certified. Processed clip 1.890 s, inserted at local 9.240 s (global 44.873 s), ending at local 11.130 s. Exact retained PCM verified outside local 9.140–11.180 s. Original 701760 samples / 14.620 s at 48 kHz preserved; output peak -3.03 dBFS (dialogue), entire track -3.01 dBFS, zero clipped samples. All other VO, music, SFX, visual source, scene durations, manifest, narration, state and Master preserved. Prior ASR is historical/stale for changed track; no fake ASR or generated-file edit. Dev regenerates inventory and attempts new ASR; do not apply stale ASR or auto-retime.
+- Local caption boundary proposal only: preceding cue ends 1347; replacement cue [1347,1403), next cue starts 1405; all other times, strings, styles retained. EndingCinematicWorld reaction begins local frame 283 / global 1352 and continues through phone-lowering beat; replacement overlaps this existing reaction window, no downstream retime. Full and segment reference same unchanged active path and original offsets. Actual word alignment, AV native render, visual/listening final QA and GUI not verified. Audio audition clips supplied separately for review.
+- Actual static validator 111 files, 0 FAIL/0 WARN (`node tools/validate-addon.mjs projects/kisah-perantauan --syntax`); motion plan metadata PASS only. FFmpeg decode PASS; PCM outside splice bit-exact. Scope verification performed against independently extracted base before delivery. No deletions, no generated files, no final approval. Backup and stop Studio before Replace, use current exact base, restart dev. Native visual/listening review required.
+
+## 2026-12-14 — S10 latest replacement dialogue (supersedes prior take, DRAFT)
+- Read receipt PARTIAL: PROJECT_CONTEXT 200445 SHA-256 b0e97296e7f76168bd89faa67bfdd4e519cd28d1cbbf32230cabd3f887fab15d; Master 2.0.0 / Remotion 4.0.549. Reopened core rules, project manifest/scope/state/board/narration, active full/segment playback, original WAV, EDL and caption, relevant audio/caption rules. Prior FILE CHANGE ONLY also opened. No new ACC. Native AV/ASR pending.
+- Latest MP3 SHA-256 141cde9706b7ceba83c5f32d7238d2f2375fbc07e5c3983c414abe3c6c43b5a2 replaces previous take at same original input path. Active WAV rebuilt from exact pre-replacement base, not layered on old dialogue. Retain pre-edit backup (not playback). Source 2.424 s; trim first 40ms, internal low-energy interval 1.210–1.430 s, last 124ms; 70Hz high-pass, +0.094dB gain capped at -3dBFS, edge fades. No speed or pitch change; 2.040s clip. No promise of zero residual noise or subjective quality. WAV PCM24 mono 48kHz. Outside local sample interval [438720,536640), exact original PCM retained. Output 701760 samples / 14.620 s, zero clipping. New caption anchor [1344,1405), neighboring boundaries adjusted only, all other cue text/style unchanged. Source timeline and full/segment offsets unchanged. ASR for edited track stale; regenerate via existing dev, alignment remains candidate. Static validator 111 files 0 FAIL/0 WARN (without --syntax); no native render. No Master, motion, other VO, ACC or generated metadata changes. File Change Only supports exact base or prior delivered patch; close Studio and backup before Replace. Previous MP3 at same path is overwritten, not duplicated. No deletion of protected historical backup.
+
+
+## 2026-12-14 — Emotional Sync candidate (latest; DRAFT timing/visual; VO and clean subtitle baseline ACC)
+- Master Read Receipt PARTIAL: PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261214-202654.zip`, SHA-256 `a22e9c552e23a762242a84ff761acafe8ca97c62b75994fdc8c47c914b5ca021`; Master 2.0.0 / Remotion 4.0.549. Core READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, context/handoff relevant sections, project scope/script/storyboard/state/board/manifest/narration, active full/segment source, Guide, EndingCinematicWorld, motion/spatial/sound metadata, EDL, current ASR index and VO timeline; relevant Caption Workflow, Design v2.1, Scene VO Approval v1.0, VO Naturalization v1.2.0, VO Workflow, Creative Intelligence v2.0.0, Editable/Preview Contract and QA v2.0 sections inspected. No new voice generation, final caption contract migration or Master revision.
+- User explicitly ACC VO and existing clean VO subtitle baseline, and opened timing/emotional sync refinement. Recording playback, caption wording, typography, accents (same accent strings), palette, opacity fade, scene lengths, sound and cover unchanged. Record user decision in state; no sync, visual or final ACC for new candidate. Baseline caption SHA-256 `457a8bb37646ad7e6316c609411b1fe3062cfc38777a28073644fcb5884c5f32`; candidate `9c4a3849ffb9678563b3306a55c0d0688705e8a250781b45a9e1eef937f4acc3`. Guide unchanged.
+- Verified four current audio SHA-256 and eight associated ASR/playback SHA-256 against INDEX. Latest S09–S11 ASR exists; not stale by hash, but candidate word “rasanya” falls outside mapped playback and S12 EOF needs review. No raw ASR edit and no claim that RMS proves phoneme boundaries. Frame RMS (48 kHz / 1600 samples per frame), ASR candidate and EDL used together. Start anchors changed: 142→168, 304→327, 581→586, 695→699, 801→803, 880→890, 1178→1184, 1464→1469, 1576→1573 (merged with next cue). S10 good-news cue ends 1284 instead of 1295; S11 crying cue ends 1459 instead of 1464. S12 forgiveness ends 1573 to match reflection onset. Preserve contiguous speech elsewhere where evidence insufficient.
+- S10 quote split [1344,1379), [1379,1405); EDL insertion begins at sample 438720; retained first group length 56160 samples, split at global frame 1378.3. Second group “kasih abang” remains sole accent. Restrained phone reaction and grade onset moved from global 1352/1354 to 1381; reaction settles 1405. Existing lowering and grip, camera and SFX unchanged. Shared ending world carries across S10→S11 at 1402; no new visual cut. S12 24-frame high-speed fragment merged into preceding syntactic group (61 frames, two lines). No new words or invented story.
+- Research: Gerber-Morón et al., 2018, https://doi.org/10.16910/jemr.11.4.2 (syntactic segmentation / cognitive load); Szarkowska & Gerber-Morón, 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC6007935/ (subtitle speed not universally better when slow); narrative transportation review https://doi.org/10.1002/mar.22011. Creative choices are hypotheses, not measured audience outcomes.
+- PASS: static addon --syntax 115 files 0 FAIL/0 WARN; isolated sync 1 project, 13 segments, 15 compositions, 30 asset refs, 0 issues; strict TypeScript after generated registry sync PASS. Initial TypeScript check before sync failed on omitted src/Root.tsx; resolved through existing sync in scratch, not by shipping generated source. SSR Guide 1930 frames: 1614 active, 316 blank; max one caption, identical global-offset output, 40 cues, exact normalized caption wording, two lines max, no shading/stroke, all frames >=1752 blank. Inter variable font approximate max line width 575.35px under 800px (not measured render bounds); max reading speed 22.5 vs 25 cps, some fast phrases remain to respect real speech.
+- Native video/render, GUI, measured spatial/contrast, listening and word alignment not verified this turn; prior ending spatial metadata already declared stale. Do not claim production/final approval, perfect synchronization or audience impact. No native preview requested; direct source candidate FILE CHANGE ONLY. Backup/close Studio before Replace against matching base; existing sync regenerates board.
+- Protected active VO SHA-256:
+  - `public/audio/voiceover/s01-s03-clean.wav`: `81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573`
+  - `public/audio/voiceover/s04-s08-clean.wav`: `0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0`
+  - `public/audio/voiceover/s09-s11-clean.wav`: `2bffbd18780649a5ad4fe68b94bd3eda8c882397d9dc9908862eb6a570667d62`
+  - `public/audio/voiceover/s12-clean.wav`: `75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff`
+
+
+## 2026-12-14 — Rich Organic color source + spatial identity repair (DRAFT)
+- Master Read Receipt PARTIAL: `CHATGPT-MASTER-v2.0.0-20261214-204414.zip` SHA-256 `7fa644f40e30fad5fcb89e66067ca4d0eaac2cd60aa44da98fb2fb4fe1457cad` (MASTER_CONTEXT), `CHATGPT-CONTEXT-kisah-perantauan-20261214-204313.zip` SHA-256 `08763290b60e504388aa3768f2247ec6afca7cb6d1693687f685ceed7658824f` (PROJECT_CONTEXT). Both archives testzip PASS, 26/26 module hashes matched; Master 2.0.0 / Remotion 4.0.549. Core READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, context/handoff, project scope/manifest/script/storyboard/state/board/narration, source Video/SegmentVideo and targeted artwork/grade, motion/spatial/blueprint, Creative Intelligence 2.1.0, Organic Vector Lighting & Depth 1.2.0, Design 2.1, QA 2.0, Toolkit 1.1, Editable and Preview Contract relevant sections. Other three active projects omitted; native/listening and complete workspace QA not verified.
+- User selected Rich Organic V6 concept look and requested source grade plus technical repairs. Adapted V6 to current exact source and recent VO/caption candidate, not restored old MP4 or overwritten latest timing. `EndingColor.ts` deterministic shared global frame driver; one SVG sRGB grade wrapper, material-specific paint and monotonic bounded tonal curve. S09–S10 hopeful rich look without V5 overexposure; onset 1381, settle 1405, grief hold 1467, recovery 1510–1746, continuous S12/S13. Native title/Guide outside filter. No changes to S01–08 look (1069/1069 raw SVG scratch outputs byte-identical to pristine current base). 861/861 ending frames finite bounded alpha-preserving numeric curve, max adjacent coefficient delta 0.03338. Scratch non-native sample luma at global 1107 59.80→60.64%, 1261 58.39→59.17%, 1395 58.32→56.66%, 1467 50.63→46.02%, 1727 67.19→67.26%, 1880 67.18→67.40%; no audience effect claim, no exact V6 pixel parity. Browser native attempt blocked by `ERR_BLOCKED_BY_ADMINISTRATOR` at localhost. Art-only comparison excludes caption/title; no substitute for native video/listening.
+- Spatial root cause: current ending reused Opening world identities while legacy plan expected 44 per-scene S09–S13 bindings; 5 invalid Ending captures and 5 untracked native targets. Preserve existing Opening/S05 identity; add 14 explicit Ending world native names sharing same artwork, 3 plain phase-local protected focus capture markers (letter, phone, photo); update blueprint, editable layer map, motion target names and spatial plan. No geometry/motion transforms changed. Ending/Opening native edits now separate identities and need matching deliberately for world continuity. 1930/1930 scratch SVG frames matched declared mount identities (cover HTML separate; exact CSS rectangle recorded); 170 logical-bounds samples from source SVG via librsvg, interpolate between samples. Mounted/hidden ranges from all source frames, not browser measurements. 75 tracks (72 native + 3 plain). Limited context roles only nonessential unlabelled furnishings; explicit bounded grip/tap overlap exceptions only. No QA gate disabled.
+- Actual static spatial baseline: 54 identity/binding errors, 111 groups geometry, 1930 declared frames. Candidate: 0 identity errors, 99 groups geometry, 1930 declared frames, **FAIL remains**. Categories: {'CLIP': 14, 'DESIGN': 14, 'CONTENT': 43, 'OVERLAP': 27, 'MISSING': 1}. Some are intentional POV crop, grip or projected bbox overlap; others may be real focus/content/safe-zone issues. No blanket waivers or visual repositioning to manufacture PASS. Native DOM bounds, clip path/opacity, text/occlusion and production gate still need actual review. `npm run check` will still report spatial FAIL until real layout corrections are reviewed and verified.
+- PASS: native editable AST 72 targets / 0 FAIL / 0 WARN; addon static --syntax 116 files / 0 FAIL / 0 WARN before report edits; motion metadata PASS; isolated sync one project, 15 compositions, 30 asset refs; strict TypeScript PASS. Integrated eight selected suites 108 tests: 102 PASS, 0 FAIL, 6 SKIP (includes port, lighting, preview, spatial, motion, native, toolkit). Master port isolated 6/6 Linux; Windows listener inventory parser simulation PASS, actual Windows not tested. Full 4-project regression not run. No approval-state changes; latest target state has no referenceSceneApproval field; prior global warning cannot be assigned to target or corrected without other projects.
+- Preservation: source VO, music/SFX, captions, narration, manifest, timings, existing production state and generated board unchanged; no new visual/sync/final ACC. Backup/close Studio before root-relative FILE CHANGE ONLY Replace. Source-only direct patch requested; no new MP4 claim.
+
+### Remaining declared spatial issues (review ledger, not confirmed visual defects)
+| First frame | Last frame | Affected frames | Issue |
+|---:|---:|---:|---|
+| 0 | 429 | 430 | CLIP Opening — Paket siap kirim |
+| 0 | 429 | 430 | DESIGN CLIP Opening — Paket siap kirim |
+| 0 | 429 | 430 | CLIP Opening — Foto keluarga |
+| 0 | 429 | 430 | DESIGN CLIP Opening — Foto keluarga |
+| 0 | 429 | 345 | CONTENT BOUNDARY Opening — Foto keluarga |
+| 0 | 429 | 203 | CONTENT BOUNDARY Opening — Printer thermal |
+| 0 | 345 | 346 | CLIP Opening — Surat beasiswa |
+| 0 | 345 | 346 | DESIGN CLIP Opening — Surat beasiswa |
+| 0 | 345 | 268 | CONTENT BOUNDARY Opening — Surat beasiswa |
+| 0 | 429 | 223 | CONTENT BOUNDARY Opening — Paket utama dan resi |
+| 0 | 336 | 337 | CLIP Opening — Dompet dan isi |
+| 0 | 346 | 347 | DESIGN CLIP Opening — Dompet dan isi |
+| 0 | 346 | 105 | CONTENT BOUNDARY Opening — Dompet dan isi |
+| 0 | 42 | 43 | CONTENT BOUNDARY Opening — Lengan packing |
+| 0 | 429 | 342 | OVERLAP ["Opening — Buku kuliah","Opening — Foto keluarga"] |
+| 0 | 429 | 185 | OVERLAP ["Opening — Spidol","Opening — Surat beasiswa"] |
+| 0 | 429 | 185 | OVERLAP ["Opening — Paket utama dan resi","Opening — Surat beasiswa"] |
+| 52 | 141 | 90 | CONTENT BOUNDARY Opening — Paket siap kirim |
+| 53 | 303 | 180 | CONTENT BOUNDARY Opening — Buku kuliah |
+| 62 | 141 | 80 | CONTENT BOUNDARY Opening — Kalender |
+| 92 | 141 | 50 | OVERLAP ["Opening — Paket siap kirim","Opening — Tanaman dan ambalan"] |
+| 325 | 429 | 105 | OVERLAP ["Opening — Lakban","Opening — Surat beasiswa"] |
+| 336 | 429 | 94 | CONTENT BOUNDARY Opening — Lengan dompet |
+| 347 | 429 | 83 | OVERLAP ["Opening — Dompet dan isi","Opening — Lengan dompet"] |
+| 430 | 585 | 156 | CONTENT BOUNDARY S04 — Jam dinding |
+| 430 | 585 | 156 | CONTENT BOUNDARY S04 — Monitor dan keyboard |
+| 430 | 585 | 156 | CLIP S04 — Abang — karakter soft |
+| 430 | 585 | 156 | DESIGN CLIP S04 — Abang — karakter soft |
+| 430 | 585 | 156 | CONTENT BOUNDARY S04 — Abang — karakter soft |
+| 430 | 585 | 156 | OVERLAP ["S04 — Abang — karakter soft","S04 — Meja komputer"] |
+| 430 | 585 | 156 | OVERLAP ["S04 — Abang — karakter soft","S04 — Monitor dan keyboard"] |
+| 430 | 585 | 156 | OVERLAP ["S04 — Abang — karakter soft","S04 — Gelas"] |
+| 586 | 695 | 110 | CONTENT BOUNDARY S05 — Foto keluarga |
+| 586 | 695 | 110 | CONTENT BOUNDARY S05 — Printer thermal |
+| 586 | 666 | 81 | CONTENT BOUNDARY S05 — Buku kuliah |
+| 586 | 695 | 110 | CONTENT BOUNDARY S05 — Surat beasiswa |
+| 586 | 695 | 110 | CONTENT BOUNDARY S05 — Paket utama dan resi |
+| 586 | 674 | 89 | CLIP S05 — Dompet dan isi |
+| 586 | 674 | 89 | DESIGN CLIP S05 — Dompet dan isi |
+| 586 | 674 | 89 | CONTENT BOUNDARY S05 — Dompet dan isi |
+| 586 | 695 | 110 | CLIP S05 — HP — satu notifikasi |
+| 586 | 695 | 110 | DESIGN CLIP S05 — HP — satu notifikasi |
+| 586 | 695 | 110 | CONTENT BOUNDARY S05 — HP — satu notifikasi |
+| 586 | 695 | 110 | OVERLAP ["S05 — HP — satu notifikasi","S05 — Paket utama dan resi"] |
+| 586 | 695 | 110 | OVERLAP ["S05 — Dompet dan isi","S05 — HP — satu notifikasi"] |
+| 696 | 806 | 111 | CLIP S06 — Kasur kiri |
+| 696 | 806 | 111 | DESIGN CLIP S06 — Kasur kiri |
+| 696 | 806 | 111 | CONTENT BOUNDARY S06 — Kasur kiri |
+| 696 | 806 | 111 | CONTENT BOUNDARY S06 — Kasur kanan |
+| 696 | 806 | 111 | CONTENT BOUNDARY S06 — Barang pribadi |
+| 696 | 806 | 111 | OVERLAP ["S06 — Barang pribadi","S06 — Kasur kiri"] |
+| 807 | 884 | 67 | CLIP S07 — Abang — karakter soft |
+| 807 | 884 | 78 | DESIGN CLIP S07 — Abang — karakter soft |
+| 807 | 867 | 61 | CONTENT BOUNDARY S07 — Abang — karakter soft |
+| 845 | 858 | 14 | CONTENT BOUNDARY S07 — Laptop |
+| 856 | 876 | 21 | CONTENT BOUNDARY S07 — Motor di parkiran |
+| 863 | 884 | 22 | MISSING protected visual coverage |
+| 868 | 872 | 5 | CONTENT BOUNDARY S07 — Speaker |
+| 892 | 1068 | 177 | CLIP S08 — Laptop — state |
+| 892 | 1068 | 177 | DESIGN CLIP S08 — Laptop — state |
+| 892 | 1068 | 177 | CONTENT BOUNDARY S08 — Laptop — state |
+| 1069 | 1929 | 806 | CONTENT BOUNDARY Ending — Foto keluarga |
+| 1069 | 1646 | 578 | CONTENT BOUNDARY Ending — Printer thermal |
+| 1069 | 1929 | 808 | CONTENT BOUNDARY Ending — Surat beasiswa |
+| 1069 | 1691 | 623 | CONTENT BOUNDARY Ending — Paket utama dan resi |
+| 1069 | 1654 | 586 | CONTENT BOUNDARY Ending — Dompet dan isi |
+| 1069 | 1642 | 363 | CONTENT BOUNDARY Ending — HP Bapak |
+| 1069 | 1179 | 58 | CLIP Ending — Fokus beasiswa |
+| 1069 | 1179 | 58 | DESIGN CLIP Ending — Fokus beasiswa |
+| 1069 | 1179 | 58 | CONTENT BOUNDARY Ending — Fokus beasiswa |
+| 1069 | 1179 | 111 | OVERLAP ["Ending — Fokus beasiswa","Ending — Spidol"] |
+| 1069 | 1179 | 111 | OVERLAP ["Ending — Fokus beasiswa","Ending — Lakban"] |
+| 1069 | 1179 | 111 | OVERLAP ["Ending — Fokus beasiswa","Ending — Paket utama dan resi"] |
+| 1071 | 1178 | 108 | CONTENT BOUNDARY Ending — Grip surat kiri |
+| 1071 | 1178 | 108 | CONTENT BOUNDARY Ending — Grip surat kanan |
+| 1087 | 1166 | 80 | OVERLAP ["Ending — Buku kuliah","Ending — Fokus beasiswa"] |
+| 1090 | 1162 | 73 | OVERLAP ["Ending — Fokus beasiswa","Ending — Foto keluarga"] |
+| 1090 | 1162 | 73 | OVERLAP ["Ending — Fokus beasiswa","Ending — Gelas"] |
+| 1093 | 1155 | 63 | OVERLAP ["Ending — Fokus beasiswa","Ending — Printer thermal"] |
+| 1180 | 1440 | 29 | CLIP Ending — Fokus panggilan |
+| 1180 | 1509 | 119 | DESIGN CLIP Ending — Fokus panggilan |
+| 1180 | 1509 | 119 | CONTENT BOUNDARY Ending — Fokus panggilan |
+| 1180 | 1509 | 96 | OVERLAP ["Ending — Dompet dan isi","Ending — Fokus panggilan"] |
+| 1184 | 1534 | 351 | CONTENT BOUNDARY Ending — Lengan HP dan reaksi |
+| 1202 | 1438 | 237 | OVERLAP ["Ending — Fokus panggilan","Ending — Paket utama dan resi"] |
+| 1211 | 1428 | 218 | OVERLAP ["Ending — Fokus panggilan","Ending — Surat beasiswa"] |
+| 1216 | 1423 | 208 | OVERLAP ["Ending — Fokus panggilan","Ending — Printer thermal"] |
+| 1216 | 1423 | 208 | OVERLAP ["Ending — Fokus panggilan","Ending — Spidol"] |
+| 1229 | 1253 | 25 | CONTENT BOUNDARY Ending — Tangan tap panggilan |
+| 1510 | 1809 | 245 | CLIP Ending — Fokus refleksi |
+| 1510 | 1809 | 245 | DESIGN CLIP Ending — Fokus refleksi |
+| 1510 | 1809 | 245 | CONTENT BOUNDARY Ending — Fokus refleksi |
+| 1510 | 1809 | 300 | OVERLAP ["Ending — Buku kuliah","Ending — Fokus refleksi"] |
+| 1627 | 1929 | 303 | CONTENT BOUNDARY Ending — Buku kuliah |
+| 1810 | 1929 | 120 | CLIP S13 — Judul cover |
+| 1810 | 1929 | 120 | DESIGN CLIP S13 — Judul cover |
+| 1810 | 1929 | 120 | CONTENT BOUNDARY S13 — Judul cover |
+| 1810 | 1929 | 120 | OVERLAP ["Ending — Buku kuliah","S13 — Judul cover"] |
+| 1810 | 1929 | 120 | OVERLAP ["Ending — Lakban","S13 — Judul cover"] |

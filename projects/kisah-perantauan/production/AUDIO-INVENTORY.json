@@ -160,6 +160,12 @@
       "sha256": "557523f42b705961f21704ff057cc37b1414bfabc588ff49a258ae3f0839c8e6"
     },
     {
+      "file": "production/vo-asr/2bffbd18780649a5ad4fe68b94bd3eda8c882397d9dc9908862eb6a570667d62-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1403598,
+      "sha256": "ab1558c61abbde30572710a95b64625e315a0243521b7330ef55115c337fb7c8"
+    },
+    {
       "file": "production/vo-asr/70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d-8a7d8f9e3818/final-vo.wav",
       "role": "asr-derived",
       "bytes": 1403598,
@@ -184,6 +190,12 @@
       "sha256": "c03c688682b77fd3897faa25876e4b906cd11a149d4a4ea0166c27556d35b8db"
     },
     {
+      "file": "production/vo-asr/dc48631226a5bcf6ab765fcb6013e7a49daf0e2fa64f342fda10597f4abf1aa1-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1403598,
+      "sha256": "4b9d2ee006692e367a00db7ff57e13b22ba8a2783fc5d3d2e56cd617469789b8"
+    },
+    {
       "file": "production/vo-original/s01-s03-original-take02.mp3",
       "role": "original",
       "bytes": 342720,
@@ -202,10 +214,22 @@
       "sha256": "12dc80b8c2efcb48ddd9506b21620dc10d57750431cd7b2ed1b9c244a98cb6e3"
     },
     {
+      "file": "production/vo-original/s09-s11-before-dialog-replace.wav",
+      "role": "original",
+      "bytes": 2105382,
+      "sha256": "70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d"
+    },
+    {
       "file": "production/vo-original/s09-s11-original.mp3",
       "role": "original",
       "bytes": 377280,
       "sha256": "026ca33bbd867a92a7cb88ba483a748f5e8c1c2eaaa9ac34e0666c5a31713b46"
+    },
+    {
+      "file": "production/vo-original/s10-bapak-dialog-original.mp3",
+      "role": "original",
+      "bytes": 58176,
+      "sha256": "141cde9706b7ceba83c5f32d7238d2f2375fbc07e5c3983c414abe3c6c43b5a2"
     },
     {
       "file": "production/vo-original/s12-original.mp3",
@@ -300,8 +324,8 @@
     {
       "file": "public/audio/voiceover/s09-s11-clean.wav",
       "role": "active-vo",
-      "bytes": 2105382,
-      "sha256": "70cc2d7896c7a7d51febb54a23421cd880331984697cd733b1494e7c08b2880d",
+      "bytes": 2105324,
+      "sha256": "2bffbd18780649a5ad4fe68b94bd3eda8c882397d9dc9908862eb6a570667d62",
       "media": {
         "durationMs": 14620,
         "sampleRate": 48000,

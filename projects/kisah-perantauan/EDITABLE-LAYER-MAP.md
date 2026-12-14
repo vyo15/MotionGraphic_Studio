@@ -73,3 +73,23 @@ Ending groups (DRAFT, source editable; GUI unverified):
 | Ending — Lengan HP dan reaksi | src/components/EndingCinematicWorld.tsx |
 | Ending — Tangan tap panggilan | src/components/EndingCinematicWorld.tsx |
 | S13 — Judul cover | src/scenes/Scene13.tsx |
+
+### Ending shared desk — explicit native identity
+Same geometry and assets as opening, with separate Ending native names to keep contiguous spatial identity. Edits to opening and ending must be matched deliberately for continuity; no GUI verification.
+
+| Layer | Source |
+|---|---|
+| Ending — Lingkungan | src/components/OpeningCinematicWorld.tsx |
+| Ending — Kalender | src/components/OpeningCinematicWorld.tsx |
+| Ending — Tanaman dan ambalan | src/components/OpeningCinematicWorld.tsx |
+| Ending — Paket siap kirim | src/components/OpeningCinematicWorld.tsx |
+| Ending — Meja dan bayangan | src/components/OpeningCinematicWorld.tsx |
+| Ending — Foto keluarga | src/components/OpeningCinematicWorld.tsx |
+| Ending — Printer thermal | src/components/OpeningCinematicWorld.tsx |
+| Ending — Buku kuliah | src/components/OpeningCinematicWorld.tsx |
+| Ending — Gelas | src/components/OpeningCinematicWorld.tsx |
+| Ending — Spidol | src/components/OpeningCinematicWorld.tsx |
+| Ending — Lakban | src/components/OpeningCinematicWorld.tsx |
+| Ending — Surat beasiswa | src/components/OpeningCinematicWorld.tsx |
+| Ending — Paket utama dan resi | src/components/OpeningCinematicWorld.tsx |
+| Ending — Dompet dan isi | src/components/OpeningCinematicWorld.tsx |

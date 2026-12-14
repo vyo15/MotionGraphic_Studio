@@ -9,7 +9,7 @@ import {prepareNewProjectFonts,restoreSharingPrinterFonts} from './font-library.
 import {enterWorkspace} from './production-lock.mjs';
 import {requireNode,systemPreflight,setupEnvironment} from './environment-setup.mjs';
 import {runStartupRegression} from './startup-qa.mjs';
-import {assertSafeEditingRegistry,isEditingQualityFailure} from './prod-preflight.mjs';
+import {assertSafeEditingRegistry,isEditingQualityFailure} from './editing-registry-safety.mjs';
 import {startupReceiptDir} from './run-regression.mjs';
 import {ensureDependencies,inspectNpmVersion} from './dependency-integrity.mjs';
 import {ensureGitGuards} from './credential-security.mjs';

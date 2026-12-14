@@ -234,6 +234,62 @@
     {
       "name": "Ending — Tangan tap panggilan",
       "source": "src/components/EndingCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Lingkungan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Kalender",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Tanaman dan ambalan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Paket siap kirim",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Meja dan bayangan",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Foto keluarga",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Printer thermal",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Buku kuliah",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Gelas",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Spidol",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Lakban",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Surat beasiswa",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Paket utama dan resi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Ending — Dompet dan isi",
+      "source": "src/components/OpeningCinematicWorld.tsx"
     }
   ],
   "propsTextTargets": [

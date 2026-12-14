@@ -10,6 +10,7 @@ import net from 'node:net';
 import {exportPaths} from './export-paths.mjs';
 import {printStartupProfile} from './studio-preflight.mjs';
 import os from 'node:os';
+import {studioHandoffEvidence} from './studio-source-integrity.mjs';
 const dir=path.join(ROOT,'projects');
 let problems=0,seen=new Set(),count=0;
 console.log('\n=== MOTIONGRAPHIC STUDIO — DOCTOR (READ ONLY) ===');
@@ -24,6 +25,7 @@ const env=spawnSync(process.execPath,[path.join(ROOT,'tools/environment-setup.mj
 if(env.status!==0){problems++;console.warn('[ENV] PENDING / FAILED: '+(env.error?.message??env.signal??env.status));}
 const port=await new Promise(resolve=>{const socket=net.connect({host:'127.0.0.1',port:3000});const done=x=>{socket.destroy();resolve(x);};socket.setTimeout(1000,()=>done('UNKNOWN'));socket.once('connect',()=>done('IN USE (identity not verified)'));socket.once('error',e=>done(e.code==='ECONNREFUSED'?'FREE':'UNKNOWN '+e.code));});
 console.log('[PORT] 3000 '+port);
+console.log('[STUDIO REVISION] '+JSON.stringify(studioHandoffEvidence(ROOT))); 
 try{const logs=exportPaths().logs;if(fs.existsSync(logs))for(const name of fs.readdirSync(logs).filter(n=>/^(Studio-startup|Studio-regression|ChatGPT-export).*\.log$/.test(n)).sort((a,b)=>fs.statSync(path.join(logs,b)).mtimeMs-fs.statSync(path.join(logs,a)).mtimeMs).slice(0,5))console.log('[LOG] '+path.join(logs,name));}catch(e){console.warn('[LOG] '+e.message);}
 for(const ent of projectFolders(ROOT)){
  const file=ent.manifest;

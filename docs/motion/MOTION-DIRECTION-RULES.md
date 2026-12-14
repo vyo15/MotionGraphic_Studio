@@ -2,7 +2,7 @@
 
 **Tujuan:** kualitas motion Easy2Boot menjadi standar *prinsip*, bukan salinan efek. Berlaku default untuk video baru; tidak membuka scene ACC tanpa permintaan.
 
-**Narrative intent handoff:** ambil arsitektur cerita dan viewer state IN/OUT dari Creative Intelligence v2.0 dan storyboard. Pilih objek utama, pemicu, aksi dan bukti state change yang membawa penonton ke pemahaman berikutnya. Jangan hanya mengganti headline di atas pose yang sama; aksi prosedural yang penting harus diperagakan. Gunakan shot, skala, kamera dan transisi yang mengarahkan perhatian pada informasi baru; hold jika membantu memahami. Tidak perlu gerak terus-menerus, kuota zoom/cut, atau perubahan style. Uji hook dan aksi berisiko dari kandidat aktual; pertahankan kontrak dan ACC.
+**Narrative intent handoff:** ambil arsitektur cerita dan viewer state IN/OUT dari Creative Intelligence v2.1 dan storyboard. Pilih objek utama, pemicu, aksi dan bukti state change yang membawa penonton ke pemahaman berikutnya. Jangan hanya mengganti headline di atas pose yang sama; aksi prosedural yang penting harus diperagakan. Gunakan shot, skala, kamera dan transisi yang mengarahkan perhatian pada informasi baru; hold jika membantu memahami. Tidak perlu gerak terus-menerus, kuota zoom/cut, atau perubahan style. Uji hook dan aksi berisiko dari kandidat aktual; pertahankan kontrak dan ACC.
 
 ## 0. Motion applicability — shared / channel / technique
 
@@ -134,7 +134,7 @@ Untuk semua topik, pilih teknik berdasarkan fungsi narasi dan state visual. Matr
 | bridge | Menyambung konteks berikutnya | shared-element | Carry/match move atau motivated cut jika dunia berbeda |
 | pause | Tidak ada informasi visual baru | hold | Stabil, tanpa efek tambahan |
 
-Input keputusan gerak adalah narrative intent, viewer state IN/OUT dan bukti visual di storyboard (Creative Intelligence v2.0). Pilih teknik yang memperjelas perubahan state/relasi; jika tidak ada informasi baru, gunakan hold atau omit gerak dekoratif yang beralasan. Matriks tidak memaksa satu teknik per jenis cerita.
+Input keputusan gerak adalah narrative intent, viewer state IN/OUT dan bukti visual di storyboard (Creative Intelligence v2.1). Pilih teknik yang memperjelas perubahan state/relasi; jika tidak ada informasi baru, gunakan hold atau omit gerak dekoratif yang beralasan. Matriks tidak memaksa satu teknik per jenis cerita.
 
 ### Aturan keputusan
 1. Tentukan target fokus dan apakah penonton sudah punya konteks. Bila target sudah besar, pilih selective-emphasis/hold, bukan zoom berulang.

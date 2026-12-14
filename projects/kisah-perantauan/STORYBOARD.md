@@ -46,3 +46,6 @@ Recovered concept direction: natural soft focus, rich tonal separation, grounded
 
 ### V8.0 ending reconstruction — DRAFT concept
 S09 returns to the opening desk; original scholarship folder is lifted, held and put back. S10 raises the matching phone, tap/contact/call and restrained reaction. S11 lowers the phone onto the desk, releases and rests the hand. S12 slow gaze to the same five-person photograph and reflection hold. S13 same frame, single title reveal; silent. Original timeline/VO/cue texts retained. Native geometry, parity and listening pending.
+
+## Rich Organic Emotional Color — V6-inspired source candidate (DRAFT)
+S01–08: existing natural/artwork grade unchanged. S09: controlled material richness, local wood/paper/folder/cloth accents, 26-frame ramp from natural. S10: same look across phone lift and hope; disappointment begins global 1381 (after second dialogue group starts 1379), settles 1405. S11: muted energy to 1467; existing artwork/shadows preserved. S12: recovery from 1510 to 1746, local photo frame/paper warmth; S13 same world/grade and untouched title. No VO, caption, motion, geometry or scene-duration changes for the grade. V6 is artistic benchmark, not exact pixel parity or visual ACC.

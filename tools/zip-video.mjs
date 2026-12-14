@@ -21,6 +21,7 @@ import {verifyFontPack} from './font-library.mjs';
 import {loadLibrary} from './sfx-local.mjs';
 import {lifecycleSnapshot} from './list-videos.mjs';
 import {previewHandoff} from './chatgpt-preview-runtime.mjs';
+import {studioHandoffEvidence} from './studio-source-integrity.mjs';
 
 const IGNORE=exportIgnoreName;
 const controller=new AbortController();
@@ -67,7 +68,7 @@ function earlierAttempt(log){for(const r of log.results)if(!['ASR refresh','ASR 
 async function reportEntries(temp,log,{scope,masterOnly,identity,selected,repair,reason,runtime}){
  const checks=log.results.map(r=>({...r,output:redactSecrets(r.output??'')}));
  const current=checks.filter(r=>r.phase!=='EARLIER_ATTEMPT');
- const doc={schemaVersion:1,createdAt:new Date().toISOString(),scope:masterOnly?'master':scope??'full',packageType:masterOnly?'MASTER_CONTEXT':scope==='new'?'NEW_PROJECT_CONTEXT':scope?'PROJECT_CONTEXT':repair?'FULL_DIAGNOSTIC':'FULL_BACKUP',identity,omittedProjects:selected?.omittedProjects??[],status:repair?'REPAIR_ONLY':'STATIC_HANDOFF_PASS',productionApproval:false,reason:reason??null,validationScope:'Global shared static checks on exporting PC, not just the selected project. Other project source may be omitted.',checks,summary:Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,current.filter(r=>r.status===s).length])),runtime:runtime??'NOT_PROVISIONED_DIAGNOSTIC',notRun:['Full regression','Native render / GUI / listening',...(repair?['ASR refresh / runtime provisioning not certified for repair snapshot']:[])],transcript:redactSecrets(fs.readFileSync(log.file,'utf8')),routing:'Start from current FAIL/BLOCKED and source owner; earlier attempts are history. Group related failures only after checking source and dependencies. Compare verified fixes before repeating; do not edit generated registry or reset ACC. If source is omitted request selected Project ZIP, not a speculative fix.'};
+ const doc={schemaVersion:1,createdAt:new Date().toISOString(),scope:masterOnly?'master':scope??'full',packageType:masterOnly?'MASTER_CONTEXT':scope==='new'?'NEW_PROJECT_CONTEXT':scope?'PROJECT_CONTEXT':repair?'FULL_DIAGNOSTIC':'FULL_BACKUP',identity,omittedProjects:selected?.omittedProjects??[],status:repair?'REPAIR_ONLY':'STATIC_HANDOFF_PASS',productionApproval:false,reason:reason??null,validationScope:'Global shared static checks on exporting PC, not just the selected project. Other project source may be omitted.',checks,summary:Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,current.filter(r=>r.status===s).length])),runtime:runtime??'NOT_PROVISIONED_DIAGNOSTIC',studioRevision:studioHandoffEvidence(ROOT),notRun:['Full regression','Native render / GUI / listening',...(repair?['ASR refresh / runtime provisioning not certified for repair snapshot']:[])],transcript:redactSecrets(fs.readFileSync(log.file,'utf8')),routing:'Start from current FAIL/BLOCKED and source owner; earlier attempts are history. Group related failures only after checking source and dependencies. Compare verified fixes before repeating; do not edit generated registry or reset ACC. If source is omitted request selected Project ZIP, not a speculative fix.'};
  return jsonEntry(temp,'CHATGPT-HANDOFF-REPORT.json',doc);
 }
 function publishedHandoff(log,out,repair){

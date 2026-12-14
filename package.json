@@ -5,7 +5,6 @@
   "description": "Satu Master folder-first, Remotion Studio saja; tanpa Concat atau editor tambahan",
   "scripts": {
     "dev": "node tools/start-studio.mjs --prepare",
-    "prod": "npm run dev",
     "studio": "npm run dev",
     "import": "node tools/import-inbox.mjs --sync",
     "list": "node tools/list-videos.mjs",

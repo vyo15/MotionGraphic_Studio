@@ -36,3 +36,47 @@ export function receiverShadow({height,referenceDistance,world,baseOpacity=.24,m
  const t=clamp(height/referenceDistance,0,1),alpha=unit(baseOpacity,'opacity')*w.strength;
  return {dx:w.direction.x*height*reach,dy:w.direction.y*height*reach,blur:minBlur+(maxBlur-minBlur)*w.spread*t,contactOpacity:alpha*(1-t)**2,castOpacity:alpha*(.25+.55*t)*(1-.25*w.fill),color:w.shade};
 }
+
+// Optional art-directed perceptual color operations on authored sRGB solids.
+// OKLab conversion by Björn Ottosson; gamut map by reducing chroma at fixed L/hue.
+// Not a pixel filter, skin detector, photometric model or universal mood preset.
+const toLinear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+const toSrgb=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
+const toLab=c=>{
+ const [r,g,b]=rgb(c).map(toLinear);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const L=.2104542553*l+.793617785*m-.0040720468*s;
+ // Keep exact grayscale inputs neutral despite matrix floating-point residuals.
+ return r===g&&g===b?[L,0,0]:[L,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];
+};
+const fromLab=([L,a,b])=>{
+ const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+};
+const inGamut=cs=>cs.every(v=>v>=-1e-7&&v<=1+1e-7);
+const labHex=([L,a,b])=>{
+ L=clamp(L,0,1);let cs=fromLab([L,a,b]);
+ if(!inGamut(cs)){
+  let lo=0,hi=1;
+  for(let i=0;i<24;i++){const mid=(lo+hi)/2;if(inGamut(fromLab([L,a*mid,b*mid])))lo=mid;else hi=mid;}
+  cs=fromLab([L,a*lo,b*lo]);
+ }
+ return '#'+cs.map(v=>Math.round(clamp(toSrgb(clamp(v,0,1)),0,255)).toString(16).padStart(2,'0')).join('');
+};
+/** t is provided by caller's deterministic frame driver. Exact endpoints and identity. */
+export function mixPerceptualColor(a,b,t){
+ const x=toLab(a),y=toLab(b),u=unit(t,'color amount');
+ if(u===0||a.toLowerCase()===b.toLowerCase())return a;
+ if(u===1)return b;
+ return labHex(x.map((v,i)=>v+(y[i]-v)*u));
+}
+/** Bounded lightness/chroma adjustment for selected material stops. Keep protected colors at strength 0.
+ * The monotonic lightness curve has fixed endpoints and limited midtone offset; gamut mapping is not a final-frame clipping guarantee. */
+export function gradeMaterialColor(base,{midtone=0,contrast=0,chroma=1,strength=1}={}){
+ const [L,a,b]=toLab(base),s=unit(strength,'grade strength'),m=clamp(finite(midtone,'midtone'),-.12,.12)*s,c=clamp(finite(contrast,'contrast'),-.5,.5)*s,k=1+(clamp(finite(chroma,'chroma'),0,1.4)-1)*s;
+ if(s===0||(m===0&&c===0&&k===1))return base;
+ const l=L+m*4*L*(1-L); // monotonic on bounded range, endpoints fixed
+ const smooth=l*l*(3-2*l);
+ const tone=l+c*(smooth-l); // monotonic for c in [-.5,.5]
+ return labHex([tone,a*k,b*k]);
+}

@@ -136,10 +136,6 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 <stop stopColor="#648376" stopOpacity=".17"/>
 <stop offset="1" stopColor="#648376" stopOpacity="0"/>
 </radialGradient>
-<linearGradient id={id+"-captionShade"} x2="0%" y2="100%">
-<stop stopColor="#584b3e" stopOpacity="0"/>
-<stop offset="1" stopColor="#584b3e" stopOpacity=".3"/>
-</linearGradient>
 <filter id={id+"-tiny"} x="-50%" y="-50%" width="200%" height="200%">
 <feGaussianBlur stdDeviation="2.3"/>
 </filter>
@@ -331,6 +327,5 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 <use href={"#"+id+"-shirt"} fill={paint("cloth")} clipPath={paint("cuff")}/>
 </g>
 </Interactive.G>
-<rect y="817" width="540" height="143" fill={paint("captionShade")}/>
 </svg>;
 };

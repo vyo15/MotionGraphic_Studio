@@ -19,12 +19,12 @@ test('channel metadata is optional, independently validated and does not enable 
  fs.writeFileSync(mf,JSON.stringify({...manifest,channelProfile:null}));assert.equal(validateAddon(project,{root,strict:true}).ok,false);
  assert.deepEqual(schema.properties.captionContract.enum,['word-caption-v1','cinematic-phrase-preview-v1','cinematic-phrase-v1']);
 });
-test('canonical channel routing references shared workflow, style-first and prod alias',()=>{
+test('canonical channel routing references shared workflow, style-first and the canonical dev workflow',()=>{
  const flow=read('PRODUCTION-RULES.md'),router=read('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md'),caps=JSON.parse(read('contracts/studio-capabilities.json'));
  for(const term of ['titipkan-kisah','teknologi','Style 03','Jangan memilih ulang saat revisi'])assert.ok(flow.includes(term),term);
  assert.match(router,/PRODUCTION-RULES\.md/);assert.ok(router.length<3000);
- assert.match(caps.folderFirst,/projects\/<style>\/<slug>/);assert.match(caps.studioUserFlow.quickPreviewCommand,/alias npm run dev/);
- assert.equal(JSON.parse(read('package.json')).scripts.prod,'npm run dev');assert.match(read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/cinematic-phrase-v1/);
+ assert.match(caps.folderFirst,/projects\/<style>\/<slug>/);assert.match(caps.studioUserFlow.dailyCommand,/^npm run dev /);assert.equal(caps.studioUserFlow.quickPreviewCommand,undefined);assert.deepEqual(caps.studioUserFlow.primaryCommands,['npm run dev','npm run zip','npm run menu']);
+ assert.equal(JSON.parse(read('package.json')).scripts.prod,undefined);assert.match(read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/cinematic-phrase-v1/);
 });
 
 test('motion applicability keeps channel purpose independent from beat technique and contracts',()=>{

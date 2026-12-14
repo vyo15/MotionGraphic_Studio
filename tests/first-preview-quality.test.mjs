@@ -37,7 +37,7 @@ test('strict typecheck includes active projects, starter and reusable toolkit',(
 // Editorial routing invariants only; no claims about model compliance, audience response, or rendered quality.
 test('adaptive storytelling is canonical across production, storyboard, social and QA; cover and scope survive',()=>{
  const creative=read('docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md');
- assert.match(creative,/^version: 2\.0\.0$/m);
+ assert.match(creative,/^version: 2\.1\.0$/m);
  const story=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md');
  assert.match(story,/COVER REELS menjadi scene terakhir terpisah/);
  for(const f of ['PRODUCTION-RULES.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md','docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md','docs/production/QA-VISUAL-MOTION-CHECKLIST.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md']){
@@ -54,4 +54,19 @@ test('concept correction evidence is routed into existing QA template with untes
  assert.match(report,/Candidate before\/after version or SHA[^\n]*BELUM DIUJI/);
  assert.match(report,/Known open critical\/major: BELUM DIUJI \(not zero\)/);
  assert.doesNotMatch(report,/\| PASS \|/);
+});
+
+// Editorial routing and scope invariants; not evidence of subjective emotional response.
+test('adaptive color has one canonical owner and remains conditional and non-runtime',()=>{
+ const lighting=read('docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md');
+ const creative=read('docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md');
+ const router=read('CHATGPT-READ-FIRST.md'),design=read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md');
+ const story=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'),qa=read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md');
+ assert.match(lighting,/^version: 1\.2\.0$/m);assert.match(lighting,/^## 5A\. Adaptive Emotional Color & Lighting/m);
+ assert.match(creative,/^### 3A\. Emotional Color Intelligence/m);assert.match(design,/^### 1A\. Rich Organic Emotional Color/m);
+ assert.match(router,/Adaptive Emotional Color & Lighting/);assert.match(story,/Emotional color & lighting notes/);assert.match(qa,/Adaptive Emotional Color & Lighting/);
+ for(const doc of [lighting,creative,router,design,story,qa]) assert.match(doc,/ACC/);
+ assert.match(lighting,/bukan preset/i);assert.match(lighting,/mixPerceptualColor/);assert.match(lighting,/gradeMaterialColor/);
+ const caps=JSON.parse(read('contracts/studio-capabilities.json'));
+ assert.equal(caps.productionStandards.previewOutput.productionRenderer,'remotion-native-only');
 });
