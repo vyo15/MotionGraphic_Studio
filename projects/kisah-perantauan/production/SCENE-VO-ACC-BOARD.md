@@ -86,7 +86,7 @@
 
 **VO asli:** “Di perantauan, gue ngekos di kamar sempit berdua sama temen.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V7.9 Humble Living live coding approved for source delivery, DRAFT. Direct JSX port, unique per-instance SVG IDs; native Studio visual/GUI and spatial evidence pending. No new visual/sync/final ACC.
 
 ### KisahPerantauanS07 — S07 Kos abang
 
@@ -96,7 +96,7 @@
 
 **VO asli:** “Sedangkan abang gue ngekos di tempat luas sendirian.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V7.8 concept direction accepted for FILE CHANGE ONLY; native JSX port DRAFT. Native parity, GUI and spatial evidence pending; no new visual/sync/final ACC.
 
 ### KisahPerantauanS08 — S08 Motor dan laptop
 
@@ -106,7 +106,7 @@
 
 **VO asli:** “Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai. Tapi, Bapak tetap aja beliin.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V7.8 concept direction accepted for FILE CHANGE ONLY; native JSX port DRAFT. Native parity, GUI and spatial evidence pending; no new visual/sync/final ACC.
 
 ### KisahPerantauanS09 — S09 Beasiswa
 

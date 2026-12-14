@@ -271,7 +271,7 @@
         "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
       },
       "motionSound": {
-        "target": "S09 — Surat beasiswa",
+        "target": "Opening — Surat beasiswa",
         "event": "move",
         "scale": "small",
         "required": false,
@@ -296,7 +296,7 @@
       "endFrame": 1180,
       "impactFrame": 1180,
       "motionSound": {
-        "target": "S10 — HP — panggilan Bapak",
+        "target": "Ending — HP Bapak",
         "event": "hold",
         "scale": "medium",
         "required": false,
@@ -330,7 +330,7 @@
         "rightsEvidence": "Original pack page declares CC0; mirror source pinned to 34bbe8b525b5ceff3804915ea745532af11f6055; original SHA-256 matches curated index. https://kenney.nl/assets/rpg-audio"
       },
       "motionSound": {
-        "target": "S11 — Tangan melepas HP",
+        "target": "Ending — Lengan HP dan reaksi",
         "event": "move",
         "scale": "small",
         "required": false,
@@ -356,7 +356,7 @@
       "endFrame": 1456,
       "impactFrame": 1456,
       "motionSound": {
-        "target": "S11 — Gebrakan tangan",
+        "target": "Ending — Lengan HP dan reaksi",
         "event": "hold",
         "scale": "medium",
         "required": false,
@@ -374,7 +374,7 @@
       "endFrame": 1510,
       "impactFrame": 1510,
       "motionSound": {
-        "target": "S12 — Foto keluarga",
+        "target": "Opening — Foto keluarga",
         "event": "hold",
         "scale": "medium",
         "required": false,

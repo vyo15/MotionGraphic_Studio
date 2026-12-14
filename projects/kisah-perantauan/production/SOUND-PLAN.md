@@ -42,9 +42,9 @@ Music envelope: struggle → contrast → hope at S09 → near silence S10 quota
 | cue-07 | S07 | S07 — Abang — karakter soft | Kamar luas | 807 | hold | medium | silent | omit | Kontras kamar: tidak perlu efek cut. |
 | cue-08 | S08 | S08 — Motor — state | Hilang/pengganti | 885 | hold | medium | silent | omit | Kehilangan dan penggantian barang bukan bunyi benturan; VO/score. |
 | cue-09 | S09 | S09 — Surat beasiswa | Surat | 1069 | hold | medium | silent | omit | Gesekan surat memakai cue terpisah; tidak ada success chime. |
-| sound-s09-slide | S09 | S09 — Surat beasiswa | Surat mulai diangkat | 1078 | move | small | foley | ready | Gesekan kertas sintetis mengikuti awal pengangkatan surat. |
-| cue-10 | S10 | S10 — HP — panggilan Bapak | Telepon | 1180 | hold | medium | silent | omit | Nada panggilan autentik belum tersedia; fokus pada VO dan penurunan musik. |
-| sound-s11-cloth4 | S11 | S11 — Tangan melepas HP | Lengan bergerak menurunkan HP | 1414 | move | small | transition | ready | Tekstur lengan ringan, bukan benturan atau tangisan; hening setelahnya. |
-| cue-11 | S11 | S11 — Gebrakan tangan | Gebrakan meja | 1456 | hold | medium | silent | omit | Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening. |
-| cue-12 | S12 | S12 — Foto keluarga | Refleksi | 1510 | hold | medium | silent | omit | Refleksi: musik kembali lembut, tidak ada efek foto. |
+| sound-s09-slide | S09 | Opening — Surat beasiswa | Surat mulai diangkat | 1078 | move | small | foley | ready | Gesekan kertas sintetis mengikuti awal pengangkatan surat. |
+| cue-10 | S10 | Ending — HP Bapak | Telepon | 1180 | hold | medium | silent | omit | Nada panggilan autentik belum tersedia; fokus pada VO dan penurunan musik. |
+| sound-s11-cloth4 | S11 | Ending — Lengan HP dan reaksi | Lengan bergerak menurunkan HP | 1414 | move | small | transition | ready | Tekstur lengan ringan, bukan benturan atau tangisan; hening setelahnya. |
+| cue-11 | S11 | Ending — Lengan HP dan reaksi | Gebrakan meja | 1456 | hold | medium | silent | omit | Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening. |
+| cue-12 | S12 | Opening — Foto keluarga | Refleksi | 1510 | hold | medium | silent | omit | Refleksi: musik kembali lembut, tidak ada efek foto. |
 | cue-13 | S13 | S13 — Judul cover | Cover silent | 1810 | hold | medium | silent | omit | Cover silent: musik dan SFX berhenti sebelum frame 1810. |

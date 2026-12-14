@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "KisahPerantauan",
   "slug": "kisah-perantauan",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "workflow": "motion-first",
   "phase": "motion-preview-review",
   "scriptApproval": "draft",
@@ -91,7 +91,7 @@
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
+      "notes": "V7.9 Humble Living live coding approved for source delivery, DRAFT. Direct JSX port, unique per-instance SVG IDs; native Studio visual/GUI and spatial evidence pending. No new visual/sync/final ACC."
     },
     {
       "id": "KisahPerantauanS07",
@@ -105,7 +105,7 @@
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
+      "notes": "V7.8 concept direction accepted for FILE CHANGE ONLY; native JSX port DRAFT. Native parity, GUI and spatial evidence pending; no new visual/sync/final ACC."
     },
     {
       "id": "KisahPerantauanS08",
@@ -119,7 +119,7 @@
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
+      "notes": "V7.8 concept direction accepted for FILE CHANGE ONLY; native JSX port DRAFT. Native parity, GUI and spatial evidence pending; no new visual/sync/final ACC."
     },
     {
       "id": "KisahPerantauanS09",
@@ -228,6 +228,16 @@
       "date": "2026-12-13",
       "scope": "S01–S03 candidate V14 → V15",
       "decision": "Port actual vector candidate; visual cue cuts 142/304, frame 430 unchanged. Depth polish. No visual or sound ACC."
+    },
+    {
+      "date": "2026-12-14",
+      "scope": "S06–S08 V7.8 concept delivery",
+      "decision": "User approved V7.8 concept direction and requested source delta. Native JSX port with source-local S06 grading approximation and recovered perspective/material/state for S07–S08. No change to VO, timing, captions, other scenes or ACC."
+    },
+    {
+      "date": "2026-12-14",
+      "scope": "S06 V7.9 Humble Living + blank hotfix",
+      "decision": "User requested FILE CHANGE ONLY after reviewing live coding. Replace S06 vector component with same geometry/camera/materials; eliminate duplicate lens ID, preserve existing caption/VO/timing and all other scenes. No native visual or sync ACC."
     }
   ]
 }

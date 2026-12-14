@@ -9,12 +9,12 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S03 Ngirit — opsi C | 304–430 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
 | S04 Abang boros | 430–586 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
 | S05 Permintaan uang | 586–696 | Cut ke meja opening, dompet Rp2.000, satu pesan grup keluarga, hold |
-| S06 Kos berdua | 696–807 | Kamar sempit |
-| S07 Kos abang | 807–885 | Kamar luas |
-| S08 Motor dan laptop | 885–1069 | Hilang/pengganti |
+| S06 Kos berdua | 696–807 | Dua kasur berdimensi, ruang sempit, subtle camera push dan restrained tonal depth |
+| S07 Kos abang | 807–885 | Arc reveal dari abang menuju furnitur, meja L, laptop dan pintu |
+| S08 Motor dan laptop | 885–1069 | Carry camera S07, dua siklus outline putih → kosong → pengganti, matic ke manual, laptop model baru |
 | S09 Beasiswa | 1069–1180 | Surat |
 | S10 Telepon Bapak | 1180–1402 | Telepon |
-| S11 Klimaks | 1402–1510 | Gebrakan meja |
+| S11 Klimaks | 1402–1510 | HP diturunkan, tangan dilepas dan beristirahat |
 | S12 Refleksi | 1510–1810 | Refleksi |
 | S13 Cover silent | 1810–1930 | Cover silent |
 
@@ -40,3 +40,9 @@ S01–S03: identical desk set, front edge, props and five-person family portrait
 Port kandidat visual V14 dokumen ke source Remotion; kalender, tanaman, label, gelas dan rak diberi depth lembut. Cut visual mengikuti cue 142/304; S04–S13 dan total durasi tidak berubah. Semua visual dan sinkronisasi DRAFT.
 
 V7.0 DRAFT: grade S01–S05 saja; S04 port geometri dan acting V6.9, S05 continuity V4; pesan ilustratif. Native parity dan listening pending.
+
+## V7.8 S06–S08 — delivery DRAFT
+Recovered concept direction: natural soft focus, rich tonal separation, grounded bed and desk, connected doorway/exterior. S06 grade approximated in source; S07/S08 share 262-frame camera/state curve. Static actor and partial motor occlusion retained from reviewed preview. No scene timing, narration or caption changes; native parity pending.
+
+### V8.0 ending reconstruction — DRAFT concept
+S09 returns to the opening desk; original scholarship folder is lifted, held and put back. S10 raises the matching phone, tap/contact/call and restrained reaction. S11 lowers the phone onto the desk, releases and rests the hand. S12 slow gaze to the same five-person photograph and reflection hold. S13 same frame, single title reveal; silent. Original timeline/VO/cue texts retained. Native geometry, parity and listening pending.
