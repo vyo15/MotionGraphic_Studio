@@ -61,7 +61,7 @@ try{
  };
  const buildTrace=(rr,requestedFrames)=>({schemaVersion:3,narrationHash:fingerprint(n.beats),width:m.width,height:m.height,fps:m.fps,source:'Remotion renderStill browser log',evidence,environment,requestedFrames,scope,frames:rr});
  for(const f of frames){if(abort.signal.aborted)throw Error('INCOMPLETE: capture cancelled');const png=path.join(temp,'frame.png');const row=await still(f,png);
-  if(!environment){environment={node:process.version,platform:process.platform,remotion:'4.0.538',browserExecutable:browserExecutable??'Remotion default',browserUserAgent:row.browserUserAgent,probeVersion:3};evidence=spatialEvidence(dir,{props,compositionId,mode:opt.mode,renderProfile,environment});}
+  if(!environment){environment={node:process.version,platform:process.platform,remotion:JSON.parse(fs.readFileSync(path.join(root,'node_modules','remotion','package.json'),'utf8')).version,browserExecutable:browserExecutable??'Remotion default',browserUserAgent:row.browserUserAgent,probeVersion:3};evidence=spatialEvidence(dir,{props,compositionId,mode:opt.mode,renderProfile,environment});}
   rows.push(row);const result=inspectSpatialTrace(m,n,p,buildTrace([row],[f]),{partial:true,captionWords});
   if(eventFrames.has(f)||!result.ok&&savedProblemFrames<120){fs.copyFileSync(png,path.join(out,'frame-'+String(f).padStart(6,'0')+'.png'));if(!result.ok&&!eventFrames.has(f))savedProblemFrames++;}
   // Manual capture only: up to three distinct suspected text/cover pairs, 4 extra stills each.

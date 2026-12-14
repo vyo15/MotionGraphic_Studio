@@ -1,6 +1,6 @@
 # SFX Local-First v3.0 — Pengadaan dan provenance untuk Master 2.0.0
 
-**Scope:** video baru dan revisi audio yang diminta saja. Tetap `Sound Direction` aktual, `cue-track-v1`, satu renderer Remotion 4.0.538, source per slug dan ACC protection. Tidak mengubah track canonical, format manifest, paket npm, atau video lama. v3.0 adalah versi adapter pengadaan, bukan versi engine.
+**Scope:** video baru dan revisi audio yang diminta saja. Tetap `Sound Direction` aktual, `cue-track-v1`, satu renderer Remotion 4.0.549, source per slug dan ACC protection. Tidak mengubah track canonical, format manifest, paket npm, atau video lama. v3.0 adalah versi adapter pengadaan, bukan versi engine.
 
 ## Pengadaan pada tahap build existing
 Urutan produksi milik `PRODUCTION-RULES.md`; karakter suara, inventaris aksi, cue/omit, mixing dan listening milik `SOUND-DIRECTION-RULES.md`. Modul ini hanya mengatur pencarian lokal, staging, provenance dan akuisisi legal.

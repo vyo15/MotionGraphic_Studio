@@ -72,7 +72,11 @@ export async function recoverPreviewCandidate({root,base=null,archive,preview,de
   need(same(candidateInventory(staged),doc.candidateEntries)&&same(identity(staged),doc.project),'Recovered candidate checksum/identity mismatch');
   fs.mkdirSync(path.dirname(target),{recursive:true});
   // Target is new and separate; never write into an active project or auto-apply a candidate.
-  fs.mkdirSync(target);try{fs.cpSync(staged,target,{recursive:true,errorOnExist:true,force:false});need(same(candidateInventory(target),doc.candidateEntries),'Recovery copy mismatch');}catch(e){fs.rmSync(target,{recursive:true,force:true});throw e;}
+  fs.mkdirSync(target);try{
+   // Reserve the new target first, then copy exact verified files exclusively. Node versions differ on cpSync into an existing directory.
+   for(const row of doc.candidateEntries){const to=path.join(target,row.path);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(staged,row.path),to,fs.constants.COPYFILE_EXCL);}
+   need(same(candidateInventory(target),doc.candidateEntries),'Recovery copy mismatch');
+  }catch(e){fs.rmSync(target,{recursive:true,force:true});throw e;}
   return doc;
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }

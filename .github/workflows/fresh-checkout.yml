@@ -36,7 +36,18 @@ jobs:
       - name: Verify second bootstrap reuses installed dependencies
         run: npm run ci:check
       - name: Full regression (no startup receipt)
+        env:
+          MG_VERBOSE_TESTS: '1'
+          MOTIONGRAPHIC_STUDIO_EXPORT_DIR: ${{ runner.temp }}/motiongraphic-ci
         run: npm test
+      - name: Preserve regression diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ matrix.os }}-node${{ matrix.node }}-npm${{ matrix.npm }}
+          path: ${{ runner.temp }}/motiongraphic-ci/Logs/Studio-regression-*.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Lock and package must not be rewritten
         run: git diff --exit-code -- package.json package-lock.json
   native-smoke:
@@ -52,12 +63,15 @@ jobs:
           node-version: '24'
       - run: npm run ci:check
       - run: node tools/environment-setup.mjs --render
-      - name: Native Remotion bundle and first-frame smoke (disposable starter)
+      - name: Scaffold disposable native smoke project
+        run: npm run addon:scaffold -- ci-native-smoke CiNativeSmoke "CI Native Smoke" --channel=teknologi
+      - name: Copy disposable native smoke project (no overwrite)
         run: |
-          npm run addon:scaffold -- ci-native-smoke CiNativeSmoke "CI Native Smoke" --channel=teknologi
           node -e "const fs=require('node:fs'); const dst='projects/minimal-editorial/ci-native-smoke'; if(fs.existsSync(dst)) throw Error('CI fixture already exists'); fs.mkdirSync('projects/minimal-editorial',{recursive:true}); fs.cpSync('exports/file-change-only/ci-native-smoke/'+dst,dst,{recursive:true,force:false,errorOnExist:true});"
-          npm run sync
-          npm run qa:smoke -- --still CiNativeSmoke
+      - name: Sync disposable native smoke project
+        run: npm run sync
+      - name: Native Remotion bundle and first-frame smoke (disposable starter)
+        run: npm run qa:smoke -- --still CiNativeSmoke
   dependency-security:
     name: dependency-security (high or critical)
     runs-on: ubuntu-latest

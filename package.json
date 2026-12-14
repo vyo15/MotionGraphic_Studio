@@ -52,8 +52,8 @@
     "ci:check": "node tools/prepare-studio.mjs --ci"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.538",
-    "remotion": "4.0.538",
+    "@remotion/cli": "4.0.549",
+    "remotion": "4.0.549",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

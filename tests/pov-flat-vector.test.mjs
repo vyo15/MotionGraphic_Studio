@@ -13,7 +13,7 @@ test('three authoring profiles, existing default and unchanged engine contracts'
  const caps=JSON.parse(read('contracts/studio-capabilities.json')),bridge=caps.creativeStyleBridge;
  assert.equal(bridge.default,'minimal-editorial');assert.equal(bridge.mode,'reference-only');
  assert.deepEqual(bridge.profiles.map(p=>p.id),['minimal-editorial','realistic-ui','immersive-pov-flat-vector']);
- assert.equal(caps.productionStandards.designContract,'compact-balanced-v1');assert.equal(caps.remotionVersion,'4.0.538');
+ assert.equal(caps.productionStandards.designContract,'compact-balanced-v1');assert.equal(caps.remotionVersion,'4.0.549');
  assert.equal(bridge.profiles[2].status,'draft-authoring-toolkit-native-not-verified');
  for(const p of bridge.profiles[2].rules){assert.ok(read(p).includes('Tema 3'),p);assert.ok(fs.existsSync(path.join(root,p)));}
  for(const p of ['CHATGPT-READ-FIRST.md','PRODUCTION-RULES.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'])assert.match(read(p),/POV/);
