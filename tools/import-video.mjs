@@ -5,10 +5,10 @@ import { projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {spawnSync,execFileSync} from 'node:child_process';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {validateAddon} from './validate-addon.mjs';
-import {inspectZip} from './zip-preflight.mjs';
+import {extractVerifiedZipSync} from './zip-preflight.mjs';
 import {normalizeProjectAssets} from './normalize-project-assets.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -21,18 +21,10 @@ function unpack(input){
   if(fs.statSync(input).isDirectory())return {dir:input,clear:()=>{}};
   assert(input.toLowerCase().endsWith('.zip'),'Harus .zip atau folder add-on');
   assert(fs.statSync(input).size<1024*1024*1024,'ZIP terlalu besar');
-  inspectZip(input); // checks path traversal, symlinks, collisions, bombs BEFORE extraction
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-import-'));
   try{
-    if(process.platform==='win32'){
-      const q=s=>s.replace(/'/g,"''");
-      execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`Expand-Archive -LiteralPath '${q(input)}' -DestinationPath '${q(tmp)}' -Force`],{timeout:180000});
-    }else{
-      const entries=execFileSync('unzip',['-Z','-1',input],{encoding:'utf8'}).split(/\r?\n/).filter(Boolean);
-      assert(entries.every(p=>!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').includes('..')),'Path ZIP tidak aman');
-      execFileSync('unzip',['-q',input,'-d',tmp],{timeout:180000});
-    }
-    let dir=tmp;
+    let dir=path.join(tmp,'payload');
+    extractVerifiedZipSync(input,dir); // validates paths, sizes, CRC; no overwrite
     if(!fs.existsSync(path.join(dir,'motiongraphic-video.json'))){
       const dirs=fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isDirectory());
       assert(dirs.length===1&&fs.existsSync(path.join(dir,dirs[0].name,'motiongraphic-video.json')),'ZIP bukan add-on (harus punya satu folder dengan manifest)');

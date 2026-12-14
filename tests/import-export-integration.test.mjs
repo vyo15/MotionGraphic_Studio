@@ -69,3 +69,18 @@ test('legacy import failure twice quarantines uniquely and leaves no active proj
  for(let i=0;i<2;i++){const r=spawnSync(process.execPath,[path.join(dir,'tools/import-video.mjs'),zip],{cwd:dir,encoding:'utf8',env:fixtureEnv});assert.notEqual(r.status,0);assert.equal(fs.existsSync(path.join(dir,'projects/demo-addon')),false);}
  assert.equal(fs.readdirSync(path.join(dir,'library/gagal-import')).length,2);assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'library/catalog.json'),'utf8')).videos,[]);
 }));
+
+test('style-first sync generates valid native Folder names for all three styles',()=>fixture(async dir=>{
+ host(dir);const source=addon(dir);
+ const styles=['minimal-editorial','realistic-ui','immersive-pov-flat-vector'];
+ for(const [i,style] of styles.entries()){
+  const slug='style-demo-'+i,target=path.join(dir,'projects',style,slug);fs.mkdirSync(path.dirname(target),{recursive:true});fs.cpSync(source,target,{recursive:true});
+  const file=path.join(target,'motiongraphic-video.json'),m=JSON.parse(fs.readFileSync(file,'utf8'));Object.assign(m,{id:'StyleDemo'+i,slug,title:'Style Demo '+i});fs.writeFileSync(file,JSON.stringify(m));
+  fs.writeFileSync(path.join(target,'src/Video.tsx'),`export const Video=()=>null;\n`);
+ }
+ const run=spawnSync(process.execPath,[path.join(dir,'tools/sync-projects.mjs')],{cwd:dir,encoding:'utf8',env:fixtureEnv});assert.equal(run.status,0,run.stderr+'\n'+run.stdout);
+ const root=fs.readFileSync(path.join(dir,'src/Root.tsx'),'utf8'),names=[...root.matchAll(/<Folder name="([^"\n]+)"/g)].map(m=>m[1]);
+ for(const name of ['01-Minimal-Editorial','02-Realistic-UI','03-Immersive-POV-Flat-Vector'])assert.ok(names.includes(name),name);
+ assert.ok(names.every(n=>/^[A-Za-z0-9-]+$/.test(n)),names.join(', '));
+ const catalog=JSON.parse(fs.readFileSync(path.join(dir,'library/catalog.json'),'utf8'));assert.deepEqual(catalog.videos.map(v=>v.id),['StyleDemo0','StyleDemo1','StyleDemo2']);
+}));

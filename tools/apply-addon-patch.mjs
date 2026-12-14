@@ -7,8 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {execFileSync} from 'node:child_process';
-import {inspectZip} from './zip-preflight.mjs';
+import {extractVerifiedZipSync} from './zip-preflight.mjs';
 import {validateAddon,validRel,validSlug} from './validate-addon.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -28,19 +27,17 @@ export function applyPatch(folder,{root=ROOT,dryRun=false}={}){
   let patchBase=input;
   if(fs.existsSync(input)&&fs.statSync(input).isFile()){
     assert(input.toLowerCase().endsWith('.zip'),'Patch harus folder atau ZIP');
-    inspectZip(input);
     extraction=fs.mkdtempSync(path.join(os.tmpdir(),'mg-patch-zip-'));
     try{
-      if(process.platform==='win32'){
-        const esc=x=>x.replace(/'/g,"''");
-        execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`Expand-Archive -LiteralPath '${esc(input)}' -DestinationPath '${esc(extraction)}' -Force`],{timeout:180000});
-      }else execFileSync('unzip',['-q',input,'-d',extraction],{timeout:180000});
-      const direct=path.join(extraction,'addon-patch.json');
-      if(fs.existsSync(direct))patchBase=extraction;
+      // The streaming extractor requires a new child, not the mkdtemp parent.
+      const unpacked=path.join(extraction,'payload');
+      extractVerifiedZipSync(input,unpacked);
+      const direct=path.join(unpacked,'addon-patch.json');
+      if(fs.existsSync(direct))patchBase=unpacked;
       else{
-        const dirs=fs.readdirSync(extraction,{withFileTypes:true}).filter(x=>x.isDirectory());
-        assert(dirs.length===1&&fs.existsSync(path.join(extraction,dirs[0].name,'addon-patch.json')),'ZIP patch harus berisi tepat satu folder dengan addon-patch.json');
-        patchBase=path.join(extraction,dirs[0].name);
+        const dirs=fs.readdirSync(unpacked,{withFileTypes:true}).filter(x=>x.isDirectory());
+        assert(dirs.length===1&&fs.existsSync(path.join(unpacked,dirs[0].name,'addon-patch.json')),'ZIP patch harus berisi tepat satu folder dengan addon-patch.json');
+        patchBase=path.join(unpacked,dirs[0].name);
       }
     }catch(e){fs.rmSync(extraction,{recursive:true,force:true});throw e}
   }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createInflateRaw} from 'node:zlib';
 import {pipeline} from 'node:stream/promises';
 import {Transform,Readable} from 'node:stream';
+import {execFileSync} from 'node:child_process';
 const assert=(v,msg)=>{if(!v)throw Error(msg)};
 export function inspectZip(file,{maxEntries=8000,maxBytes=1024**3}={}){
  const fd=fs.openSync(file,'r');
@@ -69,4 +70,14 @@ export async function extractVerifiedZip(file,dest,{allowed=()=>true}={}){
   const src=e.compressed?fs.createReadStream(file,{start:e.start,end:e.start+e.compressed-1}):Readable.from([]);const out=fs.createWriteStream(target,{flags:'wx'});const stages=e.method===8?[src,createInflateRaw(),meter,out]:[src,meter,out];await pipeline(...stages);assert(count===e.uncomp&&((crc^0xffffffff)>>>0)===e.crc,'ZIP extracted size/CRC mismatch');
  }
  return info;
+}
+
+/** Synchronous importer adapter: same bounded streaming extractor in the current Node runtime.
+ * No shell, PowerShell modules, external unzip, alternate parser or extra dependency.
+ * Caller owns a fresh scratch parent and removes it on any failure.
+ */
+export function extractVerifiedZipSync(file,dest){
+ const input=path.resolve(file),target=path.resolve(dest);
+ const code=`import {extractVerifiedZip} from ${JSON.stringify(import.meta.url)}; await extractVerifiedZip(process.argv[1],process.argv[2]);`;
+ execFileSync(process.execPath,['--input-type=module','--eval',code,'--',input,target],{timeout:180000,windowsHide:true,stdio:['ignore','pipe','pipe']});
 }

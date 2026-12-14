@@ -97,7 +97,14 @@ export function installHook(root=ROOT){const target=path.resolve(root,git(['rev-
 /** Install only missing Master-owned hooks in the actual checkout, never in a parent repo. */
 export function ensureGitGuards(root=ROOT){
  const top=spawnSync('git',['rev-parse','--show-toplevel'],{cwd:root,encoding:'utf8',windowsHide:true});
- if(top.status!==0||fs.realpathSync(top.stdout.trim())!==fs.realpathSync(root))return {status:'NOT A GIT CHECKOUT',preCommit:'N/A',prePush:'N/A'};
+ // Windows Git may report the long form of a short (8.3) temp path and a
+ // different drive/path case. Resolve both via the OS, then compare using
+ // native path semantics. Never accept an ancestor or an unresolved path.
+ let sameRoot=false;
+ if(top.status===0&&top.stdout.trim())try{
+  sameRoot=path.relative(fs.realpathSync.native(root),fs.realpathSync.native(top.stdout.trim()))==='';
+ }catch{/* fail closed if either directory cannot be resolved */}
+ if(!sameRoot)return {status:'NOT A GIT CHECKOUT',preCommit:'N/A',prePush:'N/A'};
  const errors=[];
  for(const name of ['pre-commit','pre-push']){const f=path.resolve(root,git(['rev-parse','--git-path','hooks/'+name],root).toString().trim());if([f,path.dirname(f)].some(p=>fs.existsSync(p)&&fs.lstatSync(p).isSymbolicLink()))return {status:'REVIEW REQUIRED',preCommit:hookStatus(root),prePush:pushHookStatus(root),errors:['Linked hook path preserved']};}
  for(const [status,install] of [[hookStatus,installHook],[pushHookStatus,installPushHook]]){

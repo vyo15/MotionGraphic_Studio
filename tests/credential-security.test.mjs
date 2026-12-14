@@ -6,7 +6,7 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {assertSafeBytes,assertSafeEntries,redactSecrets,checkStaged,installHook} from '../tools/credential-security.mjs';
 import {collectEntries,createZip} from '../tools/zip-core.mjs';
-import {inspectZip,extractVerifiedZip} from '../tools/zip-preflight.mjs';
+import {inspectZip,extractVerifiedZip,extractVerifiedZipSync} from '../tools/zip-preflight.mjs';
 import {effectiveCloudMode} from '../tools/drive-archive.mjs';
 import {createPortable,rotatePortable,openPortable} from '../tools/drive-portable-credential.mjs';
 const fixture=t=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'mg-sec-'));t.after(()=>fs.rmSync(d,{recursive:true,force:true}));return d;};
@@ -59,4 +59,21 @@ test('confirmed sync of clean committed upstream verifies remote; dirty and dive
 
 test('automatic Git guard only installs missing hooks in real checkout, preserves custom hook and parent repo',async t=>{
  const {ensureGitGuards}=await import('../tools/credential-security.mjs');const root=fixture(t);const git=(...args)=>{const result=spawnSync('git',args,{cwd:root,encoding:'utf8'});assert.equal(result.status,0,result.stderr);};git('init','-q');const child=path.join(root,'nested');fs.mkdirSync(child);assert.equal(ensureGitGuards(child).status,'NOT A GIT CHECKOUT');assert.ok(!fs.existsSync(path.join(root,'.git/hooks/pre-push')));write(path.join(root,'.git/hooks/pre-commit'),'custom');const first=ensureGitGuards(root);assert.equal(first.status,'REVIEW REQUIRED');assert.equal(first.prePush,'INSTALLED');assert.equal(fs.readFileSync(path.join(root,'.git/hooks/pre-commit'),'utf8'),'custom');fs.unlinkSync(path.join(root,'.git/hooks/pre-commit'));assert.equal(ensureGitGuards(root).status,'READY');assert.equal(ensureGitGuards(root).status,'READY');git('config','core.hooksPath','custom-hooks');assert.equal(ensureGitGuards(root).status,'REVIEW REQUIRED');assert.ok(!fs.existsSync(path.join(root,'custom-hooks')));
+});
+
+test('sync ZIP adapter shares bounded CRC checks and never overwrites a destination',async t=>{
+ const d=fixture(t),src=path.join(d,"source's file.txt"),zip=path.join(d,"archive's file.zip"),dest=path.join(d,"new payload's folder");write(src,'verified bytes '.repeat(200));
+ await createZip(await collectEntries([{absolute:src,name:'safe.txt'}]),zip);
+ extractVerifiedZipSync(zip,dest);assert.deepEqual(fs.readFileSync(path.join(dest,'safe.txt')),fs.readFileSync(src));
+ assert.throws(()=>extractVerifiedZipSync(zip,dest),/EEXIST/);assert.deepEqual(fs.readFileSync(path.join(dest,'safe.txt')),fs.readFileSync(src));
+ const b=fs.readFileSync(zip),cd=b.readUInt32LE(b.length-22+16);b.writeUInt32LE((b.readUInt32LE(cd+16)^1)>>>0,cd+16);
+ const corrupt=path.join(d,'bad-crc.zip');write(corrupt,b);assert.throws(()=>extractVerifiedZipSync(corrupt,path.join(d,'corrupt')),/CRC mismatch/);
+});
+
+test('Git root check uses the physical checkout, including Windows path aliases, never its nested child',async t=>{
+ const {ensureGitGuards}=await import('../tools/credential-security.mjs');const d=fixture(t),root=path.join(d,'Mixed Case Checkout');fs.mkdirSync(root);
+ const init=spawnSync('git',['init','-q'],{cwd:root,encoding:'utf8'});assert.equal(init.status,0,init.stderr);
+ const native=fs.realpathSync.native(root),child=path.join(root,'nested');fs.mkdirSync(child);
+ assert.equal(ensureGitGuards(child).status,'NOT A GIT CHECKOUT');assert.equal(ensureGitGuards(native).status,'READY');
+ if(process.platform==='win32')assert.equal(ensureGitGuards(native.replace('Mixed Case Checkout','mixed case checkout')).status,'READY');
 });
