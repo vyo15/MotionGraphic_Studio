@@ -93,7 +93,7 @@ test('Mandatory Master Preflight routes every Master upload and requires evidenc
  for(const rel of ['AGENTS.md','PRODUCTION-RULES.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md','docs/production/QA-VISUAL-MOTION-CHECKLIST.md']){const s=read(rel);assert.match(s,/Mandatory Master Preflight Lock/);assert.match(s,/Master Read Receipt/);}
  assert.match(read('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md'),/PROJECT RULES v4\.1/);
  assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.projectRules,'4.1');
- assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.soundDirection,'2.5');
+ assert.equal(JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.soundDirection,'2.6');
 });
 
 // Editorial routing consistency only: this is not a test of ChatGPT obedience or native video output.

@@ -2,8 +2,32 @@
   "schemaVersion": 1,
   "nativeTextTargets": [
     {
-      "name": "S13 — Judul cover",
-      "source": "src/scenes/Scene13.tsx"
+      "name": "Outro — Teks refleksi 1",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks refleksi 2",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks koneksi 1",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks koneksi 2",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Kisah",
+      "source": "src/scenes/EmotionalOutro.tsx"
+    },
+    {
+      "name": "Outro — CTA",
+      "source": "src/scenes/EmotionalOutro.tsx"
     }
   ],
   "nativeVisualTargets": [
@@ -290,6 +314,10 @@
     {
       "name": "Ending — Dompet dan isi",
       "source": "src/components/OpeningCinematicWorld.tsx"
+    },
+    {
+      "name": "Outro — Simbol percakapan",
+      "source": "src/scenes/EmotionalOutro.tsx"
     }
   ],
   "propsTextTargets": [

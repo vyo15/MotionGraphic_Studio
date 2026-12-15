@@ -156,13 +156,31 @@
       "captionReason": "Silent hold/cover"
     },
     {
-      "scene": "S13 Cover silent",
+      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
       "startFrame": 1810,
-      "endFrame": 1930,
+      "endFrame": 1894,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
-      "captionReason": "Silent hold/cover"
+      "captionReason": "Outro typography only; no VO/subtitle."
+    },
+    {
+      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
+      "startFrame": 1894,
+      "endFrame": 1978,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Outro typography only; no VO/subtitle."
+    },
+    {
+      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
+      "startFrame": 1978,
+      "endFrame": 2131,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Outro typography only; no VO/subtitle."
     }
   ]
 }

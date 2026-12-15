@@ -57,6 +57,11 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 <stop offset=".76" stopColor="#d8c8ad"/>
 <stop offset="1" stopColor="#cbb99c"/>
 </linearGradient>
+<linearGradient id={id+"-joinAO"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#60452f" stopOpacity=".36"/><stop offset="1" stopColor="#60452f" stopOpacity="0"/></linearGradient>
+<radialGradient id={id+"-foot"}><stop stopColor="#5d4935" stopOpacity=".42"/><stop offset=".5" stopColor="#5d4935" stopOpacity=".20"/><stop offset="1" stopColor="#5d4935" stopOpacity="0"/></radialGradient>
+<linearGradient id={id+"-drawer"} x1="0%" y1="0%" x2="40%" y2="100%"><stop stopColor="#cfac83"/><stop offset=".5" stopColor="#bd9972"/><stop offset="1" stopColor="#a48260"/></linearGradient>
+<filter id={id+"-furniturePenumbra"} x="-25%" y="-40%" width="150%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+<clipPath id={id+"-floorReceiver"}><path d="M0 552L363 574 540 648V960H0Z"/></clipPath>
 <linearGradient id={id+"-device"} x2="100%" y2="100%">
 <stop stopColor="#8ea3a0"/>
 <stop offset=".5" stopColor="#648084"/>
@@ -189,10 +194,10 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 </g>
 </Interactive.G>
 <Interactive.G name="S04 — Ambalan dan tanaman" data-qa-track="S04 — Ambalan dan tanaman" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>
-<path d="M393 189L526 238 526 250 393 201Z" fill="#79634d" opacity=".12"/>
+<path d="M393 192L526 241 526 258 393 208Z" fill="#79634d" opacity=".16" filter={paint("tiny")}/>
 <path d="M392 180L526 230 514 241 382 191Z" fill={paint("wood")}/>
-<path d="M382 191L514 241V252L382 202Z" fill={paint("edge")}/>
-<g transform="translate(425 181) skewY(20)">
+<path d="M382 191L514 241V252L382 202Z" fill={paint("edge")}/><path d="M384 192L513 241" stroke="#efd3ab" strokeWidth="1.3" opacity=".42"/><path d="M383 202L514 252" stroke="#80644b" strokeWidth="2" opacity=".20"/>
+<path d="M407 190L455 207" stroke="#70543d" strokeWidth="5" strokeLinecap="round" opacity=".18" filter={paint("tiny")}/><g transform="translate(425 197) skewY(20)">
 <rect x="-16" y="-49" width="13" height="49" rx="3" fill="#8ca197"/>
 <rect y="-39" width="15" height="39" rx="3" fill="#bfa084"/>
 <rect x="19" y="-44" width="11" height="44" rx="2.5" fill="#7f958b"/>
@@ -205,14 +210,19 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 </g>
 </Interactive.G>
 <Interactive.G name="S04 — Meja komputer" data-qa-track="S04 — Meja komputer" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>
-<ellipse cx="284" cy="714" rx="260" ry="64" fill={paint("contact")}/>
+<g clipPath={paint("floorReceiver")}>
+<path d="M43 665L337 629L540 727V788L442 761L87 705Z" fill="#72543a" opacity=".15" filter={paint("furniturePenumbra")}/>
+<ellipse cx="60" cy="678" rx="35" ry="11" fill={paint("foot")}/><ellipse cx="346" cy="639" rx="28" ry="10" fill={paint("foot")}/><ellipse cx="493" cy="747" rx="73" ry="18" fill={paint("foot")}/></g>
 <path d="M38 438Q38 431 46 432L85 436L83 671Q81 682 68 684L45 678Q36 675 36 665Z" fill={paint("support")}/>
 <path d="M332 448L362 463V642L332 635Z" fill={paint("support")}/>
 <path d="M426 516L540 548V768L443 737Q427 733 427 719Z" fill={paint("edge")}/>
-<path d="M443 528L540 560V753L443 723Q435 720 435 710V538Q435 529 443 528Z" fill={paint("support")}/>
-<path d="M440 584L540 617M440 645L540 677" stroke="#987b5c" strokeWidth="2" opacity=".25" fill="none"/>
+<path d="M443 528L540 560V753L443 723Q435 720 435 710V538Q435 529 443 528Z" fill={paint("drawer")}/>
+<path d="M440 530L540 562V583L440 550Z" fill={paint("joinAO")}/>
+<path d="M440 584L540 617M440 645L540 677" stroke="#694e39" strokeWidth="2.2" opacity=".36" fill="none"/>
+<path d="M442 587L540 620M442 648L540 680" stroke="#efd1aa" strokeWidth="1.2" opacity=".44" fill="none"/>
+<path d="M473 565L501 575M473 626L501 636M473 689L501 698" stroke="#77583e" strokeWidth="6" opacity=".22" strokeLinecap="round"/>
 <path d="M473 563L501 573M473 624L501 634M473 687L501 696" stroke="#e6ceb0" strokeWidth="5" strokeLinecap="round"/>
-<path d="M22 419L363 438L540 506V570L401 522Q379 514 359 493Q344 477 319 477L34 463Q22 462 22 450Z" fill={paint("edge")}/>
+<path d="M38 450L84 453V483L38 480Z M332 463L362 474V500L332 489Z" fill={paint("joinAO")}/><path d="M22 419L363 438L540 506V570L401 522Q379 514 359 493Q344 477 319 477L34 463Q22 462 22 450Z" fill={paint("edge")}/>
 <path d="M22 397Q22 388 34 389L363 409L540 478V551L402 501Q379 493 363 472Q346 453 318 453L35 438Q22 437 22 426Z" fill={paint("wood")}/>
 <path d="M35 439L318 454Q346 454 363 473Q380 494 402 502L540 552" stroke="#f1d4ac" strokeWidth="2.5" opacity=".5" strokeLinecap="round" fill="none"/>
 </Interactive.G>
@@ -274,9 +284,9 @@ export const BrotherRoomOrganic:React.FC<{frame:number}>=({frame:f})=>{
 <Interactive.G name="S04 — Abang — karakter soft" data-qa-track="S04 — Abang — karakter soft" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>
 <g transform="translate(22 281) scale(1.49)">
 <ellipse cx="164" cy="350" rx="119" ry="22" fill={paint("contact")}/>
-<rect x="95" y="134" width="139" height="126" rx="22" fill={paint("chair")}/>
+<ellipse cx="105" cy="339" rx="17" ry="6" fill={paint("foot")}/><ellipse cx="237" cy="339" rx="17" ry="6" fill={paint("foot")}/><rect x="95" y="134" width="139" height="126" rx="22" fill={paint("chair")}/><path d="M98 238Q164 251 232 238L232 253Q164 265 98 253Z" fill={paint("joinAO")}/>
 <path d="M101 245H117L111 337Q106 345 97 338Z M218 245H234L244 336Q238 345 230 337Z" fill={paint("support")}/>
-<rect x="96" y="240" width="139" height="22" rx="10" fill={paint("chair")}/>
+<rect x="96" y="240" width="139" height="22" rx="10" fill={paint("chair")}/><path d="M105 244Q164 240 225 244" stroke="#d7e2ce" strokeWidth="1.2" fill="none" opacity=".32"/>
 <ellipse cx="164" cy="252" rx="64" ry="12" fill={paint("contact")}/>
 <path d="M164 237Q189 229 207 243Q221 254 221 272L228 328Q228 339 214 339Q201 339 199 329L190 283Q177 275 158 264Z" fill={paint("pants")}/>
 <path d="M120 237Q143 229 161 242Q175 252 167 272L152 329Q148 342 133 339Q121 337 123 325L132 281Q113 265 120 237Z" fill={paint("pants")}/>

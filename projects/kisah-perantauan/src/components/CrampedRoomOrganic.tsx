@@ -69,7 +69,7 @@ export const CrampedRoomOrganic: React.FC<{
     defs.push(<radialGradient key={id} id={`${uid}-${id}`} cx={x} cy={y} r="70%"><stop stopColor={color} stopOpacity={op} /><stop offset=".52" stopColor={color} stopOpacity={op * .42} /><stop offset="1" stopColor={color} stopOpacity="0" /></radialGradient>);
     return url(id);
   }
-  const shade = rad('contact', '#443d32', .54 * light),
+  const footShade = rad('foot-contact', '#504031', .47), joinShade = rad('join-contact', '#70533e', .24), shade = rad('contact', '#443d32', .42 * light),
     sun = rad('window-light', '#f6dda6', .42 * light, '38% 40%'),
     ao = rad('wall-ao', '#45535a', .24 * light),
     pillowshade = rad('pillow-ao', '#6b5649', .28 * light);
@@ -122,7 +122,7 @@ export const CrampedRoomOrganic: React.FC<{
   out.push(wrect(.80, 1.82, 1.70, 1.856, '#e4d8b8'));
   out.push(wrect(.74, 1.37, 1.76, 1.42, '#c0a783'));
   // plain short fabric curtains, irregular organic hems
-  const curtain = grad('curtain', ['#ad9b82', '#dfd1b6', '#f0e4c8', '#b9a88e']);
+  const curtain = grad('curtain', ['#b6a58b', '#e7d9be', '#c8b79c', '#f0e4c8', '#c1b096']);
   out.push(L([.62, 2.34, 2.96], [1.88, 2.34, 2.96], '#8a7b65', 3));
   for (let side of [0, 1]) {
     let x = side ? 1.65 : .67,
@@ -155,8 +155,10 @@ export const CrampedRoomOrganic: React.FC<{
   }
   // shared compact low shelf beneath window, 42cm wide, toiletries/books
   out.push(footprint(1.03, 1.47, 2.70, 2.97));
-  out.push(box(1.02, 1.48, 2.70, 2.97, .025, .54, woodtop, woodside, woodfront));
-  out.push(box(1.07, 1.43, 2.685, 2.69, .13, .43, '#7f6954', '#6d5544', '#74624e'));
+  out.push(poly([[1.015,0,2.69],[1.485,0,2.69],[1.485,0,2.99],[1.015,0,2.99]],footShade));
+  out.push(box(1.02, 1.48, 2.70, 2.97, 0, .54, woodtop, woodside, woodfront));
+  out.push(box(1.07, 1.43, 2.685, 2.69, .13, .43, '#7f6954', '#6d5544', grad('shelf-recess',['#68513e','#92795e','#aa8c6e'])));
+  out.push(L([1.075,.43,2.68],[1.425,.43,2.68],'#5d4434',1.5,.36));
   out.push(box(1.10, 1.36, 2.71, 2.86, .17, .205, '#d3c5aa', '#a89477', '#baa889'));
   out.push(box(1.11, 1.34, 2.72, 2.86, .205, .23, '#7a9387', '#566f67', '#59756e'));
   out.push(box(1.05, 1.22, 2.73, 2.86, .54, .567, '#d7c9aa', '#ad9b80', '#c4b397'));
@@ -170,6 +172,7 @@ export const CrampedRoomOrganic: React.FC<{
   const mirror = grad('mirror', ['#c2cbbb', '#8ea69c', '#72908a']);
   out.push(poly([[.014, 1.28, 2.43], [.014, 1.28, 2.73], [.014, 1.75, 2.73], [.014, 1.75, 2.43]], woodfront));
   out.push(poly([[.024, 1.31, 2.455], [.024, 1.31, 2.705], [.024, 1.72, 2.705], [.024, 1.72, 2.455]], mirror));
+  out.push(poly([[.003,1.09,2.35],[.003,1.09,2.80],[.003,1.145,2.80],[.003,1.145,2.35]],joinShade,{filter:url('far')}));
   out.push(box(.025, .22, 2.35, 2.80, 1.12, 1.16, woodtop, woodside, woodfront));
   out.push(box(.065, .17, 2.40, 2.58, 1.16, 1.205, '#c8b9a1', '#b4a28b', '#b9a68e'));
   out.push(box(.065, .17, 2.41, 2.57, 1.205, 1.238, '#ae9694', '#907674', '#a68b89'));
@@ -182,25 +185,34 @@ export const CrampedRoomOrganic: React.FC<{
       top = .26;
     let s: React.ReactNode[] = [footprint(x0, x1, z0, z1)];
     let inner = cx > (x0 + x1) / 2 ? x1 : x0;
-    const sheet = grad(id + '-sheet', ['#dfd2b9', '#c6b79e', '#ada18c'], [x0, top, z1], [x1, top, z0]);
+    const sheet = grad(id + '-sheet', ['#eee1c8', '#ddceb3', '#b8a78c'], [x0, top, z1], [x1, top, z0]);
     const cloth = grad(id + '-cloth', pal, [x0, top, z1], [x1, top, z0]);
-    const drape = grad(id + '-drape', [pal[1], pal[2]], [inner, top, z1], [inner, .10, z0]);
-    for (let xx of [x0 + .055, x1 - .11]) for (let zz of [z0 + .055, z1 - .11]) s.push(box(xx, xx + .055, zz, zz + .055, .012, .15, woodtop, woodside, woodfront));
+    const drape = grad(id + '-drape', [pal[0], pal[1], pal[2]], [inner, top, z1], [inner, .10, z0]);
+    for (let xx of [x0 + .055, x1 - .11]) for (let zz of [z0 + .055, z1 - .11]) {
+      s.push(poly([[xx-.03,0,zz-.03],[xx+.085,0,zz-.03],[xx+.085,0,zz+.085],[xx-.03,0,zz+.085]],footShade));
+    }
+    for (let xx of [x0 + .055, x1 - .11]) for (let zz of [z0 + .055, z1 - .11]) s.push(box(xx, xx + .055, zz, zz + .055, 0, .15, woodtop, woodside, woodfront));
     s.push(box(x0 - .012, x1 + .012, z0 - .01, z1 + .01, .075, low, woodtop, woodside, woodfront));
+    s.push(poly([[x0,low+.001,z0],[x1,low+.001,z0],[x1,low+.001,z1],[x0,low+.001,z1]],joinShade));
+    const bedSide=grad(id+'-foam-volume',['#e4d6bb','#d1c1a6','#b9a68a','#b09b81'],[inner,top,z0],[inner,low,z0]);
     // mattress rounded top, side and face; rounded corners in world coordinates
     let r = .043;
-    s.push(path(`M${S([x0, low, z0 + r])}Q${S([x0, low, z0])} ${S([x0 + r, low, z0])}L${S([x1 - r, low, z0])}Q${S([x1, low, z0])} ${S([x1, low, z0 + r])}L${S([x1, top - .02, z0 + r])}Q${S([x1, top, z0])} ${S([x1 - r, top, z0])}L${S([x0 + r, top, z0])}Q${S([x0, top, z0])} ${S([x0, top - .02, z0 + r])}Z`, foam));
-    s.push(path(`M${S([inner, low, z0 + r])}L${S([inner, low, z1 - r])}Q${S([inner, low, z1])} ${S([inner, low + .025, z1])}L${S([inner, top - .025, z1])}Q${S([inner, top, z1])} ${S([inner, top, z1 - r])}L${S([inner, top, z0 + r])}Z`, foam));
+    s.push(path(`M${S([x0, low, z0 + r])}Q${S([x0, low, z0])} ${S([x0 + r, low, z0])}L${S([x1 - r, low, z0])}Q${S([x1, low, z0])} ${S([x1, low, z0 + r])}L${S([x1, top - .02, z0 + r])}Q${S([x1, top, z0])} ${S([x1 - r, top, z0])}L${S([x0 + r, top, z0])}Q${S([x0, top, z0])} ${S([x0, top - .02, z0 + r])}Z`, bedSide));
+    s.push(path(`M${S([inner, low, z0 + r])}L${S([inner, low, z1 - r])}Q${S([inner, low, z1])} ${S([inner, low + .025, z1])}L${S([inner, top - .025, z1])}Q${S([inner, top, z1])} ${S([inner, top, z1 - r])}L${S([inner, top, z0 + r])}Z`, bedSide));
     s.push(path(`M${S([x0 + r, top, z0])}L${S([x1 - r, top, z0])}Q${S([x1, top, z0])} ${S([x1, top, z0 + r])}L${S([x1, top, z1 - r])}Q${S([x1, top, z1])} ${S([x1 - r, top, z1])}L${S([x0 + r, top, z1])}Q${S([x0, top, z1])} ${S([x0, top, z1 - r])}L${S([x0, top, z0 + r])}Q${S([x0, top, z0])} ${S([x0 + r, top, z0])}Z`, sheet));
     // blanket drape onto foot and inner side, not a floating flat panel
     let a = x0 + .014,
       b = x1 - .014,
       back = 2.08,
       front = z0 + .018;
-    s.push(path(`M${S([a, top + .016, back])}Q${S([(a + b) / 2, top + .028, back + .07])} ${S([b, top + .01, back - .035])}L${S([b, top + .014, front + .04])}Q${S([b, top + .006, front])} ${S([b - .045, top + .009, front])}L${S([a + .04, top + .009, front])}Q${S([a, top + .008, front])} ${S([a, top + .012, front + .04])}Z`, cloth));
-    s.push(path(`M${S([a, top + .01, front])}Q${S([(a + b) / 2, top + .009, front - .012])} ${S([b, top + .01, front])}L${S([b, .12, front])}Q${S([b - .15, .10, front - .02])} ${S([(a + b) / 2, .13, front - .01])}Q${S([a + .15, .105, front - .02])} ${S([a, .14, front])}Z`, drape));
-    let ix = inner === x1 ? b : a;
-    s.push(path(`M${S([ix, top + .012, front + .035])}L${S([ix, top + .012, back - .035])}L${S([ix, .16, back - .09])}Q${S([ix, .125, 1.48])} ${S([ix, .15, 1.00])}L${S([ix, .12, front + .03])}Z`, drape));
+    // Shared top/front/inner edge in world coordinates; underlay at corner eliminates raster hairlines.
+    const h=top+.012,midX=(a+b)/2,backB=back-.035;
+    const curve=`Q${S([midX,h+.003,front-.009])} ${S([a,h,front])}`;
+    s.push(path(`M${S([a,h,back])}Q${S([midX,top+.028,back+.07])} ${S([b,h,backB])}L${S([b,h,front])}${curve}Z`,cloth));
+    s.push(path(`M${S([a,h,front])}Q${S([midX,h+.003,front-.009])} ${S([b,h,front])}L${S([b,.12,front])}Q${S([b-.15,.10,front-.02])} ${S([midX,.13,front-.01])}Q${S([a+.15,.105,front-.02])} ${S([a,.14,front])}Z`,drape,{stroke:pal[1],strokeWidth:.55,strokeLinejoin:'round'}));
+    let ix=inner===x1?b:a;const edgeBack=ix===b?backB:back;
+    s.push(path(`M${S([ix,h,front])}L${S([ix,h,edgeBack])}L${S([ix,.16,edgeBack-.055])}Q${S([ix,.125,1.48])} ${S([ix,.15,1.00])}L${S([ix,ix===b?.12:.14,front])}Z`,drape,{stroke:pal[1],strokeWidth:.55,strokeLinejoin:'round'}));
+    for(let k=1;k<=3;k++){const xx=a+(b-a)*k/4;s.push(path(`M${S([xx,top-.025,front-.001])}Q${S([xx+.017,.19,front-.001])} ${S([xx+.02,.145,front-.001])}`,'none',{stroke:pal[2],strokeWidth:2.8,strokeOpacity:.18,strokeLinecap:'round',filter:url('far')}));}
     // gentle seam / fold lines, local color, no harsh outlines
     s.push(path(`M${S([a + .04, top + .021, back - .045])}Q${S([(a + b) / 2, top + .026, back + .005])} ${S([b - .04, top + .018, back - .06])}`, 'none', {
       stroke: pal[0],
@@ -227,7 +239,8 @@ export const CrampedRoomOrganic: React.FC<{
     s.push(poly([[pl - .015, top + .004, pz0 - .025], [pr + .015, top + .004, pz0 - .025], [pr + .015, top + .004, pz1 + .015], [pl - .015, top + .004, pz1 + .015]], pillowshade, {
       filter: url('far')
     }));
-    let pillow = grad(id + '-pillow', ['#f4e8d0', '#e1d3b9', '#b6a890'], [pl, .37, pz1], [pr, .26, pz0]);
+    defs.push(<radialGradient id={`${uid}-${id}-pillow`} cx="40%" cy="28%" r="78%"><stop stopColor="#f5e9d1"/><stop offset=".48" stopColor="#e8dbc1"/><stop offset=".78" stopColor="#d1c1a6"/><stop offset="1" stopColor="#b6a58a"/></radialGradient>);
+    let pillow = url(id+'-pillow');
     s.push(path(`M${S([pl, .275, pz0 + .045])}Q${S([pl - .018, .302, pz0])} ${S([pl + .058, .322, pz0])}Q${S([mid, .385, pz0 + .05])} ${S([pr - .052, .332, pz0])}Q${S([pr + .018, .310, pz0 + .015])} ${S([pr, .28, pz0 + .062])}L${S([pr, .32, pz1 - .045])}Q${S([pr + .018, .35, pz1])} ${S([pr - .06, .372, pz1])}Q${S([mid, .39, pz1 - .025])} ${S([pl + .06, .369, pz1])}Q${S([pl - .015, .343, pz1])} ${S([pl, .318, pz1 - .045])}Z`, pillow));
     s.push(path(`M${S([pl + .06, .323, pz0 + .015])}Q${S([mid, .335, pz0 + .04])} ${S([pr - .06, .33, pz0 + .02])}`, 'none', {
       stroke: '#b1a38d',

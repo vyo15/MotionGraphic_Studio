@@ -83,3 +83,19 @@ test('phrase draft uses actual reviewed word boundaries and respects beat policy
  assert.equal(phraseAtFrame([p],0,30,{beats:[{startFrame:0,endFrame:30,text:'Aku rindu.',captionPolicy:'omit'}]}),undefined);
  assert.match(player,/reviewKind:'cinematic-phrase-review'/);
 });
+
+// Editorial routing regression only: no automatic anatomy, appeal or ACC verdict.
+test('style-aware QA routes optional anatomy implementation to one existing owner and protects intent',()=>{
+ const d=read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),q=read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md');
+ assert.match(d,/Visual realism, functional accuracy, motion plausibility berbeda/);
+ assert.match(d,/Tidak wajib semua lima jari terlihat atau digambar terpisah/);
+ assert.match(d,/mekanisme\/prosedur\/hasil yang diajarkan tetap akurat/);
+ assert.match(q,/### Style-aware QA & design intent protection/);
+ assert.match(q,/Hard gate yang gagal tetap FAIL/);
+ assert.match(q,/bukan visual\/native\/final ACC otomatis/);
+ assert.match(q,/Jangan mengulang koreksi tertutup pada source\/evidence yang tidak berubah/);
+ for(const file of ['AGENTS.md','docs/motion/MOTION-DIRECTION-RULES.md','docs/production/PRODUCTION-TOOLKIT.md','docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md'])assert.match(read(file),/Style-aware QA & design intent protection/,file);
+ assert.match(read('docs/visual/POV-AUTHORING-STANDARD.md'),/tidak mewajibkan skeleton\/IK\/FK/);
+ assert.match(read('docs/production/PRODUCTION-TOOLKIT.md'),/test lima digit membuktikan helper, bukan syarat jumlah jari tampak/);
+ assert.doesNotMatch(read('contracts/addon.schema.json'),/styleAwareQA|designIntentProtection|anatomyContract/);
+});

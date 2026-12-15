@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "e65af4335c8ae5495f6d52cedeedb86afefe3fa262f5b2d49f1ccc869f9421c1",
+  "narrationHash": "0f200dabbe72902fd67191aced6233f26b8b72339f12b075706d078757ce0f7d",
   "beats": [
     {
       "beatIndex": 0,
@@ -151,20 +151,20 @@
       "intent": "change",
       "motion": "focus-handoff",
       "focusTarget": "S05 — HP — satu notifikasi",
-      "reason": "Kembali ke meja opening yang sama; notifikasi pada cue existing, pandangan bergeser ke dompet tanpa zoom. Pesan ilustratif.",
+      "reason": "S05 psychological POV V7: slight push-in (0–18), new illustrative message appears at 9–17, quiet reading hold, gaze shifts to remaining cash at 62–91 and settles; no hand or intra-scene cut. Camera is a shared planar pitch proxy; native spatial capture pending.",
       "stateIn": "Paket, surat, printer dan dompet terbuka tetap pada anchor opening; HP di meja.",
-      "stateOut": "Pesan terlihat dan pandangan menahan dompet.",
+      "stateOut": "Repeated borrowing and unanswered repayment request understood; view settles on remaining Rp2.000 and coins. Phone leaves framing naturally; props do not move.",
       "handoff": {
         "type": "cut",
         "reason": "Kembali ke POV adik; kontras isi dompet dan permintaan uang."
       },
       "phases": {
-        "action": 10,
-        "reaction": 19,
-        "holdStart": 97
+        "action": 9,
+        "reaction": 62,
+        "holdStart": 91
       },
       "camera": null,
-      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "collisionPolicy": "Prioritize readable chat during reading hold, then cash; intentional peripheral prop crop and phone exit during motivated gaze. No hand. Actual native geometry/caption clearance must be recaptured; no blanket exemption.",
       "editableTargets": [
         "S05 — Lingkungan",
         "S05 — Kalender",
@@ -584,10 +584,10 @@
       "focusTarget": "Ending — Foto keluarga",
       "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
-      "stateOut": "Slow gaze toward same family photo; hold.",
+      "stateOut": "Family photo hold, then 28-frame dissolve to charcoal.",
       "handoff": {
         "type": "carry",
-        "reason": "Shared ending world and deterministic frame offsets"
+        "reason": "Scene12 continuous photo and dissolve into outro background."
       },
       "phases": {
         "action": null,
@@ -620,44 +620,76 @@
     },
     {
       "beatIndex": 17,
-      "intent": "pause",
-      "motion": "hold",
-      "focusTarget": "S13 — Judul cover",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
-      "stateIn": "Same shared desk world; continuous local ending frame offset.",
-      "stateOut": "Same composition, title appears without double fade.",
+      "intent": "recap",
+      "motion": "progressive-build",
+      "focusTarget": "Outro — Teks refleksi 1",
+      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
+      "stateIn": "Previous beat ends.",
+      "stateOut": "Text readable before next transition.",
       "handoff": {
-        "type": "carry",
-        "reason": "Shared ending world and deterministic frame offsets"
+        "type": "cut",
+        "reason": "Approved V4 separate reflection panels / brand signature."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 102
+        "action": 0,
+        "reaction": 32,
+        "holdStart": 32
       },
       "camera": null,
-      "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
+      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
       "editableTargets": [
-        "Ending — Lingkungan",
-        "Ending — Kalender",
-        "Ending — Tanaman dan ambalan",
-        "Ending — Paket siap kirim",
-        "Ending — Meja dan bayangan",
-        "Ending — Foto keluarga",
-        "Ending — Printer thermal",
-        "Ending — Buku kuliah",
-        "Ending — Gelas",
-        "Ending — Spidol",
-        "Ending — Lakban",
-        "Ending — Surat beasiswa",
-        "Ending — Paket utama dan resi",
-        "Ending — Dompet dan isi",
-        "Ending — HP Bapak",
-        "Ending — Grip surat kiri",
-        "Ending — Grip surat kanan",
-        "Ending — Lengan HP dan reaksi",
-        "Ending — Tangan tap panggilan",
-        "S13 — Judul cover"
+        "Outro — Teks refleksi 1",
+        "Outro — Teks refleksi 2"
+      ]
+    },
+    {
+      "beatIndex": 18,
+      "intent": "recap",
+      "motion": "progressive-build",
+      "focusTarget": "Outro — Teks koneksi 1",
+      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
+      "stateIn": "Previous beat ends.",
+      "stateOut": "Text readable before next transition.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Approved V4 separate reflection panels / brand signature."
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 32,
+        "holdStart": 32
+      },
+      "camera": null,
+      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
+      "editableTargets": [
+        "Outro — Teks koneksi 1",
+        "Outro — Teks koneksi 2"
+      ]
+    },
+    {
+      "beatIndex": 19,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "Outro — Simbol percakapan",
+      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
+      "stateIn": "Previous beat ends.",
+      "stateOut": "Text readable before next transition.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Approved V4 separate reflection panels / brand signature."
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 116,
+        "holdStart": 116
+      },
+      "camera": null,
+      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
+      "editableTargets": [
+        "Outro — Simbol percakapan",
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah",
+        "Outro — CTA"
       ]
     }
   ]

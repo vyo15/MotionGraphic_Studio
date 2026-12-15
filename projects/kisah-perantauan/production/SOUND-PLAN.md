@@ -47,4 +47,13 @@ Music envelope: struggle → contrast → hope at S09 → near silence S10 quota
 | sound-s11-cloth4 | S11 | Ending — Lengan HP dan reaksi | Lengan bergerak menurunkan HP | 1414 | move | small | transition | ready | Tekstur lengan ringan, bukan benturan atau tangisan; hening setelahnya. |
 | cue-11 | S11 | Ending — Lengan HP dan reaksi | Gebrakan meja | 1456 | hold | medium | silent | omit | Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening. |
 | cue-12 | S12 | Opening — Foto keluarga | Refleksi | 1510 | hold | medium | silent | omit | Refleksi: musik kembali lembut, tidak ada efek foto. |
-| cue-13 | S13 | S13 — Judul cover | Cover silent | 1810 | hold | medium | silent | omit | Cover silent: musik dan SFX berhenti sebelum frame 1810. |
+| outro-reflection-silent | S13 | Outro — Teks refleksi 1 | Reflection and final CTA hold | 1810 | hold | small | silent | omit | Reflection and CTA intentionally silent, no new music or VO. |
+| outro-wyzowl-foley-paper-slide | S13 | Outro — Simbol percakapan | Quote entrance | 1991 | reveal | small | foley | ready | V9 reviewed concept: Quote entrance; original CC0 WAV and gain, frame-quantized cue. |
+| outro-wyzowl-whoosh-medium-soft | S13 | Outro — Simbol percakapan | Outline drawing | 2023 | move | small | whoosh | ready | V9 reviewed concept: Outline drawing; original CC0 WAV and gain, frame-quantized cue. |
+| outro-wyzowl-impact-light-soft | S13 | Outro — Simbol percakapan | Logo settles | 2042 | settle | small | impact | ready | V9 reviewed concept: Logo settles; original CC0 WAV and gain, frame-quantized cue. |
+| outro-wyzowl-swish-soft | S13 | Outro — Teks brand Kisah | Wordmark convergence | 2054 | reveal | small | transition | ready | V9 reviewed concept: Wordmark convergence; original CC0 WAV and gain, frame-quantized cue. |
+
+
+2026-12-15: Outro V4 adds four original CC0 cues at frame-quantized V9 offsets. Reflection/CTA hold and original cover remain silent. Story music/VO unchanged. Sound ACC not inferred.
+
+V5 compact: cover unmounted; source music and VO unaffected, same four original cues shifted with logo; no new sound.

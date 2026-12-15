@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "KisahPerantauan",
   "slug": "kisah-perantauan",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "workflow": "motion-first",
   "phase": "motion-preview-review",
   "scriptApproval": "draft",
@@ -178,18 +178,18 @@
       "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
     },
     {
-      "id": "KisahPerantauanS13",
-      "sceneId": "KisahPerantauanS13",
+      "id": "KisahPerantauanOutro",
+      "sceneId": "KisahPerantauanOutro",
       "voText": "NONE",
       "visual": "DRAFT",
       "recordingSync": "NOT_RECORDED",
       "final": "NOT_FINAL",
       "startFrame": 1810,
-      "endFrameExclusive": 1930,
+      "endFrameExclusive": 2131,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
+      "notes": "V4 wording/direction retained; compact V5 timing and cover bypass DRAFT. Native parity and sound ACC pending."
     }
   ],
   "notes": "User explicitly accepted the VoxCPM recordings only (2026-12-13); all visual scenes are DRAFT, VO sync and captions not ACC. V14 Concept Preview is the visual reconstruction reference, not a native approval.\n2026-12-14: user explicitly ACC VO and existing clean VO subtitles. Accepted recording bytes and subtitle design/wording retained; user opened timing/emotional synchronization refinement. New timing and motion remain DRAFT, not visual/sync/final ACC.",
@@ -243,6 +243,26 @@
       "date": "2026-12-14",
       "scope": "S01–S12 VO and clean subtitle baseline ACC; emotional sync refinement",
       "decision": "User: \"oke untuk vo dan subtitle vo sudah acc sekarang sesuaikan agar sesuai dengan vo untuk subtitlenya pas feelnya biar makin kena.\" Preserve accepted WAV, exact caption wording and clean style, record baseline caption SHA and audio SHA in QA report; new timing/grouping and S10 reaction candidate for review. No visual or final ACC, no native listening claim."
+    },
+    {
+      "date": "2026-12-15",
+      "scope": "POV main character hands S01, S03, S09–S12; Organic Hand V1 + S03 V2",
+      "decision": "User accepted the S03 V2 wallet hand concept (\"nah sudah cocok\") and requested full preview and FILE CHANGE ONLY. Preserve exact reviewed candidate components, original VO, captions, scene durations and other visual layers. Concept direction approved for delivery only; native visual, recording sync and final ACC unchanged."
+    },
+    {
+      "date": "2026-12-15",
+      "scope": "S14 Titipkan Kisah — Emotional Ending V4",
+      "decision": "User: oke sudah bagus sekarng tambahkan di proyek saya. Accepted V4 concept for integration, including wording and bold hierarchy; native visual and separate sound/final ACC not inferred. Original S01–S13 timeline, silent cover, VO and captions unchanged. Outro placed last so brand is final on-screen signature."
+    },
+    {
+      "date": "2026-12-15",
+      "scope": "S12 tail + S13 compact outro",
+      "decision": "User requested remove title cover from main ending, shorter direct connection. S12 after VO only: final 28 frames dissolve; remove silent cover from active timeline, keep source file for recovery. V4 text and logo motion/gain preserved, reflection compressed and last logo hold shortened. No new ACC."
+    },
+    {
+      "date": "2026-12-15",
+      "scope": "S04, S06, S07–08 — Organic Furniture Depth V1",
+      "decision": "User approved concept for source delivery (\"oke sudah bagus sekarang buatkan file change onlynya\"). Apply exact reviewed three furniture components from recovery revision 328ecf2eaba9f69a73a83a9f3f897cccf457ec29a6db3d9f632406a31949448e. Preserve all other creative layers, timing, recorded VO, captions and existing ACC flags. Local book support alignment in S04 is included in the reviewed candidate. Concept approval for delivery only; native parity, listening, spatial capture and final ACC not established."
     }
   ]
 }

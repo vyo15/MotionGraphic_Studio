@@ -195,7 +195,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 1930,
+      "durationInFrames": 2131,
       "assetPrefix": "videos/kisah-perantauan",
       "source": "projects/kisah-perantauan/src/Video.tsx",
       "projectDir": "projects/kisah-perantauan",
@@ -285,10 +285,10 @@
           "durationInFrames": 300
         },
         {
-          "id": "KisahPerantauanS13",
-          "title": "S13 Cover silent",
+          "id": "KisahPerantauanOutro",
+          "title": "S13 Titipkan Kisah — Compact Emotional Ending V5",
           "startFrame": 1810,
-          "durationInFrames": 120
+          "durationInFrames": 321
         }
       ],
       "voiceGuideCompositionId": "KisahPerantauanVOGuide"

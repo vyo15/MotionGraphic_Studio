@@ -3,7 +3,7 @@
   "generator": "audio-inventory-v1",
   "slug": "kisah-perantauan",
   "fps": 30,
-  "durationInFrames": 1930,
+  "durationInFrames": 2131,
   "status": "STATIC_RESOLVED",
   "tracks": [
     {
@@ -296,6 +296,24 @@
       "role": "sfx-path",
       "bytes": 44764,
       "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-impact-light-soft.wav",
+      "role": "sfx-path",
+      "bytes": 24030,
+      "sha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-swish-soft.wav",
+      "role": "sfx-path",
+      "bytes": 64416,
+      "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-whoosh-medium-soft.wav",
+      "role": "sfx-path",
+      "bytes": 156440,
+      "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
     },
     {
       "file": "public/audio/voiceover/s01-s03-clean.wav",

@@ -8,6 +8,7 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {requireMediaTool} from './media-executables.mjs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {acquireWavs,readAcquisition} from './sfx-acquire.mjs';
 import {POLICY,loadPreferences,ranked,fit,functions,intensities,validMotionSound,suggestedMotionGain} from './sfx-audition-policy.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const assert=(condition,message)=>{if(!condition)throw Error(message)};
@@ -85,7 +86,7 @@ export function selectAsset(assets,request){
   assert(request.character!=='synthetic','Mouse fisik wajib recorded; gunakan omit jika rekaman belum tersedia');
   assert(mouseAction(request).length===1,'Pilih satu aksi mouse: single-click, double-click, right-click, scroll-normal atau scroll-slow');
  }
- let matches=assets.filter(a=>request.character==='either'||a.character===request.character);
+ let matches=assets.filter(a=>(request.character==='either'||a.character===request.character)&&(!a.projectLocalReceipt||(request.assetId===a.id&&request.allowPendingReview===true&&request.policy===POLICY)));
  if(!mouse)matches=matches.filter(a=>!isMouse(a));
  if(mouse)matches=matches.filter(a=>a.character==='recorded'&&a.tags.includes('mouse')&&a.source?.kind==='real-recording'&&['cc0','cc0-1.0','public-domain'].includes(a.source?.license?.toLowerCase())&&mouseAction(a).length===1&&mouseAction(a)[0]===mouseAction(request)[0]);
  if(request.policy===POLICY){
@@ -144,7 +145,8 @@ export function prepare(manifest,requests,output,assets){
   fs.mkdirSync(path.join(out,'public/audio/sfx'),{recursive:true});fs.mkdirSync(path.join(out,'production'));fs.mkdirSync(path.join(out,'src/components'),{recursive:true});
   for(const [rel,a] of used){const b=fs.readFileSync(a.full);assert(sha(b)===a.sha256,'Aset berubah ketika disalin');fs.writeFileSync(path.join(out,'public',rel),b,{flag:'wx'});}
   writeJson(path.join(out,'production/sound-cues.json'),{schemaVersion:1,status:'review',notes:'Local-first preparation; visual alignment and listening pending.',cues});
-  writeJson(path.join(out,'production/sfx-provider-log.json'),{schemaVersion:1,network:false,execution:'local-file-only',listeningQA:'not-tested',cues:log});
+  const projectLocalAssets=[];for(const a of used.values()){if(!a.projectLocalReceipt)continue;const rel=a.source.originalFile,b=fs.readFileSync(a.original);assert(sha(b)===a.source.originalSha256,'Acquired original changed');fs.mkdirSync(path.dirname(path.join(out,rel)),{recursive:true});fs.writeFileSync(path.join(out,rel),b,{flag:'wx'});projectLocalAssets.push(a.projectLocalReceipt);}
+  writeJson(path.join(out,'production/sfx-provider-log.json'),{schemaVersion:1,network:false,execution:'local-file-only',listeningQA:'not-tested',cues:log,...(projectLocalAssets.length?{projectLocalAssets}:{})});
   const map=[...used.keys()].map(rel=>`  '${rel}': staticFile('videos/${manifest.slug}/${rel}'),`).join('\n');
   fs.writeFileSync(path.join(out,'src/components/SoundAssets.ts'),`import {staticFile} from 'remotion';\nexport const SFX_FILES: Record<string,string> = {\n${map}\n};\n`,{flag:'wx'});
   return {ok:true,output:out,cues:cues.length,assets:used.size,qa:'PCM/metadata only; no render/listening'};
@@ -185,12 +187,13 @@ export function renderEarshot(preset,packId,t,root=ROOT,run=spawnSync){
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
 const publicAsset=({full,...a})=>a;
-function main(){const [cmd,...args]=process.argv.slice(2);if(['import','earshot'].includes(cmd))enterWorkspace(ROOT);if(!cmd||cmd==='--help'){console.log('node tools/sfx-local.mjs verify | list | search <character> <tag>... | import <reviewed-local-spec.json> <new-pack-id> | earshot <bank/preset> <new-pack-id> <tag>... | prepare <manifest.json> <requests.json> <new-staging-folder>');return;}
+async function main(){const [cmd,...args]=process.argv.slice(2);if(['import','earshot'].includes(cmd))enterWorkspace(ROOT);if(!cmd||cmd==='--help'){console.log('node tools/sfx-local.mjs verify | list | search <character> <tag>... | import <reviewed-local-spec.json> <new-pack-id> | earshot <bank/preset> <new-pack-id> <tag>... | acquire <reviewed-spec.json> <new-acquisition-folder> | prepare <manifest.json> <requests.json> <new-staging-folder> [acquisition-folder]');return;}
+ if(cmd==='acquire'){assert(args.length===2,'acquire <reviewed-spec.json> <new-acquisition-folder>');console.log(JSON.stringify(await acquireWavs(json(args[0]),args[1],{inspectWav}),null,2));return;}
  if(cmd==='earshot'){const [preset,packId,...t]=args;console.log(JSON.stringify(renderEarshot(preset,packId,t),null,2));return;}
  if(cmd==='import'){assert(args.length===2,'import <spec> <pack-id>');console.log(JSON.stringify(importPack(args[0],args[1]),null,2));return;}
  const assets=loadLibrary(ROOT,{contextAudition:['list','search','prepare'].includes(cmd)});if(cmd==='verify')console.log(JSON.stringify({ok:true,assets:assets.length,recorded:assets.filter(a=>a.character==='recorded').length,synthetic:assets.filter(a=>a.character==='synthetic').length,qa:'PCM and metadata only'},null,2));
  else if(cmd==='list')console.log(JSON.stringify(assets.map(publicAsset),null,2));
  else if(cmd==='search'){const [character,...t]=args;assert(['recorded','synthetic','either'].includes(character)&&tags(t),'search <character> <tag>...');console.log(JSON.stringify(assets.filter(a=>(character==='either'||character===a.character)&&t.every(x=>a.tags.includes(x))).map(publicAsset),null,2));}
- else if(cmd==='prepare'){assert(args.length===3,'prepare <manifest> <requests> <new-staging-folder>');console.log(JSON.stringify(prepare(json(args[0]),json(args[1]),args[2],assets),null,2));}
+ else if(cmd==='prepare'){assert(args.length===3||args.length===4,'prepare <manifest> <requests> <new-staging-folder> [acquisition-folder]');const candidates=args[3]?[...assets,...readAcquisition(args[3],inspectWav,assets)]:assets;console.log(JSON.stringify(prepare(json(args[0]),json(args[1]),args[2],candidates),null,2));}
  else throw Error('Perintah tidak dikenal');}
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{main()}catch(e){console.error('[SFX FAIL] '+e.message);process.exitCode=1;}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){main().catch(e=>{console.error('[SFX FAIL] '+e.message);process.exitCode=1;});}

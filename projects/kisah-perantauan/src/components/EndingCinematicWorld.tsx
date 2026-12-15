@@ -3,6 +3,7 @@ import {Interactive} from 'remotion';
 import {OpeningCinematicWorld} from './OpeningCinematicWorld';
 import {RestLetter} from './OpeningCinematicArt';
 import {endingColor,mixPaint} from './EndingColor';
+import {OrganicPovHand} from './OrganicPovHand';
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const ease=(f:number,a:number,b:number)=>{const t=clamp((f-a)/(b-a));return t*t*t*(10+t*(-15+6*t))};
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
@@ -12,15 +13,6 @@ const cam=(a:Camera,b:Camera,t:number)=>({...pt(a,b,t),z:mix(a.z,b.z,t)});
 const desk={x:-80,y:-300,z:1.2},reading={x:-64,y:-180,z:1.2},callView={x:-105,y:-320,z:1.2},sad={x:-90,y:-530,z:1.2},photo={x:-155,y:-490,z:2.48};
 const phoneRest={x:545,y:1389},phoneUp={x:505,y:802};
 const homeR={x:1195,y:2180},homeL={x:-190,y:2180};
-// Continuous arm and wrist; the thumb overlaps the exact projected edge of the prop.
-const Arm=({at,side,grip=1,id,anchor,pointing=false,rich=0}:{at:Point;side:1|-1;grip?:number;id:string;anchor?:Point;pointing?:boolean;rich?:number})=>{
- const a=anchor??{x:side===1?1030:30,y:1925};const dx=a.x-at.x,dy=a.y-at.y,len=Math.max(1,Math.hypot(dx,dy)),nx=-dy/len,ny=dx/len;
- const wrist={x:at.x+dx/len*65,y:at.y+dy/len*65},b={x:mix(wrist.x,a.x,.54)+side*40,y:mix(wrist.y,a.y,.54)};
- const angle=Math.atan2(dx,dy)*-180/Math.PI;
- const paint=`${id}-arm-${side}-${pointing?'tap':'hold'}`;
- return <g><defs><linearGradient id={paint} gradientUnits="userSpaceOnUse" x1={b.x+nx*75} y1={b.y+ny*75} x2={b.x-nx*75} y2={b.y-ny*75}><stop stopColor={mixPaint("#395664","#345260",rich)}/><stop offset=".28" stopColor={mixPaint("#4c6c79","#496d7d",rich)}/><stop offset=".57" stopColor={mixPaint("#66828e","#668d9c",rich)}/><stop offset=".8" stopColor={mixPaint("#587683","#547987",rich)}/><stop offset="1" stopColor={mixPaint("#3d5966","#365763",rich)}/></linearGradient></defs><path d={`M${a.x+nx*89} ${a.y+ny*89} Q${b.x+nx*68} ${b.y+ny*68} ${wrist.x+nx*34} ${wrist.y+ny*34} L${wrist.x-nx*34} ${wrist.y-ny*34} Q${b.x-nx*64} ${b.y-ny*64} ${a.x-nx*89} ${a.y-ny*89}Z`} fill={`url(#${paint})`}/><path d={`M${wrist.x+nx*28} ${wrist.y+ny*28} Q${wrist.x+dx/len*34} ${wrist.y+dy/len*34} ${wrist.x-nx*27} ${wrist.y-ny*27}`} stroke="#263f4d" opacity=".25" strokeWidth="5" strokeLinecap="round" fill="none"/><g transform={`translate(${at.x} ${at.y}) rotate(${angle})`}><path d="M-34 49Q0 59 34 49L36 74Q0 84 -36 74Z" fill="#385b6b"/><path d={pointing?"M-30 54Q-39 33 -38 10L-35 -8Q-31 -20 -21 -12L-17 -5L-14 -69Q-14 -82 -4 -82Q7 -82 7 -69L8 -15Q16 -26 24 -18L31 -8Q43 -12 43 6Q42 32 30 54Q0 66 -30 54Z":`M-30 54Q-37 36 -41 17Q-48 0 -37 -11Q-31 -19 -24 -10L-22 ${mix(-58,-31,grip)}Q-19 ${mix(-71,-42,grip)} -9 ${mix(-65,-41,grip)}L-3 ${mix(-60,-34,grip)}Q4 ${mix(-76,-46,grip)} 14 ${mix(-67,-42,grip)}L19 ${mix(-54,-32,grip)}Q30 ${mix(-62,-39,grip)} 37 ${mix(-47,-27,grip)}Q43 -11 42 9Q39 33 30 54Q0 66 -30 54Z`} fill={`url(#${id}-skin)`}/><path d="M-26 48Q0 59 27 48" fill="none" stroke="#b78268" opacity=".38" strokeWidth="2"/>
- <path d={`M${side*-26} 14Q${side*-41} -2 ${side*-30} -14Q${side*-22} -22 ${side*-8} -7L${side*2} ${mix(15,3,grip)}Q${side*1} 17 ${side*-14} 20Z`} fill={`url(#${id}-thumb)`}/><path d={`M${side*-23} -10Q${side*-16} -12 ${side*-9} -5`} stroke="#f3d3b5" opacity=".45" strokeWidth="2" fill="none" strokeLinecap="round"/></g></g>;
-};
 // Handset silhouette ~9:19.5. One local coordinate system for bezel, UI and grip.
 const Phone=({mode,id,tap=0,seconds=0}:{mode:'idle'|'contact'|'calling'|'connected';id:string;tap?:number;seconds?:number})=><g>
  <rect x="4" y="7" width="200" height="426" rx="24" fill="#263437"/>
@@ -69,9 +61,9 @@ export const EndingCinematicWorld=({frame:f}:{frame:number})=>{
  <defs><radialGradient id={`${id}-phonecontact`}><stop stopColor="#3b2e26" stopOpacity=".55"/><stop offset=".5" stopColor="#3b2e26" stopOpacity=".22"/><stop offset="1" stopColor="#3b2e26" stopOpacity="0"/></radialGradient></defs><ellipse cx={665+lift*74} cy={1510+lift*42} rx={126+lift*72} ry={135+lift*25} fill={`url(#${id}-phonecontact)`} opacity={.68-.48*lift}/>
  <g opacity={1-lift*.56}><path d="M548 1397Q550 1389 567 1392L708 1392Q725 1394 729 1405L783 1639Q786 1653 767 1655H620Q603 1653 599 1641Z" fill="#43382b" opacity={.22-.13*lift} filter={`url(#${id}-shadow)`}/><path d="M610 1647Q685 1656 766 1647" stroke="#493a2e" strokeWidth="5" fill="none" opacity={.21*(1-lift)} strokeLinecap="round"/></g>
  <Interactive.G name="Ending — HP Bapak" data-qa-track="Ending — HP Bapak" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{f>=111&&f<441?<g data-qa-track="Ending — Fokus panggilan">{handset}</g>:handset}</Interactive.G>
- {reach>0&&<><Interactive.G name="Ending — Grip surat kiri" data-qa-track="Ending — Grip surat kiri" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><Arm at={left} side={-1} grip={reach} id={id} rich={rich}/></Interactive.G><Interactive.G name="Ending — Grip surat kanan" data-qa-track="Ending — Grip surat kanan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><Arm at={right} side={1} grip={reach} id={id} rich={rich}/></Interactive.G></>}
- {(f>111&&f<470)&&<Interactive.G name="Ending — Lengan HP dan reaksi" data-qa-track="Ending — Lengan HP dan reaksi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{restArm>0&&<ellipse cx={hand.x} cy={hand.y+40} rx="75" ry="21" fill="#4b3a30" opacity={restArm*.16} filter={`url(#${id}-shadow)`}/>}<Arm at={hand} side={1} grip={E(111,129)*(1-E(373,388))} id={id} rich={rich} anchor={{x:1030,y:1925+330*E(344,405)}}/></Interactive.G>}
- {f>158&&f<186&&<Interactive.G name="Ending — Tangan tap panggilan" data-qa-track="Ending — Tangan tap panggilan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><Arm at={tapPoint} side={-1} grip={.35} id={id} rich={rich} pointing/></Interactive.G>}
+ {reach>0&&<><Interactive.G name="Ending — Grip surat kiri" data-qa-track="Ending — Grip surat kiri" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><OrganicPovHand at={left} side={-1} pose="paper" paintId={id} anchor={{x:30,y:1925}}/></Interactive.G><Interactive.G name="Ending — Grip surat kanan" data-qa-track="Ending — Grip surat kanan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><OrganicPovHand at={right} side={1} pose="paper" paintId={id} anchor={{x:1030,y:1925}}/></Interactive.G></>}
+ {(f>111&&f<470)&&<Interactive.G name="Ending — Lengan HP dan reaksi" data-qa-track="Ending — Lengan HP dan reaksi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{restArm>0&&<ellipse cx={hand.x} cy={hand.y+40} rx="75" ry="21" fill="#4b3a30" opacity={restArm*.16} filter={`url(#${id}-shadow)`}/>}<OrganicPovHand at={hand} side={1} pose="phone" paintId={id} anchor={{x:1030,y:1925+330*E(344,405)}} relax={restArm}/></Interactive.G>}
+ {f>158&&f<186&&<Interactive.G name="Ending — Tangan tap panggilan" data-qa-track="Ending — Tangan tap panggilan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><OrganicPovHand at={tapPoint} side={-1} pose="tap" paintId={id} anchor={tapAnchor}/></Interactive.G>}
  </>;
  return <OpeningCinematicWorld frame={429} ending={{camera,letter,foreground,mood,rich,recovery:look.recovery,localFrame:f}}/>;
 };

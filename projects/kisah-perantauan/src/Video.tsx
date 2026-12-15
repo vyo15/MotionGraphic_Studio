@@ -20,7 +20,7 @@ import {Scene09} from "./scenes/Scene09";
 import {Scene10} from "./scenes/Scene10";
 import {Scene11} from "./scenes/Scene11";
 import {Scene12} from "./scenes/Scene12";
-import {Scene13} from "./scenes/Scene13";
+import {EmotionalOutro} from "./scenes/EmotionalOutro";
 export type Props={showSubtitles?:boolean;showScene01Subtitles?:boolean;showCinematicSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showMusic?:boolean;musicGain?:number;showVoiceover?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
 export const Video:React.FC<Props>=(p)=>{const frame=useCurrentFrame();return <AbsoluteFill data-qa-root="composition"><LocalFonts/>
 <Sequence from={manifest.segments[0].startFrame} durationInFrames={manifest.segments[0].durationInFrames} name="S01"><Scene01/></Sequence>
@@ -35,7 +35,7 @@ export const Video:React.FC<Props>=(p)=>{const frame=useCurrentFrame();return <A
 <Sequence from={1180} durationInFrames={222} name="S10"><Scene10/></Sequence>
 <Sequence from={1402} durationInFrames={108} name="S11"><Scene11/></Sequence>
 <Sequence from={1510} durationInFrames={300} name="S12"><Scene12/></Sequence>
-<Sequence from={1810} durationInFrames={120} name="S13"><Scene13/></Sequence>
+<Sequence from={manifest.segments[12].startFrame} durationInFrames={manifest.segments[12].durationInFrames} name="S13 Titipkan Kisah"><EmotionalOutro/></Sequence>
 {p.showVoiceover!==false?<Sequence name="VO S01-S03" from={0} durationInFrames={420} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} volume={1}/></Sequence>:null}
 {p.showVoiceover!==false?<Sequence name="VO S04-S08" from={430} durationInFrames={620} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} volume={1}/></Sequence>:null}
 {p.showVoiceover!==false?<Sequence name="VO S09-S11" from={1069} durationInFrames={439} layout="none"><Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-clean.wav')} volume={1}/></Sequence>:null}

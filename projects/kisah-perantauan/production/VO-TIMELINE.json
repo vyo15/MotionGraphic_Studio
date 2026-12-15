@@ -3,7 +3,7 @@
   "generator": "vo-timeline-v1",
   "status": "REVIEW_ONLY",
   "fps": 30,
-  "durationInFrames": 1930,
+  "durationInFrames": 2131,
   "sources": [
     {
       "file": "public/audio/voiceover/s01-s03-clean.wav",

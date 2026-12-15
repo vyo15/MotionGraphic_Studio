@@ -8,7 +8,7 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S02 Keluarga | 142–304 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
 | S03 Ngirit — opsi C | 304–430 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
 | S04 Abang boros | 430–586 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
-| S05 Permintaan uang | 586–696 | Cut ke meja opening, dompet Rp2.000, satu pesan grup keluarga, hold |
+| S05 Permintaan uang | 586–696 | Cut ke meja opening; continuous psychological POV V7: push-in ringan, chat Inter ringkas dan kontras, pesan baru, reading hold, pandangan bergeser ke uang Rp2.000 dan koin; settle tanpa tangan. Anchor benda tetap. |
 | S06 Kos berdua | 696–807 | Dua kasur berdimensi, ruang sempit, subtle camera push dan restrained tonal depth |
 | S07 Kos abang | 807–885 | Arc reveal dari abang menuju furnitur, meja L, laptop dan pintu |
 | S08 Motor dan laptop | 885–1069 | Carry camera S07, dua siklus outline putih → kosong → pengganti, matic ke manual, laptop model baru |
@@ -16,7 +16,7 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S10 Telepon Bapak | 1180–1402 | Telepon |
 | S11 Klimaks | 1402–1510 | HP diturunkan, tangan dilepas dan beristirahat |
 | S12 Refleksi | 1510–1810 | Refleksi |
-| S13 Cover silent | 1810–1930 | Cover silent |
+| S13 Titipkan Kisah | 1810–2131 | Compact emotional outro |
 
 S03 V15 DRAFT: dompet tertutup; dua koin dan Rp2.000 ilustratif terlihat saat dibuka. Mengikuti kandidat V14 dokumen terakhir; tidak ada catatan/pensil/lalat.
 S08 dua siklus outline → kosong → pengganti; S11 impact → settle; S12 posisi benda dipertahankan. Shot geometry saat ini planar stylized, bukan parity world-space V8. Contact/IK, camera projection, pacing, native visual QA belum selesai.
@@ -34,7 +34,7 @@ S01 revision review: muted warm color, shared camera, one parcel, continuous anc
 S01 composition refinement (DRAFT): V5 reference, existing OpeningArt, visible desk edge, restored props and revised label contact geometry. Original 158 frames, camera phases, VO and Guide retained. S02 layout handoff pending review; no other scene changed.
 
 ### 2026-12-13 — Depth & continuity revision (supersedes previous visual notes)
-S01–S03: identical desk set, front edge, props and five-person family portrait; focus on packing, nostalgia, then budget. S04/S07: matched single room, seated brother, grounded desk laptop and motor outside window. S05: phone on same desk; camera focuses on message. S06: two beds with floor contact and visible bed sides. S08: two smooth loss and replacement cycles. S09: lift and replace scholarship letter with shared grip targets. S10/S11: same phone and hand target, call followed by lowering phone (no table slam). S12: stationary family photo, camera reflection and fade. S13: same desk and props, fade-in cover. VO, narration and scene frame durations unchanged; draft cinematic phrase captions enabled separately.
+S01–S03: identical desk set, front edge, props and five-person family portrait; focus on packing, nostalgia, then budget. S04/S07: matched single room, seated brother, grounded desk laptop and motor outside window. S05: phone on same desk; read the message, pause, then shift gaze to remaining cash without a hand or prop relocation. S06: two beds with floor contact and visible bed sides. S08: two smooth loss and replacement cycles. S09: lift and replace scholarship letter with shared grip targets. S10/S11: same phone and hand target, call followed by lowering phone (no table slam). S12: stationary family photo, camera reflection and fade. S13: same desk and props, fade-in cover. VO, narration and scene frame durations unchanged; draft cinematic phrase captions enabled separately.
 
 ### 2026-12-13 — V15 opening (current S01–S03)
 Port kandidat visual V14 dokumen ke source Remotion; kalender, tanaman, label, gelas dan rak diberi depth lembut. Cut visual mengikuti cue 142/304; S04–S13 dan total durasi tidak berubah. Semua visual dan sinkronisasi DRAFT.
@@ -49,3 +49,8 @@ S09 returns to the opening desk; original scholarship folder is lifted, held and
 
 ## Rich Organic Emotional Color — V6-inspired source candidate (DRAFT)
 S01–08: existing natural/artwork grade unchanged. S09: controlled material richness, local wood/paper/folder/cloth accents, 26-frame ramp from natural. S10: same look across phone lift and hope; disappointment begins global 1381 (after second dialogue group starts 1379), settles 1405. S11: muted energy to 1467; existing artwork/shadows preserved. S12: recovery from 1510 to 1746, local photo frame/paper warmth; S13 same world/grade and untouched title. No VO, caption, motion, geometry or scene-duration changes for the grade. V6 is artistic benchmark, not exact pixel parity or visual ACC.
+
+2026-12-15 — S05 V7 concept delivery: local frames 0–18 push-in; 9–17 message reveal; 18–62 reading hold; 62–91 motivated gaze toward cash; 91–109 settle. Existing audio and caption timing unchanged. Chat is illustrative dramatization. Native spatial/listening QA pending.
+
+### 2026-12-15 — Emotional Ending V4
+S13 frames 1810–2130: 2.8 s reflection (Kita mungkin tak saling mengenal. / Kisah kita pun berbeda.), 2.8 s connection (Namun, lewat sebuah kisah, / kita bisa saling memahami.), 5.1 s brand signature (Titipkan Kisah / Bagaimana dengan kisahmu?). Same approved wording, Manrope bold, warm white, terracotta, charcoal; V9 four CC0 cues unchanged relative to logo. S12 final 28 frames dissolve to charcoal; original cover unmounted, retained in source for recovery. S01–S11 and all VO/captions unchanged.

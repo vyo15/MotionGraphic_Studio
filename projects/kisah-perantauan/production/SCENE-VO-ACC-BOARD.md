@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
-- **Project:** `kisah-perantauan` · 30 FPS · 1930 frame (64.33s)
+- **Project:** `kisah-perantauan` · 30 FPS · 2131 frame (71.03s)
 - **Visual:** 0/13 LOCKED · 0/13 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** draft
 - **Storyboard approval (state):** draft
@@ -24,7 +24,7 @@
 | KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
 | KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
 | KisahPerantauanS12 | 50.33s–60.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS13 | 60.33s–64.33s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanOutro | 60.33s–71.03s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -148,15 +148,15 @@
 
 **Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
 
-### KisahPerantauanS13 — S13 Cover silent
+### KisahPerantauanOutro — S13 Titipkan Kisah — Compact Emotional Ending V5
 
-- **Waktu:** 60.33s–64.33s (120 frame)
+- **Waktu:** 60.33s–71.03s (321 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V4 wording/direction retained; compact V5 timing and cover bypass DRAFT. Native parity and sound ACC pending.
 
 ## PEMERIKSAAN DAN KONFLIK SUMBER
 

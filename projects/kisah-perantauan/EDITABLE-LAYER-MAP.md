@@ -72,7 +72,7 @@ Ending groups (DRAFT, source editable; GUI unverified):
 | Ending — Grip surat kanan | src/components/EndingCinematicWorld.tsx |
 | Ending — Lengan HP dan reaksi | src/components/EndingCinematicWorld.tsx |
 | Ending — Tangan tap panggilan | src/components/EndingCinematicWorld.tsx |
-| S13 — Judul cover | src/scenes/Scene13.tsx |
+<!-- Legacy cover source retained, not mounted in active timeline. -->
 
 ### Ending shared desk — explicit native identity
 Same geometry and assets as opening, with separate Ending native names to keep contiguous spatial identity. Edits to opening and ending must be matched deliberately for continuity; no GUI verification.
@@ -93,3 +93,14 @@ Same geometry and assets as opening, with separate Ending native names to keep c
 | Ending — Surat beasiswa | src/components/OpeningCinematicWorld.tsx |
 | Ending — Paket utama dan resi | src/components/OpeningCinematicWorld.tsx |
 | Ending — Dompet dan isi | src/components/OpeningCinematicWorld.tsx |
+
+### Outro V4
+- Outro — Teks refleksi 1: `src/scenes/EmotionalOutro.tsx`
+- Outro — Teks refleksi 2: `src/scenes/EmotionalOutro.tsx`
+- Outro — Teks koneksi 1: `src/scenes/EmotionalOutro.tsx`
+- Outro — Teks koneksi 2: `src/scenes/EmotionalOutro.tsx`
+- Outro — Simbol percakapan: `src/scenes/EmotionalOutro.tsx`
+- Outro — Teks brand Titipkan: `src/scenes/EmotionalOutro.tsx`
+- Outro — Teks brand Kisah: `src/scenes/EmotionalOutro.tsx`
+- Outro — CTA: `src/scenes/EmotionalOutro.tsx`
+Native GUI Save/reload not verified.

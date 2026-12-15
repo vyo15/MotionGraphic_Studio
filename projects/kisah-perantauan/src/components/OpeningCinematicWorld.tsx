@@ -3,21 +3,12 @@ import {Interactive} from 'remotion';
 import {PhotoV14,ParcelV14,Thermal,RestLetter,Label} from './OpeningCinematicArt';
 import {FamilyRequestPhone} from './FamilyRequestPhone';
 import {mixPaint} from './EndingColor';
+import {OrganicPovHand} from './OrganicPovHand';
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const ease=(f:number,a:number,b:number)=>{let t=clamp((f-a)/(b-a));return t*t*(3-2*t)};
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const Place=({x,y,w,h,children}:{x:number;y:number;w:number;h:number;children:React.ReactNode})=><svg x={x} y={y} width={w} height={h} overflow="visible">{children}</svg>;
 const Shade=({x,y,rx,ry,o=1}:{x:number;y:number;rx:number;ry:number;o?:number})=><g fill="#563e30">{[1.36,1.14,1].map((s,i)=><ellipse key={i} cx={x} cy={y} rx={rx*s} ry={ry*s} opacity={o*[.035,.055,.12][i]}/>)}</g>;
-// Rounded cartoon palm with no separate articulated fingers. Wrist and forearm form one continuous shape.
-const SimpleArm=({x,y,side=1,ax=1170,ay=2010,angle=-24,paintId}:{x:number;y:number;side?:number;ax?:number;ay?:number;angle?:number;paintId:string})=>{
- const rad=angle*Math.PI/180, wx=x-12*Math.sin(rad),wy=y+12*Math.cos(rad);
- const dx=ax-wx,dy=ay-wy,len=Math.max(1,Math.hypot(dx,dy)),nx=-dy/len,ny=dx/len;
- const bend=side*75,ex=wx+dx*.50+nx*bend,ey=wy+dy*.50+ny*bend;
- return <g><path d={`M${ax+nx*90} ${ay+ny*90} Q${ex+nx*68} ${ey+ny*68} ${wx+nx*30} ${wy+ny*30} L${wx-nx*30} ${wy-ny*30} Q${ex-nx*62} ${ey-ny*62} ${ax-nx*90} ${ay-ny*90}Z`} fill={`url(#${paintId}-sleeve)`}/>
- <g transform={`translate(${x} ${y}) rotate(${angle}) scale(1.10)`}><path d="M-31 5Q0 14 31 5L32 26Q0 34 -32 26Z" fill="#355669"/>
- <path d="M-28 10Q-32 2 -34 -12L-48 -30Q-55 -40 -46 -45Q-38 -49 -29 -37L-25 -34L-24 -60Q-24 -73 -13 -73Q-6 -73 -3 -64Q0 -78 12 -76Q22 -76 23 -65Q29 -72 38 -65Q45 -58 43 -48L40 -35Q48 -42 55 -35Q61 -28 56 -18Q44 5 29 12Q0 21 -28 10Z" fill={`url(#${paintId}-skin)`}/>
- <path d="M-25 5Q0 15 29 5" stroke="#c08b72" strokeWidth="2" fill="none" opacity=".55"/></g></g>;
-};
 const Banknote=()=> <g><rect width="210" height="89" rx="6" fill="#a5b4aa" stroke="#82968b" strokeWidth="2"/><rect x="6" y="6" width="198" height="77" rx="4" fill="none" stroke="#d3dcd0" strokeWidth="1.5"/><ellipse cx="38" cy="43" rx="26" ry="32" fill="#849990"/><circle cx="38" cy="32" r="10" fill="#657c73"/><path d="M19 60Q19 43 38 43Q57 43 57 60" fill="#657c73"/><text x="70" y="22" fontSize="10" fontWeight="600" fill="#506961">BANK INDONESIA</text><text x="199" y="55" fontSize="31" fontWeight="700" textAnchor="end" fill="#506961">2.000</text><path d="M70 65H199M70 73H190" stroke="#788f84" strokeWidth="1.5"/></g>;
 const Coin=({x,y}:{x:number;y:number})=><g transform={`translate(${x} ${y})`}><ellipse cy="3" rx="23" ry="15" fill="#796e55"/><ellipse rx="23" ry="14" fill="#c4bc9f" stroke="#a69e83" strokeWidth="2"/><ellipse rx="18" ry="10" fill="none" stroke="#e1d7bb" strokeWidth="1.5"/><path d="M-6 -4H6M-6 4H6" stroke="#aaa083" strokeWidth="2"/></g>;
 export const OpeningCinematicWorld=({frame,requestFrame,ending}:{frame:number;requestFrame?:number;ending?:{camera:{x:number;y:number;z:number};letter:React.ReactNode;foreground:React.ReactNode;mood:number;rich?:number;recovery?:number;localFrame?:number}})=>{
@@ -32,8 +23,15 @@ const base={x:-135,y:-280,z:1.20};
 const keys=f<142?[{f:0,...base},{f:25,...base},{f:46,x:-260,y:-180,z:1.20},{f:67,x:-740,y:-300,z:1.20},{f:104,x:-1300,y:-510,z:1.20},{f:116,x:-1320,y:-520,z:1.20},{f:141,x:-1320,y:-520,z:1.20}]:f<304?[{f:142,x:-155,y:-490,z:2.48},{f:279,x:-155,y:-490,z:2.48},{f:303,x:-155,y:-506,z:2.48}]:[{f:304,...base},{f:319,x:-120,y:-300,z:1.20},{f:350,x:72,y:-443,z:1.20},{f:429,x:72,y:-443,z:1.20}];
 function axis(k:'x'|'y') {const n=keys.length; const sec=(i:number)=>(keys[i+1][k]-keys[i][k])/(keys[i+1].f-keys[i].f);const tangent=(i:number)=>{if(i===0||i===n-1)return 0;let l=sec(i-1),r=sec(i);return l*r<=0?0:2*l*r/(l+r)};let i=0;while(i<n-2&&f>=keys[i+1].f)i++;let a=keys[i],b=keys[i+1],h=b.f-a.f,t=clamp((f-a.f)/h),t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*a[k]+(t3-2*t2+t)*h*tangent(i)+(-2*t3+3*t2)*b[k]+(t3-t2)*h*tangent(i+1);}
 const request=requestFrame!==undefined; const rf=requestFrame??0;
-const look=ease(rf,63,97);
-const cam=ending?ending.camera:request?{x:mix(-100,15,look),y:mix(-590,-555,look),z:1.20}:{x:axis('x'),y:axis('y'),z:keys[0].z};
+const smooth=(a:number,b:number)=>{const t=clamp((rf-a)/(b-a));return t*t*t*(10+t*(-15+6*t));};
+// S05 V7: read, process, look toward remaining cash; all prop anchors unchanged.
+const push=smooth(0,18),look=smooth(62,91);
+const requestZ=mix(mix(2.88,3.02,push),2.95,look);
+const requestCX=mix(mix(646,649,push),320,look),requestTop=mix(mix(1315,1320,push),1147,look);
+// A single planar pitch proxy on the tabletop world: restore depth-axis foreshortening together, not individual props.
+const requestPitch=1.20;
+const requestCamera={x:540-requestCX*requestZ,y:-requestTop*requestZ*requestPitch,z:requestZ};
+const cam=ending?ending.camera:request?requestCamera:{x:axis('x'),y:axis('y'),z:keys[0].z};
 const photoFocus=ending?0:f>=142&&f<304?1:0,walletFocus=ending?0:E(312,344),taskFocus=0;
 // Paper advances at a near constant rate; 3 labels take 4.4 seconds.
 const feed=clamp((f-5)/132), press=E(0,23),release=E(23,48);
@@ -41,7 +39,7 @@ const labelX=620,labelY=1113,labelW=154,labelH=114;
 const palmX=labelX+labelW*.72+press*35+release*470;
 const palmY=labelY+labelH*.80+press*8+release*820;
 // Wallet remains closed until the hand lifts the cover; contents are fixed in the base.
-const open=E(350,376),wreach=E(335,350),wrelease=E(378,399),edgeY=mix(1467,1254,open);
+const open=E(350,376),wreach=E(335,350),wrelease=E(378,399),edgeY=1339+128*mix(1,-.72,open);
 return <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1080 1920" fontFamily="Arial,sans-serif"><defs>
 <linearGradient id={`${paintId}-wall`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e8d4ad"/><stop offset="1" stopColor="#817f78"/></linearGradient><linearGradient id={`${paintId}-wood`} x1="0" y1="0" x2=".12" y2="1"><stop stopColor={mixPaint("#d5ae7e","#d8af7e",rich)}/><stop offset=".48" stopColor={mixPaint("#b2855d","#b7865b",rich)}/><stop offset="1" stopColor={mixPaint("#74503d","#6e4d3c",rich)}/></linearGradient><linearGradient id={`${paintId}-sleeve`} x1="0" y1="0" x2="1" y2=".3"><stop stopColor="#688b99"/><stop offset=".55" stopColor="#4a6c7c"/><stop offset="1" stopColor="#355566"/></linearGradient><linearGradient id={`${paintId}-skin`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ebc2a4"/><stop offset=".6" stopColor="#d7a386"/><stop offset="1" stopColor="#c28e72"/></linearGradient><linearGradient id={`${paintId}-glass`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#c8d9ce"/><stop offset="1" stopColor="#698984"/></linearGradient><linearGradient id={`${paintId}-leather`} x2=".8" y2="1"><stop stopColor="#9d7857"/><stop offset="1" stopColor="#654733"/></linearGradient><radialGradient id={`${paintId}-windowGlow`} cx=".22" cy=".12" r=".84"><stop stopColor={mixPaint("#fff4ca","#fff4d2",rich)} stopOpacity=".48"/><stop offset=".46" stopColor={mixPaint("#fbe5b2","#fbe5bc",rich)} stopOpacity=".14"/><stop offset="1" stopColor="#eee4c8" stopOpacity="0"/></radialGradient>
 <linearGradient id={`${paintId}-sunPatch`} x1="0" y1="0" x2=".85" y2="1"><stop stopColor={mixPaint("#fff0b7","#fff0c1",rich)} stopOpacity=".28"/><stop offset="1" stopColor={mixPaint("#ffe5b1","#ffe5bb",rich)} stopOpacity=".03"/></linearGradient>
@@ -60,7 +58,7 @@ return <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBo
  <linearGradient id={`${paintId}-end-tape`} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#aa8250"/><stop offset=".38" stopColor="#d2ae77"/><stop offset="1" stopColor="#89653d"/></linearGradient>
  <clipPath id={`${paintId}-end-deskclip`}><path d="M110 703Q105 691 128 688L944 688Q963 691 970 706L1350 1680H-270Z"/></clipPath>
  </defs>}
- <g transform={`translate(${cam.x} ${cam.y}) scale(${cam.z})`}>
+ <g transform={`translate(${cam.x} ${cam.y}) scale(${cam.z}${request&&!ending?` ${cam.z*requestPitch}`:""})`}>
 {((content:React.ReactNode)=>request?<Interactive.G name="S05 — Lingkungan" data-qa-track="S05 — Lingkungan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:ending?<Interactive.G name="Ending — Lingkungan" data-qa-track="Ending — Lingkungan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:<Interactive.G name="Opening — Lingkungan" data-qa-track="Opening — Lingkungan" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>)(<><rect x="-1000" y="-1000" width="3200" height="4000" fill={`url(#${paintId}-wall)`}/>
 {ending&&<rect x="-100" y="190" width="850" height="530" fill={`url(#${paintId}-end-photo-light)`}/>}{/* wall corner, sill, curtain and subdued skyline */}
 <g transform={`translate(${(1-cam.z)*-18} ${(1-cam.z)*8})`}>
@@ -124,16 +122,16 @@ return <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBo
 <g transform={ending?`translate(${labelX} ${labelY}) matrix(1 0 .19 .84 0 0)`:`translate(${labelX} ${labelY})`}><svg width={labelW} height={labelH} viewBox="0 0 160 118"><Label/></svg></g>
 </>)}
 {/* Wallet base, contents and hinged top share one anchor. */}
-{((content:React.ReactNode)=>request?<Interactive.G name="S05 — Dompet dan isi" data-qa-track="S05 — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:ending?<Interactive.G name="Ending — Dompet dan isi" data-qa-track="Ending — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:<Interactive.G name="Opening — Dompet dan isi" data-qa-track="Opening — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>)(<><g transform="translate(160 1315)"><Shade x={140} y={155} rx={145} ry={19}/>
-<path d="M0 44Q0 23 25 22H262Q284 22 290 46L304 133Q305 153 284 157H28Q5 155 3 136Z" fill={`url(#${paintId}-leather)`}/>
-<path d="M15 49H273L288 130H20Z" fill="#4c382e" stroke="#ac8761" strokeWidth="2" strokeDasharray="5 5"/>
-<Coin x={66} y={103}/><Coin x={103} y={111}/><g transform="translate(117 44) rotate(-3) scale(.72 .72)"><Banknote/></g>
-<g transform={`translate(0 24) scale(1 ${mix(1,-.72,open)})`}><path d="M4 2Q4 -2 24 0H264Q281 0 284 20L299 112Q300 127 280 129H22Q5 127 4 108Z" fill={`url(#${paintId}-leather)`} stroke="#a68562" strokeWidth="3"/><path d="M21 18H265L280 111H22Z" stroke="#c5a27c" strokeWidth="2" strokeDasharray="5 5" fill="none"/></g>
+{((content:React.ReactNode)=>request?<Interactive.G name="S05 — Dompet dan isi" data-qa-track="S05 — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:ending?<Interactive.G name="Ending — Dompet dan isi" data-qa-track="Ending — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>:<Interactive.G name="Opening — Dompet dan isi" data-qa-track="Opening — Dompet dan isi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}>{content}</Interactive.G>)(<><g transform="translate(160 1315)">{request?<><defs><linearGradient id={`${paintId}-request-wallet`} x1="0" y1="0" x2=".4" y2="1"><stop stopColor="#ad865e"/><stop offset=".32" stopColor="#98704d"/><stop offset="1" stopColor="#62432f"/></linearGradient><linearGradient id={`${paintId}-request-pocket`} x2=".12" y2="1"><stop stopColor="#473327"/><stop offset=".62" stopColor="#72513a"/><stop offset="1" stopColor="#513827"/></linearGradient></defs><rect x="4" y="47" width="302" height="115" rx="22" fill="#473124" opacity=".23" filter={`url(#${paintId}-softShadow)`}/><path d="M12 143Q140 160 294 146" fill="none" stroke="#50372a" strokeWidth="5" opacity=".35" strokeLinecap="round"/></>:<Shade x={140} y={155} rx={145} ry={19}/>}
+<path d="M0 44Q0 23 25 22H262Q284 22 290 46L304 133Q305 153 284 157H28Q5 155 3 136Z" fill={`url(#${paintId}-${request?"request-wallet":"leather"})`}/>
+<path d="M15 49H273L288 130H20Z" fill={request?`url(#${paintId}-request-pocket)`:"#4c382e"} stroke="#ac8761" strokeWidth="2" strokeDasharray="5 5"/>
+{request&&<><ellipse cx="66" cy="109" rx="24" ry="14" fill="#35271e" opacity=".28"/><ellipse cx="103" cy="117" rx="24" ry="14" fill="#35271e" opacity=".25"/><g transform="translate(119 48) rotate(-3) scale(.72)"><rect width="210" height="89" rx="6" fill="#392c23" opacity=".32"/></g></>}<Coin x={66} y={103}/><Coin x={103} y={111}/><g transform="translate(117 44) rotate(-3) scale(.72 .72)"><Banknote/></g>{request&&<path d="M20 130L288 130L293 141Q290 151 277 151H28Q20 150 17 140Z" fill={`url(#${paintId}-request-wallet)`} opacity=".9"/>}
+<g transform={`translate(0 24) scale(1 ${mix(1,-.72,open)})`}><path d="M4 2Q4 -2 24 0H264Q281 0 284 20L299 112Q300 127 280 129H22Q5 127 4 108Z" fill={`url(#${paintId}-${request?"request-wallet":"leather"})`} stroke="#a68562" strokeWidth="3"/><path d="M21 18H265L280 111H22Z" stroke="#c5a27c" strokeWidth="2" strokeDasharray="5 5" fill="none"/></g>
 </g>
 </>)}
 {/* Forearm is drawn over the right edge of paper; no precision pinch required. */}
 {!ending&&f<=48&&<Shade x={palmX-10} y={palmY-36} rx={43} ry={12} o={1-release}/>}
-{!ending&&f<=48&&<Interactive.G name="Opening — Lengan packing" data-qa-track="Opening — Lengan packing" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><SimpleArm paintId={paintId} x={palmX} y={palmY} angle={-21}/></Interactive.G>}
-{!ending&&!request&&f>=335&&<Interactive.G name="Opening — Lengan dompet" data-qa-track="Opening — Lengan dompet" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><SimpleArm paintId={paintId} x={mix(1100,404,wreach)+wrelease*200} y={mix(1960,edgeY+57,wreach)+wrelease*185} angle={mix(-24,-42,wrelease)} ax={920} ay={1960}/></Interactive.G>}
-{!ending&&request&&<Interactive.G name="S05 — HP — satu notifikasi" data-qa-track="S05 — HP — satu notifikasi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><g transform="translate(535 1371) matrix(.91 0 .12 .74 0 0)"><FamilyRequestPhone frame={rf}/></g></Interactive.G>}
+{!ending&&f<=48&&<Interactive.G name="Opening — Lengan packing" data-qa-track="Opening — Lengan packing" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><OrganicPovHand paintId={paintId} at={{x:palmX,y:palmY-36}} anchor={{x:1170,y:2010}} angle={-21} pose="press" scale={.98}/></Interactive.G>}
+{!ending&&!request&&f>=335&&f<399&&<Interactive.G name="Opening — Lengan dompet" data-qa-track="Opening — Lengan dompet" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><OrganicPovHand paintId={paintId} at={{x:mix(1100,447,wreach)+wrelease*650,y:mix(1960,edgeY+8,wreach)+wrelease*500}} anchor={{x:920,y:1960}} angle={mix(-34,-42,wrelease)} pose="pinch" scale={.98}/></Interactive.G>}
+{!ending&&request&&<Interactive.G name="S05 — HP — satu notifikasi" data-qa-track="S05 — HP — satu notifikasi" style={{translate:"0px 0px",scale:1,rotate:"0deg"}}><g transform="translate(555 1389) rotate(-4) scale(.57 .51)"><FamilyRequestPhone frame={rf}/></g></Interactive.G>}
 {ending?.foreground}</g><rect width="1080" height="1920" fill={`url(#${paintId}-lens)`} opacity={.8+walletFocus*.15}/><rect width="1080" height="1920" fill="#cfad71" opacity={photoFocus*(.025+.035*E(142,184)*(1-.35*E(279,303)))}/><rect width="1080" height="1920" fill="#53666b" opacity={walletFocus*.065}/>{ending&&<rect width="1080" height="1920" fill="#344a52" opacity={ending.mood*.16} pointerEvents="none"/>}</svg>};
