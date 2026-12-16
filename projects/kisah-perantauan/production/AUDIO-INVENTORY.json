@@ -3,7 +3,7 @@
   "generator": "audio-inventory-v1",
   "slug": "kisah-perantauan",
   "fps": 30,
-  "durationInFrames": 1927,
+  "durationInFrames": 1951,
   "status": "STATIC_RESOLVED",
   "tracks": [
     {
@@ -25,9 +25,9 @@
       "gain": 1
     },
     {
-      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
       "startFrame": 1069,
-      "endFrame": 1508,
+      "endFrame": 1532,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
@@ -35,8 +35,8 @@
     },
     {
       "file": "public/audio/voiceover/s12-clean.wav",
-      "startFrame": 1510,
-      "endFrame": 1752,
+      "startFrame": 1534,
+      "endFrame": 1776,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
@@ -115,7 +115,7 @@
       "gain": 1
     },
     {
-      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
       "startFrame": 0,
       "endFrame": 111,
       "sourceStartFrame": 0,
@@ -124,7 +124,7 @@
       "gain": 1
     },
     {
-      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
       "startFrame": 0,
       "endFrame": 222,
       "sourceStartFrame": 111,
@@ -133,9 +133,9 @@
       "gain": 1
     },
     {
-      "file": "public/audio/voiceover/s09-s11-clean.wav",
+      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
       "startFrame": 0,
-      "endFrame": 106,
+      "endFrame": 130,
       "sourceStartFrame": 333,
       "composition": "KisahPerantauanS11",
       "source": "src/SegmentVideo.tsx",
@@ -196,6 +196,12 @@
       "sha256": "4b9d2ee006692e367a00db7ff57e13b22ba8a2783fc5d3d2e56cd617469789b8"
     },
     {
+      "file": "production/vo-asr/feaa843c26906a1280bb1c567b1cbad59fe505a369ece2659e2ce00354b3c95e-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 1480398,
+      "sha256": "4ea43c9d8f4723bf4a0e849468d40f2f1a62042ac3f5c5e4562cd644c0d7ebd4"
+    },
+    {
       "file": "production/vo-original/s01-s03-original-take02.mp3",
       "role": "original",
       "bytes": 342720,
@@ -248,6 +254,12 @@
       "role": "music-path",
       "bytes": 2064044,
       "sha256": "0c6d5a5d8caeeb0fe1eec42857af5a0534e6f3480df0cf015a4f5a1c5db7f86c"
+    },
+    {
+      "file": "public/audio/music/story-score-pacing-draft.wav",
+      "role": "music-path",
+      "bytes": 9364844,
+      "sha256": "286cf010bf05878176a0bf523669f8dbfffbe88894c0ac9ddac2edea8ec37b95"
     },
     {
       "file": "public/audio/music/story-score-v1.wav",
@@ -341,11 +353,17 @@
     },
     {
       "file": "public/audio/voiceover/s09-s11-clean.wav",
-      "role": "active-vo",
+      "role": "unknown",
       "bytes": 2105324,
-      "sha256": "2bffbd18780649a5ad4fe68b94bd3eda8c882397d9dc9908862eb6a570667d62",
+      "sha256": "2bffbd18780649a5ad4fe68b94bd3eda8c882397d9dc9908862eb6a570667d62"
+    },
+    {
+      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
+      "role": "active-vo",
+      "bytes": 2220524,
+      "sha256": "feaa843c26906a1280bb1c567b1cbad59fe505a369ece2659e2ce00354b3c95e",
       "media": {
-        "durationMs": 14620,
+        "durationMs": 15420,
         "sampleRate": 48000,
         "channels": 1,
         "codec": "pcm_s24le"

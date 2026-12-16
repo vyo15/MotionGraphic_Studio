@@ -1,3 +1,8 @@
+# Current sound — Emotional Pacing V1
+S11 [1402,1534), 24-frame emotional hold [1405,1429); S12 [1534,1786), VO/subtitle end 1776, 10-frame hold; S13 typography [1786,1876), S14 transparent animated logo [1876,1951). 1951 frames / 65.03 s / 14 scenes. Original VO recordings and caption wording/style preserved; existing score gain automated, original SFX assets retained and later cues shifted. Closing local animation unchanged. Concept B ACC for direction only; native parity/sync/final pending.
+Active score: `public/audio/music/story-score-pacing-draft.wav`; derived VO: `public/audio/voiceover/s09-s11-pacing-draft.wav`. S11 fabric cue [1437,1448] inclusive, impact 1438, gain -10 dB. Other active cue timings unchanged. No new ambience/instrument/foley. `sound-cues.json` is active cue authority.
+
+## Historical sound direction (not current timing)
 # Sound direction — CURRENT V10 (DRAFT)
 
 S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC.

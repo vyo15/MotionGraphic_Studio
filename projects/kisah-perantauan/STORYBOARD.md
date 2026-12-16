@@ -14,12 +14,14 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S08 Motor dan laptop | 885–1069 | Carry camera S07, dua siklus outline putih → kosong → pengganti, matic ke manual, laptop model baru |
 | S09 Beasiswa | 1069–1180 | Surat |
 | S10 Telepon Bapak | 1180–1402 | Telepon |
-| S11 Klimaks | 1402–1510 | HP diturunkan, tangan dilepas dan beristirahat |
-| S12 Refleksi | 1510–1762 | Refleksi; 10 frame setelah VO |
-| S13 Cover | 1762–1852 | Anak Bungsu Juga Lelah; fixed framing |
-| S14 Logo | 1852–1927 | Centered animated transparent logo |
+| S11 Klimaks | 1402–1534 | Jeda 24 frame setelah Bapak, HP diturunkan, tangan dilepas dan beristirahat |
+| S12 Refleksi | 1534–1786 | Refleksi; 10 frame setelah VO |
+| S13 Cover | 1786–1876 | Anak Bungsu Juga Lelah; fixed framing |
+| S14 Logo | 1876–1951 | Centered animated transparent logo |
 
-**CURRENT V10:** S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC. Historical notes below are not active directions.
+**HISTORICAL V10:** S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC. Historical notes below are not active directions.
+
+**CURRENT Emotional Pacing V1:** S11 [1402,1534), 24-frame emotional hold [1405,1429); S12 [1534,1786), VO/subtitle end 1776, 10-frame hold; S13 typography [1786,1876), S14 transparent animated logo [1876,1951). 1951 frames / 65.03 s / 14 scenes. Original VO recordings and caption wording/style preserved; existing score gain automated, original SFX assets retained and later cues shifted. Closing local animation unchanged. Concept B ACC for direction only; native parity/sync/final pending.
 
 ## Historical iteration notes
 

@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 1927,
+  "durationInFrames": 1951,
   "defaultProps": {
     "showSubtitles": false,
     "showScene01Subtitles": true,
@@ -90,24 +90,24 @@
       "id": "KisahPerantauanS11",
       "title": "S11 Klimaks",
       "startFrame": 1402,
-      "durationInFrames": 108
+      "durationInFrames": 132
     },
     {
       "id": "KisahPerantauanS12",
       "title": "S12 Refleksi",
-      "startFrame": 1510,
+      "startFrame": 1534,
       "durationInFrames": 252
     },
     {
       "id": "KisahPerantauanCover",
       "title": "S13 Cover — Anak Bungsu Juga Lelah",
-      "startFrame": 1762,
+      "startFrame": 1786,
       "durationInFrames": 90
     },
     {
       "id": "KisahPerantauanOutro",
       "title": "S14 Titipkan Kisah — Logo",
-      "startFrame": 1852,
+      "startFrame": 1876,
       "durationInFrames": 75
     }
   ]

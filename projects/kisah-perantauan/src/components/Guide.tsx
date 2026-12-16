@@ -9,7 +9,7 @@ export const OpeningCaption: React.FC<{frame:number}> = ({frame}) => {
   if (!cue) return null;
   const lines = cue.text.split('\n');
   // Palette changes occur on cue boundaries, never during a displayed phrase.
-  const photo = (cue.start >= 142 && cue.start < 304) || cue.start >= 1677;
+  const photo = (cue.start >= 142 && cue.start < 304) || cue.start >= 1701;
   const primary = photo ? '#493B30' : '#F8F4EA';
   const accent = photo ? '#735022' : '#F2D4A0';
   const opacity = Math.min(1, (frame-cue.start+1)/3, (cue.end-frame)/3);

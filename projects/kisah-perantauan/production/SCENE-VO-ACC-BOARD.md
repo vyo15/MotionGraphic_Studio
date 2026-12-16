@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
-- **Project:** `kisah-perantauan` · 30 FPS · 1927 frame (64.23s)
+- **Project:** `kisah-perantauan` · 30 FPS · 1951 frame (65.03s)
 - **Visual:** 0/14 LOCKED · 0/14 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** draft
 - **Storyboard approval (state):** draft
@@ -35,10 +35,10 @@
 | KisahPerantauanS08 | 29.50s–35.63s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
 | KisahPerantauanS09 | 35.63s–39.33s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
 | KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
-| KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
-| KisahPerantauanS12 | 50.33s–58.73s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
-| KisahPerantauanCover | 58.73s–61.73s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
-| KisahPerantauanOutro | 61.73s–64.23s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| KisahPerantauanS11 | 46.73s–51.13s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS12 | 51.13s–59.53s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanCover | 59.53s–62.53s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| KisahPerantauanOutro | 62.53s–65.03s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -144,7 +144,7 @@
 
 ### KisahPerantauanS11 — S11 Klimaks
 
-- **Waktu:** 46.73s–50.33s (108 frame)
+- **Waktu:** 46.73s–51.13s (132 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
@@ -154,7 +154,7 @@
 
 ### KisahPerantauanS12 — S12 Refleksi
 
-- **Waktu:** 50.33s–58.73s (252 frame)
+- **Waktu:** 51.13s–59.53s (252 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
@@ -164,7 +164,7 @@
 
 ### KisahPerantauanCover — S13 Cover — Anak Bungsu Juga Lelah
 
-- **Waktu:** 58.73s–61.73s (90 frame)
+- **Waktu:** 59.53s–62.53s (90 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 
@@ -174,7 +174,7 @@
 
 ### KisahPerantauanOutro — S14 Titipkan Kisah — Logo
 
-- **Waktu:** 61.73s–64.23s (75 frame)
+- **Waktu:** 62.53s–65.03s (75 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 

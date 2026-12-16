@@ -20,13 +20,13 @@
     }
   ],
   "frameBoundaries": [
-    1510,
-    1566,
-    1671,
-    1752,
-    1762
+    1534,
+    1590,
+    1695,
+    1776,
+    1786
   ],
-  "activeEndFrameExclusive": 1752,
+  "activeEndFrameExclusive": 1776,
   "alignment": "Provisional acoustic pauses; no ASR/listening or native sync verification.",
   "referencePlayback": "disabled",
   "metrics": {

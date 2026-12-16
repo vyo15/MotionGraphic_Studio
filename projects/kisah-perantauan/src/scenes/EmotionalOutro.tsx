@@ -7,7 +7,7 @@ const smooth=(t:number,a:number,b:number)=>{const x=Math.max(0,Math.min(1,(t-a)/
 const BUBBLE='M-70 98 L-110 128 Q-115 132 -115 125 V98 H-117 C-141 98 -157 82 -157 58 V-58 C-157 -82 -141 -98 -117 -98 H117 C141 -98 157 -82 157 -58 V58 C157 82 141 98 117 98 H-70 Z';
 const QUOTE='M0 12 C0 -21 17 -42 45 -50 Q49 -51 50 -47 L53 -35 Q54 -31 49 -30 C33 -25 25 -15 23 -4 H46 Q51 -4 51 1 V39 Q51 44 46 44 H5 Q0 44 0 39 Z';
 // V10: exact terminal S12 framing derived from the manifest. No zoom or separate backdrop.
-const terminalFrame=manifest.segments[11].startFrame+manifest.segments[11].durationInFrames-1;
+const terminalFrame=manifest.segments[11].startFrame+manifest.segments[11].durationInFrames-1-24;
 // Separate editable title and brand layers: never mount invisible duplicate tracks.
 const ClosingBackground:React.FC<{focus:number}>=({focus})=><>
 <AbsoluteFill style={{zIndex:0,filter:`blur(${focus*12}px)`}}><CinematicGrade look="opening" endingFrame={terminalFrame}><EndingCinematicWorld frame={terminalFrame-manifest.segments[8].startFrame}/></CinematicGrade></AbsoluteFill>

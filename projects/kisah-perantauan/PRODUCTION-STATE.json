@@ -157,7 +157,7 @@
       "recordingSync": "RECORDED_NOT_SYNC_VERIFIED",
       "final": "NOT_FINAL",
       "startFrame": 1402,
-      "endFrameExclusive": 1510,
+      "endFrameExclusive": 1534,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
@@ -170,8 +170,8 @@
       "visual": "DRAFT",
       "recordingSync": "RECORDED_NOT_SYNC_VERIFIED",
       "final": "NOT_FINAL",
-      "startFrame": 1510,
-      "endFrameExclusive": 1762,
+      "startFrame": 1534,
+      "endFrameExclusive": 1786,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
@@ -184,8 +184,8 @@
       "visual": "DRAFT",
       "recordingSync": "NOT_RECORDED",
       "final": "NOT_FINAL",
-      "startFrame": 1762,
-      "endFrameExclusive": 1852,
+      "startFrame": 1786,
+      "endFrameExclusive": 1876,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
@@ -198,8 +198,8 @@
       "visual": "DRAFT",
       "recordingSync": "NOT_RECORDED",
       "final": "NOT_FINAL",
-      "startFrame": 1852,
-      "endFrameExclusive": 1927,
+      "startFrame": 1876,
+      "endFrameExclusive": 1951,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
@@ -287,6 +287,11 @@
       "date": "2026-12-16",
       "scope": "S12 silent tail / S13 / S14 and Master defect prevention",
       "decision": "User requested correction of missing symbol and excessive delay; retain V9 concept and all prior ACC. V10 technical correction, not a new visual/sound/sync/final ACC."
+    },
+    {
+      "date": "2026-12-16",
+      "scope": "S09–S12 Emotional Pacing V1 — Concept B",
+      "decision": "User explicitly ACC (\"oke bagus saya acc sekarang buatkan file change onlynya\"). Approved reviewed B concept pacing and adaptive music direction for source delivery, revision 127d75550d19a0aae5c10b1591cf6392be6063b3c4b558a88e739e9d92d51f0a. Preserve original accepted VO PCM, subtitle wording/style and all existing approval flags; 24-frame hold at global 1405, later continuity shifted. No native visual, final sound/sync or final video ACC inferred."
     }
   ]
 }

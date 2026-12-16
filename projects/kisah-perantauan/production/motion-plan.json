@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "e7892a81cd505ffe91bcb96410eed1e8bdd4b60b57265492efd42adb283db38b",
+  "narrationHash": "1919bb302a7f44660afd331adc8df8317fa3fd6eebcef906c3d6816639ca9bbb",
   "beats": [
     {
       "beatIndex": 0,
@@ -418,7 +418,7 @@
       "intent": "change",
       "motion": "state-transform",
       "focusTarget": "Ending — Lengan HP dan reaksi",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening. Concept B: freeze original frame 1404 for global [1405,1429); resume original lowering motion at +24 frames.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Lower HP, release and rest hand on desk.",
       "handoff": {
@@ -428,7 +428,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 90
+        "holdStart": 114
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -582,7 +582,7 @@
       "intent": "pause",
       "motion": "hold",
       "focusTarget": "Ending — Foto keluarga",
-      "reason": "V10: 10-frame reflective hold after VO/caption end at 1752; camera and grade already settled. No VO edit.",
+      "reason": "V10: 10-frame reflective hold after VO/caption end at 1776; camera and grade already settled. No VO edit.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Family photo hold; terminal framing carried unchanged into cover.",
       "handoff": {
@@ -619,7 +619,7 @@
       ],
       "postVoHold": {
         "maxFrames": 10,
-        "reason": "User requested quicker handoff into typography; actual VO and caption end at frame 1752."
+        "reason": "User requested quicker handoff into typography; actual VO and caption end at frame 1776."
       }
     },
     {
