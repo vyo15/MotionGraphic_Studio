@@ -19,11 +19,24 @@ Visual/spatial: Design System §1/4 pemilik applicability style dan fokus; Produ
 
 Inventory creative module harus berisi tepat path kanonis yang direview oleh `tools/check-skill-integrity.mjs`; penambahan pemilik rule memerlukan review eksplisit pada daftar itu dan capability. File datar `docs/*.md` selain README adalah kandidat legacy, bukan rule aktif. Inventory `legacyFlatDocs` dan `npm run clean` mendeteksi tanpa menghapus. Referensi nama file pada project/arsip lama: cari basename yang sama di tabel di atas; Motion Decision Matrix dan Motion Vocabulary menunjuk ke Motion Direction, Wyzowl Transition Draft ke SFX Local-First. Jangan migrasi project/ACC atau snapshot arsip hanya untuk perubahan dokumentasi.
 
+## Pemilik keputusan lintas modul
+
+| Keputusan | Pemilik | Handoff |
+|---|---|---|
+| Mode, urutan produksi dan acuan timing | PRODUCTION-RULES §1–2 | Storyboard existing; modul VO/motion/sound mengikuti keputusan |
+| Scope, ACC/LOCK dan delivery | AGENTS | State/decisionLog; Scene VO & Approval Board sebagai view |
+| Applicability modul per tugas/beat | CHATGPT-READ-FIRST | Modul pemilik, tidak menambah workflow |
+| Story, viewer state, emotional intent | Creative Intelligence | Storyboard; Social SEO untuk riset/Insights |
+| Izin/privasi adaptasi | PRODUCTION-RULES §2 | Storyboard existing; QA Checklist review konsep/final |
+| Visual/look, rig, camera, motion, shading | Design System / POV Authoring / Portrait Camera / Motion Direction / Organic Lighting (masing-masing sesuai fungsi) | Satu storyboard dan source/plan pemilik |
+| VO, sound, final caption | VO Workflow / Sound Direction / Final Caption Workflow (masing-masing sesuai fungsi) | Narration, audio, cue dan receipt existing |
+| Evidence, diagnosis, recheck dan status | QA Checklist | Satu QA-REPORT existing; Preview Contract memiliki output/receipt preview |
+
 ## Cari aturan berdasarkan kebutuhan channel
 
 | Topik | Titipkan Kisah | V-Tutorial | Pemilik tunggal |
 |---|---|---|---|
-| Subtitle | Cinematic phrase (player + native preview opt-in; final belum didukung) | Word caption opt-in, atau caption existing | [Design System](visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md), [Final Caption Workflow](caption/WORKFLOW-FINAL-CAPTION.md) |
+| Subtitle | Cinematic phrase (proposal/preview-only opt-in atau jalur final opt-in sesuai workflow pemilik) | Word caption opt-in, atau caption existing | [Design System](visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md), [Final Caption Workflow](caption/WORKFLOW-FINAL-CAPTION.md) |
 | Motion | Natural acting, emotional hold sesuai beat | Aksi/feedback/reading hold sesuai beat | [Motion Direction §0](motion/MOTION-DIRECTION-RULES.md) |
 | VO | Storytelling | Explanatory | [VO Workflow](audio/WORKFLOW-VO-UNIVERSAL.md) |
 | Sound | Mood sesuai cerita | Feedback teknis sesuai aksi | [Sound Direction](audio/SOUND-DIRECTION-RULES.md) |

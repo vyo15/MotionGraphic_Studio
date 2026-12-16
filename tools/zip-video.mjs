@@ -64,7 +64,7 @@ function contextDocument(scope,masterOnly,style,selected,identity,repair=false){
 }
 async function jsonEntry(temp,name,doc){const file=path.join(temp,name);fs.writeFileSync(file,JSON.stringify(doc,null,2)+'\n');return collectEntries([{absolute:file,name:'MotionGraphic-Studio/'+name}]);}
 // Only static checks are rerun below; unresolved ASR findings are not retired.
-function earlierAttempt(log){for(const r of log.results)if(!['ASR refresh','ASR freshness'].includes(r.label))r.phase='EARLIER_ATTEMPT';}
+function earlierAttempt(log){for(const r of log.results)if(!['ASR refresh','ASR freshness','Smart Sync (generated only)'].includes(r.label))r.phase='EARLIER_ATTEMPT';}
 async function reportEntries(temp,log,{scope,masterOnly,identity,selected,repair,reason,runtime}){
  const checks=log.results.map(r=>({...r,output:redactSecrets(r.output??'')}));
  const current=checks.filter(r=>r.phase!=='EARLIER_ATTEMPT');
@@ -158,8 +158,20 @@ async function chatgptZip(scope=null,{masterOnly=false}={}){
  const audit=()=>masterAuditEntries(ROOT);
  const raw=async()=>masterOnly?(await audit()).entries:collectEntries(masterSources(ROOT),{ignoreNames:IGNORE,ignoreRelative:n=>ignoreRelative(n,true)});
  const current=async()=>masterOnly?(await audit()).entries:masterEntries(ROOT);
+ // Normal handoff only: safe generated sync under the already-held workspace lease.
+ // Explicit diagnostic and backup-only paths remain read-only toward project source.
+ try{log.run('Versi Master','check-release.mjs');}catch(e){if(!e.gateResult)throw e;}
+ if(!failed(log))try{log.run('Creative module integrity (before sync)','check-skill-integrity.mjs');}catch(e){if(!e.gateResult)throw e;}
+ const safeToSync=!failed(log);
+ if(safeToSync){
+  const checksBeforeSync=[...log.results];
+  try{const result=log.run('Smart Sync (generated only)','sync-projects.mjs',['--generated-only']);console.log(result.stdout.trim());}
+  catch(e){if(!e.gateResult)throw e;console.warn('[SMART SYNC] BLOCKED — see diagnostic report; authored source preserved.');}
+  for(const check of checksBeforeSync)check.phase='EARLIER_ATTEMPT';
+ }
+ assert(!controller.signal.aborted,'Export cancelled');
  const initialRaw=entrySignature(await raw());
- checkForHandoff(log,{release:true});
+ checkForHandoff(log,{release:safeToSync});
  assert(initialRaw===entrySignature(await raw()),'Source changed during initial static gate');
  if(failed(log))validationFailure(log,'Static handoff checks FAIL/BLOCKED',initialRaw);
  const initial=entrySignature(await current());

@@ -15,8 +15,13 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | S09 Beasiswa | 1069–1180 | Surat |
 | S10 Telepon Bapak | 1180–1402 | Telepon |
 | S11 Klimaks | 1402–1510 | HP diturunkan, tangan dilepas dan beristirahat |
-| S12 Refleksi | 1510–1810 | Refleksi |
-| S13 Titipkan Kisah | 1810–2131 | Compact emotional outro |
+| S12 Refleksi | 1510–1762 | Refleksi; 10 frame setelah VO |
+| S13 Cover | 1762–1852 | Anak Bungsu Juga Lelah; fixed framing |
+| S14 Logo | 1852–1927 | Centered animated transparent logo |
+
+**CURRENT V10:** S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC. Historical notes below are not active directions.
+
+## Historical iteration notes
 
 S03 V15 DRAFT: dompet tertutup; dua koin dan Rp2.000 ilustratif terlihat saat dibuka. Mengikuti kandidat V14 dokumen terakhir; tidak ada catatan/pensil/lalat.
 S08 dua siklus outline → kosong → pengganti; S11 impact → settle; S12 posisi benda dipertahankan. Shot geometry saat ini planar stylized, bukan parity world-space V8. Contact/IK, camera projection, pacing, native visual QA belum selesai.

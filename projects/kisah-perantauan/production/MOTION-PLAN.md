@@ -12,3 +12,7 @@ V8.0 ending DRAFT: S09–S13 continuous ending frame 0–860; lift 9–39, repla
 2026-12-15 — Outro V4: local 0–125 reflection; 126–251 connection; 252–419 logo and CTA. Smoothstep, separate native-editable text and symbol; V9 reconstruction from reviewed frame samples, not pixel-identical native. Original cover and all earlier global/local timing unchanged.
 
 2026-12-15 — Compact V5 supersedes V4 timing: S12 local 272–299 dissolve; no title card; S13 local 0–83 reflection, 84–167 connection, 168–320 brand signature. Earlier frames and VO/captions unchanged.
+
+2026-12-16 — V9 historical: S12 local 0–299 existing world with black fade removed. S13 global [1810,1900) fixed terminal frame 740; typography reveal 0–9, hold through 81, fade to 90. S14 global [1900,1975) fixed world, soft defocus 0–11, quote/outline/wordmark original choreography 1.85x, settled by local frame 49. No camera movement, no CTA. Replaces V5 closing; prior scenes unchanged. Native evidence pending.
+
+2026-12-16 — V10 CURRENT: S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC.

@@ -20,7 +20,7 @@ import {Scene09} from "./scenes/Scene09";
 import {Scene10} from "./scenes/Scene10";
 import {Scene11} from "./scenes/Scene11";
 import {Scene12} from "./scenes/Scene12";
-import {EmotionalOutro} from "./scenes/EmotionalOutro";
+import {EmotionalOutro,StoryCover} from "./scenes/EmotionalOutro";
 export type Props={showSubtitles?:boolean;showScene01Subtitles?:boolean;showCinematicSubtitles?:boolean;showSafeZone?:boolean;showSfx:boolean;sfxGain:number;showMusic?:boolean;musicGain?:number;showVoiceover?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
 export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const frame=useCurrentFrame();const segmentIndex=p.segmentIndex;const s=manifest.segments[segmentIndex];if(!s)return null;return <AbsoluteFill data-qa-root="composition"><LocalFonts/>
 {p.segmentIndex===0?<Scene01/>:null}
@@ -35,7 +35,8 @@ export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const fr
 {p.segmentIndex===9?<Scene10/>:null}
 {p.segmentIndex===10?<Scene11/>:null}
 {p.segmentIndex===11?<Scene12/>:null}
-{p.segmentIndex===12?<EmotionalOutro/>:null}
+{p.segmentIndex===12?<StoryCover/>:null}
+{p.segmentIndex===13?<EmotionalOutro/>:null}
 {p.showVoiceover!==false&&p.segmentIndex===0?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={1}/>:null}
 {p.showVoiceover!==false&&p.segmentIndex===1?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={1}/>:null}
 {p.showVoiceover!==false&&p.segmentIndex===2?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={Math.min(420,s.startFrame+s.durationInFrames)} volume={1}/>:null}

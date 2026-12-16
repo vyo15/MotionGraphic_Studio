@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "KisahPerantauan",
   "slug": "kisah-perantauan",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "workflow": "motion-first",
   "phase": "motion-preview-review",
   "scriptApproval": "draft",
@@ -171,11 +171,25 @@
       "recordingSync": "RECORDED_NOT_SYNC_VERIFIED",
       "final": "NOT_FINAL",
       "startFrame": 1510,
-      "endFrameExclusive": 1810,
+      "endFrameExclusive": 1762,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC."
+      "notes": "V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC. V9 removes final fade only; unchanged S12 camera, VO and captions. V10: shorten silent tail only, VO and captions unchanged."
+    },
+    {
+      "id": "KisahPerantauanCover",
+      "sceneId": "KisahPerantauanCover",
+      "voText": "NONE",
+      "visual": "DRAFT",
+      "recordingSync": "NOT_RECORDED",
+      "final": "NOT_FINAL",
+      "startFrame": 1762,
+      "endFrameExclusive": 1852,
+      "status": "draft",
+      "visualApproval": "draft",
+      "voTextApproval": "draft",
+      "notes": "V9 concept accepted for delivery; exact terminal S12 framing and typography, native parity pending."
     },
     {
       "id": "KisahPerantauanOutro",
@@ -184,12 +198,12 @@
       "visual": "DRAFT",
       "recordingSync": "NOT_RECORDED",
       "final": "NOT_FINAL",
-      "startFrame": 1810,
-      "endFrameExclusive": 2131,
+      "startFrame": 1852,
+      "endFrameExclusive": 1927,
       "status": "draft",
       "visualApproval": "draft",
       "voTextApproval": "draft",
-      "notes": "V4 wording/direction retained; compact V5 timing and cover bypass DRAFT. Native parity and sound ACC pending."
+      "notes": "V9 concept accepted for delivery; original animated transparent centered logo, native parity and sound/final ACC pending. V10 fixes SVG foreground positioning; native recheck pending."
     }
   ],
   "notes": "User explicitly accepted the VoxCPM recordings only (2026-12-13); all visual scenes are DRAFT, VO sync and captions not ACC. V14 Concept Preview is the visual reconstruction reference, not a native approval.\n2026-12-14: user explicitly ACC VO and existing clean VO subtitles. Accepted recording bytes and subtitle design/wording retained; user opened timing/emotional synchronization refinement. New timing and motion remain DRAFT, not visual/sync/final ACC.",
@@ -263,6 +277,16 @@
       "date": "2026-12-15",
       "scope": "S04, S06, S07–08 — Organic Furniture Depth V1",
       "decision": "User approved concept for source delivery (\"oke sudah bagus sekarang buatkan file change onlynya\"). Apply exact reviewed three furniture components from recovery revision 328ecf2eaba9f69a73a83a9f3f897cccf457ec29a6db3d9f632406a31949448e. Preserve all other creative layers, timing, recorded VO, captions and existing ACC flags. Local book support alignment in S04 is included in the reviewed candidate. Concept approval for delivery only; native parity, listening, spatial capture and final ACC not established."
+    },
+    {
+      "date": "2026-12-16",
+      "scope": "S12 tail, S13 Cover, S14 Logo — V9",
+      "decision": "User accepted V9 concept (oke sudah bagus sekarang buatkan file change onlynya). Deliver exact recovered preview source, reconcile closing metadata only. No additional visual, sync, sound or final ACC; preserve prior VO/subtitle approvals."
+    },
+    {
+      "date": "2026-12-16",
+      "scope": "S12 silent tail / S13 / S14 and Master defect prevention",
+      "decision": "User requested correction of missing symbol and excessive delay; retain V9 concept and all prior ACC. V10 technical correction, not a new visual/sound/sync/final ACC."
     }
   ]
 }

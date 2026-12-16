@@ -1,8 +1,8 @@
-# VO Guide universal — REKAM SETELAH MOTION
+# VO Guide universal — acuan timing adaptif
 
 Teknik optimasi VO (bukan flow kedua): `docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md`; workflow ini tetap pemilik generation lock, timing dan handoff.
 
-**Tidak perlu merekam VO untuk memulai produksi.** Buat naskah sementara, storyboard, motion graphic, preview, revisi dan setujui visual terlebih dahulu. Baru rekam narasi dengan komposisi panduan.
+**Tidak perlu merekam VO untuk memulai produksi.** Ikuti keputusan timing tunggal PRODUCTION-RULES §2: VO-led boleh merekam sebelum motion ACC, Motion-led mengikuti blocking/visual review, Co-directed berkembang bersama. Existing VO terpilih/ACC menjadi acuan tanpa diproses ulang di luar scope. VO Guide tetap tersedia; tanpa audio aktual, timing/sync masih provisional.
 
 **Bedakan:** VO Guide teks/komposisi rekaman `<ID>VOGuide` tetap tersedia. Overlay subtitle VO draft pada motion preview dihentikan untuk video baru (`showSubtitles: false` default); source lama hanya kompatibilitas, tidak diretrofit. Tanda baca VO/TTS, Smart Gap, dan raw ASR tetap utuh; hanya tampilan word caption dibersihkan menurut `WORKFLOW-FINAL-CAPTION.md`.
 
@@ -19,7 +19,7 @@ Teknik optimasi VO (bukan flow kedua): `docs/audio/CHATGPT-VO-NATURALIZATION-PAC
 
 ## VOXCPM2 GENERATION GUIDE LOCK v1.0 — sebelum generate/rekam
 
-Standar lintas video yang disetujui user 29 November 2026. Pemilik rule di sini; ini bagian dari VO Guide tahap 5, bukan tahap produksi, renderer, dependency, preset runtime atau skill baru. Aktif otomatis untuk permintaan seperti “munculkan VO”, “teks VO keseluruhan”, “VO Guide”, “mau record VO”, “generate TTS” dan “lanjut VO scene berikutnya”. Untuk permintaan guide/rekam umum tampilkan format lengkap secara default (VoxCPM2 adalah preferensi user); jika user eksplisit memilih rekaman manual saja, pertahankan naskah dan tiga kandidat jeda/intonasi untuk latihan, tanpa mewajibkan setting TTS. Untuk audit biasa tampilkan board/status, tidak perlu membuat ulang kandidat generation kecuali diminta. Motion First tetap: guide bisa direview sebagai draft, rekaman produksi setelah visual ACC sesuai scope.
+Standar lintas video yang disetujui user 29 November 2026. Pemilik rule di sini; ini berlaku saat guide/rekam dikerjakan dalam tahap existing sesuai PRODUCTION-RULES §2, bukan tahap produksi, renderer, dependency, preset runtime atau skill baru. Aktif otomatis untuk permintaan seperti “munculkan VO”, “teks VO keseluruhan”, “VO Guide”, “mau record VO”, “generate TTS” dan “lanjut VO scene berikutnya”. Untuk permintaan guide/rekam umum tampilkan format lengkap secara default (VoxCPM2 adalah preferensi user); jika user eksplisit memilih rekaman manual saja, pertahankan naskah dan tiga kandidat jeda/intonasi untuk latihan, tanpa mewajibkan setting TTS. Untuk audit biasa tampilkan board/status, tidak perlu membuat ulang kandidat generation kecuali diminta. Guide tetap bisa direview sebagai draft; waktu rekam mengikuti acuan timing §2, tidak memberi ACC otomatis.
 
 ### Format output wajib
 
@@ -32,19 +32,27 @@ Baca source aktual dan board penuh; untuk guide lengkap tampilkan semua VO asli,
 5. **Arah intonasi & gap**: jelaskan awal → penekanan → akhir (naik/turun relatif pada rentang natural, bukan angka F0 rekaan). Kurva opsional diberi label ilustrasi. Rekomendasikan kandidat uji awal beserta alasan dan gap adaptif dari Smart Gap; tanda baca bukan kontrol ms/pitch yang pasti. Hitung panjang gabungan aktual per kandidat sebelum menyerahkan teks. Gunakan blok siap copy atau kontrol copy bila antarmuka mendukung, tanpa label/markup yang ikut masuk ke teks.
 6. Tampilkan setting generation bersama satu kali, kandidat continuous jika pertanyaan–jawaban/bridge pendek lebih natural digabung. Jangan duplikasi playback; ikuti CONTINUOUS VO LOCK di bawah. Scene silent/cover ditampilkan sebagai tanpa VO, tanpa instruction/target generation. Audio yang sudah tersedia ditandai (tidak wajib generate ulang); audio/naskah ACC atau LOCKED tidak dibuka hanya karena guide dibuat. Jika user meminta variasi pada bagian yang telah ACC, kandidat hanya untuk review tanpa mengganti keputusan atau aset.
 
-### Voice Identity Master Compact — baseline pilihan user (EN)
+### Voice Identity Master Compact — baseline sesuai channel (EN)
+
+**Teknologi / V-Tutorial:**
 
 ```text
 Natural Indonesian podcast host and technology educator. Relaxed, warm, confident, energetic, and engaging. Moderate conversational pace, expressive pitch variation, clear articulation, natural word stress, and short meaningful pauses. Avoid rushing, mumbling, monotone speech, and exaggerated emotions. Preserve the reference speaker's vocal identity, timbre, natural pitch range, speaking style, and Indonesian accent.
 ```
 
-Pertahankan baseline di atas secara konsisten, kecuali pengguna memilih versi lain secara eksplisit. Reference audio asli yang sama, jangan re-clone suara hasil TTS. Khusus scene, ubah Special Instruction saja; jangan mendesain persona/suara baru. Tidak menjamin identitas 100% sama atau pitch persis; verifikasi dengan listening. Jika harus memadatkan karena limit demo, utamakan identitas/timbre/aksen, intonasi sesuai konteks, artikulasi dan jeda; laporkan pemadatan, jangan ubah baseline permanen diam-diam.
+**Titipkan Kisah — storytelling:**
+
+```text
+Natural Indonesian storytelling with a calm, slow, and relaxed speaking pace. Speak as if sharing a personal life experience with a close friend. Warm, sincere, and emotionally expressive, with gentle intonation, natural breathing, clear articulation, and meaningful pauses between sentences. Preserve the reference speaker's original voice, timbre, and accent. Avoid rushing, exaggerated emotions, and a formal narrator style.
+```
+
+Pilih baseline sesuai channel aktual dan brief; baseline storytelling ini untuk authoring baru atau permintaan generation yang sesuai, bukan perubahan otomatis pada rekaman/Control Instruction existing. Pilihan eksplisit user atau baseline project yang sudah dipilih/ACC tetap menang. Special Instruction mengikuti emosi dan ritme beat; tidak memaksa semua kisah sedih atau semua beat lambat. Pertahankan baseline terpilih secara konsisten, kecuali pengguna memilih versi lain secara eksplisit. Reference audio asli yang sama, jangan re-clone suara hasil TTS. Khusus scene, ubah Special Instruction saja; jangan mendesain persona/suara baru. Tidak menjamin identitas 100% sama atau pitch persis; verifikasi dengan listening. Jika harus memadatkan karena limit demo, utamakan identitas/timbre/aksen, intonasi sesuai konteks, artikulasi dan jeda; laporkan pemadatan, jangan ubah baseline permanen diam-diam.
 
 **Setting eksperimen baseline:** mode Controllable Voice Cloning dengan reference audio asli; Ultimate Cloning OFF agar Control Instruction aktif. CFG 2.0; Text Normalization OFF untuk naskah Indonesia yang sudah dinormalisasi manual; Reference Enhancement OFF jika audio bersih. LocDiT Steps 10 dan seed tetap hanya jika kontrol tersebut tersedia pada versi yang dipakai (jangan mengarang kontrol pada UI demo). A/B/C memakai reference, Full Control Instruction, CFG, normalization, enhancement, steps dan seed yang sama sejauh tersedia; ubah satu variabel (Target Text) saja, catat variasi random jika seed tidak tersedia. Tidak mengklaim pengaturan baseline sebagai preset kualitas yang terbukti atau otomatis tersimpan di VoxCPM.
 
 **Character budget / preflight:** error demo user menyatakan batas 1.200 karakter. Source UI OpenBMB VoxCPM-Demo `app.py` membentuk `final_text = f"({control}){text}"` ketika control aktif dan Ultimate Cloning OFF; lihat https://huggingface.co/spaces/openbmb/VoxCPM-Demo/raw/main/app.py. Jadi hitung `len(control.strip()) + len(target.strip()) + 2` (karakter Unicode, tanda kurung pembungkus, satu spasi penggabung Master + Special sudah termasuk pada control). Target kerja **di bawah 1.000 karakter gabungan** untuk demo tersebut, jangan serahkan payload >1.200; gunakan batas yang lebih rendah jika versi/provider mengharuskannya. Batas 1.200 adalah bukti error user, bukan klaim semua versi VoxCPM atau jaminan bebas token limit. Jika mencapai 1.000, ringkas Special Instruction terlebih dahulu tanpa mengorbankan identitas; jika masih panjang, pecah pada batas penggalan makna yang aman, bukan di tengah kata/command, dan pertahankan mapping original serta continuity. Target Text hanya isi yang diucapkan; jangan paste Full Control Instruction ke kolom Target Text. Tidak ada API call/generation otomatis dari Master.
 
-### Contoh format — pertanyaan pendek (ilustrasi editorial, bukan ACC atau timing aktual)
+### Contoh format — pertanyaan pendek teknologi (ilustrasi editorial, bukan ACC atau timing aktual)
 
 - VO asli: `Emang ada solusinya?`.
 - Special Instruction: `Genuine curiosity. Gently emphasize 'emang', then smoothly raise the pitch on 'solusinya'. Lively but natural.`.
@@ -103,6 +111,6 @@ Rujuk `PRODUCTION-TOOLKIT.md` untuk VO alignment dan approval QA. Flow dan gate 
 
 ## Caption — rujukan workflow pemilik
 
-**ASR Verification Lock** opt-in: `WORKFLOW-FINAL-CAPTION.md`. Raw ucapan, reviewed captions, native source, approval terpisah; SHA audio/source mengikat receipt. `vo:align` tetap proposal, VAD/naskah bukan transkripsi. Guide OFF saat caption aktif. Setelah VO aktual tersedia, pilih jalur sesuai kontrak aktual dalam `docs/caption/WORKFLOW-FINAL-CAPTION.md`: expressive word review hanya untuk word-caption-v1; cinematic phrase review/native preview tetap DRAFT, aksen per frasa, tanpa final receipt. Analisis F0/energi bila relevan dan tersedia; aksen visual bukan retime atau pengolahan ulang audio ACC.
+**ASR Verification Lock** opt-in: `WORKFLOW-FINAL-CAPTION.md`. Raw ucapan, reviewed captions, native source, approval terpisah; SHA audio/source mengikat receipt. `vo:align` tetap proposal, VAD/naskah bukan transkripsi. Guide OFF saat caption aktif. Setelah VO aktual tersedia, pilih jalur sesuai kontrak aktual dalam `docs/caption/WORKFLOW-FINAL-CAPTION.md`: expressive word review hanya untuk word-caption-v1; cinematic phrase proposal dan `cinematic-phrase-preview-v1` tetap DRAFT/preview-only; `cinematic-phrase-v1` mendukung final opt-in dengan receipt dan measured QA menurut workflow pemilik. Aksen per frasa, bukan word-pop paksa. Analisis F0/energi bila relevan dan tersedia; aksen visual bukan retime atau pengolahan ulang audio ACC.
 
 Caption mengikuti kebijakan per beat pada Design System, bukan semua ucapan otomatis tampil. VO Guide khusus dan ASR tetap lengkap; audio tidak berubah ketika caption omit. Publikasi native mengikuti Operasional Studio; tidak perlu editor finishing kedua.

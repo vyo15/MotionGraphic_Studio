@@ -63,3 +63,9 @@ test('strict add-on gate opt-in; legacy remains accepted; read-only',()=>{
   delete m.motionPlanContract;write('motiongraphic-video.json',m);assert.equal(validateAddon(dir,{root,strict:true}).ok,true);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('selected post-VO hold limit catches stale silent tail without imposing a universal duration',()=>{
+ const f=fixture();f.p.beats[1].postVoHold={maxFrames:10,reason:'Direct cover after brief pause'};assert.match(inspect(f).errors.join('\n'),/postVoHold 30 frames exceeds/);
+ f.n.beats[1].endFrame=40;f.m.durationInFrames=40;f.p.beats[1].phases.holdStart=0;f.p.narrationHash=fingerprint(f.n.beats);assert.equal(inspect(f).ok,true,inspect(f).errors.join('\n'));
+ const legacy=fixture();assert.equal(inspect(legacy).ok,true);
+});

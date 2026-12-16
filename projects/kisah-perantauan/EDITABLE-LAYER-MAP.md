@@ -94,13 +94,9 @@ Same geometry and assets as opening, with separate Ending native names to keep c
 | Ending — Paket utama dan resi | src/components/OpeningCinematicWorld.tsx |
 | Ending — Dompet dan isi | src/components/OpeningCinematicWorld.tsx |
 
-### Outro V4
-- Outro — Teks refleksi 1: `src/scenes/EmotionalOutro.tsx`
-- Outro — Teks refleksi 2: `src/scenes/EmotionalOutro.tsx`
-- Outro — Teks koneksi 1: `src/scenes/EmotionalOutro.tsx`
-- Outro — Teks koneksi 2: `src/scenes/EmotionalOutro.tsx`
+### Closing V10 — same native targets; explicit foreground SVG
+- Cover — Judul 1: `src/scenes/EmotionalOutro.tsx`
+- Cover — Judul 2: `src/scenes/EmotionalOutro.tsx`
 - Outro — Simbol percakapan: `src/scenes/EmotionalOutro.tsx`
 - Outro — Teks brand Titipkan: `src/scenes/EmotionalOutro.tsx`
 - Outro — Teks brand Kisah: `src/scenes/EmotionalOutro.tsx`
-- Outro — CTA: `src/scenes/EmotionalOutro.tsx`
-Native GUI Save/reload not verified.

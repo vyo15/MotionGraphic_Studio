@@ -9,7 +9,7 @@ version: 1.2.0
 ## 0. Status dan scope
 - Modul kanonis teknik VO untuk ChatGPT dalam Master; WORKFLOW-VO-UNIVERSAL.md tetap pemilik alur/generation lock, SCENE-VO-ACC-WORKFLOW.md pemilik ACC; dapat dipakai sebagai Project Source atau isi SKILL.md bila fitur skill tersedia. Bukan aplikasi, plugin yang sudah terpasang, renderer, runtime Master, atau klaim alat otomatis tersedia. Tidak mengubah Master, tidak menambah dependency di Remotion, tidak memerlukan API berbayar.
 - Berlaku otomatis untuk naskah/VO Guide, teks TTS, rekaman VO, audio naturalization, retiming dan QA video baru; pada video existing hanya analisis read-only atau revisi yang diminta. Revisi layout/visual yang tidak berkaitan dengan VO tidak mengubah VO/scene ACC. Jangan regenerasi atau memproses ulang audio ACC/LOCKED kecuali pengguna membuka scope.
-- Prioritas: keamanan/platform > permintaan eksplisit dan ACC/LOCKED > kontrak/source Master aktual > Project Rules > panduan ini. Jika bertentangan, laporkan, jangan diam-diam mengubah. Satu Master, satu alur Motion First; tidak memaksa VO rekaman sebelum visual ACC. Jangan mengklaim skill/tool aktif atau QA lulus tanpa bukti.
+- Prioritas: keamanan/platform > permintaan eksplisit dan ACC/LOCKED > kontrak/source Master aktual > Project Rules > panduan ini. Jika bertentangan, laporkan, jangan diam-diam mengubah. Satu Master, satu flow; acuan timing adaptif mengikuti PRODUCTION-RULES §2. Rekaman awal boleh bila dibutuhkan; draft tanpa VO tetap sah. Jangan mengklaim skill/tool aktif atau QA lulus tanpa bukti.
 - Baseline diperiksa terhadap ZIP `MotionGraphic-Studio-FULL-v2.0.0-20261128-165606(1).zip`, Master 2.0.0: `CHATGPT-READ-FIRST.md`, `AGENTS.md`, `PRODUCTION-RULES.md`, `docs/audio/WORKFLOW-VO-UNIVERSAL.md`, `docs/audio/SCENE-VO-ACC-WORKFLOW.md`, `docs/audio/SOUND-DIRECTION-RULES.md` (v2.3), `contracts/studio-capabilities.json`, `package.json`. Master terbaru tetap otoritatif. Tidak mengubah file di ZIP tersebut.
 
 ## 1. Benchmark editorial yang dipilih pengguna
@@ -22,7 +22,7 @@ version: 1.2.0
 | Mode | Tindakan |
 |---|---|
 | Ide/naskah/storyboard | Optimalkan ritme draft dan tanda baca, rancang speech-driven visual; tidak mengubah source |
-| Build motion baru | Rancang beat, VO Guide, hold dan SFX; motion ACC dahulu, jangan menunggu rekaman |
+| Build motion baru | Rancang beat, VO Guide, hold dan SFX sesuai acuan timing; VO aktual yang tersedia menjadi acuan sesuai scope |
 | Generate teks TTS | Buat target text dan arahan ekspresi sesuai model, pertahankan teks ACC dan control instruction pilihan user |
 | Audio masuk untuk optimasi | Analisis, hasilkan kandidat naturalization/pacing bila alat tersedia, simpan original; preview A/B/C bila diperlukan |
 | Sync VO/revisi yang diizinkan | Gunakan kandidat yang disetujui atau audio final yang ditunjuk; retime beat dan track secara lokal; laporkan konflik ACC |
@@ -35,7 +35,7 @@ version: 1.2.0
 - Pertahankan master control instruction VoxCPM2 yang disukai pengguna bila tersedia; utamakan target text dan punctuation, bukan mengganti karakter instruksi. Jangan diam-diam mengubah naskah ACC. Jika perlu bentuk baca fonetik (misalnya Win+R), buat varian TTS terpisah, catat mapping teks asli/subtitle.
 - Audio hasil TTS atau rekaman manual boleh berupa satu kalimat lintas beberapa scene. Batas scene bukan batas ucapan. Jangan memaksa jeda buatan.
 
-Untuk **naskah draft baru**, ikuti narrative intent dan viewer progression dari Creative Intelligence v2.1: buka dengan kejadian/manfaat spesifik, gunakan kalimat natural yang saling terkait, beri penekanan dan jeda sesuai makna, dan jelaskan hubungan yang tidak cukup terlihat oleh visual. Jangan mengulang setiap label UI atau memaksa pertanyaan/ketegangan. Cek hook–payoff tanpa mempercepat ucapan. Ini arahan penulisan sebelum ACC, bukan izin mengganti naskah ACC, Control Instruction, tempo, prosody, generation lock atau urutan motion-first.
+Untuk **naskah draft baru**, ikuti narrative intent dan viewer progression dari Creative Intelligence v2.1: buka dengan kejadian/manfaat spesifik, gunakan kalimat natural yang saling terkait, beri penekanan dan jeda sesuai makna, dan jelaskan hubungan yang tidak cukup terlihat oleh visual. Jangan mengulang setiap label UI atau memaksa pertanyaan/ketegangan. Cek hook–payoff tanpa mempercepat ucapan. Ini arahan penulisan sebelum ACC, bukan izin mengganti naskah ACC, Control Instruction, tempo, prosody, generation lock atau keputusan timing PRODUCTION-RULES §2.
 
 ## 4. Analisis dan pemrosesan aktual (di ChatGPT, bila tersedia)
 1. Buka audio asli yang ditunjuk; baca metadata sample rate/channel/duration, hash, cek clipping/noise, dan pisahkan track VO dari musik/SFX jika memang ada stem. Jangan melakukan naturalization pada mix final seolah itu VO terisolasi.

@@ -59,6 +59,15 @@ export function inspectMotionPlan(manifest,narration,plan){
    need(noAction||action,tag+'action/reaction harus null keduanya atau offset berurutan dalam beat');
    need(Number.isInteger(ph.holdStart)&&ph.holdStart>=0&&ph.holdStart<=len&&(!action||ph.holdStart>=ph.reaction),tag+'holdStart tidak valid/lebih awal dari reaksi');
   }
+  // Optional editorial bound on an explicitly identified silent beat after voiced narration.
+  // It does not infer acoustic EOF or impose a universal silence limit.
+  if(Object.hasOwn(b,'postVoHold')){
+   const v=b.postVoHold;
+   if(need(object(v)&&Number.isInteger(v.maxFrames)&&v.maxFrames>=1&&text(v.reason),tag+'postVoHold maxFrames/reason invalid')){
+    need(!text(n.text)&&b.motion==='hold'&&i>0&&text(beats[i-1]?.text),tag+'postVoHold must be a silent hold immediately after a voiced narration beat');
+    need(len<=v.maxFrames,tag+`postVoHold ${len} frames exceeds selected ${v.maxFrames} frames`);
+   }
+  }
   // Conditional Theme 3 authoring samples, not a new timeline or visual proof.
   if(Object.hasOwn(b,'pov')){
    const v=b.pov;

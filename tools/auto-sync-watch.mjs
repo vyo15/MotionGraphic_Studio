@@ -57,7 +57,7 @@ export function registrySignature(root,{legacyInbox=true}={}){
     const safeEntry=typeof entryRel==='string'&&entryRel.startsWith('src/')&&!entryRel.includes('..')&&!entryRel.includes('\\');
     pieces.push(`entry-exists:${dir.name}:${safeEntry&&fs.existsSync(path.join(folder,entryRel))}`);
     pieces.push(`segment-component-exists:${dir.name}:${fs.existsSync(path.join(folder,'src','SegmentVideo.tsx'))}`);
-    for(const rel of ['motiongraphic-video.json','src/config/narration.json','PRODUCTION-STATE.json','src/config/segments.json','src/config/segments.ts','src/config/scenes.ts','src/config/series.ts']){
+    for(const rel of ['motiongraphic-video.json','src/config/narration.json','PRODUCTION-STATE.json','src/config/segments.json','src/config/segments.ts','src/config/scenes.ts','src/config/series.ts','production/sound-cues.json','production/caption-asr.json','production/caption-review.json','production/caption-approval.json','production/ALL-SCENES-ACC-20261121.json']){
       pieces.push(`${dir.name}/${rel}:${metadata(path.join(folder,rel))}`);
     }
     // Public assets must be mirrored after edits, including changes to nested files.
@@ -86,8 +86,9 @@ function nodeScript(root,script,args=[]){
 }
 export function startAutoSync({
   root,
-  debounceMs=1350,
+  debounceMs=1500,
   pollMs=3000,
+  idlePollMs=pollMs===3000?15000:pollMs,
   zipAgeMs=4500,
   maxRetries=3, retryBaseMs=1500, canRun=()=>true, initialPending=false,
   legacyInbox=false,
@@ -99,7 +100,7 @@ export function startAutoSync({
   const signature=()=>registrySignature(root,{legacyInbox});
   for(const dir of legacyInbox?[projects,inbox]:[projects])fs.mkdirSync(dir,{recursive:true});
   let closed=false,busy=false,timer=null,lastSignature=signature(),observedSignature=lastSignature;
-  const watchers=[];let failures=0,failedSignature=null,failedSource=null,pending=initialPending;
+  const watchers=[];let eventTimer=null,pollTimer=null,watchDegraded=false,idleDelay=pollMs;let failures=0,failedSignature=null,failedSource=null,pending=initialPending;
   // A scene-only edit is normally HMR. When sync is blocked it may repair the
   // very native layer that failed preflight. Observe these files for recovery.
   function repairSignature(){const rows=[];for(const p of projectFolders(root)){
@@ -155,33 +156,49 @@ export function startAutoSync({
     clearTimeout(timer);
     timer=setTimeout(()=>{timer=null;void execute()},wait);
   }
-  function onWatchChange(){
+  function onWatchChange(event,name){
     // Ignore Remotion Save-to-code of ordinary TSX layers.  Only the
     // registrations/VO/asset/Root signature can trigger a sync.
     if(closed||busy)return;
-    try{observe();}catch(e){console.warn('[AUTO SYNC] Scan pending: '+e.message);}
+    const rel=String(name??'').replaceAll('\\','/');
+    // Content-only ordinary TSX events are HMR. Rename/unknown events still
+    // scan because entry/segment existence may have changed. Pending repairs
+    // always observe source edits, including native editable fixes.
+    if(!pending&&event==='change'&&/\.tsx?$/.test(rel)&&!/(?:^|\/)(?:segments|scenes|series)\.ts$/.test(rel))return;
+    // Coalesce bursts before enumerating files; polling is the fallback for missed events.
+    idleDelay=pollMs;
+    if(eventTimer)return;
+    eventTimer=setTimeout(()=>{eventTimer=null;if(closed||busy)return;try{observe();}catch(e){console.warn('[AUTO SYNC] Scan pending: '+e.message);}},Math.min(100,debounceMs));
   }
   function attach(dir){
     // Windows / Node terbaru: recursive memantau semua folder baru dan lama.
     // Jika tidak tersedia, polling signature tetap mendeteksi copy project.
-    try{const w=fs.watch(dir,{recursive:true},onWatchChange);w.on('error',e=>console.warn('[AUTO SYNC] Watcher error: '+e.message+'; polling tetap berjalan.'));watchers.push(w)}
+    try{const w=fs.watch(dir,{recursive:true},onWatchChange);w.on('error',e=>{watchDegraded=true;console.warn('[AUTO SYNC] Watcher error: '+e.message+'; polling tetap berjalan.');});watchers.push(w)}
     catch{
-      try{const w=fs.watch(dir,onWatchChange);w.on('error',e=>console.warn('[AUTO SYNC] Watcher error: '+e.message+'; polling tetap berjalan.'));watchers.push(w)}catch(e){console.warn('[AUTO SYNC] Watcher tidak tersedia: '+e.message)}
+      watchDegraded=true;
+      try{const w=fs.watch(dir,onWatchChange);w.on('error',e=>{watchDegraded=true;console.warn('[AUTO SYNC] Watcher error: '+e.message+'; polling tetap berjalan.');});watchers.push(w)}catch(e){console.warn('[AUTO SYNC] Watcher tidak tersedia: '+e.message)}
     }
   }
   attach(projects);if(legacyInbox)attach(inbox);
   // Save to Code in Remotion Studio modifies generated Root defaultProps.
   // Watch it so changed VO Guide/Props can be merged into manifest/narration.
-  const nativePropsFile=path.join(root,'src','Root.tsx');
-  if(fs.existsSync(nativePropsFile))try{const w=fs.watch(nativePropsFile,onWatchChange);w.on('error',()=>{});watchers.push(w)}catch{}
-  const interval=setInterval(()=>{
-    if(closed||busy)return;
-    try{if(!observe()&&!timer&&failures<=maxRetries&&legacyInbox&&stableFiles(inbox,zipAgeMs).length)schedule();}catch(e){console.warn('[AUTO SYNC] Scan pending: '+e.message);}
-  },pollMs);
+  // Watch the directory, not the inode: native Save may replace Root atomically.
+  const nativePropsDir=path.join(root,'src');
+  if(fs.existsSync(nativePropsDir))try{const w=fs.watch(nativePropsDir,(_event,name)=>{if(!name||String(name)==='Root.tsx')onWatchChange();});w.on('error',()=>{watchDegraded=true;});watchers.push(w)}catch{watchDegraded=true;}
+  function poll(){
+    if(closed)return;
+    try{
+      if(!busy){const changed=observe();if(!changed&&!timer&&failures<=maxRetries&&legacyInbox&&stableFiles(inbox,zipAgeMs).length)schedule();
+       idleDelay=changed||pending||watchDegraded?pollMs:Math.min(idlePollMs,Math.max(pollMs,idleDelay*2));}
+      else idleDelay=pollMs;
+    }catch(e){idleDelay=pollMs;console.warn('[AUTO SYNC] Scan pending: '+e.message);}
+    if(!closed)pollTimer=setTimeout(poll,watchDegraded||pending?pollMs:idleDelay);
+  }
+  pollTimer=setTimeout(poll,pollMs);
   if(initialPending)schedule();
   return {
-    close(){closed=true;clearTimeout(timer);clearInterval(interval);for(const w of watchers)w.close()},
+    close(){closed=true;clearTimeout(timer);clearTimeout(eventTimer);clearTimeout(pollTimer);for(const w of watchers)w.close()},
     check(){if(!closed&&!busy)observe();},
-    isIdle(){try{return !closed&&!busy&&!timer&&!pending&&signature()===lastSignature&&(!legacyInbox||!fs.readdirSync(inbox).some(n=>n.toLowerCase().endsWith('.zip')));}catch{return false;}},
+    isIdle(){try{return !closed&&!busy&&!timer&&!eventTimer&&!pending&&signature()===lastSignature&&(!legacyInbox||!fs.readdirSync(inbox).some(n=>n.toLowerCase().endsWith('.zip')));}catch{return false;}},
   };
 }

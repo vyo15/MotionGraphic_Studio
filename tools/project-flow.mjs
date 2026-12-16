@@ -67,7 +67,7 @@ async function interactive(){
  const ask=async prompt=>(await rl.question(prompt)).trim();
  try{
   renderSteps();
-  console.log('1. Buat brief/prompt ChatGPT\n2. Saya sudah punya FILE CHANGE ONLY\n3. Saya ingin merevisi video\n4. Motion sudah ACC (VO Guide)\n5. Saya akan render / QA\n0. Keluar');
+  console.log('1. Buat brief/prompt ChatGPT\n2. Saya sudah punya FILE CHANGE ONLY\n3. Saya ingin merevisi video\n4. VO Guide / rekaman & timing\n5. Saya akan render / QA\n0. Keluar');
   const select=await ask('\nPilih langkah: ');
   if(select==='1'){
    const title=await ask('Judul video: ');if(!title)return console.log('[FLOW] Tidak ada judul; batal.');
@@ -84,11 +84,11 @@ async function interactive(){
    console.log('[APPLY] Tutup Studio, copy file sesuai path relatif root, lalu npm run dev. Ikuti prosedur FILE CHANGE ONLY di OPERASIONAL-STUDIO.md.');
   }else if(select==='4'){
    console.log('\n[VO GUIDE] Pilih komposisi <ID>VOGuide di Remotion Studio.');
-   console.log('[VO] Setelah preview/revisi motion disetujui, rekam suara natural, lalu sesuaikan timing.');
+   console.log('[VO] Ikuti acuan timing PRODUCTION-RULES §2: VO-led boleh rekam sebelum Motion ACC; Motion-led mengikuti blocking/visual review; Co-directed ditinjau bersama. Pakai VO existing yang sudah dipilih/ACC, jangan rekam ulang di luar scope.');
   }else if(select==='5'){
    console.log('\n[QA] Editing dev bukan final QA; render dan QA memakai gate sesuai profil, uji preview/GUI dan hasil aktual.');
-   console.log('[RENDER/QA] npm run menu → Project → Render Video / Quality Control.');
-   console.log('[EXPORT] npm run zip → Master atau Project (context); full backup lewat menu Master.');
+   console.log('[RENDER/QA] npm run menu → Render Video / Quality Control.');
+   console.log('[EXPORT] npm run zip → Master atau Project (context); full backup lewat menu Backup & Restore.');
   }else console.log('[FLOW] Selesai tanpa perubahan.');
  }finally{rl.close()}
 }

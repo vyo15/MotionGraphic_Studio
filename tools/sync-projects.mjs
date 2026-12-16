@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /** Source of truth: projects/<slug>/motiongraphic-video.json. No legacy src/videos registration. */
-import {enterWorkspace} from './production-lock.mjs';
+import {enterWorkspace,acquireProductionLock} from './production-lock.mjs';
 import { projectFolders, parseProjectPath } from './project-paths.mjs';
 import fs from 'node:fs';
-import {listRegularFiles,assetTreesMatch} from './file-tree.mjs';
+import {listRegularFiles,stageAssetTree} from './file-tree.mjs';
 import path from 'node:path';
-import os from 'node:os';
+import {createHash,randomUUID} from 'node:crypto';
+import {inspectSyncState} from './check-sync-state.mjs';
 import {validateAddon} from './validate-addon.mjs';
 import {fileURLToPath} from 'node:url';
-import {captureStudioProps,saveGeneratedState} from './studio-props-bridge.mjs';
+import {captureStudioProps,saveGeneratedState,generatedStateText} from './studio-props-bridge.mjs';
 import {registerMissingSceneSegments} from './register-scene-segments.mjs';
 import {ensureProjectProductionDocs} from './production-scope.mjs';
 import {spawnSync} from 'node:child_process';
@@ -25,24 +26,51 @@ const folderName=(title,slug)=>{
 const safeRel=s=>typeof s==='string'&&s.length>0&&!path.isAbsolute(s)&&!s.includes('\\')&&s.split('/').every(t=>t&&t!=='.'&&t!=='..')&&/^[A-Za-z0-9_./-]+$/.test(s);
 // Mirrors are generated independently; stage and rename so no half-copied asset is visible.
 const assetChanges=[];
+const generatedOnly=process.argv.includes('--generated-only');
+const stateFile=path.join(ROOT,'library/.studio-generated-state.json');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const safeSourceSignature=()=>JSON.stringify(projectFolders(ROOT).map(p=>[p.relative,...listRegularFiles(p.dir,{symlinks:'reject'}).filter(f=>path.relative(p.dir,f)!==path.join('production','SCENE-VO-ACC-BOARD.md')).sort().map(f=>{const st=fs.statSync(f,{bigint:true});return [path.relative(p.dir,f),String(st.size),String(st.mtimeNs),String(st.ctimeNs),String(st.ino)];})]));
+let sourceBefore=null;
+const generatedWrites=new Map();
+function safeGeneratedPath(file,{directory=false}={}){
+ const rel=path.relative(ROOT,file);assert(rel&&!rel.startsWith('..')&&!path.isAbsolute(rel),'Unsafe generated path: '+file);
+ let current=ROOT;for(const part of rel.split(path.sep)){
+  current=path.join(current,part);let st;try{st=fs.lstatSync(current);}catch(e){if(e.code==='ENOENT')continue;throw e;}
+  assert(!st.isSymbolicLink()&&(current===file&&!directory?st.isFile():st.isDirectory()),'Unsafe generated output: '+current);
+ }
+}
+const readBytes=file=>fs.existsSync(file)?fs.readFileSync(file):null;
+const sameBytes=(a,b)=>a===null?b===null:b!==null&&a.equals(b);
+function writeGenerated(file,text){
+ if(!generatedOnly){fs.writeFileSync(file,text);return;}
+ safeGeneratedPath(file);
+ const original=baseline.find(x=>x.file===file);assert(original,'Generated target not snapshotted: '+file);
+ const old=readBytes(file),next=Buffer.from(text);assert(sameBytes(old,original.bytes),'Generated output changed during sync; preserved: '+file);
+ if(sameBytes(old,next))return;
+ fs.mkdirSync(path.dirname(file),{recursive:true});
+ const temp=file+'.'+randomUUID()+'.sync-tmp';let owned=false;
+ try{fs.writeFileSync(temp,next,{flag:'wx'});owned=true;assert(sameBytes(readBytes(file),old),'Generated output changed before publication: '+file);fs.renameSync(temp,file);generatedWrites.set(file,next);}
+ finally{if(owned)fs.rmSync(temp,{force:true});}
+}
+
 function syncAssets(project,slug){
  const base=path.join(ROOT,'public/videos'),mirror=path.join(base,slug);
  fs.mkdirSync(base,{recursive:true});
  const origin=path.join(project,'public');
- if(assetTreesMatch(origin,mirror)){console.log('[ASSET SYNC] '+slug+' — unchanged bytes; mirror reused.');return;}
- const tag=process.pid+'-'+Date.now();
+ const tag=randomUUID();
  const next=path.join(base,'.stage-'+slug+'-'+tag),old=path.join(base,'.backup-'+slug+'-'+tag);
+ let staged=false;
  try{
-  fs.mkdirSync(next,{recursive:true});
-  if(fs.existsSync(origin))for(const file of listRegularFiles(origin,{symlinks:'reject'})){
-   const relative=path.relative(origin,file),target=path.join(next,relative);
-   fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
-  }
+  const result=stageAssetTree(origin,mirror,next);
+  if(!result.changed){console.log('[ASSET SYNC] '+slug+' — unchanged bytes; mirror reused.');return;}
+  staged=true;
+  console.log(`[ASSET SYNC] ${slug} — ${result.reused} reused, ${result.copied} copied.`);
+  assert(!fs.existsSync(old),'Generated backup destination already exists: '+old);
   const hadOld=fs.existsSync(mirror);
   if(hadOld)fs.renameSync(mirror,old);
   try{fs.renameSync(next,mirror)}catch(e){if(hadOld)fs.renameSync(old,mirror);throw e}
   assetChanges.push({mirror,old,hadOld});
- }finally{if(fs.existsSync(next))fs.rmSync(next,{recursive:true,force:true})}
+ }finally{if(staged&&fs.existsSync(next))fs.rmSync(next,{recursive:true,force:true})}
 }
 function preflightAllProjects(){
  if(!fs.existsSync(PROJECTS))return;
@@ -56,13 +84,14 @@ function preflightAllProjects(){
 function rollbackSnapshot(){
  const registry=[ROOT_FILE,CATALOG_FILE,path.join(ROOT,'library','.studio-generated-state.json')];
  for(const d of projectFolders(ROOT)){
-  registry.push(d.manifest);
-  registry.push(path.join(d.dir,'src/config/narration.json'));
+  if(!generatedOnly){registry.push(d.manifest);registry.push(path.join(d.dir,'src/config/narration.json'));}
+  else registry.push(path.join(d.dir,'production/SCENE-VO-ACC-BOARD.md'));
  }
- return registry.map(file=>({file,bytes:fs.existsSync(file)?fs.readFileSync(file):null}));
+ return registry.map(file=>{if(generatedOnly)safeGeneratedPath(file);return {file,bytes:readBytes(file)};});
 }
 function restoreSnapshot(snapshot){
  for(const {file,bytes} of snapshot){
+  if(generatedOnly){if(!generatedWrites.has(file))continue;safeGeneratedPath(file);if(!sameBytes(readBytes(file),generatedWrites.get(file))){console.error('[ROLLBACK CONFLICT] External edit preserved: '+file);continue;}}
   if(bytes===null){if(fs.existsSync(file))fs.rmSync(file,{force:true});}
   else if(!fs.existsSync(file)||!fs.readFileSync(file).equals(bytes)){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes)}
  }
@@ -72,7 +101,7 @@ function finishAssets(commit){
   if(!commit){
    fs.rmSync(ch.mirror,{recursive:true,force:true});
    if(ch.hadOld&&fs.existsSync(ch.old))fs.renameSync(ch.old,ch.mirror);
-  }else if(ch.hadOld)fs.rmSync(ch.old,{recursive:true,force:true});
+  }else if(ch.hadOld){try{fs.rmSync(ch.old,{recursive:true,force:true});}catch(e){console.warn('[ASSET SYNC] Old generated mirror retained for manual cleanup: '+ch.old+' '+e.message);}}
  }
  assetChanges.length=0;
 }
@@ -123,9 +152,11 @@ function readNarration(project,m){
  assert(!data.beats.length||prev===m.durationInFrames,`Narration ${m.slug} harus menutup semua frame video`);
  return data.beats; // VO Guide tersedia juga untuk template kosong (editable melalui Props).
 }
-function main(){
+async function main(){
  assert(!fs.existsSync(path.join(ROOT,'motiongraphic-video.json')),'Manifest video ditemukan di ROOT Studio; pindahkan folder video utuh ke projects/<slug>/');
- fs.mkdirSync(PROJECTS,{recursive:true});
+ if(!generatedOnly)fs.mkdirSync(PROJECTS,{recursive:true});
+ safeGeneratedPath(path.join(ROOT,'public/videos'),{directory:true});
+ safeGeneratedPath(path.join(ROOT,'library/backups'),{directory:true});
  const old=fs.existsSync(CATALOG_FILE)?js(CATALOG_FILE):{schemaVersion:1,videos:[]};
  assert(Array.isArray(old.videos),'library/catalog.json tidak valid');
  assert(!old.videos.some(v=>!v.projectDir),'Katalog masih berisi project legacy; migrasikan dulu ke projects/<slug>/');
@@ -144,7 +175,12 @@ function main(){
   ].join('\n');
   const rootNow=fs.existsSync(ROOT_FILE)?fs.readFileSync(ROOT_FILE,'utf8').replace(/\r\n/g,'\n').trim():'';
   const safeEmptyReset=old.videos.length===0&&activeFolders.length===0&&rootNow===initialEmptyRoot;
-  if(safeEmptyReset)console.log('[SYNC] Master kosong terverifikasi; generated state lama akan diperbarui tanpa memulihkan video yang sudah dihapus.');
+  if(generatedOnly){
+   // Handoff never merges native Save Props or bootstraps authored files.
+   // Root must be a known generated baseline (or exact empty initial registry).
+   assert(safeEmptyReset||(!old.videos.length&&rootNow===initialEmptyRoot&&!fs.existsSync(stateFile))|| (fs.existsSync(ROOT_FILE)&&fs.existsSync(stateFile)&&(()=>{const saved=js(stateFile),raw=fs.readFileSync(ROOT_FILE,'utf8');return saved.version===2&&saved.rootText===raw&&saved.rootHash===hash(raw);})()),'SMART SYNC BLOCKED: Root/generated state belum terbukti aman atau ada Save Props. Buka dev untuk rekonsiliasi; tidak ditimpa.');
+   sourceBefore=safeSourceSignature();
+  }else if(safeEmptyReset)console.log('[SYNC] Master kosong terverifikasi; generated state lama akan diperbarui tanpa memulihkan video yang sudah dihapus.');
   else {
     try {captureStudioProps(ROOT)}
     catch(error){
@@ -158,7 +194,7 @@ function main(){
       captureStudioProps(ROOT);
     }
   }
- registerMissingSceneSegments(ROOT);
+ if(!generatedOnly)registerMissingSceneSegments(ROOT);
  const dirs=projectFolders(ROOT);
  const entries=[],imports=[],segmentDeclarations=[],comps=[],ids=new Set(),slugs=new Set(),folderNames=new Set(),allCompositions=[];
  for(const dir of dirs){
@@ -204,7 +240,11 @@ function main(){
     `src/SegmentVideo.tsx harus export const SegmentVideo untuk ${slug}`);
   else if(segments.length)console.log(`[EDITOR SCENE INFO] ${slug}: source SegmentVideo.tsx belum ada; segmen tetap preview frame (belum layer langsung).`);
   // Only newly-added projects get a blank narration template. Existing video source stays untouched.
-  if(!old.videos.some(v=>v.id===m.id))initialNarration(folder,m);
+  if(!old.videos.some(v=>v.id===m.id)){
+   if(generatedOnly)assert(fs.existsSync(path.join(folder,'src/config/narration.json')),'SMART SYNC BLOCKED: project baru perlu inisialisasi melalui dev: '+slug);
+   else initialNarration(folder,m);
+  }
+  if(generatedOnly&&old.videos.some(v=>v.id===m.id&&v.voiceGuideCompositionId))assert(fs.existsSync(path.join(folder,'src/config/narration.json')),'SMART SYNC BLOCKED: narration lama hilang; pulihkan atau review: '+slug);
   const guideBeats=readNarration(folder,m);
   const props=m.defaultProps&&typeof m.defaultProps==='object'&&!Array.isArray(m.defaultProps)?m.defaultProps:{};
   imports.push(`import {${m.exportName} as ${alias}} from '../${dir.relative}/${m.entry.replace(/\.(tsx|jsx)$/,'')}';`);
@@ -247,12 +287,18 @@ function main(){
  const previousCatalog=fs.existsSync(CATALOG_FILE)?fs.readFileSync(CATALOG_FILE,'utf8'):'';
  const changed=previousRoot!==rootText||previousCatalog!==catalogText;
  // All project manifests are valid before changing files or mirrors.
+ if(generatedOnly){
+  assert(sourceBefore===safeSourceSignature(),'Source berubah selama perencanaan sync; ulangi setelah stabil.');
+  for(const {file,bytes} of baseline.filter(x=>[ROOT_FILE,CATALOG_FILE,stateFile].includes(x.file))){const now=fs.existsSync(file)?fs.readFileSync(file):null;assert(bytes===null?now===null:now!==null&&bytes.equals(now),'Registry berubah saat planning; tidak ditimpa: '+file);}
+ }
+ mutationStarted=true;
  if(changed){
   const backup=path.join(ROOT,'library/backups');fs.mkdirSync(backup,{recursive:true});
   const tag=new Date().toISOString().replace(/[:.]/g,'-');
   if(previousRoot)fs.writeFileSync(path.join(backup,`Root-${tag}.txt`),previousRoot);
   if(previousCatalog)fs.writeFileSync(path.join(backup,`catalog-${tag}.json`),previousCatalog);
-  fs.writeFileSync(ROOT_FILE,rootText);fs.writeFileSync(CATALOG_FILE,catalogText);
+  if(previousRoot!==rootText)writeGenerated(ROOT_FILE,rootText);
+  if(previousCatalog!==catalogText)writeGenerated(CATALOG_FILE,catalogText);
   // Preserve all historical backups. Pruning is an explicit user action, never implicit.
 
  }
@@ -261,16 +307,18 @@ function main(){
  for(const name of fs.readdirSync(mirrors)){
   // Mirrors are generated. Only remove known, previously registered projects that are no longer active.
   if(!active.has(name)&&old.videos.some(v=>v.slug===name&&v.projectDir)){
-   const mirror=path.join(mirrors,name),oldMirror=path.join(mirrors,'.backup-'+name+'-'+process.pid);
+   const mirror=path.join(mirrors,name),oldMirror=path.join(mirrors,'.backup-'+name+'-'+randomUUID());
+   safeGeneratedPath(mirror,{directory:true});assert(!fs.existsSync(oldMirror),'Generated backup destination already exists: '+oldMirror);
    fs.renameSync(mirror,oldMirror);assetChanges.push({mirror,old:oldMirror,hadOld:true});
   }
  }
- saveGeneratedState(ROOT,rootText,allCompositions);
+ if(generatedOnly)writeGenerated(stateFile,generatedStateText(rootText,allCompositions));
+ else saveGeneratedState(ROOT,rootText,allCompositions);
  for(const {slug,projectDir} of entries){
   const dir=path.join(ROOT,projectDir);
   syncAssets(dir,slug);
   const manifest=js(path.join(dir,'motiongraphic-video.json'));
-  const added=ensureProjectProductionDocs(dir,manifest);
+  const added=generatedOnly?[]:ensureProjectProductionDocs(dir,manifest);
   if(added.length)console.log(`[PRODUCTION SCOPE] ${slug}: ${added.length} file panduan produksi dibuat (tanpa overwrite).`);
   // Derived VO/ACC board: no new approval source, always reflects project metadata.
 
@@ -278,21 +326,32 @@ function main(){
  // Optional derived dashboard helper. Legacy test fixtures / older Master copies
  // may not include this tool; normal Remotion sync must still work safely.
  const boardTool=path.join(ROOT,'tools','scene-approval-board.mjs');
- if(fs.existsSync(boardTool)) {
+ if(generatedOnly&&fs.existsSync(boardTool)){
+  const {analyze,markdown,BOARD}=await import('./scene-approval-board.mjs');
+  for(const p of dirs){const file=path.join(p.dir,'production',BOARD);writeGenerated(file,markdown(analyze(p.dir)));}
+ }else if(fs.existsSync(boardTool)) {
   const board=spawnSync(process.execPath,[boardTool,'--all','--write'],{cwd:ROOT,encoding:'utf8',timeout:20000});
   if(board.status===0){if(board.stdout?.trim())console.log(board.stdout.trim());}
-  else console.warn('[SCENE BOARD WARNING] '+(board.stderr||board.stdout||'generator failed').trim());
+  else {const message='[SCENE BOARD WARNING] '+(board.stderr||board.stdout||'generator failed').trim();if(generatedOnly)throw Error(message);console.warn(message);}
+ }
+ if(generatedOnly){
+  assert(sourceBefore===safeSourceSignature(),'Source berubah selama generated sync; tidak menerbitkan handoff.');
+  const result=await inspectSyncState(ROOT);assert(result.ok,'SMART SYNC parity gagal: '+result.issues.join('; '));
+  assert(sourceBefore===safeSourceSignature(),'Source changed during final parity check.');
+  console.log(`[SMART SYNC] ${generatedWrites.size||assetChanges.length?'UPDATED':'UP TO DATE — no generated writes'} | ${generatedWrites.size} files, ${assetChanges.length} mirror trees changed. Authored source/ACC unchanged.`);
  }
  console.log(`[FOLDER SYNC] ${entries.length} folder video, ${allCompositions.length} komposisi (lengkap + segmen); ${changed?'registrasi diperbarui':'sudah sinkron'}.`);
 }
-let baseline=null;
+let baseline=null,releaseSync;
+let mutationStarted=false;
 try{
  enterWorkspace(ROOT);
- main();
+ releaseSync=acquireProductionLock(ROOT,'registry-sync');
+ await main();
  finishAssets(true);
  if(process.argv.includes('--validate')){const r=spawnSync(process.execPath,[path.join(ROOT,'tools/validate-library.mjs')],{cwd:ROOT,stdio:'inherit',timeout:300000});if(r.status!==0)process.exitCode=1;}
 }catch(e){
- try{if(baseline){finishAssets(false);restoreSnapshot(baseline)}}
+ try{if(baseline&&(!generatedOnly||mutationStarted)){finishAssets(false);restoreSnapshot(baseline)}}
  catch(rollbackError){console.error('[ROLLBACK ERROR] '+rollbackError.message)}
  console.error('[FOLDER SYNC ERROR] '+e.message);process.exitCode=e.code==='NATIVE_EDITABLE_PENDING'&&baseline===null?65:1;
-}
+}finally{if(releaseSync)releaseSync();}

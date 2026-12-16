@@ -2,29 +2,43 @@
 
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
-- **Project:** `kisah-perantauan` · 30 FPS · 2131 frame (71.03s)
-- **Visual:** 0/13 LOCKED · 0/13 ACC/LOCKED · 0 hanya DIPILIH
+- **Project:** `kisah-perantauan` · 30 FPS · 1927 frame (64.23s)
+- **Visual:** 0/14 LOCKED · 0/14 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** draft
 - **Storyboard approval (state):** draft
-- **Rekaman:** all-recorded-S01-S12-user-ACC-sync-review · **Final:** tidak tersedia
+- **Rekaman (status sumber):** all-recorded-S01-S12-user-ACC-sync-review · **Final (status sumber):** tidak tersedia
+- **Catatan global state (kutipan sumber, bukan ACC baru):** User explicitly accepted the VoxCPM recordings only (2026-12-13); all visual scenes are DRAFT, VO sync and captions not ACC. V14 Concept Preview is the visual reconstruction reference, not a native approval. 2026-12-14: user explicitly ACC VO and existing clean VO subtitles. Accepted recording bytes and subtitle design/wording retained; user opened timing/emotional synchronization refinement. New timing and motion remain DRAFT, not visual/sync/final ACC.
+
+## PRODUCTION PROGRESS — VIEW TURUNAN, BUKAN QA/ACC BARU
+
+- Stage manifest: draft; visual ACC/LOCKED: 0/14 baris review (termasuk bridge bila ada).
+- Baris VO: 12; silent: 2; beat tidak tersedia: 0.
+- Caption contract: LEGACY; Sound ACC: 0/18 cue. Mix dan QA aktual terpisah.
+- Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
+- Next action: Review visual/motion yang belum ACC (tahap 04).
+- Next action: Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).
+- Next action: Periksa jalur dan receipt caption sesuai scope; legacy bukan izin migrasi otomatis (tahap 05–06).
+- Next action: Periksa cue/omit, Sound ACC dan mix sesuai scope (tahap 04–06).
+- Next action: Baca QA-REPORT current dan jalankan gate yang relevan; native, listening, GUI dan FINAL ACC tidak disimpulkan oleh board (tahap 06–07).
 
 ## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI
 
 | Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |
 |---|---|---|---|---|---|
-| KisahPerantauanS01 | 0.00s–4.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS02 | 4.73s–10.13s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS03 | 10.13s–14.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS04 | 14.33s–19.53s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS05 | 19.53s–23.20s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS06 | 23.20s–26.90s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS07 | 26.90s–29.50s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS08 | 29.50s–35.63s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS09 | 35.63s–39.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanS12 | 50.33s–60.33s | DRAFT / REVIEW | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
-| KisahPerantauanOutro | 60.33s–71.03s | TANPA VO (visual saja) | BELUM ACC | STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review | BELUM FINAL ACC |
+| KisahPerantauanS01 | 0.00s–4.73s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS02 | 4.73s–10.13s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS03 | 10.13s–14.33s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS04 | 14.33s–19.53s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS05 | 19.53s–23.20s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS06 | 23.20s–26.90s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS07 | 26.90s–29.50s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS08 | 29.50s–35.63s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS09 | 35.63s–39.33s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS10 | 39.33s–46.73s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS11 | 46.73s–50.33s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanS12 | 50.33s–58.73s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
+| KisahPerantauanCover | 58.73s–61.73s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| KisahPerantauanOutro | 61.73s–64.23s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -32,7 +46,7 @@
 
 - **Waktu:** 0.00s–4.73s (142 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Gue dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantauan.”
 
@@ -42,7 +56,7 @@
 
 - **Waktu:** 4.73s–10.13s (162 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.”
 
@@ -52,7 +66,7 @@
 
 - **Waktu:** 10.13s–14.33s (126 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Pas ekonomi keluarga jatuh, gue mati-matian ngirit.”
 
@@ -62,7 +76,7 @@
 
 - **Waktu:** 14.33s–19.53s (156 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.”
 
@@ -72,7 +86,7 @@
 
 - **Waktu:** 19.53s–23.20s (110 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.”
 
@@ -82,7 +96,7 @@
 
 - **Waktu:** 23.20s–26.90s (111 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Di perantauan, gue ngekos di kamar sempit berdua sama temen.”
 
@@ -92,7 +106,7 @@
 
 - **Waktu:** 26.90s–29.50s (78 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sedangkan abang gue ngekos di tempat luas sendirian.”
 
@@ -102,7 +116,7 @@
 
 - **Waktu:** 29.50s–35.63s (184 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai. Tapi, Bapak tetap aja beliin.”
 
@@ -112,7 +126,7 @@
 
 - **Waktu:** 35.63s–39.33s (111 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sampai akhirnya, gue berhasil dapat beasiswa sambil jualan.”
 
@@ -122,7 +136,7 @@
 
 - **Waktu:** 39.33s–46.73s (222 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Gue senang banget, langsung telepon Bapak buat kasih kabar baik. Tapi, responnya malah bilang: "Jangan lupa kasih abang."”
 
@@ -132,7 +146,7 @@
 
 - **Waktu:** 46.73s–50.33s (108 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Detik itu juga, gue nangis. Capek banget rasanya.”
 
@@ -140,23 +154,62 @@
 
 ### KisahPerantauanS12 — S12 Refleksi
 
-- **Waktu:** 50.33s–60.33s (300 frame)
+- **Waktu:** 50.33s–58.73s (252 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Sekarang, gue memaafkan. Mungkin ada alasan di balik sikap Bapak yang gak gue pahamin. Tapi, sesaknya masih keingat sampai sekarang.”
 
-**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC.
+**Catatan dari state:** V14 reconstruction draft. User confirmed only VoxCPM recordings accepted; visual and sync not ACC. V9 removes final fade only; unchanged S12 camera, VO and captions. V10: shorten silent tail only, VO and captions unchanged.
 
-### KisahPerantauanOutro — S13 Titipkan Kisah — Compact Emotional Ending V5
+### KisahPerantauanCover — S13 Cover — Anak Bungsu Juga Lelah
 
-- **Waktu:** 60.33s–71.03s (321 frame)
+- **Waktu:** 58.73s–61.73s (90 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-recorded-S01-S12-user-ACC-sync-review · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 
-**Catatan dari state:** V4 wording/direction retained; compact V5 timing and cover bypass DRAFT. Native parity and sound ACC pending.
+**Catatan dari state:** V9 concept accepted for delivery; exact terminal S12 framing and typography, native parity pending.
+
+### KisahPerantauanOutro — S14 Titipkan Kisah — Logo
+
+- **Waktu:** 61.73s–64.23s (75 frame)
+- **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
+- **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
+
+**VO:** *(TANPA VO / COVER / VISUAL HOLD)*
+
+**Catatan dari state:** V9 concept accepted for delivery; original animated transparent centered logo, native parity and sound/final ACC pending. V10 fixes SVG foreground positioning; native recheck pending.
+
+## SOUND ACC (terpisah dari visual, VO dan final)
+
+| Scene | Cue | Aksi | Sound ACC |
+|---|---|---|---|
+| S01 | cue-01 | Printer & packing | BELUM ACC SOUND |
+| S02 | cue-02 | Foto keluarga | BELUM ACC SOUND |
+| S03 | cue-03 | Dompet dan koin | BELUM ACC SOUND |
+| S03 | sound-s03-cloth2 | Gerak lengan saat membuka dompet | BELUM ACC SOUND |
+| S04 | cue-04 | Abang | BELUM ACC SOUND |
+| S05 | cue-05 | Getar HP | BELUM ACC SOUND |
+| S05 | sound-s05-subtle | Satu notifikasi pesan | BELUM ACC SOUND |
+| S06 | cue-06 | Kamar sempit | BELUM ACC SOUND |
+| S07 | cue-07 | Kamar luas | BELUM ACC SOUND |
+| S08 | cue-08 | Hilang/pengganti | BELUM ACC SOUND |
+| S09 | cue-09 | Surat | BELUM ACC SOUND |
+| S09 | sound-s09-slide | Surat mulai diangkat | BELUM ACC SOUND |
+| S10 | cue-10 | Telepon | BELUM ACC SOUND |
+| S11 | sound-s11-cloth4 | Lengan bergerak menurunkan HP | BELUM ACC SOUND |
+| S11 | cue-11 | Gebrakan meja | BELUM ACC SOUND |
+| S12 | cue-12 | Refleksi | BELUM ACC SOUND |
+| S13 | v9-cover-omit | Typography reveal | BELUM ACC SOUND |
+| S14 | v9-logo-omit | Animated logo reveal | BELUM ACC SOUND |
+
+Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktual; perubahan cue membuat ACC stale.
+
+## FINAL CAPTION / TRANSCRIPT ACC
+
+- Status: LEGACY (terpisah dari FINAL ACC; receipt terikat checksum source dan rekaman).
 
 ## PEMERIKSAAN DAN KONFLIK SUMBER
 

@@ -9,7 +9,8 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const segmentShape=({id,title,startFrame,durationInFrames})=>({id,title,startFrame,durationInFrames});
 export async function inspectSyncState(root=ROOT){
- const issues=[],error=msg=>issues.push(msg);let count=0;
+ const issues=[],staleIssues=[],blockedIssues=[];
+ const error=(msg,kind='blocked')=>{issues.push(msg);(kind==='stale'?staleIssues:blockedIssues).push(msg);};let count=0;
  try{
   const catalog=read(path.join(root,'library/catalog.json'));
   if(!Array.isArray(catalog.videos))throw Error('library/catalog.json tidak valid');
@@ -33,8 +34,8 @@ export async function inspectSyncState(root=ROOT){
    if(!fs.existsSync(file)){error('Manifest hilang: projects/'+entry.name);continue;}
    try{
     const m=read(file),slug=entry.name;found.add(slug);const v=registered.get(slug);
-    if(!v){error('Project belum terdaftar: '+slug+' (jalankan npm run dev)');continue;}
-    const mismatch=field=>error('Katalog belum sinkron dengan manifest: '+slug+' ('+field+')');
+    if(!v){error('Project belum terdaftar: '+slug+' (jalankan npm run dev)','stale');continue;}
+    const mismatch=field=>error('Katalog belum sinkron dengan manifest: '+slug+' ('+field+')','stale');
     for(const key of ['id','slug','title','width','height','fps','durationInFrames','exportName'])if(!isDeepStrictEqual(m[key],v[key]))mismatch(key);
     if(m.entry!==undefined&&v.source!==`${entry.relative}/${m.entry}`)mismatch('source');
     if(v.projectDir!==undefined&&v.projectDir!==entry.relative)mismatch('projectDir');
@@ -57,18 +58,20 @@ export async function inspectSyncState(root=ROOT){
     if(props){
      for(const [id,durationInFrames] of [[m.id,m.durationInFrames],...segments.map(s=>[s.id,s.durationInFrames]),...(beats.length?[[m.id+'VOGuide',m.durationInFrames]]:[])]){
       const expected={width:m.width,height:m.height,fps:m.fps,durationInFrames};
-      if(!isDeepStrictEqual(metadata.get(id),expected))error('Root metadata belum sinkron: '+id);
+      if(!isDeepStrictEqual(metadata.get(id),expected))error('Root metadata belum sinkron: '+id,'stale');
      }
-     for(const id of [m.id,...segments.map(s=>s.id)])if(!isDeepStrictEqual(props.get(id),expectedProps))error('Root Props belum sinkron: '+id);
-     if(beats.length&&!isDeepStrictEqual(props.get(m.id+'VOGuide'),{...expectedProps,voiceGuide:{status:'draft',beats}}))error('Root VO Guide belum sinkron: '+slug);
+     for(const id of [m.id,...segments.map(s=>s.id)])if(!isDeepStrictEqual(props.get(id),expectedProps))error('Root Props belum sinkron: '+id,'stale');
+     if(beats.length&&!isDeepStrictEqual(props.get(m.id+'VOGuide'),{...expectedProps,voiceGuide:{status:'draft',beats}}))error('Root VO Guide belum sinkron: '+slug,'stale');
     }
    }catch(e){error('Manifest/narration tidak valid: '+entry.name+': '+e.message);}
   }
   for(const slug of registered.keys())if(!found.has(slug))error('Project terdaftar hilang dari projects/: '+slug);
  }catch(e){error(e.message);}
- return {ok:issues.length===0,count,issues};
+ // STALE is a diagnosis, not permission to overwrite. Generated-only sync
+ // separately verifies the Root baseline and authored source before writes.
+ return {ok:issues.length===0,count,issues,classification:blockedIssues.length?'REGISTRY_BLOCKED':staleIssues.length?'REGISTRY_STALE':'REGISTRY_CURRENT',staleIssues,blockedIssues};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const r=await inspectSyncState();for(const m of r.issues)console.error('[SYNC CHECK FAIL] '+m);
- console.log(`[SYNC CHECK] ${r.count} project terdaftar, ${r.issues.length} masalah; READ-ONLY.`);if(!r.ok)process.exitCode=1;
+ console.log(`[SYNC CHECK] ${r.count} project terdaftar, ${r.issues.length} masalah; READ-ONLY.`);if(!r.ok){console.log('[SYNC STATE] '+r.classification+' — stale parity is not permission to overwrite authored files.');process.exitCode=1;}
 }

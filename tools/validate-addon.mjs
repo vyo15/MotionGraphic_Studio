@@ -312,6 +312,25 @@ export function inspectNativeEditable(base,{strict=true}={}){
   return {errors,warnings,targets:targets.length};
  }
  const nodes=new Map(),callsiteNames=new Map(),componentCallsites=new Set(),jsxUsages=new Map();
+ // Explicit foreground SVG contract: catches the positioned HTML background vs static SVG regression.
+ // AST proof is intentionally narrow; computed CSS, paint/opacity and real occlusion still require native QA.
+ const literalCss=(node,key)=>{
+  const attr=blueprintGetAttr(node.attributes.properties,'style',ts);
+  const expr=attr?.initializer&&ts.isJsxExpression(attr.initializer)?attr.initializer.expression:null;
+  if(!expr||!ts.isObjectLiteralExpression(expr)||expr.properties.some(p=>ts.isSpreadAssignment(p)))return undefined;
+  const props=expr.properties.filter(p=>ts.isPropertyAssignment(p)&&(ts.isIdentifier(p.name)||ts.isStringLiteral(p.name))&&p.name.text===key);
+  if(props.length!==1)return undefined;
+  const v=props[0].initializer;return ts.isStringLiteral(v)?v.text:ts.isNumericLiteral(v)?Number(v.text):undefined;
+ };
+ const svgStack=(node,ast)=>{
+  let svg=node.parent;
+  while(svg&&!(ts.isJsxElement(svg)&&blueprintTagOf(svg.openingElement,ast)==='svg'))svg=svg.parent;
+  if(!svg)return null;
+  const position=literalCss(svg.openingElement,'position'),z=literalCss(svg.openingElement,'zIndex');
+  let parent=svg.parent,isolated=false;
+  while(parent){if(ts.isJsxElement(parent)&&literalCss(parent.openingElement,'isolation')==='isolate'){isolated=true;break;}parent=parent.parent;}
+  return {position,z,isolated};
+ };
  for(const source of blueprintWalk(path.join(base,'src'))){
   const rel=path.relative(base,source).replaceAll('\\','/');
   const ast=ts.createSourceFile(source,fs.readFileSync(source,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
@@ -358,7 +377,7 @@ export function inspectNativeEditable(base,{strict=true}={}){
        literal=parent.children.some(c=>ts.isJsxText(c)&&c.getText(ast).trim().length>0);
        dynamic=parent.children.some(c=>ts.isJsxExpression(c)&&c.expression!==undefined);
       }
-      nodes.set(key,{tag,literal,dynamic,source:rel});
+      nodes.set(key,{tag,literal,dynamic,source:rel,svgStack:svgStack(node,ast)});
      }
     }
    }
@@ -375,6 +394,11 @@ export function inspectNativeEditable(base,{strict=true}={}){
  for(const item of targets){
   const target=nodes.get(item.source+'\u0000'+item.name);
   if(!target){fail('Target native hilang: '+item.source+' → '+item.name);continue;}
+  if(Object.hasOwn(item,'foregroundSvg')){
+   if(item.foregroundSvg!==true||item.type!=='visual')fail('foregroundSvg must be true on a native visual target: '+item.name);
+   else if(!target.svgStack||target.svgStack.position!=='absolute'||!Number.isInteger(target.svgStack.z)||target.svgStack.z<=0||!target.svgStack.isolated)
+    fail('Foreground SVG '+item.name+': explicit absolute position, positive literal zIndex and isolated JSX ancestor required; static DOM order is not paint order.');
+  }
   if(item.type==='text'){
    if(!['Interactive.Text','Interactive.Div','Interactive.Span','Interactive.P'].includes(target.tag))fail('Target teks '+item.name+' memakai '+target.tag+', bukan Interactive.Text/Div/Span/P');
    if(!target.literal||target.dynamic)fail('Teks '+item.name+' harus berupa child JSX literal, bukan computed expression atau teks kosong');

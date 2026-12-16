@@ -95,7 +95,9 @@ Teknik UI/klik berikut hanya berlaku bila beat memuat tindakan UI nyata. Aturan 
 
 Sebelum scene diserahkan, tulis: waktu & frame, pesan, naskah/beat, visual masuk, puncak aksi, hasil, hold, visual keluar, objek pembawa continuity, teks penting, layer editable, dan status ACC. Pastikan tidak ada gap/overlap yang menyebabkan flash kosong atau double objek. Simpan keputusan di `STORYBOARD.md` dan status di `PRODUCTION-STATE.json` pada project baru.
 
-**Scene cover terakhir** setelah CTA mengikuti profil cover Design System §6 (mini-demo untuk teknologi atau emotional callback untuk Titipkan Kisah), judul singkat, hero object, hold 1–2 dtk. Simpan nomor still frame jika siap ekspor. Jangan memotong layer CTA/caption dengan transisi cover sebelum VO selesai.
+**Handoff setelah VO:** ukur akhir playback VO aktual (exclusive frame, cek EOF/ASR/listening) dan akhir caption, frame settle aksi/kamera, onset cover/CTA/logo serta onset terbaca penuh. Hitung jarak ke beat berikutnya, jangan menyisakan silent tail lama secara kebetulan. Hold refleksi panjang tetap valid bila bermakna; tidak ada durasi universal. Bila user memilih batas hold eksplisit, simpan `postVoHold: {maxFrames, reason}` pada beat silent `hold` segera setelah beat voiced di motion-plan existing; validator memeriksa durasi deklaratif, bukan bukti akustik. Sinkronkan manifest, narration, full/segment, sound/caption/plan dan state tanpa mengubah VO ACC.
+
+**Jika dipilih, scene cover tersendiri** setelah CTA mengikuti profil cover Design System §6 (mini-demo untuk teknologi atau emotional callback untuk Titipkan Kisah), judul singkat, hero object, hold 1–2 dtk. Simpan nomor still frame jika siap ekspor. Jangan memotong layer CTA/caption dengan transisi cover sebelum VO selesai.
 
 ## 6. Motion Decision System v3.0 (wajib pada video baru)
 

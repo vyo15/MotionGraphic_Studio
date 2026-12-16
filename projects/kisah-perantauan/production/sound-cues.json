@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "DRAFT sound-first review; opening paper stem separated exactly from V12, global score continuous; local CC0 synthetic foley, pending listening and shot recheck. No sound ACC. Cover silent.",
+  "notes": "DRAFT sound-first review; opening paper stem separated exactly from V12, global score continuous; local CC0 synthetic foley, pending listening and shot recheck. No sound ACC. Cover silent. | V9 closing: explicit S13/S14 omissions; story cues unchanged.",
   "cues": [
     {
       "id": "cue-01",
@@ -384,183 +384,40 @@
       "assetGap": false
     },
     {
-      "id": "outro-reflection-silent",
+      "id": "v9-cover-omit",
       "scene": "S13",
-      "action": "Reflection and final CTA hold",
+      "action": "Typography reveal",
       "status": "omit",
-      "startFrame": 1810,
-      "endFrame": 1810,
-      "impactFrame": 1810,
+      "startFrame": 1762,
+      "endFrame": 1762,
+      "impactFrame": 1762,
       "motionSound": {
-        "target": "Outro — Teks refleksi 1",
-        "event": "hold",
+        "target": "Cover — Judul 1",
+        "event": "reveal",
         "scale": "small",
         "required": false,
-        "reason": "Reflection and CTA intentionally silent, no new music or VO."
+        "reason": "No new SFX; existing score tail preserves emotional continuity."
       },
-      "reason": "Reflection and CTA intentionally silent, no new music or VO.",
+      "reason": "No new SFX; existing score tail preserves emotional continuity.",
       "assetGap": false
     },
     {
-      "id": "outro-wyzowl-foley-paper-slide",
-      "scene": "S13",
-      "action": "Quote entrance",
-      "status": "ready",
-      "startFrame": 1991,
-      "impactFrame": 1991,
-      "endFrame": 2005,
-      "file": "audio/sfx/wyzowl-foley-paper-slide.wav",
-      "gainDb": -3,
-      "assetId": "wyzowl-foley-paper-slide",
-      "assetSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
-      "source": {
-        "kind": "licensed-other",
-        "title": "foley-paper-slide",
-        "creator": "Wyzowl / SFX Kit",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
-        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
-        "originalFilename": "foley-paper-slide.wav",
-        "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
-        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
-      },
+      "id": "v9-logo-omit",
+      "scene": "S14",
+      "action": "Animated logo reveal",
+      "status": "omit",
+      "startFrame": 1852,
+      "endFrame": 1852,
+      "impactFrame": 1852,
       "motionSound": {
         "target": "Outro — Simbol percakapan",
         "event": "reveal",
         "scale": "small",
         "required": false,
-        "reason": "V9 reviewed concept: Quote entrance; original CC0 WAV and gain, frame-quantized cue."
+        "reason": "No logo sting; existing score decays, then silence."
       },
-      "auditionIntent": {
-        "role": "foley",
-        "character": "synthetic",
-        "tags": [
-          "foley",
-          "paper"
-        ],
-        "intensity": "subtle"
-      }
-    },
-    {
-      "id": "outro-wyzowl-whoosh-medium-soft",
-      "scene": "S13",
-      "action": "Outline drawing",
-      "status": "ready",
-      "startFrame": 2016,
-      "impactFrame": 2023,
-      "endFrame": 2032,
-      "file": "audio/sfx/wyzowl-whoosh-medium-soft.wav",
-      "gainDb": -3,
-      "assetId": "wyzowl-whoosh-medium-soft",
-      "assetSha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
-      "source": {
-        "kind": "licensed-other",
-        "title": "whoosh-medium-soft",
-        "creator": "Wyzowl / SFX Kit",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav",
-        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
-        "originalFilename": "whoosh-medium-soft.wav",
-        "originalSha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
-        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
-      },
-      "motionSound": {
-        "target": "Outro — Simbol percakapan",
-        "event": "move",
-        "scale": "small",
-        "required": false,
-        "reason": "V9 reviewed concept: Outline drawing; original CC0 WAV and gain, frame-quantized cue."
-      },
-      "auditionIntent": {
-        "role": "whoosh",
-        "character": "synthetic",
-        "tags": [
-          "motion",
-          "whoosh"
-        ],
-        "intensity": "subtle"
-      }
-    },
-    {
-      "id": "outro-wyzowl-impact-light-soft",
-      "scene": "S13",
-      "action": "Logo settles",
-      "status": "ready",
-      "startFrame": 2042,
-      "impactFrame": 2042,
-      "endFrame": 2046,
-      "file": "audio/sfx/wyzowl-impact-light-soft.wav",
-      "gainDb": -9,
-      "assetId": "wyzowl-impact-light-soft",
-      "assetSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
-      "source": {
-        "kind": "licensed-other",
-        "title": "impact-light-soft",
-        "creator": "Wyzowl / SFX Kit",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-soft.wav",
-        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
-        "originalFilename": "impact-light-soft.wav",
-        "originalSha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94",
-        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
-      },
-      "motionSound": {
-        "target": "Outro — Simbol percakapan",
-        "event": "settle",
-        "scale": "small",
-        "required": false,
-        "reason": "V9 reviewed concept: Logo settles; original CC0 WAV and gain, frame-quantized cue."
-      },
-      "auditionIntent": {
-        "role": "impact",
-        "character": "synthetic",
-        "tags": [
-          "motion",
-          "impact"
-        ],
-        "intensity": "subtle"
-      }
-    },
-    {
-      "id": "outro-wyzowl-swish-soft",
-      "scene": "S13",
-      "action": "Wordmark convergence",
-      "status": "ready",
-      "startFrame": 2051,
-      "impactFrame": 2054,
-      "endFrame": 2057,
-      "file": "audio/sfx/wyzowl-swish-soft.wav",
-      "gainDb": -5,
-      "assetId": "wyzowl-swish-soft",
-      "assetSha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
-      "source": {
-        "kind": "licensed-other",
-        "title": "swish-soft",
-        "creator": "Wyzowl / SFX Kit",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-soft.wav",
-        "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
-        "originalFilename": "swish-soft.wav",
-        "originalSha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
-        "rightsEvidence": "Wyzowl SFX Kit v1.0.0 README and LICENSE declare CC0; upstream pinned 92780e7ab0cdfb557497a988089c47f46e8c7412; original WAV SHA-256 matches sounds.json."
-      },
-      "motionSound": {
-        "target": "Outro — Teks brand Kisah",
-        "event": "reveal",
-        "scale": "small",
-        "required": false,
-        "reason": "V9 reviewed concept: Wordmark convergence; original CC0 WAV and gain, frame-quantized cue."
-      },
-      "auditionIntent": {
-        "role": "transition",
-        "character": "synthetic",
-        "tags": [
-          "motion",
-          "transition",
-          "swish"
-        ],
-        "intensity": "subtle"
-      }
+      "reason": "No logo sting; existing score decays, then silence.",
+      "assetGap": false
     }
   ]
 }

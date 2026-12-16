@@ -28,7 +28,7 @@ Catat channelProfile aktual/rekomendasi, primary style, viewer promise, audience
 | 07 | **INTERAKSI / CTA** | Tanggapan apa yang relevan diminta? | CTA kontekstual dengan objek dari video |
 | 08 | **COVER REELS** | Satu visual apa yang mewakili keseluruhan konten? | Mini-explainer → hero frame judul → hold thumbnail |
 
-**Aturan:** tabel di atas hanya contoh problem–solution. Pilih bentuk dari Creative Intelligence §3 berdasarkan topik dan bukti; tahap boleh diurutkan ulang, digabung, dihilangkan jika tidak relevan (bukan langkah/prasyarat penting), atau diganti. Jangan memaksakan konflik/kejutan/pertanyaan atau jumlah scene. Untuk video baru **COVER REELS menjadi scene terakhir terpisah setelah CTA bila ada**, agar siap diekspor sebagai thumbnail. Jika user memilih format lain atau video lama sudah ACC, hormati keputusan itu.
+**Aturan:** tabel di atas hanya contoh problem–solution. Pilih bentuk dari Creative Intelligence §3 berdasarkan topik dan bukti; tahap boleh diurutkan ulang, digabung, dihilangkan jika tidak relevan (bukan langkah/prasyarat penting), atau diganti. Jangan memaksakan konflik/kejutan/pertanyaan atau jumlah scene. Untuk cover/outro dan thumbnail gunakan applicability Design System §6; teknologi memiliki default cover tersendiri, cerita boleh berakhir dengan emotional outro atau still thumbnail terpisah. Hormati keputusan user dan source/ACC existing.
 
 ## 2. Rumus sutradara untuk beat penting (adaptif, bukan daftar efek wajib)
 
@@ -47,14 +47,27 @@ Grammar ini untuk beat aksi, bukan delapan tahapan wajib setiap beat. Untuk esta
 
 **Referensi teknik dari Easy2Boot:** `Impact Stamp` untuk penegasan konflik, `Card Break` untuk memutus keadaan lama, `Fold & Unfold` untuk aplikasi/operasi UI, `USB Match Move` untuk kesinambungan, `progressive reveal` untuk proses multi-langkah, hasil visual pada layar yang sama, dan CTA yang memakai kembali objek konten. Ini pilihan teknik, **bukan checklist efek wajib**.
 
-## 3. Storyboard detail per detik sebelum build/ketika review
+## 3. Progressive detailing — storyboard existing
+
+Isi kolom berikut sesuai kematangan kandidat; tidak wajib menghitung koordinat/frame akhir pada konsep. Satu storyboard, tanpa file/approval/timeline baru. Tahap build/review tetap memenuhi kontrak teknis yang berlaku; informasi provisional tidak boleh diklaim final.
+
+| Kematangan | Detail yang dibutuhkan |
+|---|---|
+| Konsep (tahap 1) | Pesan, intent, viewer state, narasi/izin, hook, pilihan acuan timing dan batas bukti. |
+| Storyboard (tahap 2) | Beat, staging, aksi/observasi, kamera, hold, arah lighting, sound intent/omit, continuity dan target editable; perkiraan waktu bila audio belum aktual. |
+| Animatic / risk-first blocking (tahap 2–3) | Uji gerak/komposisi/VO atau guide, ruang dan timing kandidat, transisi dan shot tersulit sebelum polish; boleh gunakan mix sementara legal dan label provisional. Gunakan kandidat/add-on yang sama atau scratch concept yang diizinkan, bukan runtime/approval kedua. |
+| Polish / review (tahap 3–6) | Lengkapi koordinat, frame, easing, geometry, material, cue, layer, caption dan bukti QA sesuai source aktual; rujuk narration/manifest/plan pemilik, bukan menyalin timing sebagai sumber kedua. |
+
+Revisi kecil hanya melengkapi detail terdampak dan continuity. Jangan ulang seluruh storyboard atau memoles desain belum stabil bila blocking dapat membuktikan masalah lebih awal.
+
+### Kolom detail (lengkapi sebelum delivery sesuai scope)
 
 | Kolom | Yang harus dinyatakan |
 |---|---|
 | Scene, fase, status | Nomor/nama scene, tahap cerita, `DRAFT / REVISI / ACC / LOCKED` |
 | Rentang waktu/frame | Start–end detik dan frame eksklusif, durasi, FPS |
 | VO / beat | Teks VO persis yang diketahui, jeda, penekanan; tandai draft bila belum ACC |
-| Cue subtitle (bawah) / policy show–omit–none | Rencana caption menurut Design System; word caption hanya opt-in setelah VO aktual; cinematic phrase DRAFT review pada player existing/native opt-in preview, belum memiliki kontrak final; tidak membuat overlay subtitle draft. Silent/cover kosong; waktu kata dari ASR/review. |
+| Cue subtitle (bawah) / policy show–omit–none | Rencana caption menurut Design System; word caption hanya opt-in setelah VO aktual; cinematic phrase proposal/preview-only atau final opt-in `cinematic-phrase-v1` sesuai Final Caption Workflow; tidak membuat overlay subtitle draft. Silent/cover kosong; waktu kata dari ASR/review. |
 | Supporting text (atas/dekat objek) | Maksimal satu penegasan tambahan per beat: isi, fungsi, waktu muncul/hilang, atau `omit` jika UI + subtitle cukup |
 | Objek/layout | Nama objek dan X/Y/skala/z-index, safe zone, hirarki perhatian |
 | Pemicu/aksi | Apa pemicu gerak, apa yang dilakukan objek atau kursor |
@@ -71,9 +84,24 @@ Grammar ini untuk beat aksi, bukan delapan tahapan wajib setiap beat. Untuk esta
 ### Emotional color & lighting notes (Titipkan Kisah, atau teknik yang relevan)
 Isi pada kolom Objek/layout, Progress, Continuity dan QA existing, atau catatan ringkas di storyboard; bukan file/timeline/schema baru. Untuk cerita baru Titipkan Kisah gunakan Creative Intelligence §3A dan Design System §1A; teknik lighting §5A. Untuk revisi hanya beat target dan handoff yang diizinkan. Catat natural base/world, material/identitas terlindungi, emosi tokoh dan viewer IN→OUT, konteks/agency/energi, hero object/fokus, pilihan retain/local/global/omit + alasan, key/fill arah/receiver, perubahan relatif tone/chroma/kontras, onset–ramp–hold–release/cut pada frame source aktual (draft bila timing belum ACC), continuity dan risiko wash/crush/flicker. Catat versi baseline/kandidat, frame A/B dan hasil review/QA. Boleh satu natural base sepanjang kisah; tidak wajib membuat preset setiap scene atau menambah efek. Tidak retime atau membuka ACC hanya untuk warna.
 
+### Handoff terintegrasi (catatan pada storyboard existing)
+
+Untuk scene/kelompok beat catat keputusan berikut secara ringkas; gunakan kolom/catatan yang sudah tersedia, bukan form wajib bagi user atau schema/plan kedua. Jika keputusan sudah dicatat pada plan pemilik, rujuk ID/letaknya; jangan membuat sumber timing kedua.
+
+| Keputusan | Rujukan pemilik |
+|---|---|
+| Viewer state IN → kejadian/bukti → OUT; emosi dan alasan hold | Creative Intelligence |
+| Acuan timing, naskah/VO guide atau audio aktual terpilih, status provisional/ACC | PRODUCTION-RULES §2; VO Workflow; narration/state aktual |
+| Focal point, staging, acting/pose, kamera, material/light dan continuity | Design System, POV Authoring, Portrait Camera, Motion Direction, Lighting & Depth sesuai applicability |
+| Cue/omit, ambience, musik, ruang VO, handoff | Sound Direction; SOUND-PLAN/cue JSON saat build |
+| Caption policy, target native dan risk shot | Design System, Final Caption Workflow, Editable Contract |
+| Scope/ACC, temuan terbuka dan bukti recheck | AGENTS; QA Checklist; state dan QA-REPORT existing |
+
+Saat revisi lokal, perbarui hanya keputusan yang terdampak, bukan ulang storyboard seluruh video.
+
 ## 3A. Sound plan storyboard (SEMUA VIDEO BARU)
 
-Untuk tiap beat dan sambungan scene, rencanakan Adaptive Audio Storytelling (Sound Direction §5A): narrative intent dan perubahan perhatian/emosi yang diharapkan, mood, perubahan energi musik, accent/payoff, ruang VO, bed legal atau omit beralasan; tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/audio/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. VO asli direkam setelah motion ACC; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
+Untuk tiap beat dan sambungan scene, rencanakan Adaptive Audio Storytelling (Sound Direction §5A): narrative intent dan perubahan perhatian/emosi yang diharapkan, mood, perubahan energi musik, accent/payoff, ruang VO, bed legal atau omit beralasan; tentukan `SFX / omit`, peran terhadap VO, jenis bunyi, awal/impact/tail, dan continuity. **Setiap gerakan objek bermakna diperiksa, bukan setiap transisi dipaksa mengeluarkan whoosh.** Inventaris layer/objek, onset/contact/settle, skala/berat/material, karakter/durasi bunyi, cue ID atau alasan silence di SOUND-PLAN; gunakan `motionSound` dan gain per cue menurut Sound Direction. Group hanya aksi serempak; cover tanpa VO/subtitle boleh SFX/bed outro. Gunakan `docs/audio/SOUND-DIRECTION-RULES.md` sebagai acuan; isi `production/SOUND-PLAN.md` saat draft. Sejak build pertama, jadikan cue berbasis frame absolut di `production/sound-cues.json`. Waktu rekam mengikuti acuan timing PRODUCTION-RULES §2; hasil audio baru dianggap lulus sesudah di-preview/didengar. CTA→Cover tidak boleh memotong kalimat CTA dan cover akhir perlu hold tenang.
 
 ### CLEAN FOCUS v2.1 — budget visual sebelum menggambar storyboard
 
@@ -81,9 +109,9 @@ Pada setiap beat, rancang **objek utama yang bekerja** sebelum menentukan copy. 
 
 Sebelum build, buat satu kolom catatan internal `Elemen yang dibuang` dan hapus dekorasi tanpa makna. Pastikan visual prioritas dapat dipahami saat headline/caption dilepas. Aturan pengecualian hanya untuk brand/brief atau kebutuhan fungsi nyata; hormati ACC/LOCKED.
 
-## 4. Desain SCENE TERAKHIR: COVER REELS ANIMATIF
+## 4. Desain penutup dan thumbnail (applicability Design System §6)
 
-Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame thumbnail**. Bukan hanya kartu judul statis, bukan mengulang seluruh tutorial.
+Jika cover animatif tersendiri dipilih, tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame thumbnail**. Bukan hanya kartu judul statis, bukan mengulang seluruh tutorial.
 
 **Beat contoh cover teknologi 4–6 detik, adaptif:** Titipkan Kisah gunakan emotional callback sesuai Design System §6; tabel mini-demo berikut bukan default storytelling.
 
@@ -106,7 +134,7 @@ Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame 
 
 
 - Default edukasi Reels 1080×1920, 30 FPS, durasi video 15–30 dtk sebagai titik mulai, **bukan limit**. Durasi dipanjangkan bila tutorial perlu. Hook awal 1–2 dtk harus menarik secara visual.
-- Prioritaskan objek utama terlihat dalam safe zone atas 280, bawah 350, kiri 120/kanan 160 px; area visual y=280–1360, guide y=1470–1540; jarak fokus informasi-guide min 80 px; context periferal POV sesuai Design System §4 dan Production Toolkit; supporting text singkat, tidak menyalin VO; preview motion bersih tanpa subtitle draft; VO Guide latihan terpisah, caption mengikuti VO aktual dan routing Design System §5A/Final Caption; word-caption-v1 hanya opt-in, cinematic phrase review DRAFT.
+- Prioritaskan objek utama terlihat dalam safe zone atas 280, bawah 350, kiri 120/kanan 160 px; area visual y=280–1360, guide y=1470–1540; jarak fokus informasi-guide min 80 px; context periferal POV sesuai Design System §4 dan Production Toolkit; supporting text singkat, tidak menyalin VO; preview motion bersih tanpa subtitle draft; VO Guide latihan terpisah, caption mengikuti VO aktual dan routing Design System §5A/Final Caption; word-caption-v1 dan cinematic phrase final hanya opt-in; proposal/preview-only tetap DRAFT.
 - Animasi halus dan deterministik; transisi scene singkat sekitar 0,3–0,6 dtk untuk perubahan ringan, sementara **beat jembatan yang menjelaskan sesuatu boleh lebih panjang**, sebagaimana USB Match Move Easy2Boot.
 - Gerak kamera, skala, rotasi dan suara harus punya motif. Anticipation → action → follow-through; jangan semua objek muncul/bergerak bersamaan; sediakan visual hold.
 - UI/tutorial komputer wajib akurat termasuk shortcut, jendela, nama menu, hotspot cursor, click response, dan status hasil; simulasi visual harus dinyatakan jujur bila bukan rekaman nyata.
@@ -117,7 +145,7 @@ Tujuan cover ialah **(1) penutup cerita yang terasa menyatu dan (2) still frame 
 - **Audit/bedah video existing:** gunakan source dan rekaman bila ada, jangan mengarang detail yang belum diverifikasi; jangan ubah scene yang ACC.
 - **Langsung buat video:** bangun add-on siap import dalam satu tugas, storyboard ikut disimpan tetapi tidak menjadi tahap approval yang memblokir.
 - **Revisi scene atau Master:** kirim satu ZIP FILE CHANGE ONLY berisi hanya file baru/berubah dengan path sesuai root Master; jangan kirim ulang Master penuh.
-- **Produksi VO:** naskah draft → storyboard → build motion → ACC → VO Guide → user rekam → sinkronisasi/subtitle/SFX → QA source + render.
+- **Produksi VO:** acuan timing PRODUCTION-RULES §2 dan teknik VO Workflow; gunakan rekaman existing yang sudah dipilih, atau guide/kandidat sesuai strategi. Sinkronisasi dan QA tetap mengikuti gate existing.
 
 ## 7. Pencatatan yang perlu ada untuk chat berikutnya
 

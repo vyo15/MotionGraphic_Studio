@@ -14,7 +14,7 @@ import {studioHandoffEvidence} from './studio-source-integrity.mjs';
 const dir=path.join(ROOT,'projects');
 let problems=0,seen=new Set(),count=0;
 console.log('\n=== MOTIONGRAPHIC STUDIO — DOCTOR (READ ONLY) ===');
-for(const [label,file] of [['workspace',lockPath(ROOT,'workspace')],['vo-asr',lockPath(ROOT,'vo-asr')],['caption-setup',lockPath(path.resolve(process.env.MG_CAPTION_CACHE??path.join(os.homedir(),'.motiongraphic-caption')),'caption-setup')],['QA',path.join(ROOT,'qa-out','.qa-active.lock')]]){
+for(const [label,file] of [['workspace',lockPath(ROOT,'workspace')],['registry-sync',lockPath(ROOT,'registry-sync')],['vo-asr',lockPath(ROOT,'vo-asr')],['caption-setup',lockPath(path.resolve(process.env.MG_CAPTION_CACHE??path.join(os.homedir(),'.motiongraphic-caption')),'caption-setup')],['QA',path.join(ROOT,'qa-out','.qa-active.lock')]]){
  const r=inspectLockFile(file);console.log(`[LOCK] ${label}: ${r.status} ${r.record?'PID='+r.record.pid:''} ${r.reason??''}`);
  if(r.status==='STALE')console.log('  Next guarded operation recovers automatically.');
  if(r.status==='UNKNOWN'){problems++;console.log('  Do not remove while process identity is uncertain. Inspect related processes first.');}

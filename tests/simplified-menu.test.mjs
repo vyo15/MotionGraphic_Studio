@@ -6,9 +6,12 @@ import path from 'node:path';
 import {backupTimestamp,availableFile} from '../tools/export-paths.mjs';
 import {setupEnvironment} from '../tools/environment-setup.mjs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
-test('three-category menu keeps final approval exclusively in project completion',()=>{
+test('activity-based menu keeps final approval exclusively in project completion',()=>{
  const s=read('tools/studio-menu.mjs');
- assert.match(s,/const mainItems=\['Master','Project','Simpan & Sinkronkan'\]/);
+ assert.match(s,/of MAIN_MENU/);
+ assert.match(s,/case '1':return doManage\(\)/);
+ assert.match(s,/case '5':return doZip\(\)/);
+ assert.match(s,/case '8':return smartMaintenance\(\)/);
  assert.match(s,/chooseZipArgs\(\{ask\}\)/);
  assert.match(s,/runScript\('prepare-studio.mjs',\['--maintenance'\]\)/);
  assert.match(s,/if\(fullHq\)await reviewCompletion/);

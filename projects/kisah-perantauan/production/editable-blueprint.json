@@ -2,19 +2,11 @@
   "schemaVersion": 1,
   "nativeTextTargets": [
     {
-      "name": "Outro — Teks refleksi 1",
+      "name": "Cover — Judul 1",
       "source": "src/scenes/EmotionalOutro.tsx"
     },
     {
-      "name": "Outro — Teks refleksi 2",
-      "source": "src/scenes/EmotionalOutro.tsx"
-    },
-    {
-      "name": "Outro — Teks koneksi 1",
-      "source": "src/scenes/EmotionalOutro.tsx"
-    },
-    {
-      "name": "Outro — Teks koneksi 2",
+      "name": "Cover — Judul 2",
       "source": "src/scenes/EmotionalOutro.tsx"
     },
     {
@@ -23,10 +15,6 @@
     },
     {
       "name": "Outro — Teks brand Kisah",
-      "source": "src/scenes/EmotionalOutro.tsx"
-    },
-    {
-      "name": "Outro — CTA",
       "source": "src/scenes/EmotionalOutro.tsx"
     }
   ],
@@ -317,7 +305,8 @@
     },
     {
       "name": "Outro — Simbol percakapan",
-      "source": "src/scenes/EmotionalOutro.tsx"
+      "source": "src/scenes/EmotionalOutro.tsx",
+      "foregroundSvg": true
     }
   ],
   "propsTextTargets": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "0f200dabbe72902fd67191aced6233f26b8b72339f12b075706d078757ce0f7d",
+  "narrationHash": "e7892a81cd505ffe91bcb96410eed1e8bdd4b60b57265492efd42adb283db38b",
   "beats": [
     {
       "beatIndex": 0,
@@ -582,17 +582,17 @@
       "intent": "pause",
       "motion": "hold",
       "focusTarget": "Ending — Foto keluarga",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V10: 10-frame reflective hold after VO/caption end at 1752; camera and grade already settled. No VO edit.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
-      "stateOut": "Family photo hold, then 28-frame dissolve to charcoal.",
+      "stateOut": "Family photo hold; terminal framing carried unchanged into cover.",
       "handoff": {
         "type": "carry",
-        "reason": "Scene12 continuous photo and dissolve into outro background."
+        "reason": "Same ending world, no fade to black."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 40
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -616,80 +616,59 @@
         "Ending — Grip surat kanan",
         "Ending — Lengan HP dan reaksi",
         "Ending — Tangan tap panggilan"
-      ]
+      ],
+      "postVoHold": {
+        "maxFrames": 10,
+        "reason": "User requested quicker handoff into typography; actual VO and caption end at frame 1752."
+      }
     },
     {
       "beatIndex": 17,
-      "intent": "recap",
+      "intent": "result",
       "motion": "progressive-build",
-      "focusTarget": "Outro — Teks refleksi 1",
-      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
-      "stateIn": "Previous beat ends.",
-      "stateOut": "Text readable before next transition.",
+      "focusTarget": "Cover — Judul 1",
+      "reason": "V9 direct typography on exact S12 terminal frame; no camera motion.",
+      "stateIn": "Family photo hold.",
+      "stateOut": "Readable title, then fades before logo.",
       "handoff": {
-        "type": "cut",
-        "reason": "Approved V4 separate reflection panels / brand signature."
+        "type": "carry",
+        "reason": "Same fixed S12 world; no camera transform."
       },
       "phases": {
         "action": 0,
-        "reaction": 32,
-        "holdStart": 32
+        "reaction": 9,
+        "holdStart": 9
       },
       "camera": null,
-      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
+      "collisionPolicy": "Single title or logo focus, intentional background overlay, no caption.",
       "editableTargets": [
-        "Outro — Teks refleksi 1",
-        "Outro — Teks refleksi 2"
+        "Cover — Judul 1",
+        "Cover — Judul 2"
       ]
     },
     {
       "beatIndex": 18,
-      "intent": "recap",
-      "motion": "progressive-build",
-      "focusTarget": "Outro — Teks koneksi 1",
-      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
-      "stateIn": "Previous beat ends.",
-      "stateOut": "Text readable before next transition.",
-      "handoff": {
-        "type": "cut",
-        "reason": "Approved V4 separate reflection panels / brand signature."
-      },
-      "phases": {
-        "action": 0,
-        "reaction": 32,
-        "holdStart": 32
-      },
-      "camera": null,
-      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
-      "editableTargets": [
-        "Outro — Teks koneksi 1",
-        "Outro — Teks koneksi 2"
-      ]
-    },
-    {
-      "beatIndex": 19,
       "intent": "result",
       "motion": "progressive-build",
       "focusTarget": "Outro — Simbol percakapan",
-      "reason": "V5 compact semantic reveal; same approved text, reduced hold; no VO edits.",
-      "stateIn": "Previous beat ends.",
-      "stateOut": "Text readable before next transition.",
+      "reason": "Original quote/outline/wordmark choreography at 1.85x with fixed world and soft defocus.",
+      "stateIn": "Title faded; exact same world.",
+      "stateOut": "Centered brand lockup held to end.",
       "handoff": {
-        "type": "cut",
-        "reason": "Approved V4 separate reflection panels / brand signature."
+        "type": "carry",
+        "reason": "Same fixed S12 world; no camera transform."
       },
       "phases": {
         "action": 0,
-        "reaction": 116,
-        "holdStart": 116
+        "reaction": 49,
+        "holdStart": 49
       },
       "camera": null,
-      "collisionPolicy": "Separate lines and symbol; no overlay with VO or caption.",
+      "collisionPolicy": "Single title or logo focus, intentional background overlay, no caption.",
       "editableTargets": [
         "Outro — Simbol percakapan",
         "Outro — Teks brand Titipkan",
-        "Outro — Teks brand Kisah",
-        "Outro — CTA"
+        "Outro — Teks brand Kisah"
       ]
     }
   ]

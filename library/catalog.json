@@ -195,7 +195,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 2131,
+      "durationInFrames": 1927,
       "assetPrefix": "videos/kisah-perantauan",
       "source": "projects/kisah-perantauan/src/Video.tsx",
       "projectDir": "projects/kisah-perantauan",
@@ -282,13 +282,19 @@
           "id": "KisahPerantauanS12",
           "title": "S12 Refleksi",
           "startFrame": 1510,
-          "durationInFrames": 300
+          "durationInFrames": 252
+        },
+        {
+          "id": "KisahPerantauanCover",
+          "title": "S13 Cover — Anak Bungsu Juga Lelah",
+          "startFrame": 1762,
+          "durationInFrames": 90
         },
         {
           "id": "KisahPerantauanOutro",
-          "title": "S13 Titipkan Kisah — Compact Emotional Ending V5",
-          "startFrame": 1810,
-          "durationInFrames": 321
+          "title": "S14 Titipkan Kisah — Logo",
+          "startFrame": 1852,
+          "durationInFrames": 75
         }
       ],
       "voiceGuideCompositionId": "KisahPerantauanVOGuide"

@@ -149,38 +149,29 @@
     {
       "scene": "S12 Refleksi",
       "startFrame": 1752,
-      "endFrame": 1810,
+      "endFrame": 1762,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
       "captionReason": "Silent hold/cover"
     },
     {
-      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
-      "startFrame": 1810,
-      "endFrame": 1894,
+      "scene": "S13 Cover — Anak Bungsu Juga Lelah",
+      "startFrame": 1762,
+      "endFrame": 1852,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
-      "captionReason": "Outro typography only; no VO/subtitle."
+      "captionReason": "Silent story cover."
     },
     {
-      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
-      "startFrame": 1894,
-      "endFrame": 1978,
+      "scene": "S14 Titipkan Kisah — Logo",
+      "startFrame": 1852,
+      "endFrame": 1927,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
-      "captionReason": "Outro typography only; no VO/subtitle."
-    },
-    {
-      "scene": "S13 Titipkan Kisah — Compact Emotional Ending V5",
-      "startFrame": 1978,
-      "endFrame": 2131,
-      "text": "",
-      "visualMode": "silent",
-      "captionPolicy": "none",
-      "captionReason": "Outro typography only; no VO/subtitle."
+      "captionReason": "Simple signature; no VO/subtitle."
     }
   ]
 }

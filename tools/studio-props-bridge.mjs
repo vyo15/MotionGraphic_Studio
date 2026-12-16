@@ -72,10 +72,15 @@ export function parseCompositions(source){
  // Formatting-only changes by Remotion are harmless; strings in JSX remain preserved by comparison of props.
  return {props:found,metadata,skeleton:skeleton.replace(/\s+/g,'')};
 }
-export function saveGeneratedState(root,rootText,entries){
+export function generatedStateText(rootText,entries){
  const state={version:2,rootHash:hash(rootText),rootText,propsHashes:Object.fromEntries(entries.map(v=>[v.id,hash(JSON.stringify(v.kind==='voiceGuide'?Object.fromEntries(Object.entries(v.defaultProps).filter(([k])=>k!=='voiceGuide')):v.defaultProps))])),voiceGuideIds:entries.filter(v=>v.kind==='voiceGuide').map(v=>v.id),compositionOwners:Object.fromEntries(entries.map(v=>[v.id,v.ownerId||v.id]))};
+ return JSON.stringify(state,null,2)+'\n';
+}
+export function saveGeneratedState(root,rootText,entries){
  const dest=statePath(root);fs.mkdirSync(path.dirname(dest),{recursive:true});
- const tmp=dest+'.'+process.pid+'.tmp';fs.writeFileSync(tmp,JSON.stringify(state,null,2)+'\n');fs.renameSync(tmp,dest);
+ const body=generatedStateText(rootText,entries);
+ if(fs.existsSync(dest)&&fs.readFileSync(dest,'utf8')===body)return;
+ const tmp=dest+'.'+process.pid+'.tmp';fs.writeFileSync(tmp,body);fs.renameSync(tmp,dest);
 }
 /** Native Studio writes props to Root.tsx. Merge them to manifest before the generator overwrites Root. */
 export function captureStudioProps(root){

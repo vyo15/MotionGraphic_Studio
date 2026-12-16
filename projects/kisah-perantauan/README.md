@@ -1,3 +1,15 @@
+# Kisah Perantauan — CURRENT V10 (DRAFT)
+
+Master 2.0.0 / Remotion 4.0.549, 1080×1920, 30 FPS. S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC.
+
+Four original ACC VO recordings, subtitle wording/style and all prior scenes retained. Visual/sync/sound/final ACC remain as state/decisionLog. Native render, GUI, listening and spatial recapture pending.
+
+Close Studio, backup, verify base, extract FILE CHANGE ONLY outside Master and Replace into root. Use normal `npm run dev` to regenerate board/inventory.
+
+## Historical notes (superseded where conflicting)
+
+## Historical reference — superseded oleh current source
+
 # Kisah Perantauan
 
 DRAFT native Remotion 4.0.538 — rekonstruksi editable berdasarkan concept preview V14 + pilihan V17-C. 1080×1920, 30 FPS, 1770 frame cerita + 120 frame cover silent. Audio referensi campuran dipertahankan. Default subtitle OFF (VO Guide terpisah).

@@ -20,14 +20,17 @@ Selalu baca board, manifest, narration, state, lock/source terkait sebelum memba
 - `VO TEKS`: `DRAFT/REVIEW/ACC/LOCKED`, terpisah dari sudah/tidak direkam.
 - `VISUAL`: `DRAFT/REVIEW/DIPILIH/ACC/LOCKED`. **DIPILIH belum otomatis LOCKED**.
 - `REKAMAN/SYNC`: guide saja, sudah direkam, tersinkron, atau belum teruji. Jangan menyamakan VO Guide dengan rekaman.
-- `FINAL`: hanya ACC jika final QA/render atau state memang menyatakannya; visual ACC saja bukan final.
+- `FINAL`: hanya ACC jika persetujuan final eksplisit tercatat pada state/decisionLog atau bukti keputusan yang sah. QA/render PASS bukan ACC; status sumber legacy tetap ditampilkan dengan batas bukti aktual. Visual ACC saja bukan final.
+- **Komponen tambahan:** tampilkan status Sound ACC per cue dan caption dari generated board jika tersedia/relevan. Pisahkan audio tersedia/rekaman ACC dari sync yang terbukti, serta arah musik/mix review dari Sound ACC dan FINAL ACC; bila state/receipt tidak memiliki status terpisah, gunakan bukti/catatan existing atau `BELUM TERBUKTI`, jangan menambah field/status schema atau menyimpulkan ACC. Empat kategori utama board tetap kompatibel; tambahan hanya penyajian review sesuai scope.
 - `PERUBAHAN TERBUKA`: tulis scope revisi, keputusan yang masih DRAFT, apa yang tetap LOCKED, dan konflik metadata bila ada.
 
 **VO Guide untuk record/generate:** selain tampilan VO asli, timing dan empat status di atas, aktifkan format `VOXCPM2 GENERATION GUIDE LOCK v1.0` di `WORKFLOW-VO-UNIVERSAL.md`. Paket generation lengkap per scene/continuous yang diminta, dengan Full Control Instruction, Target Text A/B/C, arah intonasi/gap, rekomendasi dan preflight karakter; silent tanpa generation. Permintaan record umum memakai default VoxCPM2, manual-only mengikuti arahan latihan tanpa setting TTS wajib. Scope kecil tetap target saja; milestone/awal chat tetap board penuh. Kandidat TTS tidak mengubah narration, state, ACC atau generated board.
 
-Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene lain**. Perbarui status scene yang disetujui dan `decisionLog` di `PRODUCTION-STATE.json` melalui FILE CHANGE ONLY; jalankan generator ulang. Jangan mengubah VO text approval jika yang di-ACC hanya visual, dan sebaliknya.
+Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene lain**. Tentukan komponen yang benar-benar disetujui dari milestone/feedback aktual; bila tidak jelas jangan menyimpulkan semua komponen ACC. Perbarui status scene yang disetujui dan `decisionLog` di `PRODUCTION-STATE.json` melalui FILE CHANGE ONLY; jalankan generator ulang. Jangan mengubah VO text approval jika yang di-ACC hanya visual, dan sebaliknya.
 
 **Jika status ACC hanya ada dalam percakapan namun tidak tersimpan dalam ZIP terbaru:** sebutkan bahwa metadata ZIP mungkin tertinggal; minta dasar/konfirmasi hanya jika tidak ada bukti lain. Jangan diam-diam menganggap DRAFT sebagai final.
+
+**Production Progress (view turunan):** generator existing merangkum baris visual ACC/LOCKED, VO/silent/beat hilang, stage manifest, status kontrak caption dan fingerprint Sound ACC; next action merujuk tahap Master, bukan gate atau state baru. Silent eksplisit tidak memiliki recording/sync; beat hilang bukan bukti silent. Klaim `recordingSync` per-scene legacy dan status global ditampilkan sebagai klaim sumber; baca notes/decisionLog dan WAV/receipt untuk rekonsiliasi ACC rekaman, baseline caption dan timing, tanpa inferensi dari kata bebas. QA-REPORT current, native, listening, GUI dan FINAL ACC tetap bukti terpisah. Tidak menghitung persentase kualitas atau mengubah state saat sync.
 
 ## 3. Alur PC dan auto-sync
 
@@ -38,7 +41,7 @@ Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene l
 - `node tools/scene-approval-board.mjs --all --write` memperbarui board saja; berguna setelah mengedit `PRODUCTION-STATE.json` secara sah.
 - `node tools/scene-approval-board.mjs --all --json` menghasilkan struktur machine-readable untuk integrasi di masa depan.
 
-**Catatan:** `npm run sync` menghasilkan board di **komputer pengguna**. ChatGPT di chat baru **tidak mendapat file PC tersebut secara otomatis**. Pengguna mengunggah ZIP Master terbaru (dengan project), atau memakai connector yang benar-benar terhubung. ChatGPT wajib membacanya; aturan dalam ZIP saja tidak otomatis menjadi Project Instructions.
+**Catatan:** `npm run sync` menghasilkan board di **komputer pengguna**. ChatGPT di chat baru **tidak mendapat file PC tersebut secara otomatis**. Pengguna mengunggah ZIP Project terbaru bersama ZIP Master yang kompatibel, atau memakai connector yang benar-benar terhubung. ChatGPT wajib membacanya; aturan dalam ZIP saja tidak otomatis menjadi Project Instructions.
 
 ## 4. Perlindungan ACC dan konflik sumber
 
@@ -59,6 +62,6 @@ Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene l
 
 Revisi video/Master selalu ZIP **FILE CHANGE ONLY** berisi path relatif root Master, tidak perlu menyalin ulang project utuh. Jika ada file yang mesti dihapus, perintah Replace tidak bisa menghapusnya: buat **daftar hapus manual** terpisah dengan alasan dan pemeriksaan konflik. Jangan membuat BAT/installer untuk delete otomatis.
 
-## Final Caption — word-caption-v1
+## Final Caption — word-caption-v1 / cinematic-phrase-v1
 
-Caption ACC terpisah: board derived membaca DRAFT/NEEDS_REVIEW/ACC/STALE/FAIL dari native literal + receipt SHA. Jangan set FINAL ACC atau rekaman otomatis. Lihat `WORKFLOW-FINAL-CAPTION.md`.
+Caption ACC terpisah: board derived membaca DRAFT/NEEDS_REVIEW/ACC/STALE/FAIL dari native literal + receipt SHA. Jangan set FINAL ACC atau rekaman otomatis. Legacy tanpa opt-in ditampilkan LEGACY; bukan penolakan baseline ACC atau izin migrasi. Lihat `../caption/WORKFLOW-FINAL-CAPTION.md`.

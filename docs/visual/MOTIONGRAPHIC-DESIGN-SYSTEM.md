@@ -144,7 +144,7 @@ Batas komposisi untuk 1080×1920 (skala referensi, kecuali final word-caption te
 **Sound identity terkunci:** gunakan `docs/audio/SOUND-DIRECTION-RULES.md` untuk tonal palette audio Minimal Editorial (ringan, presisi, bukan agresif), mapping cue/`omit` per beat, continuity lintas scene, CTA→Cover, dan voice-first mixing. Visual style boleh konsisten tanpa setiap gerak/slide menghasilkan whoosh.
 
 
-- VO rekaman pengguna **setelah motion ACC**; sebelum itu gunakan naskah draft/VO Guide terpisah. Timing beat, frame dan teks layar harus mengikuti satu sumber konfigurasi per project.
+- Waktu rekam mengikuti acuan timing PRODUCTION-RULES §2; gunakan naskah draft/VO Guide terpisah bila audio aktual belum tersedia. Timing beat, frame dan teks layar harus mengikuti satu sumber konfigurasi per project.
 - VO Guide untuk latihan/rekam tersedia sebagai teks dan komposisi terpisah; bukan overlay motion. Area caption tetap dicadangkan untuk word caption aktual, gap min 80 px.
 - SFX hanya ketika ada *aksi terlihat*, cek onsets secara frame; VO harus tetap dominan. Rujuk `docs/audio/SOUND-DIRECTION-RULES.md` dan `docs/audio/WORKFLOW-VO-UNIVERSAL.md` (jangan duplikasi sound dari root dan scene).
 
@@ -175,9 +175,9 @@ Batas komposisi untuk 1080×1920 (skala referensi, kecuali final word-caption te
 
 **Final:** gunakan `docs/caption/WORKFLOW-FINAL-CAPTION.md` untuk ASR, preset, review dan receipt. Matikan guide sementara; final caption hanya pada beat show. Render/publikasi native via `docs/operations/OPERASIONAL-STUDIO.md`. Tidak ada finishing manual editor kedua. QA hook, setiap cue/aksi, batas scene, CTA dan cover; source, render, audio dan GUI dilaporkan terpisah.
 
-## 6. Cover Reels setelah CTA
+## 6. Cover Reels dan penutup cerita
 
-- Pada **video baru** scene COVER adalah penutup **tersendiri setelah CTA** (kecuali user memilih lain). Durasi awal 4–6 dtk adaptif, **hold stabil 1–2 detik**. Teknologi: 1–3 aksi mini-demonstrasi → hero. Titipkan Kisah: emotional callback, objek/momen dari kisah → hero; tidak perlu demonstrasi, headline manfaat, atau efek dramatis paksa. Cover tetap tanpa VO/subtitle; CTA berada sebelum cover.
+- Pada **video baru teknologi**, default scene COVER adalah penutup tersendiri setelah CTA (kecuali user memilih lain). Untuk Titipkan Kisah, pilih sesuai emotional arc: animated cover dalam timeline, emotional outro/brand callback tanpa title cover tambahan, atau still thumbnail dari frame yang relevan. Catat keputusan di storyboard/README; thumbnail bukan alasan menambah scene atau memperpanjang ending yang sudah dipilih. Existing project dan ACC tetap menang. Bila menggunakan scene COVER tersendiri, durasi awal 4–6 dtk adaptif, **hold stabil 1–2 detik**. Teknologi: 1–3 aksi mini-demonstrasi → hero. Titipkan Kisah: emotional callback, objek/momen dari kisah → hero; tidak perlu demonstrasi, headline manfaat, atau efek dramatis paksa. Cover tetap tanpa VO/subtitle; CTA berada sebelum cover.
 - Pilih **satu hero object** berhubungan dengan isi dan CTA; bukan slide judul yang tidak bergerak. Judul ideal 3–6 kata, topik atau makna emosional langsung dipahami, dekorasi minimal.
 - Review full 9:16 **dan crop tengah 3:4** (konten penting aman dalam perkiraan bidang tengah y≈240–1680), serta preview UI profil dan overlay Instagram yang berlaku. Perhatikan teks kecil/ikon yang masih harus terlihat. Hindari menaruh judul di pojok atau belakang UI.
 - Catat `coverFrame` (frame hold tanpa blur/pointer/loading/gerak utama) di README atau metadata project jika didukung. Render *still image* PNG/JPG bila pipeline tersedia; jangan mengklaim sudah diekspor sebelum file benar-benar ada.

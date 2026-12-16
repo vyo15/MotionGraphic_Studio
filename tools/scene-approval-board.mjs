@@ -45,11 +45,20 @@ function voTextStatus(state, sceneNumber, row) {
   if (/^(?:approved|locked|acc|vo-approved-all)$/.test(global)) return 'ACC TEKS (global)';
   return 'DRAFT / BELUM TERBUKTI ACC';
 }
-function recordingStatus(state) {
+function recordingStatus(state, row, silent, hasBeat) {
+  if (!hasBeat) return 'BELUM TERBUKTI (beat tidak tersedia)';
+  if (silent) return 'N/A — TANPA VO';
+  // Explicit legacy row status is displayed as a source claim, never promoted to ACC.
+  const perScene = normalized(row?.recordingSync);
+  if (perScene === 'recorded_not_sync_verified') return 'REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI';
+  if (perScene === 'recorded_synced') return 'REKAMAN/SYNC: klaim state; bukti review terpisah';
+  if (perScene && !['not_recorded','pending','draft'].includes(perScene)) return `STATUS SCENE: ${label(row.recordingSync)}; PERIKSA BUKTI`;
+  if (perScene) return 'VO GUIDE / BELUM DIREKAM (state)';
   const s = normalized(state?.voiceOverStatus);
-  if (/not[-_ ]?recorded|unrecorded|belum|draft|guide/.test(s) || !s) return 'VO GUIDE / BELUM DIREKAM';
+  if (!s) return 'BELUM TERBUKTI (status rekaman tidak tersedia)';
+  if (/^(?:not[-_ ]?recorded|unrecorded|belum[-_ ]?direkam|draft|guide)$/.test(s)) return 'VO GUIDE / BELUM DIREKAM';
   if (/^(?:recorded|rekaman-ada|recorded-synced|recorded-not-synced)$/.test(s)) return 'REKAMAN ADA; SYNC BELUM TERBUKTI';
-  return `STATUS SUMBER: ${label(state.voiceOverStatus)}`;
+  return `STATUS SUMBER LEGACY: ${label(state.voiceOverStatus)}; PERIKSA ACC REKAMAN DAN SYNC TERPISAH`;
 }
 function finalStatus(state) {
   const s = normalized(state?.fullVideoApproval);
@@ -72,7 +81,7 @@ function analyze(projectDir) {
   if (!narration || !Array.isArray(narration.beats)) warnings.push('narration.json tidak tersedia/invalid; teks VO tidak dapat dipastikan.');
   if (!state || !Array.isArray(state.scenes)) warnings.push('PRODUCTION-STATE.json tidak tersedia/invalid; status ACC tidak bisa dipastikan.');
   const segments = (m.segments?.length ? m.segments.map((s,i)=>({id:s.id,title:s.title,start:s.startFrame,end:s.startFrame+s.durationInFrames,number:i+1})) : [{id:m.id,title:m.title,start:0,end:m.durationInFrames,number:1}]);
-  const beats = narration?.beats ?? [];
+  const beats = Array.isArray(narration?.beats) ? narration.beats : [];
   const slots = [];
   for (const segment of segments) {
     // Only a specifically labeled transition beat creates an extra review row.
@@ -96,14 +105,14 @@ function analyze(projectDir) {
     const parent = slot.bridge ? stateRows.get(slot.parentId) : null;
     const rawVisual = slot.bridge ? (bridgeLock?.status ?? parent?.status ?? '') : (matched?.visualApproval ?? matched?.status ?? '');
     const exactVo = overlap.filter(b=>!isSilent(b.text)).map(b=>String(b.text).trim()).join(' ');
-    const silent = !exactVo;
+    const silent = overlap.length>0 && !exactVo;
     if(!overlap.length) warnings.push(`Scene ${slot.id}: tidak ada beat VO pada frame ${slot.start}–${slot.end}.`);
     if(overlap.some(b=>b.startFrame<slot.start || b.endFrame>slot.end)) warnings.push(`Scene ${slot.id}: ada beat VO lintas batas slot; audit timing diperlukan.`);
     return {
       ...slot,index:index+1,vo:exactVo,silent,beats:overlap.length,
-      voText: silent?'TANPA VO (visual saja)':voTextStatus(state,slot.number,matched),
+      voText: !overlap.length?'BELUM TERBUKTI (beat tidak tersedia)':silent?'TANPA VO (visual saja)':voTextStatus(state,slot.number,matched),
       visual:visualStatus(rawVisual),visualRaw:rawVisual||'tidak ada status',
-      recording:recordingStatus(state),final:finalStatus(state),
+      recording:recordingStatus(state,matched,silent,overlap.length>0),final:finalStatus(state),
       notes:String((matched??parent)?.notes??''),
       approvalSource:slot.bridge&&bridgeLock?bridgeLock.source:'PRODUCTION-STATE.json'
     };
@@ -111,8 +120,28 @@ function analyze(projectDir) {
   const coverage=beats.length ? beats.at(-1).endFrame : 0;
   if(coverage!==m.durationInFrames)warnings.push(`VO beats menutup ${coverage} frame; manifest ${m.durationInFrames} frame.`);
   if (rows.some(s=>s.visual.includes('DIPILIH'))) warnings.push('Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.');
-  const soundRows=soundApprovalRows(projectDir,state);
-  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,...(m.captionContract?{captionStatus:inspectCaptionProject(projectDir).status}:{}),...(soundRows!==null?{soundRows}:{}),narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
+  // An absent approval map is not approval. Show canonical cues as unapproved without mutating state.
+  const cueFile=path.join(projectDir,'production','sound-cues.json');
+  let soundRows=null;
+  try { soundRows=soundApprovalRows(projectDir,state)??(fs.existsSync(cueFile)?soundApprovalRows(projectDir,{soundApprovals:{}}):null); }
+  catch(e) { warnings.push('Sound cue/approval data tidak dapat dibaca; review sumber: '+e.message); }
+  const captionStatus=inspectCaptionProject(projectDir).status;
+  const progress={
+    reviewRows:rows.length, visualApproved:rows.filter(r=>r.visual.startsWith('ACC ')).length,
+    voiced:rows.filter(r=>!r.silent&&r.beats>0).length, silent:rows.filter(r=>r.silent&&r.beats>0).length,
+    missingBeats:rows.filter(r=>!r.beats).length,
+    soundTotal:soundRows?.length??null,soundApproved:soundRows?.filter(c=>c.status==='ACC SOUND').length??null,
+    captionStatus, stage:m.productionStage??'LEGACY',
+  };
+  // These are review suggestions, not a second state machine or a final QA result.
+  const nextActions=[];
+  if(warnings.length)nextActions.push('Rekonsiliasi konflik source/timing terlebih dahulu.');
+  if(progress.visualApproved<progress.reviewRows)nextActions.push('Review visual/motion yang belum ACC (tahap 04).');
+  if(progress.voiced)nextActions.push('Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).');
+  if(captionStatus!=='ACC')nextActions.push('Periksa jalur dan receipt caption sesuai scope; legacy bukan izin migrasi otomatis (tahap 05–06).');
+  if(progress.soundTotal===null||progress.soundApproved<progress.soundTotal)nextActions.push('Periksa cue/omit, Sound ACC dan mix sesuai scope (tahap 04–06).');
+  nextActions.push('Baca QA-REPORT current dan jalankan gate yang relevan; native, listening, GUI dan FINAL ACC tidak disimpulkan oleh board (tahap 06–07).');
+  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,captionStatus,progress,nextActions,stateNotes:String(state?.notes??''),...(soundRows!==null?{soundRows}:{}),narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
 }
 
 function markdown(board) {
@@ -127,8 +156,15 @@ function markdown(board) {
     `- **Visual:** ${totals.locked}/${rows.length} LOCKED · ${totals.approved}/${rows.length} ACC/LOCKED · ${totals.selected} hanya DIPILIH`,
     `- **VO narration status:** ${safeMarkdown(board.narrationStatus)}; **Script approval (state):** ${safeMarkdown(board.scriptApproval)}`,
     `- **Storyboard approval (state):** ${safeMarkdown(board.storyboardApproval)}`,
-    `- **Rekaman:** ${safeMarkdown(board.voiceOverStatus)} · **Final:** ${safeMarkdown(board.fullVideoApproval)}`,
+    `- **Rekaman (status sumber):** ${safeMarkdown(board.voiceOverStatus)} · **Final (status sumber):** ${safeMarkdown(board.fullVideoApproval)}`,
+    ...(board.stateNotes?[`- **Catatan global state (kutipan sumber, bukan ACC baru):** ${safeMarkdown(board.stateNotes)}`]:[]),
     '',
+    '## PRODUCTION PROGRESS — VIEW TURUNAN, BUKAN QA/ACC BARU', '',
+    `- Stage manifest: ${label(board.progress.stage)}; visual ACC/LOCKED: ${board.progress.visualApproved}/${board.progress.reviewRows} baris review (termasuk bridge bila ada).`,
+    `- Baris VO: ${board.progress.voiced}; silent: ${board.progress.silent}; beat tidak tersedia: ${board.progress.missingBeats}.`,
+    `- Caption contract: ${label(board.progress.captionStatus)}; Sound ACC: ${board.progress.soundTotal===null?'BELUM TERBUKTI':`${board.progress.soundApproved}/${board.progress.soundTotal} cue`}. Mix dan QA aktual terpisah.`,
+    '- Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.',
+    ...board.nextActions.map(a=>`- Next action: ${a}`), '',
     '## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI',
     '',
     '| Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |',
@@ -142,7 +178,7 @@ function markdown(board) {
       `- **Waktu:** ${fmtTime(r.start,fps)}–${fmtTime(r.end,fps)} (${r.end-r.start} frame)` ,
       `- **VO teks:** ${r.voText} · **Visual:** ${r.visual} (sumber: ${r.approvalSource})`,
       `- **Rekaman/sync:** ${r.recording} · **Final:** ${r.final}`,
-      '',r.silent?'**VO:** *(TANPA VO / COVER / VISUAL HOLD)*':`**VO asli:** “${safeMarkdown(r.vo)}”`);
+      '',!r.beats?'**VO:** *(BELUM TERBUKTI — beat tidak tersedia)*':r.silent?'**VO:** *(TANPA VO / COVER / VISUAL HOLD)*':`**VO asli:** “${safeMarkdown(r.vo)}”`);
     if(r.notes)out.push('',`**Catatan dari state:** ${safeMarkdown(r.notes)}`);
     if(r.bridge)out.push('',`**Perhatian:** beat BRIDGE berada di dalam segmen manifest \`${r.parentId}\`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.`);
   }

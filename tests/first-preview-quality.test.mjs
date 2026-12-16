@@ -39,7 +39,9 @@ test('adaptive storytelling is canonical across production, storyboard, social a
  const creative=read('docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md');
  assert.match(creative,/^version: 2\.1\.0$/m);
  const story=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md');
- assert.match(story,/COVER REELS menjadi scene terakhir terpisah/);
+ assert.match(story,/teknologi memiliki default cover tersendiri, cerita boleh berakhir dengan emotional outro/);
+ assert.match(read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'),/video baru teknologi.*default scene COVER.*penutup tersendiri setelah CTA/);
+ assert.match(read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md'),/cover tersendiri default teknologi, tidak wajib untuk Titipkan Kisah/);
  for(const f of ['PRODUCTION-RULES.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md','docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md','docs/production/QA-VISUAL-MOTION-CHECKLIST.md','docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md']){
   const doc=read(f);assert.match(doc,/arsitektur naratif adaptif/i,f);assert.match(doc,/bukan urutan wajib/i.test(doc)?/bukan urutan wajib/i:/hanya opsi/i,f);
   assert.doesNotMatch(doc,/Gunakan storyboard Master MASALAH|8 tahap \*\*naratif\*\*|alokasi scene dan 8 tahap/,f);

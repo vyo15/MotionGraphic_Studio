@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "geometryContract": "screen-space-v1",
   "intelligenceContract": "visual-intelligence-v1",
-  "narrationHash": "0f200dabbe72902fd67191aced6233f26b8b72339f12b075706d078757ce0f7d",
+  "narrationHash": "e7892a81cd505ffe91bcb96410eed1e8bdd4b60b57265492efd42adb283db38b",
   "safeRect": {
     "x": 120,
     "y": 280,
@@ -8936,7 +8936,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -9614,7 +9614,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": -2635.0,
             "y": -2999.363,
@@ -9623,16 +9623,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": -2635.0,
-            "y": -2999.363,
-            "w": 9076.801,
-            "h": 9949.363
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": -2635.0,
             "y": -2999.363,
@@ -9652,7 +9643,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -10330,7 +10321,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 3317.0,
             "y": 647.283,
@@ -10339,16 +10330,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 3317.0,
-            "y": 647.283,
-            "w": 473.68,
-            "h": 728.879
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 3317.0,
             "y": 647.283,
@@ -10368,7 +10350,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -11046,7 +11028,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 4172.602,
             "y": 1025.281,
@@ -11055,16 +11037,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 4172.602,
-            "y": 1025.281,
-            "w": 622.477,
-            "h": 721.68
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 4172.602,
             "y": 1025.281,
@@ -11086,7 +11059,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -11764,7 +11737,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 2808.602,
             "y": 1650.984,
@@ -11773,16 +11746,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 2808.602,
-            "y": 1650.984,
-            "w": 2033.598,
-            "h": 2238.695
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 2808.602,
             "y": 1650.984,
@@ -11802,7 +11766,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -12480,7 +12444,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": -1147.0,
             "y": 1114.559,
@@ -12489,16 +12453,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": -1147.0,
-            "y": 1114.559,
-            "w": 4612.801,
-            "h": 4022.562
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": -1147.0,
             "y": 1114.559,
@@ -12518,7 +12473,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -13196,7 +13151,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 173.031,
             "y": 733.68,
@@ -13205,16 +13160,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 173.031,
-            "y": 733.68,
-            "w": 785.488,
-            "h": 586.422
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 173.031,
             "y": 733.68,
@@ -13234,7 +13180,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -13912,7 +13858,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 1497.469,
             "y": 1115.488,
@@ -13921,16 +13867,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 1497.469,
-            "y": 1115.488,
-            "w": 826.121,
-            "h": 776.426
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 1497.469,
             "y": 1115.488,
@@ -13950,7 +13887,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -14628,7 +14565,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 838.984,
             "y": 1275.762,
@@ -14637,16 +14574,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 838.984,
-            "y": 1275.762,
-            "w": 640.832,
-            "h": 186.098
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 838.984,
             "y": 1275.762,
@@ -14666,7 +14594,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -15344,7 +15272,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 1109.801,
             "y": 1064.961,
@@ -15353,16 +15281,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 1109.801,
-            "y": 1064.961,
-            "w": 238.078,
-            "h": 255.438
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 1109.801,
             "y": 1064.961,
@@ -15384,7 +15303,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -16062,7 +15981,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 1158.032,
             "y": 1607.889,
@@ -16071,16 +15990,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 1158.032,
-            "y": 1607.889,
-            "w": 342.353,
-            "h": 262.87
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 1158.032,
             "y": 1607.889,
@@ -16102,7 +16012,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -16780,7 +16690,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": -125.141,
             "y": 1484.078,
@@ -16789,16 +16699,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": -125.141,
-            "y": 1484.078,
-            "w": 411.48,
-            "h": 183.82
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": -125.141,
             "y": 1484.078,
@@ -16820,7 +16721,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -17498,7 +17399,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": -21.416,
             "y": 1647.5,
@@ -17507,16 +17408,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": -21.416,
-            "y": 1647.5,
-            "w": 1257.973,
-            "h": 600.422
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": -21.416,
             "y": 1647.5,
@@ -17536,7 +17428,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -18214,7 +18106,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 1102.078,
             "y": 2097.414,
@@ -18223,16 +18115,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 1102.078,
-            "y": 2097.414,
-            "w": 1343.051,
-            "h": 838.473
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 1102.078,
             "y": 2097.414,
@@ -18252,7 +18135,7 @@
       "visibility": "mounted",
       "source": "src/components/OpeningCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -18930,7 +18813,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 99.945,
             "y": 2600.379,
@@ -18939,16 +18822,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 99.945,
-            "y": 2600.379,
-            "w": 978.109,
-            "h": 619.305
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 99.945,
             "y": 2600.379,
@@ -18968,7 +18842,7 @@
       "visibility": "mounted",
       "source": "src/components/EndingCinematicWorld.tsx",
       "start": 1069,
-      "end": 1810,
+      "end": 1927,
       "keys": [
         {
           "frame": 1069,
@@ -19646,7 +19520,7 @@
           }
         },
         {
-          "frame": 1780,
+          "frame": 1761,
           "value": {
             "x": 1076.456,
             "y": 2954.719,
@@ -19655,16 +19529,7 @@
           }
         },
         {
-          "frame": 1800,
-          "value": {
-            "x": 1076.456,
-            "y": 2954.719,
-            "w": 799.18,
-            "h": 644.305
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1926,
           "value": {
             "x": 1076.456,
             "y": 2954.719,
@@ -20926,7 +20791,7 @@
       "space": "screen",
       "protected": true,
       "start": 1510,
-      "end": 1810,
+      "end": 1762,
       "keys": [
         {
           "frame": 1510,
@@ -21118,25 +20983,7 @@
           }
         },
         {
-          "frame": 1780,
-          "value": {
-            "x": 173.031,
-            "y": 733.68,
-            "w": 785.488,
-            "h": 586.422
-          }
-        },
-        {
-          "frame": 1800,
-          "value": {
-            "x": 173.031,
-            "y": 733.68,
-            "w": 785.488,
-            "h": 586.422
-          }
-        },
-        {
-          "frame": 1809,
+          "frame": 1761,
           "value": {
             "x": 173.031,
             "y": 733.68,
@@ -21153,196 +21000,122 @@
       "containment": "inside"
     },
     {
-      "id": "Outro — Teks refleksi 1",
+      "id": "Cover — Judul 1",
       "space": "screen",
       "protected": true,
-      "start": 1810,
-      "end": 1894,
+      "start": 1762,
+      "end": 1852,
       "keys": [
         {
-          "frame": 1810,
+          "frame": 1762,
           "value": {
-            "x": 132,
-            "y": 877,
-            "w": 788,
-            "h": 72
+            "x": 240.615,
+            "y": 458,
+            "w": 598.77,
+            "h": 112
           }
         },
         {
-          "frame": 1893,
+          "frame": 1851,
           "value": {
-            "x": 132,
-            "y": 877,
-            "w": 788,
-            "h": 72
+            "x": 240.615,
+            "y": 458,
+            "w": 598.77,
+            "h": 112
           }
         }
       ],
       "role": "headline",
       "native": true,
-      "nativeName": "Outro — Teks refleksi 1",
-      "visibility": "mounted",
-      "source": "src/scenes/EmotionalOutro.tsx",
-      "textRequired": true,
-      "fontFamily": "MG Manrope",
-      "fontWeight": 700,
-      "minFontSize": 47,
-      "maxLines": 1,
-      "fadeRanges": [
-        {
-          "start": 1810,
-          "end": 1826
-        },
-        {
-          "start": 1885,
-          "end": 1894
-        }
-      ]
-    },
-    {
-      "id": "Outro — Teks refleksi 2",
-      "space": "screen",
-      "protected": false,
-      "start": 1810,
-      "end": 1894,
-      "keys": [
-        {
-          "frame": 1810,
-          "value": {
-            "x": 132,
-            "y": 962,
-            "w": 788,
-            "h": 80
-          }
-        },
-        {
-          "frame": 1893,
-          "value": {
-            "x": 132,
-            "y": 962,
-            "w": 788,
-            "h": 80
-          }
-        }
-      ],
-      "role": "headline",
-      "native": true,
-      "nativeName": "Outro — Teks refleksi 2",
-      "visibility": "mounted",
-      "source": "src/scenes/EmotionalOutro.tsx",
-      "textRequired": true,
-      "fontFamily": "MG Manrope",
-      "fontWeight": 750,
-      "minFontSize": 56,
-      "maxLines": 1
-    },
-    {
-      "id": "Outro — Teks koneksi 1",
-      "space": "screen",
-      "protected": true,
-      "start": 1894,
-      "end": 1978,
-      "keys": [
-        {
-          "frame": 1894,
-          "value": {
-            "x": 132,
-            "y": 877,
-            "w": 788,
-            "h": 72
-          }
-        },
-        {
-          "frame": 1977,
-          "value": {
-            "x": 132,
-            "y": 877,
-            "w": 788,
-            "h": 72
-          }
-        }
-      ],
-      "role": "headline",
-      "native": true,
-      "nativeName": "Outro — Teks koneksi 1",
-      "visibility": "mounted",
-      "source": "src/scenes/EmotionalOutro.tsx",
-      "textRequired": true,
-      "fontFamily": "MG Manrope",
-      "fontWeight": 700,
-      "minFontSize": 54,
-      "maxLines": 1,
-      "fadeRanges": [
-        {
-          "start": 1894,
-          "end": 1910
-        },
-        {
-          "start": 1969,
-          "end": 1978
-        }
-      ]
-    },
-    {
-      "id": "Outro — Teks koneksi 2",
-      "space": "screen",
-      "protected": false,
-      "start": 1894,
-      "end": 1978,
-      "keys": [
-        {
-          "frame": 1894,
-          "value": {
-            "x": 132,
-            "y": 962,
-            "w": 788,
-            "h": 80
-          }
-        },
-        {
-          "frame": 1977,
-          "value": {
-            "x": 132,
-            "y": 962,
-            "w": 788,
-            "h": 80
-          }
-        }
-      ],
-      "role": "headline",
-      "native": true,
-      "nativeName": "Outro — Teks koneksi 2",
+      "nativeName": "Cover — Judul 1",
       "visibility": "mounted",
       "source": "src/scenes/EmotionalOutro.tsx",
       "textRequired": true,
       "fontFamily": "MG Manrope",
       "fontWeight": 800,
-      "minFontSize": 58,
-      "maxLines": 1
+      "minFontSize": 94,
+      "maxLines": 1,
+      "fadeRanges": [
+        {
+          "start": 1762,
+          "end": 1771
+        },
+        {
+          "start": 1843,
+          "end": 1852
+        }
+      ]
+    },
+    {
+      "id": "Cover — Judul 2",
+      "space": "screen",
+      "protected": true,
+      "start": 1762,
+      "end": 1852,
+      "keys": [
+        {
+          "frame": 1762,
+          "value": {
+            "x": 294.66499999999996,
+            "y": 570,
+            "w": 490.67,
+            "h": 112
+          }
+        },
+        {
+          "frame": 1851,
+          "value": {
+            "x": 294.66499999999996,
+            "y": 570,
+            "w": 490.67,
+            "h": 112
+          }
+        }
+      ],
+      "role": "headline",
+      "native": true,
+      "nativeName": "Cover — Judul 2",
+      "visibility": "mounted",
+      "source": "src/scenes/EmotionalOutro.tsx",
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 800,
+      "minFontSize": 94,
+      "maxLines": 1,
+      "fadeRanges": [
+        {
+          "start": 1762,
+          "end": 1771
+        },
+        {
+          "start": 1843,
+          "end": 1852
+        }
+      ]
     },
     {
       "id": "Outro — Simbol percakapan",
       "space": "screen",
       "protected": true,
-      "start": 1978,
-      "end": 2131,
+      "start": 1852,
+      "end": 1927,
       "keys": [
         {
-          "frame": 1978,
+          "frame": 1852,
           "value": {
-            "x": 370,
-            "y": 720,
-            "w": 335,
-            "h": 247
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
           }
         },
         {
-          "frame": 2130,
+          "frame": 1926,
           "value": {
-            "x": 370,
-            "y": 720,
-            "w": 335,
-            "h": 247
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
           }
         }
       ],
@@ -21353,8 +21126,8 @@
       "source": "src/scenes/EmotionalOutro.tsx",
       "fadeRanges": [
         {
-          "start": 1978,
-          "end": 2038
+          "start": 1852,
+          "end": 1884
         }
       ]
     },
@@ -21362,25 +21135,25 @@
       "id": "Outro — Teks brand Titipkan",
       "space": "screen",
       "protected": false,
-      "start": 1978,
-      "end": 2131,
+      "start": 1852,
+      "end": 1927,
       "keys": [
         {
-          "frame": 1978,
+          "frame": 1852,
           "value": {
-            "x": 197,
-            "y": 1006,
-            "w": 396,
-            "h": 122
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
           }
         },
         {
-          "frame": 2130,
+          "frame": 1926,
           "value": {
-            "x": 197,
-            "y": 1006,
-            "w": 396,
-            "h": 122
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
           }
         }
       ],
@@ -21392,32 +21165,32 @@
       "textRequired": true,
       "fontFamily": "MG Manrope",
       "fontWeight": 750,
-      "minFontSize": 96,
+      "minFontSize": 109,
       "maxLines": 1
     },
     {
       "id": "Outro — Teks brand Kisah",
       "space": "screen",
       "protected": false,
-      "start": 1978,
-      "end": 2131,
+      "start": 1852,
+      "end": 1927,
       "keys": [
         {
-          "frame": 1978,
+          "frame": 1852,
           "value": {
-            "x": 612,
-            "y": 1006,
-            "w": 271,
-            "h": 122
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
           }
         },
         {
-          "frame": 2130,
+          "frame": 1926,
           "value": {
-            "x": 612,
-            "y": 1006,
-            "w": 271,
-            "h": 122
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
           }
         }
       ],
@@ -21429,44 +21202,7 @@
       "textRequired": true,
       "fontFamily": "MG Manrope",
       "fontWeight": 750,
-      "minFontSize": 96,
-      "maxLines": 1
-    },
-    {
-      "id": "Outro — CTA",
-      "space": "screen",
-      "protected": false,
-      "start": 1978,
-      "end": 2131,
-      "keys": [
-        {
-          "frame": 1978,
-          "value": {
-            "x": 172,
-            "y": 1139,
-            "w": 748,
-            "h": 56
-          }
-        },
-        {
-          "frame": 2130,
-          "value": {
-            "x": 172,
-            "y": 1139,
-            "w": 748,
-            "h": 56
-          }
-        }
-      ],
-      "role": "text",
-      "native": true,
-      "nativeName": "Outro — CTA",
-      "visibility": "mounted",
-      "source": "src/scenes/EmotionalOutro.tsx",
-      "textRequired": true,
-      "fontFamily": "MG Manrope",
-      "fontWeight": 600,
-      "minFontSize": 40,
+      "minFontSize": 109,
       "maxLines": 1
     }
   ],
@@ -21502,7 +21238,15 @@
       "startFrame": 1228,
       "endFrame": 1255,
       "reason": "Phone grip/tap is deliberate source-anchored contact; inspect actual UI readability and hand occlusion."
+    },
+    {
+      "a": "Outro — Simbol percakapan",
+      "b": "Ending — Foto keluarga",
+      "type": "other",
+      "startFrame": 1852,
+      "endFrame": 1927,
+      "reason": "V9 intentional centered logo overlay on same defocused family photo; no camera move."
     }
   ],
-  "notes": "DRAFT source-bound repair. 170 sampled global SVG frames including scene/camera/mount boundaries, logical bounds from librsvg with source transforms; keys interpolate between samples. Exact mount ranges from 1930 SSR frames; not DOM/render, GUI, text metrics or native parity. Old S09–S13 IDs removed; shared ending native identity explicit; cover rectangle from source CSS. Remaining spatial issues require visual review; no validator disabled. | Outro V4 appended after original cover; all preexisting tracks/keys retained. Declared bounds only; native recapture required. | V5 cover unmounted; S12 final 28-frame dissolve to charcoal; outro ranges remapped. Declared geometry, native capture pending."
+  "notes": "DRAFT source-bound repair. 170 sampled global SVG frames including scene/camera/mount boundaries, logical bounds from librsvg with source transforms; keys interpolate between samples. Exact mount ranges from 1930 SSR frames; not DOM/render, GUI, text metrics or native parity. Old S09–S13 IDs removed; shared ending native identity explicit; cover rectangle from source CSS. Remaining spatial issues require visual review; no validator disabled. | Outro V4 appended after original cover; all preexisting tracks/keys retained. Declared bounds only; native recapture required. | V5 cover unmounted; S12 final 28-frame dissolve to charcoal; outro ranges remapped. Declared geometry, native capture pending. | V9: previous S01–S12 track geometry retained; terminal native world bounds extended as fixed hold. New title/wordmark rectangles use source layout and local font advance estimates; bubble path bounds approximate. Opacity-gated title/brand tracks reflect their active editorial beat; native mount/visibility, actual text metrics, blur and geometry must be recaptured. Not native trace evidence. | V10: removed 48 settled hold frames; retained prior sampled bounds, shifted tail declarations, recalculated 109 px wordmark font advance (not native painted bounds). Native trace stale/pending."
 }

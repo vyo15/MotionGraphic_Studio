@@ -1,4 +1,74 @@
-# CURRENT — 2026-12-15 · Titipkan Kisah Emotional Ending V4 integration (DRAFT)
+# CURRENT — V10 closing technical correction & Master prevention (DRAFT)
+
+**Master Read Receipt — PARTIAL, targeted production/maintenance:** actual `CHATGPT-MASTER-v2.0.0-20261216-105201(1).zip` MASTER_CONTEXT SHA-256 `31c393f8812de847480f2dd2fec3ecdba94b7211a1a4c4320f719e2400b05cb1`; `CHATGPT-CONTEXT-kisah-perantauan-20261216-105449.zip` PROJECT_CONTEXT SHA-256 `82a28ed7e9d2fc9f8f45ce14f531fae31604036c7a3a2897688279e387b908a4`. Master 2.0.0, Remotion 4.0.549; Design System v2.1, Motion Direction v3.0, QA v2.0, Motion Plan v1.0. Core READ-FIRST, HISTORY, AGENTS, PRODUCTION-RULES; docs/README ownership; relevant portions of Editable Contract, Preview Contract, QA, Motion Direction, Motion Plan, Sound Direction and Design System; project manifest, narration, state/decisionLog, board, project scope, storyboard, VO timeline/EDL/caption, plans, blueprint, closing source/full/segment and shared ending/grade/music reviewed. Full cross-project context is omitted; unrelated creative modules N/A; not a native rendering receipt.
+
+## Current source and decisions
+- User's Studio screenshot (global frame 1973 V9) showed wordmark but no bubble/quote. Source had static SVG sibling of positioned HTML. V10 explicitly isolates scene, sets background z0 / dim z1 / SVG position absolute z2 / brand z3. Original paths, choreography, 1.85x and 75-frame duration retained. Wordmark font 112→109 px, minor 2.7% adjustment to fit declared safe zone while preserving optical center. Native visual defect **OPEN pending native check**, no claim pixel parity.
+- VO and subtitle end at global frame 1752 (58.40s); S12 old end 1810, now end 1762; removed 48 settled hold frames. New 10-frame pause (0.333s) then 90-frame title, 75-frame logo. Camera settled by 1743 and grading by 1746. Terminal scene frame derived from manifest. S01–S11, all voiced frames, all caption bytes, original music/VO/SFX bytes and approved decisions unchanged.
+- Full/segment same scene components and manifest boundaries. S12 [1510,1762), S13 [1762,1852), S14 [1852,1927). Full duration 1927 frames (64.233s). Legacy unmounted Scene13.tsx remains historical, not called. Score PCM nonzero through frame 1809; samples after that are zero. Full/segment end clamped to 1927; no audio processing, listening not proved. 18 existing cues including two silent omit cues retimed, all other cues unchanged.
+- Generated SCENE-VO-ACC-BOARD, AUDIO-INVENTORY and VO-TIMELINE excluded from delivery. Regenerate through existing sync/ASR handoff; scratch QA generated 1927-frame board and inventory. No manual registry changes. Current docs reconciled, historical iterations below not authoritative.
+
+## Recheck evidence
+| Check | Result |
+|---|---|
+| Module integrity | PASS 26 canonical hashes |
+| Native editable AST incl explicit foreground target | PASS 76 targets / 0 fail / 0 warn |
+| Motion plan incl selected post-VO limit | PASS static |
+| Sound cue strict | PASS 18 cues; 5 old asset gaps remain |
+| TypeScript after sync | PASS; no diagnostics |
+| Sync | PASS 1 project, 14 segments, 33 asset refs, 0 source issues |
+| Regression | 48 passed, 5 skipped (omitted projects), 0 failed across 7 relevant test files; full suite not run |
+| Spatial declared | FAIL 94 findings, baseline V9 95; no new issue keys; previous wordmark safe-area issue removed; no new Cover/Outro finding. Existing story-world findings still open, not waived. Geometry declarations are not native pixels. |
+| Strict add-on | FAIL due to the 94 declared spatial findings, not syntax/native layer or motion/sound metadata |
+| VO inventory | STATIC_RESOLVED 16 playback rows, no unresolved references; ASR REVIEW_ONLY still has S09–11 `rasanya.` outside source/playback and S12 EOF timing review (unchanged), no new ASR/VO edits |
+| Native render/parity, GUI Save/reload, listening | NOT RUN here; previous environment blocked localhost browser. Do not bypass. Actual PC recheck required. |
+
+**PC verification targets (full at 30 FPS):** 1751/1752 last subtitle/first silent frame, 1761/1762 S12→S13 boundary, 1771 full title, 1843–1852 title exit and logo start, 1875 quote motion, 1884 outline, 1901 full wordmark/symbol, 1926 terminal. Compare corresponding local segment frames with same props. Check symbol AND wordmark visible, no change in camera at boundary, title appears promptly, logo animation and audio decay. V9 concept accepted only; no new visual, sync, sound, or FINAL ACC. Delivery requested technical repair, DRAFT; no review-ready claim.
+
+## Historical QA reports — superseded where inconsistent with CURRENT V10
+
+# Historical — 2026-12-16 · Production Progress & QA reconciliation (DRAFT)
+
+**Master Read Receipt (PARTIAL — targeted Master/project source and diagnostic):** Master ZIP `CHATGPT-MASTER-v2.0.0-20261216-100930.zip`, MASTER_CONTEXT, SHA-256 `33c3e105152fa8d6e00b1015fe29b194cd5846ac39bed7320e979e02548cc275`; project ZIP `CHATGPT-CONTEXT-kisah-perantauan-20261216-075738(2).zip`, PROJECT_CONTEXT, SHA-256 `2c5eb66cbe5f1251b3df0c55fb47a87f32acc11ea30fa337d6d2c37aaead41a5`. Master 2.0.0 / Remotion 4.0.549. Actual core READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, handoff/context, module sections Board v1.0, Final Caption, Design v2.1, QA v2.0, Toolkit v1.1, Sound v2.6, Local-First v3.1 and targeted source tools/test inspected. Project manifest, AGENTS/scope, SCRIPT/STORYBOARD, state + decisionLog, generated board, full/segment, Guide, MusicTrack, OpeningSoundTrack, SoundCueTrack, narration, VO timeline, phrase cues, spatial/motion/sound plans reviewed for this scope. No full visual TSX audit, native geometry, GUI or listening. No external skill installation or account activation claimed.
+
+## Candidate identity and scope
+
+- 2131 frames @ 30 FPS, 1080×1920; S01–S12 story, S13 compact emotional outro (1810–2131). No new render candidate or creative source change. Project docs reconciled; board regenerated normally by Master, not patched as source. All existing source, audio, caption, timeline, manifest, state/decisionLog and plan bytes preserved. User recording ACC and baseline subtitle wording/style ACC per 2026-12-14 decision; timing/grouping still REVIEW. Visual 0/13, sound 0/21, final not ACC. No new approval.
+- Current flow: stage 04 visual/motion review + stage 05 timing integration, VO actual leads timing. Do not restart concept or re-record. Permission/identity/reference voice clearance still needs actual review; not asserted from absence of errors.
+
+Source fingerprints: `motiongraphic-video.json` 83ed82877b9c6520a11d40f7b20393074934ef5542c3b42d10cb31e1df43b5f7; `PRODUCTION-STATE.json` 8f67317fd92a37233ce4b8552d0b376fbf1f939514598dc76db0fff87932a66c; `src/config/phrase-captions.json` 9c4a3849ffb9678563b3306a55c0d0688705e8a250781b45a9e1eef937f4acc3.
+
+## Current evidence (not native or final QA)
+
+| Lens / check | Status | Evidence |
+|---|---|---|
+| Motion plan | PASS static | `qa-motion-plan` on current source, no actual movement proof |
+| Sound cue | PASS static | `qa-sound-cues`, 21 cue, 8 ready/13 omit, 5 recorded asset gaps |
+| Board | PASS derived | 13 review rows, 12 voiced, 1 explicit silent, 0 missing beat; 0 visual ACC; caption LEGACY; Sound ACC 0/21 |
+| Spatial | FAIL declared | 94 findings across 2131 frames; no schema errors. Examples: photo/package bounds, overlap sleeve/wallet, focus coverage 863–884. Official capture refuses declared FAIL; no bypass. |
+| Caption | LEGACY / final FAIL | No supported final opt-in; word-caption-v1 and cinematic-phrase-v1 both available subject to explicit migration/review scope. 40 phrase cues remain candidate. |
+| VO timing | REVIEW | Four active WAV hash matches timeline; S11 `rasanya.` reported outside playback, S12 last ASR timestamp 8080 ms vs 8040 ms audio; verify by actual listening, not inferred cut. |
+| Native render | BLOCKED | S11 Remotion scratch render: Chrome old headless removed; retry chrome-for-testing rejected localhost with ERR_BLOCKED_BY_ADMINISTRATOR. No MP4. |
+| Creative / visual / audience | BELUM DIUJI | Need actual moving full candidate + local handoff review. No subjective quality or measured geometry claim. |
+| GUI Save/reload / native parity | BELUM DIUJI | separate evidence needed |
+| Listening/final mix | BELUM DIUJI | audio-only PCM proxy and A/B candidate provided; not native audio or listening result. |
+
+## Audio direction — current and candidate (not applied)
+
+A: offline PCM mix proxy from actual full composition VO ranges, music 0–1810, opening paper 0–430, ready cues with declared gain and frame boundaries; 48 kHz stereo resample. Integrated −16.6 LUFS, true peak −5.8 dBTP, no sample overrange; music RMS −39.71 dBFS vs VO −20.68 dBFS. Proxy misses native/browser/encoder specifics, cannot certify publication mix. Target −14 ±2 LUFS is not a reason to process approved VO again.
+
+B: same source/timing/VO/SFX, candidate music gain envelope (seconds,dB; linear interpolation in dB): (0,3), (0.4,4), (10,4), (14.33,3), (35,3), (35.63,5), (39.33,5), (42.7,2), (44.65,-4), (46.8,-4), (49.9,-4), (50.35,0), (51.1,3), (58.5,3), (60.33,0), (71.04,0). Integrated −16.6 LUFS, true peak −5.7 dBTP; matched to A at measured 0.1 LU resolution. A/B audition MP3 external to project; no candidate score applied, no approval implied. Direction: build hope S09, pull back before quote S10, hold through S11, reflective recovery S12. Search Master local-first `recorded printer/wallet/coin/vibration/room-tone/phone` returned no exact matches; no automatic synthetic replacement or new rights claim. Preserve intentional omit until real audition/action evidence.
+
+## Open findings / next action — do not reopen unrelated ACC
+
+1. Stage 04: generate actual full moving preview from current editable source on PC; review S01–03, S04–08, S09–12, S13 in context. Native preview currently blocked here. Inspect actual pose/objects and classify spatial findings: stale declaration, intentional framing/contact allowed by actual contract, or material defect. Correct source/plan based on evidence and rerun declared QA before official measured capture; no blanket exemptions.
+2. Stage 04–05: audition A/B and review real sound cue alignment/asset gaps; select or omit with reason; integrate only reviewed choice. Preserve exact VO, existing style/wording and unaffected cue timing.
+3. Stage 05: listen to S11/S12 ASR endpoints, review phrase timing and text; select explicit final caption path after assessing compatibility with accepted clean palette and wording. Do not fabricate receipt or migrate automatically.
+4. Stage 06–07: visual ACC explicit, native full/segment, spatial full, GUI Save/reload/render, listening, caption receipt, final QA and FINAL ACC, then archive. No forced extra title cover. Master board is derived, QA evidence remains here.
+
+## Historical evidence — prior candidates only
+
+# HISTORICAL (formerly CURRENT) — 2026-12-15 · Titipkan Kisah Emotional Ending V4 integration (DRAFT)
 
 - Master Read Receipt PARTIAL: PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261215-102933.zip`, SHA-256 `546aa2ea8871039014f81788f4fce057b072dddcc9a89c66b73f9c5990c8d0e4`, Master 2.0.0 / Remotion 4.0.549. Inspected current READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, context/handoff/runtime receipts, project AGENTS/scope, manifest/state/narration/board/full/segment, source and metadata for cover, fonts, sound, guide and spatial/motion/blueprint; targeted sections of Design v2.1, Motion v3.0, Sound v2.5, SFX Local-First v3.0, Editable and QA v2.0. Not full module audit. TTS, new story design, social research out of scope. No account skill activation claim.
 - User accepted Emotional Ending V4 concept and requested integration. Original 420-frame concept MP4 SHA-256 `2671f4a0eb7894a3d21530c81d5d74355f41a2d2a5bd8d0fe636f1f0daaf1a8f`; checked file/ffprobe (1080x1920, 30 fps, 14 s). Recovered exact reflection timing script and V9 audio cue recipe; logo motion port reconstructed from approved preview and earlier SVG path parameters, not pixel-identical. Local Manrope hash matches preview font. Reflection sizes 49→47 and 60→58 px and center x540→520 to respect compact safe zone during reveal. New native text targets are literal JSX, source-editable; native GUI unverified.
@@ -11,7 +81,7 @@
 
 # QA — V15 Studio parity correction | DRAFT
 
-## CURRENT — 2026-12-13
+## HISTORICAL (formerly CURRENT) — 2026-12-13
 - Master Read Receipt PARTIAL: MASTER_CONTEXT `CHATGPT-MASTER-v2.0.0-20261213-162333.zip`, SHA-256 `4cf3ea4a25f92a13aa6ac537802a11447e3997904019f60cea3a4444f6fbc0c7`; PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261213-162417.zip`, SHA-256 `2d85844648f96d1acf3a6788e21aeb1953545ab7616c62e0f4e9791822954a66`. Master 2.0.0 / Remotion 4.0.538. Core READ-FIRST/HISTORY/AGENTS/PRODUCTION-RULES, context and handoff, project manifest/state/board/narration/AGENTS/scope/script/storyboard/full/segment and target components inspected. Editable/Preview Contract and relevant portions of QA v2.0, Creative Intelligence Cinematic POV Direction v1.1, POV v1.0, Portrait Camera v1.0, Design v2.1, Motion v3.0, caption/sound and motion metadata inspected. Not a full module audit; new design, SEO and TTS out of scope.
 - The exact previous 23-file V15 integrated patch is already present byte-for-byte in the new project context. Do not reapply it. Only two source components change: opening world SVG paint IDs (20 per-instance IDs, all references updated including both arms); opening-only caption uses the same SVG baseline, per-line accent, opacity and cue data as the reviewed concept. No design, global timing, scene boundaries, VO WAV, music stem, state/ACC, layer IDs or S04–S13 source changes. Caption after frame 429 retains legacy path. Local Inter remains the native font; actual font rasterization may differ by renderer.
 - 430/430 candidate SVG world trees match previous V15 after internal ID normalization; all caption trees match after excluding QA-only attributes and font alias. Non-native React server raster uses a stub Interactive.G, so it is not evidence of actual native Interactive behavior. Fresh MP4: 430 frames, 540x960, 30 FPS, 14.333 s; decode PASS. 13 sampled decoded frames versus prior V15: mean absolute RGB channel difference 0.616/255, not native or exhaustive pixel parity. Audio reconstructed from original VO and existing support stem, no changes to source recordings; output AAC is newly encoded, not bit-identical to earlier preview. Peak -2.9 dBFS, listening not verified.
@@ -24,7 +94,7 @@
 
 # QA — V15 opening port / depth polish | DRAFT
 
-## CURRENT — 2026-12-13
+## HISTORICAL (formerly CURRENT) — 2026-12-13
 - Base: PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261213-155718.zip`, SHA-256 `aaf068d7e25377f7f09fb22efcd612151de473aea2fcaf3e93ffc53610007911`. Source contained Reconstruction V1, not V2–V14 concept edits. Recovered actual V14 document candidate JSX from prior scratch, ported S01–S03 to native Remotion component structure, not video playback.
 - Master Read Receipt PARTIAL: `CHATGPT-MASTER-v2.0.0-20261213-155827.zip` MASTER_CONTEXT SHA-256 `0f27bd3e60f8cf574a2fa4870d386db0216adff82f20b41967591ec029d08f86`. Master 2.0.0 / Remotion 4.0.538; inspected READ-FIRST, HISTORY, AGENTS, PRODUCTION-RULES, context and handoff metadata, router, Design v2.1, POV v1.0, Portrait Camera v1.0, Motion v3.0, QA v2.0, Editable, Motion Plan and Preview Contract (scope portions; not full preflight verification). Simple Usage patch: all 24 file contents already match latest Master; no Master changes shipped.
 - Changes: paper edge/shadow, calendar thickness/curl, leaf and pot gradient, rack and mug shading. Same V14 global camera trajectory, photograph, document, props and motion. Visual cut boundaries moved from 158/310 to 142/304, same as actual concept cue boundaries; frame 430 and total 1930 unchanged. No listening/word-level sync claim. S04–S13 scene source unchanged; shared subtitle black background/shadow removed per earlier explicit request. All visual ACC remains DRAFT. Existing VO WAV/original byte hashes preserved. Existing V12 music/paper foley candidate support stem added independently of VO; mixed preview audio copied losslessly at stream level from V14, native mix parity not proven.
@@ -38,7 +108,7 @@
 
 # QA — V14 Reconstruction V1 | DRAFT
 
-## CURRENT — 2026-12-13
+## HISTORICAL (formerly CURRENT) — 2026-12-13
 - User clarification: no visual scene ACC; only VoxCPM recordings accepted. V14 is the visual reference. All scene visual states DRAFT; preserve timeline and caption source.
 - New editable vector implementation S01–S13. V14 approximate reconstruction, not exact port. 97 native wrapper targets; right-side parcels grouped; previous note/pencil and S03 extra hand choreography removed to match V14.
 - Project TypeScript check PASS with scratch entry; full Master tsc blocked by omitted generated Root in context ZIP. Add-on static 0 FAIL, 1 WARN (keyframe heuristic); native editable AST 97 targets 0 FAIL 0 WARN; motion plan metadata PASS. No GUI drag/save/reload evidence.

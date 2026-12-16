@@ -6,24 +6,35 @@
 - **Visual:** 12/12 LOCKED · 12/12 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** compact-b-s02-hybrid-alignment-pending; **Script approval (state):** tidak tersedia
 - **Storyboard approval (state):** tidak tersedia
-- **Rekaman:** all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** draft
+- **Rekaman (status sumber):** all-vo-placed-s02-hybrid-asr-listening-pending · **Final (status sumber):** draft
+
+## PRODUCTION PROGRESS — VIEW TURUNAN, BUKAN QA/ACC BARU
+
+- Stage manifest: LEGACY; visual ACC/LOCKED: 12/12 baris review (termasuk bridge bila ada).
+- Baris VO: 11; silent: 1; beat tidak tersedia: 0.
+- Caption contract: LEGACY; Sound ACC: 0/32 cue. Mix dan QA aktual terpisah.
+- Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
+- Next action: Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).
+- Next action: Periksa jalur dan receipt caption sesuai scope; legacy bukan izin migrasi otomatis (tahap 05–06).
+- Next action: Periksa cue/omit, Sound ACC dan mix sesuai scope (tahap 04–06).
+- Next action: Baca QA-REPORT current dan jalankan gate yang relevan; native, listening, GUI dan FINAL ACC tidak disimpulkan oleh board (tahap 06–07).
 
 ## RINGKASAN SEMUA SCENE — WAJIB TAMPIL SEBELUM DETAIL REVISI
 
 | Scene | Rentang | VO teks | Visual/ACC | Rekaman | Final |
 |---|---|---|---|---|---|
-| PCUnlockerRecoveryReels-S01 | 0.00s–4.27s | ACC TEKS | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S02 | 4.27s–9.10s | ACC TEKS | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S03 | 9.10s–13.10s | ACC TEKS | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S04 | 13.10s–17.87s | ACC TEKS | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S05 | 17.87s–26.13s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S06 | 26.13s–31.63s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S07 | 31.63s–37.43s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S08 | 37.43s–41.77s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S09 | 41.77s–46.77s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S10 | 46.77s–53.27s | DRAFT / REVIEW | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S11 | 53.27s–59.27s | ACC TEKS | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
-| PCUnlockerRecoveryReels-S12 | 59.27s–63.27s | TANPA VO (visual saja) | ACC / LOCKED | STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S01 | 0.00s–4.27s | ACC TEKS | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S02 | 4.27s–9.10s | ACC TEKS | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S03 | 9.10s–13.10s | ACC TEKS | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S04 | 13.10s–17.87s | ACC TEKS | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S05 | 17.87s–26.13s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S06 | 26.13s–31.63s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S07 | 31.63s–37.43s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S08 | 37.43s–41.77s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S09 | 41.77s–46.77s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S10 | 46.77s–53.27s | DRAFT / REVIEW | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S11 | 53.27s–59.27s | ACC TEKS | ACC / LOCKED | STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI | BELUM FINAL ACC |
+| PCUnlockerRecoveryReels-S12 | 59.27s–63.27s | TANPA VO (visual saja) | ACC / LOCKED | N/A — TANPA VO | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -31,7 +42,7 @@
 
 - **Waktu:** 0.00s–4.27s (128 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Password lupa, akun terkunci.”
 
@@ -41,7 +52,7 @@
 
 - **Waktu:** 4.27s–9.10s (145 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Mana banyak file penting di dalamnya. Masa iya harus install ulang Windows?”
 
@@ -51,7 +62,7 @@
 
 - **Waktu:** 9.10s–13.10s (120 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Eits, tenang dulu. Jangan buru-buru install ulang.”
 
@@ -61,7 +72,7 @@
 
 - **Waktu:** 13.10s–17.87s (143 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Kamu bisa coba aplikasi yang satu ini, namanya PCUnlocker.”
 
@@ -71,7 +82,7 @@
 
 - **Waktu:** 17.87s–26.13s (248 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Caranya cukup simpel. Kamu tinggal download PCUnlocker, buat flashdisk bootable, lalu booting seperti biasa menggunakan flashdisk tadi.”
 
@@ -81,7 +92,7 @@
 
 - **Waktu:** 26.13s–31.63s (165 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Setelah aplikasinya terbuka, kamu bakal melihat daftar akun lokal Windows yang terdeteksi.”
 
@@ -91,7 +102,7 @@
 
 - **Waktu:** 31.63s–37.43s (174 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Nah, di sini kamu tinggal pilih akun Windows kamu yang lupa password, lalu klik Reset Password.”
 
@@ -101,7 +112,7 @@
 
 - **Waktu:** 37.43s–41.77s (130 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Setelah itu, kamu bisa masukin password baru, lalu klik OK.”
 
@@ -111,7 +122,7 @@
 
 - **Waktu:** 41.77s–46.77s (150 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: CONTINUOUS_VO_PLACEMENT_REVIEW_UNVERIFIED_TEXT; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Kalau sudah berhasil, tinggal restart komputernya.”
 
@@ -121,7 +132,7 @@
 
 - **Waktu:** 46.77s–53.27s (195 frame)
 - **VO teks:** DRAFT / REVIEW · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Nah, sekarang kamu bisa coba login lagi. Nggak perlu install ulang, kan?”
 
@@ -131,7 +142,7 @@
 
 - **Waktu:** 53.27s–59.27s (180 frame)
 - **VO teks:** ACC TEKS · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** STATUS SCENE: RECORDED_PLACEMENT_REVIEW; PERIKSA BUKTI · **Final:** BELUM FINAL ACC
 
 **VO asli:** “Kalau kamu pernah lupa password Windows, waktu itu ngatasinnya gimana? Coba tulis di kolom komentar.”
 
@@ -141,11 +152,54 @@
 
 - **Waktu:** 59.27s–63.27s (120 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** ACC / LOCKED (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** STATUS SUMBER: all-vo-placed-s02-hybrid-asr-listening-pending · **Final:** BELUM FINAL ACC
+- **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 
 **Catatan dari state:** Visual preview dipertahankan sebagai referensi; native source belum diuji. Background kanvas diseragamkan (#F7F7F5, radial putih 32%), sesuai instruksi pengguna; tidak membuka lock isi scene. Rekonstruksi penutup sesuai preview: Connected Gallery / CTA bubble / cover motion; menunggu QA native. User ACC cover terhubung dari CTA; tiga SVG asli tidak diubah, silent, hold frame 63–119. Native QA pending. Technical review 2026-11-26 (native QA pending): Reduced outgoing CTA overlap; cover unchanged. Outgoing CTA shifts upward before logo settles. 2026-12-02: User approved Compact B timing for application; original visual design retained, scoped timing only; caption/sound sync and native listening pending.
+
+## SOUND ACC (terpisah dari visual, VO dan final)
+
+| Scene | Cue | Aksi | Sound ACC |
+|---|---|---|---|
+| S01 | S01-A-typing-1 | Ketikan password 1 | BELUM ACC SOUND |
+| S01 | S01-A-error-1 | Feedback gagal 1 | BELUM ACC SOUND |
+| S01 | S01-A-typing-2 | Ketikan password 2 | BELUM ACC SOUND |
+| S01 | S01-A-error-2 | Feedback gagal 2 | BELUM ACC SOUND |
+| S01 | S01-A-typing-3 | Ketikan password 3 | BELUM ACC SOUND |
+| S01 | S01-A-lockout | Feedback akun terkunci | BELUM ACC SOUND |
+| S02 | S02-A-zoom-out | Blue reveal zoom-out | BELUM ACC SOUND |
+| S02 | S02-A-files | Aksen awal galeri file | BELUM ACC SOUND |
+| S02 | S02-center-slam | Center Slam Medium: kontak panel dengan galeri | BELUM ACC SOUND |
+| S03 | S03-panel-alert-tetot | Freeze accent candidate (replaces legacy tetot; old WAV preserved) | BELUM ACC SOUND |
+| S03 | S03-rejection-stamp | Kontak stempel JANGAN DULU | BELUM ACC SOUND |
+| S04 | S04-shape-transform-whoosh | S03 carry collapse and shape match icon transform; single soft spatial whoosh | BELUM ACC SOUND |
+| S04 | S04-logo-settle | Logo morph settles | BELUM ACC SOUND |
+| S05 | S05-iso-reveal | ISO object emergence | BELUM ACC SOUND |
+| S05 | S05-usb-arrive | USB settles | BELUM ACC SOUND |
+| S05 | S05-transfer | Transfer indicator movement | BELUM ACC SOUND |
+| S05 | S05-screen-reveal | Laptop screen reveal | BELUM ACC SOUND |
+| S05 | S05-recovery-ready | Recovery environment appears | BELUM ACC SOUND |
+| S06 | S06-app-reveal | Application screen replaces preceding pose | BELUM ACC SOUND |
+| S07 | S07-row-click | Physical selection click | BELUM ACC SOUND |
+| S07 | S07-button-click | Physical button click | BELUM ACC SOUND |
+| S07 | S07-dialog-reveal | Dialog enters | BELUM ACC SOUND |
+| S08 | S08-button-click | Physical confirmation click | BELUM ACC SOUND |
+| S08 | S08-state-change | State feedback | BELUM ACC SOUND |
+| S09 | S09-restart-mouse-click | Klik visual | BELUM ACC SOUND |
+| S09 | S09-restart-state-accent | Perubahan state layar: aksen gerak halus | BELUM ACC SOUND |
+| S10 | S10-login-typing | Keyboard typing | BELUM ACC SOUND |
+| S10 | S10-desktop-reveal | Desktop revealed | BELUM ACC SOUND |
+| S10 | S10-desktop-click | Physical desktop cursor arrival | BELUM ACC SOUND |
+| S10 | S10-success-celebration | Check completes / celebration sparkle (selected B) | BELUM ACC SOUND |
+| S11 | S11-comment-omit | Reveal VO dan gerak simbol kirim; omit sesuai preview ACC tanpa audio | BELUM ACC SOUND |
+| S12 | S12-cover-omit | Crossfade CTA, build vektor cover dan hold; omit sesuai preview ACC tanpa audio | BELUM ACC SOUND |
+
+Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktual; perubahan cue membuat ACC stale.
+
+## FINAL CAPTION / TRANSCRIPT ACC
+
+- Status: LEGACY (terpisah dari FINAL ACC; receipt terikat checksum source dan rekaman).
 
 ## PEMERIKSAAN DAN KONFLIK SUMBER
 

@@ -1,5 +1,5 @@
 // Rich Organic V6-inspired source candidate; scene timing and artwork geometry stay unchanged.
-// Global frames: S09=1069, S10=1180, S11=1402, S12=1510, S13=1810.
+// Global frames: S09=1069, S10=1180, S11=1402, S12=1510; closing start follows manifest (V10 S13=1762).
 // Latest dialogue candidate: "kasih abang" at 1379; reaction begins 1381. No VO retime.
 const smooth=(x:number)=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
 const ramp=(f:number,a:number,b:number)=>smooth((f-a)/(b-a));

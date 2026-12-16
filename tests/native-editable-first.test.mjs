@@ -172,3 +172,12 @@ test('Sharing Printer cover returns all final artwork; host/client remain distin
  for(const [scene,t] of [['02',9.5],['03',17/30]]){const n=named(load(path.join(dir,`components/Topology${scene}.tsx`))[`Topology${scene}`]({t}));for(const [label,text,x] of [['Komputer 1','Komputer 1',282],['Komputer 2','Komputer 2',800],['IP host','192.168.10.1',282],['IP client','192.168.10.2',800]]){const node=n.get(`S${scene} — ${label}`);assert(node,`${scene} ${label}`);assert.equal(node.children[0],text);assert.equal(node.props.x,x);}}
  const s05=named(load(path.join(dir,'components/Topology05.tsx')).Topology05({t:1}));assert(!s05.has('S05 — Komputer 1')&&!s05.has('S05 — Komputer 2'));
 });
+
+// Foreground HTML/SVG layering regression: native node can exist yet be covered.
+test('declared foreground SVG rejects missing positioning, z-order or isolation',()=>{
+ const fixture=(style,rootStyle="isolation:'isolate'")=>`import {AbsoluteFill,Interactive} from 'remotion';export const Scene01=()=> <AbsoluteFill style={{${rootStyle}}}><AbsoluteFill style={{zIndex:0}}/><svg style={{${style}}}><Interactive.G name="Logo symbol" style={{opacity:1}}><path d="M0 0L10 10"/></Interactive.G></svg><AbsoluteFill style={{zIndex:3}}/></AbsoluteFill>;`;
+ for(const [style,rootStyle,ok] of [["position:'absolute',zIndex:2",undefined,true],["",undefined,false],["position:'absolute',zIndex:0",undefined,false],["position:'absolute',zIndex:2","opacity:1",false]]){
+  const dir=create(fixture(style,rootStyle),[]);
+  try{const file=path.join(dir,'production/editable-blueprint.json'),b=JSON.parse(fs.readFileSync(file,'utf8'));b.nativeVisualTargets=[{name:'Logo symbol',source:'src/scenes/Scene01.tsx',foregroundSvg:true}];fs.writeFileSync(file,JSON.stringify(b));const result=inspectNativeEditable(dir);assert.equal(result.errors.length===0,ok,result.errors.join('\n'));if(!ok)assert.match(result.errors.join('\n'),/Foreground SVG/);}finally{fs.rmSync(dir,{recursive:true,force:true});}
+ }
+});

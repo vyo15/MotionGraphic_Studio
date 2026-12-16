@@ -60,3 +60,23 @@ test('CLI rejects traversal-like slug and checks board read-only even with no pr
  assert.deepEqual([hash(source),hash(narr),hash(board)],[...before,boardHash]);
  fs.appendFileSync(board,'stale');const stale=hash(board);assert.notEqual(run('test-board','--check').status,0);assert.equal(hash(board),stale);
 }));
+test('legacy recording claim, silent and missing beat remain distinct; progress does not promote ACC',()=>fixture((dir,root,w)=>{
+ w('PRODUCTION-STATE.json',{schemaVersion:1,voiceOverStatus:'all-recorded-S01-S12-user-ACC-sync-review',notes:'User accepted recording; sync pending.',scenes:[{id:'Scene01',status:'draft',recordingSync:'RECORDED_NOT_SYNC_VERIFIED'},{id:'Scene02',status:'draft',recordingSync:'RECORDED_NOT_SYNC_VERIFIED'}],decisionLog:[]});
+ w('production/sound-cues.json',{cues:[{id:'omit-1',scene:'S01',action:'intentional silence',status:'omit'}]});
+ const files=['motiongraphic-video.json','src/config/narration.json','PRODUCTION-STATE.json','production/sound-cues.json'].map(f=>path.join(dir,f));const before=files.map(hash);
+ const b=analyze(dir),md=markdown(b);
+ assert.match(b.rows[0].recording,/REKAMAN ADA.*SYNC BELUM TERVERIFIKASI/);
+ assert.equal(b.rows[1].recording,'N/A — TANPA VO');
+ assert.deepEqual(b.progress,{reviewRows:2,visualApproved:0,voiced:1,silent:1,missingBeats:0,soundTotal:1,soundApproved:0,captionStatus:'LEGACY',stage:'LEGACY'});
+ assert.match(md,/Catatan global state.*User accepted recording; sync pending/);assert.match(md,/Sound ACC: 0\/1 cue/);
+ assert.equal(b.soundRows[0].status,'BELUM ACC SOUND');assert.ok(b.nextActions.some(x=>x.includes('jangan rekam ulang VO ACC')));
+ assert.deepEqual(files.map(hash),before);
+ w('src/config/narration.json',{beats:[{scene:'Scene01',text:'Actual VO',startFrame:0,endFrame:60}]});
+ const missing=analyze(dir);assert.equal(missing.rows[1].silent,false);assert.match(missing.rows[1].recording,/BELUM TERBUKTI/);assert.equal(missing.progress.missingBeats,1);assert.equal(missing.progress.silent,0);assert.match(markdown(missing),/BELUM TERBUKTI — beat tidak tersedia/);
+}));
+test('missing state cannot be interpreted as unrecorded or approved; unknown global status remains a source claim',()=>fixture((dir,root,w)=>{
+ fs.unlinkSync(path.join(dir,'PRODUCTION-STATE.json'));
+ assert.match(analyze(dir).rows[0].recording,/BELUM TERBUKTI/);
+ w('PRODUCTION-STATE.json',{voiceOverStatus:'all-recorded-S01-S12-user-ACC-sync-review',scenes:[{id:'Scene01',status:'draft'}]});
+ assert.match(analyze(dir).rows[0].recording,/STATUS SUMBER LEGACY.*PERIKSA ACC REKAMAN DAN SYNC TERPISAH/);
+}));

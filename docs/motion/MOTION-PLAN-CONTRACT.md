@@ -33,3 +33,6 @@ See `docs/production/PRODUCTION-TOOLKIT.md` for spatial-plan, camera helpers, VO
 
 ### Tema 3 authoring metadata (conditional)
 Beat Tema 3 baru mencatat `pov` menurut `docs/visual/POV-AUTHORING-STANDARD.md`. Existing `qa:motion` memeriksa deklarasi/samples; bukan sumber timeline baru, bukan bukti visual. Legacy tanpa deklarasi tetap kompatibel.
+
+### Batas hold setelah VO yang dipilih (opsional)
+`postVoHold: {maxFrames: integer positif, reason: string nonkosong}` pada beat silent `hold` segera setelah beat narration berteks. Batas dipilih sesuai brief, bukan default global. Existing validator membandingkan `endFrame - startFrame` dari narration, tidak membuat timeline kedua; EOF/ASR/caption/settle dan onset terbaca tetap diperiksa sesuai Motion Direction dan QA. Tanpa field, perilaku existing tidak berubah.
