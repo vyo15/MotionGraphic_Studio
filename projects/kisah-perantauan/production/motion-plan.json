@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "1919bb302a7f44660afd331adc8df8317fa3fd6eebcef906c3d6816639ca9bbb",
+  "narrationHash": "c343b585cb88930eae4ce113bac8f551795409b7cc505740a9370cc2b4518e8b",
   "beats": [
     {
       "beatIndex": 0,
@@ -92,9 +92,9 @@
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": 46,
-        "reaction": 72,
-        "holdStart": 95
+        "action": 42,
+        "reaction": 68,
+        "holdStart": 91
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -198,7 +198,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 110
+        "holdStart": 116
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",

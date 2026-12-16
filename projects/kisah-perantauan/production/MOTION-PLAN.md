@@ -1,3 +1,6 @@
+# CURRENT V7 — reviewed concept, editable source port DRAFT
+Four exact EDL edits (150 −7, 310 −4, 696 +5, 801 +6 source frames). S07–S14 and 24-frame emotional hold unchanged. 1951 frames; Undertow V6 mix unchanged. No component/final ACC inferred.
+
 # Motion plan DRAFT
 See motion-plan.json and STORYBOARD.md. S01–S03 V15 uses global frame choreography from V14 concept with cue cuts 142/304; no animated zoom in opening gaze. No native QA or audio alignment claim. S04 V6.9 fixed camera, organic arm and acting; S05 restored opening desk request branch; S06–S13 unchanged. V7.0 grade on S01–S05 only.
 

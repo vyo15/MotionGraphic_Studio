@@ -1,0 +1,60 @@
+{
+  "status": "CONCEPT_ACCEPTED_FOR_DELIVERY_NATIVE_PARITY_PENDING",
+  "basePreviewSha256": "21cbb673506f3ca4f49c4d4e4651c8b16d48fccf5a9b49a96cfa1937a8c6501c",
+  "previewSha256": "a5668bbb700feecab15c1a517c10dd669211b3af2d5cdec437a1726b79bd1c05",
+  "fps": 30,
+  "sampleRate": 48000,
+  "edits": [
+    {
+      "sourceFrame": 150,
+      "deltaFrames": -7
+    },
+    {
+      "sourceFrame": 310,
+      "deltaFrames": -4
+    },
+    {
+      "sourceFrame": 696,
+      "deltaFrames": 5
+    },
+    {
+      "sourceFrame": 801,
+      "deltaFrames": 6
+    }
+  ],
+  "music": "unchanged global stem and gain",
+  "voice": "retained samples and V6 gains, no speed or pitch change",
+  "sfx": "mapped with visual",
+  "visual": "proxy frame drop/hold only; native source not retimed",
+  "protected": "mix PCM identical from frame 801 onward",
+  "alignment": "provisional ASR, near-zero PCM; listening pending",
+  "baseRecoverySha256": "05b523202ec4616335922ccc4b178079ae35669df06bff80439672a8d9369a32",
+  "frameMappingParts": [
+    [
+      0,
+      150,
+      0
+    ],
+    [
+      157,
+      310,
+      0
+    ],
+    [
+      314,
+      696,
+      5
+    ],
+    [
+      696,
+      801,
+      6
+    ],
+    [
+      801,
+      1951,
+      0
+    ]
+  ],
+  "sourcePort": "Exact frame map, source-native components, separate PCM24 VO derivatives and foley; global music clock unchanged."
+}

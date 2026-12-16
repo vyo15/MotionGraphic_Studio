@@ -491,3 +491,30 @@ Base SHA-256 for replacement paths (new paths have no base):
 - `projects/kisah-perantauan/src/scenes/EmotionalOutro.tsx`: `b528b9241c14f7ec2b7d0472e9295a1f121ca3a4d957b541eb4e81280bb26409`
 - `projects/kisah-perantauan/src/scenes/Scene11.tsx`: `a952001fdc757d254d272160ce3e0ed97de76ddd51e8d6dbc8e428f612fb88f8`
 - `projects/kisah-perantauan/src/scenes/Scene12.tsx`: `12149993e4a3f8561896d08bd689274c737103cc83b0df820f28c7fa18223082`
+
+
+### V4 voice-first audition (DRAFT)
+- Exact V3 score excerpt, existing envelope/ducking and silence; track playback gain -8 dB, VO playback gain +3.5 dB, SFX unchanged. Original WAV bytes, cuts and frame timing unchanged. Full and segment entries updated consistently. Concept remux of existing S09–S12 visuals, source-aligned PCM proxy; native/browser gain parity and listening pending. No new ACC.
+
+
+### V5 Undertow voice presence (DRAFT)
+- User selects Undertow; gain refinements pending review. Relative to V4: music -1.5 dB additional, VO +0.5 to +1.2 dB via smooth global-frame gain anchors (narrative beat-based, not word alignment); no pitch, rate, PCM, score edit, SFX, captions, visual or timing change. Existing 24-frame silence retained. Full and segment use same gain curve. Original score and attribution unchanged. Preview is a remux of verified V4 Concept visual stream; numerical source-aligned mix, native playback and subjective listening pending. No new ACC on mix.
+
+V5 evidence: exact V4 recovery verified with original context base (ZIP SHA256 dc1210308928d6e41fba68c6dbf0b2b9ee32618d90a96b7faab550a09a80461f); 7 changed/new files relative V4, no removals; state, WAV/MP3 source, caption, timing, and cue files unchanged. Strict project TypeScript PASS; full/segment same global gain curve. PCM silence 24 frames all zero. MP4 V4/V5 video stream SHA256 identical; both V5 outputs decode PASS. Segment -12.9 LUFS-I, -1.2 dBTP; full MP3 -12.6 LUFS-I, -1.5 dBTP. Native/browser parity, word alignment, subjective listening and prior spatial issues remain open. Master Read Receipt PARTIAL: same context core rules, Sound Direction v2.6, VO naturalization v1.2 and Preview Contract consulted; no Master changes.
+
+
+### V6 Undertow voice harmony (DRAFT)
+- V5 full recovery and preview verified; Master PROJECT_CONTEXT SHA-256 dc1210308928d6e41fba68c6dbf0b2b9ee32618d90a96b7faab550a09a80461f. Prior receipt PARTIAL, targeted reread Sound Direction v2.6, VO Naturalization v1.2, full/segment playback, manifest/state/narration, scope and generated board (historical stale 1927 frame view, not edited).
+- Playback-only gain micro-automation based on existing provisional narration beats and smoothed VO RMS; preserve V5 music, SFX, pitch, source PCM, timing, visual/subtitle, all ACC. V5 dialog gain unchanged frames [1287,1429), inserted silence [1405,1429) numerically identical. Direction changes and RMS corrections bounded -1.15 to +1.0 dB, no noise gate or compression of silence, no word-level alignment claims. Full/segment share global frame helper. Non-native remux identical V5 video stream; listening/native parity pending; no new ACC.
+
+
+## 2026-12-17 — Smart Gap V7 / Undertow V6 cumulative FILE CHANGE ONLY (DRAFT source port)
+
+- User selected Undertow and requested FILE CHANGE ONLY after V7 review. Concept delivery approval only; no new visual, sync, per-cue or FINAL ACC. All previous state flags and decisionLog entries preserved.
+- Base: CHATGPT-CONTEXT-kisah-perantauan-20261216-213356.zip (PROJECT_CONTEXT, Master 2.0.0 / Remotion 4.0.549), SHA-256 dc1210308928d6e41fba68c6dbf0b2b9ee32618d90a96b7faab550a09a80461f. V6 recovery payload/base/candidate entries verified individually. V7 audition EDL binds V6 recovery and original V7 concept MP4 hashes. Repack Preview-V7.mp4 is a separate encoding.
+- Master Read Receipt PARTIAL (context scope, not complete workspace): referenced core CHATGPT-READ-FIRST, CHATGPT-HISTORY, AGENTS, PRODUCTION-RULES; targeted source inspection project manifest/state/script/storyboard/board, full/segment, captions, sound cues, VO EDL, gain, score and spatial plan. Applied VO Naturalization v1.2, Sound Direction v2.6, Preview Video Output Contract, scene ACC continuity. No Master changes. Native render blocked in previous attempt, not rerun; listening subjective and ASR freshness not established.
+- Exact frame map cuts old [150,157) and [310,314), inserts 5 frames at old 696 and 6 at old 801; visual holds old 695 and 800. New scene ranges S01 0–142, S02 142–297, S03 297–419, S04 419–575, S05 575–690, S06 690–807; S07–S14 unchanged. Total 1951 frames / 65.033333s.
+- Original PCM24 VO assets preserved. Derived S01–S03 and S04–S08 WAVs retain exact samples outside gap edits; isolated stereo decoded VO matches reviewed V7 audition sample-for-sample. SFX reconstruction matches audition exactly; combined numerical proxy PCM matches V7 audition exactly. V6 voice gain follows old frame clock, music follows unmodified global output clock. Undertow source/score/attribution preserved. Caption text/accent/visibility/fade source clock verified frame-by-frame; native rendering not established.
+- Sync PASS: 14 segments, 33 asset refs, 0 source problems. Strict TS PASS; syntax PASS (106 source); motion plan metadata PASS; SFX PASS 18 cues; native editable AST PASS 76 targets, 0 warnings; captions legacy check PASS (not ASR QA). Spatial QA FAIL: 94 existing issue labels, no new issue labels compared with prior V1 declared geometry; no native spatial capture.
+- Source-native retiming port was authored after non-native concept review, not an exact pre-existing V7 source recovery. The exact EDL and PCM are verified but native A/V parity, GUI Save/reload and listening still pending. This is not final production approval. Generated board/registry excluded from patch; sync regenerates on PC.
+- Backup and close Studio before replacing; use exact base export or that base + prior V1 FILE CHANGE ONLY, not any unrelated/newer local revision. No removals.

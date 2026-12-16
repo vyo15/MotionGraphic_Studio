@@ -7,6 +7,7 @@ import {SpatialProbe} from './qa/SpatialProbe';
 import {Guide} from './components/Guide';
 import {SoundCueTrack} from './components/SoundCueTrack';
 import {MusicTrack} from './components/MusicTrack';
+import {voiceMixGain} from './components/VoiceMixGain';
 import {OpeningSoundTrack} from './components/OpeningSoundTrack';
 import {Scene01} from "./scenes/Scene01";
 import {Scene02} from "./scenes/Scene02";
@@ -37,15 +38,15 @@ export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const fr
 {p.segmentIndex===11?<Scene12/>:null}
 {p.segmentIndex===12?<StoryCover/>:null}
 {p.segmentIndex===13?<EmotionalOutro/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===0?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===1?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===2?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-clean.wav')} startFrom={s.startFrame} endAt={Math.min(420,s.startFrame+s.durationInFrames)} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===3?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} startFrom={0} endAt={156} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===4?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} startFrom={156} endAt={266} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===5?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} startFrom={266} endAt={377} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===6?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} startFrom={377} endAt={455} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===7?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-clean.wav')} startFrom={455} endAt={620} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===8?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={0} endAt={111} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===9?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={111} endAt={333} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===10?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={333} endAt={463} volume={1}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} startFrom={0} endAt={242} volume={1}/>:null}<MusicTrack enabled={p.showMusic!==false} gain={p.musicGain??1} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};
+{p.showVoiceover!==false&&p.segmentIndex===0?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===1?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===2?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={Math.min(409,s.startFrame+s.durationInFrames)} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===3?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={0} endAt={156} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===4?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={156} endAt={271} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===5?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={271} endAt={388} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===6?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={388} endAt={466} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===7?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={466} endAt={631} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===8?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={0} endAt={111} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===9?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={111} endAt={333} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===10?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={333} endAt={463} volume={voiceMixGain(frame+s.startFrame)}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} startFrom={0} endAt={242} volume={voiceMixGain(frame+s.startFrame)}/>:null}<MusicTrack enabled={p.showMusic!==false} gain={p.musicGain??1} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};

@@ -22,94 +22,124 @@
       "accent": "bertahan hidup"
     },
     {
-      "start": 168,
-      "end": 210,
+      "start": 161,
+      "end": 203,
       "text": "Sebagai anak bungsu,",
-      "accent": "anak bungsu"
+      "accent": "anak bungsu",
+      "sourceStart": 168,
+      "sourceEnd": 210
     },
     {
-      "start": 210,
-      "end": 251,
+      "start": 203,
+      "end": 244,
       "text": "gue cuma sempat ngerasain",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 210,
+      "sourceEnd": 251
     },
     {
-      "start": 251,
-      "end": 304,
+      "start": 244,
+      "end": 297,
       "text": "masa jaya orang tua sebentar.",
-      "accent": "masa jaya"
+      "accent": "masa jaya",
+      "sourceStart": 251,
+      "sourceEnd": 304
     },
     {
-      "start": 327,
-      "end": 365,
+      "start": 316,
+      "end": 354,
       "text": "Pas ekonomi keluarga jatuh,",
-      "accent": "jatuh"
+      "accent": "jatuh",
+      "sourceStart": 327,
+      "sourceEnd": 365
     },
     {
-      "start": 365,
-      "end": 418,
+      "start": 354,
+      "end": 407,
       "text": "gue mati-matian ngirit.",
-      "accent": "mati-matian"
+      "accent": "mati-matian",
+      "sourceStart": 365,
+      "sourceEnd": 418
     },
     {
-      "start": 432,
-      "end": 474,
+      "start": 421,
+      "end": 463,
       "text": "Sementara abang gue,",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 432,
+      "sourceEnd": 474
     },
     {
-      "start": 474,
-      "end": 511,
+      "start": 463,
+      "end": 500,
       "text": "anak laki-laki satu-satunya",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 474,
+      "sourceEnd": 511
     },
     {
-      "start": 511,
-      "end": 546,
+      "start": 500,
+      "end": 535,
       "text": "yang paling disayang,",
-      "accent": "paling disayang"
+      "accent": "paling disayang",
+      "sourceStart": 511,
+      "sourceEnd": 546
     },
     {
-      "start": 546,
-      "end": 581,
+      "start": 535,
+      "end": 570,
       "text": "hidupnya tetap boros.",
-      "accent": "boros"
+      "accent": "boros",
+      "sourceStart": 546,
+      "sourceEnd": 581
     },
     {
-      "start": 586,
-      "end": 615,
+      "start": 575,
+      "end": 604,
       "text": "Dia sering minta uang",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 586,
+      "sourceEnd": 615
     },
     {
-      "start": 615,
-      "end": 652,
+      "start": 604,
+      "end": 641,
       "text": "ke kakak gue dan gue juga,",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 615,
+      "sourceEnd": 652
     },
     {
-      "start": 652,
-      "end": 695,
+      "start": 641,
+      "end": 684,
       "text": "dan gak pernah dibalikin.",
-      "accent": "gak pernah dibalikin"
+      "accent": "gak pernah dibalikin",
+      "sourceStart": 652,
+      "sourceEnd": 695
     },
     {
-      "start": 699,
-      "end": 723,
+      "start": 693,
+      "end": 717,
       "text": "Di perantauan,",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 699,
+      "sourceEnd": 723
     },
     {
-      "start": 723,
-      "end": 766,
+      "start": 717,
+      "end": 760,
       "text": "gue ngekos di kamar sempit",
-      "accent": "kamar sempit"
+      "accent": "kamar sempit",
+      "sourceStart": 723,
+      "sourceEnd": 766
     },
     {
-      "start": 766,
+      "start": 760,
       "end": 801,
       "text": "berdua sama temen.",
-      "accent": ""
+      "accent": "",
+      "sourceStart": 766,
+      "sourceEnd": 801
     },
     {
       "start": 803,

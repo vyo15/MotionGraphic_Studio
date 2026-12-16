@@ -1,3 +1,4 @@
+import {smartGapSourceFrame} from '../config/SmartGapV7';
 import React from 'react';
 import phrases from '../config/phrase-captions.json';
 
@@ -5,14 +6,17 @@ import phrases from '../config/phrase-captions.json';
 // Retain the ASR candidate clock, emotional pauses and the original adaptive palette.
 // Text only: no backing gradient, shadow, outline, movement or per-scene scaling.
 export const OpeningCaption: React.FC<{frame:number}> = ({frame}) => {
-  const cue = phrases.cues.find(c => frame >= c.start && frame < c.end);
+  const cue = (phrases.cues as Array<{start:number;end:number;text:string;accent:string;sourceStart?:number;sourceEnd?:number}>).find(c => frame >= c.start && frame < c.end);
   if (!cue) return null;
   const lines = cue.text.split('\n');
   // Palette changes occur on cue boundaries, never during a displayed phrase.
-  const photo = (cue.start >= 142 && cue.start < 304) || cue.start >= 1701;
+  const sourceStart=cue.sourceStart??cue.start;
+  const sourceEnd=cue.sourceEnd??cue.end;
+  const sourceFrame=smartGapSourceFrame(frame);
+  const photo = (sourceStart >= 142 && sourceStart < 304) || sourceStart >= 1701;
   const primary = photo ? '#493B30' : '#F8F4EA';
   const accent = photo ? '#735022' : '#F2D4A0';
-  const opacity = Math.min(1, (frame-cue.start+1)/3, (cue.end-frame)/3);
+  const opacity = Math.min(1, (sourceFrame-sourceStart+1)/3, (sourceEnd-sourceFrame)/3);
   return <g data-qa-caption="active" data-caption-start={cue.start*1000/30} data-caption-end={cue.end*1000/30} opacity={opacity} fontFamily="MG Inter, Inter, Arial, sans-serif" fontSize={40} fontWeight={500} textAnchor="middle" dominantBaseline="central" style={{color:primary}}>
     {lines.map((line,i)=>{
       const j = cue.accent ? line.indexOf(cue.accent) : -1;

@@ -14,7 +14,7 @@
     {
       "scene": "S02 Keluarga",
       "startFrame": 142,
-      "endFrame": 304,
+      "endFrame": 297,
       "text": "Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.",
       "visualMode": "object",
       "captionPolicy": "show",
@@ -22,8 +22,8 @@
     },
     {
       "scene": "S03 Ngirit — opsi C",
-      "startFrame": 304,
-      "endFrame": 430,
+      "startFrame": 297,
+      "endFrame": 419,
       "text": "Pas ekonomi keluarga jatuh, gue mati-matian ngirit.",
       "visualMode": "object",
       "captionPolicy": "show",
@@ -31,8 +31,8 @@
     },
     {
       "scene": "S04 Abang boros",
-      "startFrame": 430,
-      "endFrame": 586,
+      "startFrame": 419,
+      "endFrame": 575,
       "text": "Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.",
       "visualMode": "object",
       "captionPolicy": "show",
@@ -40,8 +40,8 @@
     },
     {
       "scene": "S05 Permintaan uang",
-      "startFrame": 586,
-      "endFrame": 696,
+      "startFrame": 575,
+      "endFrame": 690,
       "text": "Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.",
       "visualMode": "object",
       "captionPolicy": "show",
@@ -49,7 +49,7 @@
     },
     {
       "scene": "S06 Kos berdua",
-      "startFrame": 696,
+      "startFrame": 690,
       "endFrame": 807,
       "text": "Di perantauan, gue ngekos di kamar sempit berdua sama temen.",
       "visualMode": "object",

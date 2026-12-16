@@ -5,11 +5,11 @@ POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional
 | Scene | Frame [start,end) | Aksi / hasil |
 |---|---|---|
 | S01 Opening | 0–142 | Meratakan resi; lirikan printer berkesinambungan ke rak samping berisi paket bertumpuk; hold singkat |
-| S02 Keluarga | 142–304 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
-| S03 Ngirit — opsi C | 304–430 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
-| S04 Abang boros | 430–586 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
-| S05 Permintaan uang | 586–696 | Cut ke meja opening; continuous psychological POV V7: push-in ringan, chat Inter ringkas dan kontras, pesan baru, reading hold, pandangan bergeser ke uang Rp2.000 dan koin; settle tanpa tangan. Anchor benda tetap. |
-| S06 Kos berdua | 696–807 | Dua kasur berdimensi, ruang sempit, subtle camera push dan restrained tonal depth |
+| S02 Keluarga | 142–297 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
+| S03 Ngirit — opsi C | 297–419 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
+| S04 Abang boros | 419–575 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
+| S05 Permintaan uang | 575–690 | Cut ke meja opening; continuous psychological POV V7: push-in ringan, chat Inter ringkas dan kontras, pesan baru, reading hold, pandangan bergeser ke uang Rp2.000 dan koin; settle tanpa tangan. Anchor benda tetap. |
+| S06 Kos berdua | 690–807 | Dua kasur berdimensi, ruang sempit, subtle camera push dan restrained tonal depth |
 | S07 Kos abang | 807–885 | Arc reveal dari abang menuju furnitur, meja L, laptop dan pintu |
 | S08 Motor dan laptop | 885–1069 | Carry camera S07, dua siklus outline putih → kosong → pengganti, matic ke manual, laptop model baru |
 | S09 Beasiswa | 1069–1180 | Surat |
@@ -61,3 +61,5 @@ S01–08: existing natural/artwork grade unchanged. S09: controlled material ric
 
 ### 2026-12-15 — Emotional Ending V4
 S13 frames 1810–2130: 2.8 s reflection (Kita mungkin tak saling mengenal. / Kisah kita pun berbeda.), 2.8 s connection (Namun, lewat sebuah kisah, / kita bisa saling memahami.), 5.1 s brand signature (Titipkan Kisah / Bagaimana dengan kisahmu?). Same approved wording, Manrope bold, warm white, terracotta, charcoal; V9 four CC0 cues unchanged relative to logo. S12 final 28 frames dissolve to charcoal; original cover unmounted, retained in source for recovery. S01–S11 and all VO/captions unchanged.
+
+**CURRENT V7:** S02/S03 shortened by 7/4 frames; S05/S06 extended by 5/6. Total 1951 frames, S07–S14 unchanged. Original visual frame mapping, VO and subtitle wording preserved; editable port DRAFT.
