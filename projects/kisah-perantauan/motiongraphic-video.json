@@ -30,31 +30,31 @@
       "id": "KisahPerantauanS01",
       "title": "S01 Opening",
       "startFrame": 0,
-      "durationInFrames": 142
+      "durationInFrames": 145
     },
     {
       "id": "KisahPerantauanS02",
       "title": "S02 Keluarga",
-      "startFrame": 142,
-      "durationInFrames": 155
+      "startFrame": 145,
+      "durationInFrames": 138
     },
     {
       "id": "KisahPerantauanS03",
       "title": "S03 Ngirit — opsi C",
-      "startFrame": 297,
-      "durationInFrames": 122
+      "startFrame": 283,
+      "durationInFrames": 107
     },
     {
       "id": "KisahPerantauanS04",
       "title": "S04 Abang boros",
-      "startFrame": 419,
-      "durationInFrames": 156
+      "startFrame": 390,
+      "durationInFrames": 180
     },
     {
       "id": "KisahPerantauanS05",
       "title": "S05 Permintaan uang",
-      "startFrame": 575,
-      "durationInFrames": 115
+      "startFrame": 570,
+      "durationInFrames": 120
     },
     {
       "id": "KisahPerantauanS06",
@@ -90,13 +90,13 @@
       "id": "KisahPerantauanS11",
       "title": "S11 Klimaks",
       "startFrame": 1402,
-      "durationInFrames": 132
+      "durationInFrames": 142
     },
     {
       "id": "KisahPerantauanS12",
       "title": "S12 Refleksi",
-      "startFrame": 1534,
-      "durationInFrames": 252
+      "startFrame": 1544,
+      "durationInFrames": 242
     },
     {
       "id": "KisahPerantauanCover",

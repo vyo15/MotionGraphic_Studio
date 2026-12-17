@@ -6,1224 +6,1170 @@
   "durationInFrames": 1951,
   "sources": [
     {
-      "file": "public/audio/voiceover/s01-s03-clean.wav",
+      "file": "public/audio/voiceover/v22-selected-vo.wav",
       "startFrame": 0,
-      "endFrame": 420,
-      "sourceStartFrame": 0,
-      "composition": "full",
-      "source": "src/Video.tsx",
-      "gain": 1,
-      "sourceSha256": "81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573",
-      "asrSha256": "0ef97a26073f3f57997a7b36ffd0c0c10af5d6b328806f09c20aa6f411ee6b50",
-      "sourceDurationMs": 13980
-    },
-    {
-      "file": "public/audio/voiceover/s04-s08-clean.wav",
-      "startFrame": 430,
-      "endFrame": 1050,
-      "sourceStartFrame": 0,
-      "composition": "full",
-      "source": "src/Video.tsx",
-      "gain": 1,
-      "sourceSha256": "0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0",
-      "asrSha256": "9583207c881f615b2766a3fcc220b985d0e3f5912d0febff348799db264dc008",
-      "sourceDurationMs": 20664
-    },
-    {
-      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
-      "startFrame": 1069,
-      "endFrame": 1532,
-      "sourceStartFrame": 0,
-      "composition": "full",
-      "source": "src/Video.tsx",
-      "gain": 1,
-      "sourceSha256": "feaa843c26906a1280bb1c567b1cbad59fe505a369ece2659e2ce00354b3c95e",
-      "asrSha256": "6f2a61e633de13ad440bbe54807bf27136c81c55f8a78bc56aefaafd1bfccf84",
-      "sourceDurationMs": 15420
-    },
-    {
-      "file": "public/audio/voiceover/s12-clean.wav",
-      "startFrame": 1534,
       "endFrame": 1776,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/Video.tsx",
       "gain": 1,
-      "sourceSha256": "75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff",
-      "asrSha256": "c2cddfb2a2c0507c1cc11c75dfa889d826ee89e9879b8a91cbc2b880f713bf1b",
-      "sourceDurationMs": 8039.999999999999
+      "sourceSha256": "8ffd3d1a16c63c031a541f1cf84d9f4325a7e0d139f3315004da3b722f45534b",
+      "asrSha256": "812478708cd35182d21505ef2274b60b0708d02d9f0aebacbf7bae40154735a5",
+      "sourceDurationMs": 59200
     }
   ],
   "words": [
     {
-      "text": "Gua",
-      "startMs": 40,
-      "endMs": 180,
-      "timestampMs": 120,
-      "confidence": 0.0810962,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "dapat",
-      "startMs": 180,
-      "endMs": 520,
-      "timestampMs": 380,
-      "confidence": 0.616409,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "beasiswa",
-      "startMs": 520,
-      "endMs": 1040,
-      "timestampMs": 580,
-      "confidence": 0.618781,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "dan",
-      "startMs": 1040,
-      "endMs": 1300,
-      "timestampMs": 1580,
-      "confidence": 0.940663,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "jualan",
-      "startMs": 1300,
-      "endMs": 1630,
-      "timestampMs": 1760,
-      "confidence": 0.890696,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "kecil-kecilan",
-      "startMs": 1630,
-      "endMs": 2530,
-      "timestampMs": 2200,
-      "confidence": 0.995434,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "demi",
-      "startMs": 2530,
-      "endMs": 2740,
-      "timestampMs": 3080,
-      "confidence": 0.960056,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "bertahan",
-      "startMs": 2740,
-      "endMs": 3260,
-      "timestampMs": 3340,
-      "confidence": 0.975101,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "hidup",
-      "startMs": 3260,
-      "endMs": 3590,
-      "timestampMs": 3740,
-      "confidence": 0.983591,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "di",
-      "startMs": 3590,
-      "endMs": 3720,
-      "timestampMs": 4000,
-      "confidence": 0.996519,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "perantawan.",
-      "startMs": 3720,
-      "endMs": 4720,
-      "timestampMs": 4160,
-      "confidence": 0.714795,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "Sebagai",
-      "startMs": 4720,
-      "endMs": 5660,
-      "timestampMs": 5780,
-      "confidence": 0.767573,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "anak",
-      "startMs": 5660,
-      "endMs": 6030,
-      "timestampMs": 6300,
-      "confidence": 0.993303,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "bungsu,",
-      "startMs": 6030,
-      "endMs": 7010,
-      "timestampMs": 6520,
-      "confidence": 0.431839,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "gua",
-      "startMs": 7010,
-      "endMs": 7180,
-      "timestampMs": 7200,
-      "confidence": 0.351855,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "cuman",
-      "startMs": 7180,
-      "endMs": 7480,
-      "timestampMs": 7380,
-      "confidence": 0.718018,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "sempat",
-      "startMs": 7480,
-      "endMs": 7900,
-      "timestampMs": 7660,
-      "confidence": 0.97395,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "ngerasain",
-      "startMs": 7900,
-      "endMs": 8380,
-      "timestampMs": 8000,
-      "confidence": 0.901704,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "masa",
-      "startMs": 8380,
-      "endMs": 8660,
-      "timestampMs": 8680,
-      "confidence": 0.555431,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "jaya",
-      "startMs": 8660,
-      "endMs": 8860,
-      "timestampMs": 8920,
-      "confidence": 0.908755,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "orang",
-      "startMs": 8860,
-      "endMs": 9170,
-      "timestampMs": 9220,
-      "confidence": 0.988077,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "tua",
-      "startMs": 9170,
-      "endMs": 9390,
-      "timestampMs": 9500,
-      "confidence": 0.984419,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "sebentar.",
-      "startMs": 9390,
-      "endMs": 10120,
-      "timestampMs": 9720,
-      "confidence": 0.916611,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "Pas",
-      "startMs": 10120,
-      "endMs": 10360,
-      "timestampMs": 11060,
-      "confidence": 0.992816,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "ekonomi",
-      "startMs": 10360,
-      "endMs": 10940,
-      "timestampMs": 11240,
-      "confidence": 0.969932,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "keluarga",
-      "startMs": 10940,
-      "endMs": 11680,
-      "timestampMs": 11820,
-      "confidence": 0.99871,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "jatuh,",
-      "startMs": 11680,
-      "endMs": 12160,
-      "timestampMs": 12200,
-      "confidence": 0.992856,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "gua",
-      "startMs": 12160,
-      "endMs": 12410,
-      "timestampMs": 12840,
-      "confidence": 0.805997,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "mati-matian",
-      "startMs": 12410,
-      "endMs": 13360,
-      "timestampMs": 13100,
-      "confidence": 0.978182,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "ngirit.",
-      "startMs": 13360,
-      "endMs": 13920,
-      "timestampMs": 13680,
-      "confidence": 0.704295,
-      "source": "public/audio/voiceover/s01-s03-clean.wav"
-    },
-    {
-      "text": "Sementara",
-      "startMs": 14393.333333333334,
-      "endMs": 14983.333333333334,
-      "timestampMs": 14453.333333333334,
-      "confidence": 0.771938,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "abang",
-      "startMs": 14983.333333333334,
-      "endMs": 15343.333333333334,
-      "timestampMs": 14953.333333333334,
-      "confidence": 0.614292,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "gue,",
-      "startMs": 15343.333333333334,
-      "endMs": 15783.333333333334,
-      "timestampMs": 15293.333333333334,
-      "confidence": 0.962837,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "anak-laki-laki",
-      "startMs": 15783.333333333334,
-      "endMs": 16373.333333333334,
-      "timestampMs": 15953.333333333334,
-      "confidence": 0.935059,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "satu-satunya",
-      "startMs": 16373.333333333334,
-      "endMs": 17023.333333333336,
-      "timestampMs": 16593.333333333336,
-      "confidence": 0.79159,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "yang",
-      "startMs": 17023.333333333336,
-      "endMs": 17243.333333333336,
-      "timestampMs": 17113.333333333336,
-      "confidence": 0.98471,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "paling",
-      "startMs": 17243.333333333336,
-      "endMs": 17583.333333333336,
-      "timestampMs": 17453.333333333336,
-      "confidence": 0.995164,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "disayang,",
-      "startMs": 17583.333333333336,
-      "endMs": 18213.333333333336,
-      "timestampMs": 17673.333333333336,
-      "confidence": 0.86987,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "hidupnya",
-      "startMs": 18213.333333333336,
-      "endMs": 18663.333333333336,
-      "timestampMs": 18313.333333333336,
-      "confidence": 0.579778,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "tetap",
-      "startMs": 18663.333333333336,
-      "endMs": 18893.333333333336,
-      "timestampMs": 18653.333333333336,
-      "confidence": 0.99574,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "boros.",
-      "startMs": 18893.333333333336,
-      "endMs": 19373.333333333336,
-      "timestampMs": 18973.333333333336,
-      "confidence": 0.987541,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "Dia",
-      "startMs": 19373.333333333336,
-      "endMs": 19753.333333333336,
-      "timestampMs": 20013.333333333336,
-      "confidence": 0.984868,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "sering",
-      "startMs": 19753.333333333336,
-      "endMs": 19943.333333333336,
-      "timestampMs": 20233.333333333336,
-      "confidence": 0.977489,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "minta",
-      "startMs": 19943.333333333336,
-      "endMs": 20253.333333333336,
-      "timestampMs": 20393.333333333336,
-      "confidence": 0.983442,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "uang",
-      "startMs": 20253.333333333336,
-      "endMs": 20503.333333333336,
-      "timestampMs": 20613.333333333336,
-      "confidence": 0.725643,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "ke",
-      "startMs": 20503.333333333336,
-      "endMs": 20623.333333333336,
-      "timestampMs": 20793.333333333336,
-      "confidence": 0.994512,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "kakak",
-      "startMs": 20623.333333333336,
-      "endMs": 20943.333333333336,
-      "timestampMs": 20933.333333333336,
-      "confidence": 0.856638,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
       "text": "gue",
-      "startMs": 20943.333333333336,
-      "endMs": 21113.333333333336,
-      "timestampMs": 21193.333333333336,
-      "confidence": 0.996763,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "dan",
-      "startMs": 21113.333333333336,
-      "endMs": 21303.333333333336,
-      "timestampMs": 21353.333333333336,
-      "confidence": 0.906943,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 21303.333333333336,
-      "endMs": 21493.333333333336,
-      "timestampMs": 21533.333333333336,
-      "confidence": 0.994486,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "juga",
-      "startMs": 21493.333333333336,
-      "endMs": 21743.333333333336,
-      "timestampMs": 21853.333333333336,
-      "confidence": 0.992756,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "dan",
-      "startMs": 21743.333333333336,
-      "endMs": 21933.333333333336,
-      "timestampMs": 22153.333333333336,
-      "confidence": 0.735589,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "gak",
-      "startMs": 21933.333333333336,
-      "endMs": 22123.333333333336,
-      "timestampMs": 22313.333333333336,
-      "confidence": 0.616124,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "pernah",
-      "startMs": 22123.333333333336,
-      "endMs": 22503.333333333336,
-      "timestampMs": 22473.333333333336,
-      "confidence": 0.999693,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "dibalikin.",
-      "startMs": 22503.333333333336,
-      "endMs": 23173.333333333336,
-      "timestampMs": 22633.333333333336,
-      "confidence": 0.869093,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "Di",
-      "startMs": 23173.333333333336,
-      "endMs": 23363.333333333336,
-      "timestampMs": 23673.333333333336,
-      "confidence": 0.960679,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "perantawan,",
-      "startMs": 23363.333333333336,
-      "endMs": 24103.333333333336,
-      "timestampMs": 23833.333333333336,
-      "confidence": 0.910029,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 24103.333333333336,
-      "endMs": 24303.333333333336,
-      "timestampMs": 24733.333333333336,
-      "confidence": 0.994002,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "ngekos",
-      "startMs": 24303.333333333336,
-      "endMs": 24683.333333333336,
-      "timestampMs": 24853.333333333336,
-      "confidence": 0.830491,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "di",
-      "startMs": 24683.333333333336,
-      "endMs": 24813.333333333336,
-      "timestampMs": 25233.333333333336,
-      "confidence": 0.979243,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "kamar",
-      "startMs": 24813.333333333336,
-      "endMs": 25143.333333333336,
-      "timestampMs": 25373.333333333336,
-      "confidence": 0.988177,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "sempit",
-      "startMs": 25143.333333333336,
-      "endMs": 25533.333333333336,
-      "timestampMs": 25593.333333333336,
-      "confidence": 0.878265,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "berdua",
-      "startMs": 25533.333333333336,
-      "endMs": 25923.333333333336,
-      "timestampMs": 25893.333333333336,
-      "confidence": 0.975082,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "sama",
-      "startMs": 25923.333333333336,
-      "endMs": 26193.333333333336,
-      "timestampMs": 26213.333333333336,
-      "confidence": 0.990596,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "temen.",
-      "startMs": 26193.333333333336,
-      "endMs": 26693.333333333336,
-      "timestampMs": 26393.333333333336,
-      "confidence": 0.998133,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "Sedangkan",
-      "startMs": 26693.333333333336,
-      "endMs": 27233.333333333336,
-      "timestampMs": 27153.333333333336,
-      "confidence": 0.925093,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "abang",
-      "startMs": 27233.333333333336,
-      "endMs": 27533.333333333336,
-      "timestampMs": 27473.333333333336,
-      "confidence": 0.990747,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 27533.333333333336,
-      "endMs": 27713.333333333336,
-      "timestampMs": 27693.333333333336,
-      "confidence": 0.998624,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "ngekos",
-      "startMs": 27713.333333333336,
-      "endMs": 28083.333333333336,
-      "timestampMs": 27813.333333333336,
-      "confidence": 0.995602,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "di",
-      "startMs": 28083.333333333336,
-      "endMs": 28193.333333333336,
-      "timestampMs": 28273.333333333336,
-      "confidence": 0.956816,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "tempat",
-      "startMs": 28193.333333333336,
-      "endMs": 28583.333333333336,
-      "timestampMs": 28393.333333333336,
-      "confidence": 0.996955,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "luas",
-      "startMs": 28583.333333333336,
-      "endMs": 28813.333333333336,
-      "timestampMs": 28693.333333333336,
-      "confidence": 0.974265,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "indirian.",
-      "startMs": 28813.333333333336,
-      "endMs": 29333.333333333336,
-      "timestampMs": 28933.333333333336,
-      "confidence": 0.14784,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "Padahal,",
-      "startMs": 29333.333333333336,
-      "endMs": 29873.333333333336,
-      "timestampMs": 29833.333333333336,
-      "confidence": 0.949582,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "motor",
-      "startMs": 29873.333333333336,
-      "endMs": 30173.333333333336,
-      "timestampMs": 30473.333333333336,
-      "confidence": 0.982666,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "sama",
-      "startMs": 30173.333333333336,
-      "endMs": 30433.333333333336,
-      "timestampMs": 30653.333333333336,
-      "confidence": 0.996987,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "laptopnya",
-      "startMs": 30433.333333333336,
-      "endMs": 31023.333333333336,
-      "timestampMs": 30933.333333333336,
-      "confidence": 0.994641,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "aja",
-      "startMs": 31023.333333333336,
-      "endMs": 31133.333333333336,
-      "timestampMs": 31313.333333333336,
-      "confidence": 0.979694,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "udah",
-      "startMs": 31133.333333333336,
-      "endMs": 31373.333333333336,
-      "timestampMs": 31473.333333333336,
-      "confidence": 0.92085,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "dua",
-      "startMs": 31373.333333333336,
-      "endMs": 31543.333333333336,
-      "timestampMs": 31673.333333333336,
-      "confidence": 0.827415,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "kali",
-      "startMs": 31543.333333333336,
-      "endMs": 31793.333333333336,
-      "timestampMs": 31873.333333333336,
-      "confidence": 0.98734,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "hilang",
-      "startMs": 31793.333333333336,
-      "endMs": 32153.333333333336,
-      "timestampMs": 32093.333333333336,
-      "confidence": 0.995448,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "karena",
-      "startMs": 32153.333333333336,
-      "endMs": 32513.333333333336,
-      "timestampMs": 32353.333333333336,
-      "confidence": 0.974135,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "dia",
-      "startMs": 32513.333333333336,
-      "endMs": 32693.333333333336,
-      "timestampMs": 32573.333333333336,
-      "confidence": 0.994067,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "lalai,",
-      "startMs": 32693.333333333336,
-      "endMs": 33223.333333333336,
-      "timestampMs": 32733.333333333336,
-      "confidence": 0.961677,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "tapi",
-      "startMs": 33223.333333333336,
-      "endMs": 33483.333333333336,
-      "timestampMs": 33513.333333333336,
-      "confidence": 0.622205,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "bapak",
-      "startMs": 33483.333333333336,
-      "endMs": 33803.333333333336,
-      "timestampMs": 33873.333333333336,
-      "confidence": 0.725748,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "tetap",
-      "startMs": 33803.333333333336,
-      "endMs": 34123.333333333336,
-      "timestampMs": 34093.333333333336,
-      "confidence": 0.989196,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "aja",
-      "startMs": 34123.333333333336,
-      "endMs": 34313.333333333336,
-      "timestampMs": 34373.333333333336,
-      "confidence": 0.962185,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "beliin.",
-      "startMs": 34313.333333333336,
-      "endMs": 34933.333333333336,
-      "timestampMs": 34573.333333333336,
-      "confidence": 0.993194,
-      "source": "public/audio/voiceover/s04-s08-clean.wav"
-    },
-    {
-      "text": "Sampai",
-      "startMs": 35693.333333333336,
-      "endMs": 36113.333333333336,
-      "timestampMs": 35753.333333333336,
-      "confidence": 0.725356,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "akhirnya",
-      "startMs": 36113.333333333336,
-      "endMs": 36563.333333333336,
-      "timestampMs": 36193.333333333336,
-      "confidence": 0.996834,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 36563.333333333336,
-      "endMs": 36763.333333333336,
-      "timestampMs": 36753.333333333336,
-      "confidence": 0.735453,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "berhasil",
-      "startMs": 36763.333333333336,
-      "endMs": 37293.333333333336,
-      "timestampMs": 36953.333333333336,
-      "confidence": 0.967676,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "startMs": 140,
+      "endMs": 210,
+      "timestampMs": 220,
+      "confidence": 0.164911,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "dapet",
-      "startMs": 37293.333333333336,
-      "endMs": 37623.333333333336,
-      "timestampMs": 37433.333333333336,
-      "confidence": 0.115815,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "startMs": 210,
+      "endMs": 620,
+      "timestampMs": 380,
+      "confidence": 0.496368,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "biasiswa",
-      "startMs": 37623.333333333336,
-      "endMs": 38133.333333333336,
-      "timestampMs": 37733.333333333336,
-      "confidence": 0.776334,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "startMs": 620,
+      "endMs": 1120,
+      "timestampMs": 780,
+      "confidence": 0.23137,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "sambil",
-      "startMs": 38133.333333333336,
-      "endMs": 38543.333333333336,
-      "timestampMs": 38353.333333333336,
-      "confidence": 0.98769,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "text": "dan",
+      "startMs": 1120,
+      "endMs": 1370,
+      "timestampMs": 1580,
+      "confidence": 0.979716,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "jualan.",
-      "startMs": 38543.333333333336,
-      "endMs": 39193.333333333336,
-      "timestampMs": 38613.333333333336,
-      "confidence": 0.880243,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "text": "jualan",
+      "startMs": 1370,
+      "endMs": 1770,
+      "timestampMs": 1840,
+      "confidence": 0.890629,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "Gue",
-      "startMs": 39193.333333333336,
-      "endMs": 39513.333333333336,
-      "timestampMs": 39693.333333333336,
-      "confidence": 0.952981,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "text": "kecil-kecilan",
+      "startMs": 1770,
+      "endMs": 2660,
+      "timestampMs": 2220,
+      "confidence": 0.993899,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "senang",
-      "startMs": 39513.333333333336,
-      "endMs": 39793.333333333336,
-      "timestampMs": 39893.333333333336,
-      "confidence": 0.992109,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "text": "demi",
+      "startMs": 2660,
+      "endMs": 2940,
+      "timestampMs": 3020,
+      "confidence": 0.960046,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "banget",
-      "startMs": 39793.333333333336,
-      "endMs": 40193.333333333336,
-      "timestampMs": 40333.333333333336,
-      "confidence": 0.999483,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
+      "text": "bertahan",
+      "startMs": 2940,
+      "endMs": 3500,
+      "timestampMs": 3300,
+      "confidence": 0.956038,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "langsung",
-      "startMs": 40193.333333333336,
-      "endMs": 40833.333333333336,
-      "timestampMs": 40713.333333333336,
-      "confidence": 0.925308,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "telefon",
-      "startMs": 40833.333333333336,
-      "endMs": 41223.333333333336,
-      "timestampMs": 41193.333333333336,
-      "confidence": 0.48206,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "bapak",
-      "startMs": 41223.333333333336,
-      "endMs": 41553.333333333336,
-      "timestampMs": 41473.333333333336,
-      "confidence": 0.63933,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "buat",
-      "startMs": 41553.333333333336,
-      "endMs": 41813.333333333336,
-      "timestampMs": 41853.333333333336,
-      "confidence": 0.916921,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "kasih",
-      "startMs": 41813.333333333336,
-      "endMs": 42163.333333333336,
-      "timestampMs": 42093.333333333336,
-      "confidence": 0.980233,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "kabar",
-      "startMs": 42163.333333333336,
-      "endMs": 42483.333333333336,
-      "timestampMs": 42293.333333333336,
-      "confidence": 0.974565,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "baik.",
-      "startMs": 42483.333333333336,
-      "endMs": 42873.333333333336,
-      "timestampMs": 42593.333333333336,
-      "confidence": 0.994907,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "Tapi",
-      "startMs": 42873.333333333336,
-      "endMs": 43193.333333333336,
-      "timestampMs": 43433.333333333336,
-      "confidence": 0.986376,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "responnya",
-      "startMs": 43193.333333333336,
-      "endMs": 43893.333333333336,
-      "timestampMs": 43793.333333333336,
-      "confidence": 0.831439,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "malah",
-      "startMs": 43893.333333333336,
-      "endMs": 44283.333333333336,
-      "timestampMs": 44213.333333333336,
-      "confidence": 0.94563,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "bilang",
-      "startMs": 44283.333333333336,
-      "endMs": 44783.333333333336,
-      "timestampMs": 44553.333333333336,
-      "confidence": 0.998759,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "\"Jangan",
-      "startMs": 44783.333333333336,
-      "endMs": 45493.333333333336,
-      "timestampMs": 44853.333333333336,
-      "confidence": 0.148623,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "lupa",
-      "startMs": 45493.333333333336,
-      "endMs": 45753.333333333336,
-      "timestampMs": 45373.333333333336,
-      "confidence": 0.99731,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "kasih",
-      "startMs": 45753.333333333336,
-      "endMs": 46193.333333333336,
-      "timestampMs": 46173.333333333336,
-      "confidence": 0.944272,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "abang.\"",
-      "startMs": 46193.333333333336,
-      "endMs": 47033.333333333336,
-      "timestampMs": 46513.333333333336,
-      "confidence": 0.757842,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "Detik",
-      "startMs": 47033.333333333336,
-      "endMs": 47653.333333333336,
-      "timestampMs": 47853.333333333336,
-      "confidence": 0.880327,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "itu",
-      "startMs": 47653.333333333336,
-      "endMs": 47863.333333333336,
-      "timestampMs": 48193.333333333336,
-      "confidence": 0.964773,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "juga",
-      "startMs": 47863.333333333336,
-      "endMs": 48263.333333333336,
-      "timestampMs": 48473.333333333336,
-      "confidence": 0.99716,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 48263.333333333336,
-      "endMs": 48573.333333333336,
-      "timestampMs": 48713.333333333336,
-      "confidence": 0.995913,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "nangis.",
-      "startMs": 48573.333333333336,
-      "endMs": 49513.333333333336,
-      "timestampMs": 48893.333333333336,
-      "confidence": 0.976787,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "Sape",
-      "startMs": 49513.333333333336,
-      "endMs": 49863.333333333336,
-      "timestampMs": 49913.333333333336,
-      "confidence": 0.590496,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "banget",
-      "startMs": 49863.333333333336,
-      "endMs": 50413.333333333336,
-      "timestampMs": 50353.333333333336,
-      "confidence": 0.997853,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "rasanya.",
-      "startMs": 50413.333333333336,
-      "endMs": 51053.333333333336,
-      "timestampMs": 50553.333333333336,
-      "confidence": 0.986141,
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav"
-    },
-    {
-      "text": "Sekarang",
-      "startMs": 51203.333333333336,
-      "endMs": 51913.333333333336,
-      "timestampMs": 51333.333333333336,
-      "confidence": 0.739564,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "gue",
-      "startMs": 51913.333333333336,
-      "endMs": 52213.333333333336,
-      "timestampMs": 52093.333333333336,
-      "confidence": 0.873484,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "memaafkan,",
-      "startMs": 52213.333333333336,
-      "endMs": 53333.333333333336,
-      "timestampMs": 52273.333333333336,
-      "confidence": 0.863184,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "mungkin",
-      "startMs": 53333.333333333336,
-      "endMs": 53783.333333333336,
-      "timestampMs": 53793.333333333336,
-      "confidence": 0.891863,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "ada",
-      "startMs": 53783.333333333336,
-      "endMs": 54003.333333333336,
-      "timestampMs": 53993.333333333336,
-      "confidence": 0.994443,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "alasan",
-      "startMs": 54003.333333333336,
-      "endMs": 54453.333333333336,
-      "timestampMs": 54193.333333333336,
-      "confidence": 0.993364,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "hidup",
+      "startMs": 3500,
+      "endMs": 3850,
+      "timestampMs": 3680,
+      "confidence": 0.9826,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "di",
-      "startMs": 54453.333333333336,
-      "endMs": 54533.333333333336,
-      "timestampMs": 54533.333333333336,
-      "confidence": 0.640496,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 3850,
+      "endMs": 4010,
+      "timestampMs": 3920,
+      "confidence": 0.991841,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "balik",
-      "startMs": 54533.333333333336,
-      "endMs": 54793.333333333336,
-      "timestampMs": 54693.333333333336,
-      "confidence": 0.81911,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "perantawan.",
+      "startMs": 4010,
+      "endMs": 4820,
+      "timestampMs": 4100,
+      "confidence": 0.785265,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "sikap",
-      "startMs": 54793.333333333336,
-      "endMs": 54993.333333333336,
-      "timestampMs": 54913.333333333336,
-      "confidence": 0.866443,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "Sebagai",
+      "startMs": 4820,
+      "endMs": 5480,
+      "timestampMs": 5140,
+      "confidence": 0.512782,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "bapak",
-      "startMs": 54993.333333333336,
-      "endMs": 55273.333333333336,
-      "timestampMs": 55253.333333333336,
-      "confidence": 0.418516,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "anak",
+      "startMs": 5480,
+      "endMs": 5860,
+      "timestampMs": 5620,
+      "confidence": 0.996628,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "yang",
-      "startMs": 55273.333333333336,
-      "endMs": 55453.333333333336,
-      "timestampMs": 55453.333333333336,
-      "confidence": 0.966566,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    },
-    {
-      "text": "gak",
-      "startMs": 55453.333333333336,
-      "endMs": 55623.333333333336,
-      "timestampMs": 55573.333333333336,
-      "confidence": 0.428497,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "bungsu,",
+      "startMs": 5860,
+      "endMs": 6560,
+      "timestampMs": 5840,
+      "confidence": 0.479249,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "gue",
-      "startMs": 55623.333333333336,
-      "endMs": 55763.333333333336,
-      "timestampMs": 55693.333333333336,
-      "confidence": 0.942449,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 6560,
+      "endMs": 6740,
+      "timestampMs": 6600,
+      "confidence": 0.898642,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "pahamin,",
-      "startMs": 55763.333333333336,
-      "endMs": 56713.333333333336,
-      "timestampMs": 55913.333333333336,
-      "confidence": 0.915258,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "cuma",
+      "startMs": 6740,
+      "endMs": 6980,
+      "timestampMs": 6820,
+      "confidence": 0.530128,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
-      "text": "tapi",
-      "startMs": 56713.333333333336,
-      "endMs": 57323.333333333336,
-      "timestampMs": 56993.333333333336,
-      "confidence": 0.69265,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "text": "sempat",
+      "startMs": 6980,
+      "endMs": 7340,
+      "timestampMs": 7000,
+      "confidence": 0.980537,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ngerasain",
+      "startMs": 7340,
+      "endMs": 7880,
+      "timestampMs": 7300,
+      "confidence": 0.72319,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "masa",
+      "startMs": 7880,
+      "endMs": 8120,
+      "timestampMs": 7940,
+      "confidence": 0.638157,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "jaya",
+      "startMs": 8120,
+      "endMs": 8360,
+      "timestampMs": 8160,
+      "confidence": 0.949512,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "orang",
+      "startMs": 8360,
+      "endMs": 8660,
+      "timestampMs": 8440,
+      "confidence": 0.97907,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "tua",
+      "startMs": 8660,
+      "endMs": 8840,
+      "timestampMs": 8700,
+      "confidence": 0.966937,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sebentar.",
+      "startMs": 8840,
+      "endMs": 9440,
+      "timestampMs": 8860,
+      "confidence": 0.866983,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Pas",
+      "startMs": 9440,
+      "endMs": 9640,
+      "timestampMs": 9720,
+      "confidence": 0.972815,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ekonomi",
+      "startMs": 9640,
+      "endMs": 10100,
+      "timestampMs": 9900,
+      "confidence": 0.985203,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "keluarga",
+      "startMs": 10100,
+      "endMs": 10630,
+      "timestampMs": 10380,
+      "confidence": 0.997933,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "jatuh,",
+      "startMs": 10630,
+      "endMs": 11080,
+      "timestampMs": 10700,
+      "confidence": 0.951863,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 11080,
+      "endMs": 11280,
+      "timestampMs": 11420,
+      "confidence": 0.989899,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "mati-matian",
+      "startMs": 11280,
+      "endMs": 12000,
+      "timestampMs": 11620,
+      "confidence": 0.98219,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ngirit.",
+      "startMs": 12000,
+      "endMs": 12700,
+      "timestampMs": 12140,
+      "confidence": 0.724276,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Sementara",
+      "startMs": 12700,
+      "endMs": 13540,
+      "timestampMs": 13160,
+      "confidence": 0.870342,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "abang",
+      "startMs": 13540,
+      "endMs": 14010,
+      "timestampMs": 13800,
+      "confidence": 0.864779,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue,",
+      "startMs": 14010,
+      "endMs": 14630,
+      "timestampMs": 14200,
+      "confidence": 0.998647,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "anak",
+      "startMs": 14630,
+      "endMs": 14770,
+      "timestampMs": 14820,
+      "confidence": 0.966421,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "laki-laki",
+      "startMs": 14770,
+      "endMs": 15390,
+      "timestampMs": 15000,
+      "confidence": 0.921116,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "satu-satunya",
+      "startMs": 15390,
+      "endMs": 16070,
+      "timestampMs": 15660,
+      "confidence": 0.867944,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 16070,
+      "endMs": 16330,
+      "timestampMs": 16260,
+      "confidence": 0.994698,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "paling",
+      "startMs": 16330,
+      "endMs": 16710,
+      "timestampMs": 16480,
+      "confidence": 0.999268,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "disayang,",
+      "startMs": 16710,
+      "endMs": 17340,
+      "timestampMs": 16680,
+      "confidence": 0.93886,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "hidupnya",
+      "startMs": 17340,
+      "endMs": 17950,
+      "timestampMs": 17720,
+      "confidence": 0.989359,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "tetap",
+      "startMs": 17950,
+      "endMs": 18330,
+      "timestampMs": 18100,
+      "confidence": 0.998251,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "boros.",
+      "startMs": 18330,
+      "endMs": 19000,
+      "timestampMs": 18460,
+      "confidence": 0.982129,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Dia",
+      "startMs": 19000,
+      "endMs": 19210,
+      "timestampMs": 19360,
+      "confidence": 0.977478,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sering",
+      "startMs": 19210,
+      "endMs": 19630,
+      "timestampMs": 19540,
+      "confidence": 0.984237,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "minta",
+      "startMs": 19630,
+      "endMs": 19980,
+      "timestampMs": 19700,
+      "confidence": 0.903074,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "uang",
+      "startMs": 19980,
+      "endMs": 20320,
+      "timestampMs": 20060,
+      "confidence": 0.989551,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ke",
+      "startMs": 20320,
+      "endMs": 20450,
+      "timestampMs": 20280,
+      "confidence": 0.998045,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kakak",
+      "startMs": 20450,
+      "endMs": 20750,
+      "timestampMs": 20380,
+      "confidence": 0.960536,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 20750,
+      "endMs": 20960,
+      "timestampMs": 20740,
+      "confidence": 0.99883,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dan",
+      "startMs": 20960,
+      "endMs": 21170,
+      "timestampMs": 20960,
+      "confidence": 0.783853,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 21170,
+      "endMs": 21380,
+      "timestampMs": 21180,
+      "confidence": 0.994875,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "juga",
+      "startMs": 21380,
+      "endMs": 21820,
+      "timestampMs": 21480,
+      "confidence": 0.998323,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dan",
+      "startMs": 21820,
+      "endMs": 21920,
+      "timestampMs": 21940,
+      "confidence": 0.540948,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gak",
+      "startMs": 21920,
+      "endMs": 22180,
+      "timestampMs": 22100,
+      "confidence": 0.72838,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "pernah",
+      "startMs": 22180,
+      "endMs": 22510,
+      "timestampMs": 22320,
+      "confidence": 0.999504,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dibalikin.",
+      "startMs": 22510,
+      "endMs": 23120,
+      "timestampMs": 22500,
+      "confidence": 0.821913,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Di",
+      "startMs": 23120,
+      "endMs": 23370,
+      "timestampMs": 23480,
+      "confidence": 0.949095,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "perantawan,",
+      "startMs": 23370,
+      "endMs": 24020,
+      "timestampMs": 23640,
+      "confidence": 0.987664,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 24020,
+      "endMs": 24270,
+      "timestampMs": 24520,
+      "confidence": 0.992733,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ngekos",
+      "startMs": 24270,
+      "endMs": 24590,
+      "timestampMs": 24660,
+      "confidence": 0.90713,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "di",
+      "startMs": 24590,
+      "endMs": 24760,
+      "timestampMs": 25020,
+      "confidence": 0.987549,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kamar",
+      "startMs": 24760,
+      "endMs": 25070,
+      "timestampMs": 25180,
+      "confidence": 0.987871,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sempit",
+      "startMs": 25070,
+      "endMs": 25460,
+      "timestampMs": 25400,
+      "confidence": 0.902453,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "berdua",
+      "startMs": 25460,
+      "endMs": 25810,
+      "timestampMs": 25680,
+      "confidence": 0.983203,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sama",
+      "startMs": 25810,
+      "endMs": 26130,
+      "timestampMs": 26020,
+      "confidence": 0.983558,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "temen.",
+      "startMs": 26130,
+      "endMs": 26680,
+      "timestampMs": 26200,
+      "confidence": 0.997543,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Sedangkan",
+      "startMs": 26680,
+      "endMs": 27250,
+      "timestampMs": 27140,
+      "confidence": 0.808246,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "abang",
+      "startMs": 27250,
+      "endMs": 27570,
+      "timestampMs": 27480,
+      "confidence": 0.990129,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 27570,
+      "endMs": 27760,
+      "timestampMs": 27680,
+      "confidence": 0.99866,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ngekos",
+      "startMs": 27760,
+      "endMs": 28190,
+      "timestampMs": 27800,
+      "confidence": 0.995469,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "di",
+      "startMs": 28190,
+      "endMs": 28250,
+      "timestampMs": 28280,
+      "confidence": 0.969917,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "tempat",
+      "startMs": 28250,
+      "endMs": 28630,
+      "timestampMs": 28400,
+      "confidence": 0.995862,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "luas",
+      "startMs": 28630,
+      "endMs": 28880,
+      "timestampMs": 28700,
+      "confidence": 0.986649,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "indirian.",
+      "startMs": 28880,
+      "endMs": 29500,
+      "timestampMs": 28920,
+      "confidence": 0.366729,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Padahal",
+      "startMs": 29660,
+      "endMs": 29880,
+      "timestampMs": 29800,
+      "confidence": 0.890733,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "motor",
+      "startMs": 29880,
+      "endMs": 30160,
+      "timestampMs": 30480,
+      "confidence": 0.710887,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sama",
+      "startMs": 30160,
+      "endMs": 30380,
+      "timestampMs": 30660,
+      "confidence": 0.991106,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "laptopnya",
+      "startMs": 30380,
+      "endMs": 30900,
+      "timestampMs": 30920,
+      "confidence": 0.992849,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "aja",
+      "startMs": 30900,
+      "endMs": 31030,
+      "timestampMs": 31320,
+      "confidence": 0.947242,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "udah",
+      "startMs": 31030,
+      "endMs": 31250,
+      "timestampMs": 31480,
+      "confidence": 0.888447,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dua",
+      "startMs": 31250,
+      "endMs": 31410,
+      "timestampMs": 31660,
+      "confidence": 0.832244,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kali",
+      "startMs": 31410,
+      "endMs": 31630,
+      "timestampMs": 31880,
+      "confidence": 0.988913,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "hilang",
+      "startMs": 31630,
+      "endMs": 31950,
+      "timestampMs": 32100,
+      "confidence": 0.996881,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "karena",
+      "startMs": 31950,
+      "endMs": 32280,
+      "timestampMs": 32380,
+      "confidence": 0.977966,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dia",
+      "startMs": 32280,
+      "endMs": 32440,
+      "timestampMs": 32580,
+      "confidence": 0.994126,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "lalai.",
+      "startMs": 32440,
+      "endMs": 33000,
+      "timestampMs": 32740,
+      "confidence": 0.970377,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Tapi",
+      "startMs": 33000,
+      "endMs": 33370,
+      "timestampMs": 33520,
+      "confidence": 0.987551,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "bapak",
+      "startMs": 33370,
+      "endMs": 33730,
+      "timestampMs": 33880,
+      "confidence": 0.747948,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "tetap",
+      "startMs": 33730,
+      "endMs": 34100,
+      "timestampMs": 34080,
+      "confidence": 0.989438,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "aja",
+      "startMs": 34100,
+      "endMs": 34280,
+      "timestampMs": 34380,
+      "confidence": 0.965814,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "beliin.",
+      "startMs": 34280,
+      "endMs": 35000,
+      "timestampMs": 34580,
+      "confidence": 0.992961,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Sampai",
+      "startMs": 35000,
+      "endMs": 35700,
+      "timestampMs": 35760,
+      "confidence": 0.779545,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "akhirnya,",
+      "startMs": 35700,
+      "endMs": 36150,
+      "timestampMs": 36200,
+      "confidence": 0.998352,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 36150,
+      "endMs": 36370,
+      "timestampMs": 36760,
+      "confidence": 0.990458,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "berhasil",
+      "startMs": 36370,
+      "endMs": 36940,
+      "timestampMs": 36960,
+      "confidence": 0.982508,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dapet",
+      "startMs": 36940,
+      "endMs": 37300,
+      "timestampMs": 37440,
+      "confidence": 0.757086,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "biasiswa",
+      "startMs": 37300,
+      "endMs": 37870,
+      "timestampMs": 37760,
+      "confidence": 0.941454,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sambil",
+      "startMs": 37870,
+      "endMs": 38310,
+      "timestampMs": 38380,
+      "confidence": 0.992175,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "jualan.",
+      "startMs": 38310,
+      "endMs": 39040,
+      "timestampMs": 38620,
+      "confidence": 0.990724,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Gue",
+      "startMs": 39040,
+      "endMs": 39460,
+      "timestampMs": 39740,
+      "confidence": 0.979228,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "senang",
+      "startMs": 39460,
+      "endMs": 39670,
+      "timestampMs": 39980,
+      "confidence": 0.993141,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "banget",
+      "startMs": 39670,
+      "endMs": 40100,
+      "timestampMs": 40460,
+      "confidence": 0.999112,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "langsung",
+      "startMs": 40100,
+      "endMs": 40660,
+      "timestampMs": 40700,
+      "confidence": 0.967998,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "telepon",
+      "startMs": 40660,
+      "endMs": 41150,
+      "timestampMs": 41060,
+      "confidence": 0.865024,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "bapak",
+      "startMs": 41150,
+      "endMs": 41500,
+      "timestampMs": 41380,
+      "confidence": 0.981433,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "buat",
+      "startMs": 41500,
+      "endMs": 41900,
+      "timestampMs": 41820,
+      "confidence": 0.934893,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kasih",
+      "startMs": 41900,
+      "endMs": 42160,
+      "timestampMs": 42080,
+      "confidence": 0.983611,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kabar",
+      "startMs": 42160,
+      "endMs": 42480,
+      "timestampMs": 42280,
+      "confidence": 0.883026,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "baik.",
+      "startMs": 42480,
+      "endMs": 42840,
+      "timestampMs": 42640,
+      "confidence": 0.993904,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Tapi",
+      "startMs": 42840,
+      "endMs": 43170,
+      "timestampMs": 43440,
+      "confidence": 0.986792,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "responnya",
+      "startMs": 43170,
+      "endMs": 43860,
+      "timestampMs": 43800,
+      "confidence": 0.787832,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "malah",
+      "startMs": 43860,
+      "endMs": 44240,
+      "timestampMs": 44220,
+      "confidence": 0.951935,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "bilang.",
+      "startMs": 44240,
+      "endMs": 44840,
+      "timestampMs": 44520,
+      "confidence": 0.997611,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Jangan",
+      "startMs": 44840,
+      "endMs": 45500,
+      "timestampMs": 44900,
+      "confidence": 0.54922,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "lupa",
+      "startMs": 45500,
+      "endMs": 45990,
+      "timestampMs": 45360,
+      "confidence": 0.997652,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "kasih",
+      "startMs": 45990,
+      "endMs": 46320,
+      "timestampMs": 46180,
+      "confidence": 0.884113,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "abang.",
+      "startMs": 46320,
+      "endMs": 46840,
+      "timestampMs": 46500,
+      "confidence": 0.977998,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Detik",
+      "startMs": 46840,
+      "endMs": 47700,
+      "timestampMs": 47880,
+      "confidence": 0.43904,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "itu",
+      "startMs": 47700,
+      "endMs": 47720,
+      "timestampMs": 48140,
+      "confidence": 0.995837,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "juga",
+      "startMs": 47720,
+      "endMs": 48160,
+      "timestampMs": 48540,
+      "confidence": 0.997786,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 48160,
+      "endMs": 48490,
+      "timestampMs": 49060,
+      "confidence": 0.759736,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "nangis",
+      "startMs": 48490,
+      "endMs": 49150,
+      "timestampMs": 49260,
+      "confidence": 0.983723,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "cape",
+      "startMs": 49150,
+      "endMs": 49590,
+      "timestampMs": 50260,
+      "confidence": 0.53792,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "banget",
+      "startMs": 49590,
+      "endMs": 50280,
+      "timestampMs": 50660,
+      "confidence": 0.945444,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "rasanya.",
+      "startMs": 50280,
+      "endMs": 51360,
+      "timestampMs": 50880,
+      "confidence": 0.575237,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Sekarang",
+      "startMs": 51360,
+      "endMs": 52140,
+      "timestampMs": 51760,
+      "confidence": 0.992212,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 52140,
+      "endMs": 52310,
+      "timestampMs": 52240,
+      "confidence": 0.980062,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "memaafkan.",
+      "startMs": 52310,
+      "endMs": 53360,
+      "timestampMs": 52400,
+      "confidence": 0.703901,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Mungkin",
+      "startMs": 53360,
+      "endMs": 53770,
+      "timestampMs": 53680,
+      "confidence": 0.985774,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "ada",
+      "startMs": 53770,
+      "endMs": 53950,
+      "timestampMs": 54000,
+      "confidence": 0.99855,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "alasan",
+      "startMs": 53950,
+      "endMs": 54340,
+      "timestampMs": 54200,
+      "confidence": 0.997465,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "dibalik",
+      "startMs": 54340,
+      "endMs": 54700,
+      "timestampMs": 54580,
+      "confidence": 0.887202,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "sikap",
+      "startMs": 54700,
+      "endMs": 54980,
+      "timestampMs": 54900,
+      "confidence": 0.84781,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "bapak",
+      "startMs": 54980,
+      "endMs": 55270,
+      "timestampMs": 55240,
+      "confidence": 0.986634,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "yang",
+      "startMs": 55270,
+      "endMs": 55500,
+      "timestampMs": 55460,
+      "confidence": 0.99281,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gak",
+      "startMs": 55500,
+      "endMs": 55680,
+      "timestampMs": 55580,
+      "confidence": 0.920131,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "gue",
+      "startMs": 55680,
+      "endMs": 55860,
+      "timestampMs": 55700,
+      "confidence": 0.962043,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "pahamin.",
+      "startMs": 55860,
+      "endMs": 56360,
+      "timestampMs": 55900,
+      "confidence": 0.986849,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
+    },
+    {
+      "text": "Tapi",
+      "startMs": 56360,
+      "endMs": 56710,
+      "timestampMs": 57020,
+      "confidence": 0.901447,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "sesaknya",
-      "startMs": 57323.333333333336,
-      "endMs": 57603.333333333336,
-      "timestampMs": 57553.333333333336,
-      "confidence": 0.658598,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 56710,
+      "endMs": 57380,
+      "timestampMs": 57540,
+      "confidence": 0.627083,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "masih",
-      "startMs": 57603.333333333336,
-      "endMs": 57893.333333333336,
-      "timestampMs": 57993.333333333336,
-      "confidence": 0.989162,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 57380,
+      "endMs": 57590,
+      "timestampMs": 58000,
+      "confidence": 0.995213,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "keingat",
-      "startMs": 57893.333333333336,
-      "endMs": 58283.333333333336,
-      "timestampMs": 58133.333333333336,
-      "confidence": 0.613606,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 57590,
+      "endMs": 58090,
+      "timestampMs": 58140,
+      "confidence": 0.676746,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "sampai",
-      "startMs": 58283.333333333336,
-      "endMs": 58663.333333333336,
-      "timestampMs": 58513.333333333336,
-      "confidence": 0.755844,
-      "source": "public/audio/voiceover/s12-clean.wav"
+      "startMs": 58090,
+      "endMs": 58470,
+      "timestampMs": 58500,
+      "confidence": 0.78171,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     },
     {
       "text": "sekarang.",
-      "startMs": 58663.333333333336,
-      "endMs": 59173.333333333336,
-      "timestampMs": 58873.333333333336,
-      "confidence": 0.999464,
-      "source": "public/audio/voiceover/s12-clean.wav"
-    }
-  ],
-  "timingReview": [
-    {
-      "source": "public/audio/voiceover/s09-s11-pacing-draft.wav",
-      "text": "rasanya.",
-      "originalStartMs": 14780,
-      "originalEndMs": 15480,
-      "proposedEndMs": 15420,
-      "reason": "ASR end beyond physical audio EOF; listen and correct before apply"
-    },
-    {
-      "source": "public/audio/voiceover/s12-clean.wav",
-      "text": "sekarang.",
-      "originalStartMs": 7530,
-      "originalEndMs": 8080,
-      "proposedEndMs": 8039.999999999999,
-      "reason": "ASR end beyond physical audio EOF; listen and correct before apply"
+      "startMs": 58470,
+      "endMs": 59160,
+      "timestampMs": 58860,
+      "confidence": 0.999531,
+      "source": "public/audio/voiceover/v22-selected-vo.wav"
     }
   ],
   "issues": []

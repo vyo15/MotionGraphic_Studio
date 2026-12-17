@@ -1,4 +1,16 @@
-# CURRENT V7 — reviewed concept, editable source port DRAFT
+# V23 — semantic motion retiming (DRAFT)
+
+V22 audio and 40 subtitle cues are byte-identical. Scene boundaries and closing unchanged. Anchor values in src/config/SemanticMotionV23.ts are global V22 frames mapped to each existing world, using the same underlying easing. Captions/ASR remain provisional, not actual word verified.
+
+S01 packing to parcel reveal on jualan/bertahan hidup. S02 photo hold. S03 reach before ngirit, wallet opens during phrase, money hold. S04 gesture and settle on narrative clauses. S05 notification on minta uang, glance on gak pernah dibalikin. S06/07 source unchanged (4-frame narration lead retained). S08 first loss starts frame 934; second 965; final replacement 997. S09 raise letter at scholarship, return during sambil jualan. S10 raise/tap/connect on telepon Bapak and kabar baik. S11 preserve 24-frame hold [1405,1429), lower HP after VO onset, rest by Capek banget. S12 release arm then gaze toward family photo during reflection; terminal frame 692 remains exact closing pose.
+
+No SFX, VO, music, caption style or motion geometry changed.
+
+# CURRENT V22 — VO-led emotional delivery DRAFT
+
+Selected V22 audio (five new, four kept), 1951 frames, no SFX, Undertow V17 A based mix. Scene boundaries [0, 145, 283, 390, 570, 690, 807, 885, 1069, 1180, 1402, 1544, 1786, 1876, 1951]. Captions follow selected audio, 44px/600, 1–2 lines, no old smart-gap fade clock. 24-frame emotional hold remains [1405,1429); S12 starts 1544 to accommodate actual S11 VO; closing unchanged. Native ASR/listening/spatial review pending. Earlier sections below historical.
+
+# Historical V7 — reviewed concept, editable source port DRAFT
 Four exact EDL edits (150 −7, 310 −4, 696 +5, 801 +6 source frames). S07–S14 and 24-frame emotional hold unchanged. 1951 frames; Undertow V6 mix unchanged. No component/final ACC inferred.
 
 # Current scope — Emotional Pacing V1 (2026-12-16)

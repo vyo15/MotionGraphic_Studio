@@ -1,277 +1,287 @@
 {
-  "status": "ASR_CANDIDATE_UNVERIFIED",
-  "source": "production/VO-TIMELINE.json",
-  "notes": "User ACC 2026-12-14 for source VO and existing clean cinematic subtitle baseline; explicit timing/emotional refinement requested. Current candidate preserves wording, typography, palette, existing accent phrases, fade, audio and duration. Four current WAV hashes matched VO-TIMELINE. ASR remains candidate (word outside playback: rasanya; final EOF timing review), acoustic frame RMS and dialogue EDL used to identify pauses and split anchor. No new sync/final ACC; listening/native review pending.",
+  "status": "ACOUSTIC_ALIGNMENT_CANDIDATE_UNVERIFIED",
+  "source": "production/v22-vo-selection.json",
+  "notes": "V22 chosen audio samples unchanged. New phrase clocks from acoustic spectral DTW against former same-text recordings, refined at measured quiet intervals; kept groups reuse former candidate cue clock. No new ASR or word-level listening verification. 44px Inter 600 / 700 accent; 1–2 lines; same palette, no shadow, center 520/1505. Review native timing and contrast.",
   "cues": [
     {
-      "start": 1,
-      "end": 31,
+      "start": 4,
+      "end": 36,
       "text": "Gue dapat beasiswa",
-      "accent": "beasiswa"
+      "accent": "beasiswa",
+      "palette": "warm"
     },
     {
-      "start": 31,
+      "start": 36,
       "end": 76,
       "text": "dan jualan kecil-kecilan",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 76,
-      "end": 142,
+      "end": 141,
       "text": "demi bertahan hidup\ndi perantauan.",
-      "accent": "bertahan hidup"
+      "accent": "bertahan hidup",
+      "palette": "warm"
     },
     {
-      "start": 161,
-      "end": 203,
+      "start": 150,
+      "end": 189,
       "text": "Sebagai anak bungsu,",
       "accent": "anak bungsu",
-      "sourceStart": 168,
-      "sourceEnd": 210
+      "palette": "photo"
     },
     {
-      "start": 203,
-      "end": 244,
+      "start": 194,
+      "end": 230,
       "text": "gue cuma sempat ngerasain",
       "accent": "",
-      "sourceStart": 210,
-      "sourceEnd": 251
+      "palette": "photo"
     },
     {
-      "start": 244,
-      "end": 297,
+      "start": 230,
+      "end": 277,
       "text": "masa jaya orang tua sebentar.",
       "accent": "masa jaya",
-      "sourceStart": 251,
-      "sourceEnd": 304
+      "palette": "photo"
     },
     {
-      "start": 316,
-      "end": 354,
+      "start": 288,
+      "end": 321,
       "text": "Pas ekonomi keluarga jatuh,",
       "accent": "jatuh",
-      "sourceStart": 327,
-      "sourceEnd": 365
+      "palette": "warm"
     },
     {
-      "start": 354,
-      "end": 407,
+      "start": 321,
+      "end": 371,
       "text": "gue mati-matian ngirit.",
       "accent": "mati-matian",
-      "sourceStart": 365,
-      "sourceEnd": 418
+      "palette": "warm"
     },
     {
-      "start": 421,
-      "end": 463,
+      "start": 393,
+      "end": 438,
       "text": "Sementara abang gue,",
       "accent": "",
-      "sourceStart": 432,
-      "sourceEnd": 474
+      "palette": "warm"
     },
     {
-      "start": 463,
-      "end": 500,
+      "start": 440,
+      "end": 485,
       "text": "anak laki-laki satu-satunya",
       "accent": "",
-      "sourceStart": 474,
-      "sourceEnd": 511
+      "palette": "warm"
     },
     {
-      "start": 500,
-      "end": 535,
+      "start": 485,
+      "end": 516,
       "text": "yang paling disayang,",
       "accent": "paling disayang",
-      "sourceStart": 511,
-      "sourceEnd": 546
+      "palette": "warm"
     },
     {
-      "start": 535,
-      "end": 570,
+      "start": 527,
+      "end": 563,
       "text": "hidupnya tetap boros.",
       "accent": "boros",
-      "sourceStart": 546,
-      "sourceEnd": 581
+      "palette": "warm"
     },
     {
       "start": 575,
-      "end": 604,
+      "end": 597,
       "text": "Dia sering minta uang",
       "accent": "",
-      "sourceStart": 586,
-      "sourceEnd": 615
+      "palette": "warm"
     },
     {
-      "start": 604,
+      "start": 597,
       "end": 641,
       "text": "ke kakak gue dan gue juga,",
       "accent": "",
-      "sourceStart": 615,
-      "sourceEnd": 652
+      "palette": "warm"
     },
     {
       "start": 641,
-      "end": 684,
+      "end": 688,
       "text": "dan gak pernah dibalikin.",
       "accent": "gak pernah dibalikin",
-      "sourceStart": 652,
-      "sourceEnd": 695
+      "palette": "warm"
     },
     {
       "start": 693,
       "end": 717,
       "text": "Di perantauan,",
       "accent": "",
-      "sourceStart": 699,
-      "sourceEnd": 723
+      "palette": "warm"
     },
     {
       "start": 717,
       "end": 760,
       "text": "gue ngekos di kamar sempit",
       "accent": "kamar sempit",
-      "sourceStart": 723,
-      "sourceEnd": 766
+      "palette": "warm"
     },
     {
       "start": 760,
       "end": 801,
       "text": "berdua sama temen.",
       "accent": "",
-      "sourceStart": 766,
-      "sourceEnd": 801
+      "palette": "warm"
     },
     {
       "start": 803,
       "end": 831,
       "text": "Sedangkan abang gue",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 831,
       "end": 880,
       "text": "ngekos di tempat\nluas sendirian.",
-      "accent": "luas sendirian"
+      "accent": "luas sendirian",
+      "palette": "warm"
     },
     {
       "start": 890,
       "end": 934,
-      "text": "Padahal, motor sama\nlaptopnya aja",
-      "accent": ""
+      "text": "Padahal, motor\nsama laptopnya aja",
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 934,
       "end": 965,
       "text": "udah dua kali hilang",
-      "accent": "dua kali hilang"
+      "accent": "dua kali hilang",
+      "palette": "warm"
     },
     {
       "start": 965,
       "end": 997,
       "text": "karena dia lalai.",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 997,
       "end": 1049,
       "text": "Tapi, Bapak tetap aja beliin.",
-      "accent": "tetap aja beliin"
+      "accent": "tetap aja beliin",
+      "palette": "warm"
     },
     {
       "start": 1071,
       "end": 1100,
       "text": "Sampai akhirnya,",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 1100,
       "end": 1147,
       "text": "gue berhasil dapat beasiswa",
-      "accent": "berhasil"
+      "accent": "berhasil",
+      "palette": "warm"
     },
     {
       "start": 1147,
-      "end": 1178,
+      "end": 1177,
       "text": "sambil jualan.",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
-      "start": 1184,
-      "end": 1208,
+      "start": 1186,
+      "end": 1211,
       "text": "Gue senang banget,",
-      "accent": "senang banget"
+      "accent": "senang banget",
+      "palette": "warm"
     },
     {
-      "start": 1208,
-      "end": 1248,
+      "start": 1211,
+      "end": 1245,
       "text": "langsung telepon Bapak",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
-      "start": 1248,
+      "start": 1245,
       "end": 1284,
       "text": "buat kasih kabar baik.",
-      "accent": "kabar baik"
+      "accent": "kabar baik",
+      "palette": "warm"
     },
     {
       "start": 1295,
       "end": 1344,
       "text": "Tapi, responnya malah bilang:",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 1344,
       "end": 1379,
       "text": "\"Jangan lupa",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 1379,
       "end": 1405,
       "text": "kasih abang.\"",
-      "accent": "kasih abang"
+      "accent": "kasih abang",
+      "palette": "warm"
     },
     {
       "start": 1429,
-      "end": 1483,
+      "end": 1495,
       "text": "Detik itu juga, gue nangis.",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
-      "start": 1493,
-      "end": 1532,
+      "start": 1503,
+      "end": 1541,
       "text": "Capek banget rasanya.",
-      "accent": "Capek banget"
+      "accent": "Capek banget",
+      "palette": "warm"
     },
     {
-      "start": 1536,
-      "end": 1597,
+      "start": 1547,
+      "end": 1589,
       "text": "Sekarang, gue memaafkan.",
-      "accent": "memaafkan"
+      "accent": "memaafkan",
+      "palette": "warm"
     },
     {
       "start": 1597,
       "end": 1658,
       "text": "Mungkin ada alasan\ndi balik sikap Bapak",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 1658,
       "end": 1701,
       "text": "yang gak gue pahamin.",
-      "accent": ""
+      "accent": "",
+      "palette": "warm"
     },
     {
       "start": 1701,
       "end": 1748,
       "text": "Tapi, sesaknya masih keingat",
-      "accent": "sesaknya"
+      "accent": "sesaknya",
+      "palette": "photo"
     },
     {
       "start": 1748,
-      "end": 1776,
+      "end": 1775,
       "text": "sampai sekarang.",
-      "accent": ""
+      "accent": "",
+      "palette": "photo"
     }
   ]
 }

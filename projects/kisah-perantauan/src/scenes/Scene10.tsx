@@ -1,5 +1,7 @@
 import React from 'react';
-import {AbsoluteFill,Interactive,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,useCurrentFrame} from 'remotion';
+import manifest from '../../motiongraphic-video.json';
+import {semanticMotionFrame} from '../config/SemanticMotionV23';
 import {CinematicGrade} from '../components/CinematicGrade';
 import {EndingCinematicWorld} from '../components/EndingCinematicWorld';
-export const Scene10:React.FC=()=>{const frame=useCurrentFrame();return <AbsoluteFill><CinematicGrade look="opening" endingFrame={frame+1180}><EndingCinematicWorld frame={frame+111}/></CinematicGrade></AbsoluteFill>;};
+export const Scene10:React.FC=()=>{const local=useCurrentFrame();const f=semanticMotionFrame(10,local+manifest.segments[9].startFrame);return <AbsoluteFill><CinematicGrade look="opening" endingFrame={f+manifest.segments[8].startFrame}><EndingCinematicWorld frame={f}/></CinematicGrade></AbsoluteFill>;};

@@ -5,83 +5,83 @@
     {
       "scene": "S01 Opening",
       "startFrame": 0,
-      "endFrame": 142,
+      "endFrame": 145,
       "text": "Gue dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantauan.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft cut at existing phrase cue; word/listening sync not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S02 Keluarga",
-      "startFrame": 142,
-      "endFrame": 297,
+      "startFrame": 145,
+      "endFrame": 283,
       "text": "Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft cut at existing phrase cue; word/listening sync not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S03 Ngirit — opsi C",
-      "startFrame": 297,
-      "endFrame": 419,
+      "startFrame": 283,
+      "endFrame": 390,
       "text": "Pas ekonomi keluarga jatuh, gue mati-matian ngirit.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft cut at existing phrase cue; word/listening sync not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S04 Abang boros",
-      "startFrame": 419,
-      "endFrame": 575,
+      "startFrame": 390,
+      "endFrame": 570,
       "text": "Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S05 Permintaan uang",
-      "startFrame": 575,
+      "startFrame": 570,
       "endFrame": 690,
       "text": "Dia sering minta uang ke kakak gue dan gue juga, dan gak pernah dibalikin.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S06 Kos berdua",
       "startFrame": 690,
-      "endFrame": 807,
+      "endFrame": 803,
       "text": "Di perantauan, gue ngekos di kamar sempit berdua sama temen.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S07 Kos abang",
-      "startFrame": 807,
+      "startFrame": 803,
       "endFrame": 885,
       "text": "Sedangkan abang gue ngekos di tempat luas sendirian.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S08 Motor dan laptop",
       "startFrame": 885,
-      "endFrame": 993,
+      "endFrame": 997,
       "text": "Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S08 Motor dan laptop",
-      "startFrame": 993,
+      "startFrame": 997,
       "endFrame": 1069,
       "text": "Tapi, Bapak tetap aja beliin.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase boundaries provisional, word alignment not verified"
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S09 Beasiswa",
@@ -90,7 +90,7 @@
       "text": "Sampai akhirnya, gue berhasil dapat beasiswa sambil jualan.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; new isolated VO, acoustic phrase alignment only."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S10 Telepon Bapak",
@@ -99,52 +99,52 @@
       "text": "Gue senang banget, langsung telepon Bapak buat kasih kabar baik.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase alignment, word timing unverified."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S10 Telepon Bapak",
       "startFrame": 1287,
-      "endFrame": 1402,
+      "endFrame": 1405,
       "text": "Tapi, responnya malah bilang: \"Jangan lupa kasih abang.\"",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase alignment, word timing unverified."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S11 Klimaks",
-      "startFrame": 1402,
-      "endFrame": 1534,
+      "startFrame": 1405,
+      "endFrame": 1544,
       "text": "Detik itu juga, gue nangis. Capek banget rasanya.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; acoustic phrase alignment, word timing unverified."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S12 Refleksi",
-      "startFrame": 1534,
-      "endFrame": 1590,
+      "startFrame": 1544,
+      "endFrame": 1591,
       "text": "Sekarang, gue memaafkan.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; provisional phrase boundaries from acoustic pauses, ASR/listening pending."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S12 Refleksi",
-      "startFrame": 1590,
-      "endFrame": 1695,
+      "startFrame": 1591,
+      "endFrame": 1701,
       "text": "Mungkin ada alasan di balik sikap Bapak yang gak gue pahamin.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; provisional phrase boundaries from acoustic pauses, ASR/listening pending."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S12 Refleksi",
-      "startFrame": 1695,
+      "startFrame": 1701,
       "endFrame": 1776,
       "text": "Tapi, sesaknya masih keingat sampai sekarang.",
       "visualMode": "object",
       "captionPolicy": "show",
-      "captionReason": "Draft guide; provisional phrase boundaries from acoustic pauses, ASR/listening pending."
+      "captionReason": "V22 selected audio; acoustic phrase candidate, native ASR/listening pending"
     },
     {
       "scene": "S12 Refleksi",

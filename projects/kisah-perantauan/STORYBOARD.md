@@ -1,21 +1,25 @@
+# CURRENT V22 — VO-led emotional delivery DRAFT
+
+Selected V22 audio (five new, four kept), 1951 frames, no SFX, Undertow V17 A based mix. Scene boundaries [0, 145, 283, 390, 570, 690, 807, 885, 1069, 1180, 1402, 1544, 1786, 1876, 1951]. Captions follow selected audio, 44px/600, 1–2 lines, no old smart-gap fade clock. 24-frame emotional hold remains [1405,1429); S12 starts 1544 to accommodate actual S11 VO; closing unchanged. Native ASR/listening/spatial review pending. Earlier sections below historical.
+
 # Kisah Perantauan — Connected Cartoon POV (DRAFT)
 
 POV utama / third-person abang, kontras kehidupan, pengorbanan, payoff emosional. Bukan tutorial; tidak ada CTA yang dipaksakan.
 
 | Scene | Frame [start,end) | Aksi / hasil |
 |---|---|---|
-| S01 Opening | 0–142 | Meratakan resi; lirikan printer berkesinambungan ke rak samping berisi paket bertumpuk; hold singkat |
-| S02 Keluarga | 142–297 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
-| S03 Ngirit — opsi C | 297–419 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
-| S04 Abang boros | 419–575 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
-| S05 Permintaan uang | 575–690 | Cut ke meja opening; continuous psychological POV V7: push-in ringan, chat Inter ringkas dan kontras, pesan baru, reading hold, pandangan bergeser ke uang Rp2.000 dan koin; settle tanpa tangan. Anchor benda tetap. |
+| S01 Opening | 0–145 | Meratakan resi; lirikan printer berkesinambungan ke rak samping berisi paket bertumpuk; hold singkat |
+| S02 Keluarga | 145–283 | Foto wisuda keluarga dalam framing tetap, nuansa nostalgia |
+| S03 Ngirit — opsi C | 283–390 | Kembali ke meja yang sama, menunduk, membuka dompet dengan sedikit uang dan koin |
+| S04 Abang boros | 390–570 | Kamar komputer, HP tipis, gestur terbuka lalu mendengarkan; kamera tetap |
+| S05 Permintaan uang | 570–690 | Cut ke meja opening; continuous psychological POV V7: push-in ringan, chat Inter ringkas dan kontras, pesan baru, reading hold, pandangan bergeser ke uang Rp2.000 dan koin; settle tanpa tangan. Anchor benda tetap. |
 | S06 Kos berdua | 690–807 | Dua kasur berdimensi, ruang sempit, subtle camera push dan restrained tonal depth |
 | S07 Kos abang | 807–885 | Arc reveal dari abang menuju furnitur, meja L, laptop dan pintu |
 | S08 Motor dan laptop | 885–1069 | Carry camera S07, dua siklus outline putih → kosong → pengganti, matic ke manual, laptop model baru |
 | S09 Beasiswa | 1069–1180 | Surat |
 | S10 Telepon Bapak | 1180–1402 | Telepon |
-| S11 Klimaks | 1402–1534 | Jeda 24 frame setelah Bapak, HP diturunkan, tangan dilepas dan beristirahat |
-| S12 Refleksi | 1534–1786 | Refleksi; 10 frame setelah VO |
+| S11 Klimaks | 1402–1544 | Jeda 24 frame setelah Bapak, HP diturunkan, tangan dilepas dan beristirahat |
+| S12 Refleksi | 1544–1786 | Refleksi; 10 frame setelah VO |
 | S13 Cover | 1786–1876 | Anak Bungsu Juga Lelah; fixed framing |
 | S14 Logo | 1876–1951 | Centered animated transparent logo |
 

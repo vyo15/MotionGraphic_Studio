@@ -7,7 +7,6 @@ import {SpatialProbe} from './qa/SpatialProbe';
 import {Guide} from './components/Guide';
 import {SoundCueTrack} from './components/SoundCueTrack';
 import {MusicTrack} from './components/MusicTrack';
-import {voiceMixGain} from './components/VoiceMixGain';
 import {OpeningSoundTrack} from './components/OpeningSoundTrack';
 import {Scene01} from "./scenes/Scene01";
 import {Scene02} from "./scenes/Scene02";
@@ -38,15 +37,15 @@ export const SegmentVideo:React.FC<Props & {segmentIndex:number}>=(p)=>{const fr
 {p.segmentIndex===11?<Scene12/>:null}
 {p.segmentIndex===12?<StoryCover/>:null}
 {p.segmentIndex===13?<EmotionalOutro/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===0?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===1?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={s.startFrame+s.durationInFrames} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===2?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s01-s03-smart-gap-v7.wav')} startFrom={s.startFrame} endAt={Math.min(409,s.startFrame+s.durationInFrames)} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===3?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={0} endAt={156} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===4?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={156} endAt={271} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===5?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={271} endAt={388} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===6?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={388} endAt={466} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===7?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s04-s08-smart-gap-v7.wav')} startFrom={466} endAt={631} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===8?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={0} endAt={111} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===9?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={111} endAt={333} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===10?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s09-s11-pacing-draft.wav')} startFrom={333} endAt={463} volume={voiceMixGain(frame+s.startFrame)}/>:null}
-{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/s12-clean.wav')} startFrom={0} endAt={242} volume={voiceMixGain(frame+s.startFrame)}/>:null}<MusicTrack enabled={p.showMusic!==false} gain={p.musicGain??1} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><OpeningSoundTrack enabled={p.showSfx} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};
+{p.showVoiceover!==false&&p.segmentIndex===0?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={0} endAt={145} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===1?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={145} endAt={283} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===2?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={283} endAt={390} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===3?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={390} endAt={570} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===4?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={570} endAt={690} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===5?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={690} endAt={807} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===6?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={807} endAt={885} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===7?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={885} endAt={1069} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===8?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={1069} endAt={1180} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===9?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={1180} endAt={1402} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===10?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={1402} endAt={1544} volume={1}/>:null}
+{p.showVoiceover!==false&&p.segmentIndex===11?<Audio src={staticFile('videos/kisah-perantauan/audio/voiceover/v22-selected-vo.wav')} startFrom={1544} endAt={1776} volume={1}/>:null}<MusicTrack enabled={p.showMusic!==false} gain={p.musicGain??1} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><OpeningSoundTrack enabled={false} gain={p.sfxGain} start={s.startFrame} end={s.startFrame+s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><Guide frame={frame+s.startFrame} enabled={p.showCinematicSubtitles??(segmentIndex===0?(p.showScene01Subtitles??p.showSubtitles):p.showSubtitles)}/><SafeZoneGuide enabled={p.showSafeZone}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>;};

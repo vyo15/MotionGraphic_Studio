@@ -50,7 +50,7 @@ export const EndingCinematicWorld=({frame:f}:{frame:number})=>{
  const target=pPoint(100,343), tapAnchor={x:30,y:1925};
  const tdx=tapAnchor.x-target.x,tdy=tapAnchor.y-target.y,td=Math.hypot(tdx,tdy);
  const tapPoint=pt(homeL,{x:target.x+tdx/td*81,y:target.y+tdy/td*81},E(158,171)*(1-E(173,186)));
- const mode=f<111||f>=373?'idle':f<172?'contact':f<207?'calling':'connected';
+ const mode=f<111||f>=373?'idle':f<182?'contact':f<207?'calling':'connected';
  let camera=f<111?cam(desk,reading,rise):f<333?cam(desk,callView,E(129,161)):f<441?cam(callView,sad,E(344,405)):f<741?cam(sad,photo,E(484,674)):photo;
  // Return to exact same framing at scene boundaries; no independent camera reset.
  if(f>=741)camera=photo;

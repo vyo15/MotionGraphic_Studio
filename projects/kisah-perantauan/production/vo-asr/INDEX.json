@@ -7,12 +7,12 @@
   "note": "Current active playback sources and optional drop-folder inputs. Audio-local timestamps; see VO-TIMELINE.json for mapped candidate. No ACC or applied caption. Compare source SHA and listen before use.",
   "entries": [
     {
-      "file": "public/audio/voiceover/s01-s03-clean.wav",
-      "sourceSha256": "81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573",
+      "file": "public/audio/voiceover/v22-selected-vo.wav",
+      "sourceSha256": "8ffd3d1a16c63c031a541f1cf84d9f4325a7e0d139f3315004da3b722f45534b",
       "status": "TRANSCRIBED_UNVERIFIED",
-      "durationMs": 13980,
-      "transcript": "Gua dapat beasiswa dan jualan kecil-kecilan demi bertahan hidup di perantawan. Sebagai anak bungsu, gua cuman sempat ngerasain masa jaya orang tua sebentar. Pas ekonomi keluarga jatuh, gua mati-matian ngirit.",
-      "candidate": "production/vo-asr/81b628151c697b733f25aa7772215af183e0bff18f300781f1ac7f0a7c7fa573-8a7d8f9e3818",
+      "durationMs": 59200,
+      "transcript": "gue dapet biasiswa dan jualan kecil-kecilan demi bertahan hidup di perantawan. Sebagai anak bungsu, gue cuma sempat ngerasain masa jaya orang tua sebentar. Pas ekonomi keluarga jatuh, gue mati-matian ngirit. Sementara abang gue, anak laki-laki satu-satunya yang paling disayang, hidupnya tetap boros. Dia sering minta uang ke kakak gue dan gue juga dan gak pernah dibalikin. Di perantawan, gue ngekos di kamar sempit berdua sama temen. Sedangkan abang gue ngekos di tempat luas indirian. Padahal motor sama laptopnya aja udah dua kali hilang karena dia lalai. Tapi bapak tetap aja beliin. Sampai akhirnya, gue berhasil dapet biasiswa sambil jualan. Gue senang banget langsung telepon bapak buat kasih kabar baik. Tapi responnya malah bilang. Jangan lupa kasih abang. Detik itu juga gue nangis cape banget rasanya. Sekarang gue memaafkan. Mungkin ada alasan dibalik sikap bapak yang gak gue pahamin. Tapi sesaknya masih keingat sampai sekarang.",
+      "candidate": "production/vo-asr/8ffd3d1a16c63c031a541f1cf84d9f4325a7e0d139f3315004da3b722f45534b-8a7d8f9e3818",
       "asrConfig": {
         "engine": "whisper.cpp-1.5.5",
         "adapter": "remotion-4.0.538",
@@ -28,95 +28,8 @@
         "format": "pcm_s16le-mono",
         "revision": 1
       },
-      "asrSha256": "0ef97a26073f3f57997a7b36ffd0c0c10af5d6b328806f09c20aa6f411ee6b50",
-      "playbackSha256": "4b83c7718ad8a247ea0e6da6a689a1d5a64078a28f5a34b8b89071a2bf395336"
-    },
-    {
-      "file": "public/audio/voiceover/s04-s08-clean.wav",
-      "sourceSha256": "0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0",
-      "status": "TRANSCRIBED_UNVERIFIED",
-      "durationMs": 20664,
-      "transcript": "Sementara abang gue, anak-laki-laki satu-satunya yang paling disayang, hidupnya tetap boros. Dia sering minta uang ke kakak gue dan gue juga dan gak pernah dibalikin. Di perantawan, gue ngekos di kamar sempit berdua sama temen. Sedangkan abang gue ngekos di tempat luas indirian. Padahal, motor sama laptopnya aja udah dua kali hilang karena dia lalai, tapi bapak tetap aja beliin.",
-      "candidate": "production/vo-asr/0453f9fe9d0273ffcaf801a75d8c1449a54d85830bb54d2ff77e8b8f7d04c0d0-8a7d8f9e3818",
-      "asrConfig": {
-        "engine": "whisper.cpp-1.5.5",
-        "adapter": "remotion-4.0.538",
-        "model": "small",
-        "language": "id",
-        "tokenLevelTimestamps": true,
-        "translateToEnglish": false,
-        "additionalArgs": [
-          "--split-on-word"
-        ],
-        "playbackRateHz": 48000,
-        "analysisRateHz": 16000,
-        "format": "pcm_s16le-mono",
-        "revision": 1
-      },
-      "asrSha256": "9583207c881f615b2766a3fcc220b985d0e3f5912d0febff348799db264dc008",
-      "playbackSha256": "557523f42b705961f21704ff057cc37b1414bfabc588ff49a258ae3f0839c8e6"
-    },
-    {
-      "file": "public/audio/voiceover/s09-s11-pacing-draft.wav",
-      "sourceSha256": "feaa843c26906a1280bb1c567b1cbad59fe505a369ece2659e2ce00354b3c95e",
-      "status": "TRANSCRIBED_UNVERIFIED",
-      "durationMs": 15420,
-      "transcript": "Sampai akhirnya gue berhasil dapet biasiswa sambil jualan. Gue senang banget langsung telefon bapak buat kasih kabar baik. Tapi responnya malah bilang \"Jangan lupa kasih abang.\" Detik itu juga gue nangis. Sape banget rasanya.",
-      "candidate": "production/vo-asr/feaa843c26906a1280bb1c567b1cbad59fe505a369ece2659e2ce00354b3c95e-8a7d8f9e3818",
-      "asrConfig": {
-        "engine": "whisper.cpp-1.5.5",
-        "adapter": "remotion-4.0.538",
-        "model": "small",
-        "language": "id",
-        "tokenLevelTimestamps": true,
-        "translateToEnglish": false,
-        "additionalArgs": [
-          "--split-on-word"
-        ],
-        "playbackRateHz": 48000,
-        "analysisRateHz": 16000,
-        "format": "pcm_s16le-mono",
-        "revision": 1
-      },
-      "asrSha256": "6f2a61e633de13ad440bbe54807bf27136c81c55f8a78bc56aefaafd1bfccf84",
-      "playbackSha256": "4ea43c9d8f4723bf4a0e849468d40f2f1a62042ac3f5c5e4562cd644c0d7ebd4",
-      "timingReview": {
-        "status": "TIMING_REVIEW_REQUIRED",
-        "issues": [
-          "Invalid/overlapping/subframe word 34"
-        ]
-      }
-    },
-    {
-      "file": "public/audio/voiceover/s12-clean.wav",
-      "sourceSha256": "75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff",
-      "status": "TRANSCRIBED_UNVERIFIED",
-      "durationMs": 8039.999999999999,
-      "transcript": "Sekarang gue memaafkan, mungkin ada alasan di balik sikap bapak yang gak gue pahamin, tapi sesaknya masih keingat sampai sekarang.",
-      "candidate": "production/vo-asr/75e6710fa0fa23a9447bfc3d268ee332f1a3caca8815b146d9a1376201acdbff-8a7d8f9e3818",
-      "asrConfig": {
-        "engine": "whisper.cpp-1.5.5",
-        "adapter": "remotion-4.0.538",
-        "model": "small",
-        "language": "id",
-        "tokenLevelTimestamps": true,
-        "translateToEnglish": false,
-        "additionalArgs": [
-          "--split-on-word"
-        ],
-        "playbackRateHz": 48000,
-        "analysisRateHz": 16000,
-        "format": "pcm_s16le-mono",
-        "revision": 1
-      },
-      "asrSha256": "c2cddfb2a2c0507c1cc11c75dfa889d826ee89e9879b8a91cbc2b880f713bf1b",
-      "playbackSha256": "d2f28c5fd75bf13797815036e305e6c2b113b49cfb82b801d769e9e759802c6f",
-      "timingReview": {
-        "status": "TIMING_REVIEW_REQUIRED",
-        "issues": [
-          "Invalid/overlapping/subframe word 20"
-        ]
-      }
+      "asrSha256": "812478708cd35182d21505ef2274b60b0708d02d9f0aebacbf7bae40154735a5",
+      "playbackSha256": "ed357b1ceb1bb740045796c5182b7a6d4670d4ed2ee8dab1f72ddc9292b8a1d8"
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "c343b585cb88930eae4ce113bac8f551795409b7cc505740a9370cc2b4518e8b",
+  "narrationHash": "e6ba87dd37ac5f32ae1a2888a48a471edf325ae6bc35a1a055038dc202f60563",
   "beats": [
     {
       "beatIndex": 0,
       "intent": "introduce",
       "motion": "camera-pan",
       "focusTarget": "Opening — Paket siap kirim",
-      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Packing already in progress",
       "stateOut": "Rack reveal hold",
       "handoff": {
@@ -17,8 +17,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 46,
-        "holdStart": 104
+        "reaction": 54,
+        "holdStart": 124
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -46,7 +46,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Opening — Foto keluarga",
-      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Side rack revealed; cut to graduation photo",
       "stateOut": "Photo held; return to desk",
       "handoff": {
@@ -56,7 +56,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 1
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -84,7 +84,7 @@
       "intent": "change",
       "motion": "state-transform",
       "focusTarget": "Opening — Dompet dan isi",
-      "reason": "Actual V14 candidate global frame choreography preserved, depth-only V15 polish; cue alignment not listening verified.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Return to same desk, wallet closed",
       "stateOut": "Wallet opened; money visible",
       "handoff": {
@@ -92,9 +92,9 @@
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": 42,
-        "reaction": 68,
-        "holdStart": 91
+        "action": 26,
+        "reaction": 38,
+        "holdStart": 84
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -122,7 +122,7 @@
       "intent": "compare",
       "motion": "result-hold",
       "focusTarget": "S04 — Abang — karakter soft",
-      "reason": "V6.9 fixed shot, constrained organic gesture, emotional listening hold; no native proof.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Abang duduk di kamar komputer dengan HP di telinga.",
       "stateOut": "Gestur mereda; mendengarkan sebelum cut.",
       "handoff": {
@@ -130,9 +130,9 @@
         "reason": "Fokus mengikuti narasi dan world yang sama bila carry"
       },
       "phases": {
-        "action": 20,
-        "reaction": 45,
-        "holdStart": 114
+        "action": 30,
+        "reaction": 50,
+        "holdStart": 137
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -151,7 +151,7 @@
       "intent": "change",
       "motion": "focus-handoff",
       "focusTarget": "S05 — HP — satu notifikasi",
-      "reason": "S05 psychological POV V7: slight push-in (0–18), new illustrative message appears at 9–17, quiet reading hold, gaze shifts to remaining cash at 62–91 and settles; no hand or intra-scene cut. Camera is a shared planar pitch proxy; native spatial capture pending.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Paket, surat, printer dan dompet terbuka tetap pada anchor opening; HP di meja.",
       "stateOut": "Repeated borrowing and unanswered repayment request understood; view settles on remaining Rp2.000 and coins. Phone leaves framing naturally; props do not move.",
       "handoff": {
@@ -159,9 +159,9 @@
         "reason": "Kembali ke POV adik; kontras isi dompet dan permintaan uang."
       },
       "phases": {
-        "action": 9,
-        "reaction": 62,
-        "holdStart": 91
+        "action": 5,
+        "reaction": 71,
+        "holdStart": 98
       },
       "camera": null,
       "collisionPolicy": "Prioritize readable chat during reading hold, then cash; intentional peripheral prop crop and phone exit during motivated gaze. No hand. Actual native geometry/caption clearance must be recaptured; no blanket exemption.",
@@ -188,7 +188,7 @@
       "intent": "introduce",
       "motion": "camera-pan",
       "focusTarget": "S06 — Kasur kiri",
-      "reason": "Two beds reveal limited walking space; recovered V7.1 room and V7.8 source-local tonal treatment.",
+      "reason": "Two beds reveal limited walking space; recovered V7.1 room and V7.8 source-local tonal treatment. V22 retimed declaration; native motion/VO review pending.",
       "stateIn": "Two beds and shared belongings.",
       "stateOut": "Subtle inward gaze; same room.",
       "handoff": {
@@ -198,7 +198,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 116
+        "holdStart": 113
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -214,7 +214,7 @@
       "intent": "shift-focus",
       "motion": "camera-pan",
       "focusTarget": "S07 — Abang — karakter soft",
-      "reason": "Reviewed V7.8 continuous arc uses shared perspective; reveal room facilities.",
+      "reason": "Reviewed V7.8 continuous arc uses shared perspective; reveal room facilities. V22 retimed declaration; native motion/VO review pending.",
       "stateIn": "Brother and L desk.",
       "stateOut": "Camera continuing towards laptop and doorway.",
       "handoff": {
@@ -222,9 +222,9 @@
         "reason": "Spatial contrast from cramped room."
       },
       "phases": {
-        "action": 5,
-        "reaction": 35,
-        "holdStart": 78
+        "action": 9,
+        "reaction": 39,
+        "holdStart": 82
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -241,7 +241,7 @@
       "intent": "change",
       "motion": "state-transform",
       "focusTarget": "S08 — Laptop — state",
-      "reason": "Shared frame offset 78; camera settles at combined frame 94, outline and temporal replacement states follow.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same camera pose continues from S07.",
       "stateOut": "Loss, first replacement, second loss state.",
       "handoff": {
@@ -249,9 +249,9 @@
         "reason": "Exact same world config and local frame offset 78; no reset at S07/S08."
       },
       "phases": {
-        "action": 27,
-        "reaction": 52,
-        "holdStart": 108
+        "action": 49,
+        "reaction": 80,
+        "holdStart": 112
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -268,7 +268,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "S08 — Laptop — state",
-      "reason": "Second replacement at combined frame 190/global 997, camera held.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Second missing cycle.",
       "stateOut": "Manual sport and revised laptop present; cut to scholarship.",
       "handoff": {
@@ -276,9 +276,9 @@
         "reason": "Same continuous S08 world and frame."
       },
       "phases": {
-        "action": 4,
-        "reaction": 5,
-        "holdStart": 5
+        "action": null,
+        "reaction": null,
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -295,7 +295,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — Surat beasiswa",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Lift, read, replace on same anchor.",
       "handoff": {
@@ -303,9 +303,9 @@
         "reason": "Return from S08 to opening desk"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 93
+        "action": 13,
+        "reaction": 45,
+        "holdStart": 104
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -336,7 +336,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — HP Bapak",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "HP contact, tap, calling, connected; reaction hold.",
       "handoff": {
@@ -344,9 +344,9 @@
         "reason": "Shared ending world and deterministic frame offsets"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 89
+        "action": 31,
+        "reaction": 63,
+        "holdStart": 104
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -377,7 +377,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — HP Bapak",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening. Emotional sync candidate: reaction/mood begins global 1381 after second dialogue group (EDL splice at 1378.3); reaction settles global 1405; no change to other action or camera. Hold-start sentinel at beat end: reaction carries into S11 rather than declaring a static hold inside this beat.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Connected phone held steady through first dialogue group; restrained reaction after second group begins, then carry into S11.",
       "handoff": {
@@ -385,9 +385,9 @@
         "reason": "Shared ending world and deterministic frame offsets"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 115
+        "action": 94,
+        "reaction": 116,
+        "holdStart": 118
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -418,7 +418,7 @@
       "intent": "change",
       "motion": "state-transform",
       "focusTarget": "Ending — Lengan HP dan reaksi",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening. Concept B: freeze original frame 1404 for global [1405,1429); resume original lowering motion at +24 frames.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Lower HP, release and rest hand on desk.",
       "handoff": {
@@ -426,9 +426,9 @@
         "reason": "Shared ending world and deterministic frame offsets"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 114
+        "action": 29,
+        "reaction": 64,
+        "holdStart": 98
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -459,7 +459,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — Foto keluarga",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Slow gaze toward same family photo; hold.",
       "handoff": {
@@ -467,9 +467,9 @@
         "reason": "Shared ending world and deterministic frame offsets"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 38
+        "action": 6,
+        "reaction": 45,
+        "holdStart": 47
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -500,7 +500,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — Foto keluarga",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Slow gaze toward same family photo; hold.",
       "handoff": {
@@ -508,9 +508,9 @@
         "reason": "Shared ending world and deterministic frame offsets"
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 87
+        "action": 6,
+        "reaction": 109,
+        "holdStart": 110
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",
@@ -541,7 +541,7 @@
       "intent": "result",
       "motion": "result-hold",
       "focusTarget": "Ending — Foto keluarga",
-      "reason": "Ending reconstruction DRAFT; deterministic source timeline, cue alignment pending listening.",
+      "reason": "V23 semantic keyframe anchors from V22 provisional phrase clock; source geometry and visual intent preserved; native ASR/listening pending.",
       "stateIn": "Same shared desk world; continuous local ending frame offset.",
       "stateOut": "Slow gaze toward same family photo; hold.",
       "handoff": {
@@ -551,7 +551,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 63
+        "holdStart": 46
       },
       "camera": null,
       "collisionPolicy": "Review intended POV grip and framing; no blanket exemption.",

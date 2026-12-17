@@ -1,4 +1,12 @@
-# Kisah Perantauan — CURRENT V10 (DRAFT)
+# Kisah Perantauan — CURRENT V22 (DRAFT)
+
+Master 2.0.0 / Remotion 4.0.549; 1080×1920, 30 FPS, 1951 frames (65.03s). User reviewed V22 feel; requested VO-led subtitle sync and modest text enlargement. Active VO `public/audio/voiceover/v22-selected-vo.wav` (five new groups + four kept) and music `public/audio/music/v22-undertow-minimal.wav`, no SFX. Source originals preserved; `production/v22-vo-selection.json` records sample placement/provenance. Inter 44/600 (accent 700), cinematic phrase 1–2 lines, original colors, no shadow/outline. V22 S01–S05 scene timing and S11/S12 +10-frame boundary refinement; no pitch or tempo change; 24-frame emotional hold, closing duration and visual keyframes preserved. Legacy caption status remains candidate: acoustic matching, not new ASR/native/listening evidence. Existing 94 declared spatial findings remain open. No new visual/sync/final ACC.
+
+Close Studio, backup and replace FILE CHANGE ONLY at root. Normal Studio launch regenerates board/inventory; verify native full/segment and actual phrase timing before final ACC. See CURRENT QA-REPORT.
+
+## Historical notes (superseded)
+
+# Kisah Perantauan — Historical V10 (DRAFT)
 
 Master 2.0.0 / Remotion 4.0.549, 1080×1920, 30 FPS. S12 [1510,1762), VO/subtitle end 1752, 10-frame hold; S13 typography [1762,1852), S14 transparent animated logo [1852,1927). 1927 frames / 64.23 s / 14 scenes. No zoom, no CTA, no additional SFX. Logo SVG absolute foreground z2; background z0, dim z1, brand z3. Font 109 px (formerly 112) for estimated safe area, optical center unchanged. No native parity or new ACC.
 
