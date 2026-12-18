@@ -49,6 +49,11 @@ async function executeFile({root,file,logFile,verbose,output,testTimeoutMs,fileT
 }
 export function regressionWorkers({platform=process.platform,cpus=availableParallelism(),memory=freemem()}={}){return Math.max(1,Math.min(cpus,platform==='win32'?2:4,Math.max(1,Math.floor(memory/(1024**3)))));}
 export async function runRegression({root=ROOT,tests,logFile,verbose=false,output=process.stdout,heartbeatMs=5000,testTimeoutMs=300000,fileTimeoutMs=600000,globalTimeoutMs=1800000,concurrency=regressionWorkers(),allowNoPass=false,signal,compact=false}={}){
+ const marker=path.join(root,'CHATGPT-CONTEXT.json');
+ if(fs.existsSync(marker)){
+  const type=JSON.parse(fs.readFileSync(marker,'utf8')).packageType;
+  output.write('[TEST] '+String(type).replace(/[^A-Z_]/g,'')+' | validasi penuh original SFX dibatasi oleh context. FAIL tetap dihitung. Cek log tiap kasus.\n');
+ }else output.write('[TEST] Workspace tanpa marker context. Kelengkapan aset mengikuti hasil tes.\n');
  tests??=discoverRegressionTests(root);tests=tests.map(f=>path.resolve(root,f));
  if(!tests.length||new Set(tests).size!==tests.length)throw Error('No regression tests or duplicate files');if(!logFile)throw Error('Regression log path required');
  for(const n of [testTimeoutMs,fileTimeoutMs,globalTimeoutMs,concurrency,heartbeatMs])if(!Number.isSafeInteger(n)||n<1||n>2147483647)throw Error('Invalid regression timeout/concurrency');

@@ -22,7 +22,7 @@ import {inspectRuntime} from './chatgpt-preview-runtime.mjs';
 import {preservePreviewCandidate,recoverStoredPreviewCandidate} from './preview-candidate.mjs';
 import {printStartupProfile} from './studio-preflight.mjs';
 import {editorSnapshotOverview,recoverEditorSnapshot} from './studio-session-backup.mjs';
-import {storageOverview,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview,createMigrationCopy,verifyMigrationCopy,rebindMigrationLineage,archiveProject} from './project-storage.mjs';
+import {storageOverview,generatedMirrorAudit,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview,createMigrationCopy,verifyMigrationCopy,rebindMigrationLineage,archiveProject} from './project-storage.mjs';
 import {printVideoList,completionNextAction} from './list-videos.mjs';
 import {driveMode,authorizeDesktopClient,driveSetupStatus,migrateDrivePolicy,listCloudArchives,migrateLocalProtection,syncConnectedCheckpoint} from './drive-archive.mjs';
 import {redactSecrets,hookStatus,pushHookStatus,gitPortabilityStatus,syncCurrentBranch} from './credential-security.mjs';
@@ -439,9 +439,11 @@ async function smartMaintenance(){
   console.log('[QA] Static/runtime preparation + full regression: '+(prepared?'PASS':'FAIL (see phase log)')+' | Native render/listening: NOT VERIFIED');
   const cleanupOk=runScript('clean-master.mjs'); // dry-run only; no automatic removal of historical files
   console.log('[STORAGE] Cloud mode: '+(driveSetupStatus().required?'CLOUD REQUIRED':'LOCAL ONLY')+'; no automatic external backup deletion.');
-  const {groups,projects}=storageOverview(ROOT);
+  const {groups,breakdown,projects}=storageOverview(ROOT);
   for(const g of groups)console.log(`[STORAGE] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);
+  for(const g of breakdown)console.log(`[STORAGE SUBSET] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB (included in ${g.parent})`);
   let errors=cleanupOk?0:1;const eligible=[];
+  try{const r=generatedMirrorAudit(ROOT);console.log(`[MIRROR AUDIT] ${r.status} | ${r.projects.reduce((n,p)=>n+p.matched,0)} exact files; ${r.extraRoots.length} extra roots (read-only; no manual removal).`);if(r.status==='DRIFT')errors++;}catch(e){errors++;console.warn('[MIRROR AUDIT] BLOCKED: '+redactSecrets(e.message));}
   let handoffOK=false;try{const r=inspectRuntime(ROOT);handoffOK=r.ok;console.log('[CHATGPT RUNTIME] '+r.status+(r.reason?' | '+redactSecrets(r.reason):' | '+(r.metadata.cacheBytes/1048576).toFixed(2)+' MiB; native cloud render NOT VERIFIED'));}catch(e){console.warn('[CHATGPT RUNTIME] PENDING: '+redactSecrets(e.message));}
   try{const external=externalStorageOverview(exportPaths().root);for(const g of external.groups)console.log(`[EXTERNAL] ${g.file}: ${(g.bytes/1048576).toFixed(2)} MiB`);console.log(`[SNAPSHOTS] Duplicate asset potential: ${(external.duplicateSnapshotAssetBytes/1048576).toFixed(2)} MiB (read-only); invalid: ${external.invalidSnapshots}`);if(external.invalidSnapshots)errors++;}catch(e){errors++;console.warn('[STORAGE] '+redactSecrets(e.message));}
   try{const ed=editorSnapshotOverview(path.join(exportPaths().root,'EditorSnapshots'));console.log(`[EDIT BACKUP] ${ed.verified.length} snapshot terverifikasi, ${ed.invalid.length} tidak valid; penghematan payload v3 ${(ed.savedPayloadBytes/1048576).toFixed(2)} MiB; ${ed.olderReview.length} lebih lama dari 3 snapshot terakhir (review saja, semua dipertahankan).`);if(ed.invalid.length)errors++;}catch(e){errors++;console.warn('[EDIT BACKUP] '+redactSecrets(e.message));}

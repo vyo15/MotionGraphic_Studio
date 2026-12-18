@@ -13,6 +13,7 @@ import { completionStatus } from './project-completion.mjs';
 import { tryQaLease } from './spatial-queue.mjs';
 import {assertSafeTree,assertSafeFile,sensitivePath} from './credential-security.mjs';
 import { inspectAudio, hashAudio } from './audio-inventory.mjs';
+import {assetInventory,regularFilesMatch} from './file-tree.mjs';
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const digest = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -256,11 +257,50 @@ export function restoreArchive({ root, folder, syncFn = sync, allowMetadataOnly 
         }
     });
 }
-export function storageOverview(root) { const dirs = ['projects', 'library/sfx', 'library/fonts', 'library/backups', 'library/sampah', 'tmp','node_modules','public/videos','qa-out']; const sum = d => { if (!fs.existsSync(d))
-    return 0; const s = fs.lstatSync(d); if (s.isSymbolicLink())
-    return 0; if (s.isFile())
-    return s.size; if (!s.isDirectory())
-    return 0; return fs.readdirSync(d).reduce((n, x) => n + sum(path.join(d, x)), 0); }; return { groups: dirs.map(file => ({ file, bytes: sum(path.join(root, file)) })), projects: projectFolders(root).map(e=>({slug:e.name,bytes:sum(e.dir),finalClaim:finalClaim(e.dir)})) }; }
+// Logical file bytes, not allocated disk space. Do not follow linked folders,
+ // including a linked ancestor (e.g. library/ or public/).
+function storageBytes(root,relative){
+ let current=root;
+ for(const part of relative.split('/')){
+  current=path.join(current,part);
+  try{if(fs.lstatSync(current).isSymbolicLink())return 0;}catch(e){if(e.code==='ENOENT'||e.code==='ENOTDIR')return 0;throw e;}
+ }
+ const sum=f=>{const st=fs.lstatSync(f);if(st.isSymbolicLink())return 0;if(st.isFile())return st.size;if(!st.isDirectory())return 0;return fs.readdirSync(f).reduce((n,x)=>n+sum(path.join(f,x)),0);};
+ return sum(current);
+}
+export function storageOverview(root) {
+ const dirs=['projects','library/sfx','library/fonts','library/backups','library/sampah','tmp','node_modules','.git','public/videos','qa-out','exports','.cache','.remotion','out'];
+ const groups=dirs.map(file=>({file,bytes:storageBytes(root,file)}));
+ const breakdown=[{file:'node_modules/.remotion',parent:'node_modules',bytes:storageBytes(root,'node_modules/.remotion')}];
+ return {groups,breakdown,projects:projectFolders(root).map(e=>({slug:e.name,bytes:storageBytes(root,e.relative),finalClaim:finalClaim(e.dir)}))};
+}
+/** Independent read-only mirror comparison. No sync, repair, unlink or automatic ACC.
+ * An absent/stale mirror is evidence, not authorization to remove local data. */
+export function generatedMirrorAudit(root){
+ const base=path.join(root,'public/videos'),projects=[],extraRoots=[];
+ const parent=path.join(root,'public');
+ if(fs.existsSync(parent)&&(fs.lstatSync(parent).isSymbolicLink()||!fs.lstatSync(parent).isDirectory()))throw Error('Unsafe public directory');
+ const mirror=assetInventory(base),folders=projectFolders(root);
+ const known=new Set(folders.map(p=>p.name));
+ if(mirror)for(const entry of fs.readdirSync(base,{withFileTypes:true})){
+  if(!entry.isDirectory()||!known.has(entry.name))extraRoots.push(entry.name);
+ }
+ const buffers=[Buffer.allocUnsafe(256*1024),Buffer.allocUnsafe(256*1024)];
+ for(const p of folders){
+  const source=assetInventory(path.join(p.dir,'public'))??new Map(),target=assetInventory(path.join(base,p.name));
+  let matched=0,matchedBytes=0,missing=0,changed=0,extra=0,sourceBytes=0,mirrorBytes=0;
+  for(const [name,from] of source){
+   const size=fs.statSync(from).size;sourceBytes+=size;
+   const to=target?.get(name);
+   if(!to)missing++;else if(regularFilesMatch(from,to,buffers)){matched++;matchedBytes+=size;}else changed++;
+  }
+  if(target)for(const [name,file] of target){mirrorBytes+=fs.statSync(file).size;if(!source.has(name))extra++;}
+  // An assetless project does not need an existing empty mirror for source audit.
+  projects.push({slug:p.name,status:missing||changed||extra?'DRIFT':target?'MATCH':'NOT_PRESENT',sourceFiles:source.size,mirrorFiles:target?.size??0,sourceBytes,mirrorBytes,matched,matchedBytes,missing,changed,extra});
+ }
+ const status=extraRoots.length||projects.some(p=>p.status==='DRIFT')?'DRIFT':projects.some(p=>p.status==='NOT_PRESENT')?'NOT_PRESENT':'MATCH';
+ return {status,projects,extraRoots:extraRoots.sort(),policy:'READ_ONLY; generated mirror excluded from audit ZIP; use sync to resolve drift; never delete manually'};
+}
 /** Exact-byte duplicate audit only. No deletion, relinking, or quality conversion. */
 export function duplicateAssetOverview(root) {
     const groups = new Map();

@@ -1,10 +1,10 @@
 ---
 name: vo-naturalization-pacing-retention-director
 description: Optimalkan naskah TTS Indonesia, naturalisasi prosody dan jeda VO asli/TTS, lalu sinkronkan motion, subtitle dan SFX dalam satu Master MotionGraphic Studio. Aktif otomatis pada produksi atau revisi VO sesuai scope.
-version: 1.2.0
+version: 1.3.0
 ---
 
-# VO Naturalization, Pacing & Retention Director v1.2
+# VO Naturalization, Pacing & Retention Director v1.3
 
 ## 0. Status dan scope
 - Modul kanonis teknik VO untuk ChatGPT dalam Master; WORKFLOW-VO-UNIVERSAL.md tetap pemilik alur/generation lock, SCENE-VO-ACC-WORKFLOW.md pemilik ACC; dapat dipakai sebagai Project Source atau isi SKILL.md bila fitur skill tersedia. Bukan aplikasi, plugin yang sudah terpasang, renderer, runtime Master, atau klaim alat otomatis tersedia. Tidak mengubah Master, tidak menambah dependency di Remotion, tidak memerlukan API berbayar.
@@ -36,6 +36,37 @@ version: 1.2.0
 - Audio hasil TTS atau rekaman manual boleh berupa satu kalimat lintas beberapa scene. Batas scene bukan batas ucapan. Jangan memaksa jeda buatan.
 
 Untuk **naskah draft baru**, ikuti narrative intent dan viewer progression dari Creative Intelligence v2.1: buka dengan kejadian/manfaat spesifik, gunakan kalimat natural yang saling terkait, beri penekanan dan jeda sesuai makna, dan jelaskan hubungan yang tidak cukup terlihat oleh visual. Jangan mengulang setiap label UI atau memaksa pertanyaan/ketegangan. Cek hook–payoff tanpa mempercepat ucapan. Ini arahan penulisan sebelum ACC, bukan izin mengganti naskah ACC, Control Instruction, tempo, prosody, generation lock atau keputusan timing PRODUCTION-RULES §2.
+
+### 3A. Natural Delivery — kurangi kesan suara AI sejak generation
+
+Teknik editorial pada generation guide existing, aktif untuk pembuatan/revisi VO yang diizinkan; bukan preset runtime, lock baru, atau tahap produksi tambahan. Target: terdengar seperti orang sedang menyampaikan makna kepada pendengar, bukan membacakan tulisan atau memerankan setiap kata. Baseline Sharing Printer C tetap referensi naturalization (bukan ACC final); kualitas VO baru harus dinilai dari take aktual.
+
+**Sebelum generate (source first):**
+- Reference: gunakan suara manusia asli yang pengguna berhak gunakan, satu identitas/reference yang sudah dipilih. Pilih cuplikan ucapan jelas, single speaker, tanpa BGM/SFX, clipping atau noise mengganggu, dengan aksen dan karakter alami. Jika reference sudah bersih, jangan diproses ulang. Jika perlu cleanup, simpan original tanpa overwrite, buat kandidat clean terpisah, hilangkan gangguan secukupnya; jangan hilangkan napas/tekstur, jangan re-clone hasil TTS. Bandingkan identitas sebelum/sesudah. Noise floor rendah bukan bukti naturalitas; jangan menjanjikan bebas noise absolut.
+- Delivery intent: sebelum membuat Special Instruction, tentukan siapa yang diajak bicara, apa yang ingin disampaikan dan satu fokus makna utama per thought group (frasa semantik, bukan jumlah kata). Buat arah pendek yang terdengar seperti arahan kepada pengisi suara, fokus pada rasa, bukan koreografi setiap nada. Jaga baseline channel/project yang sudah dipilih menurut VO Workflow; jangan menumpuk style, sinonim emosi atau instruksi pitch yang saling bertentangan. Hindari announcer cadence, setiap suku kata ditekan, jeda metronom, emosi teatrikal dan akhir setiap kalimat bernada sama.
+- Target Text: untuk draft, tulis seperti bahasa lisan; pertahankan kosakata/aksen yang dipilih, termasuk "gue"/"gak" pada cerita yang sesuai. Untuk teks ACC, pertahankan kata persis dan hanya buat varian punctuation atau bentuk baca yang dipetakan. Susun panjang frasa secara alami, titik mengakhiri satu pikiran, koma hanya pada batas makna. Jangan sengaja menyisipkan gagap, "eh", helaan napas tertulis, kesalahan pengucapan, SSML atau titik tiga berulang demi humanisasi. Jangan memasukkan arahan akting ke Target Text.
+- Continuous take: utamakan satu rangkaian ucapan yang terhubung (misalnya pertanyaan+jawaban atau peristiwa+reaksi), bukan generate tiap kata atau tiap scene secara paksa. Jika budget tidak cukup, split di akhir thought group yang aman, gunakan reference/baseline sama dan catat global mapping. Dengarkan perubahan timbre, level, pitch dan prosodi pada sambungan; jangan reset emosi pada batas visual. Ikuti CONTINUOUS VO LOCK dan character budget VO Workflow.
+
+| Intent channel/beat | Contoh Special Instruction (EN; hanya contoh adaptif, bukan control lengkap) |
+|---|---|
+| Titipkan Kisah — refleksi | Speak as if confiding in a close friend. Let the thought flow, slightly soften the ending, and leave room for a meaningful pause. |
+| Titipkan Kisah — kabar baik | Let the happiness emerge naturally, with a gentle lift on the key news, then settle back into conversation. |
+| V-Tutorial — langkah praktis | Explain it to one friend. Emphasize the action and result naturally; keep the technical words connected and clear. |
+
+**Seleksi take yang hemat dan terarah:** VO Workflow tetap menyediakan Target Text A/B/C lengkap untuk review. Mulai dari A — Natural, kecuali intent/diagnosis memberi alasan memilih B. C — Dramatic hanya bila jeda emosional memang berfungsi; tidak otomatis lebih natural. Tiga target bukan kewajiban tiga kali generate. Untuk satu perbandingan, gunakan reference, control dan setting yang sama sejauh tersedia serta ubah Target Text saja. Bila justru control/referensi yang didiagnosis sebagai sumber masalah, buat eksperimen terpisah dengan Target Text tetap dan hanya satu variabel berubah (jangan ganti baseline ACC). Simpan raw take, versi/provider dan setting yang diketahui, termasuk seed bila tersedia. Jangan mengarang setting/model, mengklaim exact reproducibility atau mengulang generate tanpa diagnosis.
+
+**Dengarkan raw take terisolasi lebih dulu, lalu tentukan perbaikan:**
+
+| Gejala pada take (bukan diagnosis dari waveform saja) | Respons minimal |
+|---|---|
+| Terlalu seperti pembaca berita, kaku atau penekanan berulang | Sederhanakan Special Instruction; gunakan satu niat dan fokus frasa; jika perlu regenerate satu thought group. |
+| Putus-putus atau seluruh frase seperti kalimat baru | Kurangi tanda baca berlebihan; gunakan continuous take; cek konteks sebelum/sesudah. |
+| Jeda terasa seragam / terlalu panjang, tetapi pengucapan sudah natural | Pertahankan ucapan; gunakan Smart Gap hanya pada batas terverifikasi. Pertahankan napas dan jeda yang punya fungsi. |
+| Pitch atau emphasis lokal sedikit datar, identitas sudah benar | Bandingkan B dengan C menggunakan koreksi prosody/dinamika lokal ringan §4 bila alat tersedia, bukan global shift atau Autotune. |
+| Timbre berubah, aksen salah, kata hilang/berulang, buzz/metallic/robotic, napas terpotong | Review reference dan source take; perbaiki input/generate ulang seperlunya, jangan menyembunyikan masalah dengan EQ/musik/pitch. |
+| Natural, jelas dan konsisten | Pilih raw tanpa edit tambahan untuk review; B/C post-processing N/A jika tidak diperlukan. |
+
+**Anti-loop:** setelah satu perbaikan terarah, bandingkan dengan kandidat terbaik sebelumnya pada loudness sebanding. Lanjut hanya jika ada temuan material dan alasan koreksi baru; bila lebih buruk, revert. Jika kualitas sumber masih tidak memadai, sajikan kandidat terbaik beserta temuan terbuka untuk keputusan pengguna (opsi rekaman manual/reference lebih baik), bukan berulang tanpa batas. Tidak mengubah teks, audio, visual, caption atau ACC di luar scope. Pengguna yang menentukan ACC; jika tidak ada akses generate/listen, hasil tetap sebatas guide/kandidat provisional.
 
 ## 4. Analisis dan pemrosesan aktual (di ChatGPT, bila tersedia)
 1. Buka audio asli yang ditunjuk; baca metadata sample rate/channel/duration, hash, cek clipping/noise, dan pisahkan track VO dari musik/SFX jika memang ada stem. Jangan melakukan naturalization pada mix final seolah itu VO terisolasi.
@@ -69,7 +100,7 @@ Jeda asli yang sudah nyaman tidak perlu dipanjangkan/pendekkan. Utamakan makna s
 ## 6. Output, bukti dan gate QA
 - Simpan sumber asli tanpa overwrite, kandidat B/C dengan nama unik, EDL/map, versi/preset/parameter, hash sumber dan status verifikasi. WAV PCM untuk handoff bila sesuai; MP3 untuk audition bila diminta. Letakkan aset terpilih di path VO project yang sesuai setelah approval/scope, bukan duplikasi sumber playback. File kandidat tidak otomatis menjadi final.
 - Laporan minimum: durasi sebelum/sesudah, jeda yang dipotong/dipertahankan, metode/tool yang benar-benar dijalankan, batas pitch/gain, jenis anchor, pemeriksaan clipping/decoding, listening QA status, perubahan timeline, dampak ACC/lock, hasil render atau blocker. Catat apakah native Studio GUI Save/reload/render dilakukan.
-- QA audio: teks tidak hilang/berulang, awal/akhir kata utuh, tidak ada click/dropout/pumping/artefak pitch, tidak ada clipping, loudness seimbang, identitas suara konsisten, pacing nyaman. Listening diperlukan sebelum menyebut naturalitas final; pilihan user C sebelumnya tidak membuktikan semua audio baru natural.
+- QA audio: teks tidak hilang/berulang, awal/akhir kata utuh, tidak ada click/dropout/pumping/artefak pitch, tidak ada clipping, loudness seimbang, identitas suara konsisten, pacing nyaman. Natural Delivery listening: bandingkan reference berizin/terpilih dan take raw/edited pada level sebanding (dry VO dahulu, kemudian mix pada 1×); artikulasi/aksen, hubungan makna, variasi intonasi/dinamika yang termotivasi, napas, jeda, transisi thought group, digital artifacts dan konsistensi antar-take. Catat temuan spesifik (rentang/ucapan, kandidat, expected vs observed, tindakan/keep/revert) dalam QA-REPORT existing. Jangan memberi skor naturalitas AI dari F0 atau meter loudness. Listening diperlukan sebelum menyebut naturalitas final; pilihan user C sebelumnya tidak membuktikan semua audio baru natural.
 - QA video: timing VO–motion–subtitle–SFX, safe zone, keterbacaan, continuity, hold, cover, native editability. Jalankan gate Master yang relevan (`addon:validate`, `qa:native`, `qa:layers`, `qa:sound`, `qa:motion`, `qa:spatial`, `qa:render`) hanya sesuai CLI aktual dan scope. Static != render != listening. Preview bergerak MP4 dengan audio aktual sesuai Concept Preview First (Preview Contract), tanpa menunggu runtime native. Bila native gagal, laporkan dan gunakan konsep untuk review kreatif jika alat tersedia. Jangan menyebut simulasi sebagai native render.
 - Status ACC: keputusan user dicatat hanya pada scope yang disetujui, via production state/decisionLog pada patch yang diizinkan; board generated via sync. Benchmark C dipilih, bukan final ACC proyek Sharing Printer.
 - Delivery production: satu ZIP FILE CHANGE ONLY berisi file baru/berubah, path relatif root Master, backup guidance, daftar file dan QA. Untuk video baru seluruh add-on baru saja. Untuk audit/skill/preview eksperimental tanpa permintaan revisi produksi, tidak mengubah Master atau source produksi.

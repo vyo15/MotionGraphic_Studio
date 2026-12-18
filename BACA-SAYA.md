@@ -5,7 +5,7 @@
 | Command dari root Master | Kapan dipakai |
 |---|---|
 | `npm run dev` | Buka Studio untuk editing/preview. |
-| `npm run zip` | Tutup Studio dahulu. Pilih **Master** untuk sistem/rule atau **Project** untuk video target; unggah ZIP terbaru secara manual ke Project ChatGPT yang sesuai. |
+| `npm run zip` | Tutup Studio dahulu. Pilih **Master** untuk sistem/rule atau **Project** untuk video target; pilih **Audit Workspace** untuk Master + semua project aktif tanpa cache/mirror atau QA/runtime. Unggah ZIP terbaru secara manual ke Project ChatGPT yang sesuai. |
 | `npm run menu` | Dashboard project, render, sound, QA, ZIP, backup/restore, Google Drive & Git, maintenance dan informasi sistem. |
 
 **FILE CHANGE ONLY:** tutup Studio → backup + cek base hash → ekstrak di luar Master → copy isi ke root dan Replace → `npm run dev` untuk editing atau `npm run zip` untuk handoff. ZIP normal otomatis sync output generated yang aman sebelum static gate; jika ada konflik native Props, rekonsiliasi lewat dev. Tidak ada auto-apply atau installer tambahan. Jika hanya ingin konsep/preview, jangan menerapkan patch sebelum diminta/disetujui.

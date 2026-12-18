@@ -44,7 +44,7 @@ Tidak semua component JSX otomatis draggable. Jangan memaksa refaktor video yang
 - Gunakan **teks literal JSX** untuk native Save-to-code, beserta style langsung
   dan posisi deterministik; versi dari Props/JSON harus dinyatakan sebagai
   **Props-editable**, bukan otomatis native text-editable.
-- Word caption dihasilkan **setelah VO direkam**; motion preview bersih tanpa subtitle draft. Legacy cue tetap kompatibel.
+- Word caption dihasilkan **setelah VO direkam**; konsep Titipkan Kisah mengikuti frasa provisional Design System §5A, starter netral tetap bersih. Legacy cue tetap kompatibel.
 - QA wajib klik teks pada frame aktif → ubah teks → Save → reload → cek render.
   Jangan mengklaim lulus sebelum uji aktual di Studio Windows.
 

@@ -39,10 +39,10 @@ test('render setup skips Whisper but retains media/browser/font/SFX checks',asyn
  assert.equal(result.ok,true);assert.ok(calls.some(a=>a.includes('ensure')));assert.ok(calls.some(a=>a.includes('verify')));assert.ok(!calls.some(a=>a.includes('setup')));
 });
 
-test('ZIP selection asks only Master or Project; cancel safe and unknown choice rejected',async t=>{
+test('ZIP selection supports Master, Project or read-only Workspace Audit; cancel safe and unknown choice rejected',async t=>{
  const {chooseZipArgs,handoffProjects}=await import('../tools/menu-helper.mjs');const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-zip-choice-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const dir=path.join(root,'projects/demo');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'motiongraphic-video.json'),JSON.stringify({slug:'demo',id:'Demo',title:'Demo',creativeProfile:'realistic-ui'}));
  const run=(...answers)=>chooseZipArgs({ask:async()=>answers.shift(),projects:()=>handoffProjects(root),print:()=>{}});
- assert.deepEqual(await run('1'),['--master-context']);assert.deepEqual(await run('2','1'),['--context','new']);assert.deepEqual(await run('2','2'),['--context','demo']);assert.equal(await run('0'),null);assert.equal(await run('2','0'),null);await assert.rejects(run('2','9'),/tidak dikenal/);
+ assert.deepEqual(await run('1'),['--master-context']);assert.deepEqual(await run('3'),['--workspace-audit']);assert.deepEqual(await run('2','1'),['--context','new']);assert.deepEqual(await run('2','2'),['--context','demo']);assert.equal(await run('0'),null);assert.equal(await run('2','0'),null);await assert.rejects(run('2','9'),/tidak dikenal/);
  fs.mkdirSync(path.join(root,'projects/unknown'));await assert.rejects(run('2','2'),/layout belum didukung/);
 });

@@ -87,6 +87,7 @@ export function renderVisualProps(defaultProps,designContract,profile,{instrumen
  const key=resolveRenderProfile(profile);const selected=key==='capcut'?capcutOverrides(defaultProps).props:key==='high'?finalGuideOverrides(defaultProps,designContract).props:structuredClone(defaultProps);
  if(['caption-review','social'].includes(key)){if(!Object.hasOwn(selected,'showFinalCaptions'))throw Error('Project does not expose caption review props');Object.assign(selected,{showFinalCaptions:true,showVoiceOver:true,showSubtitles:false,showSafeZone:false});}
  if(selected.showFinalCaptions===true)selected.showSubtitles=false;
+ if(Object.hasOwn(selected,'conceptPreview'))selected.conceptPreview=key==='preview'&&!selected.showVoiceOver&&!selected.showFinalCaptions&&!selected.showSubtitles;
  delete selected.qaSpatialIsolation;
  if(Object.hasOwn(selected,'qaSpatialCapture'))selected.qaSpatialCapture=false;
  return instrumented?{...selected,showSafeZone:false,qaSpatialCapture:false}:selected;

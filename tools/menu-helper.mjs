@@ -119,9 +119,10 @@ export function handoffProjects(root=ROOT,{repairList=false}={}){
 }
 export async function chooseZipArgs({ask,projects=()=>handoffProjects(ROOT,{repairList:true}),print=console.log,ui=menuUI({print})}){
  ui.heading('MOTIONGRAPHIC STUDIO — ZIP CHATGPT',studioVersion());
- ui.options(['Export Master','Export Project'],{back:'Keluar'});
- const mode=await askChoice(ask,['1','2'],{ui});
+ ui.options(['Export Master','Export Project','Audit Workspace (Master + semua project, lean)'],{back:'Keluar'});
+ const mode=await askChoice(ask,['1','2','3'],{ui});
  if(mode==='1')return ['--master-context'];
+ if(mode==='3')return ['--workspace-audit'];
  if(!mode)return null;
  const list=orderProjects(projects());ui.heading('ZIP PROJECT',`${list.length} project di workspace; status final tidak diverifikasi di menu`);
  ui.line('1. New Project',{indent:1,tone:'heading'});

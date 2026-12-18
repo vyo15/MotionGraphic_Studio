@@ -34,6 +34,21 @@ try{
  // Explicit authoring metadata only: never choose style/caption from channel.
  delete manifest.channelProfile;
  if(channelProfile)manifest.channelProfile=channelProfile;
+ if(channelProfile==='titipkan-kisah' && !args.includes('--word-caption')){
+  // Only generated story drafts opt in. Raw renders remain clean.
+  manifest.defaultProps.conceptPreview=false;
+  fs.copyFileSync(path.join(ROOT,'templates/caption-review/ProvisionalPhrase.tsx'),
+    path.join(destination,'src/components/ProvisionalPhrase.tsx'));
+  for(const file of ['Video.tsx','SegmentVideo.tsx']){
+   const target=path.join(destination,'src',file);
+   const source=fs.readFileSync(target,'utf8');
+   if(!source.includes('type Props={')||!source.includes('<FinalCaptionTrack '))throw Error('Starter caption anchors missing');
+   const offset=file==='Video.tsx'?'0':'segment.startFrame';
+   fs.writeFileSync(target,"import {ProvisionalPhrase} from './components/ProvisionalPhrase';\n"+
+    source.replace('type Props={','type Props={conceptPreview?:boolean;')
+      .replace('<FinalCaptionTrack ', '<ProvisionalPhrase {...p} offset={'+offset+'}/><FinalCaptionTrack '));
+  }
+ }
  // The demo template is explicitly opted in; a new project is not.
  if(phraseFinal)manifest.captionContract='cinematic-phrase-v1';
  else if(phraseCaption)manifest.captionContract='cinematic-phrase-preview-v1';

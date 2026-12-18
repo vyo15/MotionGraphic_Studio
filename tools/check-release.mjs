@@ -14,13 +14,13 @@ export function operationalMetadata(root){
  const expected=['Kelola Project','Render Video','Sound Review','Quality Control','ZIP ChatGPT','Backup & Restore','Google Drive & Git','Smart Maintenance','System Information'];
  if(JSON.stringify(groups.map(g=>g[0]))!==JSON.stringify(['PRODUKSI','PENYIMPANAN','SISTEM'])||JSON.stringify(menuItems)!==JSON.stringify(expected)||!text('tools/studio-menu.mjs').includes('of MAIN_MENU'))throw Error('Operational menu changed; review capabilities routing');
  return {projectRules:version('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md',/PROJECT RULES v(\d+\.\d+)/),soundDirection:version('docs/audio/SOUND-DIRECTION-RULES.md',/SOUND DIRECTION SYSTEM v(\d+\.\d+)/),menuItems,
- masterZipDefault:'interactive Master / Project context; full dated backup via Backup & Restore; legacy explicit CLI preserved',
+ masterZipDefault:'interactive Master / Project context or read-only Workspace Audit; full dated backup via Backup & Restore; legacy explicit CLI preserved',
  spatialManual:'npm run menu → Render Video; diagnostic: node tools/auto-spatial.mjs <slug> sample|full|social',
  soundCommand:'npm run menu → Sound Review',
  archive:'npm run menu → Kelola Project (external verified archive; compatible core snapshots)',
- storage:'npm run menu → Smart Maintenance (read-only audit, confirmed ASR archive)',
+ storage:'npm run menu → Smart Maintenance (read-only storage, mirror and duplicate audit, confirmed ASR archive)',
  environment:'dev auto setup / Smart Maintenance / MG_AUTO_SETUP=0; Git, Node 22/24 and npm 10–12 prerequisites; locked repair, creative integrity/sync safety, editing QA deferred, strict static gates and media/browser/ASR smoke in maintenance/render as required, Linux offline public dependency cache; native render separate',
- handoff:'npm run zip → Master / Project (manual upload, context only; automatic scoped diagnostic on validation failure; verified runtime or SOURCE_ONLY); full backup via Backup & Restore'};
+ handoff:'npm run zip → Master / Project (manual upload, context only; automatic scoped diagnostic on validation failure; verified runtime or SOURCE_ONLY) / Workspace Audit (read-only all active source, no QA/runtime); full backup via Backup & Restore'};
 }
 export function syncOperationalCapabilities(caps,meta){
  return {...caps,masterZipDefault:meta.masterZipDefault,productionStandards:{...caps.productionStandards,projectRules:meta.projectRules,soundDirection:meta.soundDirection,actualGeometryCapture:{...caps.productionStandards.actualGeometryCapture,manualWorkflow:meta.spatialManual,scope:'Object-centered read-only advice, bounded reflow and pixel contribution candidates, exclusive queue and exact-scope gate; diagnostic ZIP automatic on failed handoff checks; explicit recovery via Backup & Restore; PC runtime verification separate.'},soundAudition:{...caps.productionStandards.soundAudition,command:meta.soundCommand,scope:'New compact-balanced-v1 or explicitly opted-in; legacy preserved; cue-track-v1 one-shot and canonical text-adaptive-v1 scene audition'}},operations:{...caps.operations,menuItems:meta.menuItems,handoff:meta.handoff,archive:meta.archive,storage:meta.storage,environment:meta.environment}};

@@ -36,7 +36,7 @@ Inventory creative module harus berisi tepat path kanonis yang direview oleh `to
 
 | Topik | Titipkan Kisah | V-Tutorial | Pemilik tunggal |
 |---|---|---|---|
-| Subtitle | Cinematic phrase (proposal/preview-only opt-in atau jalur final opt-in sesuai workflow pemilik) | Word caption opt-in, atau caption existing | [Design System](visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md), [Final Caption Workflow](caption/WORKFLOW-FINAL-CAPTION.md) |
+| Subtitle | Frasa provisional sejak konsep (§5A), cinematic phrase (proposal/preview-only opt-in atau jalur final opt-in sesuai workflow pemilik) | Word caption opt-in, atau caption existing | [Design System](visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md), [Final Caption Workflow](caption/WORKFLOW-FINAL-CAPTION.md) |
 | Motion | Natural acting, emotional hold sesuai beat | Aksi/feedback/reading hold sesuai beat | [Motion Direction §0](motion/MOTION-DIRECTION-RULES.md) |
 | VO | Storytelling | Explanatory | [VO Workflow](audio/WORKFLOW-VO-UNIVERSAL.md) |
 | Sound | Mood sesuai cerita | Feedback teknis sesuai aksi | [Sound Direction](audio/SOUND-DIRECTION-RULES.md) |

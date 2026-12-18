@@ -16,7 +16,7 @@ Git dan Node.js LTS 22+ diperlukan. Jalankan dari root Master:
 
 - `npm run dev` — editing dan preview, persiapan environment, sync, snapshot, HMR. QA produksi berat PENDING sampai gate terkait.
 - `npm run menu` — render, review, backup, archive/recovery dan maintenance.
-- `npm run zip` — pilih Master atau Project; full backup lewat menu Backup & Restore; handoff manual setelah source stabil dan Studio ditutup; runtime Linux offline ikut bila terverifikasi (SOURCE_ONLY bila tidak); unggah ZIP aktual setelah siap.
+- `npm run zip` — pilih Master atau Project untuk handoff produksi, atau Audit Workspace untuk audit lean seluruh source aktif; full backup lewat menu Backup & Restore; handoff manual setelah source stabil dan Studio ditutup; khusus handoff produksi, runtime Linux offline ikut bila terverifikasi (SOURCE_ONLY bila tidak); unggah ZIP aktual setelah siap.
 
 `SETUP-WINDOWS.bat` adalah launcher dev yang sama. Setup, watcher, runtime pending, patch (tutup Studio, backup/base-check, ekstrak di luar Master dan Replace), serta lokasi output mengikuti [Panduan Operasional](docs/operations/OPERASIONAL-STUDIO.md). Tidak perlu menjalankan semua CLI sebagai rutinitas.
 

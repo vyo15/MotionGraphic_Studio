@@ -60,6 +60,7 @@ test('scaffold creates separate validated add-on without editing projects',()=>t
  for(const dir of ['tools','templates','exports','projects','library'])fs.mkdirSync(path.join(root,dir),{recursive:true});
  fs.cpSync(path.join(ROOT,'templates/addon-starter'),path.join(root,'templates/addon-starter'),{recursive:true});
  fs.cpSync(path.join(ROOT,'templates/sound-cue-track'),path.join(root,'templates/sound-cue-track'),{recursive:true});
+ fs.cpSync(path.join(ROOT,'templates/caption-review'),path.join(root,'templates/caption-review'),{recursive:true});
  copyFixtureTools(ROOT,root);
  fs.writeFileSync(path.join(root,'package.json'),JSON.stringify({dependencies:{react:'19.0.0',remotion:'4.0.538'}}));
  fs.cpSync(path.join(ROOT,'templates/production-toolkit'),path.join(root,'templates/production-toolkit'),{recursive:true});
@@ -78,7 +79,7 @@ test('scaffold creates separate validated add-on without editing projects',()=>t
  const manifestFor=slug=>JSON.parse(fs.readFileSync(path.join(root,'exports/file-change-only',slug,'projects/minimal-editorial',slug,'motiongraphic-video.json'),'utf8'));
  assert.equal(manifestFor('tes-video').channelProfile,undefined);
  for(const [slug,id,channel,captionFlag,expected] of [['story-neutral','StoryNeutral','titipkan-kisah',null,undefined],['tech-neutral','TechNeutral','teknologi',null,undefined],['story-word','StoryWord','titipkan-kisah','--word-caption','word-caption-v1'],['tech-phrase','TechPhrase','teknologi','--cinematic-preview','cinematic-phrase-preview-v1']]){
-  const result=run(slug,id,'Test title','--channel='+channel,...(captionFlag?[captionFlag]:[]));assert.equal(result.status,0,result.stderr);const m=manifestFor(slug);assert.equal(m.channelProfile,channel);assert.equal(m.title,'Test title');assert.equal(m.captionContract,expected);assert.equal(m.defaultProps.showFinalCaptions,false);assert.equal(m.productionStage,'draft');
+  const result=run(slug,id,'Test title','--channel='+channel,...(captionFlag?[captionFlag]:[]));assert.equal(result.status,0,result.stderr);const m=manifestFor(slug);assert.equal(m.channelProfile,channel);assert.equal(m.title,'Test title');assert.equal(m.defaultProps.conceptPreview,slug==='story-neutral'?false:undefined);assert.equal(m.captionContract,expected);assert.equal(m.defaultProps.showFinalCaptions,false);assert.equal(m.productionStage,'draft');
  }
  for(const options of [['--channel=other'],['--channel='],['--channel=teknologi','--channel=titipkan-kisah'],['--channel','teknologi']]){const result=run('bad-channel','BadChannel','Title',...options);assert.notEqual(result.status,0);assert.equal(fs.existsSync(path.join(root,'exports/file-change-only/bad-channel')),false);}
  const conflict=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-conflict','TesConflict','Conflict','--word-caption','--cinematic-preview'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});assert.notEqual(conflict.status,0);assert.match(conflict.stderr,/Choose one caption opt-in/);

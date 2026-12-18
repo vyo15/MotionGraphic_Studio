@@ -28,6 +28,25 @@ test('channel VO baseline and component review do not override project decisions
  assert.match(board,/Sound ACC per cue dan caption/);assert.match(board,/jangan menambah field\/status schema/);
  assert.match(read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'),/bukan form wajib bagi user atau schema\/plan kedua/);
 });
+test('Natural Delivery routes through existing generation guide, protects source voice and reviews actual audio',()=>{
+ const vo=read('docs/audio/WORKFLOW-VO-UNIVERSAL.md');
+ const technique=read('docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md');
+ const routing=read('CHATGPT-READ-FIRST.md'),qa=read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md');
+ assert.match(routing,/Natural Delivery.*sebelum generate VO\/TTS/);
+ assert.match(vo,/VOXCPM2 GENERATION GUIDE LOCK v1\.0/);
+ assert.match(vo,/Natural Delivery.*§3A/);
+ for(const term of ['Full Control Instruction','Target Text A — Natural','B — Expressive','C — Dramatic','Character budget','CONTINUOUS VO LOCK'])assert.ok(vo.includes(term),term);
+ assert.match(technique,/version: 1\.3\.0/);
+ assert.match(technique,/Reference:.*suara manusia asli.*berhak gunakan/);
+ assert.match(technique,/teks ACC, pertahankan kata persis/);
+ assert.match(technique,/Tiga target bukan kewajiban tiga kali generate/);
+ assert.match(technique,/hanya satu variabel berubah/);
+ assert.match(technique,/Pilih raw tanpa edit tambahan/);
+ assert.match(technique,/Anti-loop:.*revert/);
+ assert.match(technique,/jika tidak ada akses generate\/listen, hasil tetap sebatas guide\/kandidat provisional/);
+ assert.match(qa,/VO Natural Delivery.*dry VO dulu lalu mix 1×/);
+ assert.match(qa,/metrik bukan bukti suara manusiawi, tidak auto-ACC/);
+});
 test('concept audio review, native cue review and final caption remain distinct',()=>{
  const preview=read('docs/production/PREVIEW-VIDEO-OUTPUT-CONTRACT.md'),sound=read('docs/audio/SOUND-DIRECTION-RULES.md'),vo=read('docs/audio/WORKFLOW-VO-UNIVERSAL.md');
  assert.match(preview,/MP4 konsep dengan audio kandidat aktual cukup sebagai bukti konsep/);

@@ -22,6 +22,7 @@ import {loadLibrary} from './sfx-local.mjs';
 import {lifecycleSnapshot} from './list-videos.mjs';
 import {previewHandoff} from './chatgpt-preview-runtime.mjs';
 import {studioHandoffEvidence} from './studio-source-integrity.mjs';
+import {storageOverview,generatedMirrorAudit} from './project-storage.mjs';
 
 const IGNORE=exportIgnoreName;
 const controller=new AbortController();
@@ -150,6 +151,30 @@ async function studioZip({full=false}={}){
   console.log(`\n[ZIP MASTER] Seluruh project disertakan. Backup historis ${full?'disertakan':'dikecualikan'} dari ZIP.`);
   return pack(sources,out,{lean:!full});
 }
+// Read-only, complete active source audit. No generated sync, runtime provision,
+ // ASR refresh, release gate or production approval. Same ZIP/credential checks.
+async function workspaceAuditZip(){
+ const dirs=exportDirs();
+ const out=availableFile(dirs.master,`MotionGraphic-Studio-WORKSPACE-AUDIT-v${readMetadata('package.json')?.version??'unknown'}-${backupTimestamp()}`,'.zip');
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-workspace-audit-')),pending=path.join(dirs.master,`.audit-${randomUUID()}.zip`);
+ try{
+  const snapshot=await masterAuditEntries(ROOT),selected={entries:snapshot.entries,omittedProjects:[]},before=entrySignature(snapshot.entries);
+  const inventory=masterAuditInventory(snapshot,selected,{scope:'workspace-audit'});
+  const identity=await contextIdentity(snapshot.entries);
+  const observe=fn=>{try{return {status:'OBSERVED',result:fn()};}catch(e){return {status:'BLOCKED',reason:redactSecrets(e.message)};}};
+  const doc={schemaVersion:1,packageType:'WORKSPACE_AUDIT',status:'AUDIT_ONLY_NOT_PRODUCTION_NOT_BACKUP',createdAt:new Date().toISOString(),masterVersion:readMetadata('package.json')?.version??null,remotionVersion:readMetadata('package.json')?.dependencies?.remotion??null,identity,scope:'All active project source, canonical Master, shared originals and safe unclassified files; global registry retained as snapshot evidence.',excluded:'See MASTER-EXPORT-INVENTORY.json; generated mirror, git history, runtime/cache, output and historical/private archives not included.',storage:observe(()=>storageOverview(ROOT)),mirror:observe(()=>generatedMirrorAudit(ROOT)),qa:'NOT_RUN; no native runtime, sync, ASR, render, listening or approval claimed'};
+  const additions=[...await jsonEntry(temp,'WORKSPACE-AUDIT.json',doc),...await jsonEntry(temp,'MASTER-EXPORT-INVENTORY.json',inventory)];
+  await createZip([...snapshot.entries,...additions],pending,{signal:controller.signal,onProgress:report});
+  inspectZip(pending);
+  const latest=await masterAuditEntries(ROOT);
+  assert(before===entrySignature(latest.entries)&&JSON.stringify(inventory)===JSON.stringify(masterAuditInventory(latest,{entries:latest.entries,omittedProjects:[]},{scope:'workspace-audit'}))&&JSON.stringify(identity)===JSON.stringify(await contextIdentity(latest.entries)),'Workspace source changed during audit export');
+  fs.linkSync(pending,out);
+  const bytes=fs.statSync(out).size;
+  console.log(`[ZIP AUDIT BERHASIL] ${out} (${(bytes/1048576).toFixed(2)} MiB) | AUDIT ONLY; source tidak disinkronkan, QA tidak dijalankan.`);
+  if(bytes>450*1048576)console.warn('[ZIP AUDIT] Lebih dari 450 MiB. Simpan lokal; jika melebihi batas upload, gunakan Master + Project context terpisah. Tidak ada file yang dikurangi otomatis.');
+  else console.log('[ZIP AUDIT] Upload manual; lihat WORKSPACE-AUDIT.json dan MASTER-EXPORT-INVENTORY.json.');
+ }finally{fs.rmSync(pending,{force:true});fs.rmSync(temp,{recursive:true,force:true});}
+}
 // Dated Master backup doubles as manual ChatGPT handoff; never replace previous backups.
 async function chatgptZip(scope=null,{masterOnly=false}={}){
  const log=createPreflightLog('ChatGPT-export.log',{compact:true});activeHandoffLog=log;
@@ -261,6 +286,7 @@ async function run(){
   if(!args.length&&process.stdin.isTTY){const rl=createInterface({input:process.stdin,output:process.stdout});try{args=await chooseZipArgs({ask:q=>rl.question(q)});}finally{rl.close();}if(!args)return;}
   if(!args.length||args.length===1&&args[0]==='--chatgpt')return handoff(); // legacy non-interactive full backup
   if(args.length===1&&args[0]==='--master-context')return handoff(null,{masterOnly:true});
+  if(args.length===1&&args[0]==='--workspace-audit')return workspaceAuditZip();
   if(args[0]==='--context'){assert(args.length===2&&(args[1]==='new'||/^[a-z][a-z0-9-]{1,48}$/.test(args[1])),'Pakai --context new atau --context <slug>');return handoff(args[1]);}
   if(args.length===1&&args[0]==='--diagnostic')return diagnosticZip();
   if(args.includes('--studio')||args.includes('--master')){

@@ -42,7 +42,7 @@ export const masterEntries=(root,{fast=false}={})=>collectEntries([...masterSour
  * Unknown source is evidence for review, never authority or permission to delete.
  */
 const auditPrefix='MotionGraphic-Studio/';
-const auditReserved=new Set(['chatgpt-context.json','chatgpt-handoff-report.json','project-lifecycle.json','diagnostic-not-production.json','diagnostic-static-report.txt','master-export-inventory.json']);
+const auditReserved=new Set(['chatgpt-context.json','chatgpt-handoff-report.json','project-lifecycle.json','diagnostic-not-production.json','diagnostic-static-report.txt','master-export-inventory.json','workspace-audit.json']);
 const auditLocal=new Set(['.agents','.claude','skills-lock.json','.motiongraphic-caption','google-drive.archive-profile.json','chatgpt-preview','.npmrc','.netrc','.ssh']);
 const auditKnownRoots=new Set([...coreSourceNames,'.github','projects','library','tests'].map(n=>n.split('/')[0].toLowerCase()));
 function auditOmission(rel){
@@ -70,7 +70,8 @@ export async function masterAuditEntries(root){
  const entries=await collectEntries(sources,{ignoreNames:(name,rel)=>{const p=rel.slice(auditPrefix.length),reason=auditOmission(p);if(reason)return skip(p,reason);check(p);return false;}});
  return {entries,omitted:omitted.sort((a,b)=>a.path.localeCompare(b.path))};
 }
-export function masterAuditInventory(snapshot,selected){
+export function masterAuditInventory(snapshot,selected,{scope='master-audit'}={}){
+ if(!['master-audit','workspace-audit'].includes(scope))throw Error('Invalid audit inventory scope');
  const kept=new Set(selected.entries.map(e=>e.name));
  const omitted=[...snapshot.omitted];
  // Collapse scope-excluded trees into one boundary, not thousands of project paths.
@@ -78,7 +79,7 @@ export function masterAuditInventory(snapshot,selected){
  for(const e of snapshot.entries){if(kept.has(e.name))continue;const rel=e.name.slice(auditPrefix.length).replace(/\/$/,'');const p=rel.startsWith('projects/')?'projects':rel;if(!p||removed.has(p))continue;removed.add(p);omitted.push({path:redactSecrets(p),reason:p==='projects'?'project source excluded from Master context; use Project or full backup':'generated global registry excluded from partial context'});}
  const roots=[...new Set(selected.entries.map(e=>e.name.slice(auditPrefix.length).split('/')[0]))].sort();
  const legacyFlatDocs=selected.entries.filter(e=>!e.isDirectory).map(e=>e.name.slice(auditPrefix.length)).filter(p=>/^docs\/[^/]+$/i.test(p)&&p!=='docs/README.md').sort().map(redactSecrets);
- return {schemaVersion:1,scope:'master-audit',policy:'Unknown safe workspace files included for audit, not active rules. Excluded directory boundaries are listed; contents not enumerated. Credential gate still applies to all included bytes.',includedFiles:selected.entries.filter(e=>!e.isDirectory).length,unclassifiedRoots:roots.filter(n=>!auditKnownRoots.has(n.toLowerCase())).map(redactSecrets),legacyFlatDocs,omitted:omitted.sort((a,b)=>a.path.localeCompare(b.path)),omittedProjects:selected.omittedProjects};
+ return {schemaVersion:1,scope,policy:'Unknown safe workspace files included for audit, not active rules. Excluded directory boundaries are listed; contents not enumerated. Credential gate still applies to all included bytes.',includedFiles:selected.entries.filter(e=>!e.isDirectory).length,unclassifiedRoots:roots.filter(n=>!auditKnownRoots.has(n.toLowerCase())).map(redactSecrets),legacyFlatDocs,omitted:omitted.sort((a,b)=>a.path.localeCompare(b.path)),omittedProjects:selected.omittedProjects};
 }
 /** Context-only handoff; never treated as a standalone backup or runnable Master. */
 export function selectContextEntries(entries,scope,{masterOnly=false}={}){
