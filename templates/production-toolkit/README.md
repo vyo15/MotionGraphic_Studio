@@ -17,3 +17,15 @@ Copy `src/pov/OrganicFemaleCharacter.tsx`, `shading.mjs`, `shading.d.mts`, `geom
 ```
 
 Use an explicit unique `id` for every simultaneously mounted actor. See Master Production Toolkit §Tema 3 for supported pose ranges, lighting direction, authoring and QA boundaries. Not a full body, profile rig, identity lock, native layer certification or registered example project. Adapt local source to scene lighting and character model sheet; never automatically replace existing characters or apply to approved scenes.
+
+### Optional grip poses for new vector shots
+
+Copy `src/pov/Grip.tsx`, `grip.mjs` and `grip.d.mts` together. Keep each instance ID unique in the SVG. Set the transform around the whole grip. In a phone shot, place the device face at (124,38) with size 128 × 232 in the local V1 art space. The sleeve covers the arm below the wrist. For a wallet, use kind="wallet" and a body at (90,449), size 359 × 241. Match the outline to the actual prop if proportions change. For a precision pinch, put the contact at local (0,0). Put the sheet inside PinchGrip and the front lip of its pocket in front where needed. Coordinates are art units.
+
+```tsx
+<SupportGrip id="desk-phone" kind="phone" swipe={swipe}>
+  <rect x={124} y={38} width={128} height={232} rx={17} fill="#25343d"/>
+</SupportGrip>
+```
+
+Drive swipe, pressure, flapPose(open) and carryPose(start,end,lift,rotation) from the scene frame. Progress is 0 to 1. Hold lift at 0 until contact. Rotation uses degrees. Apply the returned transform to a sheet drawn in start coordinates or position a common local group at the returned x,y with its angle. Do not apply both. At the exact hinge midpoint show the edge with a separate thickness if needed. Customize cuff, material, contact shadows and hand position per shot. Check silhouette, near/far order, contact and release during playback per existing QA. No automatic changes to old projects.

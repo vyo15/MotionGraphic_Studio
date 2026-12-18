@@ -64,11 +64,24 @@ test('adaptive color has one canonical owner and remains conditional and non-run
  const creative=read('docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md');
  const router=read('CHATGPT-READ-FIRST.md'),design=read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md');
  const story=read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'),qa=read('docs/production/QA-VISUAL-MOTION-CHECKLIST.md');
- assert.match(lighting,/^version: 1\.2\.0$/m);assert.match(lighting,/^## 5A\. Adaptive Emotional Color & Lighting/m);
+ assert.match(lighting,/^version: 1\.3\.0$/m);assert.match(lighting,/^## 5A\. Adaptive Emotional Color & Lighting/m);
  assert.match(creative,/^### 3A\. Emotional Color Intelligence/m);assert.match(design,/^### 1A\. Rich Organic Emotional Color/m);
  assert.match(router,/Adaptive Emotional Color & Lighting/);assert.match(story,/Emotional color & lighting notes/);assert.match(qa,/Adaptive Emotional Color & Lighting/);
  for(const doc of [lighting,creative,router,design,story,qa]) assert.match(doc,/ACC/);
  assert.match(lighting,/bukan preset/i);assert.match(lighting,/mixPerceptualColor/);assert.match(lighting,/gradeMaterialColor/);
  const caps=JSON.parse(read('contracts/studio-capabilities.json'));
  assert.equal(caps.productionStandards.previewOutput.productionRenderer,'remotion-native-only');
+});
+
+test('seamless vector construction routes relevant shapes across styles without forcing a POV profile',()=>{
+ const lighting=read('docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md');
+ const design=read('docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md');
+ const section=lighting.split(/^## 3A\. Seamless Organic Construction/m);
+ assert.equal(section.length,2);
+ const recipe=section[1].split(/^## /m)[0];
+ for(const term of [/Bézier/,/shading kontinu/,/grip HP/,/mask/i,/Wajah/,/Rambut/,/Furniture/,/Gerak\/interaksi/,/pose antara/]) assert.match(recipe,term);
+ const applicability=design.split('### Style-aware representation')[1].split(/^### /m)[0];
+ assert.match(applicability,/Seamless Organic Construction.*semua style.*ACC.*§3A/);
+ assert.match(read('CHATGPT-READ-FIRST.md'),/§3A Seamless Organic Construction.*semua style.*bagian yang relevan saja/);
+ assert.match(read('docs/README.md'),/Seamless Organic Construction §3A/);
 });
