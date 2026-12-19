@@ -1,9 +1,10 @@
 # Peta dokumen Master — satu pemilik per fungsi
 
-Mulai dari [CHATGPT-READ-FIRST](../CHATGPT-READ-FIRST.md), lalu [AGENTS](../AGENTS.md) dan [PRODUCTION-RULES](../PRODUCTION-RULES.md). Folder ini adalah peta, bukan workflow atau aturan baru. Untuk penggunaan sehari-hari lihat BACA-SAYA.md di root; prompt natural dan tiga command utama, bukan membaca modul secara manual. Profil channel dan style tetap milik PRODUCTION-RULES dan bagian khusus pada modul fungsi; jangan salin rule universal ke masing-masing channel.
+Mulai dari [CHATGPT-READ-FIRST](../CHATGPT-READ-FIRST.md), lalu [AGENTS](../AGENTS.md) dan [PRODUCTION-RULES](../PRODUCTION-RULES.md). Folder ini adalah peta, bukan workflow atau aturan baru. Untuk penggunaan sehari-hari lihat BACA-SAYA.md di root; prompt natural dan tiga command utama, bukan membaca modul secara manual. PRODUCTION-RULES §1A memilih satu profil. Mulai dari [aturan bersama](rules/core.md), kemudian pilih [Titipkan Kisah](rules/titipkan-kisah/aturan.md) atau [V-Tutorial](rules/teknologi/aturan.md). Paket memuat arahan editorial dan baseline suara. Kontrak teknis tetap di modul pemilik.
 
 | Folder | Fungsi |
 |---|---|
+| `rules/` | Satu paket per profil. Untuk cerita, [Brief Emosi](rules/titipkan-kisah/brief-emosi.md) dan [Rencana Musik dan SFX](rules/titipkan-kisah/rencana-musik-sfx.md) mengisi storyboard dan SOUND-PLAN yang sama. |
 | `chatgpt/` | [CHATGPT-PROJECT-INSTRUCTIONS](chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md) |
 | `creative/` | [CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL](creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md), [CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL](creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md), [STORYBOARD-TEMPLATE-UNIVERSAL](creative/STORYBOARD-TEMPLATE-UNIVERSAL.md) |
 | `visual/` | [MOTIONGRAPHIC-DESIGN-SYSTEM](visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md), [PORTRAIT-CAMERA-STANDARD](visual/PORTRAIT-CAMERA-STANDARD.md), [POV-AUTHORING-STANDARD](visual/POV-AUTHORING-STANDARD.md), [CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL](visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md) |

@@ -277,32 +277,37 @@
     "mode": "master-documents-only; no local agent or account skill installation",
     "routing": "CHATGPT-READ-FIRST.md",
     "modules": {
-      "CHATGPT-READ-FIRST.md": "7e9b3cd3bce60450f1c1062774b70e57993c7ebaf537b7c372f36e39cac6404c",
+      "CHATGPT-READ-FIRST.md": "2cbe1ee7ae9e54666713ba3ad2b735f586862c76024316c50edcbfafaf969ba2",
       "AGENTS.md": "70da0f6bc5edf74bed48b69d675e9dbcf37c92dce89189174f4048a3c19ec992",
-      "PRODUCTION-RULES.md": "3722bcf557b9116566134c7945e81424573e30e33ac6296ed49048c609874cbb",
-      "docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md": "90ad7052e938b8353aa3510f6a21a3f08f2687fd1b9b9927a1180dd8fee28425",
+      "PRODUCTION-RULES.md": "c5d7930199404cca1181d5e3e703fe6d5f74f86f629b2a4c73c7feb1775409a2",
+      "docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md": "2a015d421a0cf3fb6ef498b2f20da1db9f59ba951c82fb75bd2c81331f2cbf69",
       "docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md": "8306823c318f8368961f6ea12ea5a5023f2ad797f4a87dda49a51293199040df",
-      "docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md": "fd9fad653e5b01e7cf42984b0dd01bcd2d9d969840b0723abbf2d9366991fe3f",
+      "docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md": "8f29dcb8f91487f9e0ef5934ace096b7ff0f98abf04f8e5ac6ff01837b348519",
       "docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md": "d005161c8f1c78f353a60b7e6d91b59067930e5e5b4b39e9eac846f5f5e9419b",
-      "docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md": "84eb15ff0c40f903682d7edd7388bc9401265c9bc158971a011b20b2b113a240",
+      "docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md": "d782ee034a4ab86abb00496c3d922ce2c129c482b0a986e649c06809226a97db",
       "docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md": "94c94c5336e3ddd769833a35ac40ab412fa637eb3277c13140ba0f418269d9f3",
       "docs/motion/MOTION-DIRECTION-RULES.md": "45407d77d56002b4ee096675376faf562dd87d92781a606acbd66fea2432fd79",
-      "docs/audio/SOUND-DIRECTION-RULES.md": "d30a6c0753d87ba5658110b3a82a64bf4002977057fafa1681366454a299e784",
-      "docs/audio/SFX-LOCAL-FIRST.md": "259b7f4fcb0d3f99115d64ba0758b8c588a9e536c820521cf1f0337806a698ff",
+      "docs/audio/SOUND-DIRECTION-RULES.md": "3050a27fc3b73e62ceb1629eac356e3b761006129c5b41016298e0689cd9fd65",
+      "docs/audio/SFX-LOCAL-FIRST.md": "1fa57d3fd4983a8e458c0f0b233caa335333c7e2f5285b60cf6d321339b57d6b",
       "docs/visual/POV-AUTHORING-STANDARD.md": "2cb3d7de7f079fd7a8aade5c658aea5a102a69b974b7e33c04b5a5a3b5374820",
-      "docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md": "97f9dcf18758482ef6042e8feb3189a8cd588248a24650b82c84736147a180a7",
-      "docs/production/QA-VISUAL-MOTION-CHECKLIST.md": "d2aa5946a835aba05cc9efe0e9535b4e9fb75e51f813c045fa161ef840cf70bb",
+      "docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md": "ba167aca40fab5dbc00621bcbe92f226f810ae5562827f5f526e96911256639a",
+      "docs/production/QA-VISUAL-MOTION-CHECKLIST.md": "ae17d5e6d7519a8e6b5d63f8451c038ff6b5a197da295e801916265956ac6a00",
       "docs/production/PRODUCTION-TOOLKIT.md": "5602df9e0cb65c8f193ee36318c93d0f19c56ec16b65ee5726c0e47146907acf",
       "docs/visual/PORTRAIT-CAMERA-STANDARD.md": "afa3c9ef114182fcbe3ac81e673828e86612f7d65117e4d077691febd4cb0bb3",
       "docs/production/EDITABLE-CONTRACT.md": "cc8b574ef931560266c0e135b4ce144918b545c29430a9c4fb555a305a1eaba4",
       "docs/motion/MOTION-PLAN-CONTRACT.md": "8969b74de08ecf6b8ba5a33f9384f59e3854e452c959090f84c880877018350c",
-      "docs/audio/WORKFLOW-VO-UNIVERSAL.md": "92dfecaaec12152e5b45d7b10d6e72f1bad81774582ce68d5934e2dc58e96c3c",
+      "docs/audio/WORKFLOW-VO-UNIVERSAL.md": "dfd8aaba867cf9ee932d36acc08f8eaaac1dacbd31d73c87129822adfe9105f2",
       "docs/audio/SCENE-VO-ACC-WORKFLOW.md": "4362c1e3541901bc66716db6b3f71da7aa5c2f8fd91df86c0c8ff30547ec0ed9",
       "docs/caption/WORKFLOW-FINAL-CAPTION.md": "d96f87b72a78a19500685193ddeae561492d177a1fe4d656ba7440a1d18949a7",
       "docs/production/PREVIEW-VIDEO-OUTPUT-CONTRACT.md": "3358350568057ad9347866aa3ec6000d498a0f1a323b6fa78509eac8f40ac173",
-      "docs/README.md": "49ef513a3ab7b51d2289dd24fb812bc3847dce8053f84659db82b9a1f2548376",
-      "docs/chatgpt/PROJECT-TITIPKAN-KISAH.md": "dd3cfc9b9b245bd66da0debabd936c675c2daffa937921d4bd04665f4d6e37da",
-      "docs/chatgpt/PROJECT-V-TUTORIAL.md": "db88d9c08c2b5c68bcd0485df03af4feb6caf53c1d17b7a753f719f5fc5c0868"
+      "docs/README.md": "41ce956af7be472404621b12444994903a4d581a3452adc32a77d660b54c886f",
+      "docs/chatgpt/PROJECT-TITIPKAN-KISAH.md": "9acd2fa5d93e53b2d6ec1a81ede75c4814f3c05371716efeccb56690fba42bbf",
+      "docs/chatgpt/PROJECT-V-TUTORIAL.md": "45e6721f3fd3aa7e8518507753bc4b45a17f30c3c0b6396e7e23d3b25262d3e7",
+      "docs/rules/core.md": "1e7db36ce0cfab8feadfa1252a63ba2bff9e3a324c2a324b246962e0cff7a639",
+      "docs/rules/titipkan-kisah/aturan.md": "e244085f033a501f94b13aae50229589cebcf5ab0d4132c88e4247ecd94ec474",
+      "docs/rules/titipkan-kisah/brief-emosi.md": "9f0b523a11c0cb6d9736bb9c3ba20d8653f08aa2dc12ea56b28466f542f86392",
+      "docs/rules/titipkan-kisah/rencana-musik-sfx.md": "4b6d96ded6b42e0de10d7f786c8bd49e6ab611c1d5f72793de4f2e340b816692",
+      "docs/rules/teknologi/aturan.md": "04821c79b6a1d2daaff0030c61442a439134c90d02aebc0e587c4c956b01b0a1"
     }
   },
   "environmentCompatibility": {
@@ -321,6 +326,11 @@
     "legacy": "no inference, migration or style changes",
     "motionApplicability": "docs/motion/MOTION-DIRECTION-RULES.md §0; shared + actual channel + relevant beat technique/style; authoring only, no runtime selector or contract changes",
     "scaffold": "Optional explicit --channel=teknologi or --channel=titipkan-kisah; example remains Minimal Editorial, caption independent, no inference for legacy.",
-    "default": "explicit brief overrides; existing project identity/source/ACC preserved; new brief uses dedicated ChatGPT Project default unless conflicting; no forced caption/style"
+    "default": "explicit brief overrides; existing project identity/source/ACC preserved; new brief uses dedicated ChatGPT Project default unless conflicting; no forced caption/style",
+    "sharedRules": "docs/rules/core.md",
+    "rulesByProfile": {
+      "titipkan-kisah": "docs/rules/titipkan-kisah/aturan.md",
+      "teknologi": "docs/rules/teknologi/aturan.md"
+    }
   }
 }

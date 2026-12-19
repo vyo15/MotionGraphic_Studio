@@ -15,7 +15,7 @@ Teknik optimasi VO (bukan flow kedua): `docs/audio/CHATGPT-VO-NATURALIZATION-PAC
 
 **VO naturalization sebelum sync:** pada pekerjaan naskah/TTS, optimasi rekaman, retime dan audit audio, gunakan Project Source `CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md` sebagai panduan pendukung bila skill akun tidak tersedia. Pertahankan naskah ACC, control instruction VoxCPM2 pilihan user, aksen, identitas dan tempo natural; backup audio, analisis waveform/VAD dan F0 jika tersedia, sesuaikan jeda terlalu pendek/panjang hanya pada batas akustik yang terbukti aman (Smart Gap di bawah), simpan EDL/time mapping dan kandidat B/C bila diperlukan. Koreksi lokal ringan hanya bila dibutuhkan dan direview; tidak auto-apply, tidak proses ulang VO ACC tanpa izin. Setelah kandidat dipilih, retime mengikuti NATURAL TIMING LOCK, lakukan ASR/review ulang dari audio terpilih bila hash/timing berubah. Jangan mengklaim listening/ASR dari energi saja. Panduan eksternal bukan dependency atau flow kedua.
 
-**Arah narasi sesuai channel:** Titipkan Kisah menggunakan suara seperti bercerita, emosi dan jeda mengikuti pengalaman; tidak selalu lambat atau sedih. Teknologi menggunakan penjelasan natural, artikulasi jelas dan hold demonstrasi. Untuk Titipkan Kisah lindungi napas, hesitation, silence reflektif dan perubahan energi yang bermakna; jangan menilai jeda cerita dari tempo tutorial. Untuk teknologi lindungi istilah/angka/command, jeda pemahaman dan reading time; jangan memaksakan VO emosional. Keduanya tidak menggunakan speed-up otomatis. Routing PRODUCTION-RULES §1A; generation lock, teks ACC, identitas suara, tempo alami, naturalization dan sync tetap sama.
+**Arah narasi sesuai channel.** Ambil arah bicara dari bagian Suara pada satu paket aktif sesuai `docs/rules/core.md`. Jaga jeda bermakna, identitas, artikulasi dan tempo alami tanpa speed-up otomatis. Rekaman serta instruksi terpilih tetap dilindungi.
 
 ## VOXCPM2 GENERATION GUIDE LOCK v1.0 — sebelum generate/rekam
 
@@ -25,7 +25,9 @@ Standar lintas video yang disetujui user 29 November 2026. Pemilik rule di sini;
 
 ### Format output wajib
 
-Baca source aktual dan board penuh; untuk guide lengkap tampilkan semua VO asli, timing dari frame/FPS dan empat status (VO TEKS, VISUAL, REKAMAN/SYNC, FINAL) sesuai `SCENE-VO-ACC-WORKFLOW.md`. Jika user hanya meminta scene berikutnya/tertentu, tampilkan paket target dan continuity; jangan ulang seluruh paket generation tanpa fungsi. Jika milestone/awal chat mewajibkan board penuh, board penuh tetap ditampilkan, paket generation hanya scope diminta. Tampilkan per scene/kelompok continuous yang mempunyai ucapan:
+Untuk brief VO-led baru yang belum memiliki source, gunakan naskah draf dari konsep dan tandai estimasi, status belum direkam dan ID sementara. Jangan mengarang frame, ACC atau status board. Sesudah build, cocokkan dengan narration dan state aktual. Ketentuan guide dan identitas suara tetap berlaku.
+
+Untuk video aktif, baca source aktual dan board penuh; untuk guide lengkap tampilkan semua VO asli, timing dari frame/FPS dan empat status (VO TEKS, VISUAL, REKAMAN/SYNC, FINAL) sesuai `SCENE-VO-ACC-WORKFLOW.md`. Jika user hanya meminta scene berikutnya/tertentu, tampilkan paket target dan continuity; jangan ulang seluruh paket generation tanpa fungsi. Jika milestone/awal chat mewajibkan board penuh, board penuh tetap ditampilkan, paket generation hanya scope diminta. Tampilkan per scene/kelompok continuous yang mempunyai ucapan:
 
 1. ID/nama scene, timing visual draft, status aktual, VO asli verbatim dari `src/config/narration.json` (bukan paraphrase). Bedakan audio tersedia, audio ACC dan sync ACC. Jangan menebak status dari judul atau label ACC visual.
 2. **Special Instruction** (EN): arahan ekspresi khusus sesuai makna, arah naik/turun nada, kata yang perlu penekanan, ritme/jeda dan akhir kalimat. Jangan mengubah timbre, identitas, aksen, rentang pitch asli atau karakter artikulasi demi ekspresi.
@@ -36,41 +38,13 @@ Baca source aktual dan board penuh; untuk guide lengkap tampilkan semua VO asli,
 
 ### Voice Identity Master Compact — baseline sesuai channel (EN)
 
-**Teknologi / V-Tutorial:**
-
-```text
-Natural Indonesian podcast host and technology educator. Relaxed, warm, confident, energetic, and engaging. Moderate conversational pace, expressive pitch variation, clear articulation, natural word stress, and short meaningful pauses. Avoid rushing, mumbling, monotone speech, and exaggerated emotions. Preserve the reference speaker's vocal identity, timbre, natural pitch range, speaking style, and Indonesian accent.
-```
-
-**Titipkan Kisah — storytelling:**
-
-```text
-Natural Indonesian storytelling with a calm, slow, and relaxed speaking pace. Speak as if sharing a personal life experience with a close friend. Warm, sincere, and emotionally expressive, with gentle intonation, natural breathing, clear articulation, and meaningful pauses between sentences. Preserve the reference speaker's original voice, timbre, and accent. Avoid rushing, exaggerated emotions, and a formal narrator style.
-```
+Ambil teks bahasa Inggris utuh dari bagian Suara pada `aturan.md` profil aktif sesuai `docs/rules/core.md`. Untuk legacy tanpa profil, pertahankan baseline yang dipilih. Jika tidak ada dan pilihan suara diperlukan, klarifikasi sekali. Gabungkan dengan Special Instruction sesuai scope dan lakukan preflight di bawah.
 
 Pilih baseline sesuai channel aktual dan brief; baseline storytelling ini untuk authoring baru atau permintaan generation yang sesuai, bukan perubahan otomatis pada rekaman/Control Instruction existing. Pilihan eksplisit user atau baseline project yang sudah dipilih/ACC tetap menang. Special Instruction mengikuti emosi dan ritme beat; tidak memaksa semua kisah sedih atau semua beat lambat. Pertahankan baseline terpilih secara konsisten, kecuali pengguna memilih versi lain secara eksplisit. Reference audio asli yang sama, jangan re-clone suara hasil TTS. Khusus scene, ubah Special Instruction saja; jangan mendesain persona/suara baru. Tidak menjamin identitas 100% sama atau pitch persis; verifikasi dengan listening. Jika harus memadatkan karena limit demo, utamakan identitas/timbre/aksen, intonasi sesuai konteks, artikulasi dan jeda; laporkan pemadatan, jangan ubah baseline permanen diam-diam.
 
 **Setting eksperimen baseline:** mode Controllable Voice Cloning dengan reference audio asli; Ultimate Cloning OFF agar Control Instruction aktif. CFG 2.0; Text Normalization OFF untuk naskah Indonesia yang sudah dinormalisasi manual; Reference Enhancement OFF jika audio bersih. LocDiT Steps 10 dan seed tetap hanya jika kontrol tersebut tersedia pada versi yang dipakai (jangan mengarang kontrol pada UI demo). A/B/C memakai reference, Full Control Instruction, CFG, normalization, enhancement, steps dan seed yang sama sejauh tersedia; ubah satu variabel (Target Text) saja, catat variasi random jika seed tidak tersedia. Tidak mengklaim pengaturan baseline sebagai preset kualitas yang terbukti atau otomatis tersimpan di VoxCPM.
 
 **Character budget / preflight:** error demo user menyatakan batas 1.200 karakter. Source UI OpenBMB VoxCPM-Demo `app.py` membentuk `final_text = f"({control}){text}"` ketika control aktif dan Ultimate Cloning OFF; lihat https://huggingface.co/spaces/openbmb/VoxCPM-Demo/raw/main/app.py. Jadi hitung `len(control.strip()) + len(target.strip()) + 2` (karakter Unicode, tanda kurung pembungkus, satu spasi penggabung Master + Special sudah termasuk pada control). Target kerja **di bawah 1.000 karakter gabungan** untuk demo tersebut, jangan serahkan payload >1.200; gunakan batas yang lebih rendah jika versi/provider mengharuskannya. Batas 1.200 adalah bukti error user, bukan klaim semua versi VoxCPM atau jaminan bebas token limit. Jika mencapai 1.000, ringkas Special Instruction terlebih dahulu tanpa mengorbankan identitas; jika masih panjang, pecah pada batas penggalan makna yang aman, bukan di tengah kata/command, dan pertahankan mapping original serta continuity. Target Text hanya isi yang diucapkan; jangan paste Full Control Instruction ke kolom Target Text. Tidak ada API call/generation otomatis dari Master.
-
-### Contoh format — pertanyaan pendek teknologi (ilustrasi editorial, bukan ACC atau timing aktual)
-
-- VO asli: `Emang ada solusinya?`.
-- Special Instruction: `Genuine curiosity. Gently emphasize 'emang', then smoothly raise the pitch on 'solusinya'. Lively but natural.`.
-- Full Control Instruction (siap copy, 531 karakter):
-
-```text
-Natural Indonesian podcast host and technology educator. Relaxed, warm, confident, energetic, and engaging. Moderate conversational pace, expressive pitch variation, clear articulation, natural word stress, and short meaningful pauses. Avoid rushing, mumbling, monotone speech, and exaggerated emotions. Preserve the reference speaker's vocal identity, timbre, natural pitch range, speaking style, and Indonesian accent. Genuine curiosity. Gently emphasize 'emang', then smoothly raise the pitch on 'solusinya'. Lively but natural.
-```
-
-| Kandidat Target Text | Teks siap copy | Arah jeda/intonasi | Gabungan |
-|---|---|---|---:|
-| A — Natural | `Emang ada solusinya?` | Mengalir, naik natural pada akhir | 553 |
-| B — Expressive | `Emang, ada solusinya?` | Jeda pendek setelah Emang, lalu naik | 554 |
-| C — Dramatic | `Emang... ada solusinya?` | Jeda penasaran lebih terasa, berisiko terlalu panjang | 556 |
-
-Rekomendasi uji B bila ingin membangun penasaran, A sebagai pembanding natural; C opsional. Untuk pertanyaan yang terlalu pendek, boleh menawarkan gabungan dengan jawaban pada scene berikutnya tanpa mengganti naskah resmi. Angka gap yang sebenarnya baru diperoleh dari audio aktual.
 
 **Review setelah generation:** ikuti Natural Delivery listening dan anti-loop pada modul teknik VO §3A/§6; bedakan **Target Text A/B/C (pre-generation)** dari **Audio A/B/C (post-generation: original, Smart Gap, prosody lokal)** di bagian Smart Gap. Pilih kandidat berdasarkan kemiripan suara, artikulasi, intonasi, energi, gap, kontinuitas dan listening; pemilihan rekomendasi teks atau generate tidak menyatakan audio ACC. Jangan auto-apply, auto-retime, edit state/board/VO, atau menambah aset kandidat ke Master sebelum scope/review. Pertahankan 1×; gunakan Smart Gap dan naturalization di bawah hanya jika diperlukan. Jika belum ada audio atau runtime, laporan hanya guide/rekomendasi, bukan hasil listening/ASR/render.
 

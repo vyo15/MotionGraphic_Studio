@@ -22,8 +22,8 @@ test('single production flow permits narration-led, motion-led and co-directed t
 });
 test('channel VO baseline and component review do not override project decisions',()=>{
  const vo=read('docs/audio/WORKFLOW-VO-UNIVERSAL.md'),board=read('docs/audio/SCENE-VO-ACC-WORKFLOW.md');
- assert.match(vo,/Natural Indonesian podcast host and technology educator/);
- assert.match(vo,/Natural Indonesian storytelling with a calm, slow, and relaxed speaking pace/);
+ assert.match(read(caps.channelRouting.rulesByProfile.teknologi),/Natural Indonesian podcast host and technology educator/);
+ assert.match(read(caps.channelRouting.rulesByProfile['titipkan-kisah']),/Natural Indonesian storytelling with a calm, slow, and relaxed speaking pace/);
  assert.match(vo,/baseline project yang sudah dipilih\/ACC tetap menang/);
  assert.match(board,/Sound ACC per cue dan caption/);assert.match(board,/jangan menambah field\/status schema/);
  assert.match(read('docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'),/bukan form wajib bagi user atau schema\/plan kedua/);
@@ -62,7 +62,8 @@ test('single finding coordination uses existing QA anti-loop and keeps hard gate
  assert.match(qa,/Satu temuan, satu koordinasi/);assert.match(qa,/jangan apply otomatis/);assert.match(qa,/full\/final gate tetap wajib/);
  assert.match(qa,/Anti-loop.*Stop jika tidak ada temuan material/);
  assert.match(read('docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md'),/jangan membuat loop atau laporan paralel/);
- assert.equal(checkSkillIntegrity(root),26);
+ assert.equal(checkSkillIntegrity(root),31);
+ assert.equal(Object.keys(caps.creativeModuleIntegrity.modules).length,31);
 });
 
 // Active Markdown docs only. History, examples of old errors and generated project reports are not rules.

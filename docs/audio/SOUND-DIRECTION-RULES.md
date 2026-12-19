@@ -85,7 +85,7 @@ Durasi contoh, **bukan angka wajib**: UI click 40–120 ms; pop 80–250 ms; who
 
 ## 5A. Adaptive Audio Storytelling — channel-aware scoring (Warm Professional Editorial untuk teknologi)
 
-Routing mengikuti PRODUCTION-RULES §1A. Warm Professional Editorial adalah arah teknologi, bukan default musik semua kisah. Titipkan Kisah: pilih mood dari kejadian (hangat, ringan, reflektif, cemas, haru, lega atau tenang); ambience dan Foley fisik yang akurat, silence bila bermakna, motif musik instrumental legal yang tidak memanipulasi emosi atau menenggelamkan VO. Tidak wajib musik sedih, groove stabil, BPM teknologi, riser/impact atau chime tutorial. Arah beat berikut adalah opsi sesuai narasi; aturan provenance, cue/omit, ducking, review dan ACC sama.
+Routing mengikuti PRODUCTION-RULES §1A. Untuk cerita baru Titipkan Kisah, gunakan `docs/rules/titipkan-kisah/rencana-musik-sfx.md` sebagai catatan scoring dan QA di SOUND-PLAN serta QA-REPORT existing. Warm Professional Editorial adalah arah teknologi, bukan default musik semua kisah. Titipkan Kisah: pilih mood dari kejadian (hangat, ringan, reflektif, cemas, haru, lega atau tenang); ambience dan Foley fisik yang akurat, silence bila bermakna, motif musik instrumental legal yang tidak memanipulasi emosi atau menenggelamkan VO. Tidak wajib musik sedih, groove stabil, BPM teknologi, riser/impact atau chime tutorial. Arah beat berikut adalah opsi sesuai narasi; aturan provenance, cue/omit, ducking, review dan ACC sama.
 
 **Default kreatif otomatis** untuk konsep, storyboard, build, preview sound, mixing dan QA sesuai scope; ini penyempurnaan Living Editorial, bukan engine, track contract, workflow atau ACC baru. Acuan timing mengikuti PRODUCTION-RULES §2. Video lama tidak dimigrasikan. Tujuan: musik memberi ritme dan suasana, SFX membuat aksi terasa nyata dan memberi kontras, VO memimpin informasi. Konsisten dalam kualitas, bukan mengulang lagu/tempo/cue setiap video.
 
@@ -131,6 +131,8 @@ Aktif sesuai scope §5A (video baru atau revisi sound yang diminta), bukan fase,
 - Untuk audit/revisi sound signifikan, gunakan kandidat A (original), B (mix/source level), C (adaptive scoring + expressive SFX) atau revisi target dari kandidat yang disukai; pertahankan frame/VO/ACC, sesuaikan hanya scope. Preview biasa tidak wajib tiga versi. Gunakan MP4 actual full mix untuk review kreatif; jika melakukan Interactive Sound Review native, gunakan HTML per scene untuk cue yang ditinjau; review musik sebagai bed terpisah, bukan per-cue ACC. Dalam QA-REPORT existing catat evidence, level sumber, gain/duck/section, hasil listening/HP/mono, perbandingan, status rights, scope, blocker dan revisi berikut. Tidak mengisi PASS, receipt atau decisionLog tanpa bukti/persetujuan eksplisit.
 
 ### Penutup D2 untuk Titipkan Kisah • 19 Desember 2026
+
+Bagian ini berlaku bila paket D2 tersedia. Periksa komponen, WAV, source.json, helper dan dukungan scaffold serta validasi cue sebelum mengandalkan D2. Jika tidak tersedia, pertahankan penutup yang ada dan laporkan keterbatasan untuk permintaan D2. Jangan membuat cue tanpa aset atau mengasumsikan D2 sudah terpasang.
 
 Gunakan D2 Kertas sebagai dasar penutup setiap kisah baru Titipkan Kisah, termasuk authoring langsung dari prompt. Untuk proyek lama pertahankan keputusan yang dikunci dan terapkan hanya saat cakupan revisi mengizinkan. Kisah Perantauan sudah dipilih untuk penerapan ini. Instruksi pengguna yang lebih spesifik tetap berlaku. Channel lain tidak mewarisi D2.
 

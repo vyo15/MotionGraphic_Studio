@@ -1,5 +1,7 @@
 # MOTIONGRAPHIC STUDIO — TEMPLATE STORYBOARD UNIVERSAL v1.2
 
+Khusus Titipkan Kisah baru dengan acuan VO-led, lengkapi `docs/rules/titipkan-kisah/brief-emosi.md` pada bagian konsep, siapkan naskah dan acuan VO sebelum merinci shot, kemudian isi catatan audio dari `docs/rules/titipkan-kisah/rencana-musik-sfx.md` pada beat yang sama. Gunakan hanya paket yang dipilih melalui `docs/rules/core.md`. Pertahankan keputusan existing.
+
 **Status:** default kreatif untuk **video BARU**, diadaptasi dari prinsip *storytelling* Easy2Boot yang sudah ACC. Bukan perintah mengubah Easy2Boot atau video existing. Ketentuan user terbaru, brief spesifik, dan ACC tetap diutamakan.
 
 Gunakan `docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md` untuk keputusan kreatif video baru; Social SEO memasok riset/intent dan fakta, bukan timeline baru.

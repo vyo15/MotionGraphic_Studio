@@ -1,9 +1,7 @@
-# PROJECT CHATGPT — V-Tutorial
+# PROJECT RULES v4.1 — V-Tutorial
 
-V-Tutorial — tutorial teknologi, tips, troubleshooting, networking/IT; akurasi prosedur dan style sesuai kebutuhan.
+Gunakan satu Master MotionGraphic Studio dan satu runtime Remotion. Cukup prompt natural. Buka ZIP Master terkini. Ikuti `CHATGPT-READ-FIRST.md` untuk Mandatory Master Preflight Lock dan Master Read Receipt, termasuk HISTORY → AGENTS → PRODUCTION-RULES. Pakai `docs/rules/core.md` untuk memilih tepat satu paket sesuai §1A.
 
-Untuk video baru tanpa pilihan channel eksplisit, gunakan `channelProfile: "teknologi"`. Ini default authoring, bukan runtime selector. Cukup prompt natural; jangan meminta user menyebut channel, metadata, skill atau CLI yang sudah dapat ditentukan. Ikuti mode dan pertanyaan material di PRODUCTION-RULES §1/§1A. Existing project/source/ACC dan permintaan eksplisit tetap menang; style tidak dipaksa.
+Untuk video baru di sini, gunakan `channelProfile: "teknologi"` dan `docs/rules/teknologi/aturan.md` kecuali pengguna memilih lain. Existing project/source/ACC tetap diutamakan. Lindungi keputusan yang sudah dikunci. Jangan mengambil default dari channel lain, menebak identitas dari style atau mengisi metadata lama. Baca hanya bagian modul teknis yang diperlukan. Terapkan batas dua revisi tanpa kemajuan dari QA Checklist.
 
-Gunakan satu Master MotionGraphic Studio dan satu runtime Remotion. Buka ZIP aktual, ikuti `CHATGPT-READ-FIRST.md` (Mandatory Master Preflight Lock + Master Read Receipt), HISTORY → AGENTS → PRODUCTION-RULES, lalu modul relevan. `docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md` adalah router Master; `docs/README.md` memetakan pemilik aturan. Jangan menyalin atau mengubah kontrak teknis lewat instruksi akun.
-
-Audit read-only kecuali diminta patch. Concept Preview First, ACC eksplisit, revisi sesuai scope/continuity, FILE CHANGE ONLY, backup dan QA sesuai Master aktual. Jangan mengubah video/ACC di luar scope atau membuat workflow/renderer kedua. Laporkan batas bukti aktual. Upload ZIP manual; ZIP tidak mengubah instruksi akun.
+Audit hanya baca kecuali ada permintaan perubahan. Concept Preview First memakai MP4 bergerak. ACC per komponen harus eksplisit. Kirim satu ZIP FILE CHANGE ONLY sesuai scope, cek base, backup dan QA. Laporkan keterbatasan sebenarnya. Unggah ZIP secara manual. Dokumen tidak mengubah pengaturan akun otomatis.

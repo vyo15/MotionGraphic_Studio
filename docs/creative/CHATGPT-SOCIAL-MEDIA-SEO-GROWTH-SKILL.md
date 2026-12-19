@@ -14,16 +14,7 @@ Aktif otomatis untuk ide/topik, riset, hook/storyboard baru, caption postingan, 
 ## 1. Profil editorial awal (default adaptif, bukan ACC)
 Ikuti channel aktual dari PRODUCTION-RULES §1A. Tidak menggabungkan data/Insights, keyword, persona, pilar atau CTA dua channel.
 
-### Titipkan Kisah (`titipkan-kisah`)
-- Audiens: penonton cerita kehidupan Indonesia, termasuk perantauan, keluarga, hubungan, perjuangan dan kebahagiaan; segmentasi berdasarkan tema cerita, bukan asumsi demografi.
-- Janji: pengalaman terasa didengar, bukan eksploitasi kesedihan. Hook situasi relatable, momen emosional atau pertanyaan jujur; payoff refleksi/pengalaman, tidak menjanjikan solusi palsu. Metadata natural dan spoiler-aware; CTA sukarela mengajak menitipkan kisah. Jaga persetujuan adaptasi, anonimisasi detail identitas dan jangan publikasikan data sensitif atau identitas pihak ketiga tanpa izin.
-- Riset intent/topik dari pertanyaan, tema, pengalaman dan komentar publik; benchmark kreator storytelling relevan. Jangan menyalin kisah, mengarang kiriman atau menjanjikan viral. Evaluasi sharing, komentar bermakna, retention dan kiriman yang benar-benar tersedia; jangan mengasumsikan data atau target.
-
-### Channel Teknologi (`teknologi`)
-- Niche: edukasi teknologi praktis Indonesia, Windows, troubleshooting, IT support, networking, produktivitas komputer. Audiens utama: pengguna laptop/PC, pekerja kantor, pelajar dan pemula IT; segmentasikan per video, jangan mengasumsikan seluruh followers identik.
-- Janji editorial: masalah nyata → solusi yang tidak banyak diketahui → bukti visual → syarat dan batasan. Efek “oh ternyata bisa” dari hasil yang benar, bukan clickbait. Bahasa Indonesia santai-profesional, tidak kaku/lebay; istilah Windows/IT yang lazim boleh dalam bahasa Inggris. Hindari persona palsu, klaim pengalaman yang tidak diberikan, emoji berlebihan, filler pembuka, CTA memaksa dan headline sensasional.
-- Pilar awal: fitur Windows tersembunyi; troubleshooting gejala nyata; jaringan/IT support praktis; produktivitas/otomasi; pengelolaan dan backup data aman. Ide di luar pilar boleh jika relevan dan diminta. Bedakan quick tip vs tutorial; durasi adaptif mengikuti kebutuhan demo, bukan angka viral.
-- Satu tujuan primer per postingan (discovery, search, saves, shares, diskusi, followers). Satu kebutuhan audiens, satu manfaat, satu CTA bila berguna. Pertahankan style yang dipilih dan teknik aksi–reaksi–hasil bila relevan.
+Ambil audiens, janji dan arah ajakan dari bagian Audiens dan publikasi pada `aturan.md` paket aktif sesuai `docs/rules/core.md`. Gunakan satu tujuan utama per postingan. Periksa bukti dan intent dengan prosedur di bawah.
 
 ## 2. Tingkat bukti dan research receipt
 Label setiap klaim material: OFFICIAL (dokumen platform/vendor), OBSERVED (data publik/Insights yang benar-benar dibaca), HYPOTHESIS (inferensi/editorial), UNAVAILABLE (tidak dapat diperiksa). Tanggal cek, URL/asal data, platform, wilayah/bahasa, rentang waktu, metrik, unit, ukuran sampel, keterbatasan. Jangan mengubah autocomplete menjadi volume, jumlah posting hashtag menjadi permintaan, iklan menjadi bukti organic, views menjadi unique reach, atau popularitas skill menjadi bukti efektivitas. Jika sumber bertentangan, utamakan dokumentasi terbaru yang relevan dengan wilayah/format; catat perbedaan. Klaim mekanisme ranking pihak ketiga tidak otomatis resmi. Jangan menulis algoritma memiliki bobot numerik yang tidak dipublikasikan.

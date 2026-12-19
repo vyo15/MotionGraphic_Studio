@@ -4,7 +4,7 @@
 
 ## Aset identitas Titipkan Kisah
 
-Untuk D2 lihat Sound Direction §5A dan bagian Penutup D2. Sumber di `templates/titipkan-kisah/source.json` memuat SHA asli, SHA sampel PCM, asal dua tekstur kertas Wyzowl CC0 dan identitas preview. Nada penutup hasil sintesis orisinal. Lisensi CC0 tekstur hanya berlaku untuk bahan tersebut. D2 dipakai khusus sebagai identitas channel. Hanya WAV dan metadata persis yang cocok dengan master D2 dapat memakai jalur ini. Jangan masukkan D2 ke pemilihan otomatis efek umum. Pemeriksaan katalog SFX eksternal tetap berlaku untuk cue biasa.
+Jika paket D2 terpasang, untuk D2 lihat Sound Direction §5A dan bagian Penutup D2. Sumber di `templates/titipkan-kisah/source.json` memuat SHA asli, SHA sampel PCM, asal dua tekstur kertas Wyzowl CC0 dan identitas preview. Nada penutup hasil sintesis orisinal. Lisensi CC0 tekstur hanya berlaku untuk bahan tersebut. D2 dipakai khusus sebagai identitas channel. Hanya WAV dan metadata persis yang cocok dengan master D2 dapat memakai jalur ini. Jangan masukkan D2 ke pemilihan otomatis efek umum. Pemeriksaan katalog SFX eksternal tetap berlaku untuk cue biasa.
 
 ## Pengadaan pada tahap build existing
 Urutan produksi milik `PRODUCTION-RULES.md`; karakter suara, inventaris aksi, cue/omit, mixing dan listening milik `SOUND-DIRECTION-RULES.md`. Modul ini hanya mengatur pencarian lokal, staging, provenance dan akuisisi legal.
