@@ -2,6 +2,16 @@
 
 Gunakan dalam catatan konsep dan `STORYBOARD.md` yang sudah ada. ChatGPT mengisi dari cerita yang tersedia. Pertanyaan ke pengirim cukup untuk hal yang mengubah makna, izin atau keputusan kreatif.
 
+## 0 · Kunci Rasa (satu konfirmasi sebelum storyboard)
+
+Kirim tiga baris dalam satu pesan, lalu tunggu jawaban pengguna.
+
+- **Pesan inti:** satu kalimat dari sudut pandang pengirim.
+- **Momen paling terasa:** satu kejadian atau ucapan nyata dari cerita, bukan dramatisasi.
+- **Perasaan akhir penonton dan satu hal yang dihindari:** misalnya merasa tidak sendirian, tanpa terasa menggurui.
+
+Cukup dijawab "ya" atau koreksi singkat. Ini konfirmasi arah di chat, bukan ACC, form atau gate, dan tidak dicatat sebagai ACC. Lewati bila pengguna sudah memberi arah yang jelas atau video sudah punya VO/ACC, lalu catat arah yang ada. Tanyakan sekali saja. Pakai Kunci Rasa untuk menilai preview dan revisi, bukan untuk membuka ulang keputusan yang sudah ACC.
+
 ## 1 · Apa yang sebenarnya terjadi?
 
 | Catatan | Isi dari cerita |
@@ -16,9 +26,9 @@ Gunakan dalam catatan konsep dan `STORYBOARD.md` yang sudah ada. ChatGPT mengisi
 
 ## 2 · Uji pembuka dan arah suara
 
-Tulis dua kemungkinan pembuka dari bahan yang sama. Coba satu detail konkret dan satu kalimat tentang perasaan tokoh. Baca masing-masing tanpa kalimat sebelumnya. Pilih yang utuh, jujur dan memiliki jawaban dalam cerita. Jangan mengubah kutipan agar terdengar lebih dramatis.
+Untuk naskah belum ACC, tulis dua kemungkinan pembuka dari bahan yang sama. Untuk naskah ACC, gunakan pembuka yang sudah dipilih dan ikuti Story Fidelity & VO Lock pada aturan.md; uji hook visual tanpa mengubah narasi terkunci. Coba satu detail konkret dan satu kalimat tentang perasaan tokoh. Baca masing-masing tanpa kalimat sebelumnya. Pilih yang utuh, jujur dan memiliki jawaban dalam cerita. Jangan mengubah kutipan agar terdengar lebih dramatis.
 
-Catat naskah terpilih, titik napas, kata yang ingin dijaga, bagian yang lebih baik dibiarkan sunyi, serta status guide, kandidat atau VO terpilih. Jika latar panjang, uji menghilangkan satu penjelasan. Kembalikan bila alasan tokoh bertindak jadi sulit dipahami.
+Catat naskah terpilih, titik napas, kata yang ingin dijaga, bagian yang lebih baik dibiarkan sunyi, serta status guide, kandidat atau VO terpilih. Jika latar panjang dan naskah belum ACC, uji menghilangkan satu penjelasan. Kembalikan bila alasan tokoh bertindak jadi sulit dipahami.
 
 ## 3 · Terjemahkan suara menjadi shot
 

@@ -5,12 +5,21 @@ Untuk cerita baru, gunakan pendekatan VO-led. Mulai dari apa yang dialami seseor
 ## Lima tahap kreatif
 
 1. **Cerita dan emosi** — Bedakan detail yang diberikan, dramatisasi berizin, dan hal yang belum diketahui. Anonimkan identitas sensitif dan cek izin adaptasi, rekaman serta referensi suara. Gunakan [Brief Emosi](brief-emosi.md) di catatan konsep. Pilih satu kejadian konkret yang bisa dirasakan penonton.
-2. **Naskah dan VO** — Tulis pembuka yang bisa dipahami tanpa potongan sebelumnya. Coba mulai dekat momen perubahan, lalu beri konteks secukupnya. Untuk cerita sekitar semenit, uji latar 15–20 detik jika pemadatan menjaga sebab-akibat. Siapkan arahan dan kandidat suara sebelum storyboard terperinci. Dengarkan dry VO bila tersedia. Tandai napas, jeda, kalimat puncak dan apa yang berubah sesudahnya. Jika rekaman belum ada, gunakan guide dan tandai waktu sementara. Jaga kata dan audio ACC.
+2. **Naskah dan VO** — Tulis pembuka yang bisa dipahami tanpa potongan sebelumnya. Coba mulai dekat momen perubahan, lalu beri konteks secukupnya. Untuk cerita sekitar semenit dengan naskah belum ACC, uji latar 15–20 detik jika pemadatan menjaga sebab-akibat. Untuk naskah atau rekaman ACC, ikuti Story Fidelity & VO Lock di bawah. Siapkan arahan dan kandidat suara sebelum storyboard terperinci. Dengarkan dry VO bila tersedia. Tandai napas, jeda, kalimat puncak dan apa yang berubah sesudahnya. Jika rekaman belum ada, gunakan guide dan tandai waktu sementara. Jaga kata dan audio ACC.
 3. **Storyboard dan penyutradaraan** — Ikat shot ke beat suara. Tunjukkan situasi, peristiwa, reaksi lalu ruang untuk merasakan. Pilih detail, shot lebar atau perubahan fokus hanya bila mengungkap informasi. Saat lokasi berulang, tentukan perubahan yang terlihat. Tahan kamera jika reaksi sudah cukup. Pakai [Rencana Musik dan SFX](rencana-musik-sfx.md) sejak storyboard. Pertahankan kontak tangan, skala prop, arah cahaya dan kesinambungan.
 4. **Produksi dan review** — Uji shot paling berisiko lebih awal. Tampilkan MP4 konsep dengan frasa provisional sesuai Design System §5A sejak beat show pertama. Uji keterbacaan di HP dengan satu atau dua baris, jeda baca dan aksen selektif. Untuk kalimat kunci, uji hold lebih panjang dalam batas ucapan. Perubahan ukuran hanya sebagai opsi sesuai kontrak, safe zone dan ACC. Hindari subtitle ganda, bayangan gelap dan tampilan kata demi kata. Review visual, VO, caption dan suara secara terpisah.
 5. **Finalisasi** — Sesuaikan beat dengan VO terpilih. Ukur mix, tinjau jeda, lakukan listening dan periksa full/segmen, subtitle, identitas penutup serta izin penggunaan. Bedakan hasil render, persetujuan final dan arsip. Jangan publikasikan otomatis.
 
 Tahap 1–2 menyiapkan konsep dan acuan suara untuk tahap teknis 1–2 di PRODUCTION-RULES §2. Tahap 3 melengkapi storyboard teknis 2. Tahap 4 mencakup build, review dan penyelesaian VO teknis 3–5. Tahap 5 mencakup QA dan arsip teknis 6–7. Jangan merekam ulang VO yang sudah dipilih ketika mencapai tahap teknis 5.
+
+### Story Fidelity & VO Lock (tahap 2)
+
+- Pertahankan fakta, maksud, sudut pandang dan perasaan asli pengirim. Sebelum naskah ACC, boleh menawarkan adaptasi storytelling tanpa mengarang kejadian atau mengubah makna.
+- Setelah naskah ACC, jangan menambah, mengurangi, mengganti atau mengubah urutan kata/narasi tanpa persetujuan eksplisit pengguna. Jangan menawarkan pemangkasan sebagai default optimasi retensi pada naskah ACC. Cold open dari kalimat asli yang mengubah urutan juga memerlukan izin.
+- Setelah rekaman VO ACC, pertahankan audio asli. Regenerasi VoxCPM dengan kata yang sama, optimasi jeda atau perubahan timing audio memerlukan izin sesuai scope; ikuti VO Workflow, backup original, review kandidat dan ACC ulang komponen terdampak sebelum mengganti audio terpilih. Jangan mempercepat narasi untuk mengejar target durasi.
+- Prioritaskan retensi dan emosi melalui penyutradaraan visual, akting, komposisi, ritme adegan, musik, SFX dan subtitle sesuai kontrak serta ACC. Hook visual tidak boleh mengarang fakta atau mengubah urutan narasi terkunci.
+- Pisahkan pesan reflektif dan ajakan channel dari suara pengirim; teks atau suara channel terpisah hanya sesuai persetujuan dan kontrak penutup. Jangan mengubah closing ACC atau penutup D2 secara otomatis.
+- Jangan mengorbankan kesetiaan cerita demi durasi, retensi atau dramatisasi. Keputusan tetap mengikuti state dan decisionLog existing; tidak ada status, gate atau flow baru.
 
 ## Suara
 
