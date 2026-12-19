@@ -13,7 +13,7 @@
 
 - Stage manifest: draft; visual ACC/LOCKED: 0/14 baris review (termasuk bridge bila ada).
 - Baris VO: 12; silent: 2; beat tidak tersedia: 0.
-- Caption contract: LEGACY; Sound ACC: 0/28 cue. Mix dan QA aktual terpisah.
+- Caption contract: LEGACY; Sound ACC: 1/28 cue. Mix dan QA aktual terpisah.
 - Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
 - Next action: Rekonsiliasi konflik source/timing terlebih dahulu.
 - Next action: Review visual/motion yang belum ACC (tahap 04).
@@ -181,7 +181,7 @@
 
 **VO:** *(TANPA VO / COVER / VISUAL HOLD)*
 
-**Catatan dari state:** V9 concept accepted for delivery; original animated transparent centered logo, native parity and sound/final ACC pending. V10 fixes SVG foreground positioning; native recheck pending.
+**Catatan dari state:** V9 concept accepted for delivery; original animated transparent centered logo, native parity and sound/final ACC pending. V10 fixes SVG foreground positioning; native recheck pending. D2 approved as the channel closing cue on 2026-12-19. Native mix and final approval remain pending.
 
 ## SOUND ACC (terpisah dari visual, VO dan final)
 
@@ -214,7 +214,7 @@
 | S11 | cue-11 | Gebrakan meja | BELUM ACC SOUND |
 | S12 | cue-12 | Refleksi | BELUM ACC SOUND |
 | S13 | v9-cover-omit | Typography reveal | BELUM ACC SOUND |
-| S14 | v9-logo-omit | Animated logo reveal | BELUM ACC SOUND |
+| S14 | titipkan-kisah-d2 | Logo Titipkan Kisah D2 | ACC SOUND |
 
 Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktual; perubahan cue membuat ACC stale.
 

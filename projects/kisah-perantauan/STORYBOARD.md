@@ -1,3 +1,7 @@
+## D2 • Penutup Titipkan Kisah — 19 Desember 2026
+
+S14 memakai D2 Kertas selama 2,5 detik, mulai frame 1876. Gerak logo, VO, subtitle, musik dan seluruh keputusan S01–S13 dipertahankan. Keterangan tanpa SFX pada catatan lama berlaku sebelum pilihan D2. Lihat `production/SOUND-PLAN.md`.
+
 # CURRENT V22 — VO-led emotional delivery DRAFT
 
 Selected V22 audio (five new, four kept), 1951 frames, no SFX, Undertow V17 A based mix. Scene boundaries [0, 145, 283, 390, 570, 690, 807, 885, 1069, 1180, 1402, 1544, 1786, 1876, 1951]. Captions follow selected audio, 44px/600, 1–2 lines, no old smart-gap fade clock. 24-frame emotional hold remains [1405,1429); S12 starts 1544 to accommodate actual S11 VO; closing unchanged. Native ASR/listening/spatial review pending. Earlier sections below historical.

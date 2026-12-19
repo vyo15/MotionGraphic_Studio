@@ -158,6 +158,8 @@ Manual pilot cases (bukan hasil uji aktual): label keluar dari slot salah → me
 
 ## E. Cover Reels / thumbnail
 
+- [ ] Untuk Titipkan Kisah, periksa penutup D2 sesuai Sound Direction dan keputusan proyek. Pastikan satu cue saja, logo utuh, tanpa VO/caption, akhir WAV utuh, SFX OFF senyap pada track D2, full dan segmen sama. Catat jika belum diuji.
+
 - [ ] Pilih penutup dan thumbnail sesuai Design System §6; cover tersendiri default teknologi, tidak wajib untuk Titipkan Kisah. Jika tidak ada scene cover, review outro dan thumbnail tanpa menambah scene.
 - [ ] Jika cover animatif dipilih, mini-demo 1–3 aksi merangkum mekanisme untuk teknologi atau emotional callback untuk cerita, kemudian hero frame stabil **1–2 detik**.
 - [ ] Judul dan objek utama terbaca pada video penuh 9:16 **dan crop 3:4**, tidak tertutup elemen UI aplikasi.

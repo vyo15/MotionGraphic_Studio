@@ -22,4 +22,5 @@ export const SFX_FILES: Record<string,string> = {
   "audio/sfx/v11-bsb-2387-s09-s09.wav": staticFile("videos/kisah-perantauan/audio/sfx/v11-bsb-2387-s09-s09.wav"),
   "audio/sfx/v11-bsb-2387-s10-s10.wav": staticFile("videos/kisah-perantauan/audio/sfx/v11-bsb-2387-s10-s10.wav"),
   "audio/sfx/v11-bsb-1615-s10-ringback.wav": staticFile("videos/kisah-perantauan/audio/sfx/v11-bsb-1615-s10-ringback.wav"),
+  "audio/sfx/titipkan-kisah-d2.wav": staticFile("videos/kisah-perantauan/audio/sfx/titipkan-kisah-d2.wav"),
 };

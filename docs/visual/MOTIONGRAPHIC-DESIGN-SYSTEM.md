@@ -182,6 +182,8 @@ Batas komposisi untuk 1080×1920 (skala referensi, kecuali final word-caption te
 
 ## 6. Cover Reels dan penutup cerita
 
+- Titipkan Kisah menggunakan identitas penutup D2 sesuai bagian Penutup D2 di Sound Direction. Pilihan cover atau thumbnail cerita berdiri sendiri. Logo tetap terpusat dan terbaca sampai akhir tanpa zoom-out. Pada authoring baru, sesuaikan latar dari pose akhir cerita. Jaga visual atau keputusan terkunci pada proyek lama.
+
 - Pada **video baru teknologi**, default scene COVER adalah penutup tersendiri setelah CTA (kecuali user memilih lain). Untuk Titipkan Kisah, pilih sesuai emotional arc: animated cover dalam timeline, emotional outro/brand callback tanpa title cover tambahan, atau still thumbnail dari frame yang relevan. Catat keputusan di storyboard/README; thumbnail bukan alasan menambah scene atau memperpanjang ending yang sudah dipilih. Existing project dan ACC tetap menang. Bila menggunakan scene COVER tersendiri, durasi awal 4–6 dtk adaptif, **hold stabil 1–2 detik**. Teknologi: 1–3 aksi mini-demonstrasi → hero. Titipkan Kisah: emotional callback, objek/momen dari kisah → hero; tidak perlu demonstrasi, headline manfaat, atau efek dramatis paksa. Cover tetap tanpa VO/subtitle; CTA berada sebelum cover.
 - Pilih **satu hero object** berhubungan dengan isi dan CTA; bukan slide judul yang tidak bergerak. Judul ideal 3–6 kata, topik atau makna emosional langsung dipahami, dekorasi minimal.
 - Review full 9:16 **dan crop tengah 3:4** (konten penting aman dalam perkiraan bidang tengah y≈240–1680), serta preview UI profil dan overlay Instagram yang berlaku. Perhatikan teks kecil/ikon yang masih harus terlihat. Hindari menaruh judul di pojok atau belakang UI.

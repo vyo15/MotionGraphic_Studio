@@ -1,3 +1,7 @@
+## D2 • Penutup Titipkan Kisah — 19 Desember 2026
+
+S14 memakai D2 Kertas selama 2,5 detik, mulai frame 1876. Gerak logo, VO, subtitle, musik dan seluruh keputusan S01–S13 dipertahankan. Keterangan tanpa SFX pada catatan lama berlaku sebelum pilihan D2. Lihat `production/SOUND-PLAN.md`.
+
 # V23 — semantic motion retiming (DRAFT)
 
 V22 audio and 40 subtitle cues are byte-identical. Scene boundaries and closing unchanged. Anchor values in src/config/SemanticMotionV23.ts are global V22 frames mapped to each existing world, using the same underlying easing. Captions/ASR remain provisional, not actual word verified.

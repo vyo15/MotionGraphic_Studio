@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "DRAFT sound-first review; opening paper stem separated exactly from V12, global score continuous; local CC0 synthetic foley, pending listening and shot recheck. No sound ACC. Cover silent. | V9 closing: explicit S13/S14 omissions; story cues unchanged. | V7 timing only, original cue assets/gain unchanged. | V8 DRAFT: two local CC0 contact illustration cues; existing cues, VO, music and timing unchanged. Recorded source gaps remain. | V9 DRAFT: six existing unapproved cue gains refined; one designed call-state UI cue. Recorded physical and ambience gaps remain; no synth replacements. | V10 DRAFT: three user-supplied CC0 recordings auditioned; printer proxy and wallet added, phone contact replaced. Ambience still unavailable locally. | V11 DRAFT audition: five CC0 audio excerpts transferred and checksum verified; room/PC/fan beds, one vibration and 425 Hz outbound call tone. Original upstream WAV unavailable in local source; preview-only low bitrate excerpts. Preserve VO/music/timing/visual. | V12 DRAFT mix refinement: two recorded foley transients controlled, two overlapping secondary cues attenuated 5 dB. All 20 ready cues retained; full-quality ambience masters still unavailable locally. VO/music/timing/ACC unchanged. | V22 direction chosen: no SFX or ambience; all prior assets retained for recovery. Intentional omit, no Sound ACC inferred.",
+  "notes": "DRAFT sound-first review; opening paper stem separated exactly from V12, global score continuous; local CC0 synthetic foley, pending listening and shot recheck. No sound ACC. Cover silent. | V9 closing: explicit S13/S14 omissions; story cues unchanged. | V7 timing only, original cue assets/gain unchanged. | V8 DRAFT: two local CC0 contact illustration cues; existing cues, VO, music and timing unchanged. Recorded source gaps remain. | V9 DRAFT: six existing unapproved cue gains refined; one designed call-state UI cue. Recorded physical and ambience gaps remain; no synth replacements. | V10 DRAFT: three user-supplied CC0 recordings auditioned; printer proxy and wallet added, phone contact replaced. Ambience still unavailable locally. | V11 DRAFT audition: five CC0 audio excerpts transferred and checksum verified; room/PC/fan beds, one vibration and 425 Hz outbound call tone. Original upstream WAV unavailable in local source; preview-only low bitrate excerpts. Preserve VO/music/timing/visual. | V12 DRAFT mix refinement: two recorded foley transients controlled, two overlapping secondary cues attenuated 5 dB. All 20 ready cues retained; full-quality ambience masters still unavailable locally. VO/music/timing/ACC unchanged. | V22 direction chosen: no SFX or ambience; all prior assets retained for recovery. Intentional omit, no Sound ACC inferred. | D2 supersedes the logo omission only. S01–S13 retain V22. D2 is the selected channel sound, mix verification pending.",
   "cues": [
     {
       "id": "v11-room-s01",
@@ -980,22 +980,67 @@
       "assetGap": false
     },
     {
-      "id": "v9-logo-omit",
+      "id": "titipkan-kisah-d2",
       "scene": "S14",
-      "action": "Animated logo reveal",
-      "status": "omit",
+      "action": "Logo Titipkan Kisah D2",
+      "status": "ready",
       "startFrame": 1876,
-      "endFrame": 1876,
-      "impactFrame": 1876,
+      "impactFrame": 1884,
+      "endFrame": 1950,
+      "file": "audio/sfx/titipkan-kisah-d2.wav",
+      "gainDb": 0,
+      "assetId": "titipkan-kisah-d2",
+      "assetSha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a",
       "motionSound": {
         "target": "Outro — Simbol percakapan",
         "event": "reveal",
         "scale": "small",
-        "required": false,
-        "reason": "No logo sting; existing score decays, then silence."
+        "required": true,
+        "reason": "Gesekan kertas pada tanda kutip dan nada akhir saat nama tampil."
       },
-      "reason": "No logo sting; existing score decays, then silence.",
-      "assetGap": false
+      "auditionIntent": {
+        "role": "reveal",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "reveal"
+        ],
+        "maxDurationFrames": 75
+      },
+      "source": {
+        "kind": "own",
+        "title": "Titipkan Kisah — D2 Kertas",
+        "creator": "Titipkan Kisah",
+        "license": "Original brand cue for Titipkan Kisah with CC0-1.0 textures",
+        "rightsEvidence": "Original synthesized tones and two Wyzowl SFX Kit paper textures. CC0 applies to the source textures only.",
+        "originalSha256": "9e78226b705545d255bf1bb32ca07270ed836388fa97d17a6a1690ebb41f0584",
+        "pcmSha256": "b9f0279e85cce4851dca5b6f8cb949224a05399aaf9936b5e168983083cdbacc",
+        "previewSha256": "8a09c018883637b89beaa6898e702e9c01c00cfa761156680119cfebd83c47a7",
+        "revisionId": "c35b1b87556aa5bd880984a729b9ad2e7b1c79e3661c6bccd010a17ea418a3c5",
+        "components": [
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-touch",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-touch.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-touch.wav",
+            "originalSha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+          },
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-slide",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-slide.wav",
+            "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+          }
+        ],
+        "mix": "A paper +9 dB, crossfade 985–1055 ms to C. Approved D2 PCM, RIFF PCM24 stereo 48000 Hz. No extra gain."
+      }
     }
   ]
 }

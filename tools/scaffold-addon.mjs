@@ -5,6 +5,8 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {validSlug,validateAddon} from './validate-addon.mjs';
 import {compactStarterTokens} from './spatial-profiles.mjs';
 import {provisionProjectFonts} from './font-library.mjs';
+import {appendClosing} from './titipkan-kisah-closing.mjs';
+import {soundPlanRows} from './qa-sound-cues.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let createdPackage=null;
 try{
@@ -55,6 +57,7 @@ try{
  else if(!wordCaption)delete manifest.captionContract;
  manifest.segments=manifest.segments.map(s=>({...s,id:s.id.replace(oldId,id)}));
  const map=path.join(destination,'src/components/SoundAssets.ts');fs.writeFileSync(map,fs.readFileSync(map,'utf8').replaceAll('videos/'+oldSlug+'/','videos/'+slug+'/'));
+ if(channelProfile==='titipkan-kisah')appendClosing(destination,manifest,soundPlanRows);
  fs.writeFileSync(mf,JSON.stringify(manifest,null,2)+'\n');
  provisionProjectFonts(ROOT,destination);
  const v=validateAddon(destination,{root:ROOT,strict:true});

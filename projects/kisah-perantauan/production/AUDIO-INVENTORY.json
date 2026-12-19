@@ -403,6 +403,12 @@
       "sha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac"
     },
     {
+      "file": "public/audio/sfx/titipkan-kisah-d2.wav",
+      "role": "sfx-path",
+      "bytes": 720044,
+      "sha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a"
+    },
+    {
       "file": "public/audio/sfx/v11-bsb-0023-s05-vibrate.wav",
       "role": "sfx-path",
       "bytes": 96044,

@@ -21,6 +21,7 @@
     "musicGain": 1
   },
   "editableContract": "studio-direct-v4",
+  "channelProfile": "titipkan-kisah",
   "productionStage": "draft",
   "motionPlanContract": "focus-driven-v1",
   "soundImplementationContract": "cue-track-v1",

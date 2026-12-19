@@ -1,3 +1,55 @@
+# D2 Kertas • Titipkan Kisah • 19 Desember 2026
+
+Pengguna memilih suara D2 sebagai dasar penutup Titipkan Kisah. Pada Kisah Perantauan, hanya cue S14 yang disetujui. Status VO, visual, subtitle, sinkronisasi, mix penuh dan final tetap mengikuti keputusan sebelumnya.
+
+## Master Read Receipt • VERIFIED untuk lingkup sumber
+
+- MASTER_CONTEXT `CHATGPT-MASTER-v2.0.0-20261219-163938.zip` SHA-256 `8675b89e24157cdec97571ad0d2ad5f3e4f72b612b30dfe321eba063934e4633`.
+- PROJECT_CONTEXT `CHATGPT-CONTEXT-kisah-perantauan-20261219-164028.zip` SHA-256 `fcd533c02c490e52d694e659b563236f205f80dc3a00bfe2536373207c041fe6`.
+- Master 2.0.0, Remotion 4.0.549. Dokumen inti CHATGPT-READ-FIRST, CHATGPT-HISTORY, AGENTS, PRODUCTION-RULES dan marker kedua ekspor diperiksa. Bagian terkait dari docs/README, router ChatGPT, Sound Direction v2.6, Local-First v3.1, Motion Direction v3.0, Design System v2.1, QA v2.0, Preview Contract, aturan board v1.0, contracts, scaffold dan validator.
+- Proyek diperiksa dari manifest, state, narration, board, AGENTS, PROJECT-SCOPE, SCRIPT, STORYBOARD, SOUND-PLAN, sound-cues, Video, SegmentVideo, EmotionalOutro, SoundCueTrack, SoundAssets, MusicTrack, OpeningSoundTrack, VO dan musik V22. Pemeriksaan terbatas untuk riwayat QA, caption, motion, spatial dan blueprint. Tidak ada revisi naskah, SEO, publikasi atau perubahan runtime.
+- Pemulihan D2 dari paket D1/D2 sesuai 173 entri dasar dan MP4 yang dipilih. Revision ID `c35b1b87556aa5bd880984a729b9ad2e7b1c79e3661c6bccd010a17ea418a3c5`. Preview konsep non-native. D2 semula WAV extensible. Salinan cue menggunakan header PCM standar. Seluruh 120000 pasang sampel stereo PCM24 identik. SHA-256 audio tanpa header `b9f0279e85cce4851dca5b6f8cb949224a05399aaf9936b5e168983083cdbacc`. Lihat templates/titipkan-kisah/source.json untuk sumber dan hash file.
+
+## Bukti dan batas pemeriksaan
+
+- S14 berdurasi 75 frame pada 30 FPS. Cue tunggal mulai 1876, impact 1884, end inklusif 1950. Gain 0 dB. Kontrol showSfx dan sfxGain tetap berasal dari track yang sama. Nilai +9 dB kertas sudah ada dalam WAV. S01–S13 tidak diubah.
+- Integritas 26 modul, sync, TypeScript strict, metadata motion dan pemeriksaan sound strict/production lulus. Board hasil sync di salinan uji mencatat 1 dari 28 cue disetujui. Aset hasil sync sesuai hash. Pengujian komponen React memeriksa awal, durasi, gain, mute, dan satu instance pada full dan segmen untuk proyek ini dan scaffold Titipkan Kisah. Scaffold baru menyimpan template logo dan D2 lokal, tanpa membawa foto cerita lama. Starter teknologi dan netral tidak menerima D2. Uji WAV rusak ditolak.
+- Regresi terarah pada konteks menghasilkan 61 lulus dan 6 dilewati karena fixture proyek lain. Tiga berkas uji membutuhkan katalog lengkap dan berhenti oleh marker konteks. Uji terisolasi dengan salinan katalog dan sumber Master yang tersedia menghasilkan 32 lulus untuk ketiga berkas tersebut. Ini tidak membuktikan pemulihan seluruh workspace. Pemeriksaan katalog dalam mode konteks menemukan 140 aset, 65 referensi original terverifikasi dan 0 original yang dinyatakan omitted.
+- Validasi addon strict keseluruhan tetap gagal dengan 94 temuan spatial identik sebelum dan sesudah. Termasuk batas konten foto, surat dan buku yang masih muncul di akhir. Tidak ada temuan baru. Status produksi DRAFT. Render native, uji dengar perangkat, playback Studio/Save/reload, parity pixel, ASR baru dan QA publikasi belum diverifikasi. Versi PC dan proyek lain di luar ZIP belum diperiksa.
+
+## Penerapan dan pemulihan
+
+Tutup Studio. Cadangkan folder Master dan proyek termasuk perubahan lokal dahulu. Ekstrak di luar Master. Cocokkan versi dan hash dasar. Salin isi ZIP ke root yang berisi package.json lalu Replace. Jalankan npm run sync dan npm run dev. Periksa segmen logo dan akhir video penuh dengan SFX aktif dan mati. Jika ada perbedaan lokal, gabungkan perubahan terlebih dahulu. Untuk membatalkan, pulihkan cadangan persis sebelum patch. Proyek lama lainnya tidak dimigrasikan otomatis.
+
+### SHA-256 sebelum penggantian
+
+| Path dari root | SHA-256 dasar |
+|---|---|
+| `contracts/studio-capabilities.json` | 15d425dae5ed2424eb212686fc85e15f4cb83bf71698d6eb2ea5b59d2b2782d0 |
+| `docs/audio/SFX-LOCAL-FIRST.md` | f9289f2a0e3445ccfa1dd881acc877550ca0bdcc13b69119f89b542486991b61 |
+| `docs/audio/SOUND-DIRECTION-RULES.md` | 253526e336cf4cec9a10af52f50f0016fc75081e151d5d15de75542509f66b93 |
+| `docs/production/QA-VISUAL-MOTION-CHECKLIST.md` | fd31240efc73eca779a1ca06dce326117d2173da6646b63c02151202d6645fba |
+| `docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md` | f75cde528cec38554e895f6f335ac4133c464a87b800784cd50a5d3f017fa510 |
+| `projects/kisah-perantauan/PRODUCTION-STATE.json` | 3c8827e4a7c0330820576086c2594c00de3bbe4381bd7e2d970a528b8fcb61bf |
+| `projects/kisah-perantauan/PROJECT-SCOPE.md` | 32abf050d34552d8d44ea189ad94310f066710b148893f766ec3dbe2941d617f |
+| `projects/kisah-perantauan/QA-REPORT.md` | 9155701e82c1d89dcbf58677930f61e86a7da1690447fa32af8e7e7c68dfd92b |
+| `projects/kisah-perantauan/README.md` | 169ce8d3e9e5f4f8a242b32b464069877ca94d2b7458da74f33a3aa2e80b6b76 |
+| `projects/kisah-perantauan/STORYBOARD.md` | d85f484b177f1e9f032f1373209aa94494fa5677388a116cf96f2138cba752c1 |
+| `projects/kisah-perantauan/motiongraphic-video.json` | d23582c3cdefd5669e613f5c920cccf6bd4c08e2a5aefb179f29935d0c191dfc |
+| `projects/kisah-perantauan/production/SOUND-PLAN.md` | 2c58f14961c51f266f9071562ed11282fa42381c4a9367a635c1bea6f1968727 |
+| `projects/kisah-perantauan/production/sound-cues.json` | 5660b4a1531c772666d2d1f95ffe0626fbb4c039498a501df4d21ad3d67b0653 |
+| `projects/kisah-perantauan/public/audio/sfx/titipkan-kisah-d2.wav` | Baru |
+| `projects/kisah-perantauan/src/components/SoundAssets.ts` | 55b8c70368d809b835d6ffef5274391d208c463207231b7648403d3db2770317 |
+| `templates/titipkan-kisah/TitipkanKisahOutro.tsx` | Baru |
+| `templates/titipkan-kisah/source.json` | Baru |
+| `templates/titipkan-kisah/titipkan-kisah-d2.wav` | Baru |
+| `tests/ai-addon-pipeline.test.mjs` | fc55706dd19532eb0d306771544b5327fc515d6c73fea5c29c48cc0505f09f29 |
+| `tools/qa-sound-cues.mjs` | 1f8da87f68e6bab690fbc5e37d3daf42cb97b4715135deb90fcb1691ab1d20f5 |
+| `tools/scaffold-addon.mjs` | 6a72783bf922fa9ff48bdfce2afe881da68717f2aea8039e437ffd397d88de0f |
+| `tools/titipkan-kisah-closing.mjs` | Baru |
+
+---
+
 # V23 — FILE CHANGE ONLY delivery verification (DRAFT)
 
 - User requested source delivery after V23 concept preview. Base reconstructed from Master 20261217-152037 + PROJECT_CONTEXT 20261217-201110 + V14 and V22 patches. All 170 project base entries in the recovery receipt matched SHA-256; all 171 reviewed candidate entries matched before this delivery-only QA note. Reviewed MP4 SHA-256 matched recovery. No executable source changed after preview. Master Read Receipt remains PARTIAL (same actual ZIP identity and targeted modules as V23 receipt below); local PC state, native render/GUI/listening, fresh ASR, spatial recapture and generated registry not verified.

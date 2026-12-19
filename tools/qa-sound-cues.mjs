@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {inspectWav,loadLibrary} from './sfx-local.mjs';
 import {functions,intensities,validMotionSound,eligible,categoryCandidate,external} from './sfx-audition-policy.mjs';
+import {isD2,verifyClosingCue} from './titipkan-kisah-closing.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -71,6 +72,8 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
  if(doc.schemaVersion!==1) fail('schemaVersion harus 1');
  if(!['draft','review','ready','final'].includes(doc.status))fail('status document tidak valid');
  if(!Array.isArray(doc.cues))return {ok:false,issues:['cues harus array'],warnings,notes,cueCount:0};
+ const branded=doc.cues.filter(isD2);
+ if(branded.length>1||branded.some(c=>c.status!=='ready'))fail('D2 needs one ready cue');
  const seen=new Set(),frames=manifest.durationInFrames,publicDir=path.join(dir,'public');
  let plan='',catalog=[];
  if(modern){try{plan=fs.readFileSync(path.join(dir,'production/SOUND-PLAN.md'),'utf8');}catch{}
@@ -129,7 +132,12 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
   if(!src||typeof src!=='object'||!['own','openverse','real-recording','earshot','licensed-other'].includes(src.kind)){
    fail(prefix+': source.kind wajib dan harus known');continue;
   }
-  if(modern){
+  // D2 carries its own immutable identity. All other auditions retain the external catalog checks.
+  const brand=isD2(c);
+  if(brand){
+   try{const bytes=fs.readFileSync(full);inspectWav(bytes);verifyClosingCue(manifest,c,bytes);}
+   catch(e){fail(prefix+': '+e.message);}
+  }else if(modern){
    const text=v=>typeof v==='string'&&v.trim().length>0;
    if(!['cc0','cc0-1.0','public-domain'].includes(String(src.license??'').toLowerCase())||['own','earshot'].includes(src.kind)||!text(src.creator)||!/^https:\/\//.test(src.sourceUrl??'')||!text(src.rightsEvidence)||!text(c.assetId))fail(prefix+': external CC0/Public Domain provenance wajib (creator, sourceUrl, rightsEvidence, assetId)');
    try{const b=fs.readFileSync(full);inspectWav(b);if(!/^[a-f0-9]{64}$/.test(c.assetSha256??'')||createHash('sha256').update(b).digest('hex')!==c.assetSha256)fail(prefix+': asset SHA mismatch');}catch(e){fail(prefix+': PCM invalid: '+e.message);}
@@ -138,7 +146,7 @@ export function checkSoundCues(projectDir,{strict=false,production=false}={}) {
    if(Object.hasOwn(functions,role)&&functions[role].includes('mouse')&&c.mouseAction!==role)fail(prefix+': audition mouse action wajib cocok dengan mouseAction');
    if(['typing','key-tap'].includes(role)&&(c.auditionIntent.character!=='recorded'||src.kind!=='real-recording'))fail(prefix+': keyboard fisik wajib recorded');
   }
-  if(c.auditionIntent!==undefined&&!c.typing){
+  if(!brand&&c.auditionIntent!==undefined&&!c.typing){
    try{const b=fs.readFileSync(full),a=inspectWav(b),expected=Math.max(1,Math.ceil(a.duration*manifest.fps));
     if(!Number.isFinite(manifest.fps)||c.endFrame-c.startFrame+1!==expected)fail(prefix+': audition WAV duration mismatch (tail must fit)');
     if(c.auditionIntent?.maxDurationFrames&&expected>c.auditionIntent.maxDurationFrames)fail(prefix+': WAV exceeds action budget');

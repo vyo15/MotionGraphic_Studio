@@ -1,4 +1,8 @@
-# CURRENT V22 — VO-led emotional delivery DRAFT
+# D2 • Penutup Titipkan Kisah — 2026-12-19
+
+S01–S13 mengikuti V22 dengan 27 omit. S14 memakai satu cue D2 pada frame 1876–1950 inklusif, gesekan kertas di frame 1884, nada akhir sekitar 1914. WAV stereo 48 kHz PCM24 pada gain 0 dB. Jangan tambahkan 9 dB lagi. SoundCueTrack melayani full dan segmen. Cue sesuai pilihan pengguna, review mix native masih terbuka.
+
+# Riwayat V22 — VO-led emotional delivery DRAFT
 
 Selected V22 audio (five new, four kept), 1951 frames, no SFX, Undertow V17 A based mix. Scene boundaries [0, 145, 283, 390, 570, 690, 807, 885, 1069, 1180, 1402, 1544, 1786, 1876, 1951]. Captions follow selected audio, 44px/600, 1–2 lines, no old smart-gap fade clock. 24-frame emotional hold remains [1405,1429); S12 starts 1544 to accommodate actual S11 VO; closing unchanged. Native ASR/listening/spatial review pending. Earlier sections below historical.
 
@@ -40,7 +44,7 @@ Original VO, cue bytes, gain and global score unchanged. PCM score already silen
 | cue-11 | S11 | 1480 | omit | Ending — Lengan HP dan reaksi | Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening. |
 | cue-12 | S12 | 1534 | omit | Opening — Foto keluarga | Refleksi: musik kembali lembut, tidak ada efek foto. |
 | v9-cover-omit | S13 | 1786 | omit | Cover — Judul 1 | No new SFX; existing score tail preserves emotional continuity. |
-| v9-logo-omit | S14 | 1876 | omit | Outro — Simbol percakapan | No logo sting; existing score decays, then silence. |
+| titipkan-kisah-d2 | S14 | 1884 | ready | Outro — Simbol percakapan | D2 dipilih sebagai penutup channel. |
 
 ## Historical sound direction (not active cue inventory)
 
@@ -106,7 +110,7 @@ Music envelope: struggle → contrast → hope at S09 → near silence S10 quota
 | cue-11 | S11 | Ending — Lengan HP dan reaksi | Gebrakan meja | 1485 | hold | medium | silent | omit | Tidak memaksakan gebrakan/tangisan; tekstur kain terpisah lalu hening. |
 | cue-12 | S12 | Opening — Foto keluarga | Refleksi | 1544 | hold | medium | silent | omit | Refleksi: musik kembali lembut, tidak ada efek foto. |
 | v9-cover-omit | S13 | Cover — Judul 1 | Typography reveal | 1786 | reveal | small | silent | omit | No new SFX; existing score tail preserves emotional continuity. |
-| v9-logo-omit | S14 | Outro — Simbol percakapan | Animated logo reveal | 1876 | reveal | small | silent | omit | No logo sting; existing score decays, then silence. |
+| titipkan-kisah-d2 | S14 | Outro — Simbol percakapan | Logo Titipkan Kisah D2 | 1884 | reveal | small | reveal | ready | Gesekan kertas pada tanda kutip dan nada akhir saat nama tampil. |
 
 
 2026-12-15: Outro V4 adds four original CC0 cues at frame-quantized V9 offsets. Reflection/CTA hold and original cover remain silent. Story music/VO unchanged. Sound ACC not inferred.

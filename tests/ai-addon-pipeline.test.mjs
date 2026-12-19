@@ -60,6 +60,7 @@ test('scaffold creates separate validated add-on without editing projects',()=>t
  for(const dir of ['tools','templates','exports','projects','library'])fs.mkdirSync(path.join(root,dir),{recursive:true});
  fs.cpSync(path.join(ROOT,'templates/addon-starter'),path.join(root,'templates/addon-starter'),{recursive:true});
  fs.cpSync(path.join(ROOT,'templates/sound-cue-track'),path.join(root,'templates/sound-cue-track'),{recursive:true});
+ fs.cpSync(path.join(ROOT,'templates/titipkan-kisah'),path.join(root,'templates/titipkan-kisah'),{recursive:true});
  fs.cpSync(path.join(ROOT,'templates/caption-review'),path.join(root,'templates/caption-review'),{recursive:true});
  copyFixtureTools(ROOT,root);
  fs.writeFileSync(path.join(root,'package.json'),JSON.stringify({dependencies:{react:'19.0.0',remotion:'4.0.538'}}));
@@ -80,6 +81,33 @@ test('scaffold creates separate validated add-on without editing projects',()=>t
  assert.equal(manifestFor('tes-video').channelProfile,undefined);
  for(const [slug,id,channel,captionFlag,expected] of [['story-neutral','StoryNeutral','titipkan-kisah',null,undefined],['tech-neutral','TechNeutral','teknologi',null,undefined],['story-word','StoryWord','titipkan-kisah','--word-caption','word-caption-v1'],['tech-phrase','TechPhrase','teknologi','--cinematic-preview','cinematic-phrase-preview-v1']]){
   const result=run(slug,id,'Test title','--channel='+channel,...(captionFlag?[captionFlag]:[]));assert.equal(result.status,0,result.stderr);const m=manifestFor(slug);assert.equal(m.channelProfile,channel);assert.equal(m.title,'Test title');assert.equal(m.defaultProps.conceptPreview,slug==='story-neutral'?false:undefined);assert.equal(m.captionContract,expected);assert.equal(m.defaultProps.showFinalCaptions,false);assert.equal(m.productionStage,'draft');
+ }
+ for(const slug of ['tes-video','story-neutral','story-word','tech-neutral','tech-phrase']){
+  const dir=path.join(root,'exports/file-change-only',slug,'projects/minimal-editorial',slug);
+  const m=manifestFor(slug),story=slug.startsWith('story-');
+  const cues=JSON.parse(fs.readFileSync(path.join(dir,'production/sound-cues.json'),'utf8')).cues;
+  const matches=cues.filter(c=>c.id==='titipkan-kisah-d2');
+  assert.equal(matches.length,story?1:0);
+  assert.equal(fs.existsSync(path.join(dir,'src/scenes/TitipkanKisahOutro.tsx')),story);
+  assert.equal(fs.existsSync(path.join(dir,'public/audio/sfx/titipkan-kisah-d2.wav')),story);
+  if(!story)continue;
+  const cue=matches[0],last=m.segments.at(-1);
+  assert.equal(last.durationInFrames,75);
+  assert.equal(cue.startFrame,last.startFrame);
+  assert.equal(cue.endFrame,m.durationInFrames-1);
+  assert.equal(cue.impactFrame,last.startFrame+8);
+  assert.equal(cue.gainDb,0);
+  for(const f of ['Video','SegmentVideo']){
+   const src=fs.readFileSync(path.join(dir,'src',f+'.tsx'),'utf8');
+   assert.equal(src.match(/<TitipkanKisahOutro\s*\/>/g)?.length,1);
+   assert.equal(src.match(/<SoundCueTrack /g)?.length,1);
+  }
+  const wav=path.join(dir,'public',cue.file);
+  const bytes=fs.readFileSync(wav);
+  assert.deepEqual(bytes,fs.readFileSync(path.join(root,'templates/titipkan-kisah/titipkan-kisah-d2.wav')));
+  bytes[bytes.length-1]^=1;
+  fs.writeFileSync(wav,bytes);
+  assert.match(validateAddon(dir,{root,strict:true}).errors.join(' '),/D2 mismatch/);
  }
  for(const options of [['--channel=other'],['--channel='],['--channel=teknologi','--channel=titipkan-kisah'],['--channel','teknologi']]){const result=run('bad-channel','BadChannel','Title',...options);assert.notEqual(result.status,0);assert.equal(fs.existsSync(path.join(root,'exports/file-change-only/bad-channel')),false);}
  const conflict=spawnSync(process.execPath,[path.join(root,'tools/scaffold-addon.mjs'),'tes-conflict','TesConflict','Conflict','--word-caption','--cinematic-preview'],{cwd:root,encoding:'utf8',env:{...process.env,NODE_PATH:[moduleRoot,process.env.NODE_PATH].filter(Boolean).join(path.delimiter)}});assert.notEqual(conflict.status,0);assert.match(conflict.stderr,/Choose one caption opt-in/);
