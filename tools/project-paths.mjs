@@ -1,19 +1,24 @@
-/** One folder discovery for legacy and style-first projects. No writes, no implicit relocation. */
+/** One folder discovery for channel, legacy and style-first projects. No writes, no implicit relocation. */
 import fs from 'node:fs';
 import path from 'node:path';
 export const STYLES=Object.freeze(['minimal-editorial','realistic-ui','immersive-pov-flat-vector']);
+export const CHANNELS=Object.freeze({'titipkan-kisah':'titipkan-kisah','project-v':'teknologi'});
+export const channelFolder=profile=>Object.keys(CHANNELS).find(key=>CHANNELS[key]===profile);
+const grouped=name=>STYLES.includes(name)||Object.hasOwn(CHANNELS,name);
 const validSlug=s=>typeof s==='string'&&/^[a-z][a-z0-9-]{1,48}$/.test(s);
 export function parseProjectPath(rel){
  if(typeof rel!=='string'||rel.includes('\\'))return null;
  const parts=rel.split('/');
  if(parts[0]!=='projects'||![2,3].includes(parts.length))return null;
- const slug=parts.at(-1),style=parts.length===3?parts[1]:null;
- if(!validSlug(slug)||style===null&&STYLES.includes(slug)||style!==null&&!STYLES.includes(style))return null;
- return {slug,style,relative:rel};
+ const slug=parts.at(-1),group=parts.length===3?parts[1]:null;
+ const channel=Object.hasOwn(CHANNELS,group)?CHANNELS[group]:null;
+ const style=channel?null:group;
+ if(!validSlug(slug)||group===null&&grouped(slug)||style!==null&&!STYLES.includes(style))return null;
+ return {slug,style,relative:rel,...(channel?{channel}:{})};
 }
 export function projectFilePath(rel){
  const a=rel.split('/');if(a[0]!=='projects')return null;
- const n=STYLES.includes(a[1])&&a.length>=4?3:2;
+ const n=grouped(a[1])&&a.length>=4?3:2;
  const p=parseProjectPath(a.slice(0,n).join('/'));
  return p&&a.length>n?{...p,file:a.slice(n).join('/')}:null;
 }
@@ -29,14 +34,17 @@ export function projectFolders(root,{projectsDir=path.resolve(root,'projects')}=
   if(seen.has(key))throw Error('Duplicate project folder/slug: '+entry.name);
   seen.add(key);const manifest=path.join(dir,'motiongraphic-video.json');
   if(fs.existsSync(manifest)&&(!fs.lstatSync(manifest).isFile()||fs.lstatSync(manifest).isSymbolicLink()))throw Error('Unsafe manifest: '+relative);
-  out.push({name:entry.name,slug:entry.name,style,dir,relative,manifest});
+  const channel=Object.hasOwn(CHANNELS,style)?CHANNELS[style]:null;
+  if(channel&&fs.existsSync(manifest)&&JSON.parse(fs.readFileSync(manifest,'utf8')).channelProfile!==channel)
+   throw Error('channelProfile tidak cocok dengan folder '+relative+' (perlu '+channel+')');
+  out.push({name:entry.name,slug:entry.name,style:channel?null:style,dir,relative,manifest,...(channel?{channel}:{})});
  };
  for(const e of sorted(base)){
   if(e.name.startsWith('.')||e.name.startsWith('_'))continue;
   if(e.isSymbolicLink())throw Error('Linked project rejected: '+e.name);
   if(!e.isDirectory())continue;
   const dir=path.join(base,e.name);
-  if(STYLES.includes(e.name)){
+  if(grouped(e.name)){
    if(sorted(dir).some(child=>child.name==='motiongraphic-video.json'))throw Error('Reserved style directory cannot also be a legacy project: '+e.name);
    for(const child of sorted(dir)){if(child.name.startsWith('.')||child.name.startsWith('_'))continue;add(child,e.name);}
   }else add(e);

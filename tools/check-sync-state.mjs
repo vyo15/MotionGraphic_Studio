@@ -36,7 +36,7 @@ export async function inspectSyncState(root=ROOT){
     const m=read(file),slug=entry.name;found.add(slug);const v=registered.get(slug);
     if(!v){error('Project belum terdaftar: '+slug+' (jalankan npm run dev)','stale');continue;}
     const mismatch=field=>error('Katalog belum sinkron dengan manifest: '+slug+' ('+field+')','stale');
-    for(const key of ['id','slug','title','width','height','fps','durationInFrames','exportName'])if(!isDeepStrictEqual(m[key],v[key]))mismatch(key);
+    for(const key of ['id','slug','title','width','height','fps','durationInFrames','exportName','channelProfile','creativeProfile'])if(!isDeepStrictEqual(m[key],v[key]))mismatch(key);
     if(m.entry!==undefined&&v.source!==`${entry.relative}/${m.entry}`)mismatch('source');
     if(v.projectDir!==undefined&&v.projectDir!==entry.relative)mismatch('projectDir');
     const segments=(m.segments??[]).map(segmentShape);

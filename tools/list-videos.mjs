@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {operatorLabel} from './operator-status.mjs';
 import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +10,8 @@ import {verifyArchive} from './project-storage.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export function completionNextAction(status){
  switch(status){
-  case 'COMPLETED': return 'FINAL ACC valid; selesai produksi, source masih di workspace, pilih Selesaikan & Arsipkan untuk memindahkan source.';
+  case 'SELESAI': case 'SELESAI · SUDAH UPLOAD': return 'Source masih di Master. Pilih status yang sama untuk mencoba arsip Drive lagi. FINAL ACC terpisah.';
+  case 'COMPLETED': return 'FINAL ACC valid; selesai produksi, source masih di workspace, pilih Arsipkan Project untuk memindahkan source.';
   case 'FINAL ACC LEGACY': return 'FINAL ACC historis; arsip memerlukan konfirmasi eksplisit.';
   case 'HQ REVIEW': return 'Full HQ valid; tonton MP4 lalu FINAL ACC & ARSIPKAN.';
   case 'RENDER OUTDATED': return 'Bukti HQ sudah tidak cocok/tersedia; periksa alasan dan render Full HQ ulang.';
@@ -28,8 +30,10 @@ export function lifecycleSnapshot(root,store){
   try{
    const m=JSON.parse(fs.readFileSync(f,'utf8'));
    if(m.slug!==e.name||!m.id||!m.title)throw Error('Project identity mismatch');
-   const status=completionStatus(root,store,m.slug);
-   workspace.push({slug:m.slug,id:m.id,title:m.title,status:status.status,category:['COMPLETED','FINAL ACC LEGACY'].includes(status.status)?'COMPLETED_IN_WORKSPACE':'PENDING',...(status.receipt?{receiptId:status.receipt.id}:{}),...(status.reason?{reason:status.reason.replaceAll(store,'[external]').replaceAll(root,'[Master]')}: {})});
+   const technical=completionStatus(root,store,m.slug);
+   const label=operatorLabel(path.dirname(f),m);
+   const status=label?{...technical,status:label,reason:technical.status==='UNVERIFIED'?technical.reason:undefined}:technical;
+   workspace.push({slug:m.slug,id:m.id,title:m.title,status:status.status,technicalStatus:technical.status,category:Boolean(label)||['COMPLETED','FINAL ACC LEGACY'].includes(status.status)?'COMPLETED_IN_WORKSPACE':'PENDING',...(status.receipt?{receiptId:status.receipt.id}:{}),...(status.reason?{reason:status.reason.replaceAll(store,'[external]').replaceAll(root,'[Master]')}: {})});
   }catch{issues.push({kind:'workspace',name:e.name,reason:'Unreadable project manifest'});}
  }
  const base=path.join(store,'ArchivedProjects');let archiveScan='NOT_AVAILABLE';
@@ -73,13 +77,13 @@ export function printVideoList(videos,store=exportPaths().root,{completedOnly=fa
   if(!count)console.log('(Tidak ada)');
  };
  if(!completedOnly)print('PENDING','PROJECT BELUM SELESAI');
- print('COMPLETED_IN_WORKSPACE','PROJECT SELESAI — MENUNGGU ARSIP');
+ print('COMPLETED_IN_WORKSPACE','PROJECT SELESAI — SOURCE TERSEDIA');
  console.log('\n=== PROJECT ARSIP TERVERIFIKASI ===');
  for(const a of view.archives.filter(x=>x.category==='ARCHIVED'))console.log(`  ARCHIVED | ${a.title} [${a.slug}] | ${a.disposition} | ${a.archiveName} | ${a.copies} copy`);
  if(!view.counts.archived)console.log('(Tidak ada arsip selesai terverifikasi pada lokasi ini)');
  if(!completedOnly)for(const a of view.archives.filter(x=>x.category==='ACTIVE_CHECKPOINT'))console.log(`  CHECKPOINT | ${a.title} [${a.slug}] | ${a.archiveName} | Pulihkan untuk melanjutkan; bukan FINAL ACC.`);
  for(const issue of view.issues)console.log('  UNVERIFIED | '+issue.name+' | '+issue.reason);
- console.log(`\nBelum selesai: ${view.counts.pending} | Selesai menunggu arsip: ${view.counts.completedInWorkspace} | Arsip: ${view.counts.archived} | Salinan historis: ${view.counts.historicalCopies}`);
+ console.log(`\nBelum selesai: ${view.counts.pending} | Selesai di workspace: ${view.counts.completedInWorkspace} | Arsip: ${view.counts.archived} | Salinan historis: ${view.counts.historicalCopies}`);
  console.log('Lokasi arsip: '+path.join(store,'ArchivedProjects')+' | '+view.archiveScan+'\n');
  return view;
 }

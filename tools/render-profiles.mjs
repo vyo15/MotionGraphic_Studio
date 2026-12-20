@@ -3,6 +3,7 @@
  * Keputusan output untuk CapCut melalui props hanya dari key yang sudah terdaftar.
  */
 export const RENDER_PROFILES=Object.freeze({
+  hq:Object.freeze({label:"Ekspor HQ tanpa ACC — tampilan Preview, QA tetap dilaporkan",quality:"high",capcut:false}),
   capcut:Object.freeze({label:'Legacy compatibility — motion + SFX, tanpa VO/caption (bukan publikasi)',quality:'high',capcut:true}),
   high:Object.freeze({label:'HQ Diagnostic — VO/caption existing, guide OFF pada compact',quality:'high',capcut:false}),
   social:Object.freeze({label:'Final Social HQ — VO + SFX + caption ACC',quality:'high',capcut:false}),
@@ -18,8 +19,9 @@ export function renderProfileChoices(project,mode){
  const social=mode==='full'&&project.m?.captionContract!==undefined;
  const hq=social?'social':'high';
  return [
-  ['1',hq,social?'HQ — Final Social (gate wajib)':'HQ — kualitas tinggi (diagnostik, bukan Final Social)'],
+  ['1','hq','Ekspor HQ tanpa ACC — sesuai Preview'],
   ['2','preview','Preview Cepat — cek motion, VO, caption dan sound sesuai Props'],
+  ['3',hq,social?'Final Social — QA produksi wajib':'HQ untuk review FINAL ACC — QA produksi wajib'],
  ];
 }
 export async function chooseInteractiveRenderProfile(project,mode,ask,print=console.log){
@@ -27,15 +29,15 @@ export async function chooseInteractiveRenderProfile(project,mode,ask,print=cons
  const fallback=mode==='full'?'1':'2';
  print('\n=== PILIH KUALITAS VIDEO ===');
  for(const [number,,label] of choices)print(`  ${number}. ${label}`);
- const picked=await ask(`Pilih 1/2 (Enter = ${fallback}; 0 = kembali): `);
+ const picked=await ask(`Pilih 1/2/3 (Enter = ${fallback}; 0 = kembali): `);
  if(picked==='0')return null;
  const selected=choices.find(row=>row[0]===(picked||fallback));
- if(!selected)throw Error('Pilih kualitas 1 atau 2.');
+ if(!selected)throw Error('Pilih kualitas 1, 2 atau 3.');
  return selected[1];
 }
 export function resolveRenderProfile(value){
  const key=Object.hasOwn(RENDER_PROFILES,value)?value:Object.hasOwn(cliProfileAliases,value)?cliProfileAliases[value]:null;
- if(!key)throw Error(`Profil render tidak dikenal: ${value}. Gunakan social, caption-review, preview, high (diagnostik); capcut hanya kompatibilitas eksplisit.`);
+ if(!key)throw Error(`Profil render tidak dikenal: ${value}. Gunakan hq, social, caption-review, preview, high (diagnostik); capcut hanya kompatibilitas eksplisit.`);
  return key;
 }
 export function encoderFlags(profile){
@@ -81,13 +83,13 @@ export function finalGuideOverrides(defaultProps,designContract){
  return {props,changed};
 }
 
-export const isPreviewProfile=profile=>['preview','caption-review'].includes(profile);
+export const isPreviewProfile=profile=>['preview','hq','caption-review'].includes(profile);
 /** Keep capture and exported pixels in the same visual state; probe differs only for capture. */
 export function renderVisualProps(defaultProps,designContract,profile,{instrumented=false}={}){
  const key=resolveRenderProfile(profile);const selected=key==='capcut'?capcutOverrides(defaultProps).props:key==='high'?finalGuideOverrides(defaultProps,designContract).props:structuredClone(defaultProps);
  if(['caption-review','social'].includes(key)){if(!Object.hasOwn(selected,'showFinalCaptions'))throw Error('Project does not expose caption review props');Object.assign(selected,{showFinalCaptions:true,showVoiceOver:true,showSubtitles:false,showSafeZone:false});}
  if(selected.showFinalCaptions===true)selected.showSubtitles=false;
- if(Object.hasOwn(selected,'conceptPreview'))selected.conceptPreview=key==='preview'&&!selected.showVoiceOver&&!selected.showFinalCaptions&&!selected.showSubtitles;
+ if(Object.hasOwn(selected,'conceptPreview'))selected.conceptPreview=(key==='preview'||key==='hq')&&!selected.showVoiceOver&&!selected.showFinalCaptions&&!selected.showSubtitles;
  delete selected.qaSpatialIsolation;
  if(Object.hasOwn(selected,'qaSpatialCapture'))selected.qaSpatialCapture=false;
  return instrumented?{...selected,showSafeZone:false,qaSpatialCapture:false}:selected;

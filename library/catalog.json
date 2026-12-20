@@ -2,6 +2,80 @@
   "schemaVersion": 1,
   "videos": [
     {
+      "channelProfile": "titipkan-kisah",
+      "id": "ApaMamaBeneranBangga",
+      "slug": "apa-mama-beneran-bangga",
+      "title": "Apa Mama Beneran Bangga?",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1561,
+      "assetPrefix": "videos/apa-mama-beneran-bangga",
+      "source": "projects/titipkan-kisah/apa-mama-beneran-bangga/src/Video.tsx",
+      "projectDir": "projects/titipkan-kisah/apa-mama-beneran-bangga",
+      "exportName": "Video",
+      "defaultProps": {
+        "showSubtitles": false,
+        "showCinematicSubtitles": true,
+        "showSfx": true,
+        "sfxGain": 1,
+        "showSafeZone": false,
+        "showFinalCaptions": false,
+        "showVoiceOver": false,
+        "voiceoverGain": 1,
+        "showConceptMix": false,
+        "showRecordedVO": true,
+        "showMusic": true,
+        "musicGain": 1
+      },
+      "segments": [
+        {
+          "id": "ApaMamaBeneranBanggaS01",
+          "title": "S01 — Luka lama",
+          "startFrame": 0,
+          "durationInFrames": 210
+        },
+        {
+          "id": "ApaMamaBeneranBanggaS02",
+          "title": "S02 — Sekolah dan kuliah",
+          "startFrame": 210,
+          "durationInFrames": 314
+        },
+        {
+          "id": "ApaMamaBeneranBanggaS03",
+          "title": "S03 — Lebaran",
+          "startFrame": 524,
+          "durationInFrames": 309
+        },
+        {
+          "id": "ApaMamaBeneranBanggaS04",
+          "title": "S04 — Kehangatan setelah bekerja",
+          "startFrame": 833,
+          "durationInFrames": 209
+        },
+        {
+          "id": "ApaMamaBeneranBanggaS05",
+          "title": "S05 — Keraguan",
+          "startFrame": 1042,
+          "durationInFrames": 354
+        },
+        {
+          "id": "ApaMamaBeneranBanggaS06",
+          "title": "S06 — Penutup",
+          "startFrame": 1396,
+          "durationInFrames": 90
+        },
+        {
+          "id": "ApaMamaBeneranBanggaOutro",
+          "title": "S07 Titipkan Kisah — Logo",
+          "startFrame": 1486,
+          "durationInFrames": 75
+        }
+      ],
+      "voiceGuideCompositionId": "ApaMamaBeneranBanggaVOGuide"
+    },
+    {
+      "channelProfile": "teknologi",
       "id": "FolderJadiDrive",
       "slug": "folder-jadi-drive",
       "title": "Mengubah Folder Menjadi Drive Baru",
@@ -10,8 +84,8 @@
       "fps": 30,
       "durationInFrames": 1854,
       "assetPrefix": "videos/folder-jadi-drive",
-      "source": "projects/folder-jadi-drive/src/Video.tsx",
-      "projectDir": "projects/folder-jadi-drive",
+      "source": "projects/project-v/folder-jadi-drive/src/Video.tsx",
+      "projectDir": "projects/project-v/folder-jadi-drive",
       "exportName": "Video",
       "defaultProps": {
         "showVoGuide": false,
@@ -189,117 +263,7 @@
       "voiceGuideCompositionId": "FolderJadiDriveVOGuide"
     },
     {
-      "id": "KisahPerantauan",
-      "slug": "kisah-perantauan",
-      "title": "Kisah Perantauan",
-      "width": 1080,
-      "height": 1920,
-      "fps": 30,
-      "durationInFrames": 1951,
-      "assetPrefix": "videos/kisah-perantauan",
-      "source": "projects/kisah-perantauan/src/Video.tsx",
-      "projectDir": "projects/kisah-perantauan",
-      "exportName": "Video",
-      "defaultProps": {
-        "showSubtitles": false,
-        "showScene01Subtitles": true,
-        "showSfx": true,
-        "sfxGain": 1,
-        "showSafeZone": false,
-        "showVoiceover": true,
-        "showCinematicSubtitles": true,
-        "showMusic": true,
-        "musicGain": 1
-      },
-      "segments": [
-        {
-          "id": "KisahPerantauanS01",
-          "title": "S01 Opening",
-          "startFrame": 0,
-          "durationInFrames": 145
-        },
-        {
-          "id": "KisahPerantauanS02",
-          "title": "S02 Keluarga",
-          "startFrame": 145,
-          "durationInFrames": 138
-        },
-        {
-          "id": "KisahPerantauanS03",
-          "title": "S03 Ngirit — opsi C",
-          "startFrame": 283,
-          "durationInFrames": 107
-        },
-        {
-          "id": "KisahPerantauanS04",
-          "title": "S04 Abang boros",
-          "startFrame": 390,
-          "durationInFrames": 180
-        },
-        {
-          "id": "KisahPerantauanS05",
-          "title": "S05 Permintaan uang",
-          "startFrame": 570,
-          "durationInFrames": 120
-        },
-        {
-          "id": "KisahPerantauanS06",
-          "title": "S06 Kos berdua",
-          "startFrame": 690,
-          "durationInFrames": 117
-        },
-        {
-          "id": "KisahPerantauanS07",
-          "title": "S07 Kos abang",
-          "startFrame": 807,
-          "durationInFrames": 78
-        },
-        {
-          "id": "KisahPerantauanS08",
-          "title": "S08 Motor dan laptop",
-          "startFrame": 885,
-          "durationInFrames": 184
-        },
-        {
-          "id": "KisahPerantauanS09",
-          "title": "S09 Beasiswa",
-          "startFrame": 1069,
-          "durationInFrames": 111
-        },
-        {
-          "id": "KisahPerantauanS10",
-          "title": "S10 Telepon Bapak",
-          "startFrame": 1180,
-          "durationInFrames": 222
-        },
-        {
-          "id": "KisahPerantauanS11",
-          "title": "S11 Klimaks",
-          "startFrame": 1402,
-          "durationInFrames": 142
-        },
-        {
-          "id": "KisahPerantauanS12",
-          "title": "S12 Refleksi",
-          "startFrame": 1544,
-          "durationInFrames": 242
-        },
-        {
-          "id": "KisahPerantauanCover",
-          "title": "S13 Cover — Anak Bungsu Juga Lelah",
-          "startFrame": 1786,
-          "durationInFrames": 90
-        },
-        {
-          "id": "KisahPerantauanOutro",
-          "title": "S14 Titipkan Kisah — Logo",
-          "startFrame": 1876,
-          "durationInFrames": 75
-        }
-      ],
-      "voiceGuideCompositionId": "KisahPerantauanVOGuide"
-    },
-    {
+      "channelProfile": "teknologi",
       "id": "PCUnlockerRecoveryReels",
       "slug": "pcunlocker-recovery-reels",
       "title": "PCUnlocker — Reset Password Windows",
@@ -308,8 +272,8 @@
       "fps": 30,
       "durationInFrames": 1898,
       "assetPrefix": "videos/pcunlocker-recovery-reels",
-      "source": "projects/pcunlocker-recovery-reels/src/Video.tsx",
-      "projectDir": "projects/pcunlocker-recovery-reels",
+      "source": "projects/project-v/pcunlocker-recovery-reels/src/Video.tsx",
+      "projectDir": "projects/project-v/pcunlocker-recovery-reels",
       "exportName": "Video",
       "defaultProps": {
         "showSubtitles": false,
@@ -399,6 +363,7 @@
       "voiceGuideCompositionId": "PCUnlockerRecoveryReelsVOGuide"
     },
     {
+      "channelProfile": "teknologi",
       "id": "SampleStartupWindowsDirector",
       "slug": "sample-startup-windows-director",
       "title": "SAMPLE • Buka File & Aplikasi Otomatis Saat Login Windows",
@@ -407,8 +372,8 @@
       "fps": 30,
       "durationInFrames": 1659,
       "assetPrefix": "videos/sample-startup-windows-director",
-      "source": "projects/sample-startup-windows-director/src/Video.tsx",
-      "projectDir": "projects/sample-startup-windows-director",
+      "source": "projects/project-v/sample-startup-windows-director/src/Video.tsx",
+      "projectDir": "projects/project-v/sample-startup-windows-director",
       "exportName": "Video",
       "defaultProps": {
         "showVoGuide": true,

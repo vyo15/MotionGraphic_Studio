@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Optional standardized add-on starter; never installs into active projects automatically. */
-import { projectDirectory } from './project-paths.mjs';
+import { projectDirectory, channelFolder } from './project-paths.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {validSlug,validateAddon} from './validate-addon.mjs';
 import {compactStarterTokens} from './spatial-profiles.mjs';
@@ -23,7 +23,8 @@ try{
  if(!validSlug(slug)||!/^[A-Z][A-Za-z0-9]{2,80}$/.test(id||'')||!words.length)throw Error('Pakai: npm run addon:scaffold -- <slug> <IdUnik> <judul bebas> [--channel=teknologi | --channel=titipkan-kisah] [--word-caption | --cinematic-preview | --cinematic-final]');
  const title=words.join(' ');
  const packageRoot=path.join(ROOT,'exports/file-change-only',slug);
- const destination=path.join(packageRoot,'projects','minimal-editorial',slug);
+ const group=channelFolder(channelProfile)??'minimal-editorial';
+ const destination=path.join(packageRoot,'projects',group,slug);
  if(fs.existsSync(packageRoot)||fs.existsSync(projectDirectory(ROOT,slug,{allowMissing:true})))throw Error('Folder sudah ada; tidak ditimpa: '+slug);
  fs.mkdirSync(path.dirname(packageRoot),{recursive:true});
  fs.mkdirSync(packageRoot);createdPackage=packageRoot;
@@ -35,7 +36,7 @@ try{
  Object.assign(manifest,{id,slug,title,productionStage:'draft'});
  // Explicit authoring metadata only: never choose style/caption from channel.
  delete manifest.channelProfile;
- if(channelProfile)manifest.channelProfile=channelProfile;
+ if(channelProfile){manifest.channelProfile=channelProfile;manifest.creativeProfile='minimal-editorial';}
  if(channelProfile==='titipkan-kisah' && !args.includes('--word-caption')){
   // Only generated story drafts opt in. Raw renders remain clean.
   manifest.defaultProps.conceptPreview=false;
@@ -63,5 +64,5 @@ try{
  const v=validateAddon(destination,{root:ROOT,strict:true});
  if(!v.ok)throw Error('Scaffold gagal validasi: '+v.errors.join('; '));
  console.log('[SCAFFOLD] '+packageRoot);
- console.log('Draft contoh kerja; sesuaikan seluruh cerita dan metadata. Starter contoh Minimal Editorial (Win + R), bukan starter POV/UI atau video siap produksi. Channel: ' + (channelProfile??'belum dipilih') + '. Jika primary style berbeda, author source sesuai style dan path aktual; metadata channel tidak mengganti visual. Caption opt-in via --word-caption, --cinematic-preview (preview-only), atau --cinematic-final (review/ACC gate wajib). Paket produksi FILE CHANGE ONLY: projects/minimal-editorial/<slug>/; copy ke root Master setelah backup.');
+ console.log('Draft contoh kerja; sesuaikan seluruh cerita dan metadata. Starter contoh Minimal Editorial (Win + R), bukan starter POV/UI atau video siap produksi. Channel: ' + (channelProfile??'belum dipilih') + '. Jika primary style berbeda, author source sesuai style dan path aktual; metadata channel tidak mengganti visual. Caption opt-in via --word-caption, --cinematic-preview (preview-only), atau --cinematic-final (review/ACC gate wajib). Paket produksi FILE CHANGE ONLY: projects/'+group+'/'+slug+'/; copy ke root Master setelah backup.');
 }catch(e){if(createdPackage)fs.rmSync(createdPackage,{recursive:true,force:true});console.error('[SCAFFOLD ERROR] '+e.message);process.exitCode=1}

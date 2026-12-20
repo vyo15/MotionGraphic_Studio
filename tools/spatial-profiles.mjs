@@ -22,7 +22,10 @@ export function resolveSpatialProfile(m=spatialProfiles.reference){
  const {top,bottom,left,right}=p.safe;
  const safe={x:left*sx,y:top*sy,w:(width-left-right)*sx,h:(height-top-bottom)*sy};
  const guide=p.guideTop===undefined?null:{x:safe.x,y:p.guideTop*sy,w:safe.w,h:(p.guideBottom-p.guideTop)*sy};
- return {id,sx,sy,reference:p,safe,visual:p.visualBottom===undefined?safe:{...safe,h:(p.visualBottom-top)*sy},guide,caption:guide,guideGap:(p.guideGap??0)*sy};
+ // Design System §5A: cinematic phrases allow two lines. VO Guide stays isolated.
+ const phrase=['cinematic-phrase-preview-v1','cinematic-phrase-v1'].includes(m.captionContract);
+ const caption=guide&&phrase?{x:safe.x,y:1450*sy,w:safe.w,h:110*sy}:guide;
+ return {id,sx,sy,reference:p,safe,visual:p.visualBottom===undefined?safe:{...safe,h:(p.visualBottom-top)*sy},guide,caption,guideGap:(p.guideGap??0)*sy};
 }
 export function compactStarterTokens(){const p=spatialProfiles.profiles['compact-balanced-v1'],w=spatialProfiles.reference.width;return {...p.safe,visualBottom:p.visualBottom,centerX:(w+p.safe.left-p.safe.right)/2,guideCenterY:(p.guideTop+p.guideBottom)/2,guideWidth:w-p.safe.left-p.safe.right,guideGap:p.guideGap,guideTop:p.guideTop,guideBottom:p.guideBottom};}
 

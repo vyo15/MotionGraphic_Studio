@@ -1,0 +1,77 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "ApaMamaBeneranBangga",
+  "slug": "apa-mama-beneran-bangga",
+  "title": "Apa Mama Beneran Bangga?",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1561,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showCinematicSubtitles": true,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "voiceoverGain": 1,
+    "showConceptMix": false,
+    "showRecordedVO": true,
+    "showMusic": true,
+    "musicGain": 1
+  },
+  "editableContract": "studio-direct-v4",
+  "productionStage": "draft",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "segments": [
+    {
+      "id": "ApaMamaBeneranBanggaS01",
+      "title": "S01 — Luka lama",
+      "startFrame": 0,
+      "durationInFrames": 210
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS02",
+      "title": "S02 — Sekolah dan kuliah",
+      "startFrame": 210,
+      "durationInFrames": 314
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS03",
+      "title": "S03 — Lebaran",
+      "startFrame": 524,
+      "durationInFrames": 309
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS04",
+      "title": "S04 — Kehangatan setelah bekerja",
+      "startFrame": 833,
+      "durationInFrames": 209
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS05",
+      "title": "S05 — Keraguan",
+      "startFrame": 1042,
+      "durationInFrames": 354
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS06",
+      "title": "S06 — Penutup",
+      "startFrame": 1396,
+      "durationInFrames": 90
+    },
+    {
+      "id": "ApaMamaBeneranBanggaOutro",
+      "title": "S07 Titipkan Kisah — Logo",
+      "startFrame": 1486,
+      "durationInFrames": 75
+    }
+  ],
+  "designContract": "compact-balanced-v1",
+  "captionContract": "cinematic-phrase-preview-v1",
+  "channelProfile": "titipkan-kisah"
+}

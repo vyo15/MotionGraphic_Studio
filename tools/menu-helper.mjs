@@ -41,7 +41,7 @@ export function studioVersion(root=ROOT){try{const p=JSON.parse(fs.readFileSync(
 export async function askChoice(ask,allowed,{prompt='Pilih (0 / Enter = kembali): ',ui=menuUI()}={}){
  for(;;){const raw=await ask(prompt);if(raw===undefined||raw===null)throw Error('Pilihan tidak dikenal (input berakhir).');const value=String(raw).trim();if(!value||value==='0')return null;if(allowed.includes(value))return value;ui.line('Pilihan tidak dikenal. Coba lagi.',{tone:'review'});}
 }
-const channels={'titipkan-kisah':'Titipkan Kisah',teknologi:'V-Tutorial'};
+const channels={'titipkan-kisah':'Titipkan Kisah',teknologi:'Project V'};
 const styleLabels={'minimal-editorial':'Style 01','realistic-ui':'Style 02','immersive-pov-flat-vector':'Style 03'};
 function known(map,value){return typeof value==='string'&&Object.hasOwn(map,value)?map[value]:null;}
 export function projectPresentation(v){
@@ -56,8 +56,8 @@ export function projectPresentation(v){
  return {channel,style,duration,stage};
 }
 export function orderProjects(videos){const rank=v=>v.channelProfile==='titipkan-kisah'?0:v.channelProfile==='teknologi'?1:2;return [...videos].sort((a,b)=>rank(a)-rank(b)||String(a.slug).localeCompare(String(b.slug),'en'));}
-export function printProjects(list,{ui=menuUI(),offset=1}={}){
- let prev=null;list.forEach((v,i)=>{const p=projectPresentation(v);if(p.channel!==prev){ui.line(p.channel.toUpperCase(),{tone:'heading'});prev=p.channel;}ui.line(`${i+offset}. ${v.title}`,{indent:1});ui.line(`${p.style} | ${p.duration} | ${p.stage}`,{indent:4,tone:'muted'});ui.line(`ID/slug: ${v.id??'-'} / ${v.slug}`,{indent:4,tone:'muted'});});
+export function printProjects(list,{ui=menuUI(),offset=1,statusFor}={}){
+ let prev=null;list.forEach((v,i)=>{const p=projectPresentation(v);if(p.channel!==prev){ui.line(p.channel.toUpperCase(),{tone:'heading'});prev=p.channel;}ui.line(`${i+offset}. ${v.title}`,{indent:1});ui.line(`${p.style} | ${p.duration} | ${statusFor?statusFor(v):p.stage}`,{indent:4,tone:'muted'});ui.line(`ID/slug: ${v.id??'-'} / ${v.slug}`,{indent:4,tone:'muted'});});
 }
 export async function chooseEntry(entries,{ask,ui=menuUI(),matches=v=>[v.id,v.slug],offset=1,prompt='Pilih nomor / ID / slug (0 / Enter = kembali): ',extra={}}){
  for(;;){const raw=await ask(prompt);if(raw===undefined||raw===null)throw Error('Pilihan tidak dikenal (input berakhir).');const value=String(raw).trim();if(!value||value==='0')return null;

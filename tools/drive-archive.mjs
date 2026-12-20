@@ -60,10 +60,14 @@ async function login(clientPath){
 async function authorize(clientPath){
  const client=fs.realpathSync(clientPath);need(!inside(fs.realpathSync(ROOT),client),'Move OAuth client JSON outside Master first');const c=desktopClient(read(client));return authorizeDesktopClient(c);
 }
-export async function authorizeDesktopClient(c){
+export async function authorizeDesktopClient(c,{targetFolder}={}){
  c=desktopClient({installed:c});
  let old=null;try{old=config();}catch{console.warn('[DRIVE] Existing connection invalid; reconnect without overwriting archive until account confirmed.');}
- const previousPolicy=policy(),shared=sharedProfile(),required=effectiveCloudMode(previousPolicy??shared,old,fs.existsSync(path.join(ROOT,PORTABLE_NAME))),expectedFolder=shared?.folderId??previousPolicy?.folderId??old?.folderId;
+ const previousPolicy=policy(),shared=sharedProfile();
+ const bound=shared?.folderId??previousPolicy?.folderId??old?.folderId;
+ if(targetFolder!==undefined){need(idOk(targetFolder),'Invalid archive folder');assertArchiveBinding(bound,targetFolder);}
+ const required=targetFolder!==undefined||effectiveCloudMode(previousPolicy??shared,old,fs.existsSync(path.join(ROOT,PORTABLE_NAME)));
+ const expectedFolder=targetFolder??bound;
  const state=randomBytes(32).toString('hex'),verifier=randomBytes(48).toString('base64url');
  let resolveCode,rejectCode;const code=new Promise((resolve,reject)=>{resolveCode=resolve;rejectCode=reject});
  const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname!=='/oauth2callback'||u.searchParams.get('state')!==state){res.writeHead(400).end('Invalid callback');return;}const value=u.searchParams.get('code');res.writeHead(value?200:400,{'Content-Type':'text/plain; charset=utf-8'}).end(value?'MotionGraphic Studio: authorization received. Return to terminal.':'Authorization denied.');if(value)resolveCode(value);else rejectCode(Error('Google authorization denied'));});
@@ -185,6 +189,24 @@ export async function uploadArchive({drive,folder,store,archive,replaceKey=null,
   const pr=path.join(temp,'project.zip'),sources=[{absolute:archive,name:key},...await evidenceSources(store,m,archive)];await pack(sources,pr);const row=previous&&previous.appProperties.mgKey!==key?await replaceProjectZip({drive,folder,store,manifest:m,key,file:pr,previous,expectedSha}):await putZip(drive,folder,'project',key,pr,{mgProject:projectIdentity(m)});const observed=await projectRows(drive,folder,m);need(observed.length===1&&observed[0].id===row.id,'Cloud project identity not unique; source retained');verifyArchive(archive);console.log('[DRIVE VERIFIED] '+key+' | engine '+er.id+' | archive '+row.id);return row;
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }
+// A successful upload alone does not authorize removing a workspace project.
+export async function uploadAndVerifyArchive(options){
+ const {drive,folder,store,archive}=options;
+ const local=verifyArchive(archive);
+ const row=await uploadArchive(options);
+ const key=row.appProperties.mgKey;
+ const downloaded=await downloadArchive({drive,folder,store,key});
+ const remote=verifyArchive(downloaded);
+ need(remote.id===local.id&&remote.slug===local.slug&&remote.engineId===local.engineId&&
+   JSON.stringify(remote.projectProof)===JSON.stringify(local.projectProof)&&
+   remote.storageDecision?.disposition===local.storageDecision?.disposition,
+   'Drive recovery differs from local project; source retained');
+ const head=await lookup(drive,folder,'project',key);
+ need(head?.id===row.id&&head.sha256Checksum===row.sha256Checksum&&Number(head.size)===Number(row.size),
+   'Drive archive changed during verification; source retained');
+ console.log('[DRIVE READBACK VERIFIED] '+key+' | SHA-256 '+head.sha256Checksum);
+ return head;
+}
 /** Explicit active-project checkpoint sync. Keep the production directory and ACC intact.
  * The local ancestry advances only to the verified remote payload (also on SKIP). */
 export async function syncActiveCheckpoint({root,drive,folder,store,archive}){
@@ -223,5 +245,14 @@ async function main(){const [cmd,arg]=process.argv.slice(2);if(cmd==='bind-profi
  if(cmd==='list'){for(const r of await listCloudArchives())console.log(r.key);return;}const store=ensureExportDirs().root,{drive,folder}=await connected();
  if(cmd==='revision-audit'){console.log(JSON.stringify(await auditArchiveRevisions({drive,folder,key:arg}),null,2));return;}
  if(cmd==='revision-download'){const revision=process.argv[4];need(idOk(revision),'Select pinned historical revision ID');console.log('[DRIVE] Historical archive verified: '+await downloadArchive({drive,folder,store,key:arg,revision}));return;}
+ if(cmd==='verified-upload'){
+  const unlock=enterWorkspace(ROOT);
+  try{
+   const [replaceKey,expectedSha]=process.argv.slice(4);
+   need(driveMode(),'Cloud archiving paused');
+   if(replaceKey||expectedSha)need(nameOk(replaceKey)&&hex(expectedSha),'Select exact remote key and checksum first');
+   return await uploadAndVerifyArchive({drive,folder,store,archive:path.resolve(arg),replaceKey,expectedSha});
+  }finally{unlock();}
+ }
  if(cmd==='upload'||cmd==='replace'){const unlock=enterWorkspace(ROOT);try{const [replaceKey,expectedSha]=process.argv.slice(4);if(cmd==='replace')need(nameOk(replaceKey)&&hex(expectedSha),'Select exact remote key and checksum first');return await uploadArchive({drive,folder,store,archive:path.resolve(arg),...(cmd==='replace'?{replaceKey,expectedSha}:{})});}finally{unlock();}}if(cmd==='restore'||cmd==='download'){const unlock=enterWorkspace(ROOT);try{const target=await downloadArchive({drive,folder,store,key:arg});console.log('[DRIVE DOWNLOADED] '+target);if(cmd==='restore')console.log('[RESTORE] '+restoreArchive({root:ROOT,folder:target}));}finally{unlock();}return;}throw Error('Unknown Drive command');}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error('[DRIVE]',redactSecrets(e.message));process.exitCode=1});

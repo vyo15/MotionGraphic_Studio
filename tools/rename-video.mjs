@@ -144,7 +144,7 @@ async function main(){
     fs.renameSync(stage,destination);newMoved=true;
     run('sync-projects.mjs');run('validate-library.mjs');
     fs.rmSync(backup,{recursive:true,force:true});oldMoved=false;
-    console.log(`\n[BERHASIL] ${project.config.id} → projects/${finalFolder}`);
+    console.log(`\n[BERHASIL] ${project.config.id} → ${path.relative(ROOT,destination)}`);
     console.log('[AMAN] ID komposisi tetap, referensi aset diperbarui, project lain tidak diubah.');
     console.log('Refresh Studio jika masih terbuka.');
   }catch(e){

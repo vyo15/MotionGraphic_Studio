@@ -445,10 +445,11 @@ else if (cmd === 'cleanup') {
 else if (cmd === 'archive') {
     const {driveMode,migrateDrivePolicy} = await import('./drive-archive.mjs');
     migrateDrivePolicy();
-    const beforeRemove = driveMode() ? target => {
-        const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/drive-archive.mjs'), ...(extra.length?['replace',target,...extra]:['upload',target])], {cwd: ROOT, stdio: ['ignore','inherit','inherit'], timeout: 30*60*1000, windowsHide: true});
+    need(driveMode(), 'Google Drive wajib untuk mengeluarkan project. Aktifkan cloud dan coba lagi. Source tetap di Master.');
+    const beforeRemove = target => {
+        const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/drive-archive.mjs'), 'verified-upload',target,...extra], {cwd: ROOT, stdio: ['ignore','inherit','inherit'], timeout: 30*60*1000, windowsHide: true});
         need(r.status === 0 && !r.error, 'Cloud verification failed; project remains active and local archive retained');
-    } : null;
+    };
     console.log('[ARCHIVE]', archiveProject({ root: ROOT, store, slug: value, confirmed: flag === '--confirmed', disposition, beforeRemove }));
 }
 else if (cmd === 'verify')

@@ -180,7 +180,7 @@ Manual pilot cases (bukan hasil uji aktual): label keluar dari slot salah → me
 - [ ] Jika Studio GUI tersedia, uji select→drag/edit→Save-to-code→reload→render untuk layer yang dijanjikan editable.
 - [ ] Tidak menyentuh project/scene lain atau `Root/index/catalog/mirror` generated; ACC dan file lokal dijaga.
 - [ ] **Revisi/Master fix:** ZIP FILE CHANGE ONLY, hanya file baru/berubah dengan path relatif **dari dalam `MotionGraphic-Studio/`**. Tidak ada file yang tidak berubah; sebelum Replace cek risiko edit lokal.
-- [ ] **Video baru:** ZIP FILE CHANGE ONLY dengan seluruh file baru dalam `projects/<style>/<slug>/`, manifest, source, storyboard, README dan panduan aset; bukan seluruh Master.
+- [ ] **Video baru:** ZIP FILE CHANGE ONLY dengan seluruh file baru dalam `projects/<channel>/<slug>/`, manifest, source, storyboard, README dan panduan aset; bukan seluruh Master.
 - [ ] Untuk chat baru: ZIP Master terbaru benar-benar dibuka dan `CHATGPT-READ-FIRST.md` dibaca; dokumen ZIP tidak otomatis mengubah Project Instructions.
 
 ## Ringkasan QA yang dikirim ChatGPT

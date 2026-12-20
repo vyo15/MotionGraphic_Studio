@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "50e66c3065b22fc81f4e847033d8c32dc176b5ba80fe2603188a3b9a15804a2c",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "V32 — Bidang POV",
+      "role": "background",
+      "space": "screen",
+      "protected": true,
+      "native": false,
+      "visibility": "visible",
+      "source": "src/components/ProjectContent.tsx",
+      "start": 0,
+      "end": 1486,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1485,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 — Judul baris 1",
+      "role": "headline",
+      "space": "screen",
+      "protected": false,
+      "native": true,
+      "nativeName": "S06 — Judul baris 1",
+      "visibility": "mounted",
+      "source": "src/scenes/Closing.tsx",
+      "start": 1400,
+      "end": 1478,
+      "keys": [
+        {
+          "frame": 1400,
+          "value": {
+            "x": 160,
+            "y": 1034,
+            "w": 760,
+            "h": 84
+          }
+        },
+        {
+          "frame": 1477,
+          "value": {
+            "x": 160,
+            "y": 1034,
+            "w": 760,
+            "h": 84
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 — Judul baris 2",
+      "role": "headline",
+      "space": "screen",
+      "protected": false,
+      "native": true,
+      "nativeName": "S06 — Judul baris 2",
+      "visibility": "mounted",
+      "source": "src/scenes/Closing.tsx",
+      "start": 1400,
+      "end": 1478,
+      "keys": [
+        {
+          "frame": 1400,
+          "value": {
+            "x": 160,
+            "y": 1140,
+            "w": 760,
+            "h": 84
+          }
+        },
+        {
+          "frame": 1477,
+          "value": {
+            "x": 160,
+            "y": 1140,
+            "w": 760,
+            "h": 84
+          }
+        }
+      ]
+    },
+    {
+      "id": "Concept VO Subtitle",
+      "role": "subtitle",
+      "space": "screen",
+      "native": false,
+      "source": "src/components/ConceptCaptions.tsx",
+      "visibility": "mounted",
+      "protected": true,
+      "textRequired": true,
+      "maxLines": 2,
+      "minFontSize": 48,
+      "fontFamily": "MG Inter",
+      "fontWeight": 700,
+      "start": 0,
+      "end": 1351,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 120,
+            "y": 1450,
+            "w": 800,
+            "h": 110
+          }
+        },
+        {
+          "frame": 1350,
+          "value": {
+            "x": 120,
+            "y": 1450,
+            "w": 800,
+            "h": 110
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Simbol percakapan",
+      "nativeName": "Outro — Simbol percakapan",
+      "space": "screen",
+      "native": true,
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1486,
+      "end": 1561,
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1486,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        },
+        {
+          "frame": 1560,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        }
+      ],
+      "role": "primary-object",
+      "fadeRanges": [
+        {
+          "start": 1486,
+          "end": 1518
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Titipkan",
+      "nativeName": "Outro — Teks brand Titipkan",
+      "space": "screen",
+      "native": true,
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1486,
+      "end": 1561,
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 1486,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1560,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        }
+      ],
+      "role": "headline",
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 750,
+      "minFontSize": 109,
+      "maxLines": 1
+    },
+    {
+      "id": "Outro — Teks brand Kisah",
+      "nativeName": "Outro — Teks brand Kisah",
+      "space": "screen",
+      "native": true,
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1486,
+      "end": 1561,
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 1486,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1560,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        }
+      ],
+      "role": "headline",
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 750,
+      "minFontSize": 109,
+      "maxLines": 1
+    }
+  ],
+  "allowedOverlaps": [
+    {
+      "a": "V32 — Bidang POV",
+      "b": "S06 — Judul baris 1",
+      "type": "other",
+      "reason": "Title composited over approved emotional cover.",
+      "startFrame": 1400,
+      "endFrame": 1478
+    },
+    {
+      "a": "V32 — Bidang POV",
+      "b": "S06 — Judul baris 2",
+      "type": "other",
+      "reason": "Title composited over approved emotional cover.",
+      "startFrame": 1400,
+      "endFrame": 1478
+    }
+  ],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "interactions": [],
+  "subtitlePolicy": {
+    "preview": "required",
+    "high": "none",
+    "capcut": "none",
+    "social": "none"
+  },
+  "riskWindows": [
+    {
+      "start": 84,
+      "end": 100,
+      "step": 3,
+      "reason": "Transisi memori"
+    },
+    {
+      "start": 299,
+      "end": 394,
+      "step": 3,
+      "reason": "Lari dan perpindahan waktu"
+    },
+    {
+      "start": 833,
+      "end": 926,
+      "step": 3,
+      "reason": "Genggaman dan kamera"
+    },
+    {
+      "start": 1386,
+      "end": 1561,
+      "step": 3,
+      "reason": "Handoff cover dan logo"
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro — Simbol percakapan",
+      "headlineIds": [
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah"
+      ],
+      "start": 1486,
+      "end": 1561,
+      "gap": 20,
+      "motion": "fixed"
+    }
+  ]
+}

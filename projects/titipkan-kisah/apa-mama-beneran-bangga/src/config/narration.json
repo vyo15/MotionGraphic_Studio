@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "scene": "S01 — Luka lama",
+      "startFrame": 0,
+      "endFrame": 42,
+      "text": "Orang yang belum bisa aku maafin",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S01 — Luka lama",
+      "startFrame": 42,
+      "endFrame": 87,
+      "text": "sampai sekarang itu Mama.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S01 — Luka lama",
+      "startFrame": 87,
+      "endFrame": 133,
+      "text": "Karena dia pernah bilang,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S01 — Luka lama",
+      "startFrame": 133,
+      "endFrame": 210,
+      "text": "“Nyesel punya anak kayak kamu.”",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S02 — Sekolah dan kuliah",
+      "startFrame": 210,
+      "endFrame": 296,
+      "text": "Dari kecil, aku memang gak sepintar kakak aku.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S02 — Sekolah dan kuliah",
+      "startFrame": 296,
+      "endFrame": 348,
+      "text": "Nilai sekolah biasa aja,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S02 — Sekolah dan kuliah",
+      "startFrame": 348,
+      "endFrame": 394,
+      "text": "kuliah juga gak masuk negeri.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S02 — Sekolah dan kuliah",
+      "startFrame": 394,
+      "endFrame": 463,
+      "text": "Mama sering banget bandingin aku sama kakak,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S02 — Sekolah dan kuliah",
+      "startFrame": 463,
+      "endFrame": 524,
+      "text": "bahkan di depan keluarga besar.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 524,
+      "endFrame": 584,
+      "text": "Pernah waktu Lebaran, tanteku nanya",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 584,
+      "endFrame": 614,
+      "text": "aku kerja di mana.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 614,
+      "endFrame": 684,
+      "text": "Belum sempat dijawab, Mama udah nyeletuk...",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 684,
+      "endFrame": 725,
+      "text": "“Dia mah gitu-gitu aja,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 725,
+      "endFrame": 769,
+      "text": "beda sama kakaknya.”",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S03 — Lebaran",
+      "startFrame": 769,
+      "endFrame": 833,
+      "text": "Aku cuma ketawa waktu itu.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S04 — Kehangatan setelah bekerja",
+      "startFrame": 833,
+      "endFrame": 883,
+      "text": "Sekarang aku udah kerja,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S04 — Kehangatan setelah bekerja",
+      "startFrame": 883,
+      "endFrame": 957,
+      "text": "dan tiap bulan tetap ngasih uang ke Mama.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S04 — Kehangatan setelah bekerja",
+      "startFrame": 957,
+      "endFrame": 1042,
+      "text": "Hubungan kita juga baik-baik aja sebenarnya.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S05 — Keraguan",
+      "startFrame": 1042,
+      "endFrame": 1152,
+      "text": "Tapi tiap Mama muji aku di depan orang lain,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S05 — Keraguan",
+      "startFrame": 1152,
+      "endFrame": 1205,
+      "text": "aku selalu mikir...",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S05 — Keraguan",
+      "startFrame": 1205,
+      "endFrame": 1272,
+      "text": "Apa Mama beneran bangga?",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S05 — Keraguan",
+      "startFrame": 1272,
+      "endFrame": 1351,
+      "text": "Atau cuma karena sekarang aku udah punya penghasilan?",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "VO aktual tersedia; batas frasa provisional berdasarkan energi dan urutan naskah, menunggu ASR/listening."
+    },
+    {
+      "scene": "S05 — Keraguan",
+      "startFrame": 1351,
+      "endFrame": 1396,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda emosional dan closing tanpa VO tambahan."
+    },
+    {
+      "scene": "S06 — Penutup",
+      "startFrame": 1396,
+      "endFrame": 1486,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda emosional dan closing tanpa VO tambahan."
+    },
+    {
+      "scene": "S07 Titipkan Kisah — Logo",
+      "startFrame": 1486,
+      "endFrame": 1561,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Logo D2 tanpa VO dan subtitle"
+    }
+  ]
+}

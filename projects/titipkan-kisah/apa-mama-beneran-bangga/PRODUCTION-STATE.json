@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "projectId": "ApaMamaBeneranBangga",
+  "slug": "apa-mama-beneran-bangga",
+  "workflow": "guided-approval-first-scene",
+  "phase": "script-review",
+  "scriptApproval": "pending",
+  "storyboardApproval": "pending",
+  "referenceSceneId": "ApaMamaBeneranBanggaS01",
+  "referenceSceneApproval": "pending",
+  "voiceOverStatus": "recorded-not-synced",
+  "fullVideoApproval": "pending",
+  "scenes": [
+    {
+      "id": "ApaMamaBeneranBanggaS01",
+      "title": "S01 — Luka lama",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending",
+      "recordingSync": "recorded_not_sync_verified"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS02",
+      "title": "S02 — Sekolah dan kuliah",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending",
+      "recordingSync": "recorded_not_sync_verified"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS03",
+      "title": "S03 — Lebaran",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending",
+      "recordingSync": "recorded_not_sync_verified"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS04",
+      "title": "S04 — Kehangatan setelah bekerja",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending",
+      "recordingSync": "recorded_not_sync_verified"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS05",
+      "title": "S05 — Keraguan",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending",
+      "recordingSync": "recorded_not_sync_verified"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaS06",
+      "title": "S06 — Penutup",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "ApaMamaBeneranBanggaOutro",
+      "title": "S07 Titipkan Kisah — Logo",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    }
+  ],
+  "decisionLog": [],
+  "soundApprovals": {},
+  "notes": "User menyetujui visual konsep V32 dan meminta FILE CHANGE ONLY. Native port belum ACC; tidak mengubah status VO atau sound.\n2026-12-20: 8 VO user diterima dan dipasang sebagai kandidat DRAFT. Timing frasa provisional, tidak ada ACC baru. Dialog S01 mengikuti nama/teks rekaman: kamu.\nRevisi narator S01, S02 dan S03a. Logo D2 memakai audio resmi. Persetujuan VO, visual dan mix tetap menunggu review."
+}

@@ -1,4 +1,5 @@
 /** Editing-only registry safety; never a production QA receipt. */
+import {parseProjectPath} from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,7 +17,7 @@ export function assertSafeEditingRegistry(root){
  if(!Array.isArray(catalog.videos))throw Error('Invalid editing registry');
  const seen=new Set();
  for(const v of catalog.videos){
-  if(!/^projects\/(?:minimal-editorial\/|realistic-ui\/|immersive-pov-flat-vector\/)?[a-z][a-z0-9-]{1,48}$/.test(v.projectDir)||v.projectDir.split('/').at(-1)!==v.slug||seen.has(v.slug)||seen.has(v.id))throw Error('Unsafe/duplicate registry project: '+v.slug);
+  if(parseProjectPath(v.projectDir)?.slug!==v.slug||seen.has(v.slug)||seen.has(v.id))throw Error('Unsafe/duplicate registry project: '+v.slug);
   seen.add(v.slug);seen.add(v.id);
   if(typeof v.source!=='string'||!v.source.startsWith(v.projectDir+'/src/')||v.source.includes('..')||v.source.includes('\\'))throw Error('Unsafe registry entry: '+v.slug);
   for(const rel of [v.projectDir+'/motiongraphic-video.json',v.source]){

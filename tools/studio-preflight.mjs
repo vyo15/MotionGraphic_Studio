@@ -10,7 +10,7 @@ import {ensureExportDirs} from './export-paths.mjs';
 export const STATIC_GATE_TIMEOUT_MS=300000;
 export const STATIC_GATES=[['Creative module integrity','check-skill-integrity.mjs'],['Registrasi','check-sync-state.mjs'],['Strict TypeScript','check-typescript.mjs'],['Source dan aset','validate-library.mjs'],['Sintaks','check-source-syntax.mjs'],['Teks dan style','check-direct-studio-text.mjs'],['Native editable','qa-native-editable.mjs'],['Layout','check-layout-flow.mjs']];
 /** Shared read-only gate plan for startup, handoff and full maintenance QA. */
-export function staticGatePlan(root=ROOT,{full=false}={}){
+export function staticGatePlan(root=ROOT,{full=false,excluded=new Set()}={}){
  const gates=STATIC_GATES.map(([label,script])=>({label,script,args:[]}));
  const drafts=[];
  const extra=[];
@@ -21,7 +21,7 @@ export function staticGatePlan(root=ROOT,{full=false}={}){
   const stage=JSON.parse(fs.readFileSync(mf,'utf8')).productionStage;
   if(stage==='review')gates.push({label:'Production gate '+d.name,script:'validate-addon.mjs',args:[dir,'--production','--syntax']});
   else if(stage==='draft')drafts.push(d.name);
-  if(full&&stage!=='review'){
+  if(full&&!excluded.has(d.slug)&&stage!=='review'){
    extra.push({label:'Sound '+d.name,script:'qa-sound-cues.mjs',args:[dir,'--strict']});
    if(fs.existsSync(path.join(dir,'production','spatial-plan.json')))extra.push({label:'Spatial '+d.name,script:'qa-spatial.mjs',args:[dir]});
   }
@@ -73,8 +73,8 @@ export function createPreflightLog(name='Studio-startup.log',{activity=()=>{},co
  const profile=(label,seconds)=>{const text=`[PROFILE] ${label} | ${seconds.toFixed(3)}s`;console.log(text);fs.appendFileSync(file,text+'\n');};
  const measure=async(label,fn)=>{const start=Date.now();activity('begin',label);try{return await fn();}finally{activity('end',label);profile(label,(Date.now()-start)/1000);}};
  const environmentLog=s=>{console.log(s);activity('pulse');if(s.startsWith('[PROFILE] '))fs.appendFileSync(file,s+'\n');};
- return {file,run,profile,measure,environmentLog,results,staticChecks({collect=false,full=false}={}){
-  let plan;try{plan=staticGatePlan(ROOT,{full});}catch(e){if(!collect)throw e;results.push({label:'Static gate discovery',status:'FAIL',output:redactSecrets(e.message)});plan={gates:STATIC_GATES.map(([label,script])=>({label,script,args:[]})),drafts:[]};}
+ return {file,run,profile,measure,environmentLog,results,staticChecks({collect=false,full=false,excluded}={}){
+  let plan;try{plan=staticGatePlan(ROOT,{full,excluded});}catch(e){if(!collect)throw e;results.push({label:'Static gate discovery',status:'FAIL',output:redactSecrets(e.message)});plan={gates:STATIC_GATES.map(([label,script])=>({label,script,args:[]})),drafts:[]};}
   const {gates,drafts}=plan;
   for(const {label,script,args} of gates){
    // Registry consumers cannot produce trustworthy readiness on stale inputs.

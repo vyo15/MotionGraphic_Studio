@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/** Import ZIP/folder add-on ke projects/<slug>/, tidak lagi menaruh source di src/videos. */
+/** Import ZIP/folder add-on sesuai channel manifest, tidak lagi menaruh source di src/videos. */
 import {enterWorkspace} from './production-lock.mjs';
-import { projectDirectory } from './project-paths.mjs';
+import { projectDirectory, channelFolder, assertProjectDestination } from './project-paths.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -57,8 +57,10 @@ try{
     assert(fs.existsSync(path.join(dir,m.entry)),'Entry tidak ditemukan');
     const catalog=JSON.parse(fs.readFileSync(path.join(ROOT,'library/catalog.json'),'utf8'));
     assert(!catalog.videos.some(v=>v.id===m.id&&v.slug!==m.slug||v.id!==m.id&&v.slug===m.slug),'ID/slug bentrok; project lama aman');
-    const target=projectDirectory(ROOT,m.slug,{allowMissing:true});
-    if(fs.existsSync(target)){
+    const existing=projectDirectory(ROOT,m.slug,{allowMissing:true});
+    const relative=['projects',channelFolder(m.channelProfile),m.slug].filter(Boolean).join('/');
+    const target=assertProjectDestination(ROOT,relative);
+    if(fs.existsSync(existing)||fs.existsSync(target)){
       throw Error('Project sudah ada, tidak ditimpa: '+m.slug+'; gunakan FILE CHANGE ONLY dengan backup dan base hash.');
     }else{
       const all=files(dir);
@@ -76,6 +78,7 @@ try{
       normalizeProjectAssets(staging,m.slug); // only on staged new project
       const stagedVerdict=validateAddon(staging,{root:ROOT,matchFolder:false,strict:m.contractVersion==='1.0.0',requireSyntax:m.contractVersion==='1.0.0'});
       assert(stagedVerdict.ok,'Paket setelah normalisasi gagal validasi: '+stagedVerdict.errors.join('; '));
+      fs.mkdirSync(path.dirname(target),{recursive:true});
       fs.renameSync(staging,target);committed=target;staging=null;
       const r=spawnSync(process.execPath,[path.join(ROOT,'tools/sync-projects.mjs')],{cwd:ROOT,stdio:'inherit'});
       if(r.status!==0){
@@ -84,7 +87,7 @@ try{
        fs.renameSync(target,path.join(dest,'project'));committed=null;
        throw Error('Sync gagal; project dikarantina di '+dest+'; video lain tidak ditimpa.');
       }
-      console.log('[BERHASIL] Project aktif di projects/'+m.slug+' ['+m.id+']');
+      console.log('[BERHASIL] Project aktif di '+relative+' ['+m.id+']');
     }
   }finally{
     if(staging&&fs.existsSync(staging))fs.rmSync(staging,{recursive:true,force:true});

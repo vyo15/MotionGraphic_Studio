@@ -23,8 +23,8 @@ const MAX_LOG_LINES=16;
 const now=()=>Date.now();
 const usage=()=>{
  console.log(`\nRENDER MP4 — MotionGraphic Studio\n\n  npm run render                          Pilih project & mode interaktif\n  npm run render -- IDVideo               Full Final Social HQ (gate wajib)
-  npm run render -- IDVideo --profile capcut   Legacy compatibility (diagnostik, bukan publikasi)\n  npm run render -- IDVideo --mode scene --scene 3\n  npm run render -- IDVideo --mode selected --scenes 1,3,5\n  npm run render -- IDVideo --mode all\n  node tools/render-menu.mjs IDVideo --mode all --dry-run\n\nSound review: npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review\nMode: full | scene | selected | all. Profil: capcut | high | preview | caption-review | social.
-Menu interaktif: HQ atau Preview Cepat; HQ full dengan opt-in caption = social, lainnya high diagnostik. CLI non-interaktif tanpa profil tetap social untuk full, preview untuk scene. Tidak ada fallback otomatis saat final ditolak.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
+  npm run render -- IDVideo --profile capcut   Legacy compatibility (diagnostik, bukan publikasi)\n  npm run render -- IDVideo --mode scene --scene 3\n  npm run render -- IDVideo --mode selected --scenes 1,3,5\n  npm run render -- IDVideo --mode all\n  node tools/render-menu.mjs IDVideo --mode all --dry-run\n\nSound review: npm run render -- IDVideo --mode scene --scene 1 --profile preview --sound-review\nMode: full | scene | selected | all. Profil: hq | capcut | high | preview | caption-review | social.
+Menu interaktif: 1 Ekspor HQ tanpa ACC (hq), 2 Preview Cepat (preview), 3 jalur produksi (social untuk full dengan kontrak caption, high untuk lainnya). Gunakan nama profil di CLI. Alias lama 1=social, 2=caption-review, 3=preview, 4=high. CLI non-interaktif tanpa profil tetap social untuk full, preview untuk scene. Tidak ada fallback otomatis saat final ditolak.\nFile MP4 dan log berada di MotionGraphic-Studio-Backups (di luar Master).\n`);
 };
 function parseArgs(args){
  const o={video:null,mode:null,scene:null,scenes:null,profile:null,dryRun:false,help:false,soundReview:false};
@@ -96,6 +96,7 @@ async function choosePlan(args){
   }
   const plan=makeRenderPlan(video,mode,selection);
   let profile=args.profile?resolveRenderProfile(args.profile):null;
+  if(args.profile&&/^[1-4]$/.test(args.profile))console.warn('[CLI] Alias '+args.profile+' memilih --profile '+profile+'. Untuk ekspor HQ tanpa ACC gunakan --profile hq.');
   if(!profile){
    if(!interactive)profile=defaultRenderProfile(mode);
    else{
@@ -269,6 +270,7 @@ async function main(){
  for(const [i,job] of plan.entries()){ 
   const gate=await quality.preRenderSpatial(ROOT,project,video,job,profile);
   console.log('[PRE-RENDER QA]',gate.status,gate.reason??'');
+  if(profile==='hq' && gate.allowed && gate.status!=='PASS')console.warn('[HQ] QA visual: '+gate.status+'. Periksa MP4 sebelum publikasi. Tidak ada FINAL ACC otomatis.');
   if(!gate.allowed)throw Error('Render blocked: '+(gate.reason??gate.status));
   const lease=await quality.acquireQaLease(ROOT,'render');
   try{quality.assertRenderFresh(ROOT,project,gate);

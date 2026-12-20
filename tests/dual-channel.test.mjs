@@ -99,3 +99,31 @@ test('style-aware QA routes optional anatomy implementation to one existing owne
  assert.match(read('docs/production/PRODUCTION-TOOLKIT.md'),/test lima digit membuktikan helper, bukan syarat jumlah jari tampak/);
  assert.doesNotMatch(read('contracts/addon.schema.json'),/styleAwareQA|designIntentProtection|anatomyContract/);
 });
+
+test('channel paths preserve style independence and reject cross-channel registration',async t=>{
+ const {projectFolders,projectFilePath,channelFolder}=await import('../tools/project-paths.mjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-routing-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ for(const [profile,folder] of [['titipkan-kisah','titipkan-kisah'],['teknologi','project-v']]){
+  assert.equal(channelFolder(profile),folder);
+  const relative='projects/'+folder+'/demo-'+folder;
+  fs.mkdirSync(path.join(dir,relative),{recursive:true});
+  fs.writeFileSync(path.join(dir,relative,'motiongraphic-video.json'),JSON.stringify({channelProfile:profile,creativeProfile:'realistic-ui'}));
+  const p=projectFilePath(relative+'/src/Video.tsx');
+  assert.equal(p.channel,profile);assert.equal(p.style,null);assert.equal(p.file,'src/Video.tsx');
+ }
+ assert.equal(projectFolders(dir).length,2);
+ fs.writeFileSync(path.join(dir,'projects/project-v/demo-project-v/motiongraphic-video.json'),JSON.stringify({channelProfile:'titipkan-kisah'}));
+ assert.throws(()=>projectFolders(dir),/channelProfile/);
+});
+test('legacy QA preserves review gate without imposing new starter contracts',()=>{
+ for(const item of JSON.parse(read('library/catalog.json')).videos){
+  if(!item.projectDir?.startsWith('projects/project-v/'))continue;
+  const dir=path.join(root,item.projectDir);
+  const m=JSON.parse(fs.readFileSync(path.join(dir,'motiongraphic-video.json')));
+  if(m.productionStage!==undefined||m.designContract!==undefined)continue;
+  const r=validateAddon(dir,{root,strict:true,production:true});
+  assert.ok(r.errors.some(x=>x.includes('productionStage review')));
+  assert.ok(!r.errors.some(x=>x.startsWith('Video baru:')));
+ }
+});

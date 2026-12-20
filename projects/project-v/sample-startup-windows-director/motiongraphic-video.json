@@ -1,0 +1,63 @@
+{
+  "channelProfile": "teknologi",
+  "contractVersion": "1.0.0",
+  "id": "SampleStartupWindowsDirector",
+  "slug": "sample-startup-windows-director",
+  "title": "SAMPLE • Buka File & Aplikasi Otomatis Saat Login Windows",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1659,
+  "defaultProps": {
+    "showVoGuide": true,
+    "showDraftCaptions": false,
+    "backgroundColor": "#F7F7F5",
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "voiceEnabled": true,
+    "showReviewCaptions": true
+  },
+  "editableContract": "studio-direct-v4",
+  "segments": [
+    {
+      "id": "S01",
+      "title": "Hook — Buka satu-satu?",
+      "startFrame": 0,
+      "durationInFrames": 423
+    },
+    {
+      "id": "S02",
+      "title": "Membuat shortcut",
+      "startFrame": 423,
+      "durationInFrames": 396
+    },
+    {
+      "id": "S03",
+      "title": "Membuka folder Startup",
+      "startFrame": 819,
+      "durationInFrames": 195
+    },
+    {
+      "id": "S04",
+      "title": "Salin shortcut ke Startup",
+      "startFrame": 1014,
+      "durationInFrames": 162
+    },
+    {
+      "id": "S05",
+      "title": "Hasil & CTA",
+      "startFrame": 1176,
+      "durationInFrames": 333
+    },
+    {
+      "id": "S06",
+      "title": "Cover Reels",
+      "startFrame": 1509,
+      "durationInFrames": 150
+    }
+  ],
+  "coverFrame": 1609
+}

@@ -30,7 +30,7 @@ Slug usulan: ${slug}
 Audiens: ${audience.trim()}
 CTA: ${cta.trim()}
 
-Buat motion graphic sesuai Master aktual. Buka CHATGPT-READ-FIRST.md dan CHATGPT-HISTORY.md, ikuti mode sesuai permintaan dalam PRODUCTION-RULES.md (judul/ide = konsep; langsung build bila diminta). Tentukan channel dan style sesuai PRODUCTION-RULES §1A. Jika diminta delivery source, satu ZIP FILE CHANGE ONLY dengan path projects/<style>/<slug>/, tidak mengubah Master. VO GUIDE mengikuti flow resmi. Jika runtime belum tersedia, laporkan batas uji.
+Buat motion graphic sesuai Master aktual. Buka CHATGPT-READ-FIRST.md dan CHATGPT-HISTORY.md, ikuti mode sesuai permintaan dalam PRODUCTION-RULES.md (judul/ide = konsep; langsung build bila diminta). Tentukan channel dan style sesuai PRODUCTION-RULES §1A. Jika diminta delivery source, satu ZIP FILE CHANGE ONLY dengan path projects/<channel>/<slug>/, tidak mengubah Master. VO GUIDE mengikuti flow resmi. Jika runtime belum tersedia, laporkan batas uji.
 `;
 };
 const renderSteps=()=>console.log('\n=== USER FLOW MOTIONGRAPHIC STUDIO ===\n'+stages().map(([n,t])=>`${n}. ${t}`).join('\n')+'\n');

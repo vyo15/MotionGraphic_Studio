@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "50e66c3065b22fc81f4e847033d8c32dc176b5ba80fe2603188a3b9a15804a2c",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Kontak Mama dan foto di meja",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Awal cerita",
+      "stateOut": "Kontak Mama dan foto di meja",
+      "handoff": {
+        "type": "start",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 42
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Jari tertahan sebelum menelepon",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Kontak Mama dan foto di meja",
+      "stateOut": "Jari tertahan sebelum menelepon",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 45
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Wajah Mama",
+      "reason": "Pertahankan blocking dan subteks konsep V32 yang disetujui; koreksi native hanya setelah review.",
+      "stateIn": "Jari tertahan sebelum menelepon",
+      "stateOut": "Wajah Mama",
+      "handoff": {
+        "type": "match",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 46
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Mama membuang pandangan setelah bicara",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Wajah Mama",
+      "stateOut": "Mama membuang pandangan setelah bicara",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 77
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Merapikan rapor, mengangkatnya, menunggu tatapan Mama",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Mama membuang pandangan setelah bicara",
+      "stateOut": "Merapikan rapor, mengangkatnya, menunggu tatapan Mama",
+      "handoff": {
+        "type": "match",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 86
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "flow",
+      "motion": "path-motion",
+      "focusTarget": "Pandangan turun ke nilai dan sudut rapor tertekuk",
+      "reason": "Konsep rapor S02 pilihan pengguna, mengikuti VO asli.",
+      "stateIn": "Merapikan rapor, mengangkatnya, menunggu tatapan Mama",
+      "stateOut": "Pandangan turun ke nilai dan sudut rapor tertekuk",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 52
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "flow",
+      "motion": "path-motion",
+      "focusTarget": "Layar HP menampilkan hasil seleksi PTN",
+      "reason": "Konsep rapor S02 pilihan pengguna, mengikuti VO asli.",
+      "stateIn": "Pandangan turun ke nilai dan sudut rapor tertekuk",
+      "stateOut": "Layar HP menampilkan hasil seleksi PTN",
+      "handoff": {
+        "type": "match",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 46
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Mama menunjuk kakak lalu menatap POV",
+      "reason": "Konsep rapor S02 pilihan pengguna, mengikuti VO asli.",
+      "stateIn": "Layar HP menampilkan hasil seleksi PTN",
+      "stateOut": "Mama menunjuk kakak lalu menatap POV",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 69
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Susunan Mama, kakak dan tante di meja keluarga",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Mama menunjuk kakak lalu menatap POV",
+      "stateOut": "Susunan Mama, kakak dan tante di meja keluarga",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 61
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 9,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Tante",
+      "reason": "Pertahankan blocking dan subteks konsep V32 yang disetujui; koreksi native hanya setelah review.",
+      "stateIn": "Susunan Mama, kakak dan tante di meja keluarga",
+      "stateOut": "Tante",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 60
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Tante",
+      "reason": "Pertahankan blocking dan subteks konsep V32 yang disetujui; koreksi native hanya setelah review.",
+      "stateIn": "Tante",
+      "stateOut": "Tante",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 30
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 11,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Tangan berhenti saat Mama menyela",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Tante",
+      "stateOut": "Tangan berhenti saat Mama menyela",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 70
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 12,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Mama",
+      "reason": "Pertahankan blocking dan subteks konsep V32 yang disetujui; koreksi native hanya setelah review.",
+      "stateIn": "Tangan berhenti saat Mama menyela",
+      "stateOut": "Mama",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 41
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 13,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Lirikan Mama dan jeda untuk reaksi",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Mama",
+      "stateOut": "Lirikan Mama dan jeda untuk reaksi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 44
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 14,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Anggukan kecil yang tertahan sebelum meremas kain",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Lirikan Mama dan jeda untuk reaksi",
+      "stateOut": "Anggukan kecil yang tertahan sebelum meremas kain",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 64
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 15,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Layar transfer padam",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Anggukan kecil yang tertahan sebelum meremas kain",
+      "stateOut": "Layar transfer padam",
+      "handoff": {
+        "type": "cut",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 50
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 16,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Mama mendorong cangkir dalam dua gerakan",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Layar transfer padam",
+      "stateOut": "Mama mendorong cangkir dalam dua gerakan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 74
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 17,
+      "intent": "flow",
+      "motion": "selective-emphasis",
+      "focusTarget": "Tatapan hangat sesudah teh disodorkan",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Mama mendorong cangkir dalam dua gerakan",
+      "stateOut": "Tatapan hangat sesudah teh disodorkan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 85
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 18,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Pujian di meja dengan foto yang sama",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Tatapan hangat sesudah teh disodorkan",
+      "stateOut": "Pujian di meja dengan foto yang sama",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 110
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 19,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Tahan pada wajah Mama ketika musik menghilang",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Pujian di meja dengan foto yang sama",
+      "stateOut": "Tahan pada wajah Mama ketika musik menghilang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 53
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 20,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Tatapan bertahan pada Mama",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Tahan pada wajah Mama ketika musik menghilang",
+      "stateOut": "Tatapan bertahan pada Mama",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 67
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 21,
+      "intent": "shift-focus",
+      "motion": "focus-handoff",
+      "focusTarget": "Ibu jari mengulang gerak kecil di rapor saat menyentuh gagang",
+      "reason": "Perjalanan dari harapan masa kecil ke keraguan dewasa.",
+      "stateIn": "Tatapan bertahan pada Mama",
+      "stateOut": "Ibu jari mengulang gerak kecil di rapor saat menyentuh gagang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 79
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 22,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "Tatapan kembali kepada Mama",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Ibu jari mengulang gerak kecil di rapor saat menyentuh gagang",
+      "stateOut": "Tatapan kembali kepada Mama",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 45
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "V32 — Bidang POV"
+      ]
+    },
+    {
+      "beatIndex": 23,
+      "intent": "recap",
+      "motion": "progressive-build",
+      "focusTarget": "Kedipan Mama di balik judul",
+      "reason": "Revisi emosi POV sesuai audit. Batas VO tetap.",
+      "stateIn": "Tatapan kembali kepada Mama",
+      "stateOut": "Kedipan Mama di balik judul",
+      "handoff": {
+        "type": "carry",
+        "reason": "Sesuai urutan visual dan transisi konsep V32."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 90
+      },
+      "camera": null,
+      "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",
+      "editableTargets": [
+        "S06 — Judul baris 1"
+      ]
+    },
+    {
+      "beatIndex": 24,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "Outro — Simbol percakapan",
+      "reason": "Tanda kutip, garis percakapan dan nama mengikuti D2.",
+      "stateIn": "Kedipan Mama di balik judul",
+      "stateOut": "Logo utuh",
+      "handoff": {
+        "type": "cut",
+        "reason": "Penutup identitas channel"
+      },
+      "phases": {
+        "action": 7,
+        "reaction": 32,
+        "holdStart": 49
+      },
+      "camera": null,
+      "collisionPolicy": "Simbol di atas nama tanpa caption.",
+      "editableTargets": [
+        "Outro — Simbol percakapan",
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah"
+      ]
+    }
+  ]
+}

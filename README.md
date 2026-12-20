@@ -25,7 +25,8 @@ Git dan Node.js LTS 22+ diperlukan. Jalankan dari root Master:
 ```text
 MotionGraphic-Studio/
 ├── projects/
-│   └── <style>/<slug>/                  # video baru; legacy <slug>/ tetap kompatibel
+│   ├── titipkan-kisah/<slug>/           # cerita
+│   └── project-v/<slug>/                # teknologi
 ├── src/                                 # komposisi, auto-generated saat sync
 ├── public/videos/                       # mirror aset dari project, jangan edit
 ├── library/catalog.json                # katalog auto-generated
@@ -53,4 +54,18 @@ MotionGraphic-Studio/
 
 Native preview, GUI Save/reload, pixel-level review dan listening membutuhkan pengujian aktual. `npm run qa:smoke -- --still <IDVideo>` membutuhkan dependency dan browser Remotion. Static QA bukan bukti hasil visual. GitHub memuat source yang sudah di-push, bukan edit PC yang belum di-push. Unggah backup Master terbaru; jangan menumpuk snapshot instruksi lama.
 
-Video baru memakai `projects/<style>/<slug>/` (lihat Design System); project lama tetap kompatibel di `projects/<slug>/`. Tooling menggunakan discovery bersama; path pada contoh command mengikuti lokasi aktual project. Relokasi project lama membutuhkan backup, base-check, verifikasi parity, dan keputusan operator terpisah.
+Video baru memakai `projects/<channel>/<slug>/` (lihat Design System); project lama tetap kompatibel di `projects/<slug>/`. Tooling menggunakan discovery bersama; path pada contoh command mengikuti lokasi aktual project. Relokasi project lama membutuhkan backup, base-check, verifikasi parity, dan keputusan operator terpisah.
+
+### QA per channel
+
+- `npm run qa -- --channel=titipkan-kisah` memeriksa cerita dan memberi arahan review fokus adegan serta VO.
+- `npm run qa -- --channel=project-v` memeriksa tutorial dan memberi arahan review langkah serta interaksi. Profil manifest tetap `teknologi`.
+- `npm run qa` menjalankan QA aktif. Pemeriksaan teknis Master, integritas aset, ACC dan validasi produksi tahap review tetap berlaku.
+- `npm run qa -- --scope=history` memeriksa project bertanda selesai atau sudah upload yang masih berada di workspace.
+- `npm run qa -- --scope=all` menjalankan audit lengkap, termasuk temuan historis. Smart Maintenance tetap menggunakan audit lengkap.
+- Gabungkan dengan `--channel=titipkan-kisah` atau `--channel=project-v` untuk membatasi QA ke satu channel. Buka kembali project untuk mengembalikannya ke QA aktif. Arsip eksternal tidak dimuat otomatis.
+- Subtitle cinematic phrase mengikuti area y1450–1560 pada 1080 × 1920. VO Guide dan word caption tetap di y1470–1540. Pemeriksaan geometri statis tidak membuktikan tampilan aktual atau ketepatan audio.
+
+QA channel memeriksa add-on, sintaks, aset dan geometri statis sesuai kontrak video. Stage review juga menjalankan validasi produksi. Video lama tanpa profil tetap tercakup dalam audit Master. Status statis tidak memberikan ACC atau membuktikan hasil render.
+
+Gunakan folder dari paket scaffold sesuai channel. Jika memakai salinan Master sebelum pemisahan, backup dan pindahkan folder kisah-perantauan ke titipkan-kisah serta tiga folder video Windows ke project-v sebelum menyalin manifest baru. Jangan menggandakan slug. Jalankan sync setelah migrasi.

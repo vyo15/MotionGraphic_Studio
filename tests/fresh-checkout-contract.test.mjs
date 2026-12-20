@@ -11,10 +11,10 @@ import {staticGatePlan} from '../tools/studio-preflight.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const read=n=>fs.readFileSync(path.join(root,n),'utf8');
 test('Kisah Perantauan audio defaults match the actual reference or replacement playback contract',()=>{
- const mf=path.join(root,'projects/kisah-perantauan/motiongraphic-video.json');
+ const mf=path.join(root,'projects/titipkan-kisah/kisah-perantauan/motiongraphic-video.json');
  if(!fs.existsSync(mf))return; // Master supports archived projects.
  const props=JSON.parse(fs.readFileSync(mf,'utf8')).defaultProps;
- const files=['Video.tsx','SegmentVideo.tsx'].map(p=>read('projects/kisah-perantauan/src/'+p));
+ const files=['Video.tsx','SegmentVideo.tsx'].map(p=>read('projects/titipkan-kisah/kisah-perantauan/src/'+p));
  const reference=files.map(s=>s.includes('reference-mix.m4a'));
  assert.equal(reference[0],reference[1],'full / segment reference parity');
  if(reference[0]){

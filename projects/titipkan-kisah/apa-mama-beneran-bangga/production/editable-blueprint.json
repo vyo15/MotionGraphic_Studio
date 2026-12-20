@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "nativeTextTargets": [
+    {
+      "name": "S06 — Judul baris 1",
+      "source": "src/scenes/Closing.tsx"
+    },
+    {
+      "name": "S06 — Judul baris 2",
+      "source": "src/scenes/Closing.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    }
+  ],
+  "nativeVisualTargets": [
+    {
+      "name": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    }
+  ],
+  "propsTextTargets": [],
+  "sourceOnlyTargets": [
+    {
+      "name": "World POV, HP, gesture, lighting, grading",
+      "source": "src/scenes/v32/sceneA.mjs"
+    }
+  ],
+  "guiVerification": "pending"
+}

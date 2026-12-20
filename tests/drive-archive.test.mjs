@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {archiveProject,restoreArchive,verifyArchive} from '../tools/project-storage.mjs';
-import {DriveClient,uploadArchive,downloadArchive} from '../tools/drive-archive.mjs';
+import {DriveClient,uploadArchive,downloadArchive,uploadAndVerifyArchive} from '../tools/drive-archive.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const put=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)};
 const json=(f,v)=>put(f,JSON.stringify(v));
@@ -109,4 +109,14 @@ test('migrated edited project preserves exact parent proof on a new PC without s
  fs.cpSync(path.join(copy,'Master'),newRoot,{recursive:true});fs.cpSync(path.join(copy,'Backups'),newStore,{recursive:true});const args={root:newRoot,store:newStore,copy,confirmed:true};
  put(path.join(newRoot,'projects/demo/src/Scene.tsx'),'divergent');assert.throws(()=>rebindMigrationLineage(args),/Target project differs/);put(path.join(newRoot,'projects/demo/src/Scene.tsx'),'edit before moving');assert.equal(rebindMigrationLineage(args).rebound,1);assert.equal(rebindMigrationLineage(args).alreadyPresent,1);
  const b=archiveProject({root:newRoot,store:newStore,slug:'demo',confirmed:true,disposition:'active-checkpoint',retainActive:true,syncFn:()=>{}});assert.doesNotThrow(()=>assertArchiveParent(verifyArchive(b),path.join(newStore,'ArchivedProjects',path.basename(a))));
+});
+
+test('Mandatory cloud archive reads the project back and fails on corrupted remote bytes',async t=>{
+ const f=fixture(t),drive=new FakeDrive(),folder='folder',a=archive(f);
+ const opts={drive,folder,store:f.store,archive:a};
+ const row=await uploadAndVerifyArchive(opts);
+ assert.equal(row.appProperties.mgKey,path.basename(a));
+ drive.bytes.set(row.id,Buffer.from('corrupt'));
+ await assert.rejects(uploadAndVerifyArchive(opts),/corruption|mismatch|differs/);
+ assert.equal(verifyArchive(a).slug,'demo');
 });

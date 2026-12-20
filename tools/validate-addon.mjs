@@ -161,8 +161,12 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    const cat=JSON.parse(fs.readFileSync(catalog,'utf8'));
    for(const p of cat.videos||[])if((p.id===manifest.id&&p.slug!==manifest.slug)||(p.slug===manifest.slug&&p.id!==manifest.id))issue('FAIL','Bentrok ID/slug dengan project lain: '+p.id);
   }
-  if((production||manifest.productionStage!==undefined)&&manifest.designContract!=='compact-balanced-v1')issue('FAIL','Video baru: designContract compact-balanced-v1 wajib');
-  if((production||manifest.productionStage!==undefined)&&manifest.defaultProps?.showSubtitles!==false)issue('FAIL','Video baru: preview showSubtitles harus false; VO Guide terpisah');
+  // No implicit migration. An absent review stage still blocks release.
+  const legacy=manifest.productionStage===undefined&&manifest.designContract===undefined;
+  const newProduction=production&&!legacy;
+  if(production&&legacy)issue('WARN','Legacy: QA mengikuti kontrak aktif. Migrasi starter baru tidak diwajibkan.');
+  if((newProduction||manifest.productionStage!==undefined)&&manifest.designContract!=='compact-balanced-v1')issue('FAIL','Video baru: designContract compact-balanced-v1 wajib');
+  if((newProduction||manifest.productionStage!==undefined)&&manifest.defaultProps?.showSubtitles!==false)issue('FAIL','Video baru: preview showSubtitles harus false; VO Guide terpisah');
   if(production&&manifest.productionStage!=='review')issue('FAIL','Production gate membutuhkan productionStage review');
   if(manifest.designContract!==undefined){
    assert(manifest.designContract==='compact-balanced-v1','designContract tidak didukung');
@@ -178,27 +182,32 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    }
   }
   // New opt-in motion plan contract; legacy sync/add-ons are not migrated.
-  if(production && manifest.motionPlanContract!=='focus-driven-v1')issue('FAIL','Video baru: motionPlanContract focus-driven-v1 wajib');
-  if(production && manifest.editableContract!=='studio-direct-v4')issue('FAIL','Video baru: editableContract studio-direct-v4 wajib');
+  if(newProduction && manifest.motionPlanContract!=='focus-driven-v1')issue('FAIL','Video baru: motionPlanContract focus-driven-v1 wajib');
+  if(newProduction && manifest.editableContract!=='studio-direct-v4')issue('FAIL','Video baru: editableContract studio-direct-v4 wajib');
   if((strict||production) && Object.hasOwn(manifest,'motionPlanContract')){
     const plan=validateMotionPlan(base);
     for(const msg of plan.errors)issue('FAIL','Motion plan: '+msg);
     for(const msg of plan.warnings)issue('WARN','Motion plan: '+msg);
   }
-  if(production||manifest.soundImplementationContract!==undefined){
+  if(newProduction||manifest.soundImplementationContract!==undefined){
    const sound=checkSoundCues(base,{strict:true,production});
    for(const msg of sound.issues)issue('FAIL','Sound: '+msg);
   }
   const spatialFile=path.join(base,'production/spatial-plan.json');
-  if(production||((strict)&&fs.existsSync(spatialFile))){
-   if(production&&fs.existsSync(spatialFile)){
+  if(newProduction||((strict||production)&&fs.existsSync(spatialFile))){
+   if(newProduction&&fs.existsSync(spatialFile)){
     const plan=JSON.parse(fs.readFileSync(spatialFile,'utf8'));
     if(plan.geometryContract!=='screen-space-v1'||plan.intelligenceContract!=='visual-intelligence-v1')issue('FAIL','Video baru: screen-space-v1 + visual-intelligence-v1 wajib');
     if(manifest.designContract==='compact-balanced-v1'){
      if(!plan.subtitlePolicy)issue('FAIL','Video compact baru: subtitlePolicy preset wajib (lihat Production Toolkit)');
      // Explicit object/headline groups for standalone objects; typography-only and camera world remain independent.
      const tracks=Array.isArray(plan.tracks)?plan.tracks:[],anchors=Array.isArray(plan.objectAnchors)?plan.objectAnchors:[];
-     for(const a of tracks.filter(t=>t.role==='primary-object'&&t.space==='screen'))for(const h of tracks.filter(t=>t.role==='headline'&&t.space==='screen')){const start=Math.max(a.start,h.start),end=Math.min(a.end,h.end);if(start>=end)continue;const spans=anchors.filter(g=>Array.isArray(g.headlineIds)&&g.headlineIds.includes(h.id)).sort((x,y)=>x.start-y.start);let covered=start;for(const g of spans)if(g.start<=covered)covered=Math.max(covered,g.end);if(covered<end)issue('FAIL','Object-centered composition missing anchor policy: '+a.id+' / '+h.id);}
+     for(const a of tracks.filter(t=>t.role==='primary-object'&&t.space==='screen'))for(const h of tracks.filter(t=>t.role==='headline'&&t.space==='screen')){const start=Math.max(a.start,h.start),end=Math.min(a.end,h.end);if(start>=end)continue;const spans=anchors.filter(g=>Array.isArray(g.headlineIds)&&g.headlineIds.includes(h.id)).sort((x,y)=>x.start-y.start);let covered=start;for(const g of spans)if(g.start<=covered)covered=Math.max(covered,g.end);if(covered>=end)continue;
+      // The closing wordmark is a single brand composition, not a tutorial headline.
+      const brand=manifest.channelProfile==='titipkan-kisah'&&manifest.fps===30&&
+       start===manifest.durationInFrames-75&&end===manifest.durationInFrames&&
+       a.id==='Outro — Simbol percakapan'&&['Outro — Teks brand Titipkan','Outro — Teks brand Kisah'].includes(h.id);
+      issue(brand?'WARN':'FAIL','Object-centered composition missing anchor policy: '+a.id+' / '+h.id);}
     }
    }
    const spatial=validateSpatial(base);

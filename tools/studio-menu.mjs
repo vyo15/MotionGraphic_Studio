@@ -12,7 +12,7 @@ import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {Writable} from 'node:stream';
 import {spawnSync} from 'node:child_process';
-import {ROOT,readCatalog,chooseZipArgs,MAIN_MENU,menuUI,studioVersion,askChoice,chooseEntry,handoffProjects,orderProjects,printProjects,projectPresentation,localStateSummary,boardSnapshotSummary,lastHandoffSummary} from './menu-helper.mjs';
+import {ROOT,readCatalog,chooseZipArgs,MAIN_MENU,menuUI,studioVersion,askChoice,chooseEntry,handoffProjects,orderProjects,printProjects,projectPresentation,boardSnapshotSummary,lastHandoffSummary} from './menu-helper.mjs';
 import {chooseInteractiveRenderScope,printSceneList,makeRenderPlan} from './render-plan.mjs';
 import {chooseInteractiveRenderProfile,RENDER_PROFILES,renderProfileChoices} from './render-profiles.mjs';
 import {classifyRenderProject} from './spatial-render-gate.mjs';
@@ -23,6 +23,7 @@ import {preservePreviewCandidate,recoverStoredPreviewCandidate} from './preview-
 import {printStartupProfile} from './studio-preflight.mjs';
 import {editorSnapshotOverview,recoverEditorSnapshot} from './studio-session-backup.mjs';
 import {storageOverview,generatedMirrorAudit,cleanupPlan,verifyArchive,duplicateAssetOverview,archiveCompatibility,externalStorageOverview,createMigrationCopy,verifyMigrationCopy,rebindMigrationLineage,archiveProject} from './project-storage.mjs';
+import {operatorLabel,recordOperatorStatus} from './operator-status.mjs';
 import {printVideoList,completionNextAction} from './list-videos.mjs';
 import {driveMode,authorizeDesktopClient,driveSetupStatus,migrateDrivePolicy,listCloudArchives,migrateLocalProtection,syncConnectedCheckpoint} from './drive-archive.mjs';
 import {redactSecrets,hookStatus,pushHookStatus,gitPortabilityStatus,syncCurrentBranch} from './credential-security.mjs';
@@ -88,22 +89,25 @@ function currentTarget(target){
 function registeredTarget(target){const v=currentTarget(target);const row=catalogVideos().find(p=>p.id===v.id&&p.slug===v.slug&&p.projectDir===v.projectDir);if(!row)throw Error('Registry belum cocok. Buka dev atau ZIP untuk sinkronisasi aman.');return row;}
 async function projectDashboard(){
  const list=orderProjects(handoffProjects(ROOT));if(!list.length){ui.line('Belum ada project di workspace. Gunakan ZIP > New Project.');return;}
- heading('DASHBOARD PROJECT');printProjects(list,{ui});ui.line('0. Kembali',{indent:1});
+ heading('DASHBOARD PROJECT');
+ printProjects(list,{ui,statusFor:v=>operatorLabel(projectDirectory(ROOT,v.slug),v)||'Aktif'});ui.line('0. Kembali',{indent:1});
  const target=await chooseEntry(list,{ask,ui});if(!target)return;
  for(;;){
   let v;try{v=currentTarget(target);}catch(e){ui.line(e.message,{tone:'review'});return;}
-  const p=projectPresentation(v),state=localStateSummary(ROOT,v);
+  const p=projectPresentation(v);
   ui.heading(v.title,`${p.channel} | ${p.style} | ${p.duration}`);
-  ui.line(p.stage);ui.line(`Rekaman (klaim state): ${state.recording}`);ui.line(`Final (klaim state): ${state.final}`);
+  ui.line('Status pekerjaan: '+(operatorLabel(projectDirectory(ROOT,v.slug),v)||'Aktif'));
   const snapshot=boardSnapshotSummary(ROOT,v);
   if(snapshot){ui.line(`Snapshot board (${snapshot.modifiedAt}); bisa stale`,{tone:'muted'});for(const line of snapshot.lines)ui.line(line);}
   else ui.line('Snapshot board tidak tersedia; pilih Detail Progres untuk membaca source.',{tone:'muted'});
   ui.line('Ringkasan ringan; receipt, native dan listening belum diverifikasi.',{tone:'muted'});
-  const a=await menu(['Detail Progres Produksi (board read-only)','Export ZIP ChatGPT','Render Video','Sound Review','Quality Control (global)','Rename Project','Selesaikan & Arsipkan']);
+  const a=await menu(['Detail Progres Produksi (board read-only)','Export ZIP ChatGPT','Render Video','Sound Review','Quality Control Master','Rename Project','Status Project','Arsipkan Project','Review FINAL ACC']);
   if(!a)return;
   if(a==='1'){
    const {analyze}=await import('./scene-approval-board.mjs');const b=analyze(path.join(ROOT,v.projectDir)),p=b.progress;
    heading('PRODUCTION PROGRESS — VIEW TURUNAN');
+   ui.line(projectPresentation(v).stage);
+   ui.line('Status teknis: '+completionStatus(ROOT,exportPaths().root,v.slug).status);
    ui.line(`Visual ACC/LOCKED: ${p.visualApproved}/${p.reviewRows} baris review`);
    ui.line(`VO: ${p.voiced}; silent: ${p.silent}; beat belum tersedia: ${p.missingBeats}`);
    ui.line(`Rekaman (status sumber): ${b.voiceOverStatus}`);
@@ -116,9 +120,11 @@ async function projectDashboard(){
   }else if(a==='2')runScript('zip-video.mjs',['--context',v.slug]);
   else if(a==='3')await doRender(v);
   else if(a==='4')await doSound(v);
-  else if(a==='5')runScript('studio-check.mjs');
+  else if(a==='5')await chooseQaScope();
   else if(a==='6'){await doRename(v);return;}
-  else if(a==='7'){await doProjectStatus(v);return;}
+  else if(a==='7'){if(await doProjectStatus(v))return;}
+  else if(a==='8'){await doProjectStatus(v,'archive');return;}
+  else if(a==='9'){await doProjectStatus(v,'final');return;}
  }
 }
 function currentProjects(){
@@ -220,7 +226,7 @@ async function doRender(target=null,fullHq=false){
   try{
     if(fullHq){
       scope={mode:'full',selection:'',plan:makeRenderPlan(video,'full')};
-      profile=renderProfileChoices(classifyRenderProject(ROOT,video),'full')[0][1];
+      profile=renderProfileChoices(classifyRenderProject(ROOT,video),'full').find(([,key])=>['high','social'].includes(key))[1];
     }else{
       scope=await chooseInteractiveRenderScope(video,async q=>{const value=await ask(q);return value==='0'?'':value;},text=>ui.line(text));
       if(!scope)return console.log('[MENU] Render dibatalkan.');
@@ -235,8 +241,9 @@ async function doRender(target=null,fullHq=false){
   const before=hq?completionStatus(ROOT,store,video.slug).receipt?.id:null;
   if(!runScript('render-menu.mjs',[video.id,'--mode',mode,'--profile',profile,...(selection?[mode==='scene'?'--scene':'--scenes',selection]:[])]))return;
   unlock();unlock=null;
-  if(!hq)console.log('[INFO] Render ini bukan Full HQ untuk penyelesaian project; source tetap aktif. Kelola Project > Selesaikan & Arsipkan.');
-  if(hq){const after=completionStatus(ROOT,store,video.slug);if(after.status==='HQ REVIEW'&&after.receipt.id!==before){if(fullHq)await reviewCompletion(video,store,after);else console.log('[HQ REVIEW] Review MP4 lalu Kelola Project > Selesaikan & Arsipkan. Tidak ada ACC otomatis.');}else console.log('[BELUM SIAP] Render selesai, tetapi belum ada receipt HQ baru yang valid. MP4 tetap tersimpan; tidak ada ACC atau arsip. '+after.status+(after.reason?' — '+after.reason:'')+'. '+completionNextAction(after.status));}
+  if(profile==='hq')console.log('[HQ] Ekspor selesai. Status produksi dan FINAL ACC tetap.');
+  else if(!hq)console.log('[INFO] Preview selesai. Status project dan FINAL ACC tetap.');
+  if(hq){const after=completionStatus(ROOT,store,video.slug);if(after.status==='HQ REVIEW'&&after.receipt.id!==before){if(fullHq)await reviewCompletion(video,store,after);else console.log('[HQ REVIEW] Review MP4 lalu Kelola Project > Review FINAL ACC. Tidak ada ACC otomatis.');}else console.log('[BELUM SIAP] Render selesai, tetapi belum ada receipt HQ baru yang valid. MP4 tetap tersimpan; tidak ada ACC atau arsip. '+after.status+(after.reason?' — '+after.reason:'')+'. '+completionNextAction(after.status));}
 
   }finally{unlock?.();}
 }
@@ -263,10 +270,15 @@ async function doRename(target=null){
   if(confirmation!=='RENAME')return console.log('[MENU] Rename dibatalkan; tidak ada perubahan.');
   runScript('rename-video.mjs',[...args,'--yes']);
 }
-async function archiveConfirmed(video,disposition="final-acc"){
-  console.log(driveMode()?'[ARSIP] Google Drive wajib terverifikasi sebelum source dikeluarkan.':'[ARSIP] Mode lokal eksternal.');
+async function archiveConfirmed(video,disposition="final-acc",{automatic=false}={}){
+  const setup=driveSetupStatus();
+  if(setup.issue||!setup.connected||!setup.required){
+    console.warn('[ARSIP TERTUNDA] Hubungkan Google Drive Archive dan aktifkan cloud wajib. Source tetap di Master. Pilih status yang sama untuk mencoba lagi.');
+    return false;
+  }
+  console.log('[ARSIP] Source keluar hanya setelah salinan Drive berhasil diunduh dan diverifikasi.');
   let replacement=[];
-  if(driveMode()){
+  if(!automatic){
    const cloud=(await listCloudArchives()).filter(r=>r.key.replace(/-\d{8}-\d{6}-[a-f0-9]{8}$/,'')===video.slug);
    if(cloud.length>1){console.warn('[ARSIP] Konflik duplikat cloud; source tetap aktif.');return false;}
    if(cloud.length===1){console.log('[ARSIP] Existing cloud '+cloud[0].key+'; data identik di-skip, jika berbeda versi lama dipertahankan.');if(await ask('Ketik TIMPA untuk mengizinkan update file yang sama (Enter = batal): ')!=='TIMPA')return false;replacement=[cloud[0].key,cloud[0].sha256];}
@@ -290,15 +302,42 @@ async function reviewCompletion(video,store,status){
   console.log('[COMPLETED] FINAL ACC tercatat.');
   return choice==='1'?archiveConfirmed(video):true;
 }
-async function doProjectStatus(target=null){
+async function chooseQaScope(){
+ const option=await menu(['QA aktif','QA historis — project selesai di workspace','Audit lengkap — aktif dan selesai']);
+ if(['1','2','3'].includes(option))runScript('studio-check.mjs',['--scope='+['active','history','all'][Number(option)-1]]);
+}
+async function doProjectStatus(target=null,task='status'){
   const store=exportPaths().root,videos=target?[registeredTarget(target)]:catalogVideos();
   printVideoList(videos,store);
   if(!videos.length)return;
-  const mode=await menu(['Video sudah selesai / sudah upload (arsip penyimpanan, tanpa render ulang)','Render Final, QA & Arsipkan (jalur FINAL ACC)','Arsip beberapa project selesai sekaligus']);
+  let mode=task==='status'?'4':'2';
+  if(task==='archive'){
+    const choice=target?'1':await menu(['Arsipkan satu project','Arsipkan beberapa project']);
+    if(!['1','2'].includes(choice))return;
+    mode=choice==='1'?'1':'3';
+  }
+  if(mode==='4'){
+    const v=target?videos[0]:await choose(videos,null,null,v=>[v.id,v.slug]);
+    if(!v)return;
+    console.log(v.title+' — selesai atau upload akan mengarsipkan source ke Google Drive dan mengeluarkannya dari Master setelah verifikasi. Tanpa render ulang atau perubahan ACC.');
+    const choice=await menu(['Selesai dan arsipkan ke Drive','Sudah upload dan arsipkan ke Drive','Buka kembali tanpa arsip']);
+    const answer=['SELESAI','UPLOAD','BUKA'][Number(choice)-1];
+    if(!['SELESAI','UPLOAD','BUKA'].includes(answer))return;
+    const unlock=enterWorkspace(ROOT);
+    try{
+      const dir=projectDirectory(ROOT,v.slug);
+      recordOperatorStatus(dir,v,answer);
+      console.log('[STATUS] '+(operatorLabel(dir,v)||'Aktif')+' | QA dan FINAL ACC tidak berubah.');
+    }finally{unlock();}
+    if(answer!=='BUKA'){
+      return archiveConfirmed(v,answer==='UPLOAD'?'operator-published':'operator-finished',{automatic:true});
+    }
+    return false;
+  }
   if(!['1','2','3'].includes(mode))return;
   if(mode==='1'||mode==='3'){
     let selected=[];
-    if(mode==='1'){const v=await choose(videos,null,null,v=>[v.id,v.slug]);if(!v)return;selected=[v];}
+    if(mode==='1'){const v=target?videos[0]:await choose(videos,null,null,v=>[v.id,v.slug]);if(!v)return;selected=[v];}
     else {const input=await ask('Nomor project dipisahkan koma (Enter = kembali): ');if(!input)return;
       const ids=input.split(',').map(x=>x.trim());
       if(ids.some(x=>!/^\d+$/.test(x)||Number(x)<1||Number(x)>videos.length)||new Set(ids.map(Number)).size!==ids.length)return console.log('[MENU] Pilihan tidak valid/duplikat.');
@@ -312,7 +351,7 @@ async function doProjectStatus(target=null){
     console.log(`[ARSIP] ${count}/${selected.length} berhasil. Project yang belum diproses tetap aktif.`);return;
   }
   console.log('Jalur FINAL ACC: HQ otomatis jika belum ada bukti terkini.');
-  const video=await choose(videos,null,null,v=>[v.id,v.slug],'\nPilih video untuk selesai / arsip (Enter = kembali): ');
+  const video=target?videos[0]:await choose(videos,null,null,v=>[v.id,v.slug],'\nPilih video untuk selesai / arsip (Enter = kembali): ');
   if(!video)return;
   if(!video.projectDir)return console.log('[MENU] Project source tidak terdaftar; periksa sync.');
   const status=completionStatus(ROOT,store,video.slug);
@@ -385,8 +424,8 @@ async function portableLogin(){if(!fs.existsSync(path.join(ROOT,PORTABLE_NAME)))
 async function firstRunDrive(){try{migrateDrivePolicy();if(migrateLocalProtection())console.log('[DRIVE] Local OAuth configuration protected with Windows DPAPI.');const state=driveSetupStatus();if(state.issue)console.warn('[DRIVE] '+state.issue);if(state.portable&&!state.connected)console.log('[DRIVE] Credential portable ditemukan; hubungkan lewat Kelola Project > Google Drive Archive bila diperlukan.');}catch(e){console.warn('[DRIVE] '+redactSecrets(e.message));}}
 async function doDrive(){
   heading('GOOGLE DRIVE ARCHIVE');
-  const setup=driveSetupStatus();console.log('Mode: '+(setup.required?'CLOUD REQUIRED':'LOCAL ONLY'));if(setup.issue)console.warn('[DRIVE] '+setup.issue+'; gunakan reconnect atau mode lokal eksplisit.');
-  const a=await menu(['Hubungkan / hubungkan ulang (OAuth Desktop JSON)','Aktifkan cloud wajib sebelum arsip','Mode lokal saja (offline)','Status koneksi & folder','Upload arsip lokal yang sudah ada','Daftar arsip cloud','Download arsip cloud (tanpa restore)','Buat credential portable terenkripsi','Hubungkan dari credential portable','Rotasi credential portable (backup lama)','Pasang Git credential & size guard (lokal)','Ikat folder arsip bersama untuk PC/laptop (non-secret)','Perbarui arsip cloud existing (ID file tetap; backup lama dilindungi)','Audit revisi cloud & ukuran pin (read-only)','Download revisi historis terverifikasi']);
+  const setup=driveSetupStatus();console.log('Mode: '+(setup.required?'CLOUD REQUIRED':'ARSIP DRIVE DIJEDA'));if(setup.issue)console.warn('[DRIVE] '+setup.issue+'; gunakan reconnect atau mode lokal eksplisit.');
+  const a=await menu(['Hubungkan / hubungkan ulang (OAuth Desktop JSON)','Aktifkan cloud wajib sebelum arsip','Jeda arsip Drive (source tetap di Master)','Status koneksi & folder','Upload arsip lokal yang sudah ada','Daftar arsip cloud','Download arsip cloud (tanpa restore)','Buat credential portable terenkripsi','Hubungkan dari credential portable','Rotasi credential portable (backup lama)','Pasang Git credential & size guard (lokal)','Ikat folder arsip bersama untuk PC/laptop (non-secret)','Perbarui arsip cloud existing (ID file tetap; backup lama dilindungi)','Audit revisi cloud & ukuran pin (read-only)','Download revisi historis terverifikasi']);
   if(a==='1'){const f=await ask('Path OAuth Desktop client JSON di luar Master (Enter = kembali): ');if(f)runScript('drive-archive.mjs',['reconnect',f.replace(/^["']|["']$/g,'')]);}
   else if(a==='2'){if(await ask('Ketik CLOUD untuk mewajibkan upload sebelum arsip: ')==='CLOUD')runScript('drive-archive.mjs',['enable']);}
   else if(a==='3'){if(await ask('Ketik LOKAL untuk arsip tanpa Google Drive: ')==='LOKAL')runScript('drive-archive.mjs',['disable']);}
@@ -419,7 +458,7 @@ async function doDrive(){
 }
 async function doManage(){
   heading('KELOLA PROJECT');
-  const a=await menu(['Dashboard Project','Rename Project','Selesaikan & Arsipkan Project','Pulihkan Project','Daftar Project Selesai & Arsip (verifikasi)','Google Drive Archive','Daftar Project & Status (verifikasi)']);
+  const a=await menu(['Dashboard Project','Rename Project','Status Project','Pulihkan Project','Daftar Project Selesai & Arsip (verifikasi)','Google Drive Archive','Daftar Project & Status (verifikasi)','Arsipkan Project','Review FINAL ACC','Ekspor Video']);
   if(a==='1')await projectDashboard();
   else if(a==='2')await doRename();
   else if(a==='3')await doProjectStatus();
@@ -427,6 +466,9 @@ async function doManage(){
   else if(a==='5')printVideoList(catalogVideos(),exportPaths().root,{completedOnly:true});
   else if(a==='6')await doDrive();
   else if(a==='7')printVideoList(catalogVideos(),exportPaths().root);
+  else if(a==='8')await doProjectStatus(null,'archive');
+  else if(a==='9')await doProjectStatus(null,'final');
+  else if(a==='10')await doRender();
 }
 async function smartMaintenance(){
   console.log('\n=== SMART MAINTENANCE ===');
@@ -474,7 +516,7 @@ async function handle(choice){
  case '1':return doManage();
  case '2':return doRender();
  case '3':return doSound();
- case '4':return runScript('studio-check.mjs');
+ case '4':return chooseQaScope();
  case '5':return doZip();
  case '6':return masterBackup();
  case '7':return driveAndGit();

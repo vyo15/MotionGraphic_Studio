@@ -10,6 +10,9 @@ let ts;function T(){if(!ts)ts=createRequire(import.meta.url)('typescript');retur
 const number=(v)=>{const t=T();if(!v)return null;if(t.isNumericLiteral(v))return Number(v.text);if(t.isPrefixUnaryExpression(v)&&t.isNumericLiteral(v.operand))return v.operator===t.SyntaxKind.MinusToken?-Number(v.operand.text):Number(v.operand.text);return null};
 const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
 export function checkQuality(slug){if(!/^[a-z][a-z0-9-]{1,48}$/.test(slug))throw Error('Slug tidak valid');const dir=projectDirectory(ROOT,slug),m=JSON.parse(fs.readFileSync(path.join(dir,'motiongraphic-video.json'),'utf8'));
+ const story=m.channelProfile==='titipkan-kisah';
+ const review=story?'Periksa kesinambungan emosi, fokus adegan dan sinkronisasi VO.':
+  m.channelProfile==='teknologi'?'Periksa keterbacaan langkah, target interaksi dan hasil di layar.':'Periksa fokus sesuai storyboard.';
  const profile=resolveSpatialProfile(m),safe=profile.safe;
  const issues=[];let total=0,geometry=0,computed=0;
  const add=(level,code,message,file='',frame=0,layer='')=>issues.push({level,code,message,file,frame,layer});
@@ -35,5 +38,5 @@ export function checkQuality(slug){if(!/^[a-z][a-z0-9-]{1,48}$/.test(slug))throw
  }}
  const tracks=m.defaultProps?.audioTimeline||[];for(const a of tracks){if(a.enabled){const asset=path.join(dir,'public',a.src||'');if(!a.src||!fs.existsSync(asset))add('error','missing-audio','Audio aktif tidak ditemukan: '+a.id,'motiongraphic-video.json',a.startFrame,a.id);if(a.startFrame<0||a.startFrame+a.durationFrames>m.durationInFrames)add('warning','audio-timing','Audio '+a.id+' melewati durasi video.','motiongraphic-video.json',a.startFrame,a.id)}}
  const sampled=timeline.flatMap(e=>[e.start,Math.round(e.start+e.frames/2),e.end-1]).filter(x=>x>=0&&x<m.durationInFrames);if(!sampled.length)sampled.push(0,Math.floor(m.durationInFrames/2),m.durationInFrames-1);
- return {project:slug,summary:{interactive:total,literalGeometry:geometry,computedGeometry:computed,issues:issues.length,errors:issues.filter(x=>x.level==='error').length,framesToReview:[...new Set(sampled)].sort((a,b)=>a-b),isPixelPerfect:false},issues:issues.slice(0,120),note:'Audit geometri statis. Tidak menjamin benturan visual saat animasi atau ketepatan klik; lihat frame yang direkomendasikan di preview.'};
+ return {project:slug,review,summary:{interactive:total,literalGeometry:geometry,computedGeometry:computed,issues:issues.length,errors:issues.filter(x=>x.level==='error').length,framesToReview:[...new Set(sampled)].sort((a,b)=>a-b),isPixelPerfect:false},issues:issues.slice(0,120),note:'Audit geometri statis. Tidak menjamin benturan visual saat animasi atau ketepatan klik; lihat frame yang direkomendasikan di preview.'};
 }

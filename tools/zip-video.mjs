@@ -50,8 +50,10 @@ async function handoff(scope=null,options={}){
 // One destination policy for normal and repair handoff. Historical archives remain untouched.
 function handoffLocation(scope,{masterOnly=false,repair=false}={}){
  const dirs=exportDirs();
- const style=scope&&scope!=='new'?projectFolders(ROOT).find(p=>p.slug===scope)?.style??null:null;
- const parts=masterOnly||scope===null?['Master']:['Projects',...(style?[style]:[]),scope==='new'?'New-Project':scope];
+ const project=scope&&scope!=='new'?projectFolders(ROOT).find(p=>p.slug===scope):null;
+ const style=project?.style??null;
+ const group=project?.channel?project.relative.split('/')[1]:style;
+ const parts=masterOnly||scope===null?['Master']:['Projects',...(group?[group]:[]),scope==='new'?'New-Project':scope];
  let dest=dirs.root;
  for(const part of parts){dest=path.join(dest,part);fs.mkdirSync(dest,{recursive:true});const st=fs.lstatSync(dest);assert(st.isDirectory()&&!st.isSymbolicLink(),'Unsafe handoff destination: '+dest);}
  const label=masterOnly?'MASTER':scope??'FULL';

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "apa-mama-beneran-bangga",
+  "fps": 30,
+  "durationInFrames": 1561,
+  "status": "STATIC_RESOLVED",
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 1351,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 210,
+      "sourceStartFrame": 0,
+      "composition": "ApaMamaBeneranBanggaS01",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 314,
+      "sourceStartFrame": 210,
+      "composition": "ApaMamaBeneranBanggaS02",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 309,
+      "sourceStartFrame": 524,
+      "composition": "ApaMamaBeneranBanggaS03",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 209,
+      "sourceStartFrame": 833,
+      "composition": "ApaMamaBeneranBanggaS04",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 309,
+      "sourceStartFrame": 1042,
+      "composition": "ApaMamaBeneranBanggaS05",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    }
+  ],
+  "issues": [],
+  "assets": [
+    {
+      "file": "production/vo-asr/ec5f4c4e94f09d3f75699290e6c11a089fe9d97fd85a6777c3bfd98e1f260c97-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 4995278,
+      "sha256": "45ae6342659440a4effc3a54d8e7b7d6ac16721d216b2dfc81862f2c5ed630ee"
+    },
+    {
+      "file": "public/audio/concept-v32.m4a",
+      "role": "unknown",
+      "bytes": 858662,
+      "sha256": "b92ace37ab855c86e3402acc7f5d6769ef52d413809016a91d869058a1f68919"
+    },
+    {
+      "file": "public/audio/music/menunggu.wav",
+      "role": "music-path",
+      "bytes": 9510444,
+      "sha256": "2fb2df980debb8e9465d6a5e4aa6e661146017aec7f8ad77e162b9698d4fa644"
+    },
+    {
+      "file": "public/audio/sfx/ogsi-rpg-audio-cloth2.wav",
+      "role": "sfx-path",
+      "bytes": 119582,
+      "sha256": "73e85ecf04f28c491ef443b52d1142180f4778500af4feea115d2c61a039b6fd"
+    },
+    {
+      "file": "public/audio/sfx/ogsi-rpg-audio-cloth4.wav",
+      "role": "sfx-path",
+      "bytes": 110732,
+      "sha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac"
+    },
+    {
+      "file": "public/audio/sfx/titipkan-kisah-d2.wav",
+      "role": "sfx-path",
+      "bytes": 720044,
+      "sha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-foley-paper-slide.wav",
+      "role": "sfx-path",
+      "bytes": 70972,
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+    },
+    {
+      "file": "public/audio/sfx/wyzowl-foley-paper-touch.wav",
+      "role": "sfx-path",
+      "bytes": 44764,
+      "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+    },
+    {
+      "file": "public/audio/vo-original/S01-mama.mp3",
+      "role": "unknown",
+      "bytes": 50688,
+      "sha256": "cabd21a5f742170a76712f9faae8b2cdafd43a30d296118e38ac2ae1a2e32b22"
+    },
+    {
+      "file": "public/audio/vo-original/S01-narator.mp3",
+      "role": "unknown",
+      "bytes": 100800,
+      "sha256": "b8559e7be77642de5656117b59ea4b7ffe5ebbaa48439d7568151a191c1aa04d"
+    },
+    {
+      "file": "public/audio/vo-original/S02-narator.mp3",
+      "role": "unknown",
+      "bytes": 242496,
+      "sha256": "f22b9e878172eff377c1328a41b0e45b9b487bc20e08fd90be2f1fcdb13b6177"
+    },
+    {
+      "file": "public/audio/vo-original/S03-mama.mp3",
+      "role": "unknown",
+      "bytes": 62208,
+      "sha256": "f7f6a2e16836775c8a2338fcc85003de2620c73e3556204c808bb128d78942ee"
+    },
+    {
+      "file": "public/audio/vo-original/S03-narator-a.mp3",
+      "role": "unknown",
+      "bytes": 123840,
+      "sha256": "d0c46fbabdebf29b5df9b0b3d3d266990ae630863fa84bc4d1e7f6febe2a5643"
+    },
+    {
+      "file": "public/audio/vo-original/S03-narator-b.mp3",
+      "role": "unknown",
+      "bytes": 43200,
+      "sha256": "81624a0d005d726059917e518ad56e7d181a90b1f693fd844a057deae29a76ee"
+    },
+    {
+      "file": "public/audio/vo-original/S04-narator.mp3",
+      "role": "unknown",
+      "bytes": 158400,
+      "sha256": "caa4b240fa672ea207b283077409825d272dfb92ab3d104f61f8b5e7ac93015b"
+    },
+    {
+      "file": "public/audio/vo-original/S05-narator.mp3",
+      "role": "unknown",
+      "bytes": 246528,
+      "sha256": "c6cd0ed94e4c27f13442ece3600e3d2580276ab7a7bed3c652fe6f8b4912ca13"
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "role": "active-vo",
+      "bytes": 4995244,
+      "sha256": "ec5f4c4e94f09d3f75699290e6c11a089fe9d97fd85a6777c3bfd98e1f260c97",
+      "media": {
+        "durationMs": 52033.333,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
+    }
+  ]
+}

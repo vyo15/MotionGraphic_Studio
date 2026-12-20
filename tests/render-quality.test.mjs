@@ -64,17 +64,18 @@ test('Three interactive scopes preserve full, single, selected, all and cancella
  await assert.rejects(chooseInteractiveRenderScope(v,answers('2','1,1'),quiet),/lebih dari sekali/);
  await assert.rejects(chooseInteractiveRenderScope(v,answers('4'),quiet),/Pilih mode/);
 });
-test('Two quality choices route HQ by source contract, not gate outcome; quick preview retains Props',async()=>{
+test('Independent HQ and Preview plus strict export route by source contract, not gate outcome; quick preview retains Props',async()=>{
  const legacy={legacy:true,m:{}},optIn={legacy:false,m:{captionContract:'word-caption-v1'}},modern={legacy:false,m:{designContract:'compact-balanced-v1'}};
  for(const [p,mode,hq] of [[legacy,'full','high'],[modern,'full','high'],[optIn,'full','social'],[optIn,'scene','high'],[optIn,'all','high'],[optIn,'selected','high']]){
-  const choices=renderProfileChoices(p,mode);assert.equal(choices.length,2);assert.deepEqual(choices.map(r=>r[1]),[hq,'preview']);
-  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('1'),quiet),hq);
+  const choices=renderProfileChoices(p,mode);assert.equal(choices.length,3);assert.deepEqual(choices.map(r=>r[1]),['hq','preview',hq]);
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('1'),quiet),'hq');
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('3'),quiet),hq);
   assert.equal(await chooseInteractiveRenderProfile(p,mode,answers('2'),quiet),'preview');
-  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers(''),quiet),mode==='full'?hq:'preview');
+  assert.equal(await chooseInteractiveRenderProfile(p,mode,answers(''),quiet),mode==='full'?'hq':'preview');
  }
  assert.equal(await chooseInteractiveRenderProfile(legacy,'full',answers('0'),quiet),null);
  await assert.rejects(chooseInteractiveRenderProfile(legacy,'full',answers('4'),quiet),/Pilih kualitas/);
- assert.equal(renderProfileChoices({legacy:true,m:{captionContract:'broken'}},'full')[0][1],'social');
+ assert.equal(renderProfileChoices({legacy:true,m:{captionContract:'broken'}},'full')[2][1],'social');
  assert.throws(()=>checkRenderInput({legacy:true},{},{kind:'full'},'social'),/opt-in/);
  assert.doesNotThrow(()=>checkRenderInput(legacy,{},{kind:'full'},'high'));
  assert.deepEqual(encoderFlags('social'),encoderFlags('high'));
@@ -83,7 +84,7 @@ test('Two quality choices route HQ by source contract, not gate outcome; quick p
 });
 test('Current registered projects resolve by actual manifest; legacy Shutdown HQ passes the input gate',()=>{
  for(const video of readCatalog().videos??[]){
-  const project=classifyRenderProject(ROOT,video),profile=renderProfileChoices(project,'full')[0][1];
+  const project=classifyRenderProject(ROOT,video),profile=renderProfileChoices(project,'full')[2][1];
   assert.equal(profile,project.m?.captionContract!==undefined?'social':'high');
   if(project.legacy&&profile==='high')assert.doesNotThrow(()=>checkRenderInput(project,video,makeRenderPlan(video,'full')[0],profile));
  }
@@ -121,4 +122,31 @@ const output=process.argv[5];fs.mkdirSync(require('node:path').dirname(output),{
   const mp4=path.join(home,'MotionGraphic-Studio-Backups/MP4/demo-test/full');
   assert.equal(fs.readdirSync(mp4).length,1);
  }finally{fs.rmSync(home,{recursive:true,force:true})}
+});
+
+test('HQ keeps Preview props and high encoder settings without final eligibility',()=>{
+ const props={showCinematicSubtitles:true,showVoiceover:true,showSafeZone:true,conceptPreview:true};
+ const contract='compact-balanced-v1';
+ assert.deepEqual(encoderFlags('hq'),encoderFlags('high'));
+ assert.deepEqual(renderVisualProps(props,contract,'hq',{instrumented:true}),renderVisualProps(props,contract,'preview',{instrumented:true}));
+ const video={id:'Draft',slug:'draft',width:1080,height:1920,fps:30,durationInFrames:90,defaultProps:props};
+ const project={m:{...video,productionStage:'draft'},eligible:true};
+ const job={kind:'full',id:'Draft',frames:90};
+ assert.doesNotThrow(()=>checkRenderInput(project,video,job,'hq'));
+ assert.throws(()=>checkRenderInput(project,video,job,'high'),/productionStage/);
+ assert.throws(()=>checkRenderInput(project,video,{...job,frames:89},'hq'),/frame count/);
+});
+test('Operator upload and reopen keep history without issuing approval',async t=>{
+ const {operatorLabel,recordOperatorStatus}=await import('../tools/operator-status.mjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'operator-status-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const video={id:'Test',slug:'test'};
+ fs.writeFileSync(path.join(dir,'motiongraphic-video.json'),JSON.stringify(video));
+ assert.equal(operatorLabel(dir,video),'');
+ for(const action of ['SELESAI','UPLOAD','UPLOAD'])recordOperatorStatus(dir,video,action);
+ assert.equal(operatorLabel(dir,video),'SELESAI · SUDAH UPLOAD');
+ recordOperatorStatus(dir,video,'BUKA');
+ assert.equal(operatorLabel(dir,video),'');
+ assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'OPERATOR-STATUS.json'))).history.map(x=>x.action),['SELESAI','UPLOAD','BUKA']);
+ assert.equal(fs.existsSync(path.join(dir,'PRODUCTION-STATE.json')),false);
 });

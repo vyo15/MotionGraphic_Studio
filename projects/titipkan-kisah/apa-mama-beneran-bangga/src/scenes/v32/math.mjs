@@ -1,0 +1,21 @@
+const pyAdd=(a,b)=>Array.isArray(a)&&Array.isArray(b)?a.concat(b):a+b;
+const pyMod=(a,b)=>((a%b)+b)%b;
+const pyRound=x=>{const a=Math.floor(x);return x-a===.5?(a%2===0?a:a+1):Math.round(x)};
+const pyMax=(...a)=>Math.max(...(a.length===1&&Array.isArray(a[0])?a[0]:a));
+const pyMin=(...a)=>Math.min(...(a.length===1&&Array.isArray(a[0])?a[0]:a));
+const pyLen=a=>a.length; const pySum=a=>a.reduce((s,x)=>s+x,0);
+const pyIndex=(a,i)=>typeof i==='number'&&i<0?a.length+i:i;
+const pyAt=(a,i)=>a[pyIndex(a,i)]; const pySlice=(a,l,h,s)=>s===-1?a.slice(l??0,h??a.length).reverse():a.slice(l??0,h??a.length);
+const pyIn=(a,b)=>Array.isArray(b)||typeof b==='string'?b.includes(a):Object.hasOwn(b,a);
+const pyRange=(a,b,s=1)=>{if(b===undefined){b=a;a=0}let r=[];for(let i=a;s>0?i<b:i>b;i+=s)r.push(i);return r};
+const pyZip=(...a)=>pyRange(Math.min(...a.map(x=>x.length))).map(i=>a.map(x=>x[i]));
+const pyEnumerate=a=>a.map((x,i)=>[i,x]);const pyMap=(f,a)=>a.map(x=>f(x));const pyReversed=a=>a.slice().reverse();
+const pySet=a=>[...new Map(a.map(x=>[JSON.stringify(x),x])).values()];
+const pySorted=a=>a.slice().sort((a,b)=>Array.isArray(a)?(a[0]-b[0]||a[1]-b[1]):a-b);
+const degrees=x=>x*180/Math.PI;
+const fmt=(x,s)=>s&&s.endsWith('f')?Number(x).toFixed(Number(s.slice(1,-1))):String(x);
+const pyReplace=(s,a,b,n)=>n===1?s.replace(a,b):s.split(a).join(b);
+const replaceTorso=s=>s.replace(/(<path data-part="torso"[^>]*fill=")[^"]+("[^>]*>)/g,'$1url(#shared18-mama-torso)$2');
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+
+export {pyAdd,pyMod,pyRound,pyMax,pyMin,pyLen,pySum,pyIndex,pyAt,pySlice,pyIn,pyRange,pyZip,pyEnumerate,pyMap,pyReversed,pySet,pySorted,degrees,fmt,pyReplace,replaceTorso,ease};
