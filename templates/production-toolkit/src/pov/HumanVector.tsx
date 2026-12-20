@@ -1,6 +1,6 @@
 import React from 'react';
 import {limbPath,solveLimb,type Point,type Limb} from './geometry.mjs';
-import {softPalette,type Lighting} from './shading.mjs';
+import {softPalette,chromaticMaterialTones,chromaticMaterialStops,type Lighting,type WorldLight} from './shading.mjs';
 import {handSkeleton,type HandPose,type HandOptions} from './hand-kinematics.mjs';
 
 // Illustrative dorsal hand silhouette, adapted from the project's anatomical POV experiment.
@@ -33,10 +33,10 @@ const ArticulatedHand:React.FC<{pose:HandPose;options?:HandOptions;fill:string}>
 export type LightAxis={x1:number;y1:number;x2:number;y2:number};
 const defaultAxis:LightAxis={x1:-60,y1:-90,x2:60,y2:50};
 /** Caller provides unique stable ID for each instance; anchor and orientation in same space as sleeve. */
-export const VectorHand:React.FC<{id:string;wrist:Point;angle:number;scale:number;mirror?:boolean;flex?:number;skin:string;lighting?:Lighting;axis?:LightAxis;outline?:string;pose?:HandPose;handOptions?:HandOptions}>=({id,wrist,angle,scale,mirror=false,flex=0,skin,lighting,axis=defaultAxis,outline,pose,handOptions})=>{
- const p=softPalette(skin,lighting),gradient=`${id}-skin`;const d=outline??dorsalHandPath(flex);
+export const VectorHand:React.FC<{id:string;wrist:Point;angle:number;scale:number;mirror?:boolean;flex?:number;skin:string;lighting?:Lighting;world?:WorldLight;saturation?:number;axis?:LightAxis;outline?:string;pose?:HandPose;handOptions?:HandOptions}>=({id,wrist,angle,scale,mirror=false,flex=0,skin,lighting,world,saturation,axis=defaultAxis,outline,pose,handOptions})=>{
+ const p=softPalette(skin,lighting),chromatic=world?chromaticMaterialStops(chromaticMaterialTones(skin,'skin',world,{saturation})):null,gradient=`${id}-skin`;const d=outline??dorsalHandPath(flex);
  return <g transform={`translate(${wrist.x} ${wrist.y}) rotate(${angle}) scale(${mirror?-scale:scale} ${scale})`}>
-  <defs><linearGradient id={gradient} gradientUnits="userSpaceOnUse" {...axis}><stop offset="0" stopColor={p.highlight}/><stop offset=".55" stopColor={p.base}/><stop offset="1" stopColor={p.form}/></linearGradient></defs>
+  <defs><linearGradient id={gradient} gradientUnits="userSpaceOnUse" {...axis}>{chromatic?chromatic.map(stop=><stop key={stop.offset} offset={stop.offset} stopColor={stop.color}/>):<><stop offset="0" stopColor={p.highlight}/><stop offset=".55" stopColor={p.base}/><stop offset="1" stopColor={p.form}/></>}</linearGradient></defs>
   {pose&&!outline?<ArticulatedHand pose={pose} options={handOptions} fill={`url(#${gradient})`}/>:<path d={d} fill={`url(#${gradient})`}/>}
  </g>;
 };

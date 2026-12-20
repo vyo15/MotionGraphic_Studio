@@ -17,7 +17,11 @@ export const handPoses=Object.freeze({
  open:frozenPose({little:[0,0,0],ring:[0,0,0],middle:[0,0,0],index:[0,0,0],thumb:[0,0]}),
  point:frozenPose({little:[62,75,40],ring:[62,75,40],middle:[55,65,35],index:[4,6,3],thumb:[25,20]}),
  grip:frozenPose({little:[45,70,35],ring:[45,70,35],middle:[42,65,30],index:[40,60,25],thumb:[40,25]}),
- typing:frozenPose({little:[18,35,15],ring:[18,35,15],middle:[16,32,14],index:[14,29,12],thumb:[12,15]})
+ typing:frozenPose({little:[18,35,15],ring:[18,35,15],middle:[16,32,14],index:[14,29,12],thumb:[12,15]}),
+ resting:frozenPose({little:[9,15,9],ring:[8,13,7],middle:[7,11,6],index:[6,9,5],thumb:[18,15]}),
+ pinch:frozenPose({little:[27,40,22],ring:[24,35,20],middle:[18,30,15],index:[28,28,21],thumb:[42,28]}),
+ halfFist:frozenPose({little:[42,58,35],ring:[37,53,29],middle:[33,48,25],index:[28,42,22],thumb:[24,20]}),
+ hesitant:frozenPose({little:[21,35,15],ring:[19,30,12],middle:[14,24,10],index:[8,13,5],thumb:[13,12]})
 });
 /** FK with length preservation; authored splay rotates each digit around its knuckle, curl into depth.
  * thumbBase offsets opposition around CMC. Project endpoints against the SAME camera as object targets.

@@ -128,7 +128,10 @@ export function validateMotionPlan(dir){
  catch(e){return {ok:false,errors:[e.message],warnings:[]};}
 }
 // Scope-specific storyboard evidence, not creative review or ACC.
-export function inspectCreativePreflight(storyboard,scene,{afterRejection=false,benchmark=false}={}){
+import {performanceProofKey,parsePerformanceProof} from './performance-proof.mjs';
+import {characterProofKey,parseCharacterProof,bindCharacterProof} from './character-proof.mjs';
+export function inspectCreativePreflight(storyboard,scene,{afterRejection=false,benchmark=false,character=false,performance=false}={}){
+ character=character||performance;benchmark=benchmark||character;
  if(typeof scene!=='string'||!/^S\d{2,}$/.test(scene))return {ok:false,errors:['Use S01-style scene ID.']};
  if(typeof storyboard!=='string')return {ok:false,errors:['STORYBOARD.md must be text.']};
  const heading='### Creative Preflight: '+scene;
@@ -144,30 +147,36 @@ export function inspectCreativePreflight(storyboard,scene,{afterRejection=false,
  const rows=new Map(),errors=[];
  for(let i=index[0]+1;i<lines.length&&!/^ {0,3}#{1,3}(?:\s|$)/.test(lines[i]);i++){
   const m=/^ {0,3}[-*]\s+([^:]+):\s*(.*)$/.exec(lines[i]);
-  if(m&&fields.includes(m[1])){
+  if(m&&([...fields,'Akar masalah','Koreksi','Animatic','Risk stills outside animatic'].includes(m[1])||/^Animatic [2-9]$/.test(m[1])||characterProofKey(m[1])||m[1]==='Character absent'||performanceProofKey(m[1]))){
    if(rows.has(m[1]))errors.push(scene+': duplicate '+m[1]);
    rows.set(m[1],m[2].trim());
   }
  }
+ if(!afterRejection&&(rows.has('Akar masalah')||rows.has('Koreksi')))fields.push('Akar masalah','Koreksi');
  for(const key of fields){
   const val=rows.get(key)??'';
   if(!/[\p{L}\p{N}]/u.test(val)||/^(?:tbd|todo|n\/?a|placeholder|pending|isi nanti|belum diisi|lorem ipsum)[.! ]*$/i.test(val)||/^<[^>]+>$/.test(val))errors.push(scene+': complete '+key);
  }
  if(benchmark){
-  const ids='TK-(?:WORKTABLE|MEMORY|SPACE|INSERT|CALL|READ-HOLD|REACTION|SEATED)';
+  // Shape only here; collectVisualBenchmark owns catalog membership and asset integrity.
   const benchmarkRow=(rows.get('Benchmark')??'').split('|').map(s=>s.trim());
-  if(benchmarkRow.length!==3||!new RegExp('^'+ids+'$').test(benchmarkRow[0])||benchmarkRow.slice(1).some(x=>x.length<8))errors.push(scene+': Benchmark needs catalog-native ID | matching function | concrete comparison');
+  if(benchmarkRow.length!==3||!/^TK-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(benchmarkRow[0])||benchmarkRow.slice(1).some(x=>x.length<8))errors.push(scene+': Benchmark needs catalog-native ID | matching function | concrete comparison');
   const pose=(rows.get('Proof pose')??'').split('|').map(s=>s.trim());
   const f=/^(?:POSE|CONTACT|CUT|GAZE|OCCLUSION) (f\d+(?:\/f\d+){2,})$/.exec(pose[0]);
   const nums=(f?.[1]??'').split('/').map(x=>Number(x.slice(1)));
   if(pose.length!==2||pose[1].length<12||!(pose[0]==='N/A'||f&&nums.every((n,i)=>Number.isSafeInteger(n)&&(i===0||n>nums[i-1]))))errors.push(scene+': Proof pose needs ordered 3+ global frames and concrete check, or justified N/A');
  }
- return {ok:errors.length===0,errors};
+ const actor=parseCharacterProof(Object.fromEntries(rows),{required:character});
+ errors.push(...actor.errors.map(e=>scene+': '+e));
+ const frames=(rows.get('Proof pose')??'').split('|')[0].match(/f\d+/g)?.map(x=>Number(x.slice(1)))??[];
+ if(actor.actors.some(a=>a.frames.some(f=>!frames.includes(f))))errors.push(scene+': Character proof frames must be in Proof pose.');
+ const perf=parsePerformanceProof(Object.fromEntries(rows),{required:performance,actors:actor.actors,proofFrames:frames});errors.push(...perf.errors.map(e=>scene+': '+e));
+ return {ok:errors.length===0,errors,fields:Object.fromEntries(rows)};
 }
 export function validateCreativePreflight(dir,scene,options){
  try{
-  const result=inspectCreativePreflight(fs.readFileSync(path.join(dir,'STORYBOARD.md'),'utf8'),scene,options);
-  if(result.ok&&options?.benchmark)collectVisualBenchmark(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dir,read(dir,'motiongraphic-video.json'),{onlyScene:scene});
+  const manifest=read(dir,'motiongraphic-video.json');const result=inspectCreativePreflight(fs.readFileSync(path.join(dir,'STORYBOARD.md'),'utf8'),scene,{...options,character:options?.character||manifest.characterProofContract==='actor-scoped-v1',performance:options?.performance||manifest.performanceProofContract==='directed-performance-v1'});
+  if(result.ok&&(options?.benchmark||options?.character||options?.performance||manifest.performanceProofContract==='directed-performance-v1'||manifest.characterProofContract==='actor-scoped-v1'||Object.keys(result.fields).some(characterProofKey))){const m=read(dir,'motiongraphic-video.json'),b=collectVisualBenchmark(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dir,m,{onlyScene:scene});const ref=b.scenes?.[0],seg=m.segments.find(s=>s.id===ref?.scene);if(!seg)throw Error('Missing benchmark scene for character evidence');bindCharacterProof(dir,result.fields,{required:options?.character,proofFrames:ref.proof.frames,sceneStart:seg.startFrame,sceneEnd:seg.startFrame+seg.durationInFrames});}
   return result;
  }
  catch(e){return {ok:false,errors:[e.message]};}
@@ -197,13 +206,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    process.exitCode=count('FAIL')?1:0;
   }catch(e){console.error('[FAIL] '+e.message);process.exitCode=1;}
  }
- else if(dir&&!dir.startsWith('--')&&args[1]==='--creative-preflight'&&args.length>=3&&new Set(args.slice(3)).size===args.length-3&&args.slice(3).every(x=>['--after-rejection','--benchmark'].includes(x))){
-  const scene=args[2],r=validateCreativePreflight(dir,scene,{afterRejection:args.includes('--after-rejection'),benchmark:args.includes('--benchmark')});
+ else if(dir&&!dir.startsWith('--')&&args[1]==='--creative-preflight'&&args.length>=3&&new Set(args.slice(3)).size===args.length-3&&args.slice(3).every(x=>['--after-rejection','--benchmark','--character','--performance'].includes(x))){
+  const scene=args[2],r=validateCreativePreflight(dir,scene,{afterRejection:args.includes('--after-rejection'),benchmark:args.includes('--benchmark'),character:args.includes('--character'),performance:args.includes('--performance')});
   for(const e of r.errors)console.error('[FAIL] '+e);
   console.log('['+(r.ok?'PASS':'FAIL')+'] Creative Preflight '+scene+'; storyboard/registered reference metadata only, creative review/render/ACC NOT VERIFIED');
   process.exitCode=r.ok?0:1;
  }
- else if(!dir||dir.startsWith('--')||args.slice(1).some(x=>x!=='--fingerprint')){console.error('Pakai: npm run qa:motion -- <folder-addon> [--fingerprint | --creative-preflight S01 [--after-rejection] [--benchmark]] | --all');process.exitCode=2;}
+ else if(!dir||dir.startsWith('--')||args.slice(1).some(x=>x!=='--fingerprint')){console.error('Pakai: npm run qa:motion -- <folder-addon> [--fingerprint | --creative-preflight S01 [--after-rejection] [--benchmark] [--character] [--performance]] | --all');process.exitCode=2;}
  else if(args.includes('--fingerprint')){try{const n=read(dir,'src/config/narration.json');if(!Array.isArray(n.beats))throw Error('Narration beats wajib');console.log(fingerprint(n.beats));}catch(e){console.error(e.message);process.exitCode=1;}}
  else {const r=validateMotionPlan(dir);for(const w of r.warnings)console.warn('[WARN] '+w);for(const e of r.errors)console.error('[FAIL] '+e);console.log(`[${r.ok?'PASS':'FAIL'}] Motion plan metadata only; visual/collision/render/GUI/VO sync NOT VERIFIED`);process.exitCode=r.ok?0:1;}
 }

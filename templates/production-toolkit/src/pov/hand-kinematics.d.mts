@@ -6,6 +6,6 @@ export type HandOptions={splayOffset?:number;thumbBase?:number;profile?:Record<D
 export type FingerChain={joints:Point3[];tip:Point3;applied:number[]};
 export const handDigits:readonly Digit[];
 export const dorsalProfile:Readonly<Record<Digit,DigitProfile>>;
-export const handPoses:Readonly<Record<'relaxed'|'open'|'point'|'grip'|'typing',HandPose>>;
+export const handPoses:Readonly<Record<'relaxed'|'open'|'point'|'grip'|'typing'|'resting'|'pinch'|'halfFist'|'hesitant',HandPose>>;
 export function fingerChain(digit:Digit,curls:readonly number[],options?:HandOptions):FingerChain;
 export function handSkeleton(pose:HandPose,options?:HandOptions):Record<Digit,FingerChain>;

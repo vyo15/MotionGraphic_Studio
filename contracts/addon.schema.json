@@ -124,6 +124,14 @@
         "cinematic-phrase-preview-v2",
         "cinematic-phrase-v2"
       ]
+    },
+    "characterProofContract": {
+      "description": "New Titipkan Kisah actor evidence contract, no rendering or automatic migration",
+      "const": "actor-scoped-v1"
+    },
+    "performanceProofContract": {
+      "description": "New Titipkan Kisah performance evidence; same storyboard and QA receipt, no automatic migration",
+      "const": "directed-performance-v1"
     }
   },
   "additionalProperties": true

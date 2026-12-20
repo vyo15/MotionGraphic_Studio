@@ -1,3 +1,7 @@
 # Project instructions
 
 Baca Master aktual melalui CHATGPT-READ-FIRST dan aturan canonical. Baca manifest, PROJECT-SCOPE, SCRIPT, STORYBOARD, PRODUCTION-STATE, source, QA-REPORT. Pertahankan scope dan keputusan konsep V32; jangan auto-ACC native/VO/sound. Review source-only geometry melalui Remotion native; satu runtime. Preview MP4 atau live source, bukan AI still.
+
+## Master rule integration - 20 Dec 2026
+Gunakan validator Master aktual: creative preflight dan benchmark menurut fungsi tiap scene; bukti animatic/pose untuk risiko, cuplikan 3–10 s atau full scene pendek, gunakan beberapa window jika perlu. Setiap revisi pada visual terpilih wajib baseline/hash dan plan regression area terlindungi (wajah, tangan, caption, properti, audio sesuai scope); jangan menyamakan PASS teknis dengan REVIEW_READY atau ACC. Bukti aktual, path QA output dan batas verifikasi dicatat di QA-REPORT. Clip retrospektif dari baseline yang sudah dirender adalah bukti review saat integrasi, bukan klaim pre-production animatic historis. Untuk revisi berikutnya, lakukan animatic sebelum polish dan review normal-speed dengan VO sebelum preview.
+Pertahankan visual Soft Arms V2 yang telah dipilih, caption existing cinematic-phrase-preview-v1 (style aktual 48/700/54), audio dan timing sampai scope perubahan disetujui. Jangan auto-migrasi v1 ke v2, jangan menerapkan Depth & Motion V4 yang masih kandidat, jangan mengubah PRODUCTION-STATE/ACC tanpa keputusan eksplisit.

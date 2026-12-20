@@ -38,7 +38,8 @@ import {fileURLToPath} from 'node:url';
 import {reviewBinding,reviewTemplate,validateDeliveryReview,verifyEvidenceFiles,fileSha} from './director-delivery-review.mjs';
 
 import {collectVisualBenchmark} from './visual-benchmark.mjs';
-import {compareProtectedRender} from './visual-regression.mjs';
+import {compareProtectedRender,protectedVisualScope} from './visual-regression.mjs';
+import {collectCreativeDelivery} from './creative-delivery-preflight.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -127,17 +128,28 @@ const benchmarkFor=()=>{
  }
  return benchmark?.scenes?.length?benchmark:null;
 };
-const regressionFor=()=>{
- if(!opt.baseline&&!opt.regressionPlan)return null;
+const protectionFor=()=>protectedVisualScope(opt.src,manifestConfig,{start:frameOffset,frames:expectedScopeFrames});
+const regressionFor=(protectedScenes=protectionFor(),mustProve=Boolean(opt.reviewReady))=>{
+ if(!opt.baseline&&!opt.regressionPlan){
+  if(mustProve&&protectedScenes.length)throw Error('Protected visual scenes require --baseline and --regression-plan: '+protectedScenes.map(s=>s.id).join(', '));
+  return null;
+ }
  if(!opt.baseline||!opt.regressionPlan||!manifestConfig)throw Error('Supply --src, --baseline and --regression-plan together');
- return compareProtectedRender(path.resolve(opt.baseline),video,JSON.parse(fs.readFileSync(opt.regressionPlan,'utf8')),{start:frameOffset,frames:expectedScopeFrames,fps:manifestConfig.fps});
+ const baseline=fs.realpathSync(path.resolve(opt.baseline));
+ if(baseline===fs.realpathSync(video))throw Error('Regression needs a distinct approved/selected baseline render, not the candidate itself');
+ return compareProtectedRender(baseline,video,JSON.parse(fs.readFileSync(opt.regressionPlan,'utf8').replace(/^\uFEFF/,'')),{start:frameOffset,frames:expectedScopeFrames,fps:manifestConfig.fps,protectedScenes});
 };
+const creativeFor=(benchmark,strict=Boolean(opt.requireBenchmark||opt.reviewReady))=>collectCreativeDelivery(
+ ROOT,opt.src,manifestConfig,benchmark,{frameOffset,frames:expectedScopeFrames,fps:manifestConfig?.fps,evidenceDir:outDir,ffprobe:discoverMediaTool('ffprobe'),strict}
+);
 if(opt.reviewReady){
  try{
   if(!opt.src||!manifestConfig)throw Error('--review-ready requires --src and existing QA --out');
   const report=JSON.parse(fs.readFileSync(path.join(outDir,'report.json'),'utf8')),receipt=JSON.parse(fs.readFileSync(opt.reviewReady,'utf8'));
   if(report.frameOffset!==frameOffset||report.frames!==expectedScopeFrames)throw Error('Review scope differs');
   const benchmark=benchmarkFor();
+  const creative=creativeFor(benchmark,true);
+  if(JSON.stringify(report.directorCreativePreflight??null)!==JSON.stringify(creative)||creative?.status==="INCOMPLETE")throw Error("Creative delivery proof missing, stale or incomplete");
   if(JSON.stringify(report.directorBenchmark??null)!==JSON.stringify(benchmark))throw Error('Benchmark scope/provenance changed or QA report stale');
   if(JSON.stringify(report.directorRiskProof??[])!==JSON.stringify((benchmark?.scenes??[]).filter(x=>x.proof?.frames?.length).map(x=>({scene:x.scene,kind:x.proof.kind,frames:x.proof.frames}))))throw Error('Risk proof changed or report stale');
   const regression=regressionFor();
@@ -186,7 +198,7 @@ function readFrames(W, H) {
 }
 
 // ---------- Pencatat hasil ----------
-let zoneEvidence=null, directorEvidence=null, directorBenchmark=null,directorRiskProof=[],visualRegression=null;
+let zoneEvidence=null, directorEvidence=null, directorBenchmark=null,directorRiskProof=[],visualRegression=null,directorCreativePreflight=null;
 let W0=null,H0=null;
 let n = 0, fps = 0, duration = 0, spark = '', sheet = '', loud = null;
 const saved = [], marks = [], lint = [];
@@ -426,9 +438,21 @@ if(needDirector){
  }catch(e){directorEvidence.reason=e.message;add(opt.requireBenchmark?'FAIL':'WARN','director-review','Evidence unavailable: '+e.message);}
 }
 
-if(opt.baseline||opt.regressionPlan){
- try{visualRegression=regressionFor();const ok=visualRegression.status==='PASS_PROTECTED_SAMPLES';add(ok?'OK':'FAIL','visual-regression',visualRegression.status+' · '+visualRegression.rows.length+' sampled protected frame(s)');}
- catch(e){add('FAIL','visual-regression',e.message);}
+if(directorBenchmark){
+ try{
+  directorCreativePreflight=creativeFor(directorBenchmark);
+  if(directorCreativePreflight?.status==='INCOMPLETE')add('WARN','creative-preflight',directorCreativePreflight.errors.join('; '));
+ }catch(e){add('FAIL','creative-preflight',e.message);}
+}
+if(opt.src||opt.baseline||opt.regressionPlan){
+ try{
+  const protectedScenes=protectionFor();
+  visualRegression=regressionFor(protectedScenes,false);
+  if(visualRegression){
+   const ok=visualRegression.status==='PASS_PROTECTED_SAMPLES';
+   add(ok?'OK':'FAIL','visual-regression',visualRegression.status+' - '+visualRegression.rows.length+' sampled protected frame(s)');
+  }else if(protectedScenes.length)add('WARN','visual-regression','Diagnostic only: protected scope requires baseline and plan for Review Ready ('+protectedScenes.map(s=>s.id).join(', ')+')');
+ }catch(e){add('FAIL','visual-regression',e.message);}
 }
 
 // ---------- 5. (Opsional) pindai source ----------
@@ -488,7 +512,7 @@ function finish() {
   const text = lines.join('\n');
   console.log(text);
   fs.writeFileSync(path.join(outDir, 'report.md'), '```\n' + text + '\n```\n');
-  const report={video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, media:{videoCodec:vs?.codec_name??null,pixelFormat:vs?.pix_fmt??null,colorSpace:vs?.color_space??null,colorPrimaries:vs?.color_primaries??null,colorTransfer:vs?.color_transfer??null,audioCodec:as?.codec_name??null,audioSampleRate:Number(as?.sample_rate)||null,videoDuration:vs?.duration!=null?Number(vs.duration):null,audioDuration:as?.duration!=null?Number(as.duration):null,videoStart:vs?.start_time!=null?Number(vs.start_time):null,audioStart:as?.start_time!=null?Number(as.start_time):null,videoStreams:(info.streams??[]).filter(s=>s.codec_type==='video').length,audioStreams:(info.streams??[]).filter(s=>s.codec_type==='audio').length}, results: all, marks, zoneEvidence, directorEvidence,directorBenchmark,directorRiskProof,visualRegression,reviewBinding:boundReview,creativeDeliveryStatus:boundReview?'REVIEW_PENDING':'NOT_REQUESTED'};
+  const report={video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, media:{videoCodec:vs?.codec_name??null,pixelFormat:vs?.pix_fmt??null,colorSpace:vs?.color_space??null,colorPrimaries:vs?.color_primaries??null,colorTransfer:vs?.color_transfer??null,audioCodec:as?.codec_name??null,audioSampleRate:Number(as?.sample_rate)||null,videoDuration:vs?.duration!=null?Number(vs.duration):null,audioDuration:as?.duration!=null?Number(as.duration):null,videoStart:vs?.start_time!=null?Number(vs.start_time):null,audioStart:as?.start_time!=null?Number(as.start_time):null,videoStreams:(info.streams??[]).filter(s=>s.codec_type==='video').length,audioStreams:(info.streams??[]).filter(s=>s.codec_type==='audio').length}, results: all, marks, zoneEvidence, directorEvidence,directorBenchmark,directorRiskProof,directorCreativePreflight,visualRegression,reviewBinding:boundReview,creativeDeliveryStatus:boundReview?'REVIEW_PENDING':'NOT_REQUESTED'};
   if(boundReview){
    if(JSON.stringify(boundReview)!==JSON.stringify(reviewBinding(ROOT,opt.src,video)))throw Error('Candidate changed during QA');
    fs.writeFileSync(path.join(outDir,'director-review-template.json'),JSON.stringify(reviewTemplate(report,manifestConfig),null,2));

@@ -79,7 +79,7 @@ test('creative preflight checks only scoped, visible storyboard evidence',()=>{
  assert.equal(inspectCreativePreflight(benchmark,'S01',{benchmark:true}).ok,true);
  assert.equal(inspectCreativePreflight(benchmark.replace('TK-INSERT','EXTERNAL: Sample clip @ 01:22'),'S01',{benchmark:true}).ok,false);
  assert.equal(inspectCreativePreflight(benchmark.replace('CONTACT f14/f20/f25','N/A'),'S01',{benchmark:true}).ok,true);
- assert.equal(inspectCreativePreflight(benchmark.replace('TK-INSERT','TK-DOES-NOT-EXIST'),'S01',{benchmark:true}).ok,false);
+ assert.equal(inspectCreativePreflight(benchmark.replace('TK-INSERT','BAD-REF'),'S01',{benchmark:true}).ok,false);
  assert.equal(inspectCreativePreflight(benchmark.replace('f14/f20/f25','f20/f14/f25'),'S01',{benchmark:true}).ok,false);
  assert.equal(inspectCreativePreflight(standard,'S01',{benchmark:true}).ok,false);
  assert.equal(inspectCreativePreflight(correction,'S01',{afterRejection:true}).ok,true);

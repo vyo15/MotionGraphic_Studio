@@ -25,13 +25,31 @@ test('scene review keeps current gain, gives motion-aware alternatives, preserve
  const p=pilot(t),assets=loadLibrary(root,{contextAudition:true}),doc=read(p.cf),before=projectFingerprint(p.dir),bundle=sceneReview(p.dir,p.m.segments[3].id,assets),cue=bundle.model.cues.find(c=>c.id==='cover-hero-reveal');assert.ok(cue.motionSound);const original=doc.cues.find(c=>c.id===cue.id);assert.equal(cue.options.find(o=>o.current).gainDb,original.gainDb);const alt=cue.options.find(o=>!o.current);assert.ok(alt,'expected at least one alternative');assert.equal(alt.gainDb,suggestedMotionGain(assets.find(a=>a.id===alt.id),cue.motionSound,cue.intent.intensity));
  const choices=bundle.model.cues.map(c=>({cueId:c.id,assetId:null,sha256:null,gainDb:-15,approved:c.id===cue.id}));const r=validateSelection({schemaVersion:1,context:bundle.model.context,choices,preferences:[]},{dir:p.dir,assets,root});assert.equal(r.proposals.length,1);assert.equal(r.proposals[0].motionSound.required,false);assert.equal(r.proposals[0].assetGap,false);assert.equal(projectFingerprint(p.dir),before);
 });
-test('context keeps active WAV and exact catalog, indexes archival originals, supports candidate-only lookup and blocks full library validation',async t=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-real-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const all=await masterEntries(root),sel=selectContextEntries(all,'new');const contextFile=path.join(root,'CHATGPT-CONTEXT.json'),isContext=fs.existsSync(contextFile);
- const omissions=isContext?read(contextFile).omittedAssets:sel.omittedAssets;
- assert.ok(omissions.length>0);assert.ok(omissions.reduce((n,a)=>n+a.bytes,0)>0);const included=new Set(sel.entries.map(e=>e.name));
- for(const a of omissions){assert.ok(!included.has('MotionGraphic-Studio/'+a.path));if(isContext)assert.equal(fs.existsSync(path.join(root,a.path)),false);else assert.equal(sha(fs.readFileSync(path.join(root,a.path))),a.sha256);}
- for(const e of sel.entries.filter(e=>!e.isDirectory&&(/\/library\/sfx\//.test(e.name)||/\/templates\/sfx-library\//.test(e.name)))){const dest=path.join(dir,e.name.slice('MotionGraphic-Studio/'.length));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(e.absolute,dest);}
- const marker=path.join(dir,'CHATGPT-CONTEXT.json');write(marker,{status:'CONTEXT_ONLY_NOT_BACKUP',omittedAssets:omissions});assert.throws(()=>loadLibrary(dir),/Context only/);const available=loadLibrary(dir,{contextAudition:true});assert.equal(available.length,loadLibrary(root,{contextAudition:isContext}).length);assert.ok(available.some(a=>a.originalVerification==='omitted-not-verified'));const bad=read(marker);bad.omittedAssets=bad.omittedAssets.filter(a=>!available.some(x=>x.originalVerification==='omitted-not-verified'&&x.source.originalSha256===a.sha256));write(marker,bad);assert.throws(()=>loadLibrary(dir,{contextAudition:true}));
+test('SFX context retains or omits archival originals according to export type, never treating metadata as verified bytes',async t=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mg-context-real-'));t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+ const all=await masterEntries(root),marker=path.join(root,'CHATGPT-CONTEXT.json');const inherited=fs.existsSync(marker)?read(marker):null;
+ const retained=selectContextEntries(all,'new',{masterOnly:true}),lean=selectContextEntries(all,'new');
+ const candidates=loadLibrary(root,{contextAudition:!!inherited});
+ if(inherited)assert.throws(()=>loadLibrary(root),/Context only/);
+ const copy=(selection,dir)=>{for(const e of selection.entries.filter(e=>!e.isDirectory&&(/\/library\/sfx\//.test(e.name)||/\/templates\/sfx-library\//.test(e.name)))){const dest=path.join(dir,e.name.slice('MotionGraphic-Studio/'.length));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(e.absolute,dest);}};
+ assert.deepEqual(retained.omittedAssets,[]);
+ // A Master context with original bytes verifies them when auditioning but is still not a full backup.
+ const inheritedOmissions=inherited?.omittedAssets??[];
+ if(inherited?.packageType==='MASTER_CONTEXT')assert.deepEqual(inheritedOmissions,[]);
+ if(inheritedOmissions.length===0){
+  const full=path.join(tmp,'retained');copy(retained,full);const f=path.join(full,'CHATGPT-CONTEXT.json');write(f,{status:'CONTEXT_ONLY_NOT_BACKUP',packageType:'MASTER_CONTEXT',omittedAssets:[]});
+  assert.throws(()=>loadLibrary(full),/Context only/);const assets=loadLibrary(full,{contextAudition:true});assert.equal(assets.length,candidates.length);
+  const verified=assets.find(a=>a.originalVerification==='verified');assert.ok(verified,'retained context must verify source bytes');
+  for(const a of lean.omittedAssets){const bytes=fs.readFileSync(path.join(full,a.path));assert.equal(bytes.length,a.bytes);assert.equal(sha(bytes),a.sha256);}
+  const auditedOriginal=lean.omittedAssets.find(a=>a.sha256===verified.source.originalSha256);assert.ok(auditedOriginal);fs.appendFileSync(path.join(full,auditedOriginal.path),'tampered');assert.throws(()=>loadLibrary(full,{contextAudition:true}),/SHA256 sumber original tidak cocok/);
+ }
+ const omissions=[...inheritedOmissions,...lean.omittedAssets];assert.ok(omissions.length>0);assert.ok(omissions.reduce((sum,a)=>sum+a.bytes,0)>0);
+ const dir=path.join(tmp,'lean');copy(lean,dir);for(const a of omissions)assert.equal(fs.existsSync(path.join(dir,a.path)),false);
+ const f=path.join(dir,'CHATGPT-CONTEXT.json');const doc={status:'CONTEXT_ONLY_NOT_BACKUP',packageType:'NEW_PROJECT_CONTEXT',omittedAssets:omissions};write(f,doc);
+ assert.throws(()=>loadLibrary(dir),/Context only/);const available=loadLibrary(dir,{contextAudition:true});assert.equal(available.length,candidates.length);
+ const omitted=available.find(a=>a.originalVerification==='omitted-not-verified');assert.ok(omitted,'missing original must not appear verified');
+ const bad=structuredClone(doc),entry=bad.omittedAssets.find(a=>a.sha256===omitted.source.originalSha256);assert.ok(entry);entry.sha256='0'.repeat(64);write(f,bad);assert.throws(()=>loadLibrary(dir,{contextAudition:true}),/Context original SHA metadata mismatch/);
+ doc.omittedAssets=doc.omittedAssets.filter(a=>a.sha256!==omitted.source.originalSha256);write(f,doc);assert.throws(()=>loadLibrary(dir,{contextAudition:true}));
 });
 test('operational capabilities reflect canonical rules and menu, stale metadata cannot round-trip unchanged',()=>{const caps=read(path.join(root,'contracts/studio-capabilities.json')),m=operationalMetadata(root);assert.deepEqual(syncOperationalCapabilities(caps,m),caps);const bad=structuredClone(caps);bad.productionStandards.soundDirection='2.3';bad.operations.storage='menu 10';assert.notDeepEqual(syncOperationalCapabilities(bad,m),bad);});
 

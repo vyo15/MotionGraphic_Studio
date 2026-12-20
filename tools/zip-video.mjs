@@ -118,15 +118,24 @@ async function engineOnlyZip(){
       const bits=part.split('/');
       if(bits.some((n,i)=>IGNORE(n,'MotionGraphic-Studio/'+bits.slice(0,i+1).join('/'))))return false;
       if(part==='src/Root.tsx'||part==='library/.studio-generated-state.json')return false;
+      // This registry and every media excerpt are private editorial evidence,
+      // not runtime dependencies or engine documentation.
+      if(/^docs\/visual\/benchmarks(?:\/|$)/i.test(part))return false;
       if(fs.lstatSync(entry).isSymbolicLink())throw Error('Linked source in engine export: '+part);
       return true;
     }});
   };
   try{
     for(const rel of engineSourceNames)copy(rel);
+    const benchmarkDir=path.join(target,'docs','visual','benchmarks');
+    fs.mkdirSync(benchmarkDir,{recursive:true});
+    fs.writeFileSync(path.join(benchmarkDir,'catalog.json'),JSON.stringify({
+      schemaVersion:1,status:'OMITTED_ENGINE_ONLY',sources:{},entries:{},
+      note:'Private visual references and their provenance are not distributed with this engine. Import separately authorized benchmark references to verify reference claims.'
+    },null,2)+'\n',{flag:'wx'});
     verifyFontPack(path.join(target,'library/fonts/official'));
     loadLibrary(target); // validate packaged PCM, source hashes and catalog before publishing
-    fs.writeFileSync(path.join(target,'ENGINE-ONLY.json'),JSON.stringify({schemaVersion:1,status:'ENGINE_ONLY_DISTRIBUTION',testScope:'engine-smoke-only',sourcePolicy:'Core, starter CC0 dependencies and official fonts only; no project or personal preferences; not a full Master backup/regression.'},null,2)+'\n');
+    fs.writeFileSync(path.join(target,'ENGINE-ONLY.json'),JSON.stringify({schemaVersion:1,status:'ENGINE_ONLY_DISTRIBUTION',testScope:'engine-smoke-only',visualBenchmarkStatus:'OMITTED_ENGINE_ONLY',sourcePolicy:'Core, starter CC0 dependencies and official fonts only; no project or personal preferences; not a full Master backup/regression.'},null,2)+'\n');
     fs.mkdirSync(path.join(target,'projects'),{recursive:true});
     fs.mkdirSync(path.join(target,'library/masuk'),{recursive:true});
     fs.mkdirSync(path.join(target,'public'),{recursive:true});

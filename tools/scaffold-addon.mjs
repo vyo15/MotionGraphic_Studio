@@ -37,6 +37,7 @@ try{
  // Explicit authoring metadata only: never choose style/caption from channel.
  delete manifest.channelProfile;
  if(channelProfile){manifest.channelProfile=channelProfile;manifest.creativeProfile='minimal-editorial';}
+ if(channelProfile==='titipkan-kisah'){manifest.characterProofContract='actor-scoped-v1';manifest.performanceProofContract='directed-performance-v1';}
  if(channelProfile==='titipkan-kisah' && !args.includes('--word-caption')){
   // Only generated story drafts opt in. Raw renders remain clean.
   manifest.defaultProps.conceptPreview=false;

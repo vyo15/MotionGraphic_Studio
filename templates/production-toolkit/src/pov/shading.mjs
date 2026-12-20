@@ -30,11 +30,11 @@ export function localLightDirection(direction,angle=0,mirror=false){
 }
 /** Direction in receiver plane, not screen coordinates unless receiver is screen-authored.
  * height, footprint, softness and offset use one unit system; caller projects/clips receiver. */
-export function receiverShadow({height,referenceDistance,world,baseOpacity=.24,minBlur=2,maxBlur=18,reach=1.1}){
+export function receiverShadow({height,referenceDistance,world,baseOpacity=.24,minBlur=2,maxBlur=18,reach=1.1,receiverBase,receiverMaterial='wood'}){
  const w=worldLight(world);for(const [k,v] of Object.entries({height,referenceDistance,minBlur,maxBlur,reach}))finite(v,k);
  if(height<0||referenceDistance<=0||minBlur<0||maxBlur<minBlur||reach<0)throw Error('POV lighting: invalid receiver geometry');
  const t=clamp(height/referenceDistance,0,1),alpha=unit(baseOpacity,'opacity')*w.strength;
- return {dx:w.direction.x*height*reach,dy:w.direction.y*height*reach,blur:minBlur+(maxBlur-minBlur)*w.spread*t,contactOpacity:alpha*(1-t)**2,castOpacity:alpha*(.25+.55*t)*(1-.25*w.fill),color:w.shade};
+ return {dx:w.direction.x*height*reach,dy:w.direction.y*height*reach,blur:minBlur+(maxBlur-minBlur)*w.spread*t,contactOpacity:alpha*(1-t)**2,castOpacity:alpha*(.25+.55*t)*(1-.25*w.fill),color:receiverBase?chromaticMaterialTones(receiverBase,receiverMaterial,w).occlusion:w.shade};
 }
 
 // Optional art-directed perceptual color operations on authored sRGB solids.
@@ -79,4 +79,23 @@ export function gradeMaterialColor(base,{midtone=0,contrast=0,chroma=1,strength=
  const smooth=l*l*(3-2*l);
  const tone=l+c*(smooth-l); // monotonic for c in [-.5,.5]
  return labHex([tone,a*k,b*k]);
+}
+/** Hue-preserving, bounded, art-directed material family. Uses the existing OKLab gamut
+ * mapping. Key/shade/bounce influence color gently; deep occlusion is NOT a whole-surface fill.
+ * All lighting is derived from receiver/base, never a universal brown/gray overlay. */
+export function chromaticMaterialTones(base,material,world,{saturation=1}={}){
+ if(!Object.hasOwn(materials,material))throw Error('POV lighting: unknown material');
+ const w=worldLight(world),[hi,lo,bounceFactor]=materials[material],s=w.strength,k=clamp(finite(saturation,'saturation'),.75,1.25);
+ const [L,a,b]=toLab(base),chroma=Math.hypot(a,b);
+ if(s===0)return {highlight:base,light:base,base,midShadow:base,form:base,occlusion:base,bounce:base,contactOpacity:0};
+ const tint=(hex)=>toLab(hex).slice(1),keyAB=tint(w.key),shadeAB=tint(w.shade),bounceAB=tint(w.bounce);
+ // Saturated materials keep their chromatic axis. Neutral materials may take a small environmental cast.
+ const cast=chroma>.035?.055:.10;
+ const tone=(delta,mul,target,amount)=>{const u=Math.min(.16,cast*s*amount),c=1+(mul*k-1)*s;return labHex([clamp(L+delta*s,0,1),a*c*(1-u)+target[0]*u,b*c*(1-u)+target[1]*u]);};
+ const h=.29*hi*(1-.23*w.fill),d=.34*lo*(1-.42*w.fill);
+ return {highlight:tone(h,.94,keyAB,1),light:tone(h*.49,1.02,keyAB,.7),base,midShadow:tone(-d*.48,1.04,shadeAB,.5),form:tone(-d,1.05,shadeAB,.8),occlusion:tone(-d*1.36,1.01,shadeAB,.9),bounce:tone(-d*.55+.025*bounceFactor*w.fill,1.02,bounceAB,.75),contactOpacity:.21*s*(1-.45*w.fill)};
+}
+/** Opaque broad field: reserve deep occlusion and bounce for explicit local receiver/contact layers. */
+export function chromaticMaterialStops(p){
+ return [{offset:0,color:p.highlight},{offset:.26,color:p.light},{offset:.54,color:p.base},{offset:.80,color:p.midShadow},{offset:1,color:p.form}];
 }

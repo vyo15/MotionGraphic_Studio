@@ -42,7 +42,9 @@ function sourceAssets(root,catalog,id){
   if(!fs.lstatSync(absolute).isFile()||digest(fs.readFileSync(absolute))!==a.sha256)throw Error('Missing/stale reference asset: '+a.file);
   return {path:path.posix.join(path.posix.dirname(CATALOG),a.file),sha256:a.sha256,kind:a.kind};
  });
- return {referenceFrames:entry.frames,referenceAssets:assets,sourceSha256:media.sha256};
+ const bounded=entry.status!==undefined;
+ if(bounded&&(!['limited-draft-study','bounded-native-reference'].includes(entry.status)||typeof entry.referenceScope!=='string'||entry.referenceScope.trim().length<20||typeof entry.exclusions!=='string'||entry.exclusions.trim().length<20))throw Error('Benchmark reference requires bounded use and exclusions: '+id);
+ return {referenceFrames:entry.frames,referenceAssets:assets,sourceSha256:media.sha256,...(bounded?{referenceStatus:entry.status,referenceScope:entry.referenceScope,referenceExclusions:entry.exclusions}:{})};
 }
 export function collectVisualBenchmark(root,project,manifest,{frameOffset=0,frames=manifest.durationInFrames,onlyScene}={}){
  if(!Number.isInteger(frameOffset)||frameOffset<0||!Number.isInteger(frames)||frames<1||frameOffset+frames>manifest.durationInFrames)throw Error('Invalid candidate benchmark scope');

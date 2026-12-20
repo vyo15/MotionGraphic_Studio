@@ -24,6 +24,37 @@
       "height": 960,
       "sha256": "5800b0ecb8cedb8c392ad5b7e684d02a1f3b7acbeed863cce0d0c765caef1b3a",
       "file": "Full-All-Character-Soft-Arms-V2-DRAFT.mp4"
+    },
+    "mama_depth_draft": {
+      "fps": 30,
+      "frames": 1615,
+      "width": 540,
+      "height": 960,
+      "sha256": "20831bd8a05b32e388173558a393b8a441e086cbb826c23f7905b895431c6067",
+      "file": "Apa-Mama-Depth-Motion-V4-DRAFT.mp4",
+      "status": "review-pending; not user-approved"
+    },
+    "master_character_v04_study": {
+      "fps": 30,
+      "frames": 120,
+      "width": 540,
+      "height": 960,
+      "sha256": "0d92cd0af161b9244cb0b93e65726d5792b3d6d659ce692c2aaa74ad801907b2",
+      "file": "Character-Direction-Proof-DRAFT.mp4",
+      "status": "limited native authored study; not story footage or user ACC",
+      "authoredEntry": "templates/production-toolkit/examples/CharacterDirectionProof.tsx",
+      "authoredEntrySha256": "d2b2db59a6255d7f29423ec5e7061fc8cded2aac1383604c5c1618ce9e73cd9e"
+    },
+    "master_performance_study": {
+      "fps": 30,
+      "frames": 180,
+      "width": 540,
+      "height": 960,
+      "sha256": "3a1e7fea848e07d6d00623e1a94385b8a6e3cd11f1c71a3862f4e2df2c7a4f6d",
+      "file": "Performance-Direction-Proof-DRAFT.mp4",
+      "status": "limited native authored silent study; not story and no ACC",
+      "authoredEntry": "templates/production-toolkit/examples/PerformanceDirectionProof.tsx",
+      "authoredEntrySha256": "5f062aa1de13459ffbbded2be51d519de229224aece1d981b9750618fb6e7240"
     }
   },
   "entries": {
@@ -293,6 +324,649 @@
           "transform": "native full frame"
         }
       ]
+    },
+    "TK-GRIP": {
+      "source": "mama_depth_draft",
+      "frames": [
+        264,
+        304,
+        365
+      ],
+      "assets": [
+        {
+          "file": "TK-GRIP-F264.jpg",
+          "kind": "frame",
+          "sha256": "6ad935a526ed66e3f40212ade6f5421c5233833b1b0aa26f153e220bbecabba0",
+          "frame": 264,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRIP-F304.jpg",
+          "kind": "frame",
+          "sha256": "831a39d6053e5181bed7d5a40d3678b578814833bc4f9ee2ae49fe292fc6041a",
+          "frame": 304,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRIP-F365.jpg",
+          "kind": "frame",
+          "sha256": "47ffe250211c1dc6087cdbbb7b92a40feacf283b01874df000a9e6e0a2910306",
+          "frame": 365,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRIP-F264-402.mp4",
+          "kind": "motion",
+          "sha256": "ca56a53a43beaf643ea38811a29350ace190b66f2c14d1a83bc7f379c35b7174",
+          "startFrame": 264,
+          "endFrameExclusive": 402,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Limited V4 draft: paper grip anchors, thumb in front/fingers behind, compare wrist-to-prop motion.",
+      "exclusions": "Not proof of realistic arm length, grip on cylindrical objects or user approval.",
+      "status": "limited-draft-study"
+    },
+    "TK-REACH": {
+      "source": "mama_depth_draft",
+      "frames": [
+        950,
+        978,
+        1011,
+        1045
+      ],
+      "assets": [
+        {
+          "file": "TK-REACH-F950.jpg",
+          "kind": "frame",
+          "sha256": "82ff0bee0c37f0b949c0057edc212ef6de11243da4ff5087433cccd9c6eb449d",
+          "frame": 950,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-REACH-F978.jpg",
+          "kind": "frame",
+          "sha256": "6ecc980bfa6635daa20acc6c22d7bc1f4eb5d21ebb27e6f0ac77cddcb68a9820",
+          "frame": 978,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-REACH-F1011.jpg",
+          "kind": "frame",
+          "sha256": "5817a6c90ad5bf37644af7eced3fa4c0669e6dc118d43bcd99dc25faf68fd413",
+          "frame": 1011,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-REACH-F1045.jpg",
+          "kind": "frame",
+          "sha256": "6dd0e411cbb60a2b7d832651ecb6cae06a5262c79bfdec62d0319e7666021bd5",
+          "frame": 1045,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-REACH-F950-1063.mp4",
+          "kind": "motion",
+          "sha256": "16c80413a1927894bf13652d06f9b14b2f19f9b36a741fd2afd0144c983b4f5b",
+          "startFrame": 950,
+          "endFrameExclusive": 1063,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Limited V4 draft: cup stays supported; small offered movement, hand follows and withdraws; avoid forced narrator reach.",
+      "exclusions": "This is not benchmark of a successful long reach or lift. A new reach/lift needs separate proof; no ACC.",
+      "status": "limited-draft-study"
+    },
+    "TK-DIALOGUE": {
+      "source": "mama_soft_arms_selected",
+      "frames": [
+        150,
+        180,
+        196,
+        247
+      ],
+      "assets": [
+        {
+          "file": "TK-DIALOGUE-F150.jpg",
+          "kind": "frame",
+          "sha256": "8dbe18fd83c0b06644600932dd24e7eba5c2c1a149ea88b274dc7c347c8ef758",
+          "frame": 150,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F180.jpg",
+          "kind": "frame",
+          "sha256": "53553ea60899901d1ad6c356402f12a38ab297cd18e71e2117294e72c7370b3b",
+          "frame": 180,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F196.jpg",
+          "kind": "frame",
+          "sha256": "bd592ee524f6440331bd58943ad3b534986d4392bf9057fda45d14ea5881be97",
+          "frame": 196,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F247.jpg",
+          "kind": "frame",
+          "sha256": "a7e089872a383af64c3c1a677c8ec49181b7810830e7d7f06ef73fd87682e5c9",
+          "frame": 247,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F142-264.mp4",
+          "kind": "motion",
+          "sha256": "6e31cf0cdf8d17d6ab725557aa69644c48cfdff4d30a78b6474f5b3a83505dfd",
+          "startFrame": 142,
+          "endFrameExclusive": 264,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Selected S01: eye-level framing, lead-in, speaking expression and reaction hold.",
+      "exclusions": "Do not infer lip-sync approval, recreate wording, or copy arm silhouette.",
+      "status": "bounded-native-reference"
+    },
+    "TK-EYELINE": {
+      "source": "mama_soft_arms_selected",
+      "frames": [
+        150,
+        180,
+        247
+      ],
+      "assets": [
+        {
+          "file": "TK-DIALOGUE-F150.jpg",
+          "kind": "frame",
+          "sha256": "8dbe18fd83c0b06644600932dd24e7eba5c2c1a149ea88b274dc7c347c8ef758",
+          "frame": 150,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F180.jpg",
+          "kind": "frame",
+          "sha256": "53553ea60899901d1ad6c356402f12a38ab297cd18e71e2117294e72c7370b3b",
+          "frame": 180,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F247.jpg",
+          "kind": "frame",
+          "sha256": "a7e089872a383af64c3c1a677c8ec49181b7810830e7d7f06ef73fd87682e5c9",
+          "frame": 247,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-DIALOGUE-F142-264.mp4",
+          "kind": "motion",
+          "sha256": "6e31cf0cdf8d17d6ab725557aa69644c48cfdff4d30a78b6474f5b3a83505dfd",
+          "startFrame": 142,
+          "endFrameExclusive": 264,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Selected S01: understated gaze rise before phrase, withdrawal after.",
+      "exclusions": "No camera sweep template or guaranteed emotional fit.",
+      "status": "bounded-native-reference"
+    },
+    "TK-SUBTEXT": {
+      "source": "mama_soft_arms_selected",
+      "frames": [
+        1045,
+        1259,
+        1365
+      ],
+      "assets": [
+        {
+          "file": "TK-SUBTEXT-F1045.jpg",
+          "kind": "frame",
+          "sha256": "aaa5c26f2ab3ba8f3869e5ab282c3e34e02fa006e218e583ca84fc3c6a780d44",
+          "frame": 1045,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-SUBTEXT-F1259.jpg",
+          "kind": "frame",
+          "sha256": "73da1efc794fe7e2c99d51088d366b9a4da77fce9302eeef0205cc06bc76a5bf",
+          "frame": 1259,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-SUBTEXT-F1365.jpg",
+          "kind": "frame",
+          "sha256": "11c7ae78b68c8908e340c099cad92aa059b941545bdf8534e87159493cb7d217",
+          "frame": 1365,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-SUBTEXT-F1250-1427.mp4",
+          "kind": "motion",
+          "sha256": "d94a61d2122764d8a22c12479ea8ad22b9df41d9775b59ce84839d793f46beb1",
+          "startFrame": 1250,
+          "endFrameExclusive": 1427,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Warmth contrasted with unresolved hesitation; attention shifts to tabletop and face.",
+      "exclusions": "Do not infer the parent’s motive; not proof of gesture mechanics or independent audience response.",
+      "status": "bounded-native-reference"
+    },
+    "TK-MATERIAL": {
+      "source": "rantau",
+      "frames": [
+        660
+      ],
+      "assets": [
+        {
+          "file": "TK-MATERIAL-F660.jpg",
+          "kind": "frame",
+          "sha256": "5aa7e91ffba146621d544be1e9fae8383eaceed7f3eeccad390c272d03c3f78f",
+          "frame": 660,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        }
+      ],
+      "referenceScope": "Wallet: thickness, stitching, fold, slot insertion, contact shadow, tonal sides.",
+      "exclusions": "Do not copy cash amount, branding or plot. Not a grip reference.",
+      "status": "bounded-native-reference"
+    },
+    "TK-ROOM": {
+      "source": "rantau",
+      "frames": [
+        690,
+        810,
+        1020
+      ],
+      "assets": [
+        {
+          "file": "TK-ROOM-F690.jpg",
+          "kind": "frame",
+          "sha256": "b4a1c5fca939cf7677659682214e7ddc7ac3046545f21f76f970d000fef87719",
+          "frame": 690,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-ROOM-F810.jpg",
+          "kind": "frame",
+          "sha256": "57626bcbb0ff13f7fd2125e198b1791cf6a408746cfc793d83fe3db22e549165",
+          "frame": 810,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-ROOM-F1020.jpg",
+          "kind": "frame",
+          "sha256": "254b2efc18a30e7a636c85a4d5749e3b5981fb4fa7696ab6c986657c83324da0",
+          "frame": 1020,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        }
+      ],
+      "referenceScope": "Room identity and functional spatial layout: bed/set, window, work desk and passage.",
+      "exclusions": "Do not copy room layout, camera or body pose wholesale.",
+      "status": "bounded-native-reference"
+    },
+    "TK-TRANSITION": {
+      "source": "mama_soft_arms_selected",
+      "frames": [
+        1539,
+        1540,
+        1551,
+        1589
+      ],
+      "assets": [
+        {
+          "file": "TK-TRANSITION-F1539.jpg",
+          "kind": "frame",
+          "sha256": "bc3e76c52aa4e84015185fe9f5e34a6d4130b6679df5df8dfaac03b0a5859b0b",
+          "frame": 1539,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-TRANSITION-F1540.jpg",
+          "kind": "frame",
+          "sha256": "d38f395d98f0577bb61805db94ae34fc35245ac8049c466932332c72443900a4",
+          "frame": 1540,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-TRANSITION-F1551.jpg",
+          "kind": "frame",
+          "sha256": "373dc31544610e50f9fabe3a34b45c9d91177c1674b8433c14f762242f298896",
+          "frame": 1551,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-TRANSITION-F1589.jpg",
+          "kind": "frame",
+          "sha256": "770390517e47a53dddef1c689f3fe7f327c7ee39b31d0698c00bc6045fc41d52",
+          "frame": 1589,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-TRANSITION-F1510-1615.mp4",
+          "kind": "motion",
+          "sha256": "c073c94c5dda30fabcd79af1e5d089c0cb04f4628e8f323028fd34a5be867c30",
+          "startFrame": 1510,
+          "endFrameExclusive": 1615,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Retain settled last composition then dim/defocus and brand; no zoom-out.",
+      "exclusions": "Only reference end transition; not claim decoded adjacent pixels identical or audio approved.",
+      "status": "bounded-native-reference"
+    },
+    "TK-GRADE": {
+      "source": "rantau",
+      "frames": [
+        1200,
+        1320,
+        1470
+      ],
+      "assets": [
+        {
+          "file": "TK-GRADE-F1200.jpg",
+          "kind": "frame",
+          "sha256": "430b87071e6bc1c5d391d9f2f925703f0a2f0e6989a3e2ff03a2022a7248282f",
+          "frame": 1200,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRADE-F1320.jpg",
+          "kind": "frame",
+          "sha256": "7c0a72ec12811b6cb15c5d6fc84ac6db2041e45caf0edf3b335c2950cb8919bc",
+          "frame": 1320,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRADE-F1470.jpg",
+          "kind": "frame",
+          "sha256": "9f6822eb3cefaec076549d67194305ef1065c51b4ccda6cf7311b8f8f7ae91c5",
+          "frame": 1470,
+          "width": 540,
+          "height": 960,
+          "transform": "source frame; scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-GRADE-F1320-1560.mp4",
+          "kind": "motion",
+          "sha256": "53548f20fb60a1e310ab84f90cf66abe3f818555a228480a91303ae73b36d4c4",
+          "startFrame": 1320,
+          "endFrameExclusive": 1560,
+          "width": 540,
+          "height": 960,
+          "transform": "source frames; no visual retime; silent H264 excerpt for visual review"
+        }
+      ],
+      "referenceScope": "Warm worktable -> reduced value/saturation after painful news, while layout is preserved.",
+      "exclusions": "Do not copy exact histogram, change skin tone arbitrarily, or treat grip as validated.",
+      "status": "bounded-native-reference"
+    },
+    "TK-CHARACTER-LINEUP": {
+      "source": "master_character_v04_study",
+      "frames": [
+        0,
+        63,
+        72,
+        119
+      ],
+      "assets": [
+        {
+          "file": "TK-CHARACTER-F0.jpg",
+          "kind": "frame",
+          "sha256": "737f877ff1b444d4ccd5782f65aadde54311fa440d012968f768c0932f0a114e",
+          "frame": 0,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-F63.jpg",
+          "kind": "frame",
+          "sha256": "ffdd9d23e31cdef435f28717bb616af5f3bc0f1bf2142937958449b9b0a979d9",
+          "frame": 63,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-F72.jpg",
+          "kind": "frame",
+          "sha256": "9a216108ee75b22a9ddfebf489a8bc175770cf052d7e4f1277fb85a412d985db",
+          "frame": 72,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-F119.jpg",
+          "kind": "frame",
+          "sha256": "e5d1347774d148a4c59c5c5c2052c80b923336763dec85f639ef8100098c7edb",
+          "frame": 119,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-STUDY-0-120.mp4",
+          "kind": "clip",
+          "sha256": "0d92cd0af161b9244cb0b93e65726d5792b3d6d659ce692c2aaa74ad801907b2",
+          "startFrame": 0,
+          "endFrameExclusive": 120,
+          "width": 540,
+          "height": 960,
+          "fps": 30,
+          "transform": "exact native silent 120-frame study MP4"
+        }
+      ],
+      "status": "limited-draft-study",
+      "referenceScope": "Six authored silhouettes with individual shoulder, torso, face, hair or covered scarf and subtle emotion change without VO.",
+      "exclusions": "Not story footage or final ACC; not proof of all-angle geometry, audience emotional response, lip sync, hands or universal proportions."
+    },
+    "TK-CHARACTER-POSE": {
+      "source": "master_character_v04_study",
+      "frames": [
+        0,
+        63,
+        119
+      ],
+      "assets": [
+        {
+          "file": "TK-CHARACTER-F0.jpg",
+          "kind": "frame",
+          "sha256": "737f877ff1b444d4ccd5782f65aadde54311fa440d012968f768c0932f0a114e",
+          "frame": 0,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-F63.jpg",
+          "kind": "frame",
+          "sha256": "ffdd9d23e31cdef435f28717bb616af5f3bc0f1bf2142937958449b9b0a979d9",
+          "frame": 63,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-F119.jpg",
+          "kind": "frame",
+          "sha256": "e5d1347774d148a4c59c5c5c2052c80b923336763dec85f639ef8100098c7edb",
+          "frame": 119,
+          "width": 540,
+          "height": 960,
+          "transform": "native MP4 exact frame selection; jpeg q2"
+        },
+        {
+          "file": "TK-CHARACTER-STUDY-0-120.mp4",
+          "kind": "clip",
+          "sha256": "0d92cd0af161b9244cb0b93e65726d5792b3d6d659ce692c2aaa74ad801907b2",
+          "startFrame": 0,
+          "endFrameExclusive": 120,
+          "width": 540,
+          "height": 960,
+          "fps": 30,
+          "transform": "exact native silent 120-frame study MP4"
+        }
+      ],
+      "status": "limited-draft-study",
+      "referenceScope": "Bounded planar standing and seated pose seed, connected shoulder elbow cuff hand and ankle floor positions; compare motion and material field only.",
+      "exclusions": "Not physical solver or proof of chair fit in a different world, grip/contact with props, side/back view, weight simulation or creative ACC."
+    },
+    "TK-PERFORMANCE-REACTION": {
+      "source": "master_performance_study",
+      "frames": [
+        0,
+        52,
+        67,
+        83,
+        108,
+        150,
+        179
+      ],
+      "assets": [
+        {
+          "file": "TK-PERFORMANCE-F0.jpg",
+          "kind": "frame",
+          "sha256": "6b7014a1dccd9bfc84689b81bcd965bdc37d6967fa24299ff02a26a57d7ef244",
+          "frame": 0,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F52.jpg",
+          "kind": "frame",
+          "sha256": "5d056cd23630f1a0feaf5f7626778cb3f7abb9e7427e3c5b176a71903b3b40d0",
+          "frame": 52,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F67.jpg",
+          "kind": "frame",
+          "sha256": "70a0df5607b923cadbdfad739062d2411f1c6746e041715df136eb78ea809951",
+          "frame": 67,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F83.jpg",
+          "kind": "frame",
+          "sha256": "9bc3ada2fb74ea40262b58878c6900ecc621e6bc4d09a0b6f39e8b7272dc1c5c",
+          "frame": 83,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F108.jpg",
+          "kind": "frame",
+          "sha256": "f4647e15303a537a8d86119ea9ad02d73fc4c65654f8fffd73cf2a4a8acf66c3",
+          "frame": 108,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F150.jpg",
+          "kind": "frame",
+          "sha256": "f6da932407b09cb0564c4c2f97df28fd0fb485ee51530b2b6ad2437c0316e299",
+          "frame": 150,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-F179.jpg",
+          "kind": "frame",
+          "sha256": "a4247b2b2703d6a49f26132e5ab0764dc414f94bc8fcc1490357f2601315ec73",
+          "frame": 179,
+          "width": 540,
+          "height": 960,
+          "transform": "exact native MP4 frame extraction q2"
+        },
+        {
+          "file": "TK-PERFORMANCE-STUDY-0-180.mp4",
+          "kind": "clip",
+          "sha256": "3a1e7fea848e07d6d00623e1a94385b8a6e3cd11f1c71a3862f4e2df2c7a4f6d",
+          "startFrame": 0,
+          "endFrameExclusive": 180,
+          "width": 540,
+          "height": 960,
+          "fps": 30,
+          "transform": "exact native silent study 6 seconds"
+        }
+      ],
+      "status": "limited-draft-study",
+      "referenceScope": "Different listener and focal actor eye and posture timings, brief narrator hand anticipation/withdrawal, bounded camera attention dip and chromatic clothing material study.",
+      "exclusions": "Not a finished story, normal-speed audience judgment, actual recorded VO or lip sync, realistic grip or 3D camera simulation, all-angle anatomy or ACC."
     }
   }
 }

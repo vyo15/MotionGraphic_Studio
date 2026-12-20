@@ -54,6 +54,8 @@ test('legacy notes and fenced examples create no benchmark claim',()=>fixture(({
 }));
 test('real installed catalog is read via scoped Creative Preflight; geometry still rejects impossible pose',()=>fixture(({tmp,document})=>{
  assert.equal(validateCreativePreflight(tmp,'S01',{benchmark:true}).ok,true);
+ fs.writeFileSync(document,draft('TK-DOES-NOT-EXIST'));
+ assert.match(validateCreativePreflight(tmp,'S01',{benchmark:true}).errors.join(' '),/Unverified benchmark reference/);
  fs.writeFileSync(document,draft('TK-INSERT','CONTACT f11/f15/f701'));
  assert.match(validateCreativePreflight(tmp,'S01',{benchmark:true}).errors.join(' '),/scope/);
 }));
@@ -64,4 +66,16 @@ test('numbered title binds an outro with a nonnumeric id; ambiguous matches fail
  assert.equal(collectVisualBenchmark(tmp,tmp,m).scenes[0].scene,'Outro');
  assert.throws(()=>collectVisualBenchmark(tmp,tmp,{...m,segments:[...m.segments,{...m.segments[0],id:'SecondOutro'}]}),/Ambiguous/);
  assert.throws(()=>collectVisualBenchmark(tmp,tmp,m,{frameOffset:69,frames:5}),/scope/);
+}));
+
+test('installed catalog entries retain actual hashed assets and draft limitations',()=>fixture(({tmp,document})=>{
+ const realRoot=path.resolve(import.meta.dirname,'..'),catalog=JSON.parse(fs.readFileSync(path.join(realRoot,'docs','visual','benchmarks','catalog.json'),'utf8'));
+ assert.ok(Object.keys(catalog.entries).length>=17);
+ for(const id of Object.keys(catalog.entries)){
+  fs.writeFileSync(document,draft(id));
+  assert.equal(validateCreativePreflight(tmp,'S01',{benchmark:true}).ok,true,id);
+  const value=collectVisualBenchmark(realRoot,tmp,manifest,{frameOffset:10,frames:20}).scenes[0];
+  assert.ok(value.referenceAssets.length>=1);
+  if(['TK-GRIP','TK-REACH'].includes(id)){assert.equal(value.referenceStatus,'limited-draft-study');assert.ok(value.referenceExclusions.length>20);}
+ }
 }));

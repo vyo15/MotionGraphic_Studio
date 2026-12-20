@@ -62,6 +62,6 @@ test('legacy final rejection names both supported caption contracts without rewr
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mg-legacy-caption-'));try{
   const manifest=path.join(dir,'motiongraphic-video.json');const original=JSON.stringify({slug:'legacy-caption'});fs.writeFileSync(manifest,original);
   assert.deepEqual(inspectCaptionProject(dir),{ok:true,status:'LEGACY'});
-  const r=inspectCaptionProject(dir,{final:true});assert.equal(r.ok,false);assert.match(r.errors.join(' '),/word-caption-v1 or cinematic-phrase-v1/);assert.match(r.errors.join(' '),/LEGACY remains unchanged/);assert.equal(fs.readFileSync(manifest,'utf8'),original);
+  const r=inspectCaptionProject(dir,{final:true});assert.equal(r.ok,false);assert.match(r.errors.join(' '),/word-caption-v1 or cinematic-phrase-v2/);assert.match(r.errors.join(' '),/LEGACY remains unchanged/);assert.equal(fs.readFileSync(manifest,'utf8'),original);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

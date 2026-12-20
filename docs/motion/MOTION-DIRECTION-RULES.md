@@ -101,7 +101,7 @@ Applicability Creative Intelligence §Cinematic POV Direction. Dari rig/state pe
 
 ## 4. Realisme, state, dan teknik Remotion
 
-Teknik UI/klik berikut hanya berlaku bila beat memuat tindakan UI nyata. Aturan determinisme dan editable berlaku universal. 
+Teknik UI/klik berikut hanya berlaku bila beat memuat tindakan UI nyata. Aturan determinisme dan editable berlaku universal.
 
 - Untuk tutorial, storyboard wajib menyebut *state awal*, trigger yang dilakukan pengguna, *state setelah aksi*, serta screenshot/UI/OS yang dijadikan referensi. Perintah seperti `shutdown` memiliki akibat nyata; ilustrasi harus benar secara sebab-akibat.
 - Animasi memakai `useCurrentFrame`, `interpolate`, `spring`, `Sequence` dari Remotion yang terpasang; timing deterministik dan sama saat preview/render. Tidak menggunakan random tanpa seed, `setInterval` atau animasi CSS yang berjalan bebas pada layer utama.
@@ -201,3 +201,7 @@ ID berikut dipakai dalam `production/motion-plan.json`. Primary motion menunjukk
 | motivated-cut | Cut bermakna ketika world/konteks berubah |
 
 Prioritas: eye trace, focus handoff, shared element, action/reaction, progressive build, reflow, hold. Kontekstual: morph, path, stagger, subtle scale, fade. Parallax sangat selektif. Hindari Slide Mask dekoratif, spin/flip, excessive bounce, generic slide, random zoom, flash atau whoosh otomatis. Crop native UI dan clipping kamera bukan Slide Mask dekoratif. Easing awal: ease-in-out untuk kamera; ease-out untuk reveal; spring critically/over-damped jika diperlukan; jangan memaksa overshoot. Pakai frame-based `interpolate`/`spring`, bukan CSS animation.
+
+Character acting Titipkan Kisah: pose dan ekspresi mengikuti subteks, anticipation/reaction/hold, tatapan, jaw/neck/head, shoulder/spine dan hand support. Jangan menggunakan body sway, anggukan atau zoom sebagai filler; gerak bermotif atau hold. Untuk actor baru/terdampak ikuti POV Authoring §5, bukti 3+ frame dan moving animatic dalam Creative Preflight existing. No automatic ACC, no additional timeline.
+
+**Directed Performance v1.0 (Titipkan Kisah):** actor psychology grounded in story, focal actor or narrator, separate gaze/head/body/hand timing, listener reaction, POV performance and subtext guard. Pose keyframe helper optional; no movement or new dialog solely because a preset exists. See POV Authoring §6 for performance preflight/actual silent and audio review. Existing director/animatic/approval flow stays the same.

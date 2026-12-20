@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {builtinModules,createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
+import {projectDirectory} from './project-paths.mjs';
 import {validateMotionPlan} from './qa-motion-plan.mjs';
 import {validateSpatial} from './qa-spatial.mjs';
 import {checkSoundCues} from './qa-sound-cues.mjs';
@@ -118,6 +119,8 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    assert(end===manifest.durationInFrames,'Narration baru wajib menutup seluruh durasi termasuk silent');
   }
   assert(validSlug(manifest.slug),'slug tidak valid');
+  if(Object.hasOwn(manifest,'performanceProofContract'))assert(manifest.performanceProofContract==='directed-performance-v1'&&manifest.characterProofContract==='actor-scoped-v1','performanceProofContract tidak didukung/tidak memiliki characterProofContract');
+  if(Object.hasOwn(manifest,'characterProofContract'))assert(manifest.characterProofContract==='actor-scoped-v1','characterProofContract tidak didukung');
   if(Object.hasOwn(manifest,'channelProfile'))assert(['titipkan-kisah','teknologi'].includes(manifest.channelProfile),'channelProfile tidak didukung');
   assert(!matchFolder||path.basename(base)===manifest.slug,`Nama folder (${path.basename(base)}) tidak sama dengan slug (${manifest.slug})`);
   assert(/^[A-Z][A-Za-z0-9]{2,80}$/.test(manifest.id||''),'id tidak valid');
@@ -182,6 +185,15 @@ export function validateAddon(dir,{root=ROOT,strict=false,sourceCheck=true,match
    }
   }
   // New opt-in motion plan contract; legacy sync/add-ons are not migrated.
+  if(newProduction&&manifest.channelProfile==='titipkan-kisah'&&manifest.characterProofContract!=='actor-scoped-v1'){
+   const oldFile=path.join(projectDirectory(root,manifest.slug,{allowMissing:true}),'motiongraphic-video.json');
+   const old=fs.existsSync(oldFile)?JSON.parse(fs.readFileSync(oldFile,'utf8')):null;
+   if(!old||old.id!==manifest.id||old.characterProofContract)issue('FAIL','Video baru Titipkan Kisah: characterProofContract actor-scoped-v1 wajib');
+  }
+  if(newProduction&&manifest.channelProfile==='titipkan-kisah'&&manifest.performanceProofContract!=='directed-performance-v1'){
+   const oldFile=path.join(projectDirectory(root,manifest.slug,{allowMissing:true}),'motiongraphic-video.json'),old=fs.existsSync(oldFile)?JSON.parse(fs.readFileSync(oldFile,'utf8')):null;
+   if(!old||old.id!==manifest.id||old.performanceProofContract)issue('FAIL','Video baru Titipkan Kisah: performanceProofContract directed-performance-v1 wajib');
+  }
   if(newProduction && manifest.motionPlanContract!=='focus-driven-v1')issue('FAIL','Video baru: motionPlanContract focus-driven-v1 wajib');
   if(newProduction && manifest.editableContract!=='studio-direct-v4')issue('FAIL','Video baru: editableContract studio-direct-v4 wajib');
   if((strict||production) && Object.hasOwn(manifest,'motionPlanContract')){
