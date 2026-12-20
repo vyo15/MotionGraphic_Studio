@@ -5,7 +5,7 @@ import {loadLibrary,selectAsset,prepare} from '../tools/sfx-local.mjs';
 import {POLICY,external,validatePreferences,soundApprovalRows,cueApprovalFingerprint,suggestedMotionGain} from '../tools/sfx-audition-policy.mjs';
 import {sceneReview,libraryReview,validateSelection,writeReview,projectFingerprint} from '../tools/sound-review.mjs';
 import {checkSoundCues} from '../tools/qa-sound-cues.mjs';
-const assets=loadLibrary(),a=assets.find(x=>x.id==='mouse-click-01'),b=assets.find(x=>x.id==='mouse-click-02');
+const assets=loadLibrary(undefined,{contextAudition:true}),a=assets.find(x=>x.id==='mouse-click-01'),b=assets.find(x=>x.id==='mouse-click-02');
 const m={slug:'test-audition',id:'TestAudition',fps:30,durationInFrames:60,designContract:'compact-balanced-v1',entry:'src/Video.tsx',soundImplementationContract:'cue-track-v1',defaultProps:{showSfx:true,sfxGain:1},segments:[{id:'TestAuditionS01',startFrame:0,durationInFrames:60}]};
 const req={policy:POLICY,character:'recorded',role:'single-click',tags:['mouse','single-click'],fps:30};
 const q={schemaVersion:1,cues:[{id:'click',scene:'S01',action:'Mouse click',impactFrame:24,status:'ready',...req}]};

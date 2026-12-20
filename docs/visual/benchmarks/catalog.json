@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "rantau": {
+      "fps": 30,
+      "frames": 1951,
+      "width": 1080,
+      "height": 1920,
+      "sha256": "366f9f2bb612821060be9390e90378cb3c4821f66102f0192079a36f757d8bf4",
+      "file": "KisahPerantauan-preview-20261219-122839.mp4"
+    },
+    "mama": {
+      "fps": 30,
+      "frames": 1615,
+      "width": 540,
+      "height": 960,
+      "sha256": "3de90d7932388190c42a95511588275662b1fdeb4379739f89c4c46cdee85a8c",
+      "file": "Full-POV-U-Table-Selected-DRAFT.mp4"
+    },
+    "mama_soft_arms_selected": {
+      "fps": 30,
+      "frames": 1615,
+      "width": 540,
+      "height": 960,
+      "sha256": "5800b0ecb8cedb8c392ad5b7e684d02a1f3b7acbeed863cce0d0c765caef1b3a",
+      "file": "Full-All-Character-Soft-Arms-V2-DRAFT.mp4"
+    }
+  },
+  "entries": {
+    "TK-WORKTABLE": {
+      "source": "rantau",
+      "frames": [
+        60
+      ],
+      "assets": [
+        {
+          "file": "TK-WORKTABLE.jpg",
+          "kind": "thumbnail",
+          "sha256": "75ee9514179b962cd981a404d97c808e7f022c466c96104b33dd96805533dfe3",
+          "frame": 60,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-WORKTABLE-540.jpg",
+          "kind": "frame",
+          "sha256": "dd6d875d4ebada7acec4bc3bcf993656b40a29a713e98e5a82b887297d4ac713",
+          "frame": 60,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-WORKTABLE-gray.jpg",
+          "kind": "grayscale",
+          "sha256": "4d14f9bebc3ab01e481285be676f9890e2ee6d95bd8e35a40da9cddf633f0c9f",
+          "frame": 60,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960,format=gray"
+        }
+      ]
+    },
+    "TK-MEMORY": {
+      "source": "rantau",
+      "frames": [
+        240,
+        1680
+      ],
+      "assets": [
+        {
+          "file": "TK-MEMORY.jpg",
+          "kind": "thumbnail",
+          "sha256": "2117d3af2bf9bed0365bb1428806c254f26ff7f1353ef0f00721f99a466b08ae",
+          "frame": 240,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-MEMORY-RETURN.jpg",
+          "kind": "thumbnail",
+          "sha256": "204bb6599f3adaf515695fd2c15eae79fbf28310a3fe2fb85910c322f12f8a69",
+          "frame": 1680,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        }
+      ]
+    },
+    "TK-SPACE": {
+      "source": "rantau",
+      "frames": [
+        810,
+        1020
+      ],
+      "assets": [
+        {
+          "file": "TK-SPACE-A.jpg",
+          "kind": "thumbnail",
+          "sha256": "af999309cb08d03a3ddd8b41f52e11bf6d694f23f08e3db1298a1d2d44b1ab4e",
+          "frame": 810,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-SPACE-B.jpg",
+          "kind": "thumbnail",
+          "sha256": "2b74426a0c55bd87724d4d8df4b4613345f57a67c8649d2d48e8c11383b0c8ad",
+          "frame": 1020,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-SPACE-A-540.jpg",
+          "kind": "frame",
+          "sha256": "2ba773664ca4b66997e74fba9ae9b7ceb36c4f4f0d3736d926a09532491a147b",
+          "frame": 810,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-SPACE-B-540.jpg",
+          "kind": "frame",
+          "sha256": "d1474ae483b5f9edd454bfe2ddbaed6b2ed71a9549c3d147a0bc7f8de5f66c42",
+          "frame": 1020,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        }
+      ]
+    },
+    "TK-INSERT": {
+      "source": "rantau",
+      "frames": [
+        600
+      ],
+      "assets": [
+        {
+          "file": "TK-INSERT.jpg",
+          "kind": "thumbnail",
+          "sha256": "c3536210fc18f50c962ebba68e6cc11ee590b955e836b7f5046f8aac95df1b27",
+          "frame": 600,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-INSERT-540.jpg",
+          "kind": "frame",
+          "sha256": "1e025b3dcd283db80bde010e1e3973e181319240cf21e78e81ebc102559f78d6",
+          "frame": 600,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-INSERT-native-crop.jpg",
+          "kind": "native-crop",
+          "sha256": "278daed5646b48c66c1090e159620fa78865bead34ced81f5651176b97935d9e",
+          "frame": 600,
+          "width": 640,
+          "height": 1060,
+          "transform": "crop=640:1060:146:162"
+        }
+      ]
+    },
+    "TK-CALL": {
+      "source": "rantau",
+      "frames": [
+        1200,
+        1320,
+        1470
+      ],
+      "assets": [
+        {
+          "file": "TK-CALL-A.jpg",
+          "kind": "thumbnail",
+          "sha256": "8e35124f8cf93c2917ab1c4be6598c5095254d5b05a82d45be9c65e9f0050f24",
+          "frame": 1200,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-CALL-B.jpg",
+          "kind": "thumbnail",
+          "sha256": "092c433e39c75ed9ac047b405963bf785d9589f758d91d908c89458cfa95bc90",
+          "frame": 1320,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-CALL-C.jpg",
+          "kind": "thumbnail",
+          "sha256": "60f7e84be82a005ca44a14d9b3b7d4b43bcdac5c26f4703071bc2a5dbc2cbd5a",
+          "frame": 1470,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        }
+      ]
+    },
+    "TK-READ-HOLD": {
+      "source": "mama",
+      "frames": [
+        30
+      ],
+      "assets": [
+        {
+          "file": "TK-READ-HOLD.jpg",
+          "kind": "thumbnail",
+          "sha256": "126819045a384b5780b3e02a3771e3918b215366e5fa6548a75d97f4e4048f7e",
+          "frame": 30,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-READ-HOLD-540.jpg",
+          "kind": "frame",
+          "sha256": "6e4d16d711f718c178ff9298f7b991344e111fb37fd29e0d5ae95a079c9e3525",
+          "frame": 30,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-READ-HOLD-0-135.mp4",
+          "kind": "motion",
+          "sha256": "0798beede5e55d450d7d57acce928f68f8cb59f37aeebdf624e971833c733be1",
+          "startFrame": 0,
+          "endFrameExclusive": 135,
+          "width": 540,
+          "height": 960,
+          "transform": "source 30fps, no visual or audio retiming; H.264/AAC excerpt"
+        }
+      ]
+    },
+    "TK-REACTION": {
+      "source": "mama",
+      "frames": [
+        1170
+      ],
+      "assets": [
+        {
+          "file": "TK-REACTION.jpg",
+          "kind": "thumbnail",
+          "sha256": "ca06f9b3cc0f44962f2dbd5704bd9e3af5274df5d76a31e5ab901743d2f17f13",
+          "frame": 1170,
+          "width": 180,
+          "height": 320,
+          "transform": "scale=180:320"
+        },
+        {
+          "file": "TK-REACTION-540.jpg",
+          "kind": "frame",
+          "sha256": "c2f8ec514129af5aab220722c328431968c0892a87f7539085b2ca0233fb9a60",
+          "frame": 1170,
+          "width": 540,
+          "height": 960,
+          "transform": "scale=540:960:flags=lanczos"
+        },
+        {
+          "file": "TK-REACTION-face-native-crop.jpg",
+          "kind": "native-crop",
+          "sha256": "64f10e3a42a105da7ec5063cf05d983c73af2c420a6bdf687b6ca60a257b87d4",
+          "frame": 1170,
+          "width": 230,
+          "height": 260,
+          "transform": "crop=230:260:156:170"
+        }
+      ]
+    },
+    "TK-SEATED": {
+      "source": "mama_soft_arms_selected",
+      "frames": [
+        530
+      ],
+      "assets": [
+        {
+          "file": "TK-SEATED-540.jpg",
+          "kind": "frame",
+          "sha256": "af9f5dd7c4b0fae8bc569fe05d6841f55be4c1636629f38fd81c83429963d5ce",
+          "frame": 530,
+          "width": 540,
+          "height": 960,
+          "transform": "native full frame"
+        }
+      ]
+    }
+  }
+}

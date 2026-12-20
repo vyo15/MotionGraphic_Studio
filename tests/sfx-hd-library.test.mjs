@@ -5,13 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {inspectWav,loadLibrary,selectAsset,prepare} from '../tools/sfx-local.mjs';
-const assets=loadLibrary();
+const assets=loadLibrary(undefined,{contextAudition:true}); // Staged PCM bytes only, not archival verification.
 const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 test('HD PCM24 supports true 24-bit sample sizes, rates and amplitude',()=>{
  const b=Buffer.alloc(50);b.write('RIFF');b.writeUInt32LE(42,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(96000,24);b.writeUInt32LE(288000,28);b.writeUInt16LE(3,32);b.writeUInt16LE(24,34);b.write('data',36);b.writeUInt32LE(6,40);b.writeIntLE(-500000,44,3);b.writeIntLE(100000,47,3);
  const x=inspectWav(b);assert.equal(x.bitsPerSample,24);assert.equal(x.samples,2);assert.equal(x.peak,500000);assert.equal(x.sampleRate,96000);b.writeIntLE(-8388608,44,3);assert.throws(()=>inspectWav(b),/full-scale/);
 });
-test('HD packs verify source hash, native sample rate and safe peak',()=>{
+test('HD packs verify staged PCM hash, native sample rate and safe peak',()=>{
  const hd=assets.filter(a=>a.processing?.format==='PCM_24');
  // engine-only exports intentionally exclude personal packs.
  if(!hd.length)return;

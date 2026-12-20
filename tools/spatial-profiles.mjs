@@ -23,7 +23,7 @@ export function resolveSpatialProfile(m=spatialProfiles.reference){
  const safe={x:left*sx,y:top*sy,w:(width-left-right)*sx,h:(height-top-bottom)*sy};
  const guide=p.guideTop===undefined?null:{x:safe.x,y:p.guideTop*sy,w:safe.w,h:(p.guideBottom-p.guideTop)*sy};
  // Design System §5A: cinematic phrases allow two lines. VO Guide stays isolated.
- const phrase=['cinematic-phrase-preview-v1','cinematic-phrase-v1'].includes(m.captionContract);
+ const phrase=['cinematic-phrase-preview-v1','cinematic-phrase-v1','cinematic-phrase-preview-v2','cinematic-phrase-v2'].includes(m.captionContract);
  const caption=guide&&phrase?{x:safe.x,y:1450*sy,w:safe.w,h:110*sy}:guide;
  return {id,sx,sy,reference:p,safe,visual:p.visualBottom===undefined?safe:{...safe,h:(p.visualBottom-top)*sy},guide,caption,guideGap:(p.guideGap??0)*sy};
 }

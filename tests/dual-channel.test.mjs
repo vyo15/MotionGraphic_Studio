@@ -17,7 +17,7 @@ test('channel metadata is optional, independently validated and does not enable 
  for(const channelProfile of caps.channelRouting.profiles){fs.writeFileSync(mf,JSON.stringify({...manifest,channelProfile}));assert.equal(validateAddon(project,{root,strict:true}).ok,true);}
  fs.writeFileSync(mf,JSON.stringify({...manifest,channelProfile:'unknown'}));assert.match(validateAddon(project,{root,strict:true}).errors.join(' '),/channelProfile tidak didukung/);
  fs.writeFileSync(mf,JSON.stringify({...manifest,channelProfile:null}));assert.equal(validateAddon(project,{root,strict:true}).ok,false);
- assert.deepEqual(schema.properties.captionContract.enum,['word-caption-v1','cinematic-phrase-preview-v1','cinematic-phrase-v1']);
+ assert.deepEqual(schema.properties.captionContract.enum,['word-caption-v1','cinematic-phrase-preview-v1','cinematic-phrase-v1','cinematic-phrase-preview-v2','cinematic-phrase-v2']);
 });
 test('canonical channel routing references shared workflow, style-first and the canonical dev workflow',()=>{
  const flow=read('PRODUCTION-RULES.md'),router=read('docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md'),caps=JSON.parse(read('contracts/studio-capabilities.json'));
@@ -35,7 +35,7 @@ test('motion applicability keeps channel purpose independent from beat technique
  assert.match(qa,/N\/A beralasan/);assert.match(qa,/Gate kontrak\/ACC tetap wajib/);
  assert.match(caps.channelRouting.motionApplicability,/authoring only/);
  assert.equal(caps.productionStandards.motionPlanContract,'focus-driven-v1');
- assert.deepEqual(JSON.parse(read('contracts/addon.schema.json')).properties.captionContract.enum,['word-caption-v1','cinematic-phrase-preview-v1','cinematic-phrase-v1']);
+ assert.deepEqual(JSON.parse(read('contracts/addon.schema.json')).properties.captionContract.enum,['word-caption-v1','cinematic-phrase-preview-v1','cinematic-phrase-v1','cinematic-phrase-preview-v2','cinematic-phrase-v2']);
 });
 
 test('Titipkan Kisah cinematic POV detail guidance remains conditional and routed to existing owners',()=>{
@@ -66,7 +66,7 @@ test('phrase review does not opt into word production',()=>{
  assert.throws(()=>requirePortraitReview({...m,width:720}),/1080x1920/);
  requirePortrait({...m,captionContract:'word-caption-v1'});
  const caps=JSON.parse(read('contracts/studio-capabilities.json')).productionStandards.finalCaption;
- assert.equal(caps.cinematicPhraseReview.runtimeSupported,true);assert.equal(caps.cinematicPhraseReview.finalSupported,true);assert.equal(caps.cinematicPhraseReview.finalContract,'cinematic-phrase-v1');
+ assert.equal(caps.cinematicPhraseReview.runtimeSupported,true);assert.equal(caps.cinematicPhraseReview.finalSupported,true);assert.equal(caps.cinematicPhraseReview.finalContract,'cinematic-phrase-v2');
  assert.match(read('tools/vo-caption.mjs'),/Caption review kind does not match explicit contract/);
  assert.match(read('tools/scaffold-addon.mjs'),/if\(!wordCaption\)delete manifest.captionContract/);
 });

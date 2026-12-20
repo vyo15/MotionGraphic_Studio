@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "narrationHash": "50e66c3065b22fc81f4e847033d8c32dc176b5ba80fe2603188a3b9a15804a2c",
+  "narrationHash": "74543440446fd0854dcd535a2a4861f9f5977abb8705d7b1917f600f40c70ad6",
   "safeRect": {
     "x": 120,
     "y": 280,
@@ -18,7 +18,7 @@
       "visibility": "visible",
       "source": "src/components/ProjectContent.tsx",
       "start": 0,
-      "end": 1486,
+      "end": 1540,
       "keys": [
         {
           "frame": 0,
@@ -30,7 +30,16 @@
           }
         },
         {
-          "frame": 1485,
+          "frame": 54,
+          "value": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
+          }
+        },
+        {
+          "frame": 1539,
           "value": {
             "x": 0,
             "y": 0,
@@ -49,11 +58,11 @@
       "nativeName": "S06 — Judul baris 1",
       "visibility": "mounted",
       "source": "src/scenes/Closing.tsx",
-      "start": 1400,
-      "end": 1478,
+      "start": 1454,
+      "end": 1532,
       "keys": [
         {
-          "frame": 1400,
+          "frame": 1454,
           "value": {
             "x": 160,
             "y": 1034,
@@ -62,7 +71,7 @@
           }
         },
         {
-          "frame": 1477,
+          "frame": 1531,
           "value": {
             "x": 160,
             "y": 1034,
@@ -81,11 +90,11 @@
       "nativeName": "S06 — Judul baris 2",
       "visibility": "mounted",
       "source": "src/scenes/Closing.tsx",
-      "start": 1400,
-      "end": 1478,
+      "start": 1454,
+      "end": 1532,
       "keys": [
         {
-          "frame": 1400,
+          "frame": 1454,
           "value": {
             "x": 160,
             "y": 1140,
@@ -94,7 +103,7 @@
           }
         },
         {
-          "frame": 1477,
+          "frame": 1531,
           "value": {
             "x": 160,
             "y": 1140,
@@ -117,11 +126,11 @@
       "minFontSize": 48,
       "fontFamily": "MG Inter",
       "fontWeight": 700,
-      "start": 0,
-      "end": 1351,
+      "start": 54,
+      "end": 1405,
       "keys": [
         {
-          "frame": 0,
+          "frame": 54,
           "value": {
             "x": 120,
             "y": 1450,
@@ -130,7 +139,7 @@
           }
         },
         {
-          "frame": 1350,
+          "frame": 1404,
           "value": {
             "x": 120,
             "y": 1450,
@@ -146,13 +155,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1486,
-      "end": 1561,
+      "start": 1540,
+      "end": 1615,
       "visibility": "mounted",
       "protected": true,
       "keys": [
         {
-          "frame": 1486,
+          "frame": 1540,
           "value": {
             "x": 274,
             "y": 646,
@@ -161,7 +170,7 @@
           }
         },
         {
-          "frame": 1560,
+          "frame": 1614,
           "value": {
             "x": 274,
             "y": 646,
@@ -173,8 +182,8 @@
       "role": "primary-object",
       "fadeRanges": [
         {
-          "start": 1486,
-          "end": 1518
+          "start": 1540,
+          "end": 1572
         }
       ]
     },
@@ -184,13 +193,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1486,
-      "end": 1561,
+      "start": 1540,
+      "end": 1615,
       "visibility": "mounted",
       "protected": false,
       "keys": [
         {
-          "frame": 1486,
+          "frame": 1540,
           "value": {
             "x": 162.984375,
             "y": 1060,
@@ -199,7 +208,7 @@
           }
         },
         {
-          "frame": 1560,
+          "frame": 1614,
           "value": {
             "x": 162.984375,
             "y": 1060,
@@ -221,13 +230,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1486,
-      "end": 1561,
+      "start": 1540,
+      "end": 1615,
       "visibility": "mounted",
       "protected": false,
       "keys": [
         {
-          "frame": 1486,
+          "frame": 1540,
           "value": {
             "x": 622.828125,
             "y": 1060,
@@ -236,7 +245,7 @@
           }
         },
         {
-          "frame": 1560,
+          "frame": 1614,
           "value": {
             "x": 622.828125,
             "y": 1060,
@@ -251,6 +260,327 @@
       "fontWeight": 750,
       "minFontSize": 109,
       "maxLines": 1
+    },
+    {
+      "id": "S04 - HP transfer",
+      "role": "primary-object",
+      "space": "screen",
+      "protected": true,
+      "native": false,
+      "visibility": "visible",
+      "source": "src/scenes/VectorPicture.tsx",
+      "parentId": "V32 — Bidang POV",
+      "containment": "inside",
+      "start": 887,
+      "end": 921,
+      "keys": [
+        {
+          "frame": 887,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 888,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 889,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 890,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 891,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 892,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 893,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 894,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 895,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 896,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 897,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 898,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 899,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 900,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 901,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 902,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 903,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 904,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 905,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 906,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 907,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 908,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 909,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 910,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 911,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 912,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 913,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 914,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 915,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 916,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 917,
+          "value": {
+            "x": 356,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 918,
+          "value": {
+            "x": 355,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 919,
+          "value": {
+            "x": 355,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        },
+        {
+          "frame": 920,
+          "value": {
+            "x": 353,
+            "y": 989,
+            "w": 258,
+            "h": 344
+          }
+        }
+      ]
     }
   ],
   "allowedOverlaps": [
@@ -259,16 +589,16 @@
       "b": "S06 — Judul baris 1",
       "type": "other",
       "reason": "Title composited over approved emotional cover.",
-      "startFrame": 1400,
-      "endFrame": 1478
+      "startFrame": 1454,
+      "endFrame": 1532
     },
     {
       "a": "V32 — Bidang POV",
       "b": "S06 — Judul baris 2",
       "type": "other",
       "reason": "Title composited over approved emotional cover.",
-      "startFrame": 1400,
-      "endFrame": 1478
+      "startFrame": 1454,
+      "endFrame": 1532
     }
   ],
   "geometryContract": "screen-space-v1",
@@ -282,28 +612,40 @@
   },
   "riskWindows": [
     {
-      "start": 84,
-      "end": 100,
+      "start": 0,
+      "end": 20,
       "step": 3,
-      "reason": "Transisi memori"
+      "reason": "Notifikasi muncul; teks dan screen contact"
     },
     {
-      "start": 299,
-      "end": 394,
+      "start": 353,
+      "end": 448,
       "step": 3,
       "reason": "Lari dan perpindahan waktu"
     },
     {
-      "start": 833,
-      "end": 926,
+      "start": 887,
+      "end": 980,
       "step": 3,
       "reason": "Genggaman dan kamera"
     },
     {
-      "start": 1386,
-      "end": 1561,
+      "start": 1440,
+      "end": 1615,
       "step": 3,
       "reason": "Handoff cover dan logo"
+    },
+    {
+      "start": 120,
+      "end": 129,
+      "step": 2,
+      "reason": "Hard cut ke memori S01"
+    },
+    {
+      "start": 184,
+      "end": 191,
+      "step": 2,
+      "reason": "Close-up pada kalimat berat"
     }
   ],
   "objectAnchors": [
@@ -314,8 +656,8 @@
         "Outro — Teks brand Titipkan",
         "Outro — Teks brand Kisah"
       ],
-      "start": 1486,
-      "end": 1561,
+      "start": 1540,
+      "end": 1615,
       "gap": 20,
       "motion": "fixed"
     }

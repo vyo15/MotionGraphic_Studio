@@ -28,3 +28,18 @@ test('5B full and segment final gate only accept matching exact-scope full proof
 test('5B event contact sheet prioritizes clicks and boundaries inside segment scope',async()=>{const {spatialReviewFrames}=await import('../tools/spatial-sampling.mjs');const plan={tracks:[],worlds:[],interactions:[{frame:19,endFrame:20,response:{startFrame:21}}]};const frames=spatialReviewFrames(m,{beats:[]},null,plan,null,6,{start:15,end:30});for(const f of [15,19,20,21,29])assert.ok(frames.includes(f));assert.ok(frames.every(f=>f>=15&&f<30));});
 
 test('post-render source MP4 replacement during QA is stale, never final eligible',()=>withTmp(async root=>{const dir=fixture(root),project=classifyRenderProject(root,m),job={kind:'full',id:m.id,frames:30},gate={status:'PASS',allowed:true,job:spatialJob(root,{...project,slug:m.slug},{full:true,mode:'final'})};const output=path.join(root,'test.mp4');fs.writeFileSync(output,'before');const run=async(_root,_script,args)=>{const out=args[args.indexOf('--out')+1];fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({frames:30,width:1080,height:1920,fps:30,results:[]}));fs.writeFileSync(output,'after');return 0;};const r=await postRenderSpatial(root,project,m,job,'high',output,gate,{run});assert.equal(r.status,'STALE');assert.equal(r.allowed,false);assert.equal(r.publicationEligible,false);}));
+
+test('Director pages preserve all scene boundaries, late scenes, contact, cue and segment offset; no false creative PASS',async()=>{
+ const {directorReviewPages}=await import('../tools/spatial-sampling.mjs');
+ const manifest={durationInFrames:1200,segments:Array.from({length:12},(_,i)=>({id:'S'+i,startFrame:i*100,durationInFrames:100}))};
+ const narration={beats:Array.from({length:24},(_,i)=>({startFrame:i*50,endFrame:(i+1)*50}))};
+ const motion={beats:Array.from({length:24},()=>({phases:{action:10,holdStart:30},pov:{contactSamples:[{offset:23}]}}))};
+ const plan={interactions:[{frame:1060,endFrame:1070,response:{startFrame:1075}}],riskWindows:[{start:1120,end:1131}]};
+ const sound={cues:[{impactFrame:1156,status:'ready'},{impactFrame:1171,status:'omit'}]};
+ const pages=directorReviewPages(manifest,narration,motion,plan,sound),rows=pages.flat(),actual=rows.map(r=>r.globalFrame);
+ assert.ok(rows.length>42);assert.ok(pages.every(p=>p.length<=18));
+ assert.deepEqual(actual,[...new Set(actual)].sort((a,b)=>a-b));
+ for(const f of [0,99,100,101,1059,1060,1061,1075,1125,1155,1156,1157,1199])assert.ok(actual.includes(f),String(f));
+ const seg=directorReviewPages(manifest,narration,motion,plan,sound,{start:1100,end:1200}).flat();assert.equal(seg[0].localFrame,0);assert.equal(seg.at(-1).localFrame,99);
+ assert.ok(seg.every(r=>r.globalFrame===r.localFrame+1100&&r.globalFrame>=1100&&r.globalFrame<1200));assert.throws(()=>directorReviewPages(manifest,narration,motion,plan,sound,{start:1200,end:1200}),/Invalid/);
+});

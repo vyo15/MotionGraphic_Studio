@@ -210,5 +210,5 @@
       "captionAnchors": "PROVISIONAL: energy and script order; no ASR/listening"
     }
   ],
-  "playbackNote": "S03 narator B +6 frame sudah di dalam WAV. S04 mulai 833. Satu pemutar, tanpa delay tambahan."
+  "playbackNote": "S03 narator B +6 frame sudah di dalam WAV. S04 mulai 833. Satu pemutar, tanpa delay tambahan. Semua frame klip dan newPhraseBoundaries di EDL ini tetap source WAV asli; jadwal komposisi global bergeser +54 frame (1,8 s). Opening tidak direkam ulang dan tidak menjadi bagian PCM."
 }

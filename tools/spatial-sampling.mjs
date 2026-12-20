@@ -32,3 +32,26 @@ export function spatialReviewFrames(m,n,motion,plan,sound,limit=42,{start=0,end=
  for(const f of sampled)if(frames.size<limit)frames.add(f);
  return [...new Set([...important.slice(0,limit),...[...frames].filter(f=>!important.includes(f)).slice(0,Math.max(0,limit-important.length))])].sort((a,b)=>a-b);
 }
+
+/** Editorial frame evidence, not a visual/creative PASS. Global indices, no 42-frame early truncation. */
+export function directorReviewPages(m,n,motion,plan,sound,{start=0,end=m.durationInFrames,pageSize=18,proofFrames=[]}={}){
+ if(![start,end,pageSize].every(Number.isInteger)||start<0||end>m.durationInFrames||end<=start||pageSize<1||pageSize>42)throw Error('Invalid director review scope');
+ const map=new Map();
+ const add=(frame,reason)=>{if(!Number.isInteger(frame)||frame<start||frame>=end)return;const labels=map.get(frame)??new Set();labels.add(reason);map.set(frame,labels);};
+ const around=(f,reason)=>{if(!Number.isInteger(f))return;for(let d=-1;d<=1;d++)add(f+d,reason+(d===-1?' before':d===1?' after':''));};
+ const range=(a,b,reason)=>{if(!Number.isInteger(a)||!Number.isInteger(b)||b<=a||b<=start||a>=end)return;const x=Math.max(a,start),y=Math.min(b,end)-1;add(x,reason+' IN');add(Math.floor((x+y)/2),reason+' MID');add(y,reason+' OUT');};
+ add(start,'scope IN');add(end-1,'scope OUT');
+ for(const f of proofFrames)add(f,'planned benchmark risk proof');
+ for(const s of m.segments??[]){const a=s.startFrame,b=a+s.durationInFrames;range(a,b,'scene '+s.id);around(a,'scene boundary');around(b,'scene boundary');}
+ for(const [i,b] of (n?.beats??[]).entries()){
+  range(b.startFrame,b.endFrame,'beat '+i);around(b.startFrame,'beat boundary');around(b.endFrame,'beat boundary');
+  const p=motion?.beats?.[i];
+  for(const [name,offset] of Object.entries(p?.phases??{}))if(Number.isInteger(offset))around(b.startFrame+offset,'phase '+name);
+  for(const group of [p?.pov?.contactSamples,p?.pov?.screenSamples,p?.camera?.focusSamples])for(const v of group??[])if(Number.isInteger(v.offset))around(b.startFrame+v.offset,'declared sample');
+ }
+ for(const e of plan?.interactions??[]){around(e.frame,'interaction');around(e.endFrame,'interaction end');around(e.response?.startFrame,'response');}
+ for(const r of plan?.riskWindows??[])range(r.start,r.end,'declared risk');
+ for(const c of sound?.cues??[])if(c.status!=='omit')around(c.impactFrame,'sound cue');
+ const rows=[...map].sort((a,b)=>a[0]-b[0]).map(([globalFrame,reasons])=>({globalFrame,localFrame:globalFrame-start,reasons:[...reasons]}));
+ return Array.from({length:Math.ceil(rows.length/pageSize)},(_,i)=>rows.slice(i*pageSize,(i+1)*pageSize));
+}

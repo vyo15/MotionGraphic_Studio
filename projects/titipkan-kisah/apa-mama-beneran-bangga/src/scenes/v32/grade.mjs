@@ -12,8 +12,11 @@ const grad=/<(?:linearGradient|radialGradient)\b[^>]*\bid="([^\"]+)"[^>]*>[\s\S]
 function memoryLight(hex,id,t){
  if(!/^(wall|win|wood|table|curtain|fold|floor|desk|cab)/.test(id))return hex;
  const ramp=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
- const warm=.38*ramp(25,28)*(1-ramp(35,38)) + ramp(46.4,51.8)*(1-ramp(59,66));
- const muted=.45*(1-ramp(5,6))+.83*ramp(35,40)*(1-ramp(44,46))+.62*ramp(60,67);
+ // S04: warmth follows the act of offering/accepting tea (sceneB local 4.54..7.51s),
+ // not the earlier mention of income. Cap the warmth to preserve highlights and skin identity.
+ const care=(.14*ramp(48.2,49.45)+.68*ramp(49.54,52.51))*(1-ramp(59,66));
+ const warm=.48*ramp(25,28)*(1-ramp(35,38)) + care;
+ const muted=.45*(1-ramp(5,6))+1.02*ramp(35,40)*(1-ramp(44,46))+.94*ramp(60,67);
  const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
  const y=.25*rgb[0]+.6*rgb[1]+.15*rgb[2];
  return '#'+rgb.map((x,i)=>{
@@ -21,6 +24,6 @@ function memoryLight(hex,id,t){
   return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0');
  }).join('');
 }
-function gradmap(svg,key,k,t){return svg.replace(grad,(g,n)=>ids.has(n)||n.startsWith('fold')?g.replace(/(stop-color=")(#[0-9a-fA-F]{6})(")/g,(_,a,c,z)=>a+memoryLight(mapped(c,key,k,kindof(n)),n,t)+z):g)}
+function gradmap(svg,key,k,t){return svg.replace(grad,(g,n)=>ids.has(n)||n.startsWith('fold')||n.startsWith('present-aunt-')?g.replace(/(stop-color=")(#[0-9a-fA-F]{6})(")/g,(_,a,c,z)=>a+memoryLight(mapped(c,key,k,kindof(n)),n,t)+z):g)}
 export function grade(svg,t){const [key,k]=mood(t);return gradmap(svg,key,k,t).replace(/(fill=")(#[0-9a-fA-F]{6})(")/g,(_,a,c,z)=>a+(solid.has(c.toLowerCase())?mapped(c,key,k,3):c)+z);}
 export function gradeDefs(which,t){const [key,k]=mood(t);return gradmap(defs[which],key,k,t)}

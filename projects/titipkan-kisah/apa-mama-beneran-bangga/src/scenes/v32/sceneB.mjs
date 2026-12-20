@@ -1,19 +1,25 @@
-import {softenRoom,windowLight} from './depth.mjs';
+import {softArm,groundedArm} from './softArm.mjs';
+import {softenRoom,windowLight,tableMaterial,foldedNapkin,fabricVolume,tissueHolder} from './depth.mjs';
 import {familyPhoto} from './familyPhoto.mjs';
 import {pyAdd,pyMod,pyRound,pyMax,pyMin,pyLen,pySum,pyIndex,pyAt,pySlice,pyIn,pyRange,pyZip,pyEnumerate,pyMap,pyReversed,pySet,pySorted,degrees,fmt,pyReplace,replaceTorso,ease} from "./math.mjs";
 import * as b from "./props.mjs"; import {mama} from "./mama.mjs"; const r=b.r;const v={b};
 const PAL={"world": {"direction": {"x": 0.8619342151577696, "y": -0.5070201265633939}, "key": "#f8e4ca", "shade": "#604638", "bounce": "#c7a785", "strength": 0.9, "fill": 0.24, "spread": 0.5}, "wood": {"base": "#bd8959", "highlight": "#ca9d71", "form": "#a97b53", "occlusion": "#956c4b", "contactOpacity": 0.20872800000000002}, "cabinet": {"base": "#aa7850", "highlight": "#bb8f6a", "form": "#9a6f4d", "occlusion": "#8a6246", "contactOpacity": 0.20872800000000002}, "fabric": {"base": "#d6bda0", "highlight": "#dcc4a8", "form": "#b79c84", "occlusion": "#a38a73", "contactOpacity": 0.20872800000000002}, "ceramic": {"base": "#eadac4", "highlight": "#efdec6", "form": "#c1ae9a", "occlusion": "#ae9a88", "contactOpacity": 0.20872800000000002}, "shadow": {"dx": 0.025858026454733087, "dy": -0.015210603796901818, "blur": 0.006437499999999999, "contactOpacity": 0.084375, "castOpacity": 0.092637, "color": "#604638"}};
-const AS=new Proxy({}, {get:(_,id)=>{const i=Number(id),t=i/30,side=r(t,9.98,11.09)*(1-r(t,13.37,14.54)),warm=r(t,5.82,7.58),nod=2.5*r(t,12.2,12.52)*(1-r(t,12.52,13.1)),blink=Math.min(1,pulses(t,[[3.8,.12,1],[7.5,.11,1],[11.8,.11,1],[16.4,.12,1],[21.6,.11,1],[25.92,.15,1]])),speak=pulses(t,[[5.7,.20,.32],[6.1,.23,.40],[6.65,.18,.28],[7.02,.20,.35],[11,.22,.50],[11.48,.20,.32],[12,.23,.46],[12.55,.22,.35],[13.02,.23,.46],[13.55,.20,.30],[14.1,.20,.25]]);return mama({id:`m23${i}`,person:'mama',hair:'bun',mood:warm>.5?'smile':'neutral',skin:'#d5a183',hairColor:'#4b3d35',shirt:'#a88c70',tilt:-3+7*side,turn:2+20*side-4*r(t,13.32,14.4),gaze:.06+.83*side-.08*r(t,14.5,15.33),depth:1,blink,nod,breath:.10+.04*Math.sin(t*1.85),sway:0},speak,-.95*warm)}});
+// Acting: social praise warms briefly; after the narrator asks, the smile settles into ambiguity.
+const AS=new Proxy({}, {get:(_,id)=>{const i=Number(id),t=i/30,side=r(t,9.98,11.09)*(1-r(t,13.37,14.54)),warm=r(t,5.82,7.58),warmth=warm*(.72+.25*r(t,10.05,11.8)*(1-r(t,14.15,16.1))-.30*r(t,16.3,18.6)-.16*r(t,20.1,23.6)),eyeSide=r(t,9.48,10.45)*(1-r(t,12.95,14.0)),nod=2.5*r(t,12.2,12.52)*(1-r(t,12.52,13.1)),blink=Math.min(1,pulses(t,[[3.8,.12,1],[7.5,.11,1],[11.8,.11,1],[16.4,.12,1],[21.6,.11,1],[25.92,.15,1]])),speak=pulses(t,[[5.7,.20,.32],[6.1,.23,.40],[6.65,.18,.28],[7.02,.20,.35],[11,.22,.50],[11.48,.20,.32],[12,.23,.46],[12.55,.22,.35],[13.02,.23,.46],[13.55,.20,.30],[14.1,.20,.25]]);return mama({id:`m23${i}`,person:'mama',hair:'bun',mood:warm>.5?'smile':'neutral',skin:'#d5a183',hairColor:'#4b3d35',shirt:'#a88c70',tilt:-3+7*side,turn:2+20*side-4*r(t,13.32,14.4)+5*r(t,18.1,19.2)*(1-r(t,22.5,24.3)),gaze:.06+.83*eyeSide-.13*r(t,16.3,17.3)*(1-r(t,18.8,19.9))-.36*r(t,19.7,23.2),depth:1,blink,nod,breath:.10+.04*Math.sin(t*1.85),sway:0,performance:{engage:.28+.48*eyeSide,stern:.04+.14*r(t,16.7,19.1),warmth}},speak,-.94*warmth)}});
 
 function pulses(t,keys){
 return pySum((()=>{const __out=[];for(const [c,w,a] of keys){__out.push(((pyMax(0,((1)-(((Math.abs(((t)-(c))))/(w))))))*(a)));}return __out;})());
 }
 function world(t,i){
 let A,B,C,CX,CY,E,E1,E2,S1,S2,U,V,W1,W2,X,Y,a,a1,a2,actors,ang,asset,ax,axx,axy,ay,b,base,bxx,bxy,c,ca,cab,cen,center,clip,co,coords,crease,cuff,cupx,cupz,dx,dz,edge,ex,ey,ez,fabric,face,fill,focal,fold,g,gid,grip,h1,h2,hands,handx,handy,hx,hy,j,k,kind,kk,layers,look,nail,near,nod,ox,oy,pair,palm,perimeter,pitch,pts,put,px,py,pz,reach,respond,rx,ry,s,sa,screen,si,side,skin,sleeve,slide,stops,th,thumb,touch,u,uu,vv,vvv,withdraw,wood,x,x0,x1,yaw,yaw_phone,z,z0;
-(pitch=pyAdd(((((0.35)*(((1)-(r(t,2.08,3.3))))))-(((((0.08)*(r(t,2.08,3.3))))*(((1)-(r(t,6.0,7.0))))))),((((0.26)*(r(t,19.92,21.15))))*(((1)-(r(t,21.8,23.85)))))));
-(yaw=((pyAdd((((((-0.19))*(((1)-(r(t,1.85,4.1))))))-(((0.075)*(r(t,1.85,4.1))))),((((0.49)*(r(t,8.78,10.52))))*(((1)-(r(t,11.07,13.24)))))))-(((0.025)*(r(t,19,21))))));
+(pitch=pyAdd(((((0.52)*(((1)-(r(t,2.08,3.3))))))-(((((-0.015)*(r(t,2.08,3.3))))*(((1)-(r(t,6.0,7.0))))))),((((0.26)*(r(t,19.92,21.15))))*(((1)-(r(t,21.8,23.85)))))));
+(yaw=((pyAdd((((((-0.19))*(((1)-(r(t,1.85,4.1))))))-(((0.075)*(r(t,1.85,4.1))))),((((0.27)*(r(t,8.78,10.52))))*(((1)-(r(t,11.07,13.24)))))))-(((0.025)*(r(t,19,21))))));
 ([ex,ey,ez]=[0,1.22,((0.065)*(r(t,19.0,21.4)))]);
-(focal=790);
+// Pujian stays in two-shot; a selective close-up follows the unanswered question.
+const question=r(t,16.7,18.1)*(1-r(t,19.55,20.45));
+(focal=790-208*r(t,8.66,10.48)*(1-r(t,11.2,13.35))+88*question);
+const teaAttention=r(t,6.49,7.51)*(1-r(t,8.43,9.27));
+pitch+=.045*question+.09*teaAttention;
 ([CX,CY]=[270,342]);
 (near=0.065);
 function cam(x,y,z){
@@ -108,7 +114,7 @@ return (()=>{const __out=[];for(const a of angles){__out.push([pyAdd(x,((rr)*(Ma
 (q=p(((x)-(rad)),pyAdd(cy,((ht)*(0.5))),z));
 (q2=p(pyAdd(x,rad),pyAdd(cy,((ht)*(0.5))),z));
 (g=("<defs><linearGradient id=\""+fmt(uid,"")+"\" gradientUnits=\"userSpaceOnUse\" x1=\""+fmt(pyAt(q,0),(".2f"))+"\" y1=\""+fmt(pyAt(q,1),(".2f"))+"\" x2=\""+fmt(pyAt(q2,0),(".2f"))+"\" y2=\""+fmt(pyAt(q2,1),(".2f"))+"\"><stop stop-color=\"#e6d4bb\"/><stop offset=\".27\" stop-color=\"#fff3df\"/><stop offset=\".58\" stop-color=\"#efdfca\"/><stop offset=\"1\" stop-color=\"#bba48a\"/></linearGradient></defs>"));
-(out=pyAdd(pyAdd(g,ground(pyAdd(x,0.02),y,((z)-(0.014)),0.108,0.085,0.25)),ground(x,y,z,0.082,0.082,0.4)));
+(out=pyAdd(pyAdd(g,ground(pyAdd(x,0.024),y,((z)-(0.014)),0.109,0.081,0.135)),ground(x,y,z,0.082,0.082,0.26)));
 out=pyAdd(out,pyAdd(pyAdd(pyAdd(poly(pyAdd(arc(pyAdd(y,0.002),0.077),pySlice(arc(pyAdd(y,0.008),0.078),null,null,(-1))),"#ad9579"),poly(ring(x,pyAdd(y,0.008),z,0.078,0.078),"#e1d0b8")),poly(ring(x,pyAdd(y,0.01),z,0.071,0.071),"#f4e9d6")),poly(ring(x,pyAdd(y,0.011),z,0.052,0.052),"#e1d2bf")));
 out=pyAdd(out,ground(x,pyAdd(y,0.011),z,0.039,0.039,0.42));
 (pts=(()=>{const __out=[];for(const [rr,hh] of [[((rad)*(0.84)),0.055],[0.064,0.071],[0.083,0.056],[0.08,0.032],[0.055,0.02],[((foot)*(0.96)),0.024]]){__out.push(p(pyAdd(x,((handle)*(rr))),pyAdd(cy,hh),z));}return __out;})());
@@ -118,6 +124,8 @@ out=pyAdd(out,("<path d=\""+fmt(pathd,"")+"\" fill=\"none\" stroke=\"#b9a187\" s
 out=pyAdd(out,poly(pyAdd(arc(pyAdd(cy,ht),rad),pySlice(arc(pyAdd(cy,0.002),foot),null,null,(-1))),("url(#"+fmt(uid,"")+")")));
 out=pyAdd(out,pyAdd(poly(ring(x,pyAdd(cy,ht),z,rad,rad),"#fff4e1"),poly(ring(x,pyAdd(pyAdd(cy,ht),0.0004),z,((rad)*(0.85)),((rad)*(0.85))),"#aa8b6e")));
 out=pyAdd(out,poly(ring(x,pyAdd(pyAdd(cy,ht),0.0008),z,((rad)*(0.79)),((rad)*(0.79))),"#875333"));
+const rim=ring(x,cy+ht+.001,z,rad*.95,rad*.95).slice(26,38).map(pt=>p(...pt).join(',')).join(' ');
+out+='<polyline points="'+rim+'" fill="none" stroke="#fff9e9" opacity=".69" stroke-linecap="round" stroke-width="'+Math.max(.8,k*.0025)+'"/>';
 return out;
 }
 (s="<rect width=\"540\" height=\"960\" fill=\"#e4d3bc\"/>");
@@ -137,6 +145,7 @@ s=pyAdd(s,poly([[x,0,0.05],[x,0,2.68],[x,2.75,2.68],[x,2.75,0.05]],(((x>0))?"#cc
 }
 s=pyAdd(s,wallrect((-2.1),2.4,0,0.09,2.665,"#a88d72"));
 s=pyAdd(s,pyAdd(wallrect((-1.62),(-0.43),1.24,2.39,2.65,"#90755c"),wallrect((-1.56),(-0.49),1.3,2.33,2.63,"url(#win23)")));
+for(const [a,b,h,c] of [[-1.55,-1.30,1.72,"#a7b9b5"],[-1.30,-.94,1.58,"#b3c0b5"],[-.94,-.70,1.76,"#9eb6b9"],[-.70,-.50,1.61,"#b6c6bc"]])s+=wallrect(a,b,1.30,h,2.625,c);
 s=pyAdd(s,pyAdd(wallrect((-1.055),(-1.015),1.3,2.33,2.62,"#f6ead6"),wallrect((-1.56),(-0.49),1.79,1.83,2.62,"#f6ead6")));
 s=pyAdd(s,box((-1.66),(-0.39),1.22,1.27,2.53,2.66,"#c7a98a","#b69a7f","#f4e3cb"));
 for([x0,x1] of [[(-1.72),(-1.51)],[(-0.52),(-0.29)]]){
@@ -173,44 +182,10 @@ s=pyAdd(s,box(pyAdd(((x)-(0.15)),((j)*(0.13))),pyAdd(((x)-(0.108)),((j)*(0.13)))
 }
 (layers=[]);
 (hands=[]);
-function arm(S,E,W,width,fill,skin,gesture=false){
-let A,B,C,D,J,K,angle,d,hand,m,n1,n2,sleeve,sz;
-function n(a,b){
-let dx,dy,l;
-(dx=((pyAt(b,0))-(pyAt(a,0))));
-(dy=((pyAt(b,1))-(pyAt(a,1))));
-(l=pyMax(1,Math.hypot(dx,dy)));
-return [(((-dy))/(l)),((dx)/(l))];
-}
-function add(a,n,k){
-return [pyAdd(pyAt(a,0),((pyAt(n,0))*(k))),pyAdd(pyAt(a,1),((pyAt(n,1))*(k)))];
-}
-function f(a){
-return (fmt(pyAt(a,0),(".2f"))+" "+fmt(pyAt(a,1),(".2f")));
-}
-(n1=n(S,E));
-(n2=n(E,W));
-(m=[((pyAdd(pyAt(n1,0),pyAt(n2,0)))*(0.5)),((pyAdd(pyAt(n1,1),pyAt(n2,1)))*(0.5))]);
-([A,B]=[add(S,n1,width),add(S,n1,(-width))]);
-([C,D]=[add(E,m,((width)*(0.76))),add(E,m,(((-width))*(0.76)))]);
-([J,K]=[add(W,n2,((width)*(0.51))),add(W,n2,(((-width))*(0.51)))]);
-(d=("M"+fmt(f(A),"")+" Q"+fmt(f(C),"")+" "+fmt(f(J),"")+" L"+fmt(f(K),"")+" Q"+fmt(f(D),"")+" "+fmt(f(B),"")+" Q"+fmt(f(S),"")+" "+fmt(f(A),"")+"Z"));
-(sleeve=("<path d=\""+fmt(d,"")+"\" fill=\""+fmt(fill,"")+"\"/><path d=\"M"+fmt(f(add(S,n1,(((-width))*(0.68)))),"")+" Q"+fmt(f(add(E,m,(((-width))*(0.5)))),"")+" "+fmt(f(add(W,n2,(((-width))*(0.34)))),"")+"\" stroke=\"#664d42\" stroke-opacity=\".05\" stroke-width=\"1.8\" fill=\"none\"/>"));
-(angle=((degrees(Math.atan2(((pyAt(W,1))-(pyAt(E,1))),((pyAt(W,0))-(pyAt(E,0))))))-(90)));
-(sz=((width)/(25)));
-(hand=("<g transform=\"translate("+fmt(f(W),"")+") rotate("+fmt(angle,(".2f"))+") scale("+fmt(sz,(".3f"))+")\"><path d=\"M-12 -4Q-14 2 -18 10Q-21 16 -15 17L-10 13L-9 22Q-7 28 -2 26Q1 29 5 26Q10 28 13 24Q18 23 17 15L12 -4Q0 0 -12 -4Z\" fill=\""+fmt(skin,"")+"\"/><path d=\"M-3 22L-3 26M4 21L4 25M11 19L12 24\" stroke=\"#a26d59\" stroke-opacity=\".45\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/></g>"));
-// Open the fingers as Mama turns her palm toward the viewer.
-if(gesture>0){
- const spread=gesture*7;
- const palm='M-12 -5Q-15 0 -14 7L'+(-19-spread)+' 14q-3 5 2 6l9 -4L-8 '+(23+spread)+'q4 6 8 0q4 7 8 -1q6 4 8 -3l2 -12Q17 -1 12 -5Z';
- hand='<g transform="translate('+f(W)+') rotate('+(angle+gesture*19)+') scale('+sz+')"><path d="'+palm+'" fill="'+skin+'"/><path d="M0 18v7M8 17v7M-6 7Q0 4 9 11" fill="none" stroke="#a26d59" stroke-opacity=".42"/></g>';
-}
-return [sleeve,hand];
-}
 slide=.87*r(t,4.54,5.49)+.13*r(t,5.87,6.22);
 (withdraw=r(t,6.27,7.12));
-(cupx=(((-0.11))-(((0.04)*(slide)))));
-(cupz=((1.02)-(((0.21)*(slide)))));
+(cupx=-.16-.04*slide);
+(cupz=1.055-.035*slide);
 for([x,z,kind] of actors){
 (k=sc(x,1.46,z,480));
 ([ax,ay]=p(x,1.52,z));
@@ -224,46 +199,58 @@ if(((kind==="mama"))){
 (asset=pyReplace(asset,("fill=\"url(#m23"+fmt(i,"")+"-cloth)\""),"fill=\"url(#m23-localcloth)\""));
 (asset=pyAdd(("<defs><linearGradient id=\"m23-localcloth\" gradientUnits=\"userSpaceOnUse\" x1=\"30\" y1=\"250\" x2=\"335\" y2=\"505\">"+fmt(stops,"")+"</linearGradient></defs>"),asset));
 s=pyAdd(s,("<defs><linearGradient id=\"m23-armcloth\" gradientUnits=\"userSpaceOnUse\" x1=\""+fmt(pyAdd(ox,((30)*(k))),(".3f"))+"\" y1=\""+fmt(pyAdd(oy,((250)*(k))),(".3f"))+"\" x2=\""+fmt(pyAdd(ox,((335)*(k))),(".3f"))+"\" y2=\""+fmt(pyAdd(oy,((505)*(k))),(".3f"))+"\">"+fmt(stops,"")+"</linearGradient></defs>"));
-(S1=[pyAdd(ox,((95)*(k))),pyAdd(oy,((305)*(k)))]);
-(S2=[pyAdd(ox,((265)*(k))),pyAdd(oy,((305)*(k)))]);
-([X,Y]=p(((cupx)-(0.072)),0.79,pyAdd(cupz,0.035)));
-([rx,ry]=p(((x)-(0.19)),0.79,((z)-(0.18))));
+(S1=[pyAdd(ox,((95)*(k))),pyAdd(oy,((314)*(k)))]);
+(S2=[pyAdd(ox,((265)*(k))),pyAdd(oy,((314)*(k)))]);
+([X,Y]=p(((cupx)-(0.066)),0.813,pyAdd(cupz,0.026)));
+([rx,ry]=p(x-.19,.79,1.095));
 (W1=[pyAdd(X,((((rx)-(X)))*(withdraw))),pyAdd(Y,((((ry)-(Y)))*(withdraw)))]);
-(E1=[((pyAt(S1,0))-(((34)*(k)))),pyAdd(pyAt(S1,1),((82)*(k)))]);
+E1=[S1[0]-26*k,S1[1]+.61*(W1[1]-S1[1])];
 g=r(t,10.72,11.96)*(1-r(t,14.05,15.04));
-(base=p(pyAdd(x,0.19),0.79,((z)-(0.18))));
+(base=p(x+.19,.79,1.095));
 (W2=[pyAdd(pyAt(base,0),((((-52)*(k)))*(g))),((pyAt(base,1))-(((((70)*(k)))*(g))))]);
-(E2=[pyAdd(pyAt(S2,0),((18)*(k))),pyAdd(pyAt(S2,1),((100)*(k)))]);
-([a1,h1]=arm(S1,E1,W1,((31)*(k)),fill,skin));
-([a2,h2]=arm(S2,E2,W2,((29)*(k)),fill,skin,g));
+E2=[S2[0]+(19+32*g)*k,S2[1]+.57*(W2[1]-S2[1])+82*k*g];
+([a1,h1]=softArm(S1,E1,W1,((31)*(k)),fill,skin,-1));
+([a2,h2]=softArm(S2,E2,W2,((30)*(k)),fill,skin,1,g));
+asset=fabricVolume(asset,"present-fabric-mama",true);
 layers.push(`<g transform="translate(${ox} ${oy}) scale(${k})">${asset}</g>`);
-hands.push([pyAdd(a1,h1),pyAdd(a2,h2)]);
+hands.push([withdraw>.94?groundedArm(S1,E1,W1,p(x-.19,.761,1.047),31*k,fill,skin,-1,.12):a1+h1,groundedArm(S2,E2,W2,p(x+.19,.761,1.047),30*k,fill,skin,1,.10,g)]);
 }else{
 (kk=((k)*(1.3)));
 (center=[ax,pyAdd(ay,((102)*(k)))]);
 (respond=((r(t,8.0,9.1))*(((1)-(r(t,11.1,12.0))))));
 (nod=((4)*(pulses(t,[[8.9,0.4,1],[13.0,0.48,1]]))));
 (look=(-0.9));
-(face=pyReplace(pyReplace(v.b.old.face("aunt",t,0.25,pulses(t,[[8.5,0.2,0.35],[8.94,0.22,0.4],[9.38,0.18,0.35]]),look),"url(#hijab)","url(#aunt23)"),"#d0d3b9","#c8b4cf"));
-layers.push(("<g transform=\"translate("+fmt(pyAt(center,0),(".2f"))+" "+fmt(pyAdd(pyAt(center,1),nod),(".2f"))+") scale("+fmt(kk,(".4f"))+")\"><path d=\"M-27 83Q-65 86-78 112Q-91 155-78 263H80Q91 154 78 112Q65 86 27 83Z\" fill=\"url(#aunt23)\"/>"+fmt(face,"")+"</g>"));
-(S1=[((ax)-(((59)*(kk)))),pyAdd(pyAt(center,1),((117)*(kk)))]);
-(S2=[pyAdd(ax,((59)*(kk))),pyAdd(pyAt(center,1),((117)*(kk)))]);
-(W1=p(((x)-(0.12)),0.79,((z)-(0.25))));
-(W2=p(pyAdd(x,0.14),0.79,((z)-(0.19))));
+const auntStops='<stop stop-color="#b2a3bd"/><stop offset=".52" stop-color="#887391"/><stop offset="1" stop-color="#62516e"/>';
+s+='<defs><linearGradient id="present-aunt-torso" gradientUnits="userSpaceOnUse" x1="-82" y1="75" x2="80" y2="263">'+auntStops+'</linearGradient><linearGradient id="present-aunt-arm" gradientUnits="userSpaceOnUse" x1="'+(center[0]-82*kk)+'" y1="'+(center[1]+nod+75*kk)+'" x2="'+(center[0]+80*kk)+'" y2="'+(center[1]+nod+263*kk)+'">'+auntStops+'</linearGradient></defs>';
+
+(face=pyReplace(pyReplace(v.b.old.face("aunt",t,.28+.25*respond,pulses(t,[[8.5,0.2,0.35],[8.94,0.22,0.4],[9.38,0.18,0.35]]),look,{focus:.28+.50*respond,tension:.03,warmth:.28+.48*respond}),"url(#hijab)","url(#aunt23)"),"#d0d3b9","#c8b4cf"));
+layers.push(("<g transform=\"translate("+fmt(pyAt(center,0),(".2f"))+" "+fmt(pyAdd(pyAt(center,1),nod),(".2f"))+") scale("+fmt(kk,(".4f"))+")\"><path d=\"M-27 83Q-65 86-78 112Q-91 155-78 263H80Q91 154 78 112Q65 86 27 83Z\" fill=\"url(#present-aunt-torso)\"/>"+fmt(face,"")+"</g>"));
+(S1=[((ax)-(((52)*(kk)))),pyAdd(pyAdd(pyAt(center,1),nod),((120)*(kk)))]);
+(S2=[pyAdd(ax,((52)*(kk))),pyAdd(pyAdd(pyAt(center,1),nod),((120)*(kk)))]);
+(W1=p(x-.12,.79,1.10));
+(W2=p(x+.14,.79,1.10));
 (W1=[((pyAt(W1,0))-(((((30)*(kk)))*(respond)))),((pyAt(W1,1))-(((((42)*(kk)))*(respond))))]);
-([a1,h1]=arm(S1,[((pyAt(S1,0))-(((10)*(kk)))),pyAdd(pyAt(S1,1),((58)*(kk)))],W1,((21)*(kk)),"url(#aunt23)","url(#skin23)"));
-([a2,h2]=arm(S2,[pyAdd(pyAt(S2,0),((12)*(kk))),pyAdd(pyAt(S2,1),((62)*(kk)))],W2,((21)*(kk)),"url(#aunt23)","url(#skin23)"));
+([a1,h1]=softArm(S1,[((pyAt(S1,0))-(((10)*(kk)))),pyAdd(pyAt(S1,1),((58)*(kk)))],W1,((21)*(kk)),"url(#present-aunt-arm)","url(#skin23)",-1));
+([a2,h2]=softArm(S2,[pyAdd(pyAt(S2,0),((12)*(kk))),pyAdd(pyAt(S2,1),((62)*(kk)))],W2,((21)*(kk)),"url(#present-aunt-arm)","url(#skin23)",1));
 // Each sleeve is emitted only in the hands pass, connected at the shoulder.
-hands.push([pyAdd(a1,h1),pyAdd(a2,h2)]);
+hands.push([groundedArm(S1,[S1[0]-10*kk,S1[1]+58*kk],W1,p(x-.12,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#skin23)",-1,.08,respond),groundedArm(S2,[S2[0]+12*kk,S2[1]+62*kk],W2,p(x+.14,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#skin23)",1,.06)]);
 }
 }
 const closeFocus=1-r(t,2.02,3.65)+r(t,19.88,21.1)*(1-r(t,21.8,23.85));
-s=softenRoom(s,1.15+closeFocus*1.55);
-s+=layers.join("");
+s=softenRoom(s,1.38+closeFocus*1.14);
 const auntFocus=r(t,8.78,10.52)*(1-r(t,11.07,13.24));
 s+=windowLight(p(-.12+.81*auntFocus,1.43,1.32+.11*auntFocus),(.055+.05*r(t,5.65,7.4))*(1-.65*closeFocus));
+s+=layers.join("");
 s=pyAdd(s,pyAdd(box((-0.79),(-0.72),0,0.72,0.33,0.41,"#795138","#68432e","#a2714b"),box(1.0,1.07,0,0.72,0.33,0.41,"#795138","#68432e","#a2714b")));
 s=pyAdd(s,box((-0.85),1.13,0.715,0.76,0.26,1.13,"#895b3d","#714a34","url(#table24)"));
+const matteWeight=.43*(1-r(t,23.3,25.0));
+if(matteWeight>0){
+ const surface=poly([[-.85,.762,.26],[1.13,.762,.26],[1.13,.762,1.13],[-.85,.762,1.13]],"url(#s04-table-matte)");
+ s+='<defs><linearGradient id="s04-table-matte" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bea88b"/><stop offset=".46" stop-color="#9c8166"/><stop offset="1" stop-color="#72614f"/></linearGradient></defs><g opacity="'+matteWeight.toFixed(3)+'">'+surface+'</g>';
+}
+
+const detailWeight=1-r(t,23.3,25.0);
+if(detailWeight>.001)s+=tableMaterial(poly,p,{id:"present-wood-detail",x0:-.85,x1:1.13,z0:.26,z1:1.13,y:.76,weight:detailWeight});
 s=pyAdd(s,wallrect((-0.85),1.13,0.752,0.76,0.259,"#dfb68a"));
 for(j of pyRange(16)){
 (x0=pyAdd((-0.81),((pyMod(j,4))*(0.15))));
@@ -274,19 +261,23 @@ s=pyAdd(s,("<path d=\"M"+fmt(pyAt(A,0),(".2f"))+" "+fmt(pyAt(A,1),(".2f"))+" C"+
 }
 (clip=poly([[(-0.85),0.761,0.26],[1.13,0.761,0.26],[1.13,0.761,1.13],[(-0.85),0.761,1.13]],"white"));
 s=pyAdd(s,pyAdd(pyAdd(pyAdd(pyAdd(pyAdd("<defs><clipPath id=\"tableclip24\">",clip),"</clipPath></defs><g clip-path=\"url(#tableclip24)\">"),ground((-0.12),0.76,1.065,0.28,0.15,0.22)),ground(0.69,0.76,1.065,0.22,0.14,0.19)),"</g>"));
+s+=ground(-.31,.76,1.06,.052,.042,.24*withdraw)+ground(.07,.76,1.06,.052,.042,.24*(1-r(t,10.72,11.96)*(1-r(t,14.05,15.04))))+ground(.57,.76,1.095,.04,.024,.17*(1-r(t,8,9.1)*(1-r(t,11.1,12))))+ground(.83,.76,1.095,.04,.024,.17);
 for(pair of hands){
 s=pyAdd(s,(pair).join(""));
 }
 s+=cup(cupx,cupz)+cup(.68,1.01,-1);
-s=pyAdd(s,pyAdd(pyAdd(pyAdd(pyAdd(ground(0.45,0.76,0.875,0.105,0.095,0.36),poly(ring(0.44,0.761,0.88,0.088,0.088),"#bda78d")),poly(ring(0.44,0.768,0.88,0.087,0.087),"#e9ddc6")),poly(ring(0.44,0.77,0.88,0.075,0.075),"#f6ebd7")),poly(ring(0.44,0.771,0.88,0.059,0.059),"#e5d4b9")));
+if(detailWeight>.001)s+='<g opacity="'+detailWeight+'">'+tissueHolder(poly,p,{id:"present-tissue",x:.32,z:.78,y:.76,w:.20,d:.115,h:.061})+'</g>';
+if(detailWeight>.001)s+='<g opacity="'+detailWeight+'">'+foldedNapkin(poly,p,{id:"present-napkin",x:-.48,z:.79,y:.76,w:.19,d:.13,color:"#b9aa93"})+'</g>';
+s=pyAdd(s,pyAdd(pyAdd(pyAdd(pyAdd(ground(0.45,0.76,1.007,0.105,0.095,0.36),poly(ring(0.44,0.761,1.012,0.088,0.088),"#bda78d")),poly(ring(0.44,0.768,1.012,0.087,0.087),"#e9ddc6")),poly(ring(0.44,0.77,1.012,0.075,0.075),"#f6ebd7")),poly(ring(0.44,0.771,1.012,0.059,0.059),"#e5d4b9")));
 for([dx,dz] of [[(-0.03),(-0.02)],[0.03,(-0.025)],[0,0.025]]){
-s=pyAdd(s,pyAdd(pyAdd(ground(pyAdd(0.44,dx),0.771,pyAdd(0.88,dz),0.025,0.02,0.28),poly(ring(pyAdd(0.44,dx),0.777,pyAdd(0.88,dz),0.024,0.018),"#9c6438")),poly(ring(pyAdd(0.44,dx),0.783,pyAdd(0.88,dz),0.023,0.017),"#d2a064")));
+s=pyAdd(s,pyAdd(pyAdd(ground(pyAdd(0.44,dx),0.771,pyAdd(1.012,dz),0.025,0.02,0.28),poly(ring(pyAdd(0.44,dx),0.777,pyAdd(1.012,dz),0.024,0.018),"#9c6438")),poly(ring(pyAdd(0.44,dx),0.783,pyAdd(1.012,dz),0.023,0.017),"#d2a064")));
 }
-(put=r(t,2.05,3.35));
-(px=(((-0.053))-(((0.037)*(put)))));
-(py=((1.048)-(((0.28)*(put)))));
-(pz=pyAdd(0.255,((0.125)*(put))));
-(ang=((1.13)*(((1)-(put)))));
+// A real stationary phone on the table; no forced grip or invented tap.
+(put=1);
+(px=-.10);
+(py=.768);
+(pz=.43);
+(ang=0);
 (yaw_phone=(-0.038));
 ([ca,sa]=[Math.cos(ang),Math.sin(ang)]);
 ([co,si]=[Math.cos(yaw_phone),Math.sin(yaw_phone)]);
@@ -317,8 +308,8 @@ return pyAdd(pyAdd(("<path d=\""+fmt(d,"")+"\" fill=\""+fmt(fill,"")+"\""),(stro
 function linepts(a,b){
 return ("M"+fmt(pyAt(a,0),(".2f"))+" "+fmt(pyAt(a,1),(".2f"))+"L"+fmt(pyAt(b,0),(".2f"))+" "+fmt(pyAt(b,1),(".2f")));
 }
-(grip=((1)-(r(t,3.35,3.7))));
-(touch=r(t,3.27,3.35));
+(grip=0);
+(touch=1);
 if(((touch>0.001))){
 s=pyAdd(s,pyAdd(pyAdd(pyAdd(("<g opacity=\""+fmt(touch,(".3f"))+"\">"),ground(pyAdd(px,0.005),0.76,((pz)-(0.01)),0.054,0.103,0.17)),ground(px,0.76,pz,0.037,0.079,0.33)),"</g>"));
 }
@@ -348,9 +339,10 @@ if(((side===(-1)))){
 (palm="M66 143Q58 129 57 119Q45 108 46 96L48 81Q50 72 56 71Q63 71 66 79L65 87Q73 80 79 86Q84 91 80 102Q90 103 91 112Q91 120 87 125L99 133Q84 145 66 143Z");
 (fold="M80 112Q75 123 71 128");
 }
-s=pyAdd(s,("<g transform=\""+fmt(g,"")+"\"><path d=\""+fmt(sleeve,"")+"\" fill=\"url(#sleeve23)\"/><path d=\""+fmt(cuff,"")+"\" fill=\"#b87d6d\"/><path d=\""+fmt(palm,"")+"\" fill=\"url(#skin23)\"/><path d=\""+fmt(fold,"")+"\" fill=\"none\" stroke=\"#ae7c65\" stroke-width=\"1.25\" stroke-linecap=\"round\" opacity=\".42\"/></g>"));
+s=pyAdd(s,("<g transform=\""+fmt(g,"")+"\"><path d=\""+fmt(sleeve,"")+"\" fill=\"url(#sleeve23)\"/><path d=\""+fmt(cuff,"")+"\" fill=\"url(#sleeve23)\"/><path d=\""+fmt(palm,"")+"\" fill=\"url(#skin23)\"/><path d=\""+fmt(fold,"")+"\" fill=\"none\" stroke=\"#ae7c65\" stroke-width=\"1.25\" stroke-linecap=\"round\" opacity=\".42\"/></g>"));
 }
 }
+s+=t<2.09?'<g data-qa-semantic="S04 - HP transfer">':'<g>';
 (perimeter=rr(60,114.5,13.5));
 s=pyAdd(s,shape(perimeter,th,"#1e303a"));
 for([j,[u,vv]] of pyEnumerate(perimeter)){
@@ -378,7 +370,7 @@ s=pyAdd(s,pyAdd(pyAdd(("<g opacity=\""+fmt(((1)-(screen)),(".4f"))+"\">"),shape(
 (bxx=((((pyAt(V,0))-(pyAt(cen,0))))/(113)));
 (bxy=((((pyAt(V,1))-(pyAt(cen,1))))/(113)));
 s=pyAdd(s,("<g opacity=\""+fmt(screen,(".4f"))+"\" transform=\"matrix("+fmt(axx,(".6f"))+" "+fmt(axy,(".6f"))+" "+fmt(bxx,(".6f"))+" "+fmt(bxy,(".6f"))+" "+fmt(pyAt(cen,0),(".2f"))+" "+fmt(pyAt(cen,1),(".2f"))+")\">"));
-s=pyAdd(s,"<rect x=\"-11\" y=\"-99\" width=\"22\" height=\"3.2\" rx=\"1.6\" fill=\"#6c7f87\"/>\n <circle cx=\"0\" cy=\"-49\" r=\"17\" fill=\"#618f83\"/><path d=\"M-8-49L-3-44L8-56\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <text x=\"0\" y=\"-18\" font-family=\"sans-serif\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#344751\" text-anchor=\"middle\">Transfer berhasil</text><text x=\"0\" y=\"0\" font-family=\"sans-serif\" font-size=\"10.6\" fill=\"#55656a\" text-anchor=\"middle\">Mama</text>\n <path d=\"M-33 17H33M-33 24H16\" stroke=\"#c8d1d0\" stroke-width=\"1.2\"/>\n <rect x=\"-31\" y=\"60\" width=\"62\" height=\"17\" rx=\"5\" fill=\"#cbdde0\"/>\n <text x=\"0\" y=\"71.5\" font-size=\"8.5\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#4b6570\">Selesai</text></g>");
+s=pyAdd(s,"\n <circle cx=\"0\" cy=\"-49\" r=\"17\" fill=\"#618f83\"/><path d=\"M-8-49L-3-44L8-56\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <text x=\"0\" y=\"-18\" font-family=\"sans-serif\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#344751\" text-anchor=\"middle\">Transfer berhasil</text><text x=\"0\" y=\"0\" font-family=\"sans-serif\" font-size=\"10.6\" fill=\"#55656a\" text-anchor=\"middle\">Mama</text>\n <path d=\"M-33 17H33M-33 24H16\" stroke=\"#c8d1d0\" stroke-width=\"1.2\"/>\n <rect x=\"-31\" y=\"60\" width=\"62\" height=\"17\" rx=\"5\" fill=\"#cbdde0\"/>\n <text x=\"0\" y=\"71.5\" font-size=\"8.5\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#4b6570\">Selesai</text></g>");
 s=pyAdd(s,pyAdd(pyAdd(("<g opacity=\".040\">"),shape([[(-43),(-99)],[(-32),(-99)],[(-22),22],[(-31),37]],(-0.0004),"#ffffff")),"</g>"));
 if(((grip>0.001))){
 for(side of [(-1),1]){
@@ -395,26 +387,11 @@ if(((side===(-1)))){
 s=pyAdd(s,("<g transform=\""+fmt(g,"")+"\"><path d=\""+fmt(thumb,"")+"\" fill=\"url(#skin23)\"/><path d=\""+fmt(nail,"")+"\" stroke=\"#efd0b9\" stroke-width=\"1.7\" opacity=\".55\" fill=\"none\" stroke-linecap=\"round\"/><path d=\""+fmt(crease,"")+"\" stroke=\"#ad7965\" stroke-width=\"1.2\" fill=\"none\" opacity=\".40\"/></g>"));
 }
 }
-// First accept the tea, then touch the handle again at the last question.
-const accept=r(t,6.49,7.51)*(1-r(t,8.43,9.27));
-const doubt=r(t,19.82,20.95)*(1-r(t,21.96,23.34));
-const rub=r(t,20.92,21.37)-r(t,21.49,21.96);
-reach=accept+doubt;
-[handx,handy]=p(cupx+.079,.811,cupz);
-hx=430+(handx-430)*reach;
-hy=1080+(handy-1080)*reach;
-if(reach>.001){
- const size=Math.min(1.22,Math.max(.86,sc(cupx,.811,cupz)/950));
- const touch=5*rub;
- s+=`<g transform="translate(${hx} ${hy}) scale(${size})">
- <path d="M37 62Q77 125 253 440L369 448Q184 128 82 24Q65 31 37 62Z" fill="url(#sleeve23)"/>
- <path d="M39 64Q14 56 9 39Q1 31 6 24Q0 20 4 12Q-2 7 5 2Q17 -7 31 -5Q50 -5 63 12L82 26Q67 57 39 64Z" fill="url(#skin23)"/>
- <path d="M6 12Q16 7 27 12M7 23Q14 19 23 23M12 34Q19 30 28 34" stroke="#ac705a" opacity=".52" stroke-linecap="round" stroke-width="1.6" fill="none"/>
- <path d="M52 16Q40 ${-19-touch} 7 ${-15-touch}Q-13 ${-12-touch} -5 ${1-touch}Q-1 ${7-touch} 10 ${5-touch}Q24 4 31 19" fill="url(#skin23)"/>
- <path d="M-1 ${-10-touch}Q8 ${-14-touch} 13 ${-7-touch}Q12 ${1-touch} 2 ${-1-touch}Z" fill="#edbaa1"/>
- <path d="M37 65Q68 57 84 25" stroke="#624939" stroke-width="2" opacity=".26" fill="none"/>
- </g>`;
-}
+s+='</g>';
+// The cup is supported on the far side of the table. The narrator cannot
+// plausibly reach it from this seated framing without stretching the arm.
+// Let the same camera/gaze, Mama's tea gesture and quiet hold tell the story.
+// No forced first-person claw/grip; the visible Mama hands remain grounded.
 return s;
 }
 export {pulses,world};

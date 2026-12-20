@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {inspectMotionPlan,fingerprint,validateMotionPlan,INTENTS,MOTIONS} from '../tools/qa-motion-plan.mjs';
+import {inspectCreativePreflight,inspectMotionPlan,fingerprint,validateMotionPlan,INTENTS,MOTIONS} from '../tools/qa-motion-plan.mjs';
 import {validateAddon} from '../tools/validate-addon.mjs';
 const fixture=()=>{
  const m={motionPlanContract:'focus-driven-v1',width:1080,height:1920,durationInFrames:60};
@@ -68,4 +68,25 @@ test('selected post-VO hold limit catches stale silent tail without imposing a u
  const f=fixture();f.p.beats[1].postVoHold={maxFrames:10,reason:'Direct cover after brief pause'};assert.match(inspect(f).errors.join('\n'),/postVoHold 30 frames exceeds/);
  f.n.beats[1].endFrame=40;f.m.durationInFrames=40;f.p.beats[1].phases.holdStart=0;f.p.narrationHash=fingerprint(f.n.beats);assert.equal(inspect(f).ok,true,inspect(f).errors.join('\n'));
  const legacy=fixture();assert.equal(inspect(legacy).ok,true);
+});
+
+test('creative preflight checks only scoped, visible storyboard evidence',()=>{
+ const head='### Creative Preflight: S01';
+ const standard=[head,'- Intent: Perhatian masa kini melawan luka lama.','- Alternatif: Foto keluarga atau pesan biasa yang punya fungsi cerita.','- Pilihan: Pesan hangat lalu ingatan pahit.','- Perhatian: Beri ruang baca sebelum suara narator.','- Kritik: Uji keterbacaan layar kecil sebelum VO.'].join('\r\n');
+ const correction=standard+'\r\n- Akar masalah: VO berbenturan dengan membaca pesan.\r\n- Koreksi: Pisahkan notifikasi, hold, lalu VO.';
+ assert.equal(inspectCreativePreflight(standard,'S01').ok,true);
+ const benchmark=standard+'\r\n- Benchmark: TK-INSERT | informasi layar terbaca dulu | periksa perhatian di layar HP\r\n- Proof pose: CONTACT f14/f20/f25 | periksa sleeve dan tumpuan saat kontak';
+ assert.equal(inspectCreativePreflight(benchmark,'S01',{benchmark:true}).ok,true);
+ assert.equal(inspectCreativePreflight(benchmark.replace('TK-INSERT','EXTERNAL: Sample clip @ 01:22'),'S01',{benchmark:true}).ok,false);
+ assert.equal(inspectCreativePreflight(benchmark.replace('CONTACT f14/f20/f25','N/A'),'S01',{benchmark:true}).ok,true);
+ assert.equal(inspectCreativePreflight(benchmark.replace('TK-INSERT','TK-DOES-NOT-EXIST'),'S01',{benchmark:true}).ok,false);
+ assert.equal(inspectCreativePreflight(benchmark.replace('f14/f20/f25','f20/f14/f25'),'S01',{benchmark:true}).ok,false);
+ assert.equal(inspectCreativePreflight(standard,'S01',{benchmark:true}).ok,false);
+ assert.equal(inspectCreativePreflight(correction,'S01',{afterRejection:true}).ok,true);
+ assert.equal(inspectCreativePreflight(standard,'S01',{afterRejection:true}).ok,false);
+ assert.equal(inspectCreativePreflight(standard,'S02').ok,false);
+ assert.equal(inspectCreativePreflight(standard+'\r\n'+standard,'S01').ok,false);
+ assert.equal(inspectCreativePreflight(standard.replace(/- Kritik:.*/,'- Kritik: TBD'),'S01').ok,false);
+ assert.equal(inspectCreativePreflight(standard.replace('- Kritik:','### Lainnya\r\n- Kritik:'),'S01').ok,false);
+ assert.equal(inspectCreativePreflight(String.fromCharCode(96).repeat(3)+'\n'+standard+'\n'+String.fromCharCode(96).repeat(3),'S01').ok,false);
 });

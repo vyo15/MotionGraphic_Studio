@@ -53,8 +53,8 @@ try{
   }
  }
  // The demo template is explicitly opted in; a new project is not.
- if(phraseFinal)manifest.captionContract='cinematic-phrase-v1';
- else if(phraseCaption)manifest.captionContract='cinematic-phrase-preview-v1';
+ if(phraseFinal)manifest.captionContract='cinematic-phrase-v2';
+ else if(phraseCaption)manifest.captionContract='cinematic-phrase-preview-v2';
  else if(!wordCaption)delete manifest.captionContract;
  manifest.segments=manifest.segments.map(s=>({...s,id:s.id.replace(oldId,id)}));
  const map=path.join(destination,'src/components/SoundAssets.ts');fs.writeFileSync(map,fs.readFileSync(map,'utf8').replaceAll('videos/'+oldSlug+'/','videos/'+slug+'/'));

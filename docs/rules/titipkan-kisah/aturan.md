@@ -12,6 +12,8 @@ Untuk cerita baru, gunakan pendekatan VO-led. Mulai dari apa yang dialami seseor
 
 Tahap 1–2 menyiapkan konsep dan acuan suara untuk tahap teknis 1–2 di PRODUCTION-RULES §2. Tahap 3 melengkapi storyboard teknis 2. Tahap 4 mencakup build, review dan penyelesaian VO teknis 3–5. Tahap 5 mencakup QA dan arsip teknis 6–7. Jangan merekam ulang VO yang sudah dipilih ketika mencapai tahap teknis 5.
 
+**First-pass sutradara:** Gunakan Cinematic POV Direction v1.2 pada beat relevan, bukan daftar efek wajib. Catat keputusan shot dan risiko secara ringkas dalam storyboard existing; kamera mata duduk stabil, cut termotivasi jika perpindahan pandangan besar, acting/hold dan physical contact mengikuti emosi dan source. Periksa rendered director evidence (warna/grayscale, boundary/pose/contact, motion playback) sebelum preview; perbaiki masalah yang jelas sendiri. User hanya review keputusan kreatif dan scope/ACC, tidak perlu memilih teknik atau menulis metadata.
+
 ### Story Fidelity & VO Lock (tahap 2)
 
 - Pertahankan fakta, maksud, sudut pandang dan perasaan asli pengirim. Sebelum naskah ACC, boleh menawarkan adaptasi storytelling tanpa mengarang kejadian atau mengubah makna.

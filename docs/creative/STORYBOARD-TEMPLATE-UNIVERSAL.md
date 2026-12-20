@@ -84,7 +84,17 @@ Revisi kecil hanya melengkapi detail terdampak dan continuity. Jangan ulang selu
 **Sumber keputusan:** periksa storyboard, `PRODUCTION-STATE.json`, manifest, timing source, dan catatan ACC project. Bedakan **target yang disetujui** dari **yang sudah terimplementasi**; jangan mengedit source hanya karena sedang membedah storyboard.
 
 ### Emotional color & lighting notes (Titipkan Kisah, atau teknik yang relevan)
-Isi pada kolom Objek/layout, Progress, Continuity dan QA existing, atau catatan ringkas di storyboard; bukan file/timeline/schema baru. Untuk cerita baru Titipkan Kisah gunakan Creative Intelligence §3A dan Design System §1A; teknik lighting §5A. Untuk revisi hanya beat target dan handoff yang diizinkan. Catat natural base/world, material/identitas terlindungi, emosi tokoh dan viewer IN→OUT, konteks/agency/energi, hero object/fokus, pilihan retain/local/global/omit + alasan, key/fill arah/receiver, perubahan relatif tone/chroma/kontras, onset–ramp–hold–release/cut pada frame source aktual (draft bila timing belum ACC), continuity dan risiko wash/crush/flicker. Catat versi baseline/kandidat, frame A/B dan hasil review/QA. Boleh satu natural base sepanjang kisah; tidak wajib membuat preset setiap scene atau menambah efek. Tidak retime atau membuka ACC hanya untuk warna.
+Isi ringkas di storyboard existing, pada beat dan handoff yang relevan; bukan file/timeline/schema/gate baru. Gunakan Creative Intelligence §3A, Design System §1A dan Lighting & Depth §5A. Delapan pertanyaan self-check:
+1. **Baseline:** natural base, lokasi/world, state emosi dan energi penonton IN.
+2. **Trigger:** aksi/ucapan yang benar-benar mengubah state; apa yang penonton pahami (bukan menebak niat tokoh).
+3. **Progression:** retain/local/parsial/global/omit dengan alasan; perubahan relatif hue/chroma/tone/kontras dan frame onset-ramp-hold-release/cut, mengikuti timing asli.
+4. **Lighting:** key/fill/bounce dan receiver termotivasi world; volume, highlight dan contact shadow tetap terbaca.
+5. **Attention:** hero/fokus yang harus dipahami, kontras lokal, midtone kaya; UI dan caption tidak ikut grade.
+6. **Identity:** warna kulit, identitas karakter/prop, albedo, detail dan gamut terlindungi; tidak overexposure atau black crush.
+7. **Continuity:** state OUT menuju beat berikut; bedakan cut world yang wajar dari lonjakan exposure tidak termotivasi atau reset sequence.
+8. **Perception check:** periksa A/B actual frame, playback normal dan handoff pada HP bila tersedia; tanyakan apakah perhatian dan perubahan perasaan terbaca tanpa memaksakan makna warna. Internal review bukan uji penonton independen; catat yang belum diuji. Jika gagal, cek akting, subteks, timing dan audio sebelum menambah grade.
+
+Warna menggambarkan pengalaman batin narator, bukan penilaian moral tentang tokoh lain atau rumus budaya universal. Misalnya kehangatan mengikuti aksi kasih sayang, bukan otomatis kemunculan uang. Satu natural base boleh sepanjang cerita; tidak wajib efek atau palet per scene. Lindungi ACC, jangan retime atau membuka bagian di luar scope. Bukti dan status sesuai QA existing.
 
 ### Handoff terintegrasi (catatan pada storyboard existing)
 
@@ -177,7 +187,7 @@ Ikuti applicability Creative Intelligence §Cinematic POV Direction; tambahkan c
 | Intent & evidence | Fungsi cerita/emosi, fakta atau representasi yang diizinkan, viewer state IN/OUT |
 | Attention | Apa yang dilakukan, pemicu perhatian, eye target, reaksi atau alasan hold |
 | Visibility | Fokus awal, objek di luar frame/terhalang, reveal atau perubahan makna yang diinginkan; N/A bila bukan reveal |
-| World & camera | World ID, eye pose, support/anchor/depth, framing start → end; rujuk POV Authoring dan Portrait Camera |
+| World & camera | World ID, identitas/fungsi/penghuni/jejak aktivitas (lokasi baru/berubah; lihat Location Identity di POV Authoring), alasan pemilihan prop, pembeda visual apabila waktu/peristiwa berganti (atau alasan visual rhyme), eye pose, support/anchor/depth, framing start → end; rujuk POV Authoring dan Portrait Camera |
 | Performance | Pose awal/akhir, kontak dan perubahan perhatian, alasan gerak/diam; rujuk Motion Direction |
 | Handoff | State benda/karakter/kamera, waktu sekarang/kenangan, hubungan makna ke beat tetangga, cue/omit dan caption protected bounds |
 | Review plan | Shot berisiko, frame/sampel sebelum–saat–sesudah, expected visual discovery dan bukti playback |
@@ -197,6 +207,35 @@ Khusus applicability Creative Intelligence §Cinematic POV Direction. Lengkapi b
 | Evidence & risk | Frame sebelum–saat–sesudah mekanisme/kamera, continuity ke tetangga, expected detail/meaning, normal playback HP dan recheck; QA Checklist |
 
 Jika referensi, proyeksi atau mekanisme belum pasti, pilih representasi generik yang jujur, sederhanakan shot, atau label DRAFT dengan blocker; jangan menebak detail faktual. Revisi hanya catatan dan shot terkait. Tidak mengubah narration, ACC, timing global atau workflow existing secara otomatis.
+
+### Creative Preflight di storyboard yang sama
+
+Sebelum preview bergerak pertama untuk arah kreatif baru/berubah, baca kisah penuh, konteks scene tetangga dan batas ACC. Untuk scene penting, bandingkan 3–5 alternatif **internal** yang berbeda secara makna, bukan hanya kamera/warna; jika arah sudah dipilih/ACC, gunakan pilihan itu tanpa menciptakan eksplorasi fiktif. Pilih satu kandidat kuat dan bantah sendiri pilihan itu sebelum render. Jangan kirim daftar opsi atau meminta approval tambahan kecuali diperlukan oleh scope/izin atau diminta user.
+
+Catat pada heading persis **Creative Preflight: S01** (level 3, ganti ID scene), dengan lima bullet satu baris:
+- Intent: subteks, viewer state awal/akhir, hubungan dengan kisah dan beat tetangga.
+- Alternatif: gagasan internal yang benar-benar dipertimbangkan dan perbedaan maknanya; atau pilihan user/ACC yang melindungi arah existing.
+- Pilihan: arah kandidat dan alasan mengapa aksi/objek membantu cerita, bukan sekadar mengulang VO.
+- Perhatian: urutan lihat/baca/dengar/rasakan, alasan hold atau cut, serta cue/omit untuk VO/SFX.
+- Kritik: risiko terbesar (mis. artefak terasa dibuat-buat, teks berebut perhatian) dan satu uji konkret sebelum delivery.
+
+Jika preview ditolak karena feel, jangan terus merender perubahan kosmetik. Tambahkan bullet **Akar masalah:** (hipotesis naratif/atensi berdasar feedback dan bukti) dan **Koreksi:** (perubahan makna/pacing + uji yang membuktikan hasil); buat satu kandidat terbaik, kecuali user meminta perbandingan. Jika bentuk gagasan belum jelas, diagnosis dan revisi rencana dahulu.
+
+Pilot S01 Titipkan Kisah: notifikasi lembut dengan pesan hangat → beri ruang baca tanpa VO → narasi masuk → ingatan pahit; kontras, bukan efek kamera, menjadi penggerak. Ini contoh proyek, bukan formula semua video atau izin mengarang fakta kisah.
+
+Untuk scene sinematik Titipkan Kisah baru atau scope kreatif relevan, isi dua bullet pada heading Creative Preflight yang sama; jalankan `npm run qa:motion -- <folder-addon> --creative-preflight S01 --benchmark` (tambahkan `--after-rejection` bila berlaku). Legacy dan revisi teknis yang tidak menyentuh fungsi shot/visual tidak perlu diisi ulang.
+- Benchmark: `TK-INSERT | informasi layar harus pertama terbaca | uji UI vs caption pada skala HP` (ID native terdaftar pada katalog benchmark. Pilih berdasarkan fungsi, bukan bentuk. Rujukan eksternal boleh untuk inspirasi internal, bukan untuk bukti terverifikasi).
+- Proof pose: `CONTACT f110/f116/f119/f123 | puncak grip: jari di gagang, sleeve menyatu; review skala HP dan crop` (frame global kandidat; gunakan `N/A | alasan konkret` hanya bila tidak ada aksi/pose/cut berisiko). Rencana sebelum still; hasil aktual dan path ditulis di QA existing. Tidak mengganti QA dan tidak memberi ACC.
+
+### Animatic internal dan handoff beat berisiko (gunakan storyboard/QA yang sama)
+Untuk koreografi, cut waktu/lokasi, tiga tokoh duduk, prop berpindah atau cue baca-dengar baru: buat satu animatic Remotion 3–10 detik yang cukup menunjukkan blocking, eye level, arah tatap, timing dan cue. Gunakan bentuk sederhana, VO aktual bila tersedia atau timing provisional yang dilabeli. Tonton sekali tanpa audio untuk arah lihat, sekali dengan audio untuk ruang baca/hold/cue; pilih koreksi sebelum material/detail dan full render. Catat path klip, frame masuk/puncak/keluar, hasil teramati dan perubahan di QA existing. Satu pose sederhana cukup dengan still, tidak harus animatic; revisi teknis tidak mengulang langkah.
+Satu handoff per beat terpengaruh: world/state waktu, source cahaya, axis/eye origin, wajah/rambut/pakaian, properti dan tangan yang menyentuh, first/last frame dan bagian yang tidak boleh berubah. Referensikan denah/pose sudah ada dan revisi visual pada field existing, bukan continuity bible/timeline kedua.
+
+### First-pass cinematic scene execution (Titipkan Kisah; catatan existing)
+Untuk scene baru dan scope revisi relevan, sebelum coding tulis satu arah emosi awal/puncak/akhir -> focal point/shot choice -> pose/action/reaction/hold -> continuity; tautkan beat narration existing. Wide/medium/close-up/insert adalah framing, sedangkan POV reveal/reaction hold/motivated cut ialah fungsi; satu shot bisa menggabungkan fungsi. Jangan memaksa semua jenis per scene. Pertahankan relasi dan sumbu tatapan, pilih reframe/cut hanya bila memberi informasi; rancang caption protected zone pada framing aktual. Uji pose dan shot berisiko sesuai Motion Direction First-pass execution. Untuk legacy plan yang hanya mendeklarasikan focus target, actual proyeksi/anchor harus dibuktikan dalam source/render; jangan mengisi camera/pov samples fiktif atau menambah timeline. Catat proof pose, shot, dan continuity pada QA existing, bukan lembar/gate baru.
+
+### Director first-pass decision card v1.2 (catatan pada shot/beat existing)
+Untuk beat POV baru/terdampak, isi satu baris ringkas sebelum coding: **intent / viewer fixation -> framing (alasan hold/cut) -> world+eye/focal/axis -> pose key/contact dan reaksi -> look (key+material+depth+grade) -> cue/caption -> risk frames/handoff**. Pilih satu arah berdasarkan Creative Preflight; tidak membuat board/timeline/approval atau field machine-readable baru. Bandingkan alternatif framing untuk shot sulit, bukan otomatis pan/zoom. Untuk lokasi berulang gunakan denah/state yang sama, pertahankan eye origin dan FOV saat seated dialogue, motivated cut jika sweep membingungkan (lihat Portrait Camera). Bukti pre-preview: render frame sebelum/saat/sesudah cue/cut, thumbnail dan grayscale untuk hierarki, playback normal serta slow/frame-step pada masalah, bandingkan grade/handoff. N/A beralasan. Perbaiki masalah yang terlihat sebelum user review. Hanya sentuh scope/ACC yang dibuka.
 
 ## Motion Direction v3.0 — keputusan per beat sebelum build
 

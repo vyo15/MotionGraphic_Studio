@@ -120,7 +120,9 @@
       "enum": [
         "word-caption-v1",
         "cinematic-phrase-preview-v1",
-        "cinematic-phrase-v1"
+        "cinematic-phrase-v1",
+        "cinematic-phrase-preview-v2",
+        "cinematic-phrase-v2"
       ]
     }
   },

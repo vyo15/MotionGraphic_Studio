@@ -9,7 +9,7 @@ import {doc,validateCandidates,verifySource,convert} from '../tools/ogsi-acquire
 import {inspectWav,loadLibrary,selectAsset} from '../tools/sfx-local.mjs';
 import {eligible,POLICY} from '../tools/sfx-audition-policy.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const assets=loadLibrary();
+const assets=loadLibrary(undefined,{contextAudition:true}); // PCM candidate and synthetic fixture tests; no archival validation.
 const tmp=fn=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'ogsi-test-'));try{return fn(d)}finally{fs.rmSync(d,{recursive:true,force:true})}};
 const hasMedia=['ffmpeg','ffprobe'].every(c=>spawnSync(c,['-version'],{encoding:'utf8'}).status===0);
 function fixture(c){return {id:c.id,character:'synthetic',tags:c.tags,source:{kind:'licensed-other',license:'CC0-1.0',sourceUrl:c.source,originalSha256:c.sha256},rightsEvidence:'fixture only',upstream:{repository:doc.repository,commit:doc.commit,path:c.path},originalVerification:'verified',reviewStatus:'pending-listening',sha256:'a'.repeat(64),duration:c.duration,sampleRate:48000,impactSample:0};}

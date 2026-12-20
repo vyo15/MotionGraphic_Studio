@@ -55,3 +55,9 @@ if __name__=='__main__':
     save(Path(sys.argv[1]),score(int(sys.argv[2]) if len(sys.argv)>2 else 2))
 
 ```
+
+
+2026-12-20: timeline project kini memiliki lead 54f tanpa musik; seluruh angka lokal source WAV tetap, playback global +1,8 detik.
+
+## Opening musik — 20 Des 2026
+Source menunggu.wav dan semua VO tetap asli. menunggu-opening.wav adalah versi playback global: 1540 frame/51,333 s stereo PCM16 48 kHz. Pad D2/A3 mengikuti motif awal, attack 0–0,28 s, duck saat notifikasi, fade ke score asli 1,58–2,67 s. Setelah 2,67 s, PCM persis sama dengan playback lama (+54f) hingga akhir. SHA-256 5bd398ca23a619432cdb85b0f205893cbb9b16df32afa5f9c130a1cf06b52ba3. Source SHA 2fb2df980debb8e9465d6a5e4aa6e661146017aec7f8ad77e162b9698d4fa644.

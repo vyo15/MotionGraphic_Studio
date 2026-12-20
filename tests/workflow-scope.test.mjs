@@ -41,7 +41,7 @@ test('Only cinematic phrase subtitles use the taller band. Clipping remains a fa
  for(const scale of [1,0.5]){
   const resolve=captionContract=>resolveSpatialProfile({width:1080*scale,height:1920*scale,designContract:'compact-balanced-v1',captionContract});
   const box={x:120*scale,y:1450*scale,w:800*scale,h:110*scale};
-  for(const contract of ['cinematic-phrase-preview-v1','cinematic-phrase-v1']){
+  for(const contract of ['cinematic-phrase-preview-v1','cinematic-phrase-v1','cinematic-phrase-preview-v2','cinematic-phrase-v2']){
    const {caption,guide}=resolve(contract);
    assert.deepEqual(caption,box);
    assert.ok(!contains(guide,box));

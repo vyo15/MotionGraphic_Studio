@@ -62,6 +62,6 @@ Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene l
 
 Revisi video/Master selalu ZIP **FILE CHANGE ONLY** berisi path relatif root Master, tidak perlu menyalin ulang project utuh. Jika ada file yang mesti dihapus, perintah Replace tidak bisa menghapusnya: buat **daftar hapus manual** terpisah dengan alasan dan pemeriksaan konflik. Jangan membuat BAT/installer untuk delete otomatis.
 
-## Final Caption — word-caption-v1 / cinematic-phrase-v1
+## Final Caption — word-caption-v1 / cinematic-phrase-v1 existing; v2 is the new cinematic opt-in
 
 Caption ACC terpisah: board derived membaca DRAFT/NEEDS_REVIEW/ACC/STALE/FAIL dari native literal + receipt SHA. Jangan set FINAL ACC atau rekaman otomatis. Legacy tanpa opt-in ditampilkan LEGACY; bukan penolakan baseline ACC atau izin migrasi. Lihat `../caption/WORKFLOW-FINAL-CAPTION.md`.

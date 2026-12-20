@@ -22,6 +22,8 @@ Status: engine 2.0.0 / Remotion 4.0.549. Ini memori pembelajaran, bukan flow/rul
 | Titipkan Kisah: musik datar sepanjang video, ekor sunyi di akhir, jeda tidak terencana | Rencana Musik dan SFX: peta jeda, ducking terukur, listening terpisah. Angka seperti LRA hanya hipotesis, bukan gate. |
 | Titipkan Kisah: penonton tidak merasa "aku tidak sendirian" | Aturan Titipkan Kisah bagian Audiens: satu kalimat untuk penonton setelah reaksi tokoh, tanpa mengubah naskah ACC. |
 | Arah rasa belum disepakati sebelum storyboard, revisi berputar pada selera | Brief Emosi §0 Kunci Rasa: tiga baris, satu konfirmasi di chat. Revisi satu masalah utama per putaran. |
+| Titipkan Kisah: wajah seragam, tangan/prop tidak berpijak, ekspresi dan subtitle sulit dibaca | Motion Direction First-pass human performance: benchmark S01 pilihan B (20 Des 2026), adaptasi emosi per beat, native A/B dan cek risiko sebelum full preview; bukan ACC otomatis. |
+| Cinematic scene: kamera tepat tetapi pose tidak terbukti; title ke logo reset cahaya | Proof pose/shot/continuity di pemilik rules dan storyboard; sambungan frame aktual, jangan ganti state pada outro. Pilot Apa Mama Beneran Bangga 20 Des 2026, status draft. |
 ## Cara merawat log
 Catat hanya perubahan Master yang penting, kesalahan lintas video dan status bukti yang masih relevan. Ringkas/replace catatan yang sudah superseded, target maksimal 60 baris. Tidak menyimpan VO, storyboard, daftar seluruh file, atau ACC per-scene di sini. Simpan detail patch di backup atau riwayat Git di luar bahan baca wajib. Jangan catat hasil QA yang belum dilakukan.
 - 2026-12-19: penyederhanaan riwayat; pelajaran lintas video dipertahankan, log patch teknis lama dihapus dari bahan baca wajib. Tanpa migrasi video atau perubahan ACC.

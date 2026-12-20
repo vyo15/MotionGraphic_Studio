@@ -9,7 +9,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 1561,
+      "durationInFrames": 1615,
       "assetPrefix": "videos/apa-mama-beneran-bangga",
       "source": "projects/titipkan-kisah/apa-mama-beneran-bangga/src/Video.tsx",
       "projectDir": "projects/titipkan-kisah/apa-mama-beneran-bangga",
@@ -33,42 +33,42 @@
           "id": "ApaMamaBeneranBanggaS01",
           "title": "S01 — Luka lama",
           "startFrame": 0,
-          "durationInFrames": 210
+          "durationInFrames": 264
         },
         {
           "id": "ApaMamaBeneranBanggaS02",
           "title": "S02 — Sekolah dan kuliah",
-          "startFrame": 210,
+          "startFrame": 264,
           "durationInFrames": 314
         },
         {
           "id": "ApaMamaBeneranBanggaS03",
           "title": "S03 — Lebaran",
-          "startFrame": 524,
+          "startFrame": 578,
           "durationInFrames": 309
         },
         {
           "id": "ApaMamaBeneranBanggaS04",
           "title": "S04 — Kehangatan setelah bekerja",
-          "startFrame": 833,
+          "startFrame": 887,
           "durationInFrames": 209
         },
         {
           "id": "ApaMamaBeneranBanggaS05",
           "title": "S05 — Keraguan",
-          "startFrame": 1042,
+          "startFrame": 1096,
           "durationInFrames": 354
         },
         {
           "id": "ApaMamaBeneranBanggaS06",
           "title": "S06 — Penutup",
-          "startFrame": 1396,
+          "startFrame": 1450,
           "durationInFrames": 90
         },
         {
           "id": "ApaMamaBeneranBanggaOutro",
           "title": "S07 Titipkan Kisah — Logo",
-          "startFrame": 1486,
+          "startFrame": 1540,
           "durationInFrames": 75
         }
       ],

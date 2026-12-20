@@ -1,4 +1,7 @@
 # MotionGraphic Studio — Unified Production 1.0 (Master engine 2.0.0)
+
+**Titipkan Kisah visual delivery:** QA render aktual + pemeriksaan director per scene/lensa wajib sebelum preview hasil revisi dikirim. Gunakan mode --review-ready pada QA render existing sesuai Preview Contract; 0 FAIL teknis tidak sama dengan review siap. Jika major/hasil belum diperiksa, perbaiki dan recheck; DRAFT diagnostic hanya untuk blocker yang dijelaskan. Reviewer AI, bukan pengguna.
+
 Satu pintu masuk, bukan kumpulan prompt. Routing channel (Titipkan Kisah / Teknologi) dan style dimiliki PRODUCTION-RULES §1A; jangan menggunakan identitas channel dari fallback akun untuk mengganti project existing. Buka ZIP aktual, jangan memakai snapshot lama. Dokumen ini tidak mengubah konfigurasi akun ChatGPT.
 
 ## Mandatory Master Preflight Lock — pemilik routing
@@ -50,6 +53,8 @@ Peta pemilik dan folder dokumen: `docs/README.md`. Instruksi Project v4.1 dipasa
 
 **Cinematic POV Direction v1.1 (khusus Titipkan Kisah):** ketika channel aktual `titipkan-kisah` dan beat menggunakan subjective/immersive POV, baca bagian Cinematic POV Direction di Creative Intelligence sebagai pemilik intent; ikuti bagian terkait di Storyboard, POV Authoring, Portrait Camera, Motion Direction, Design System dan QA Checklist. Gunakan bagian v1.1 pada pemilik tersebut untuk prop research/design, set/rig, material/light, shooting grammar, object animation dan bukti review; hanya detail yang relevan dengan beat/scope. Gunakan sound/VO/caption module existing sesuai scope. Untuk hybrid hanya beat POV + handoff terkait; V-Tutorial POV tetap aturan universal/teknologi, Titipkan Kisah non-POV tidak dipaksa. Revisi kecil tetap scope/ACC; bukan pilihan style otomatis, runtime selector atau approval baru.
 
+**Cinematic POV v1.2 - first-pass direction:** Perkuat modul v1.1 di atas, tidak menginstal skill baru. Baca bagian v1.2 pada pemilik existing: Creative Intelligence (intent/shot), Portrait Camera (human viewpoint & motivated cut), POV Authoring (world/production design), Motion Direction (subtext acting), Design System (composition/depth), Lighting & Depth (look continuity), Storyboard (director decision card) dan QA Checklist (rendered evidence). Saat kandidat berisiko, pilih pose/framing sebelum polish, cek actual render dengan QA director sheets yang tersedia pada qa-render, kemudian playback manual dan fresh recheck. Default POV duduk = titik mata dan lensa tetap; jangan paksakan sambungan pan/zoom bila cut yang termotivasi lebih natural. Semua aturan sesuai applicability dan scope existing.
+
 **Adaptive Emotional Color & Lighting (Titipkan Kisah, semua style relevan):** untuk konsep/storyboard/build baru dan audit/revisi grading atau lighting sesuai scope, baca Creative Intelligence §3A (intent), Design System §1A (look/applicability), Cinematic Organic Vector Lighting & Depth §5A (teknik), Storyboard notes dan QA Checklist §B. Aktif otomatis sesuai brief/channel aktual; natural base boleh tetap sepanjang cerita, perubahan hanya bila termotivasi; existing source/ACC menang. Untuk channel lain teknik hanya bila relevan, tidak memaksakan style/POV. Toolkit hanya bila perlu implementasi. Bukan kontrak/gate/runtime baru.
 
 ## ChatGPT prompt-first
@@ -69,3 +74,6 @@ Jangan membaca ulang seluruh koleksi docs, riwayat patch, semua skill, atau selu
 Untuk caption/ASR, baca `docs/caption/WORKFLOW-FINAL-CAPTION.md` setelah aturan Master. Pilih jalur sesuai Design System: word-caption-v1 hanya opt-in eksplisit; cinematic phrase Titipkan Kisah tersedia sebagai DRAFT review di player yang sama dan opt-in `cinematic-phrase-preview-v1` native preview atau `cinematic-phrase-v1` untuk jalur final dengan receipt dan measured QA aktual. Preview-only tetap bukan final. Jangan menjadikan profil channel atau template sebagai izin apply. Existing/ACC tetap mengikuti source aktual.
 
 Untuk video baru, konsep Titipkan Kisah mengikuti frasa provisional Design System §5A, starter netral tetap bersih. Berlaku juga untuk MP4 konsep sementara. Estimasi dari naskah hanya untuk review. Saat VO terpilih tersedia, ikuti Workflow VO dan Final Caption untuk timing aktual. Jangan migrasi existing atau memberi ACC otomatis.
+
+### Jalur ringkas sebelum mengirim preview kreatif Titipkan Kisah
+Pilih benchmark berdasarkan fungsi → rancang continuity dan pose paling berisiko → uji still native dan animatic slide pendek untuk pacing → perbaiki sebelum render lengkap → QA `--require-benchmark` dan regresi area terlindungi untuk revisi → review aktual dan receipt v2. Lihat Preview Video Output Contract; konfigurasi ChatGPT Project memakai router terkini dari Master, jangan mengandalkan instruksi Project lama. Target kualitas tidak boleh diklaim hanya dari unit test teknis.

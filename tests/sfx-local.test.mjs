@@ -8,7 +8,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const manifest={slug:'test-sfx',fps:30,durationInFrames:120,entry:'src/Video.tsx',soundImplementationContract:'cue-track-v1',defaultProps:{showSfx:true,sfxGain:1},segments:[{startFrame:0,durationInFrames:60},{startFrame:60,durationInFrames:60}]};
 const request=JSON.parse(fs.readFileSync(path.join(ROOT,'templates/sfx-library/example-requests.json'),'utf8'));
 const tmp=fn=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'sfx-local-'));try{return fn(d)}finally{fs.rmSync(d,{recursive:true,force:true})}};
-const library=loadLibrary();
+const library=loadLibrary(undefined,{contextAudition:true}); // Starter/staged PCM only; import tests use full isolated roots.
 test('20 actual original WAVs decode as PCM and match catalog checksum',()=>{const starter=library.filter(a=>a.id.startsWith('starter-'));assert.equal(starter.length,20);assert.ok(starter.every(a=>a.character==='synthetic'&&a.sampleRate===48000&&a.peak>0&&a.peak<32767));});
 test('matching uses exact tags; no synthetic substitution for recorded',()=>{assert.equal(selectAsset(library,{character:'synthetic',tags:['ui','click']}).id,'starter-ui-click');assert.throws(()=>selectAsset(library,{character:'recorded',assetId:'starter-ui-click'}),/Tidak ada/);assert.throws(()=>selectAsset(library,{character:'synthetic',tags:['unknown-tag']}),/Tidak ada/);});
 test('prepare only creates new staging and strict canonical audio gate accepts output',()=>tmp(d=>{

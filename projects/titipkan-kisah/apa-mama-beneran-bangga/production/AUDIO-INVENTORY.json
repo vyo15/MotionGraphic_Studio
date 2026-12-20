@@ -3,13 +3,13 @@
   "generator": "audio-inventory-v1",
   "slug": "apa-mama-beneran-bangga",
   "fps": 30,
-  "durationInFrames": 1561,
+  "durationInFrames": 1615,
   "status": "STATIC_RESOLVED",
   "tracks": [
     {
       "file": "public/audio/voiceover/final-vo.wav",
-      "startFrame": 0,
-      "endFrame": 1351,
+      "startFrame": 54,
+      "endFrame": 1405,
       "sourceStartFrame": 0,
       "composition": "full",
       "source": "src/components/VoiceoverTrack.tsx",
@@ -17,8 +17,8 @@
     },
     {
       "file": "public/audio/voiceover/final-vo.wav",
-      "startFrame": 0,
-      "endFrame": 210,
+      "startFrame": 54,
+      "endFrame": 264,
       "sourceStartFrame": 0,
       "composition": "ApaMamaBeneranBanggaS01",
       "source": "src/components/VoiceoverTrack.tsx",
@@ -76,6 +76,12 @@
       "sha256": "b92ace37ab855c86e3402acc7f5d6769ef52d413809016a91d869058a1f68919"
     },
     {
+      "file": "public/audio/music/menunggu-opening.wav",
+      "role": "music-path",
+      "bytes": 9856044,
+      "sha256": "5bd398ca23a619432cdb85b0f205893cbb9b16df32afa5f9c130a1cf06b52ba3"
+    },
+    {
       "file": "public/audio/music/menunggu.wav",
       "role": "music-path",
       "bytes": 9510444,
@@ -92,6 +98,12 @@
       "role": "sfx-path",
       "bytes": 110732,
       "sha256": "0644571b5b4539797ae97e305698d560f92f59213f77b91933e548098e540fac"
+    },
+    {
+      "file": "public/audio/sfx/s01-message-soft-original.wav",
+      "role": "original",
+      "bytes": 41644,
+      "sha256": "5a6426560324c20769bfaa43bebba4f0b67fe5e3541e8417a80e7793dc03854f"
     },
     {
       "file": "public/audio/sfx/titipkan-kisah-d2.wav",

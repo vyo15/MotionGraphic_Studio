@@ -5,7 +5,8 @@ import { projectFolders } from './project-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {collectVisualBenchmark} from './visual-benchmark.mjs';
 export const INTENTS=['introduce','detail','point','shift-focus','click','drag','type','change','flow','sequence','compare','result','recap','bridge','pause'];
 export const MOTIONS=['establish','focus-zoom','selective-emphasis','focus-handoff','cursor-action','drag-tracking','natural-typing','state-transform','path-motion','progressive-build','spatial-reflow','result-hold','context-zoom-out','shared-element','hold','camera-pan','target-tracking','adaptive-reframe','controlled-exit','motivated-cut'];
 export const fingerprint=beats=>createHash('sha256').update(JSON.stringify(beats)).digest('hex');
@@ -126,6 +127,51 @@ export function validateMotionPlan(dir){
  try{return inspectMotionPlan(read(dir,'motiongraphic-video.json'),read(dir,'src/config/narration.json'),read(dir,'production/motion-plan.json'));}
  catch(e){return {ok:false,errors:[e.message],warnings:[]};}
 }
+// Scope-specific storyboard evidence, not creative review or ACC.
+export function inspectCreativePreflight(storyboard,scene,{afterRejection=false,benchmark=false}={}){
+ if(typeof scene!=='string'||!/^S\d{2,}$/.test(scene))return {ok:false,errors:['Use S01-style scene ID.']};
+ if(typeof storyboard!=='string')return {ok:false,errors:['STORYBOARD.md must be text.']};
+ const heading='### Creative Preflight: '+scene;
+ let fence=null;
+ const lines=storyboard.split(/\r?\n/).map(line=>{
+  const mark=/^ {0,3}(\x60{3,}|~{3,})(.*)$/.exec(line);
+  if(mark){if(!fence)fence=mark[1];else if(mark[1][0]===fence[0]&&mark[1].length>=fence.length&&!mark[2].trim())fence=null;return '';}
+  return fence?'':line;
+ });
+ const index=lines.flatMap((line,i)=>line.trimEnd()===heading?[i]:[]);
+ if(index.length!==1)return {ok:false,errors:['Expected exactly one storyboard heading: '+heading]};
+ const fields=['Intent','Alternatif','Pilihan','Perhatian','Kritik',...(afterRejection?['Akar masalah','Koreksi']:[]),...(benchmark?['Benchmark','Proof pose']:[])];
+ const rows=new Map(),errors=[];
+ for(let i=index[0]+1;i<lines.length&&!/^ {0,3}#{1,3}(?:\s|$)/.test(lines[i]);i++){
+  const m=/^ {0,3}[-*]\s+([^:]+):\s*(.*)$/.exec(lines[i]);
+  if(m&&fields.includes(m[1])){
+   if(rows.has(m[1]))errors.push(scene+': duplicate '+m[1]);
+   rows.set(m[1],m[2].trim());
+  }
+ }
+ for(const key of fields){
+  const val=rows.get(key)??'';
+  if(!/[\p{L}\p{N}]/u.test(val)||/^(?:tbd|todo|n\/?a|placeholder|pending|isi nanti|belum diisi|lorem ipsum)[.! ]*$/i.test(val)||/^<[^>]+>$/.test(val))errors.push(scene+': complete '+key);
+ }
+ if(benchmark){
+  const ids='TK-(?:WORKTABLE|MEMORY|SPACE|INSERT|CALL|READ-HOLD|REACTION|SEATED)';
+  const benchmarkRow=(rows.get('Benchmark')??'').split('|').map(s=>s.trim());
+  if(benchmarkRow.length!==3||!new RegExp('^'+ids+'$').test(benchmarkRow[0])||benchmarkRow.slice(1).some(x=>x.length<8))errors.push(scene+': Benchmark needs catalog-native ID | matching function | concrete comparison');
+  const pose=(rows.get('Proof pose')??'').split('|').map(s=>s.trim());
+  const f=/^(?:POSE|CONTACT|CUT|GAZE|OCCLUSION) (f\d+(?:\/f\d+){2,})$/.exec(pose[0]);
+  const nums=(f?.[1]??'').split('/').map(x=>Number(x.slice(1)));
+  if(pose.length!==2||pose[1].length<12||!(pose[0]==='N/A'||f&&nums.every((n,i)=>Number.isSafeInteger(n)&&(i===0||n>nums[i-1]))))errors.push(scene+': Proof pose needs ordered 3+ global frames and concrete check, or justified N/A');
+ }
+ return {ok:errors.length===0,errors};
+}
+export function validateCreativePreflight(dir,scene,options){
+ try{
+  const result=inspectCreativePreflight(fs.readFileSync(path.join(dir,'STORYBOARD.md'),'utf8'),scene,options);
+  if(result.ok&&options?.benchmark)collectVisualBenchmark(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dir,read(dir,'motiongraphic-video.json'),{onlyScene:scene});
+  return result;
+ }
+ catch(e){return {ok:false,errors:[e.message]};}
+}
 export function inspectProjectMotionPlans(projectsDir){
  const results=[];
  for(const ent of projectFolders(path.dirname(projectsDir),{projectsDir})){
@@ -151,7 +197,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    process.exitCode=count('FAIL')?1:0;
   }catch(e){console.error('[FAIL] '+e.message);process.exitCode=1;}
  }
- else if(!dir||dir.startsWith('--')||args.slice(1).some(x=>x!=='--fingerprint')){console.error('Pakai: npm run qa:motion -- <folder-addon> [--fingerprint] | --all');process.exitCode=2;}
+ else if(dir&&!dir.startsWith('--')&&args[1]==='--creative-preflight'&&args.length>=3&&new Set(args.slice(3)).size===args.length-3&&args.slice(3).every(x=>['--after-rejection','--benchmark'].includes(x))){
+  const scene=args[2],r=validateCreativePreflight(dir,scene,{afterRejection:args.includes('--after-rejection'),benchmark:args.includes('--benchmark')});
+  for(const e of r.errors)console.error('[FAIL] '+e);
+  console.log('['+(r.ok?'PASS':'FAIL')+'] Creative Preflight '+scene+'; storyboard/registered reference metadata only, creative review/render/ACC NOT VERIFIED');
+  process.exitCode=r.ok?0:1;
+ }
+ else if(!dir||dir.startsWith('--')||args.slice(1).some(x=>x!=='--fingerprint')){console.error('Pakai: npm run qa:motion -- <folder-addon> [--fingerprint | --creative-preflight S01 [--after-rejection] [--benchmark]] | --all');process.exitCode=2;}
  else if(args.includes('--fingerprint')){try{const n=read(dir,'src/config/narration.json');if(!Array.isArray(n.beats))throw Error('Narration beats wajib');console.log(fingerprint(n.beats));}catch(e){console.error(e.message);process.exitCode=1;}}
  else {const r=validateMotionPlan(dir);for(const w of r.warnings)console.warn('[WARN] '+w);for(const e of r.errors)console.error('[FAIL] '+e);console.log(`[${r.ok?'PASS':'FAIL'}] Motion plan metadata only; visual/collision/render/GUI/VO sync NOT VERIFIED`);process.exitCode=r.ok?0:1;}
 }

@@ -30,6 +30,14 @@
     {
       "name": "World POV, HP, gesture, lighting, grading",
       "source": "src/scenes/v32/sceneA.mjs"
+    },
+    {
+      "name": "S01 notifikasi pesan, layar, focal framing",
+      "source": "src/scenes/S01Cinematic.tsx"
+    },
+    {
+      "name": "S04 - HP transfer (semantic QA, source editable)",
+      "source": "src/scenes/VectorPicture.tsx"
     }
   ],
   "guiVerification": "pending"

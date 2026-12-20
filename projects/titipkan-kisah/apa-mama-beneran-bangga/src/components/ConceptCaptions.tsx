@@ -10,8 +10,8 @@ export const ConceptCaptions:React.FC<ConceptCaptionProps> = ({frame,visualFrame
  const accent=highlightLast ? '#FFE0A6' : '#FFF9EB';
  // Let the audience register the reaction before the next words appear.
  const display = lines?.length ? lines : [beat.text];
- const start=({769:775,1205:1224,1272:1278} as Record<number,number>)[beat.startFrame]??beat.startFrame;
- const stop=({769:763,1205:1189,1272:1266} as Record<number,number>)[beat.endFrame]??beat.endFrame;
+ const start=({823:829,1259:1278,1326:1332} as Record<number,number>)[beat.startFrame]??beat.startFrame;
+ const stop=({823:817,1259:1243,1326:1320} as Record<number,number>)[beat.endFrame]??beat.endFrame;
  if(frame<start || frame>=stop)return null;
  const t=frame/30,a=start/30,b=stop/30,first=visualFrame<1350;
  // Retain the native preview coverage floor; no completely invisible spoken frame.

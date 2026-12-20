@@ -30,11 +30,15 @@
 import {spawn} from 'node:child_process';
 import {discoverMediaTool,mediaToolError} from './media-executables.mjs';
 import fs from 'node:fs';
-import {spatialReviewFrames} from './spatial-sampling.mjs';
+import {spatialReviewFrames,directorReviewPages} from './spatial-sampling.mjs';
 import {resolveSpatialProfile,spatialProfiles} from './spatial-profiles.mjs';
 import {plannedHolds,classifyStaticRuns} from './planned-holds.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {reviewBinding,reviewTemplate,validateDeliveryReview,verifyEvidenceFiles,fileSha} from './director-delivery-review.mjs';
+
+import {collectVisualBenchmark} from './visual-benchmark.mjs';
+import {compareProtectedRender} from './visual-regression.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -60,10 +64,19 @@ const opt = {};
 const files = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
-  const next = () => argv[++i];
+  const next = () => {
+    const value=argv[++i];
+    if(!value||value.startsWith('--')){console.error('Missing value for '+a);process.exit(2);}
+    return value;
+  };
   if (a === '--out') opt.out = next();
   else if (a === '--src') opt.src = next();
   else if (a === '--segment') opt.segment = next();
+  else if (a === '--frame-range') opt.frameRange = next();
+  else if (a === '--review-ready') opt.reviewReady = next();
+  else if (a === '--require-benchmark') opt.requireBenchmark = true;
+  else if (a === '--baseline') opt.baseline = next();
+  else if (a === '--regression-plan') opt.regressionPlan = next();
   else if (a === '--expect-frames') opt.expectFrames = Number(next());
   else if (a === '--safe-top') opt.safeTop = Number(next());
   else if (a === '--safe-bottom') opt.safeBottom = Number(next());
@@ -71,6 +84,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--safe-left') opt.safeLeft = Number(next());
   else if (a === '--safe-right') opt.safeRight = Number(next());
   else if (a === '--tolerance') opt.tolerance = Number(next());
+  else if (a === '--director-review') opt.directorReview = true;
   else if (a === '--strict') opt.strict = true;
   else if (a === '-h' || a === '--help') opt.help = true;
   else files.push(a);
@@ -94,13 +108,46 @@ if(opt.src){
 }
 const segment=opt.segment?manifestConfig?.segments?.find(s=>s.id===opt.segment):null;
 if(opt.segment&&!segment){console.error('Invalid QA segment');process.exit(2);}
-const frameOffset=segment?.startFrame??0,expectedScopeFrames=segment?.durationInFrames??manifestConfig?.durationInFrames;
+const range=opt.frameRange?.split(':').map(Number);
+if(opt.frameRange&&(!manifestConfig||opt.segment||range?.length!==2||!range.every(Number.isInteger)||range[0]<0||range[1]<=range[0]||range[1]>manifestConfig.durationInFrames)){console.error('Invalid --frame-range START:END (end exclusive)');process.exit(2);}
+const frameOffset=range?.[0]??segment?.startFrame??0,expectedScopeFrames=range?range[1]-range[0]:segment?.durationInFrames??manifestConfig?.durationInFrames;
 const spatialProfile=resolveSpatialProfile(manifestConfig??{width:T.width,height:T.height});
 const safe=spatialProfile.reference.safe;
 opt.safeTop??=safe.top;opt.safeBottom??=safe.bottom;opt.safeLeft??=opt.safeSide??safe.left;opt.safeRight??=opt.safeSide??safe.right;opt.tolerance??=spatialProfile.reference.renderTolerance;
 if(![opt.safeTop,opt.safeBottom,opt.safeLeft,opt.safeRight,opt.tolerance].every(v=>Number.isFinite(v)&&v>=0)||opt.safeTop+opt.safeBottom>=spatialProfiles.reference.height||opt.safeLeft+opt.safeRight>=spatialProfiles.reference.width){console.error('Invalid safe-area overrides');process.exit(2);}
 if (!fs.existsSync(video)) { console.error('File tidak ditemukan: ' + video); process.exit(2); }
 const outDir = path.resolve(opt.out || path.join(ROOT, 'qa-out', path.basename(video).replace(/\.[^.]+$/, '')));
+const needDirector=opt.directorReview||opt.requireBenchmark||manifestConfig?.channelProfile==='titipkan-kisah';
+const benchmarkFor=()=>{
+ if(!opt.src||!manifestConfig)return null;
+ const benchmark=collectVisualBenchmark(ROOT,opt.src,manifestConfig,{frameOffset,frames:expectedScopeFrames});
+ if(opt.requireBenchmark||(opt.reviewReady&&manifestConfig.channelProfile==='titipkan-kisah')){
+  const scenes=(manifestConfig.segments??[]).filter(x=>x.startFrame<frameOffset+expectedScopeFrames&&x.startFrame+x.durationInFrames>frameOffset);
+  if(!scenes.length||!scenes.every(x=>benchmark?.scenes?.some(y=>y.scene===x.id)))throw Error('Benchmark wajib untuk setiap scene dalam scope; lengkapi storyboard dahulu');
+ }
+ return benchmark?.scenes?.length?benchmark:null;
+};
+const regressionFor=()=>{
+ if(!opt.baseline&&!opt.regressionPlan)return null;
+ if(!opt.baseline||!opt.regressionPlan||!manifestConfig)throw Error('Supply --src, --baseline and --regression-plan together');
+ return compareProtectedRender(path.resolve(opt.baseline),video,JSON.parse(fs.readFileSync(opt.regressionPlan,'utf8')),{start:frameOffset,frames:expectedScopeFrames,fps:manifestConfig.fps});
+};
+if(opt.reviewReady){
+ try{
+  if(!opt.src||!manifestConfig)throw Error('--review-ready requires --src and existing QA --out');
+  const report=JSON.parse(fs.readFileSync(path.join(outDir,'report.json'),'utf8')),receipt=JSON.parse(fs.readFileSync(opt.reviewReady,'utf8'));
+  if(report.frameOffset!==frameOffset||report.frames!==expectedScopeFrames)throw Error('Review scope differs');
+  const benchmark=benchmarkFor();
+  if(JSON.stringify(report.directorBenchmark??null)!==JSON.stringify(benchmark))throw Error('Benchmark scope/provenance changed or QA report stale');
+  if(JSON.stringify(report.directorRiskProof??[])!==JSON.stringify((benchmark?.scenes??[]).filter(x=>x.proof?.frames?.length).map(x=>({scene:x.scene,kind:x.proof.kind,frames:x.proof.frames}))))throw Error('Risk proof changed or report stale');
+  const regression=regressionFor();
+  if(JSON.stringify(report.visualRegression??null)!==JSON.stringify(regression)||regression&&regression.status!=='PASS_PROTECTED_SAMPLES')throw Error('Protected revision evidence stale, missing or failed');
+  verifyEvidenceFiles(report,outDir);
+  const result=validateDeliveryReview(report,manifestConfig,receipt,reviewBinding(ROOT,opt.src,video));
+  console.log(JSON.stringify(result,null,2));process.exit(result.ok?0:1);
+ }catch(e){console.error('[REVIEW_BLOCKED] '+e.message);process.exit(1);}
+}
+const boundReview=opt.src&&needDirector?reviewBinding(ROOT,opt.src,video):null;
 fs.mkdirSync(path.join(outDir, 'frames'), {recursive: true});
 
 // ---------- ffmpeg / ffprobe ----------
@@ -139,7 +186,7 @@ function readFrames(W, H) {
 }
 
 // ---------- Pencatat hasil ----------
-let zoneEvidence=null;
+let zoneEvidence=null, directorEvidence=null, directorBenchmark=null,directorRiskProof=[],visualRegression=null;
 let W0=null,H0=null;
 let n = 0, fps = 0, duration = 0, spark = '', sheet = '', loud = null;
 const saved = [], marks = [], lint = [];
@@ -351,6 +398,39 @@ for (const m of marks.slice(0, 8)) {
   saved.push(name);
 }
 
+// ---------- 4B. Director review sheets (actual decoded frames, manual review remains required) ----------
+if(needDirector){
+ directorEvidence={status:'not_generated',manualReviewRequired:true,pages:[],note:'Color/grayscale thumbnails support editorial visual review; not segmentation, a creative pass, or contact measurement.'};
+ try{
+  if(!manifestConfig||n!==expectedScopeFrames||Math.abs(fps-manifestConfig.fps)>=.001)throw Error('Director review needs matching --src manifest and --segment if applicable');
+  const read=f=>{const file=path.join(opt.src,f);return fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;};
+  directorBenchmark=benchmarkFor();
+  directorRiskProof=(directorBenchmark?.scenes??[]).filter(x=>x.proof?.frames?.length).map(x=>({scene:x.scene,kind:x.proof.kind,frames:x.proof.frames}));
+  const pages=directorReviewPages(manifestConfig,read('src/config/narration.json'),read('production/motion-plan.json'),read('production/spatial-plan.json'),read('production/sound-cues.json'),{start:frameOffset,end:frameOffset+n,proofFrames:directorRiskProof.flatMap(x=>x.frames)});
+  const dir=fs.mkdtempSync(path.join(outDir,'director-review-'));
+  const rel=f=>path.relative(outDir,f).split(path.sep).join('/');
+  // Bound each select expression (long expression trees can exceed FFmpeg parser depth).
+  const manifestPages=[];
+  for(const [i,rows] of pages.entries()){
+   const number=String(i+1).padStart(3,'0');
+   const color=path.join(dir,'color-'+number+'.png'),gray=path.join(dir,'gray-'+number+'.png');
+   const selected=rows.map(f=>`eq(n,${f.localFrame})`).join('+');
+   const filter=`[0:v]select='${selected}',scale=180:-1,format=rgb24,split=2[c][g];[c]format=rgb24,tile=6x3[color];[g]format=gray,format=rgb24,tile=6x3[gray]`;
+   const r=await runTool(FFMPEG,['-v','error','-y','-i',video,'-filter_complex',filter,'-map','[color]','-frames:v','1','-update','1',color,'-map','[gray]','-frames:v','1','-update','1',gray]);
+   if(r.code!==0||!fs.existsSync(color)||!fs.existsSync(gray))throw Error('Director page '+(i+1)+': '+r.err.slice(0,180));
+   manifestPages.push({page:i+1,color:rel(color),grayscale:rel(gray),colorSha256:fileSha(color),grayscaleSha256:fileSha(gray),frames:rows});
+  }
+  directorEvidence={...directorEvidence,status:'generated_for_manual_review',pages:manifestPages};
+  fs.writeFileSync(path.join(dir,'frame-index.json'),JSON.stringify(directorEvidence,null,2));
+  add('INFO','director-review',`${pages.flat().length} actual frames / ${pages.length} color+gray pages. Review manual required; not creative PASS.`);
+ }catch(e){directorEvidence.reason=e.message;add(opt.requireBenchmark?'FAIL':'WARN','director-review','Evidence unavailable: '+e.message);}
+}
+
+if(opt.baseline||opt.regressionPlan){
+ try{visualRegression=regressionFor();const ok=visualRegression.status==='PASS_PROTECTED_SAMPLES';add(ok?'OK':'FAIL','visual-regression',visualRegression.status+' · '+visualRegression.rows.length+' sampled protected frame(s)');}
+ catch(e){add('FAIL','visual-regression',e.message);}
+}
+
 // ---------- 5. (Opsional) pindai source ----------
 if (opt.src) {
   const srcDir = path.resolve(opt.src, 'src');
@@ -402,12 +482,19 @@ function finish() {
   lines.push('');
   lines.push(`Ringkasan: ${count('FAIL')} FAIL, ${count('WARN')} WARN, ${count('INFO')} INFO, ${count('OK')} OK`);
   if (sheet) lines.push(`Contact sheet : ${path.relative(process.cwd(), sheet)}`);
+  if (directorEvidence) lines.push('Director review: '+directorEvidence.status+' | '+directorEvidence.pages.length+' color/grayscale pages (manual review required)');
   if (saved.length) lines.push(`Frame ditandai: ${path.relative(process.cwd(), path.join(outDir, 'frames'))}${path.sep} (${saved.join(', ')})`);
   lines.push('Catatan: analisis memakai frame 108x192; ini bukan bukti teks terpotong, kursor tepat sasaran, atau lip-sync.');
   const text = lines.join('\n');
   console.log(text);
   fs.writeFileSync(path.join(outDir, 'report.md'), '```\n' + text + '\n```\n');
-  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, media:{videoCodec:vs?.codec_name??null,pixelFormat:vs?.pix_fmt??null,colorSpace:vs?.color_space??null,colorPrimaries:vs?.color_primaries??null,colorTransfer:vs?.color_transfer??null,audioCodec:as?.codec_name??null,audioSampleRate:Number(as?.sample_rate)||null,videoDuration:vs?.duration!=null?Number(vs.duration):null,audioDuration:as?.duration!=null?Number(as.duration):null,videoStart:vs?.start_time!=null?Number(vs.start_time):null,audioStart:as?.start_time!=null?Number(as.start_time):null,videoStreams:(info.streams??[]).filter(s=>s.codec_type==='video').length,audioStreams:(info.streams??[]).filter(s=>s.codec_type==='audio').length}, results: all, marks, zoneEvidence}, null, 2));
+  const report={video: path.basename(video), width: W0, height: H0, segmentId:segment?.id??null, frameOffset, frames: n, fps, duration, loudness: loud, media:{videoCodec:vs?.codec_name??null,pixelFormat:vs?.pix_fmt??null,colorSpace:vs?.color_space??null,colorPrimaries:vs?.color_primaries??null,colorTransfer:vs?.color_transfer??null,audioCodec:as?.codec_name??null,audioSampleRate:Number(as?.sample_rate)||null,videoDuration:vs?.duration!=null?Number(vs.duration):null,audioDuration:as?.duration!=null?Number(as.duration):null,videoStart:vs?.start_time!=null?Number(vs.start_time):null,audioStart:as?.start_time!=null?Number(as.start_time):null,videoStreams:(info.streams??[]).filter(s=>s.codec_type==='video').length,audioStreams:(info.streams??[]).filter(s=>s.codec_type==='audio').length}, results: all, marks, zoneEvidence, directorEvidence,directorBenchmark,directorRiskProof,visualRegression,reviewBinding:boundReview,creativeDeliveryStatus:boundReview?'REVIEW_PENDING':'NOT_REQUESTED'};
+  if(boundReview){
+   if(JSON.stringify(boundReview)!==JSON.stringify(reviewBinding(ROOT,opt.src,video)))throw Error('Candidate changed during QA');
+   fs.writeFileSync(path.join(outDir,'director-review-template.json'),JSON.stringify(reviewTemplate(report,manifestConfig),null,2));
+   console.log('[REVIEW_PENDING] Technical QA is not creative delivery clearance.');
+  }
+  fs.writeFileSync(path.join(outDir,'report.json'),JSON.stringify(report,null,2));
   const bad = count('FAIL') || (opt.strict && count('WARN'));
   process.exit(bad ? 1 : 0);
 }
