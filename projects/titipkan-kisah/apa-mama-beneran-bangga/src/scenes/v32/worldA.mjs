@@ -227,12 +227,12 @@ s=pyAdd(s,poly([[x,0,pyAdd(zcam,0.06)],[pyAdd(x,0.012),0,pyAdd(zcam,0.06)],[pyAd
 for(xx of [(-2.4),2.4]){
 s=pyAdd(s,poly([[xx,0,pyMax(3.3,pyAdd(zcam,0.06))],[xx,0,8],[xx,2.8,8],[xx,2.8,pyMax(3.3,pyAdd(zcam,0.06))]],(((xx>0))?"#cbbba5":"#e2d3bb")));
 }
-for([pts,fill] of [[[[(-2.1),1.25,7.96],[(-0.5),1.25,7.96],[(-0.5),2.55,7.96],[(-2.1),2.55,7.96]],"#927b63"],[[[(-2.04),1.31,7.94],[(-0.56),1.31,7.94],[(-0.56),2.49,7.94],[(-2.04),2.49,7.94]],"#a7c5d1"]]){
+for([pts,fill] of [[[[(-2.1),1.25,7.96],[(-0.5),1.25,7.96],[(-0.5),2.55,7.96],[(-2.1),2.55,7.96]],"#927b63"],[[[(-2.04),1.31,7.94],[(-0.56),1.31,7.94],[(-0.56),2.49,7.94],[(-2.04),2.49,7.94]],"#c2c0bb"]]){
 s=pyAdd(s,poly(pts,fill));
 }
 if(mode==="family"||mode==="memory"){
  const win=(a,b,h,c)=>poly([[a,1.31,7.935],[b,1.31,7.935],[b,h,7.935],[a,h,7.935]],c);
- s+=win(-2.03,-1.65,1.78,'#a0b4b3')+win(-1.65,-1.15,1.66,'#aebeb6')+win(-1.15,-.80,1.83,'#a1b7b8')+win(-.80,-.57,1.59,'#b5c4bc');
+ s+=win(-2.03,-1.65,1.78,'#b1b0ab')+win(-1.65,-1.15,1.66,'#bcbab6')+win(-1.15,-.80,1.83,'#b4b3ae')+win(-.80,-.57,1.59,'#c2c0bc');
 }
 for(x of [(-1.32)]){
 s=pyAdd(s,poly([[x,1.31,7.92],[pyAdd(x,0.055),1.31,7.92],[pyAdd(x,0.055),2.49,7.92],[x,2.49,7.92]],"#f3e8d5"));
@@ -301,8 +301,9 @@ else s=pyAdd(s,poly([[pyAdd(a,0.09),1.94,7.865],[((c)-(0.09)),1.94,7.865],[((c)-
 if(mode==="family"||mode==="memory"){
  const close=mode==="memory"?1:r(local,16.8,18.5);
  const emotionalWarmth=mode==="family"?.72-.30*r(local,5.75,8):.32-.14*r(local,2.1,4.4);
- s=softenRoom(s,finish?2.3:mode==="family"?2.8:1.45+close*.7,emotionalWarmth);
- s+=emotionalWindow(p,{id:"room-key",window:[-2.04,-.56,1.31,2.49,7.935],target:[-.31,.76,6.43],energy:mode==="family"?.65:.42,warmth:emotionalWarmth,time:t,motes:0});
+ const lebaranAttention=mode==="family"?r(local,6.0,9.3)*(1-.42*r(local,15.0,18.7)):0;
+ s=softenRoom(s,finish?2.3:mode==="family"?2.35+2.1*lebaranAttention:1.45+close*.7,emotionalWarmth,mode==="family"?4.5:2.35);
+ s+=emotionalWindow(p,{id:"room-key",window:[-2.04,-.56,1.31,2.49,7.935],target:[-.31,.76,6.43],energy:mode==="family"?.65-.08*lebaranAttention:.42,warmth:emotionalWarmth,time:t,motes:0});
 }
 const hijabOverlays=[];
 for([x,kind] of (((mode==="memory"))?[pyAt(ACTORS,0)]:ACTORS)){

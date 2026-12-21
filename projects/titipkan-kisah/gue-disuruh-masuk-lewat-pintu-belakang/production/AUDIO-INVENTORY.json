@@ -3,12 +3,74 @@
   "generator": "audio-inventory-v1",
   "slug": "gue-disuruh-masuk-lewat-pintu-belakang",
   "fps": 30,
-  "durationInFrames": 1965,
-  "status": "REVIEW_REQUIRED",
-  "tracks": [],
-  "issues": [
-    "src/components/MusicTrack.tsx:7 Unresolved conditional return"
+  "durationInFrames": 1848,
+  "status": "STATIC_RESOLVED",
+  "tracks": [
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 1683,
+      "sourceStartFrame": 0,
+      "composition": "full",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 166,
+      "sourceStartFrame": 0,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS01",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 363,
+      "sourceStartFrame": 166,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS02",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 218,
+      "sourceStartFrame": 529,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS03",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 304,
+      "sourceStartFrame": 747,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS04",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 240,
+      "sourceStartFrame": 1051,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS05",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "startFrame": 0,
+      "endFrame": 392,
+      "sourceStartFrame": 1291,
+      "composition": "GueDisuruhMasukLewatPintuBelakangS06",
+      "source": "src/components/VoiceoverTrack.tsx",
+      "gain": 1
+    }
   ],
+  "issues": [],
   "assets": [
     {
       "file": "production/sfx-originals/0684.wav",
@@ -23,10 +85,70 @@
       "sha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843"
     },
     {
+      "file": "production/sfx-originals/814365-hq.mp3",
+      "role": "unknown",
+      "bytes": 437232,
+      "sha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de"
+    },
+    {
+      "file": "production/vo-original/S01.mp3",
+      "role": "original",
+      "bytes": 127296,
+      "sha256": "feab5ae51de081a8513014b3eafbe96fb558d5e4a06c91e588eb0722918862bd"
+    },
+    {
+      "file": "production/vo-original/S02.mp3",
+      "role": "original",
+      "bytes": 285120,
+      "sha256": "0d1388883ba3e3911cc2105d718fb7e19697ef2bf279504e6444b616d4e51caf"
+    },
+    {
+      "file": "production/vo-original/S03.mp3",
+      "role": "original",
+      "bytes": 158400,
+      "sha256": "92faf39ce81e3bd7246d5509bee6b4e898a2689a5f1917b93c1db3bec09a81fb"
+    },
+    {
+      "file": "production/vo-original/S04A.mp3",
+      "role": "original",
+      "bytes": 165888,
+      "sha256": "dc0639f086ca43b9f896efd496f076ba802609b6296bd24363e844841a94db4e"
+    },
+    {
+      "file": "production/vo-original/S04B.mp3",
+      "role": "original",
+      "bytes": 39168,
+      "sha256": "628445008b9fe25abee8dd7afd3c13dd4576efbda8cc68bc6c42725486c64021"
+    },
+    {
+      "file": "production/vo-original/S05.mp3",
+      "role": "original",
+      "bytes": 184896,
+      "sha256": "75785fee1d7b3d1149a6d6dbb48b5fd1110aa333dda0a10527b81eb39b60abff"
+    },
+    {
+      "file": "production/vo-original/S06.mp3",
+      "role": "original",
+      "bytes": 288576,
+      "sha256": "d9647d8a59ea82e675384385708d5be90e27f67329e40eb6ffa616e7e238b55e"
+    },
+    {
       "file": "public/audio/music/score-draft.wav",
       "role": "music-path",
       "bytes": 11520044,
       "sha256": "36b4b5c14639c5da1f3f98e67f551a17679ef363098e3e1aa319a67b3ee5044c"
+    },
+    {
+      "file": "public/audio/music/score-retimed.wav",
+      "role": "music-path",
+      "bytes": 10771244,
+      "sha256": "4bf5e58c385e01bbe871366f701d80b55f049859666ee66279298bd91f0c3911"
+    },
+    {
+      "file": "public/audio/sfx/ojol-kitchen-housetone-vo.wav",
+      "role": "sfx-path",
+      "bytes": 1945888,
+      "sha256": "143d41c9d2b7c17414f5063e7cb428981ee25e11390db3e34388052a51777cfb"
     },
     {
       "file": "public/audio/sfx/ojol-kitchen-housetone.wav",
@@ -35,16 +157,64 @@
       "sha256": "a40794164a2764f636979c5d7ae9c021fd2aa2a0f43277efefdeb0ca899519ae"
     },
     {
+      "file": "public/audio/sfx/ojol-night-housetone-vo.wav",
+      "role": "sfx-path",
+      "bytes": 2509088,
+      "sha256": "0936b86583649cda81dec9c9339087ad723f76c47aeda8af3586cf5a2e89db12"
+    },
+    {
       "file": "public/audio/sfx/ojol-night-housetone.wav",
       "role": "sfx-path",
       "bytes": 2496288,
       "sha256": "2d3295b1b744bf3331e8bf036d7b206e90fc4144e36c173ff1f9282b081f3dda"
     },
     {
+      "file": "public/audio/sfx/ojol-s01-footfall-1.wav",
+      "role": "sfx-path",
+      "bytes": 32044,
+      "sha256": "cb527708dfeabe701bd31bdf261f1cf4bb60aa336fb2c664228518a73efb5c54"
+    },
+    {
+      "file": "public/audio/sfx/ojol-s01-footfall-2.wav",
+      "role": "sfx-path",
+      "bytes": 32044,
+      "sha256": "919535715eddb49d3480c1dd6eaf9f9f1a4c3bd359d8652879f4fdf857884f7d"
+    },
+    {
+      "file": "public/audio/sfx/ojol-s01-footfall-3.wav",
+      "role": "sfx-path",
+      "bytes": 32044,
+      "sha256": "2a673c9431e8ab623682dea76040efeaa28dd982412f8af1dbba908fe18ed9d9"
+    },
+    {
+      "file": "public/audio/sfx/ojol-s01-footfall-4.wav",
+      "role": "sfx-path",
+      "bytes": 32044,
+      "sha256": "3a327d44f1eaec9ebbcebd75a68ca0b9e437d8d06064cdd8c8193a4331a15924"
+    },
+    {
+      "file": "public/audio/sfx/ojol-s01-footfall-5.wav",
+      "role": "sfx-path",
+      "bytes": 32044,
+      "sha256": "097641eed6b6be9127daaac904bac16b7b123520641ee1ab2b332172381e0ea0"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-front-vo.wav",
+      "role": "sfx-path",
+      "bytes": 1062874,
+      "sha256": "49bb3dcbdae326daf014f845ee4ce7045dc036bf82b4a7ce73bc9cc51f5455d3"
+    },
+    {
       "file": "public/audio/sfx/ojol-walla-front.wav",
       "role": "sfx-path",
       "bytes": 960474,
-      "sha256": "7d585e44eec9fddc99e27c72fe603822316bb6f9432596af10be815b04a84d67"
+      "sha256": "42c08f481b106e252dc981132c9b9fb9a43ddbe174faddae41e6cc5dee24d20b"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-inside-vo.wav",
+      "role": "sfx-path",
+      "bytes": 2323674,
+      "sha256": "8006dfb6cf9d9d77ecd3d2df1bda10e7ea364f7f5ed33f9dc9f5552396b490dc"
     },
     {
       "file": "public/audio/sfx/ojol-walla-inside.wav",
@@ -53,16 +223,34 @@
       "sha256": "353fb7baa8d6e2e2850f47bd95edcfd946516326a5ed8f24899f9a131e028c5b"
     },
     {
+      "file": "public/audio/sfx/ojol-walla-rear-vo.wav",
+      "role": "sfx-path",
+      "bytes": 621274,
+      "sha256": "90d7cd8a90be5497446b9ded0a75a64043b5973571b439e1fae6d9d1fbc6b6f0"
+    },
+    {
       "file": "public/audio/sfx/ojol-walla-rear.wav",
       "role": "sfx-path",
       "bytes": 742874,
       "sha256": "d7fcbab53e867c4d554ad87d5d62a4875be64ca548d98706c1fd4e8e11ec2fb1"
     },
     {
+      "file": "public/audio/sfx/ojol-walla-side-vo.wav",
+      "role": "sfx-path",
+      "bytes": 499674,
+      "sha256": "842ba3bd85fe12ffe32381c1723d35993b6b2c5b28c0ab88a8b5564c859d7dda"
+    },
+    {
       "file": "public/audio/sfx/ojol-walla-side.wav",
       "role": "sfx-path",
       "bytes": 672474,
       "sha256": "cc659fc22d99d3a6cf721686ef6c9b689999743c156811806de620aac594a917"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-threshold-vo.wav",
+      "role": "sfx-path",
+      "bytes": 275674,
+      "sha256": "8af1eb3ce8da0db0c6a5f27e6e356ddcbe1d41300d5b4755894db76c781b276c"
     },
     {
       "file": "public/audio/sfx/ojol-walla-threshold.wav",
@@ -75,6 +263,18 @@
       "role": "sfx-path",
       "bytes": 720044,
       "sha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a"
+    },
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "role": "active-vo",
+      "bytes": 5385644,
+      "sha256": "2ee4c34d8aec360b0a1f8530f0d9783ca35cde1815b9d0f9bfc8b2ccf00ce3ae",
+      "media": {
+        "durationMs": 56100,
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "pcm_s16le"
+      }
     }
   ]
 }

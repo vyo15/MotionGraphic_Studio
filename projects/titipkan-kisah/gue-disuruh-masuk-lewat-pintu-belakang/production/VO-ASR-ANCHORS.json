@@ -1,0 +1,2593 @@
+{
+  "status": "REVIEW_ONLY",
+  "provider": "local whisper.cpp multilingual small, Indonesian; raw token anchors are approximate and checked against silence, no final word ACC",
+  "source": {
+    "S01": [
+      {
+        "text": " gue disuruh masuk lewat pintu belakang,",
+        "offsets": {
+          "from": 0,
+          "to": 3090
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 20,
+              "to": 210
+            },
+            "p": 0.364057
+          },
+          {
+            "text": " dis",
+            "offsets": {
+              "from": 210,
+              "to": 380
+            },
+            "p": 0.941291
+          },
+          {
+            "text": "ur",
+            "offsets": {
+              "from": 430,
+              "to": 560
+            },
+            "p": 0.989451
+          },
+          {
+            "text": "uh",
+            "offsets": {
+              "from": 560,
+              "to": 690
+            },
+            "p": 0.974862
+          },
+          {
+            "text": " masuk",
+            "offsets": {
+              "from": 700,
+              "to": 840
+            },
+            "p": 0.9974
+          },
+          {
+            "text": " le",
+            "offsets": {
+              "from": 1060,
+              "to": 1190
+            },
+            "p": 0.961805
+          },
+          {
+            "text": "wat",
+            "offsets": {
+              "from": 1190,
+              "to": 1250
+            },
+            "p": 0.988459
+          },
+          {
+            "text": " pint",
+            "offsets": {
+              "from": 1410,
+              "to": 1680
+            },
+            "p": 0.99463
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 1680,
+              "to": 1750
+            },
+            "p": 0.999859
+          },
+          {
+            "text": " bel",
+            "offsets": {
+              "from": 1750,
+              "to": 1960
+            },
+            "p": 0.993168
+          },
+          {
+            "text": "ak",
+            "offsets": {
+              "from": 1960,
+              "to": 2100
+            },
+            "p": 0.995604
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 2100,
+              "to": 2150
+            },
+            "p": 0.999234
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 2310,
+              "to": 2640
+            },
+            "p": 0.263871
+          }
+        ]
+      },
+      {
+        "text": " padahal gue datang buat jemput isteri",
+        "offsets": {
+          "from": 3090,
+          "to": 5030
+        },
+        "tokens": [
+          {
+            "text": " pad",
+            "offsets": {
+              "from": 3090,
+              "to": 3120
+            },
+            "p": 0.495834
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 3120,
+              "to": 3440
+            },
+            "p": 0.998993
+          },
+          {
+            "text": "al",
+            "offsets": {
+              "from": 3440,
+              "to": 3640
+            },
+            "p": 0.999575
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 3840,
+              "to": 3930
+            },
+            "p": 0.88442
+          },
+          {
+            "text": " dat",
+            "offsets": {
+              "from": 3930,
+              "to": 4080
+            },
+            "p": 0.990783
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 4080,
+              "to": 4230
+            },
+            "p": 0.930034
+          },
+          {
+            "text": " buat",
+            "offsets": {
+              "from": 4230,
+              "to": 4420
+            },
+            "p": 0.927868
+          },
+          {
+            "text": " j",
+            "offsets": {
+              "from": 4480,
+              "to": 4480
+            },
+            "p": 0.819525
+          },
+          {
+            "text": "em",
+            "offsets": {
+              "from": 4490,
+              "to": 4580
+            },
+            "p": 0.917818
+          },
+          {
+            "text": "put",
+            "offsets": {
+              "from": 4580,
+              "to": 4670
+            },
+            "p": 0.999089
+          },
+          {
+            "text": " is",
+            "offsets": {
+              "from": 4740,
+              "to": 4810
+            },
+            "p": 0.67039
+          },
+          {
+            "text": "teri",
+            "offsets": {
+              "from": 4880,
+              "to": 5030
+            },
+            "p": 0.601809
+          }
+        ]
+      },
+      {
+        "text": " gue.",
+        "offsets": {
+          "from": 5030,
+          "to": 5360
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 5030,
+              "to": 5180
+            },
+            "p": 0.988028
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 5180,
+              "to": 5220
+            },
+            "p": 0.541443
+          }
+        ]
+      }
+    ],
+    "S02": [
+      {
+        "text": " Waktu itu kami baru setahun nikah",
+        "offsets": {
+          "from": 0,
+          "to": 2790
+        },
+        "tokens": [
+          {
+            "text": " W",
+            "offsets": {
+              "from": 50,
+              "to": 70
+            },
+            "p": 0.720664
+          },
+          {
+            "text": "aktu",
+            "offsets": {
+              "from": 70,
+              "to": 350
+            },
+            "p": 0.989581
+          },
+          {
+            "text": " itu",
+            "offsets": {
+              "from": 350,
+              "to": 500
+            },
+            "p": 0.991872
+          },
+          {
+            "text": " kami",
+            "offsets": {
+              "from": 560,
+              "to": 840
+            },
+            "p": 0.926334
+          },
+          {
+            "text": " baru",
+            "offsets": {
+              "from": 840,
+              "to": 1110
+            },
+            "p": 0.990033
+          },
+          {
+            "text": " set",
+            "offsets": {
+              "from": 1200,
+              "to": 1330
+            },
+            "p": 0.96139
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 1330,
+              "to": 1470
+            },
+            "p": 0.843063
+          },
+          {
+            "text": "un",
+            "offsets": {
+              "from": 1470,
+              "to": 1580
+            },
+            "p": 0.997303
+          },
+          {
+            "text": " nik",
+            "offsets": {
+              "from": 1690,
+              "to": 1820
+            },
+            "p": 0.992609
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 1820,
+              "to": 1860
+            },
+            "p": 0.999458
+          }
+        ]
+      },
+      {
+        "text": " dan gue masih kerja jadi ojol.",
+        "offsets": {
+          "from": 2790,
+          "to": 4480
+        },
+        "tokens": [
+          {
+            "text": " dan",
+            "offsets": {
+              "from": 2790,
+              "to": 3000
+            },
+            "p": 0.449441
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 3000,
+              "to": 3200
+            },
+            "p": 0.61424
+          },
+          {
+            "text": " masih",
+            "offsets": {
+              "from": 3200,
+              "to": 3530
+            },
+            "p": 0.993483
+          },
+          {
+            "text": " ker",
+            "offsets": {
+              "from": 3530,
+              "to": 3730
+            },
+            "p": 0.993065
+          },
+          {
+            "text": "ja",
+            "offsets": {
+              "from": 3730,
+              "to": 3860
+            },
+            "p": 0.994824
+          },
+          {
+            "text": " jadi",
+            "offsets": {
+              "from": 3860,
+              "to": 4120
+            },
+            "p": 0.980333
+          },
+          {
+            "text": " o",
+            "offsets": {
+              "from": 4120,
+              "to": 4180
+            },
+            "p": 0.863701
+          },
+          {
+            "text": "j",
+            "offsets": {
+              "from": 4180,
+              "to": 4210
+            },
+            "p": 0.793357
+          },
+          {
+            "text": "ol",
+            "offsets": {
+              "from": 4230,
+              "to": 4240
+            },
+            "p": 0.998207
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 4240,
+              "to": 4480
+            },
+            "p": 0.740069
+          }
+        ]
+      },
+      {
+        "text": " Hari itu mertua gue ngadain acara",
+        "offsets": {
+          "from": 4480,
+          "to": 7280
+        },
+        "tokens": [
+          {
+            "text": " Hari",
+            "offsets": {
+              "from": 4480,
+              "to": 4880
+            },
+            "p": 0.965217
+          },
+          {
+            "text": " itu",
+            "offsets": {
+              "from": 4880,
+              "to": 5180
+            },
+            "p": 0.989162
+          },
+          {
+            "text": " m",
+            "offsets": {
+              "from": 5180,
+              "to": 5280
+            },
+            "p": 0.809917
+          },
+          {
+            "text": "ert",
+            "offsets": {
+              "from": 5280,
+              "to": 5520
+            },
+            "p": 0.971517
+          },
+          {
+            "text": "ua",
+            "offsets": {
+              "from": 5730,
+              "to": 5780
+            },
+            "p": 0.885517
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 5780,
+              "to": 6080
+            },
+            "p": 0.980488
+          },
+          {
+            "text": " ng",
+            "offsets": {
+              "from": 6080,
+              "to": 6210
+            },
+            "p": 0.976181
+          },
+          {
+            "text": "ad",
+            "offsets": {
+              "from": 6290,
+              "to": 6470
+            },
+            "p": 0.911049
+          },
+          {
+            "text": "ain",
+            "offsets": {
+              "from": 6480,
+              "to": 6770
+            },
+            "p": 0.984363
+          },
+          {
+            "text": " ac",
+            "offsets": {
+              "from": 6780,
+              "to": 6980
+            },
+            "p": 0.986257
+          },
+          {
+            "text": "ara",
+            "offsets": {
+              "from": 6980,
+              "to": 7280
+            },
+            "p": 0.998862
+          }
+        ]
+      },
+      {
+        "text": " di rumah, ngundang teman-teman",
+        "offsets": {
+          "from": 7280,
+          "to": 9380
+        },
+        "tokens": [
+          {
+            "text": " di",
+            "offsets": {
+              "from": 7280,
+              "to": 7470
+            },
+            "p": 0.89077
+          },
+          {
+            "text": " rumah",
+            "offsets": {
+              "from": 7470,
+              "to": 7740
+            },
+            "p": 0.99938
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 7740,
+              "to": 8130
+            },
+            "p": 0.476765
+          },
+          {
+            "text": " ng",
+            "offsets": {
+              "from": 8130,
+              "to": 8260
+            },
+            "p": 0.84093
+          },
+          {
+            "text": "und",
+            "offsets": {
+              "from": 8440,
+              "to": 8460
+            },
+            "p": 0.805759
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 8460,
+              "to": 8660
+            },
+            "p": 0.997904
+          },
+          {
+            "text": " tem",
+            "offsets": {
+              "from": 8660,
+              "to": 8860
+            },
+            "p": 0.996692
+          },
+          {
+            "text": "an",
+            "offsets": {
+              "from": 8860,
+              "to": 8990
+            },
+            "p": 0.682042
+          },
+          {
+            "text": "-",
+            "offsets": {
+              "from": 8990,
+              "to": 9040
+            },
+            "p": 0.959512
+          },
+          {
+            "text": "t",
+            "offsets": {
+              "from": 9090,
+              "to": 9110
+            },
+            "p": 0.930523
+          },
+          {
+            "text": "eman",
+            "offsets": {
+              "from": 9110,
+              "to": 9380
+            },
+            "p": 0.932584
+          }
+        ]
+      },
+      {
+        "text": " kantornya, gue baru selesai narik.",
+        "offsets": {
+          "from": 9380,
+          "to": 11980
+        },
+        "tokens": [
+          {
+            "text": " kant",
+            "offsets": {
+              "from": 9380,
+              "to": 9640
+            },
+            "p": 0.99172
+          },
+          {
+            "text": "or",
+            "offsets": {
+              "from": 9650,
+              "to": 9780
+            },
+            "p": 0.808559
+          },
+          {
+            "text": "nya",
+            "offsets": {
+              "from": 9780,
+              "to": 9900
+            },
+            "p": 0.965548
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 9900,
+              "to": 10120
+            },
+            "p": 0.209178
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 10120,
+              "to": 10370
+            },
+            "p": 0.820325
+          },
+          {
+            "text": " baru",
+            "offsets": {
+              "from": 10700,
+              "to": 10700
+            },
+            "p": 0.997208
+          },
+          {
+            "text": " sel",
+            "offsets": {
+              "from": 10820,
+              "to": 10950
+            },
+            "p": 0.992942
+          },
+          {
+            "text": "es",
+            "offsets": {
+              "from": 10950,
+              "to": 11110
+            },
+            "p": 0.968019
+          },
+          {
+            "text": "ai",
+            "offsets": {
+              "from": 11110,
+              "to": 11270
+            },
+            "p": 0.922567
+          },
+          {
+            "text": " nar",
+            "offsets": {
+              "from": 11270,
+              "to": 11520
+            },
+            "p": 0.735323
+          },
+          {
+            "text": "ik",
+            "offsets": {
+              "from": 11520,
+              "to": 11670
+            },
+            "p": 0.993233
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 11670,
+              "to": 11780
+            },
+            "p": 0.927331
+          }
+        ]
+      }
+    ],
+    "S03": [
+      {
+        "text": " Pas mau masuk, gue malah disuruh",
+        "offsets": {
+          "from": 0,
+          "to": 1570
+        },
+        "tokens": [
+          {
+            "text": " Pas",
+            "offsets": {
+              "from": 80,
+              "to": 160
+            },
+            "p": 0.589935
+          },
+          {
+            "text": " mau",
+            "offsets": {
+              "from": 220,
+              "to": 340
+            },
+            "p": 0.98819
+          },
+          {
+            "text": " masuk",
+            "offsets": {
+              "from": 340,
+              "to": 620
+            },
+            "p": 0.99735
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 620,
+              "to": 680
+            },
+            "p": 0.700996
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 870,
+              "to": 900
+            },
+            "p": 0.809345
+          },
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 900,
+              "to": 1070
+            },
+            "p": 0.958383
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 1070,
+              "to": 1180
+            },
+            "p": 0.999028
+          },
+          {
+            "text": " dis",
+            "offsets": {
+              "from": 1180,
+              "to": 1350
+            },
+            "p": 0.954269
+          },
+          {
+            "text": "ur",
+            "offsets": {
+              "from": 1350,
+              "to": 1460
+            },
+            "p": 0.989495
+          },
+          {
+            "text": "uh",
+            "offsets": {
+              "from": 1460,
+              "to": 1570
+            },
+            "p": 0.982313
+          }
+        ]
+      },
+      {
+        "text": " lewat belakang, kata mertua gue,",
+        "offsets": {
+          "from": 1570,
+          "to": 3640
+        },
+        "tokens": [
+          {
+            "text": " le",
+            "offsets": {
+              "from": 1570,
+              "to": 1670
+            },
+            "p": 0.994898
+          },
+          {
+            "text": "wat",
+            "offsets": {
+              "from": 1770,
+              "to": 1850
+            },
+            "p": 0.994693
+          },
+          {
+            "text": " bel",
+            "offsets": {
+              "from": 1850,
+              "to": 2020
+            },
+            "p": 0.995782
+          },
+          {
+            "text": "ak",
+            "offsets": {
+              "from": 2020,
+              "to": 2130
+            },
+            "p": 0.997919
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 2130,
+              "to": 2210
+            },
+            "p": 0.999619
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 2460,
+              "to": 2510
+            },
+            "p": 0.430018
+          },
+          {
+            "text": " k",
+            "offsets": {
+              "from": 2510,
+              "to": 2520
+            },
+            "p": 0.865417
+          },
+          {
+            "text": "ata",
+            "offsets": {
+              "from": 2600,
+              "to": 2780
+            },
+            "p": 0.999304
+          },
+          {
+            "text": " m",
+            "offsets": {
+              "from": 2850,
+              "to": 2870
+            },
+            "p": 0.862516
+          },
+          {
+            "text": "ert",
+            "offsets": {
+              "from": 2870,
+              "to": 3090
+            },
+            "p": 0.936354
+          },
+          {
+            "text": "ua",
+            "offsets": {
+              "from": 3090,
+              "to": 3240
+            },
+            "p": 0.899318
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 3240,
+              "to": 3330
+            },
+            "p": 0.994304
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 3600,
+              "to": 3600
+            },
+            "p": 0.751362
+          }
+        ]
+      },
+      {
+        "text": " dia malu kalau temen-temennya tahu",
+        "offsets": {
+          "from": 3640,
+          "to": 5180
+        },
+        "tokens": [
+          {
+            "text": " dia",
+            "offsets": {
+              "from": 3640,
+              "to": 3760
+            },
+            "p": 0.74855
+          },
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 3760,
+              "to": 3920
+            },
+            "p": 0.934091
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 3920,
+              "to": 3970
+            },
+            "p": 0.996326
+          },
+          {
+            "text": " kalau",
+            "offsets": {
+              "from": 3970,
+              "to": 4240
+            },
+            "p": 0.688748
+          },
+          {
+            "text": " tem",
+            "offsets": {
+              "from": 4240,
+              "to": 4350
+            },
+            "p": 0.98709
+          },
+          {
+            "text": "en",
+            "offsets": {
+              "from": 4410,
+              "to": 4500
+            },
+            "p": 0.38376
+          },
+          {
+            "text": "-",
+            "offsets": {
+              "from": 4500,
+              "to": 4550
+            },
+            "p": 0.932512
+          },
+          {
+            "text": "t",
+            "offsets": {
+              "from": 4550,
+              "to": 4580
+            },
+            "p": 0.817122
+          },
+          {
+            "text": "emen",
+            "offsets": {
+              "from": 4630,
+              "to": 4810
+            },
+            "p": 0.916551
+          },
+          {
+            "text": "nya",
+            "offsets": {
+              "from": 4810,
+              "to": 4970
+            },
+            "p": 0.678382
+          },
+          {
+            "text": " tahu",
+            "offsets": {
+              "from": 4970,
+              "to": 5180
+            },
+            "p": 0.693894
+          }
+        ]
+      },
+      {
+        "text": " anaknya nikah sama ojol.",
+        "offsets": {
+          "from": 5180,
+          "to": 6480
+        },
+        "tokens": [
+          {
+            "text": " anak",
+            "offsets": {
+              "from": 5180,
+              "to": 5300
+            },
+            "p": 0.982487
+          },
+          {
+            "text": "nya",
+            "offsets": {
+              "from": 5390,
+              "to": 5550
+            },
+            "p": 0.951631
+          },
+          {
+            "text": " nik",
+            "offsets": {
+              "from": 5550,
+              "to": 5590
+            },
+            "p": 0.97467
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 5710,
+              "to": 5800
+            },
+            "p": 0.999649
+          },
+          {
+            "text": " sama",
+            "offsets": {
+              "from": 5860,
+              "to": 6020
+            },
+            "p": 0.962778
+          },
+          {
+            "text": " o",
+            "offsets": {
+              "from": 6020,
+              "to": 6070
+            },
+            "p": 0.705444
+          },
+          {
+            "text": "j",
+            "offsets": {
+              "from": 6070,
+              "to": 6120
+            },
+            "p": 0.86814
+          },
+          {
+            "text": "ol",
+            "offsets": {
+              "from": 6120,
+              "to": 6220
+            },
+            "p": 0.997975
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 6220,
+              "to": 6390
+            },
+            "p": 0.575516
+          }
+        ]
+      }
+    ],
+    "S04A": [
+      {
+        "text": " gue diam, terus nunggu di dapur",
+        "offsets": {
+          "from": 0,
+          "to": 1720
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 50,
+              "to": 190
+            },
+            "p": 0.464831
+          },
+          {
+            "text": " diam",
+            "offsets": {
+              "from": 190,
+              "to": 440
+            },
+            "p": 0.984209
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 440,
+              "to": 560
+            },
+            "p": 0.508101
+          },
+          {
+            "text": " terus",
+            "offsets": {
+              "from": 560,
+              "to": 870
+            },
+            "p": 0.977158
+          },
+          {
+            "text": " n",
+            "offsets": {
+              "from": 920,
+              "to": 930
+            },
+            "p": 0.901996
+          },
+          {
+            "text": "ung",
+            "offsets": {
+              "from": 930,
+              "to": 1120
+            },
+            "p": 0.994363
+          },
+          {
+            "text": "gu",
+            "offsets": {
+              "from": 1120,
+              "to": 1240
+            },
+            "p": 0.999079
+          },
+          {
+            "text": " di",
+            "offsets": {
+              "from": 1240,
+              "to": 1340
+            },
+            "p": 0.613471
+          },
+          {
+            "text": " d",
+            "offsets": {
+              "from": 1420,
+              "to": 1420
+            },
+            "p": 0.912879
+          },
+          {
+            "text": "ap",
+            "offsets": {
+              "from": 1430,
+              "to": 1540
+            },
+            "p": 0.991459
+          },
+          {
+            "text": "ur",
+            "offsets": {
+              "from": 1540,
+              "to": 1590
+            },
+            "p": 0.999255
+          }
+        ]
+      },
+      {
+        "text": " salah satu tamu masuk dan nanya",
+        "offsets": {
+          "from": 1720,
+          "to": 3550
+        },
+        "tokens": [
+          {
+            "text": " salah",
+            "offsets": {
+              "from": 1910,
+              "to": 2070
+            },
+            "p": 0.991119
+          },
+          {
+            "text": " satu",
+            "offsets": {
+              "from": 2070,
+              "to": 2350
+            },
+            "p": 0.937771
+          },
+          {
+            "text": " tam",
+            "offsets": {
+              "from": 2350,
+              "to": 2560
+            },
+            "p": 0.873201
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 2560,
+              "to": 2630
+            },
+            "p": 0.99911
+          },
+          {
+            "text": " masuk",
+            "offsets": {
+              "from": 2630,
+              "to": 2950
+            },
+            "p": 0.994457
+          },
+          {
+            "text": " dan",
+            "offsets": {
+              "from": 3040,
+              "to": 3210
+            },
+            "p": 0.865961
+          },
+          {
+            "text": " n",
+            "offsets": {
+              "from": 3210,
+              "to": 3280
+            },
+            "p": 0.890514
+          },
+          {
+            "text": "anya",
+            "offsets": {
+              "from": 3280,
+              "to": 3550
+            },
+            "p": 0.995429
+          }
+        ]
+      },
+      {
+        "text": " gue siapa",
+        "offsets": {
+          "from": 3550,
+          "to": 4120
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 3550,
+              "to": 3740
+            },
+            "p": 0.978379
+          },
+          {
+            "text": " si",
+            "offsets": {
+              "from": 3820,
+              "to": 3900
+            },
+            "p": 0.965954
+          },
+          {
+            "text": "apa",
+            "offsets": {
+              "from": 3900,
+              "to": 4010
+            },
+            "p": 0.9911
+          }
+        ]
+      },
+      {
+        "text": " belum sempat gue jawab, mertua gue",
+        "offsets": {
+          "from": 4120,
+          "to": 6180
+        },
+        "tokens": [
+          {
+            "text": " belum",
+            "offsets": {
+              "from": 4310,
+              "to": 4480
+            },
+            "p": 0.949099
+          },
+          {
+            "text": " se",
+            "offsets": {
+              "from": 4480,
+              "to": 4570
+            },
+            "p": 0.992664
+          },
+          {
+            "text": "mp",
+            "offsets": {
+              "from": 4630,
+              "to": 4740
+            },
+            "p": 0.991471
+          },
+          {
+            "text": "at",
+            "offsets": {
+              "from": 4810,
+              "to": 4880
+            },
+            "p": 0.986858
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 4950,
+              "to": 5120
+            },
+            "p": 0.93411
+          },
+          {
+            "text": " jaw",
+            "offsets": {
+              "from": 5120,
+              "to": 5340
+            },
+            "p": 0.9417
+          },
+          {
+            "text": "ab",
+            "offsets": {
+              "from": 5340,
+              "to": 5400
+            },
+            "p": 0.996521
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 5560,
+              "to": 5640
+            },
+            "p": 0.744173
+          },
+          {
+            "text": " m",
+            "offsets": {
+              "from": 5640,
+              "to": 5700
+            },
+            "p": 0.920764
+          },
+          {
+            "text": "ert",
+            "offsets": {
+              "from": 5700,
+              "to": 5880
+            },
+            "p": 0.951548
+          },
+          {
+            "text": "ua",
+            "offsets": {
+              "from": 5880,
+              "to": 5990
+            },
+            "p": 0.931296
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 6000,
+              "to": 6180
+            },
+            "p": 0.981693
+          }
+        ]
+      },
+      {
+        "text": " udah bilang",
+        "offsets": {
+          "from": 6180,
+          "to": 6840
+        },
+        "tokens": [
+          {
+            "text": " udah",
+            "offsets": {
+              "from": 6180,
+              "to": 6430
+            },
+            "p": 0.965204
+          },
+          {
+            "text": " bilang",
+            "offsets": {
+              "from": 6430,
+              "to": 6760
+            },
+            "p": 0.997832
+          }
+        ]
+      }
+    ],
+    "S04B": [
+      {
+        "text": " Dia cuma tukang nganter makanan.",
+        "offsets": {
+          "from": 0,
+          "to": 1600
+        },
+        "tokens": [
+          {
+            "text": " Dia",
+            "offsets": {
+              "from": 50,
+              "to": 160
+            },
+            "p": 0.669275
+          },
+          {
+            "text": " cuma",
+            "offsets": {
+              "from": 160,
+              "to": 370
+            },
+            "p": 0.897085
+          },
+          {
+            "text": " t",
+            "offsets": {
+              "from": 370,
+              "to": 400
+            },
+            "p": 0.829526
+          },
+          {
+            "text": "uk",
+            "offsets": {
+              "from": 480,
+              "to": 500
+            },
+            "p": 0.996826
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 570,
+              "to": 670
+            },
+            "p": 0.955691
+          },
+          {
+            "text": " n",
+            "offsets": {
+              "from": 670,
+              "to": 720
+            },
+            "p": 0.0928327
+          },
+          {
+            "text": "gan",
+            "offsets": {
+              "from": 720,
+              "to": 840
+            },
+            "p": 0.529956
+          },
+          {
+            "text": "ter",
+            "offsets": {
+              "from": 890,
+              "to": 1020
+            },
+            "p": 0.941595
+          },
+          {
+            "text": " mak",
+            "offsets": {
+              "from": 1020,
+              "to": 1180
+            },
+            "p": 0.898807
+          },
+          {
+            "text": "anan",
+            "offsets": {
+              "from": 1180,
+              "to": 1390
+            },
+            "p": 0.999714
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 1390,
+              "to": 1460
+            },
+            "p": 0.528027
+          }
+        ]
+      }
+    ],
+    "S05": [
+      {
+        "text": " yang bikin gue sakit hati, istri",
+        "offsets": {
+          "from": 0,
+          "to": 1890
+        },
+        "tokens": [
+          {
+            "text": " yang",
+            "offsets": {
+              "from": 50,
+              "to": 270
+            },
+            "p": 0.438357
+          },
+          {
+            "text": " bik",
+            "offsets": {
+              "from": 270,
+              "to": 470
+            },
+            "p": 0.59409
+          },
+          {
+            "text": "in",
+            "offsets": {
+              "from": 470,
+              "to": 600
+            },
+            "p": 0.999357
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 600,
+              "to": 770
+            },
+            "p": 0.821702
+          },
+          {
+            "text": " sak",
+            "offsets": {
+              "from": 830,
+              "to": 1000
+            },
+            "p": 0.995116
+          },
+          {
+            "text": "it",
+            "offsets": {
+              "from": 1000,
+              "to": 1050
+            },
+            "p": 0.999647
+          },
+          {
+            "text": " hat",
+            "offsets": {
+              "from": 1150,
+              "to": 1310
+            },
+            "p": 0.990286
+          },
+          {
+            "text": "i",
+            "offsets": {
+              "from": 1440,
+              "to": 1440
+            },
+            "p": 0.999962
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 1530,
+              "to": 1570
+            },
+            "p": 0.516607
+          },
+          {
+            "text": " ist",
+            "offsets": {
+              "from": 1570,
+              "to": 1760
+            },
+            "p": 0.775392
+          },
+          {
+            "text": "ri",
+            "offsets": {
+              "from": 1760,
+              "to": 1890
+            },
+            "p": 0.995232
+          }
+        ]
+      },
+      {
+        "text": " gue ada di situ, dia juga diam.",
+        "offsets": {
+          "from": 1890,
+          "to": 3760
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 1890,
+              "to": 2080
+            },
+            "p": 0.978922
+          },
+          {
+            "text": " ada",
+            "offsets": {
+              "from": 2080,
+              "to": 2270
+            },
+            "p": 0.981351
+          },
+          {
+            "text": " di",
+            "offsets": {
+              "from": 2270,
+              "to": 2320
+            },
+            "p": 0.438979
+          },
+          {
+            "text": " situ",
+            "offsets": {
+              "from": 2400,
+              "to": 2540
+            },
+            "p": 0.984722
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 2700,
+              "to": 2710
+            },
+            "p": 0.271279
+          },
+          {
+            "text": " dia",
+            "offsets": {
+              "from": 2880,
+              "to": 2940
+            },
+            "p": 0.673963
+          },
+          {
+            "text": " juga",
+            "offsets": {
+              "from": 2940,
+              "to": 3220
+            },
+            "p": 0.993719
+          },
+          {
+            "text": " diam",
+            "offsets": {
+              "from": 3260,
+              "to": 3520
+            },
+            "p": 0.95591
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 3520,
+              "to": 3580
+            },
+            "p": 0.595696
+          }
+        ]
+      },
+      {
+        "text": " Dari hasil narik, gue selalu usahain",
+        "offsets": {
+          "from": 3760,
+          "to": 6240
+        },
+        "tokens": [
+          {
+            "text": " D",
+            "offsets": {
+              "from": 3770,
+              "to": 3770
+            },
+            "p": 0.850274
+          },
+          {
+            "text": "ari",
+            "offsets": {
+              "from": 3770,
+              "to": 4060
+            },
+            "p": 0.999636
+          },
+          {
+            "text": " has",
+            "offsets": {
+              "from": 4060,
+              "to": 4270
+            },
+            "p": 0.978349
+          },
+          {
+            "text": "il",
+            "offsets": {
+              "from": 4300,
+              "to": 4440
+            },
+            "p": 0.997579
+          },
+          {
+            "text": " nar",
+            "offsets": {
+              "from": 4440,
+              "to": 4670
+            },
+            "p": 0.415082
+          },
+          {
+            "text": "ik",
+            "offsets": {
+              "from": 4670,
+              "to": 4820
+            },
+            "p": 0.991936
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 4820,
+              "to": 4970
+            },
+            "p": 0.593891
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 5110,
+              "to": 5200
+            },
+            "p": 0.968753
+          },
+          {
+            "text": " sel",
+            "offsets": {
+              "from": 5200,
+              "to": 5400
+            },
+            "p": 0.997251
+          },
+          {
+            "text": "alu",
+            "offsets": {
+              "from": 5490,
+              "to": 5660
+            },
+            "p": 0.998896
+          },
+          {
+            "text": " us",
+            "offsets": {
+              "from": 5660,
+              "to": 5780
+            },
+            "p": 0.996092
+          },
+          {
+            "text": "ah",
+            "offsets": {
+              "from": 5960,
+              "to": 5960
+            },
+            "p": 0.983708
+          },
+          {
+            "text": "ain",
+            "offsets": {
+              "from": 6030,
+              "to": 6170
+            },
+            "p": 0.968217
+          }
+        ]
+      },
+      {
+        "text": " buat nafkahin dia.",
+        "offsets": {
+          "from": 6240,
+          "to": 7720
+        },
+        "tokens": [
+          {
+            "text": " buat",
+            "offsets": {
+              "from": 6240,
+              "to": 6500
+            },
+            "p": 0.949711
+          },
+          {
+            "text": " na",
+            "offsets": {
+              "from": 6500,
+              "to": 6640
+            },
+            "p": 0.708301
+          },
+          {
+            "text": "f",
+            "offsets": {
+              "from": 6640,
+              "to": 6720
+            },
+            "p": 0.992816
+          },
+          {
+            "text": "kah",
+            "offsets": {
+              "from": 6720,
+              "to": 6950
+            },
+            "p": 0.959962
+          },
+          {
+            "text": "in",
+            "offsets": {
+              "from": 6950,
+              "to": 7100
+            },
+            "p": 0.983648
+          },
+          {
+            "text": " dia",
+            "offsets": {
+              "from": 7100,
+              "to": 7330
+            },
+            "p": 0.993792
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 7330,
+              "to": 7590
+            },
+            "p": 0.95603
+          }
+        ]
+      }
+    ],
+    "S06": [
+      {
+        "text": " malamnya gue pulang sendiri, istri",
+        "offsets": {
+          "from": 0,
+          "to": 2450
+        },
+        "tokens": [
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 60,
+              "to": 250
+            },
+            "p": 0.383072
+          },
+          {
+            "text": "am",
+            "offsets": {
+              "from": 250,
+              "to": 410
+            },
+            "p": 0.981491
+          },
+          {
+            "text": "nya",
+            "offsets": {
+              "from": 410,
+              "to": 600
+            },
+            "p": 0.951854
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 690,
+              "to": 900
+            },
+            "p": 0.797736
+          },
+          {
+            "text": " pul",
+            "offsets": {
+              "from": 900,
+              "to": 1150
+            },
+            "p": 0.995526
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 1150,
+              "to": 1360
+            },
+            "p": 0.999514
+          },
+          {
+            "text": " sendiri",
+            "offsets": {
+              "from": 1360,
+              "to": 1410
+            },
+            "p": 0.994569
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 2130,
+              "to": 2130
+            },
+            "p": 0.348506
+          },
+          {
+            "text": " ist",
+            "offsets": {
+              "from": 2270,
+              "to": 2320
+            },
+            "p": 0.662291
+          },
+          {
+            "text": "ri",
+            "offsets": {
+              "from": 2320,
+              "to": 2450
+            },
+            "p": 0.995634
+          }
+        ]
+      },
+      {
+        "text": " gue nyusul sambil nangis dan minta",
+        "offsets": {
+          "from": 2450,
+          "to": 4390
+        },
+        "tokens": [
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 2450,
+              "to": 2640
+            },
+            "p": 0.993203
+          },
+          {
+            "text": " ny",
+            "offsets": {
+              "from": 2640,
+              "to": 2770
+            },
+            "p": 0.814225
+          },
+          {
+            "text": "us",
+            "offsets": {
+              "from": 2770,
+              "to": 2900
+            },
+            "p": 0.992865
+          },
+          {
+            "text": "ul",
+            "offsets": {
+              "from": 2900,
+              "to": 2930
+            },
+            "p": 0.896449
+          },
+          {
+            "text": " samb",
+            "offsets": {
+              "from": 3030,
+              "to": 3290
+            },
+            "p": 0.994824
+          },
+          {
+            "text": "il",
+            "offsets": {
+              "from": 3290,
+              "to": 3420
+            },
+            "p": 0.999199
+          },
+          {
+            "text": " n",
+            "offsets": {
+              "from": 3420,
+              "to": 3480
+            },
+            "p": 0.968294
+          },
+          {
+            "text": "ang",
+            "offsets": {
+              "from": 3480,
+              "to": 3670
+            },
+            "p": 0.991957
+          },
+          {
+            "text": "is",
+            "offsets": {
+              "from": 3670,
+              "to": 3740
+            },
+            "p": 0.999802
+          },
+          {
+            "text": " dan",
+            "offsets": {
+              "from": 3850,
+              "to": 4050
+            },
+            "p": 0.932633
+          },
+          {
+            "text": " m",
+            "offsets": {
+              "from": 4050,
+              "to": 4120
+            },
+            "p": 0.947498
+          },
+          {
+            "text": "inta",
+            "offsets": {
+              "from": 4120,
+              "to": 4380
+            },
+            "p": 0.999411
+          }
+        ]
+      },
+      {
+        "text": " maaf gue bilang, aku gak malu jadi",
+        "offsets": {
+          "from": 4390,
+          "to": 7060
+        },
+        "tokens": [
+          {
+            "text": " ma",
+            "offsets": {
+              "from": 4390,
+              "to": 4460
+            },
+            "p": 0.981963
+          },
+          {
+            "text": "af",
+            "offsets": {
+              "from": 4680,
+              "to": 4680
+            },
+            "p": 0.999794
+          },
+          {
+            "text": " gue",
+            "offsets": {
+              "from": 4970,
+              "to": 5010
+            },
+            "p": 0.177917
+          },
+          {
+            "text": " bilang",
+            "offsets": {
+              "from": 5010,
+              "to": 5540
+            },
+            "p": 0.985006
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 5800,
+              "to": 5800
+            },
+            "p": 0.314342
+          },
+          {
+            "text": " aku",
+            "offsets": {
+              "from": 6000,
+              "to": 6000
+            },
+            "p": 0.435299
+          },
+          {
+            "text": " gak",
+            "offsets": {
+              "from": 6050,
+              "to": 6280
+            },
+            "p": 0.561392
+          },
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 6280,
+              "to": 6560
+            },
+            "p": 0.926578
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 6560,
+              "to": 6640
+            },
+            "p": 0.998374
+          },
+          {
+            "text": " jadi",
+            "offsets": {
+              "from": 6650,
+              "to": 6990
+            },
+            "p": 0.980623
+          }
+        ]
+      },
+      {
+        "text": " ojol, aku cuman malu, ternyata istriku",
+        "offsets": {
+          "from": 7060,
+          "to": 10160
+        },
+        "tokens": [
+          {
+            "text": " o",
+            "offsets": {
+              "from": 7060,
+              "to": 7120
+            },
+            "p": 0.914089
+          },
+          {
+            "text": "j",
+            "offsets": {
+              "from": 7120,
+              "to": 7200
+            },
+            "p": 0.817427
+          },
+          {
+            "text": "ol",
+            "offsets": {
+              "from": 7200,
+              "to": 7220
+            },
+            "p": 0.997063
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 7440,
+              "to": 7570
+            },
+            "p": 0.345581
+          },
+          {
+            "text": " aku",
+            "offsets": {
+              "from": 7990,
+              "to": 7990
+            },
+            "p": 0.63124
+          },
+          {
+            "text": " c",
+            "offsets": {
+              "from": 8000,
+              "to": 8060
+            },
+            "p": 0.497347
+          },
+          {
+            "text": "uman",
+            "offsets": {
+              "from": 8120,
+              "to": 8540
+            },
+            "p": 0.998641
+          },
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 8540,
+              "to": 8820
+            },
+            "p": 0.966684
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 9000,
+              "to": 9000
+            },
+            "p": 0.999729
+          },
+          {
+            "text": ",",
+            "offsets": {
+              "from": 9000,
+              "to": 9060
+            },
+            "p": 0.35562
+          },
+          {
+            "text": " t",
+            "offsets": {
+              "from": 9200,
+              "to": 9200
+            },
+            "p": 0.761985
+          },
+          {
+            "text": "ern",
+            "offsets": {
+              "from": 9400,
+              "to": 9400
+            },
+            "p": 0.998515
+          },
+          {
+            "text": "y",
+            "offsets": {
+              "from": 9450,
+              "to": 9460
+            },
+            "p": 0.990367
+          },
+          {
+            "text": "ata",
+            "offsets": {
+              "from": 9460,
+              "to": 9660
+            },
+            "p": 0.999603
+          },
+          {
+            "text": " ist",
+            "offsets": {
+              "from": 9660,
+              "to": 9860
+            },
+            "p": 0.989331
+          },
+          {
+            "text": "ri",
+            "offsets": {
+              "from": 9860,
+              "to": 9920
+            },
+            "p": 0.99297
+          },
+          {
+            "text": "ku",
+            "offsets": {
+              "from": 10010,
+              "to": 10100
+            },
+            "p": 0.810415
+          }
+        ]
+      },
+      {
+        "text": " juga malu punya suami kayak aku.",
+        "offsets": {
+          "from": 10160,
+          "to": 12000
+        },
+        "tokens": [
+          {
+            "text": " juga",
+            "offsets": {
+              "from": 10160,
+              "to": 10390
+            },
+            "p": 0.986542
+          },
+          {
+            "text": " mal",
+            "offsets": {
+              "from": 10390,
+              "to": 10590
+            },
+            "p": 0.990206
+          },
+          {
+            "text": "u",
+            "offsets": {
+              "from": 10590,
+              "to": 10650
+            },
+            "p": 0.998176
+          },
+          {
+            "text": " punya",
+            "offsets": {
+              "from": 10650,
+              "to": 10970
+            },
+            "p": 0.98783
+          },
+          {
+            "text": " su",
+            "offsets": {
+              "from": 11070,
+              "to": 11120
+            },
+            "p": 0.915585
+          },
+          {
+            "text": "ami",
+            "offsets": {
+              "from": 11120,
+              "to": 11300
+            },
+            "p": 0.993242
+          },
+          {
+            "text": " kayak",
+            "offsets": {
+              "from": 11400,
+              "to": 11630
+            },
+            "p": 0.605574
+          },
+          {
+            "text": " aku",
+            "offsets": {
+              "from": 11760,
+              "to": 11840
+            },
+            "p": 0.99325
+          },
+          {
+            "text": ".",
+            "offsets": {
+              "from": 12000,
+              "to": 12000
+            },
+            "p": 0.48705
+          }
+        ]
+      }
+    ]
+  },
+  "mixTranscription": [
+    {
+      "text": " gue disuruh masuk lewat pintu belakang",
+      "offsets": {
+        "from": 0,
+        "to": 2440
+      }
+    },
+    {
+      "text": " padahal, gue datang buat jemput isteri gue",
+      "offsets": {
+        "from": 2440,
+        "to": 5440
+      }
+    },
+    {
+      "text": " waktu itu kami baru setahun nikah",
+      "offsets": {
+        "from": 5440,
+        "to": 7720
+      }
+    },
+    {
+      "text": " dan gue masih kerja jadi ojol",
+      "offsets": {
+        "from": 7720,
+        "to": 10040
+      }
+    },
+    {
+      "text": " hari itu mertua gue ngadain acara di rumah",
+      "offsets": {
+        "from": 10040,
+        "to": 13560
+      }
+    },
+    {
+      "text": " ngundang temen-temen kantornya",
+      "offsets": {
+        "from": 13560,
+        "to": 15720
+      }
+    },
+    {
+      "text": " gue baru selesai nari",
+      "offsets": {
+        "from": 15720,
+        "to": 17560
+      }
+    },
+    {
+      "text": " pas mau masuk, gue malah disuruh lewat belakang",
+      "offsets": {
+        "from": 17560,
+        "to": 20000
+      }
+    },
+    {
+      "text": " kata mertua gue, dia malu kalau temen-temennya tahu anaknya",
+      "offsets": {
+        "from": 20000,
+        "to": 23490
+      }
+    },
+    {
+      "text": " nikah sama ojol",
+      "offsets": {
+        "from": 23490,
+        "to": 24280
+      }
+    },
+    {
+      "text": " gue diam, terus nunggu di dapur",
+      "offsets": {
+        "from": 24280,
+        "to": 26720
+      }
+    },
+    {
+      "text": " salah satu tamu masuk dan nanya gue siapa",
+      "offsets": {
+        "from": 26720,
+        "to": 29160
+      }
+    },
+    {
+      "text": " belum sempat gue jawab, mertua gue udah bilang",
+      "offsets": {
+        "from": 29160,
+        "to": 31760
+      }
+    },
+    {
+      "text": " dia cuma tukang ngantar makanan",
+      "offsets": {
+        "from": 31760,
+        "to": 34000
+      }
+    },
+    {
+      "text": " yang bikin gue sakit hati, istri gue ada disitu",
+      "offsets": {
+        "from": 34000,
+        "to": 37720
+      }
+    },
+    {
+      "text": " dia juga diam",
+      "offsets": {
+        "from": 37720,
+        "to": 38680
+      }
+    },
+    {
+      "text": " dari hasil narik, gue selalu usahain buat nafkahin dia",
+      "offsets": {
+        "from": 38680,
+        "to": 42920
+      }
+    },
+    {
+      "text": " malamnya gue pulang sendiri",
+      "offsets": {
+        "from": 42920,
+        "to": 44520
+      }
+    },
+    {
+      "text": " istri gue nyusul sambil nangis dan minta maaf",
+      "offsets": {
+        "from": 44520,
+        "to": 47760
+      }
+    },
+    {
+      "text": " gue bilang, aku gak malu jadi ojol",
+      "offsets": {
+        "from": 47760,
+        "to": 50360
+      }
+    },
+    {
+      "text": " aku cuman malu",
+      "offsets": {
+        "from": 50360,
+        "to": 51960
+      }
+    },
+    {
+      "text": " ternyata istriku juga malu punya suami kayak aku",
+      "offsets": {
+        "from": 51960,
+        "to": 54960
+      }
+    },
+    {
+      "text": " [Lirik]",
+      "offsets": {
+        "from": 55960,
+        "to": 56960
+      }
+    },
+    {
+      "text": " Terima kasih kerana menonton.",
+      "offsets": {
+        "from": 56960,
+        "to": 58960
+      }
+    },
+    {
+      "text": " Terima kasih.",
+      "offsets": {
+        "from": 58960,
+        "to": 60960
+      }
+    }
+  ],
+  "notes": "Mix ASR includes possible hallucination in silence; no extra VO source after spoken line. Words verified through source file and final mixed transcription, listening not certified."
+}

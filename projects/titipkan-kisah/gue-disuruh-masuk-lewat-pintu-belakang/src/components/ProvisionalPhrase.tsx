@@ -1,6 +1,7 @@
 import React from 'react';
 import {delayRender,continueRender,useCurrentFrame, useRemotionEnvironment} from 'remotion';
 import narration from '../config/narration.json';
+import recorded from '../config/recorded-phrases.json';
 import {beatAtFrame, captionMode} from '../config/caption-policy.mjs';
 
 type Props = {
@@ -31,9 +32,9 @@ export function phraseAt(text:string, elapsed:number, duration:number, width:(s:
 export const ProvisionalPhrase:React.FC<Props> = p => {
   const frame=useCurrentFrame()+(p.offset??0);
   const env=useRemotionEnvironment();
-  const beat=beatAtFrame(narration,frame);
-  if (!(p.conceptPreview || (env.isStudio && !env.isRendering)) ||
-      p.showFinalCaptions || p.showVoiceOver || p.showSubtitles ||
+  const beat=beatAtFrame(p.showVoiceOver?recorded:narration,frame);
+  if (!(p.showVoiceOver || p.conceptPreview || (env.isStudio && !env.isRendering)) ||
+      p.showFinalCaptions || p.showSubtitles ||
       !beat || captionMode(beat)!=='show' || beat.captionPolicy==='none' ||
       beat.visualMode==='silent') return null;
   return <MeasuredPhrase text={beat.text} elapsed={frame-beat.startFrame}

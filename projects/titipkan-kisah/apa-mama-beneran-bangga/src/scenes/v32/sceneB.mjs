@@ -13,15 +13,21 @@ return pySum((()=>{const __out=[];for(const [c,w,a] of keys){__out.push(((pyMax(
 }
 function world(t,i){
 let A,B,C,CX,CY,E,E1,E2,S1,S2,U,V,W1,W2,X,Y,a,a1,a2,actors,ang,asset,ax,axx,axy,ay,b,base,bxx,bxy,c,ca,cab,cen,center,clip,co,coords,crease,cuff,cupx,cupz,dx,dz,edge,ex,ey,ez,fabric,face,fill,focal,fold,g,gid,grip,h1,h2,hands,handx,handy,hx,hy,j,k,kind,kk,layers,look,nail,near,nod,ox,oy,pair,palm,perimeter,pitch,pts,put,px,py,pz,reach,respond,rx,ry,s,sa,screen,si,side,skin,sleeve,slide,stops,th,thumb,touch,u,uu,vv,vvv,withdraw,wood,x,x0,x1,yaw,yaw_phone,z,z0;
-(pitch=pyAdd(((((0.52)*(((1)-(r(t,2.08,3.3))))))-(((((-0.015)*(r(t,2.08,3.3))))*(((1)-(r(t,6.0,7.0))))))),((((0.26)*(r(t,19.92,21.15))))*(((1)-(r(t,21.8,23.85)))))));
-(yaw=((pyAdd((((((-0.19))*(((1)-(r(t,1.85,4.1))))))-(((0.075)*(r(t,1.85,4.1))))),((((0.27)*(r(t,8.78,10.52))))*(((1)-(r(t,11.07,13.24)))))))-(((0.025)*(r(t,19,21))))));
-([ex,ey,ez]=[0,1.22,((0.065)*(r(t,19.0,21.4)))]);
-// Pujian stays in two-shot; a selective close-up follows the unanswered question.
-const question=r(t,16.7,18.1)*(1-r(t,19.55,20.45));
-(focal=790-208*r(t,8.66,10.48)*(1-r(t,11.2,13.35))+88*question);
-const teaAttention=r(t,6.49,7.51)*(1-r(t,8.43,9.27));
-pitch+=.045*question+.09*teaAttention;
-([CX,CY]=[270,342]);
+// Three motivated cuts, zero sweeping pitch/yaw or optical zoom. Same world/table/phone anchor.
+const isReceipt=t<4.9, isBridge=t>=4.9&&t<10.2, isPraise=t>=10.2&&t<14.4;
+if(isReceipt){
+ // The physical phone sits at [-.10,.768,.43]. A stable close insert from the
+ // narrator side of the table makes the onscreen evidence readable, not a floating overlay.
+ [ex,ey,ez]=[-.10,1.14,.15];pitch=Math.atan2(ey-.768,.43-ez);yaw=0;focal=1700;CX=270;CY=404;
+}else if(isBridge){
+ // Same narrator side, seated eye just farther back; the still-lit phone and Mama
+ // coexist on the original table so the insert has a clear spatial callback.
+ [ex,ey,ez]=[0,1.24,-.11];pitch=.205;yaw=-.10;focal=600;CX=270;CY=325;
+}else if(isPraise){
+ [ex,ey,ez]=[0,1.22,0];pitch=.008;yaw=.15;focal=565;CX=250;CY=342;
+}else{
+ [ex,ey,ez]=[0,1.22,0];pitch=.012;yaw=-.057;focal=790;CX=270;CY=342;
+}
 (near=0.065);
 function cam(x,y,z){
 let X,Y,Z,u,w;
@@ -147,7 +153,7 @@ s=pyAdd(s,poly([[x,0,0.05],[x,0,2.68],[x,2.75,2.68],[x,2.75,0.05]],(((x>0))?"#cc
 }
 s=pyAdd(s,wallrect((-2.1),2.4,0,0.09,2.665,"#a88d72"));
 s=pyAdd(s,pyAdd(wallrect((-1.62),(-0.43),1.24,2.39,2.65,"#90755c"),wallrect((-1.56),(-0.49),1.3,2.33,2.63,"url(#win23)")));
-for(const [a,b,h,c] of [[-1.55,-1.30,1.72,"#a7b9b5"],[-1.30,-.94,1.58,"#b3c0b5"],[-.94,-.70,1.76,"#9eb6b9"],[-.70,-.50,1.61,"#b6c6bc"]])s+=wallrect(a,b,1.30,h,2.625,c);
+for(const [a,b,h,c] of [[-1.55,-1.30,1.72,"#b7b5b1"],[-1.30,-.94,1.58,"#bebdb8"],[-.94,-.70,1.76,"#b3b1ad"],[-.70,-.50,1.61,"#c4c2bd"]])s+=wallrect(a,b,1.30,h,2.625,c);
 s=pyAdd(s,pyAdd(wallrect((-1.055),(-1.015),1.3,2.33,2.62,"#f6ead6"),wallrect((-1.56),(-0.49),1.79,1.83,2.62,"#f6ead6")));
 s=pyAdd(s,box((-1.66),(-0.39),1.22,1.27,2.53,2.66,"#c7a98a","#b69a7f","#f4e3cb"));
 for([x0,x1] of [[(-1.72),(-1.51)],[(-0.52),(-0.29)]]){
@@ -242,11 +248,12 @@ layers.push(("<g transform=\"translate("+fmt(pyAt(center,0),(".2f"))+" "+fmt(pyA
 hands.push([groundedArm(S1,[S1[0]-10*kk,S1[1]+58*kk],W1,p(x-.12,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#hand-present-aunt)",-1,.08,respond),groundedArm(S2,[S2[0]+12*kk,S2[1]+62*kk],W2,p(x+.14,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#hand-present-aunt)",1,.06)]);
 }
 }
-const closeFocus=1-r(t,2.02,3.65)+r(t,19.88,21.1)*(1-r(t,21.8,23.85));
+const closeFocus=isReceipt?1:0;
 const care=r(t,4.54,7.51)*(1-r(t,12.5,19.4));
 const warmth=.43+.31*care-.20*r(t,17.8,21.2);
+const reunion=r(t,.5,3.7)*(1-r(t,8.3,10.2));
 s=softenRoom(s,1.38+closeFocus*1.14,warmth);
-s+=emotionalWindow(p,{id:"present-key",window:[-1.56,-.49,1.30,2.33,2.63],target:[-.24,.76,.91],energy:.50+.20*care,warmth,time:t,motes:.16*care});
+s+=emotionalWindow(p,{id:"present-key",window:[-1.56,-.49,1.30,2.33,2.63],target:[-.24,.76,.91],energy:.50+.20*care+.12*reunion,warmth,time:t,motes:.16*care});
 s+=layers.join("");
 s=pyAdd(s,pyAdd(box((-0.79),(-0.72),0,0.72,0.33,0.41,"#795138","#68432e","#a2714b"),box(1.0,1.07,0,0.72,0.33,0.41,"#795138","#68432e","#a2714b")));
 s=pyAdd(s,box((-0.85),1.13,0.715,0.76,0.26,1.13,"#895b3d","#714a34","url(#table24)"));
@@ -258,7 +265,7 @@ if(matteWeight>0){
 
 const detailWeight=1-r(t,23.3,25.0);
 if(detailWeight>.001)s+=tableMaterial(poly,p,{id:"present-wood-detail",x0:-.85,x1:1.13,z0:.26,z1:1.13,y:.76,weight:detailWeight});
-s+=emotionalReceiver(p,{id:"present-table-light",window:[-1.56,-.49,1.30,2.33,2.63],rect:[-.85,1.13,.76,.26,1.13],projectPolygon:poly,energy:.54+.17*care,warmth,dx:.68,dz:-1.15});
+s+=emotionalReceiver(p,{id:"present-table-light",window:[-1.56,-.49,1.30,2.33,2.63],rect:[-.85,1.13,.76,.26,1.13],projectPolygon:poly,energy:.54+.17*care+.19*reunion,warmth,dx:.68,dz:-1.15});
 s=pyAdd(s,wallrect((-0.85),1.13,0.752,0.76,0.259,"#dfb68a"));
 for(j of pyRange(16)){
 (x0=pyAdd((-0.81),((pyMod(j,4))*(0.15))));
@@ -352,8 +359,14 @@ if(((side===(-1)))){
 s=pyAdd(s,("<g transform=\""+fmt(g,"")+"\"><path d=\""+fmt(sleeve,"")+"\" fill=\"url(#sleeve23)\"/><path d=\""+fmt(cuff,"")+"\" fill=\"url(#sleeve23)\"/><path d=\""+fmt(palm,"")+"\" fill=\"url(#skin23)\"/><path d=\""+fmt(fold,"")+"\" fill=\"none\" stroke=\"#ae7c65\" stroke-width=\"1.25\" stroke-linecap=\"round\" opacity=\".42\"/></g>"));
 }
 }
-s+=t<2.09?'<g data-qa-semantic="S04 - HP transfer">':'<g>';
+s+=isReceipt?'<g data-qa-semantic="S04 - HP transfer">':'<g>';
 (perimeter=rr(60,114.5,13.5));
+if(isReceipt){
+ // The same physical phone footprint projects to the table surface beneath the actual case.
+ // Two soft receiver shadows, not a floating screen or a vignette.
+ const shadow=(ext,ox,oz,paint)=>poly(rr(60+ext,114.5+ext,13.5+ext).map(([u,vv])=>{const pt=pw(u,vv,th+.0001);return [pt[0]+ox,.761,pt[2]+oz]}),paint);
+ s+='<defs><filter id="transfer-cast" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="transfer-contact" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter></defs><g opacity=".22" filter="url(#transfer-cast)">'+shadow(4,.008,-.006,'#59422f')+'</g><g opacity=".30" filter="url(#transfer-contact)">'+shadow(1.5,.001,-.001,'#594230')+'</g>';
+}
 s=pyAdd(s,shape(perimeter,th,"#1e303a"));
 for([j,[u,vv]] of pyEnumerate(perimeter)){
 ([uu,vvv]=pyAt(perimeter,pyMod(pyAdd(j,1),pyLen(perimeter))));
@@ -368,19 +381,64 @@ s=pyAdd(s,("<polygon points=\""+fmt(coords,"")+"\" fill=\""+fmt(edge,"")+"\"/>")
 s=pyAdd(s,shape(perimeter,0,"#283d47"));
 s=pyAdd(s,shape(rr(57.1,111.7,11.6),(-0.0001),"#1b2b33"));
 s=pyAdd(s,shape(rr(54.5,109.2,10.5),(-0.0002),"#edf1ed"));
-(screen=((1)-(r(t,1.89,2.09))));
+(screen=isReceipt?1:1-r(t,6.6,7.4));
 if(((screen<1))){
 s=pyAdd(s,pyAdd(pyAdd(("<g opacity=\""+fmt(((1)-(screen)),(".4f"))+"\">"),shape(rr(54.5,109.2,10.5),(-0.00028),"#263941")),"</g>"));
 }
-(cen=P(0,0,(-0.00035)));
-(U=P(60,0,(-0.00035)));
-(V=P(0,113,(-0.00035)));
-(axx=((((pyAt(U,0))-(pyAt(cen,0))))/(60)));
-(axy=((((pyAt(U,1))-(pyAt(cen,1))))/(60)));
-(bxx=((((pyAt(V,0))-(pyAt(cen,0))))/(113)));
-(bxy=((((pyAt(V,1))-(pyAt(cen,1))))/(113)));
-s=pyAdd(s,("<g opacity=\""+fmt(screen,(".4f"))+"\" transform=\"matrix("+fmt(axx,(".6f"))+" "+fmt(axy,(".6f"))+" "+fmt(bxx,(".6f"))+" "+fmt(bxy,(".6f"))+" "+fmt(pyAt(cen,0),(".2f"))+" "+fmt(pyAt(cen,1),(".2f"))+")\">"));
-s=pyAdd(s,"\n <circle cx=\"0\" cy=\"-49\" r=\"17\" fill=\"#618f83\"/><path d=\"M-8-49L-3-44L8-56\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <text x=\"0\" y=\"-18\" font-family=\"sans-serif\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#344751\" text-anchor=\"middle\">Transfer berhasil</text><text x=\"0\" y=\"0\" font-family=\"sans-serif\" font-size=\"10.6\" fill=\"#55656a\" text-anchor=\"middle\">Mama</text>\n <path d=\"M-33 17H33M-33 24H16\" stroke=\"#c8d1d0\" stroke-width=\"1.2\"/>\n <rect x=\"-31\" y=\"60\" width=\"62\" height=\"17\" rx=\"5\" fill=\"#cbdde0\"/>\n <text x=\"0\" y=\"71.5\" font-size=\"8.5\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#4b6570\">Selesai</text></g>");
+s+='<defs><clipPath id="bank-screen-clip">'+shape(rr(54.5,109.2,10.5),(-0.00031),"white")+'</clipPath></defs><g clip-path="url(#bank-screen-clip)">';
+{
+ // All UI fill polygons, borders and glyph row baselines are attached to the same
+ // projected screen plane. Avoid a single center affine transform (incorrect in pitch).
+ const dep=-.00035;
+ const rect=(x,y,w,h,fill,rad=0,opacity=1)=>{
+  const pts=rad?rr(w/2,h/2,rad).map(([u,v])=>[u+x+w/2,v+y+h/2]):[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+  return '<g opacity="'+opacity+'">'+shape(pts,dep,fill)+'</g>';
+ };
+ const row=(x,y,label,size,fill,weight=400,anchor='start')=>{
+  // Local Jacobian of the actual perspective projection at the row anchor.
+  // Yaw is near zero, so a row-local affine approximation preserves glyph proportions.
+  const a=P(x,y,dep),u=P(x+0.5,y,dep),v=P(x,y+0.5,dep);
+  const vals=[(u[0]-a[0])*2,(u[1]-a[1])*2,(v[0]-a[0])*2,(v[1]-a[1])*2,a[0],a[1]];
+  const mat=vals.map(n=>n.toFixed(5)).join(' ');
+  return '<text transform="matrix('+mat+')" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+label+'</text>';
+ };
+ s+='<g opacity="'+screen.toFixed(4)+'">';
+ // Exact panel #RRGGBB shapes and UI rows, inside the clip from the same physical plane.
+ s+=rect(-55,-110,110,220,'#f1f3f4');
+ s+=rect(-55,-110,110,31,'#27679b');
+ s+=row(0,-88,'BCA mobile',8.9,'#f5f8fc',700,'middle');
+ s+=rect(-55,-79,110,16,'#f4f5f7');
+ s+=row(-44,-68,'‹  m-Transfer',7.5,'#245a8b',600);
+ s+=rect(-54,-63,108,.65,'#bcc5cc');
+ // Stylized background list only; no reference numbers or actual records.
+ s+=row(-44,-54,'Inbox',8,'#254e79',700);
+ for(let yy=-43;yy<=89;yy+=22){
+  s+=row(-43,yy,'m-Transfer',7.1,'#245a8b',600);
+  s+=row(-43,yy+7,'••••',5.7,'#617788');
+  s+=rect(-50,yy+11,100,.55,'#c3ccd2');
+ }
+ s+=rect(-55,-110,110,220,'#303844',0,.38);
+ // Legacy mobile dialog is a single rectangular white card with clear screen margins.
+ // Modern oversized hero emphasis is reduced to match old banking UI proportions.
+ s+=rect(-45,-57,90,119,'#172b3b',2,.16);
+ s+=rect(-45,-59,90,119,'#bdc7ce',2);
+ s+=rect(-44.4,-58.4,88.8,117.8,'#fafbfc',1.45);
+ s+=row(0,-45,'m-Transfer',10.3,'#263b50',700,'middle');
+ s+=rect(-44,-38,88,.55,'#bac6ce');
+ s+=row(-37,-26,'Transfer berhasil',8.1,'#225c96',700);
+ s+=row(-37,-12,'Penerima:',7.3,'#285f99');
+ s+=row(-37,0,'Mama',11.4,'#245b95',700);
+ s+=row(-37,13,'Nominal: disamarkan',7.15,'#285f99');
+ s+=row(-37,24,'Rekening: ••••',7.15,'#285f99');
+ s+=rect(-40,29,80,10.8,'#e6ebef',1.2);
+ s+=row(0,36.9,'ILUSTRASI CERITA',6.45,'#375163',700,'middle');
+ s+=rect(-44,43,88,.55,'#bac6ce');
+ // Button belongs to the dialog, not a floating wide pill.
+ s+=rect(-25,47,50,9.6,'#b6c5d0',1.1);
+ s+=rect(-24.4,47.6,48.8,8.4,'#f3f5f6',.7);
+ s+=row(0,54.2,'Back',7.5,'#235c91',700,'middle');
+ s+='</g></g>';
+}
 s=pyAdd(s,pyAdd(pyAdd(("<g opacity=\".040\">"),shape([[(-43),(-99)],[(-32),(-99)],[(-22),22],[(-31),37]],(-0.0004),"#ffffff")),"</g>"));
 if(((grip>0.001))){
 for(side of [(-1),1]){

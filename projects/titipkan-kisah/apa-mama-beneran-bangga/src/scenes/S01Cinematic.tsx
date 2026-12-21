@@ -3,6 +3,7 @@ import {room} from './v32/worldA.mjs';
 import {grade,gradeDefs} from './v32/grade.mjs';
 import {materialCloth} from './v32/material-cloth.mjs';
 import {filmicEnvironment,matteWhiteColor} from './v32/filmic-environment.mjs';
+import {applyEmotionalLighting,memoryPreset} from './v32/emotional-lighting.mjs';
 import {svgNodes} from './VectorPicture';
 import {OPENING_LEAD} from '../config/vo-visual-clock';
 
@@ -11,15 +12,15 @@ const Message:React.FC<{f:number}>=({f})=>{
  const wake=smooth(f,4,12),drop=smooth(f,8,18);
  return <g>
  <defs>
-  <linearGradient id="desk-grad" x1="0" y1="0" x2="1" y2=".85"><stop stopColor="#b18c63"/><stop offset=".44" stopColor="#846f58"/><stop offset="1" stopColor="#405668"/></linearGradient>
+  {/* Master chromatic wood: base #a27c57, warm window key and localized form shadow, no gray/blue endpoint. */}<linearGradient id="desk-grad" x1="0" y1="0" x2="1" y2=".85"><stop stopColor="#b28e6b"/><stop offset=".26" stopColor="#ab845f"/><stop offset=".54" stopColor="#a27c57"/><stop offset=".8" stopColor="#956f49"/><stop offset="1" stopColor="#87623c"/></linearGradient>
   <radialGradient id="desk-lamp" cx=".13" cy=".08" r=".82" gradientTransform="translate(0 .035) scale(1 .85)"><stop stopColor="#ffe3af" stopOpacity=".31"/><stop offset=".40" stopColor="#edcfa6" stopOpacity=".15"/><stop offset="1" stopColor="#d8bc97" stopOpacity="0"/></radialGradient>
   <linearGradient id="book-cover" x1="0" y1="0" x2="1" y2=".8"><stop stopColor="#82938b"/><stop offset=".5" stopColor="#5f7976"/><stop offset="1" stopColor="#44585c"/></linearGradient>
   <radialGradient id="ceramic" cx=".24" cy=".25" r=".92"><stop stopColor={matteWhiteColor("#e8ddc7")}/><stop offset=".57" stopColor="#c5b59b"/><stop offset="1" stopColor="#887e72"/></radialGradient>
   <radialGradient id="coffee" cx=".35" cy=".27" r=".9"><stop stopColor="#a87a53"/><stop offset=".55" stopColor="#79533a"/><stop offset="1" stopColor="#553d32"/></radialGradient>
-  <radialGradient id="screen-bounce" cx=".5" cy=".35" r=".65"><stop stopColor="#a3c7df" stopOpacity=".22"/><stop offset="1" stopColor="#91b7ce" stopOpacity="0"/></radialGradient>
+  <radialGradient id="screen-bounce" cx=".5" cy=".35" r=".65"><stop stopColor="#d0bd9f" stopOpacity=".10"/><stop offset="1" stopColor="#c7a57e" stopOpacity="0"/></radialGradient>
   <linearGradient id="lock-wall" x1=".05" y1=".03" x2=".82" y2="1"><stop stopColor="#53687d"/><stop offset=".48" stopColor="#394d66"/><stop offset="1" stopColor="#283745"/></linearGradient>
   <linearGradient id="phone-edge" x1="0" y1=".3" x2="1" y2=".75"><stop stopColor="#9e9b96"/><stop offset=".16" stopColor="#53565a"/><stop offset=".85" stopColor="#30363a"/><stop offset="1" stopColor="#828585"/></linearGradient>
-  <radialGradient id="desk-vig" cx=".46" cy=".37" r=".79"><stop offset=".38" stopColor="#242c35" stopOpacity="0"/><stop offset="1" stopColor="#344c62" stopOpacity=".25"/></radialGradient>
+  <radialGradient id="desk-vig" cx=".24" cy=".24" r="1.02"><stop offset=".25" stopColor="#604a39" stopOpacity="0"/><stop offset=".63" stopColor="#604a39" stopOpacity=".17"/><stop offset="1" stopColor="#604a39" stopOpacity=".53"/></radialGradient>
   <filter id="contact" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="ambient-glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="19"/></filter>
   <clipPath id="screen-clip"><rect x="8" y="8" width="236" height="474" rx="27"/></clipPath>
@@ -28,6 +29,9 @@ const Message:React.FC<{f:number}>=({f})=>{
  <path d="M0 92Q220 78 540 111M0 375Q220 362 540 389M0 710Q280 700 540 731" stroke="#624f41" strokeWidth="1.2" fill="none" opacity=".28"/>
  <path d="M0 98Q220 84 540 117M0 381Q220 368 540 395M0 716Q280 706 540 737" stroke="#dbc3a2" strokeWidth="1.2" fill="none" opacity=".13"/>
  <rect width="540" height="960" fill="url(#desk-lamp)"/>
+ {/* Grain and receiver falloff remain beneath object layers. */}
+ {Array.from({length:14},(_,i)=>{const y=34+i*69;return <path key={i} d={`M-20 ${y} C148 ${y-5*Math.sin(i)} 344 ${y+6*Math.cos(i)} 560 ${y+5}`} stroke={i%3===0?"#d6ac83":"#704e34"} strokeOpacity={i%3===0?.15:.10} strokeWidth={i%4===0?1.45:.75} fill="none" strokeLinecap="round"/>})}
+ <rect width="540" height="960" fill="url(#desk-vig)" pointerEvents="none"/>
  {/* A quiet home surface. No framed picture, hand or call interface. */}
  <g transform="translate(-130 36) rotate(-9 130 105)">
   <rect x="8" y="9" width="223" height="294" rx="6" fill="#453d38" opacity=".18" filter="url(#contact)"/>
@@ -74,7 +78,7 @@ const Message:React.FC<{f:number}>=({f})=>{
   <circle cx="139" cy="19.5" r="2.7" fill="#4a535c"/>
   <path d="M10 38Q8 21 25 12" stroke="#a5b1b3" strokeWidth="1" opacity=".4" fill="none"/>
  </g>
- <rect width="540" height="960" fill="url(#desk-vig)" pointerEvents="none"/>
+
  </g>;
 };
 // Scene-local look: motivated window key, a quiet falloff in the environment on the painful phrase.
@@ -85,9 +89,9 @@ function finishMemory(markup:string,weight:number){
    const re=new RegExp('(<(?:linearGradient|radialGradient)\\b[^>]*id="'+id+'"[^>]*>)[\\s\\S]*?(</(?:linearGradient|radialGradient)>)','g');
    markup=markup.replace(re,(_,open,close)=>open+stops(a,b)+close);
  };
- field('wall15',['#c9c3af','#aeaa9a','#858a83'],['#b6b5a7','#989e94','#737e7b']);
+ field('wall15',['#c9c3af','#aeaa9a','#8a8885'],['#b6b5a7','#9d9c98','#7d7c78']);
  field('wood14',['#b89974','#977c60','#6c5a4c'],['#ad9475','#806d59','#5d554e']);
- field('curtain18',['#d0c5ae','#a99e88','#897f71'],['#b9b39f','#999884','#777c70']);
+ field('curtain18',['#d0c5ae','#a99e88','#897f71'],['#b9b39f','#999884','#7b7a77']);
  field('cup12',['#d9ceb8','#b9ac96','#8d877b'],['#c8c3b2','#aba696','#827f76']);
  field('skin12',['#e2b799','#c9967b','#a27465'],['#dfb397','#c2917b','#9d7165']);
  // Identical gradient in translated actor spaces: shoulders and sleeves meet without a hard panel.
@@ -100,9 +104,9 @@ function finishMemory(markup:string,weight:number){
    field(id+'-hair',['#826a58','#4b3d35','#302b29'],['#786456','#493c36','#2c2b2a']);
  }
  // Window remains a real background light source, but it is not the focal object.
- const window=mix('#a7b8b8','#929fa1',weight), trim=mix('#d6d1be','#babdb1',weight);
- markup=markup.replaceAll('fill="#a7c5d1"','fill="url(#s01-window)"').replaceAll('fill="#f3e8d5"','fill="'+trim+'"').replaceAll('fill="#d8ac7e"','fill="#9b7f62"').replaceAll('fill="#fff4df"','fill="#d9d0bd"').replaceAll('fill="#906345"','fill="url(#s01-coffee)"');
- return '<defs><linearGradient id="s01-window" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="'+mix('#d6ded1','#bbc5bc',weight)+'"/><stop offset="1" stop-color="'+window+'"/></linearGradient><radialGradient id="s01-coffee" cx=".28" cy=".34" r=".8"><stop stop-color="#9f7759"/><stop offset="1" stop-color="#644b3e"/></radialGradient></defs>'+markup;
+ const window=mix('#b6b5b0','#9e9d99',weight), trim=mix('#d6d1be','#babdb1',weight);
+ markup=markup.replaceAll('fill="#c2c0bb"','fill="url(#s01-window)"').replaceAll('fill="#f3e8d5"','fill="'+trim+'"').replaceAll('fill="#d8ac7e"','fill="#9b7f62"').replaceAll('fill="#fff4df"','fill="#d9d0bd"').replaceAll('fill="#906345"','fill="url(#s01-coffee)"');
+ return '<defs><linearGradient id="s01-window" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="'+mix('#dddbd6','#c4c2bd',weight)+'"/><stop offset="1" stop-color="'+window+'"/></linearGradient><radialGradient id="s01-coffee" cx=".28" cy=".34" r=".8"><stop stop-color="#9f7759"/><stop offset="1" stop-color="#644b3e"/></radialGradient></defs>'+markup;
 }
 export const S01Cinematic:React.FC<{globalFrame:number;vf:number}>=({globalFrame,vf})=>{
  const f=globalFrame-OPENING_LEAD;
@@ -116,6 +120,6 @@ export const S01Cinematic:React.FC<{globalFrame:number;vf:number}>=({globalFrame
  const shot={focal:1040,pitch:.118+.062*gaze,xcam:-.49,eye:1.29-.012*posture,yaw:0,finish:true};
  const raw=memory?room(14.9,'memory',t-5,10000+vf,null,shot):'';
  return <svg viewBox="0 0 540 960" width="1080" height="1920" style={{position:'absolute',inset:0,overflow:'hidden',fontFamily:'MG Inter, Inter, Arial, sans-serif'}}>
-  {memory?svgNodes(filmicEnvironment(materialCloth(finishMemory('<defs>'+gradeDefs(0,Math.max(6,t))+'</defs>'+grade(raw,Math.max(6,t)),.18+.82*hold),'memory',.18+.82*hold),t,'memory'),'s01pesan-'):<Message f={globalFrame}/>}
+  {memory?svgNodes(applyEmotionalLighting(filmicEnvironment(materialCloth(finishMemory('<defs>'+gradeDefs(0,Math.max(6,t))+'</defs>'+grade(raw,Math.max(6,t)),.18+.82*hold),'memory',.18+.82*hold),t,'memory'),memoryPreset(globalFrame)),'s01pesan-'):<Message f={globalFrame}/>}
  </svg>;
 };

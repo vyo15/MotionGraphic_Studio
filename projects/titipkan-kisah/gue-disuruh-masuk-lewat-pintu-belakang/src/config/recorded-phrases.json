@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "source": "local whisper phrase anchors + waveform silence",
+  "beats": [
+    {
+      "startFrame": 0,
+      "endFrame": 71,
+      "text": "Gue disuruh masuk lewat pintu belakang.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S01 Ambang pintu"
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 159,
+      "text": "Padahal, gue datang buat jemput istri gue.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S01 Ambang pintu"
+    },
+    {
+      "startFrame": 166,
+      "endFrame": 226,
+      "text": "Waktu itu kami baru setahun nikah,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S02 Rumah sedang ramai"
+    },
+    {
+      "startFrame": 249,
+      "endFrame": 297,
+      "text": "dan gue masih kerja jadi ojol.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S02 Rumah sedang ramai"
+    },
+    {
+      "startFrame": 337,
+      "endFrame": 403,
+      "text": "Hari itu mertua gue ngadain acara di rumah,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S02 Rumah sedang ramai"
+    },
+    {
+      "startFrame": 418,
+      "endFrame": 466,
+      "text": "ngundang teman-teman kantornya.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S02 Rumah sedang ramai"
+    },
+    {
+      "startFrame": 490,
+      "endFrame": 523,
+      "text": "Gue baru selesai narik.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S02 Rumah sedang ramai"
+    },
+    {
+      "startFrame": 529,
+      "endFrame": 603,
+      "text": "Pas mau masuk, gue malah disuruh lewat belakang.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S03 Lewat belakang"
+    },
+    {
+      "startFrame": 603,
+      "endFrame": 637,
+      "text": "Kata mertua gue,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S03 Lewat belakang"
+    },
+    {
+      "startFrame": 637,
+      "endFrame": 684,
+      "text": "dia malu kalau teman-temannya tahu",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S03 Lewat belakang"
+    },
+    {
+      "startFrame": 684,
+      "endFrame": 726,
+      "text": "anaknya nikah sama ojol.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S03 Lewat belakang"
+    },
+    {
+      "startFrame": 747,
+      "endFrame": 797,
+      "text": "Gue diam, terus nunggu di dapur.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S04 Cuma pengantar"
+    },
+    {
+      "startFrame": 804,
+      "endFrame": 870,
+      "text": "Salah satu tamu masuk dan nanya gue siapa.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S04 Cuma pengantar"
+    },
+    {
+      "startFrame": 876,
+      "endFrame": 955,
+      "text": "Belum sempat gue jawab, mertua gue udah bilang,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S04 Cuma pengantar"
+    },
+    {
+      "startFrame": 971,
+      "endFrame": 1020,
+      "text": "\"Dia cuma tukang nganter makanan.\"",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S04 Cuma pengantar"
+    },
+    {
+      "startFrame": 1051,
+      "endFrame": 1096,
+      "text": "Yang bikin gue sakit hati,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S05 Dia juga diam"
+    },
+    {
+      "startFrame": 1096,
+      "endFrame": 1134,
+      "text": "istri gue ada di situ.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S05 Dia juga diam"
+    },
+    {
+      "startFrame": 1137,
+      "endFrame": 1161,
+      "text": "Dia juga diam.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S05 Dia juga diam"
+    },
+    {
+      "startFrame": 1204,
+      "endFrame": 1229,
+      "text": "Dari hasil narik,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S05 Dia juga diam"
+    },
+    {
+      "startFrame": 1231,
+      "endFrame": 1283,
+      "text": "gue selalu usahain buat nafkahin dia.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S05 Dia juga diam"
+    },
+    {
+      "startFrame": 1291,
+      "endFrame": 1337,
+      "text": "Malamnya gue pulang sendiri.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    },
+    {
+      "startFrame": 1359,
+      "endFrame": 1429,
+      "text": "Istri gue nyusul sambil nangis dan minta maaf.",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    },
+    {
+      "startFrame": 1440,
+      "endFrame": 1460,
+      "text": "Gue bilang,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    },
+    {
+      "startFrame": 1472,
+      "endFrame": 1510,
+      "text": "\"Aku nggak malu jadi ojol.\"",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    },
+    {
+      "startFrame": 1531,
+      "endFrame": 1559,
+      "text": "\"Aku cuma malu,",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    },
+    {
+      "startFrame": 1575,
+      "endFrame": 1652,
+      "text": "ternyata istriku juga malu punya suami kayak aku.\"",
+      "captionPolicy": "show",
+      "visualMode": "mixed",
+      "scene": "S06 Aku nggak malu"
+    }
+  ]
+}

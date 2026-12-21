@@ -26,3 +26,6 @@ Ganti perhatian mengikuti POV; pertahankan world dan jangan zoom paksa. Lihat ST
 - 17 hold: 18 frame tanpa suara baru — Jangan lakukan zoom atau reaksi tandingan di sela 18 frame ini.
 - 18 hold: kalimat terberat tetap pada posisi sama — Kamera berhenti; tidak ada bunyi palsu atau gesture tanda berdamai.
 - 19 hold: match visor di bawah — Titik perhatian kembali ke helm diam, kesimpulan bukan rekonsiliasi.
+
+## VO aktual
+Frame pada blok historis di atas adalah authored clock; vo-visual-clock.ts memetakan local timeline baru ke frame authored. Gait S01 sampai F90 tetap 1:1; spatial keys dan motion phase di-remap. S05 dia diam memiliki jeda alami 1,49s; S04 sebelum ucapan hina ditahan 0,55s dan aftermath sekitar 1s. Tidak mempercepat VO.

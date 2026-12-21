@@ -5,70 +5,70 @@
     {
       "scene": "S01 Ambang pintu",
       "startFrame": 0,
-      "endFrame": 74,
+      "endFrame": 90,
       "text": "Gue disuruh masuk lewat pintu belakang.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S01 Ambang pintu",
-      "startFrame": 74,
-      "endFrame": 150,
+      "startFrame": 90,
+      "endFrame": 166,
       "text": "Padahal, gue datang buat jemput istri gue.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S02 Rumah sedang ramai",
-      "startFrame": 150,
-      "endFrame": 318,
+      "startFrame": 166,
+      "endFrame": 337,
       "text": "Waktu itu kami baru setahun nikah, dan gue masih kerja jadi ojol.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S02 Rumah sedang ramai",
-      "startFrame": 318,
-      "endFrame": 421,
+      "startFrame": 337,
+      "endFrame": 490,
       "text": "Hari itu mertua gue ngadain acara di rumah, ngundang teman-teman kantornya.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S02 Rumah sedang ramai",
-      "startFrame": 421,
-      "endFrame": 483,
+      "startFrame": 490,
+      "endFrame": 529,
       "text": "Gue baru selesai narik.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S03 Lewat belakang",
-      "startFrame": 483,
-      "endFrame": 597,
+      "startFrame": 529,
+      "endFrame": 603,
       "text": "Pas mau masuk, gue malah disuruh lewat belakang.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S03 Lewat belakang",
-      "startFrame": 597,
-      "endFrame": 749,
+      "startFrame": 603,
+      "endFrame": 727,
       "text": "Kata mertua gue, dia malu kalau teman-temannya tahu anaknya nikah sama ojol.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S03 Lewat belakang",
-      "startFrame": 749,
-      "endFrame": 771,
+      "startFrame": 727,
+      "endFrame": 747,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -76,35 +76,35 @@
     },
     {
       "scene": "S04 Cuma pengantar",
-      "startFrame": 771,
-      "endFrame": 857,
+      "startFrame": 747,
+      "endFrame": 804,
       "text": "Gue diam, terus nunggu di dapur.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S04 Cuma pengantar",
-      "startFrame": 857,
-      "endFrame": 964,
+      "startFrame": 804,
+      "endFrame": 876,
       "text": "Salah satu tamu masuk dan nanya gue siapa.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S04 Cuma pengantar",
-      "startFrame": 964,
-      "endFrame": 1118,
-      "text": "Belum sempat gue jawab, mertua gue udah bilang kalau gue cuma tukang nganter makanan.",
+      "startFrame": 876,
+      "endFrame": 1020,
+      "text": "Belum sempat gue jawab, mertua gue udah bilang, \"Dia cuma tukang nganter makanan.\"",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S04 Cuma pengantar",
-      "startFrame": 1118,
-      "endFrame": 1170,
+      "startFrame": 1020,
+      "endFrame": 1051,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -112,53 +112,53 @@
     },
     {
       "scene": "S05 Dia juga diam",
-      "startFrame": 1170,
-      "endFrame": 1292,
+      "startFrame": 1051,
+      "endFrame": 1204,
       "text": "Yang bikin gue sakit hati, istri gue ada di situ. Dia juga diam.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S05 Dia juga diam",
-      "startFrame": 1292,
-      "endFrame": 1410,
+      "startFrame": 1204,
+      "endFrame": 1291,
       "text": "Dari hasil narik, gue selalu usahain buat nafkahin dia.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1410,
-      "endFrame": 1467,
+      "startFrame": 1291,
+      "endFrame": 1359,
       "text": "Malamnya gue pulang sendiri.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1467,
-      "endFrame": 1554,
+      "startFrame": 1359,
+      "endFrame": 1440,
       "text": "Istri gue nyusul sambil nangis dan minta maaf.",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1554,
-      "endFrame": 1626,
+      "startFrame": 1440,
+      "endFrame": 1510,
       "text": "Gue bilang, “Aku nggak malu jadi ojol.”",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1626,
-      "endFrame": 1644,
+      "startFrame": 1510,
+      "endFrame": 1531,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -166,17 +166,17 @@
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1644,
-      "endFrame": 1764,
+      "startFrame": 1531,
+      "endFrame": 1652,
       "text": "“Aku cuma malu, ternyata istriku juga malu punya suami kayak aku.”",
       "visualMode": "mixed",
       "captionPolicy": "show",
-      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+      "captionReason": "Frasa berdasarkan VO asli, anchor ASR lokal dan jeda terukur; review timing sebelum ACC."
     },
     {
       "scene": "S06 Aku nggak malu",
-      "startFrame": 1764,
-      "endFrame": 1800,
+      "startFrame": 1652,
+      "endFrame": 1683,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -184,8 +184,8 @@
     },
     {
       "scene": "S07 Cover - Aku Tak Malu Jadi Ojol",
-      "startFrame": 1800,
-      "endFrame": 1890,
+      "startFrame": 1683,
+      "endFrame": 1773,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -193,8 +193,8 @@
     },
     {
       "scene": "S08 Titipkan Kisah - Logo",
-      "startFrame": 1890,
-      "endFrame": 1965,
+      "startFrame": 1773,
+      "endFrame": 1848,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",

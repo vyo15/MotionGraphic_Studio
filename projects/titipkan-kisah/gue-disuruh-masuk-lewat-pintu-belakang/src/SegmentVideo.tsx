@@ -1,4 +1,6 @@
 import {MusicTrack} from './components/MusicTrack';
+import {VoiceoverTrack} from './components/VoiceoverTrack';
+import {authoredFrameForScene} from './config/vo-visual-clock';
 import React from 'react';
 import {AbsoluteFill,useCurrentFrame} from 'remotion';
 import manifest from '../motiongraphic-video.json';
@@ -11,4 +13,4 @@ import {SoundCueTrack} from './components/SoundCueTrack';
 import {SafeZoneGuide} from './components/SafeZoneGuide';
 import {SpatialProbe} from './qa/SpatialProbe';
 import type {Props} from './Video';
-export const SegmentVideo:React.FC<Props&{segmentIndex:number}>=(p)=>{const f=useCurrentFrame(),i=p.segmentIndex,s=manifest.segments[i];if(!s)return null;const segmentIndex=i,art=<StoryArt index={Math.min(i,5)} f={i>=6?389:f}/>;return <AbsoluteFill data-qa-root="composition" style={{backgroundColor:'#455752'}}><LocalFonts/>{i===6?<BackTitleCover frame={f} previous={art}/>:i===7?<TitipkanKisahOutro background={<BackTitlePlate/>}/>:art}<ProvisionalPhrase {...p} offset={s.startFrame}/><MusicTrack enabled={p.showMusic??true} gain={p.musicGain??1} offset={s.startFrame} frames={s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><SafeZoneGuide enabled={p.showSafeZone??false}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>};
+export const SegmentVideo:React.FC<Props&{segmentIndex:number}>=(p)=>{const f=useCurrentFrame(),i=p.segmentIndex,s=manifest.segments[i];if(!s)return null;const segmentIndex=i,art=<StoryArt index={Math.min(i,5)} f={i>=6?389:authoredFrameForScene(i,f)}/>;return <AbsoluteFill data-qa-root="composition" style={{backgroundColor:'#455752'}}><LocalFonts/>{i===6?<BackTitleCover frame={f} previous={art}/>:i===7?<TitipkanKisahOutro background={<BackTitlePlate/>}/>:art}<ProvisionalPhrase {...p} offset={s.startFrame}/><MusicTrack enabled={p.showMusic??true} gain={p.musicGain??1} offset={s.startFrame} frames={s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><VoiceoverTrack enabled={p.showVoiceOver??true} gain={p.voiceoverGain??1} offset={s.startFrame} frames={s.durationInFrames}/><SafeZoneGuide enabled={p.showSafeZone??false}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>};

@@ -7,8 +7,8 @@ export const TitipkanKisahOutro:React.FC<{background?:React.ReactNode}>=({backgr
 const q1=smooth(u,.43,1.38),q2=smooth(u,.61,1.58),outline=smooth(u,1.03,1.95),name1=smooth(u,1.97,2.70),name2=smooth(u,2.33,3.02);
 return <AbsoluteFill style={{isolation:'isolate',fontFamily:'MG Manrope, Arial, sans-serif'}}>
 {/* Supply the settled last scene as background when authoring a new story. */}
-<AbsoluteFill style={{zIndex:0,backgroundColor:'#736953',filter:`blur(${focus*12}px)`}}>{background}</AbsoluteFill>
-<AbsoluteFill style={{zIndex:1,backgroundColor:'#292720',opacity:focus*.48}}/>
+<AbsoluteFill style={{zIndex:0,backgroundColor:'#736953'}}>{background}</AbsoluteFill>
+<AbsoluteFill style={{zIndex:1,backgroundColor:'#292720',opacity:focus*.72}}/>
 <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position:'absolute',left:0,top:0,zIndex:2}}><Interactive.G name="Outro — Simbol percakapan" data-qa-track="Outro — Simbol percakapan" style={{translate:'0px 0px',scale:1,rotate:'0deg'}}><g transform="translate(540 815) scale(1.65)">
 <path d={BUBBLE} fill="none" stroke="#F5F1EA" strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1-outline} opacity={Math.min(1,outline*7)}/>
 <path d={QUOTE} fill="#CE9076" transform={`translate(${-58-96*(1-q1)} ${-14+24*(1-q1)-17*Math.sin(Math.PI*q1)}) scale(${.83+.17*q1})`} opacity={Math.min(1,q1*3)}/>

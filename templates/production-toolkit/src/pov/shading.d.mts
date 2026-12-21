@@ -21,3 +21,11 @@ export function chromaticMaterialStops(p:ChromaticTones):{offset:number;color:st
 
 /** Optional soft lightness shoulder for selected diffuse solid stops, not captions/UI/pixels. */
 export function matteMaterialHighlight(color:string,options?:{start?:number;amount?:number}):string;
+
+
+/** Atmosphere-only, luminance-preserving neutralization; do not apply to content/albedo. */
+export function neutralAtmosphereColor(hex:string,options?:{amount?:number;warmth?:number}):string;
+
+export type EmotionalLightingIntent='natural'|'warmAffection'|'silentDisappointment'|'emotionalIsolation'|'nostalgicMemory'|'innerConflict'|'hope'|'bittersweet';
+export type EmotionalLightingRecipe={air:number[];receiver:number[];key:number;fill:number;backgroundBlurDelta:number;faceBlur:0};
+export function emotionalLightingPreset(intent:EmotionalLightingIntent,strength?:number):EmotionalLightingRecipe;

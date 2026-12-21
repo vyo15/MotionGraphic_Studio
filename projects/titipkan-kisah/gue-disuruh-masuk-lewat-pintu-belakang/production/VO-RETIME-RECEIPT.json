@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "method": "Local Whisper small Indonesian + token anchors cross-checked with waveform silences; not word-perfect certified; preserve phrase pacing and all original speech. 3ms boundary fades only; no speed or pitch shift.",
+  "fps": 30,
+  "sceneDurations": [
+    166,
+    363,
+    218,
+    304,
+    240,
+    392,
+    90,
+    75
+  ],
+  "sceneStarts": [
+    0,
+    166,
+    529,
+    747,
+    1051,
+    1291,
+    1683,
+    1773,
+    1848
+  ],
+  "sources": [
+    {
+      "file": "S01.mp3",
+      "sourceSha256": "feab5ae51de081a8513014b3eafbe96fb558d5e4a06c91e588eb0722918862bd",
+      "startFrame": 0,
+      "samples": 254592,
+      "durationSeconds": 5.304,
+      "gainDb": -1.4,
+      "peakDb": -3.8659677996178936,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S02.mp3",
+      "sourceSha256": "0d1388883ba3e3911cc2105d718fb7e19697ef2bf279504e6444b616d4e51caf",
+      "startFrame": 166,
+      "samples": 570240,
+      "durationSeconds": 11.88,
+      "gainDb": -1.1,
+      "peakDb": -3.533635096019458,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S03.mp3",
+      "sourceSha256": "92faf39ce81e3bd7246d5509bee6b4e898a2689a5f1917b93c1db3bec09a81fb",
+      "startFrame": 529,
+      "samples": 316800,
+      "durationSeconds": 6.6,
+      "gainDb": -0.15,
+      "peakDb": -3.5593704206492,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S04A.mp3",
+      "sourceSha256": "dc0639f086ca43b9f896efd496f076ba802609b6296bd24363e844841a94db4e",
+      "startFrame": 747,
+      "samples": 331776,
+      "durationSeconds": 6.912,
+      "gainDb": -1.5,
+      "peakDb": -4.097230678601158,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S04B.mp3",
+      "sourceSha256": "628445008b9fe25abee8dd7afd3c13dd4576efbda8cc68bc6c42725486c64021",
+      "startFrame": 971,
+      "samples": 78336,
+      "durationSeconds": 1.632,
+      "gainDb": -1.0,
+      "peakDb": -4.191160436566826,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S05.mp3",
+      "sourceSha256": "75785fee1d7b3d1149a6d6dbb48b5fd1110aa333dda0a10527b81eb39b60abff",
+      "startFrame": 1051,
+      "samples": 369792,
+      "durationSeconds": 7.704,
+      "gainDb": -0.7,
+      "peakDb": -3.6644901654777433,
+      "speed": 1,
+      "pitchSemitones": 0
+    },
+    {
+      "file": "S06.mp3",
+      "sourceSha256": "d9647d8a59ea82e675384385708d5be90e27f67329e40eb6ffa616e7e238b55e",
+      "startFrame": 1291,
+      "samples": 577152,
+      "durationSeconds": 12.024,
+      "gainDb": 0.2,
+      "peakDb": -3.8312326569170034,
+      "speed": 1,
+      "pitchSemitones": 0
+    }
+  ],
+  "voEndFrame": 1683,
+  "totalFrames": 1848,
+  "peakDb": -3.533635096019458,
+  "audioSha256": "2ee4c34d8aec360b0a1f8530f0d9783ca35cde1815b9d0f9bfc8b2ccf00ce3ae"
+}

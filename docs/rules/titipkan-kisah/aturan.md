@@ -42,3 +42,10 @@ Untuk karakter/anggota tubuh yang baru atau direvisi, ikuti POV Authoring Standa
 
 ### Directed Performance dan Chromatic Material otomatis
 Ikuti POV Authoring §6 untuk karakter yang sedang mengalami sesuatu, bukan sekadar animasi wajah. Identifikasi fakta vs subteks, focal actor, listener response, POV authored camera/hand, anticipation-action-interruption-reaction-hold, actual silent dan VO/guide review. Material menjaga satu keluarga warna dan volume lembut tiap bahan; shadow/receiver mengikuti sumber cahaya bukan cokelat/abu-abu universal. ChatGPT menjalankan internal proof dan koreksi sebelum user melihat preview. Project baru directed-performance-v1 + actor-scoped-v1; legacy scope tidak dimigrasi. Jangan mengubah VO/story/scene yang dipilih atau menyimpulkan motif karakter yang tidak terbukti.
+
+
+### Style lock: Atmosfer dan kedalaman warna (Titipkan Kisah)
+Default dunia cerita adalah warm-natural atau neutral-warm yang lembut; jangan otomatis gunakan blue/cyan/teal cold fill untuk sedih atau kontras dengan warm key. Jika waktu/lokasi memang memiliki sumber cahaya dingin, jelaskan motivasinya, gunakan seperlunya, jangan memaksakan cast biru pekat. Warna asli isi (kulit, rambut, pakaian, hijab, properti, langit faktual dan semantic/UI) tetap terbaca. Ubah atmosfer dan cahaya receiver terpilih, bukan albedo atau seluruh frame. Sedih dapat dibangun lewat luminance, local contrast, pacing, arah cahaya, dan falloff lembut. Jangan mengganti semua permukaan menjadi beige/oranye/sepia; kualitas depth Rantau tetap benchmark. Ikuti Lighting Skill bagian Atmosphere-only dan bukti QA sebelum preview.
+
+### Style lock: fokus emosional tanpa blur wajah
+Gunakan preset psikologis authoring adaptif di Lighting Skill 5A.3 mengikuti beat (bukan LUT seluruh frame). Semua wajah karakter aktif tetap tajam, termasuk tokoh sekunder; tidak gunakan Gaussian/parent filter atau ghosting pada wajah. Depth of field pada background dan prop pendukung saja. Untuk cover/outro saat wajah masih terlihat, gunakan hold/fade/cut termotivasi. QA wajah, material, exposure dan continuity pada HP; jangan mengubah VO/timing yang sudah ACC.

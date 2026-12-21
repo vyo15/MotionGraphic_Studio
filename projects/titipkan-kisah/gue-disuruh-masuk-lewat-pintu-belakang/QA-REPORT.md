@@ -33,3 +33,6 @@ Reviewed F918 and F996 native frames: S04 ensemble has a major staging defect, e
 ## Cover belakang DRAFT
 
 Risk proof pending untuk cover [1800,1890), frame hold 1855 dan transisi D2 frame 1890. Tidak mengubah ACC.
+
+## VO sync 2026-12-21
+Native video 1848 frames 30fps 540x960 review + corrected Native WAV mix stereo 48k; same picture and corrected room tone tails, muxed without reencoding picture. Audio mix sample peak -5.7 dBFS; source recordings unchanged (gain only, 3ms file-edge fades). All 7 files decoded; local ASR source + mix; phrase timings cross-checked with silence. Motion plan static PASS, spatial declared 1848 frames PASS, 21 cues static PASS, add-on static valid, TypeScript pass. Representative native stills inspected; actual listening and visual ACC pending. Four preexisting missing SFX assets remain explicit, not fabricated.

@@ -3,10 +3,10 @@
   "generator": "vo-timeline-v1",
   "status": "REVIEW_ONLY",
   "fps": 30,
-  "durationInFrames": 1965,
+  "durationInFrames": 1848,
   "sources": [],
   "words": [],
   "issues": [
-    "src/components/MusicTrack.tsx:7 Unresolved conditional return"
+    "ASR missing/stale public/audio/voiceover/final-vo.wav"
   ]
 }

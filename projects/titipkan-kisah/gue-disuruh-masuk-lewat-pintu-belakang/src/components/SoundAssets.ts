@@ -13,4 +13,11 @@ export const SFX_FILES:Record<string,string>={
  'audio/sfx/ojol-s01-footfall-3.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-s01-footfall-3.wav'),
  'audio/sfx/ojol-s01-footfall-4.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-s01-footfall-4.wav'),
  'audio/sfx/ojol-s01-footfall-5.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-s01-footfall-5.wav'),
+ 'audio/sfx/ojol-walla-front-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-front-vo.wav'),
+ 'audio/sfx/ojol-walla-inside-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-inside-vo.wav'),
+ 'audio/sfx/ojol-night-housetone-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-night-housetone-vo.wav'),
+ 'audio/sfx/ojol-walla-threshold-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-threshold-vo.wav'),
+ 'audio/sfx/ojol-walla-side-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-side-vo.wav'),
+ 'audio/sfx/ojol-walla-rear-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-rear-vo.wav'),
+ 'audio/sfx/ojol-kitchen-housetone-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-kitchen-housetone-vo.wav'),
 };

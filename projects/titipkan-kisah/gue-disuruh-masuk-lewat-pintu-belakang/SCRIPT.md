@@ -17,7 +17,7 @@ Kata mertua gue, dia malu kalau teman-temannya tahu anaknya nikah sama ojol.
 ## S04 Cuma pengantar
 Gue diam, terus nunggu di dapur.
 Salah satu tamu masuk dan nanya gue siapa.
-Belum sempat gue jawab, mertua gue udah bilang kalau gue cuma tukang nganter makanan.
+Belum sempat gue jawab, mertua gue udah bilang, "Dia cuma tukang nganter makanan."
 [Jeda, tanpa VO]
 
 ## S05 Dia juga diam

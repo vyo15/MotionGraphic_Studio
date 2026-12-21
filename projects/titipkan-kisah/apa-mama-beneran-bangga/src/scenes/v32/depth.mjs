@@ -1,13 +1,13 @@
 // Soft focus is applied only to the environment. Keep the furniture edge and
 // the characters crisp. The wide key is biased to the window on camera left.
-export function softenRoom(room,sigma,warmth=.5){
- const blur=Math.min(2.35,sigma);
+export function softenRoom(room,sigma,warmth=.5,limit=2.35){
+ const blur=Math.min(limit,sigma);
  return `<defs>
  <filter id="far-room" filterUnits="userSpaceOnUse" x="-20" y="-20" width="580" height="1000" color-interpolation-filters="sRGB">
  <feGaussianBlur stdDeviation="${blur.toFixed(2)}"/></filter>
  <linearGradient id="room-air" x1="0" y1="0" x2=".94" y2=".46">
  <stop stop-color="#ffe6b6" stop-opacity="${(.055+.085*warmth).toFixed(3)}"/><stop offset=".52" stop-color="#fff3db" stop-opacity=".025"/>
- <stop offset="1" stop-color="#5e7789" stop-opacity="${(.10+.08*(1-warmth)).toFixed(3)}"/></linearGradient></defs>
+ <stop offset="1" stop-color="#625d56" stop-opacity="${(.065+.075*(1-warmth)).toFixed(3)}"/></linearGradient></defs>
  <g filter="url(#far-room)">${room}</g>
  <rect width="540" height="960" fill="url(#room-air)"/>`;
 }
@@ -86,7 +86,7 @@ export function emotionalWindow(P,{id,window,target,energy=.5,warmth=.5,time=0,m
  const [x0,x1,y0,y1,z]=window,center=lightPoint(P,[(x0+x1)/2,(y0+y1)/2,z]),high=lightPoint(P,[x0+.1*(x1-x0),y1-.07*(y1-y0),z]),low=lightPoint(P,[x1-.1*(x1-x0),y0+.14*(y1-y0),z]),end=lightPoint(P,target);
  if(!center||!high||!low||!end)return '';
  const e=clamp01(energy),w=clamp01(warmth),rad=Math.max(70,Math.min(340,Math.hypot(high[0]-low[0],high[1]-low[1])*.82)),vec=[end[0]-center[0],end[1]-center[1]],length=Math.max(1,Math.hypot(...vec)),n=[-vec[1]/length,vec[0]/length],a=[end[0]+n[0]*rad*.22,end[1]+n[1]*rad*.22],b=[end[0]-n[0]*rad*.37,end[1]-n[1]*rad*.37];
- const color=lightMix('#ffeac6','#ffe2a6',w),halo=lightMix('#e7efdf','#fff1ce',w);
+ const color=lightMix('#ffeac6','#ffe2a6',w),halo=lightMix('#e9e4d7','#fff1ce',w);
  let out='<defs><radialGradient id="'+id+'-glow"><stop stop-color="'+halo+'" stop-opacity=".40"/><stop offset=".42" stop-color="'+color+'" stop-opacity=".21"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient><linearGradient id="'+id+'-beam" gradientUnits="userSpaceOnUse" x1="'+center[0]+'" y1="'+center[1]+'" x2="'+end[0]+'" y2="'+end[1]+'"><stop stop-color="'+color+'" stop-opacity=".30"/><stop offset=".47" stop-color="'+color+'" stop-opacity=".12"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient><filter id="'+id+'-feather" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter></defs>';
  out+='<g data-light="window-atmosphere" opacity="'+e.toFixed(3)+'"><ellipse cx="'+center[0]+'" cy="'+center[1]+'" rx="'+rad+'" ry="'+rad*1.15+'" fill="url(#'+id+'-glow)"/><polygon points="'+[high,low,a,b].map(xy).join(' ')+'" fill="url(#'+id+'-beam)" filter="url(#'+id+'-feather)"/>';
  if(motes>0)for(let i=0;i<5;i++){const u=.17+i*.14,dx=Math.sin(i*2.399+time*.24)*.035,dy=Math.sin(i*1.73+time*.21)*.025;const q=lightPoint(P,[(x0+x1)/2+(target[0]-(x0+x1)/2)*u+dx,(y0+y1)/2+(target[1]-(y0+y1)/2)*u+dy,z+(target[2]-z)*u]);if(q&&q[0]>0&&q[0]<540&&q[1]>0&&q[1]<960)out+='<circle cx="'+q[0].toFixed(2)+'" cy="'+q[1].toFixed(2)+'" r="'+(.6+.45*(i%3))+'" fill="#fff0ce" opacity="'+(motes*(.30+.19*Math.sin(time*.41+i))).toFixed(3)+'"/>';}
@@ -103,7 +103,7 @@ export function emotionalReceiver(P,{id,window,rect,energy=.5,warmth=.5,dx=.75,d
  const w=clamp01(warmth),e=clamp01(energy),key=lightMix('#f4e2c5','#ffe3a8',w),bounce=lightMix('#d5c5a8','#e7bd87',w);
  const far=lightPoint(P,[(a+b)/2,y+.003,d]);const near=lightPoint(P,[(a+b)/2,y+.003,c+(d-c)*.56])||lightPoint(P,[(a+b)/2,y+.003,c+(d-c)*.80]);if(!near||!far)return '';
  const rk=(x,h)=>[x+dx*(h-y),z+dz*(h-y)],mid=(x0+x1)*.5;
- let out='<defs><clipPath id="'+id+'-clip">'+recv+'</clipPath><filter id="'+id+'-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6.5"/></filter><linearGradient id="'+id+'-bounce" gradientUnits="userSpaceOnUse" x1="'+far[0]+'" y1="'+far[1]+'" x2="'+near[0]+'" y2="'+near[1]+'"><stop stop-color="'+bounce+'" stop-opacity=".11"/><stop offset=".52" stop-color="'+bounce+'" stop-opacity=".045"/><stop offset="1" stop-color="#627584" stop-opacity=".085"/></linearGradient></defs><g data-light="receiver" clip-path="url(#'+id+'-clip)" opacity="'+e.toFixed(3)+'">'+shape(rectPts,'url(#'+id+'-bounce)')+'';
+ let out='<defs><clipPath id="'+id+'-clip">'+recv+'</clipPath><filter id="'+id+'-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6.5"/></filter><linearGradient id="'+id+'-bounce" gradientUnits="userSpaceOnUse" x1="'+far[0]+'" y1="'+far[1]+'" x2="'+near[0]+'" y2="'+near[1]+'"><stop stop-color="'+bounce+'" stop-opacity=".11"/><stop offset=".52" stop-color="'+bounce+'" stop-opacity=".045"/><stop offset="1" stop-color="#73665b" stop-opacity=".085"/></linearGradient></defs><g data-light="receiver" clip-path="url(#'+id+'-clip)" opacity="'+e.toFixed(3)+'">'+shape(rectPts,'url(#'+id+'-bounce)')+'';
  for(const [lo,hi] of [[x0,mid-.033],[mid+.033,x1]]){const plane=clip([rk(lo,y0),rk(hi,y0),rk(hi,y1),rk(lo,y1)]);const q=shape(plane.map(([x,z])=>[x,y+.003,z]),key);if(plane.length>=3&&q)out+='<g opacity=".23" filter="url(#'+id+'-soft)">'+q+'</g>';}
  return out+'</g>';
 }

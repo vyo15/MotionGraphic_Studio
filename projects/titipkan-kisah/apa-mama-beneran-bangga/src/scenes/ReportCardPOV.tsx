@@ -132,12 +132,14 @@ if(phone){
  const muted=S(145,168);
  return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:'MG Inter'}}>
  <defs>
-  <linearGradient id="admission-desk" x1=".14" y1="0" x2=".88" y2="1"><stop stopColor="#c39a6c"/><stop offset=".47" stopColor="#9a714d"/><stop offset="1" stopColor="#52616b"/></linearGradient>
+  {/* Master chromatic wood: base #b4875d; emotional depth is local warm form shadow, never cyan/gray fill. */}<linearGradient id="admission-desk" x1=".14" y1="0" x2=".88" y2="1"><stop stopColor="#c59b73"/><stop offset=".26" stopColor="#be9065"/><stop offset=".54" stopColor="#b4875d"/><stop offset=".8" stopColor="#a6794e"/><stop offset="1" stopColor="#966a3f"/></linearGradient>
+ <linearGradient id="admission-falloff" x1=".13" y1=".02" x2=".92" y2="1"><stop stopColor="#674c36" stopOpacity="0"/><stop offset=".53" stopColor="#674c36" stopOpacity=".12"/><stop offset="1" stopColor="#674c36" stopOpacity={.44+.23*muted}/></linearGradient>
   <radialGradient id="admission-sun" cx=".10" cy=".12" r=".95"><stop stopColor="#ffe2ae" stopOpacity=".44"/><stop offset=".48" stopColor="#d9c29e" stopOpacity=".13"/><stop offset="1" stopColor="#d9c29e" stopOpacity="0"/></radialGradient>
   <linearGradient id="admission-paper" x1=".15" y1="0" x2=".9" y2="1"><stop stopColor={matteWhiteColor("#f6efde")}/><stop offset=".66" stopColor={matteWhiteColor("#e7dfcc")}/><stop offset="1" stopColor="#cbbfa9"/></linearGradient>
   <linearGradient id="admission-folder" x1=".15" y1="0" x2=".9" y2="1"><stop stopColor="#9db0a1"/><stop offset=".6" stopColor="#829789"/><stop offset="1" stopColor="#657a6c"/></linearGradient>
   <linearGradient id="admission-edge" x2="1" y2=".9"><stop stopColor="#b6a68b"/><stop offset="1" stopColor="#82705b"/></linearGradient>
   <radialGradient id="admission-occlusion"><stop stopColor="#40352d" stopOpacity=".39"/><stop offset=".5" stopColor="#40352d" stopOpacity=".19"/><stop offset="1" stopColor="#40352d" stopOpacity="0"/></radialGradient>
+  <filter id="admission-context" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation={1.1+1.45*muted}/></filter>
   <filter id="admission-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter>
  </defs>
  <rect width="540" height="960" fill="url(#admission-desk)"/>
@@ -146,9 +148,10 @@ if(phone){
 
  {[75,165,258,371,503,650,811].map(y=><path key={y} d={`M0 ${y}Q226 ${y-5} 540 ${y+12}`} stroke="#67574a" strokeOpacity=".11" strokeWidth="1.3" fill="none"/>)}
  <path d="M0 32H540" stroke="#e8caa3" strokeWidth="5" opacity=".22"/>
+ <rect width="540" height="960" fill="url(#admission-falloff)" pointerEvents="none"/>
  {/* Study desk details are context only; result remains the hero element. */}
- <g transform="translate(-38 33) rotate(-8 66 55)"><rect x="3" y="5" width="184" height="105" rx="4" fill="#453b34" opacity=".22" filter="url(#admission-soft)"/><rect x="0" y="0" width="180" height="100" rx="4" fill="#657d7b"/><rect x="5" y="7" width="171" height="88" rx="2" fill="url(#admission-paper)"/><path d="M20 24H149M20 37H149M20 50H119" stroke="#a79d87" opacity=".35" strokeWidth="1.3"/></g>
- <g transform="translate(469 77)"><ellipse cx="5" cy="21" rx="38" ry="18" fill="url(#admission-occlusion)"/><ellipse rx="29" ry="14" fill="#d8cbb5"/><ellipse rx="24" ry="10" fill="#bdb29d"/><path d="M-17 -10Q-16 12 0 16Q17 13 17 -10Z" fill="url(#admission-paper)"/><ellipse cy="-10" rx="17" ry="7" fill={matteWhiteColor("#f4e8d2")}/><ellipse cy="-10" rx="13" ry="5" fill="#8a6249"/></g>
+ <g transform="translate(-38 33) rotate(-8 66 55)" filter="url(#admission-context)"><rect x="3" y="5" width="184" height="105" rx="4" fill="#453b34" opacity=".22" filter="url(#admission-soft)"/><rect x="0" y="0" width="180" height="100" rx="4" fill="#657d7b"/><rect x="5" y="7" width="171" height="88" rx="2" fill="url(#admission-paper)"/><path d="M20 24H149M20 37H149M20 50H119" stroke="#a79d87" opacity=".35" strokeWidth="1.3"/></g>
+ <g transform="translate(469 77)" filter="url(#admission-context)"><ellipse cx="5" cy="21" rx="38" ry="18" fill="url(#admission-occlusion)"/><ellipse rx="29" ry="14" fill="#d8cbb5"/><ellipse rx="24" ry="10" fill="#bdb29d"/><path d="M-17 -10Q-16 12 0 16Q17 13 17 -10Z" fill="url(#admission-paper)"/><ellipse cy="-10" rx="17" ry="7" fill={matteWhiteColor("#f4e8d2")}/><ellipse cy="-10" rx="13" ry="5" fill="#8a6249"/></g>
 
  <ellipse cx="312" cy="547" rx="219" ry="272" fill="url(#admission-occlusion)" opacity=".65"/>
  {/* Folder remains behind the result sheet. The two labels are generic visual representations. */}
@@ -172,8 +175,8 @@ if(phone){
   <path d="M39 256H261M39 272H230M39 288H246" stroke="#a99d86" strokeWidth="2.6" opacity=".61"/>
   <path d="M260 374L300 334V374Z" fill="#c9baa1"/>
  </g>
- <g transform="translate(448 287) rotate(13)"><ellipse cx="6" cy="86" rx="11" ry="91" fill="#4d4136" opacity=".2" filter="url(#admission-soft)"/><rect x="0" y="0" width="12" height="150" rx="6" fill="#53717c"/><path d="M0 141H12V154L6 163L0 154Z" fill="#b6b2a0"/><path d="M2 14V132" stroke="#afc3bb" strokeWidth="1.4" opacity=".42"/></g>
- <rect width="540" height="960" fill="#514842" opacity={.075*muted}/>
+ <g transform="translate(448 287) rotate(13)" filter="url(#admission-context)"><ellipse cx="6" cy="86" rx="11" ry="91" fill="#4d4136" opacity=".2" filter="url(#admission-soft)"/><rect x="0" y="0" width="12" height="150" rx="6" fill="#53717c"/><path d="M0 141H12V154L6 163L0 154Z" fill="#b6b2a0"/><path d="M2 14V132" stroke="#afc3bb" strokeWidth="1.4" opacity=".42"/></g>
+
  </svg>
 }
 
@@ -234,13 +237,13 @@ if(phone){
   const pose=(x:number,z:number,k:number,gaze:number,smile:number,angle:number)=>{const h=P(x,1.13,z),hip=P(x,.425,z),scale=(hip[1]-h[1])/173;return seated(h[0],h[1],scale,k,gaze,smile,angle)};
   return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:'MG Inter'}}>
    <defs>
-    <linearGradient id="lw" x1=".92" y1="0" x2="0" y2="1"><stop stopColor={mixTone("#ecd6ae","#d4d1bf",withdraw*.62)}/><stop offset=".56" stopColor={mixTone("#bfc2ad","#a8b6af",withdraw*.62)}/><stop offset="1" stopColor="#83969c"/></linearGradient>
-    <linearGradient id="lf" x1=".25" y1="0" x2=".7" y2="1"><stop stopColor="#b99d78"/><stop offset="1" stopColor="#62767b"/></linearGradient>
+    <linearGradient id="lw" x1=".92" y1="0" x2="0" y2="1"><stop stopColor={mixTone("#ecd6ae","#d4d1bf",withdraw*.62)}/><stop offset=".56" stopColor={mixTone("#bfc2ad","#b4b3ae",withdraw*.62)}/><stop offset="1" stopColor="#94938f"/></linearGradient>
+    <linearGradient id="lf" x1=".25" y1="0" x2=".7" y2="1"><stop stopColor="#b99d78"/><stop offset="1" stopColor="#737270"/></linearGradient>
     <linearGradient id="lwood" x1=".2" y1="0" x2=".85" y2="1"><stop stopColor="#c8a06f"/><stop offset=".53" stopColor="#a3724b"/><stop offset="1" stopColor="#79543e"/></linearGradient>
     <radialGradient id="lsofa" cx=".7" cy=".14" r=".96"><stop stopColor="#b4b3a2"/><stop offset=".48" stopColor="#969e92"/><stop offset="1" stopColor="#657977"/></radialGradient>
     <linearGradient id="lcush" x1=".22" y1=".1" x2=".92" y2="1"><stop stopColor="#c6c2ae"/><stop offset=".55" stopColor="#a1ad9c"/><stop offset="1" stopColor="#788c86"/></linearGradient>
     <linearGradient id="lcurtain"><stop stopColor="#9f8d77"/><stop offset=".25" stopColor="#d9c4a8"/><stop offset=".5" stopColor="#ad9a84"/><stop offset=".77" stopColor="#d9c7ac"/><stop offset="1" stopColor="#a89a86"/></linearGradient>
-    <linearGradient id="lglass" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#a2bfc1"/><stop offset="1" stopColor="#d2d0bc"/></linearGradient>
+    <linearGradient id="lglass" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#bbb9b5"/><stop offset="1" stopColor="#d2d0bc"/></linearGradient>
     <radialGradient id="lsun" cx=".76" cy=".24" r=".84"><stop stopColor="#f7d8b3" stopOpacity=".30"/><stop offset=".46" stopColor="#f1d1a9" stopOpacity=".11"/><stop offset="1" stopColor="#f1d1a9" stopOpacity="0"/></radialGradient>
     <radialGradient id="lshadow"><stop stopColor="#473f35" stopOpacity=".29"/><stop offset=".52" stopColor="#473f35" stopOpacity=".12"/><stop offset="1" stopColor="#473f35" stopOpacity="0"/></radialGradient>
     <radialGradient id="living-skin" cx=".3" cy=".18" r=".92"><stop stopColor="#e7b99b"/><stop offset=".51" stopColor="#cc987d"/><stop offset="1" stopColor="#a97661"/></radialGradient>
@@ -255,8 +258,9 @@ if(phone){
     <radialGradient id="s02-bun-soft" cx=".25" cy=".22" r=".95"><stop stopColor="#756252"/><stop offset=".45" stopColor="#605045"/><stop offset="1" stopColor="#332c29"/></radialGradient>
     {cast.map(({x,y,z,k,c})=><React.Fragment key={k}><linearGradient id={`seated-cloth-${k}`} gradientUnits="userSpaceOnUse" x1="86" y1="69" x2="-88" y2="230">{freshStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient><linearGradient id={`sleeve-cloth-${k}`} gradientUnits="userSpaceOnUse" x1={x+86*z} y1={y+69*z} x2={x-88*z} y2={y+230*z}>{freshStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient></React.Fragment>)}
     {svgNodes(gradeDefs(0,time),'living-grade')}
-    <filter id="lfar" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.6"/></filter>
-    <filter id="lnear" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.25"/></filter>
+    <filter id="lfar" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation={1.6+2.5*withdraw}/></filter>
+    {/* All character faces remain sharp; depth blur is limited to scenery and props. */}
+    <filter id="lnear" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={1.25+1.65*withdraw}/></filter>
    </defs>
    <rect width="540" height="960" fill="url(#lw)"/>
    <g filter="url(#lfar)">
@@ -271,10 +275,10 @@ if(phone){
     {/* Window and curtains are on the rear wall, not flat overlays on character space. */}
     {wall(.55,2.02,1.1,2.32,4.16,'#8f806b')}
     {wall(.59,1.98,1.14,2.28,4.145,'url(#lglass)')}
-    {wall(.62,.86,1.15,1.67,4.14,'#a5b0a6')}
-    {wall(.89,1.15,1.15,1.91,4.14,'#99aaa3')}
-    {wall(1.18,1.46,1.15,1.62,4.14,'#b3b8a7')}
-    {wall(1.49,1.8,1.15,1.84,4.14,'#a1b0a7')}
+    {wall(.62,.86,1.15,1.67,4.14,'#aeada9')}
+    {wall(.89,1.15,1.15,1.91,4.14,'#a7a6a2')}
+    {wall(1.18,1.46,1.15,1.62,4.14,'#b7b6b1')}
+    {wall(1.49,1.8,1.15,1.84,4.14,'#aeaca8')}
     {wall(1.26,1.30,1.14,2.28,4.13,'#e8d9bf')}{wall(.59,1.98,1.68,1.72,4.13,'#e6d9c0')}
     {wall(.37,.66,1.01,2.39,4.08,'url(#lcurtain)')}{wall(1.93,2.21,1.0,2.39,4.08,'url(#lcurtain)')}
     {wall(.34,2.24,2.39,2.43,4.10,'#95856e')}{svgNodes(emotionalWindow(P,{id:'sofa-key',window:[.59,1.98,1.14,2.28,4.145],target:[-.5,.49,1.45],energy:.57,warmth:.66-.22*withdraw,time,motes:0}),'sofa-light-')}
@@ -345,7 +349,7 @@ return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:
 <radialGradient id="fabricFold"><stop stopColor="#4a403b" stopOpacity=".23"/><stop offset=".48" stopColor="#4a403b" stopOpacity=".075"/><stop offset="1" stopColor="#4a403b" stopOpacity="0"/></radialGradient>
 <radialGradient id="softContact"><stop stopColor="#483b30" stopOpacity=".46"/><stop offset=".42" stopColor="#594738" stopOpacity=".23"/><stop offset=".78" stopColor="#594738" stopOpacity=".065"/><stop offset="1" stopColor="#594738" stopOpacity="0"/></radialGradient>
 <radialGradient id="softCast"><stop stopColor="#534840" stopOpacity=".23"/><stop offset=".48" stopColor="#534840" stopOpacity=".11"/><stop offset="1" stopColor="#534840" stopOpacity="0"/></radialGradient>
-<linearGradient id="reportTable" x1="0" y1="0" x2=".85" y2="1"><stop stopColor={mixTone("#d6ab74","#b8a183",gradeWeight)}/><stop offset=".35" stopColor={mixTone("#b58557","#a08a70",gradeWeight)}/><stop offset=".67" stopColor={mixTone("#946c4b","#806f60",gradeWeight)}/><stop offset="1" stopColor={mixTone("#6d513e","#5f6567",gradeWeight)}/></linearGradient>
+<linearGradient id="reportTable" x1="0" y1="0" x2=".85" y2="1"><stop stopColor={mixTone("#d6ab74","#b8a183",gradeWeight)}/><stop offset=".35" stopColor={mixTone("#b58557","#a08a70",gradeWeight)}/><stop offset=".67" stopColor={mixTone("#946c4b","#806f60",gradeWeight)}/><stop offset="1" stopColor={mixTone("#6d513e","#656461",gradeWeight)}/></linearGradient>
 <linearGradient id="reportApron" x1="0" y1="0" x2=".65" y2="1"><stop stopColor="#a38060"/><stop offset=".5" stopColor="#927457"/><stop offset="1" stopColor="#725a47"/></linearGradient>
 <linearGradient id="chairWood" x1="0" y1="0" x2=".85" y2="1"><stop stopColor="#d0af85"/><stop offset=".4" stopColor="#b38f6a"/><stop offset="1" stopColor="#80664e"/></linearGradient>
 <radialGradient id="chairSeat" cx=".27" cy=".22" r=".90"><stop stopColor="#c9a37c"/><stop offset=".58" stopColor="#ab896a"/><stop offset="1" stopColor="#806b56"/></radialGradient>
@@ -356,21 +360,21 @@ return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:
 <linearGradient id="paperEdge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ab8060"/><stop offset=".56" stopColor="#976749"/><stop offset="1" stopColor="#715745"/></linearGradient>
 <linearGradient id="phoneFrame" x1="0" y1="0" x2="1" y2=".84"><stop stopColor="#7d8585"/><stop offset=".18" stopColor="#424b50"/><stop offset=".7" stopColor="#30373b"/><stop offset="1" stopColor="#63696a"/></linearGradient>
 <linearGradient id="phonePanel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f0f1e9"/><stop offset=".58" stopColor="#e5e9e5"/><stop offset="1" stopColor="#cdd3cf"/></linearGradient>
-<radialGradient id="phoneAtmos" cx=".46" cy=".30" r=".85"><stop stopColor="#334452" stopOpacity=".18"/><stop offset=".55" stopColor="#334452" stopOpacity=".34"/><stop offset="1" stopColor="#272f3a" stopOpacity=".58"/></radialGradient>
+<radialGradient id="phoneAtmos" cx=".46" cy=".30" r=".85"><stop stopColor="#434240" stopOpacity=".18"/><stop offset=".55" stopColor="#434240" stopOpacity=".34"/><stop offset="1" stopColor="#2f2e2d" stopOpacity=".58"/></radialGradient>
 <filter id="photoShadow" x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
 <filter id="paperShadow" x="-15%" y="-15%" width="135%" height="135%"><feGaussianBlur stdDeviation="2.2"/></filter>
 {actorPositions.map(({x,y,z},kind)=><React.Fragment key={kind}>
  <linearGradient id={`seated-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1="-82" y1="74" x2="102" y2="230">{freshStops(outfits[kind]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={mixTone(col,outfits[kind][Math.min(4,i+1)],gradeWeight*.12)}/>)}</linearGradient>
  <linearGradient id={`sleeve-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1={x-82*z} y1={y+74*z} x2={x+102*z} y2={y+230*z}>{freshStops(outfits[kind]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={mixTone(col,outfits[kind][Math.min(4,i+1)],gradeWeight*.12)}/>)}</linearGradient>
 </React.Fragment>)}
-<filter id="roomSoft" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur stdDeviation={phone?3:1.15+down*1.55}/></filter>
-{svgNodes(gradeDefs(0,time),"reportDefs")}<linearGradient id="reportWall" x2="0.9" y2="1"><stop stopColor={mixTone("#ead4aa","#d3d0ba",cool)}/><stop offset=".48" stopColor={mixTone("#bdb9a6","#a9b6b0",cool)}/><stop offset="1" stopColor={mixTone("#8e9d9a","#758b95",cool)}/></linearGradient><linearGradient id="reportFloor" x2="0" y2="1"><stop stopColor="#b78e6c"/><stop offset=".54" stopColor="#997657"/><stop offset="1" stopColor="#705744"/></linearGradient></defs>
+<filter id="roomSoft" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur stdDeviation={phone?3:1.15+down*1.55+2.25*(S(15,48)*(1-S(72,103))+.72*down)}/></filter>
+{svgNodes(gradeDefs(0,time),"reportDefs")}<linearGradient id="reportWall" x2="0.9" y2="1"><stop stopColor={mixTone("#ead4aa","#d3d0ba",cool)}/><stop offset=".48" stopColor={mixTone("#bdb9a6","#b4b3ae",cool)}/><stop offset="1" stopColor={mixTone("#9b9a96","#898784",cool)}/></linearGradient><linearGradient id="reportFloor" x2="0" y2="1"><stop stopColor="#b78e6c"/><stop offset=".54" stopColor="#997657"/><stop offset="1" stopColor="#705744"/></linearGradient></defs>
 <rect width="540" height="960" fill="#72503f"/>
 <g transform={`translate(${270+dx} ${dy+340}) scale(${zoom}) translate(-270 -340)`}>
 <g filter="url(#roomSoft)"><rect x="-70" y="-30" width="700" height="600" fill="url(#reportWall)"/>
 <rect y="530" width="540" height="1000" fill="url(#reportFloor)"/>
 {[0,1,2,3,4,5].map(n=><path key={n} d={`M0 ${560+n*n*25}H540`} stroke="#79664f" opacity=".19" strokeWidth="1.5"/>)}
-<rect x="14" y="45" width="167" height="280" fill="#95785d"/><rect x="22" y="54" width="151" height="262" fill="url(#windowGlass)"/><g opacity=".45"><path d="M22 316V264H63V226H104V249H130V206H173V316Z" fill="#8da6a5"/><path d="M22 316V283H71V269H135V285H173V316Z" fill="#b9c9bb"/></g>
+<rect x="14" y="45" width="167" height="280" fill="#95785d"/><rect x="22" y="54" width="151" height="262" fill="url(#windowGlass)"/><g opacity=".45"><path d="M22 316V264H63V226H104V249H130V206H173V316Z" fill="#a2a19d"/><path d="M22 316V283H71V269H135V285H173V316Z" fill="#c6c5c0"/></g>
 <path d="M20 188H179 M95 52V320" stroke="#dfd6bd" strokeWidth="7"/>
 <ellipse cx="124" cy="180" rx="266" ry="335" fill="url(#roomSun)" opacity=".70"/>
 <defs><linearGradient id="curtainSoft" x1="0" y1=".12" x2="1" y2=".65"><stop stopColor="#c1a280"/><stop offset=".5" stopColor="#a88d72"/><stop offset="1" stopColor="#887763"/></linearGradient></defs><path fill="url(#curtainSoft)" d="M-15 26H67Q70 169 34 218L63 367H-15Z"/>

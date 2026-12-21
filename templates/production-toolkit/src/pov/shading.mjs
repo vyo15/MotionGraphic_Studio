@@ -108,3 +108,41 @@ export function matteMaterialHighlight(color,{start=.78,amount=.18}={}){
  if(strength===0||L<=edge)return color;
  return labHex([L-strength*(L-edge)**2/(1-edge),a,b]);
 }
+
+
+// Atmosphere-only helper: preserve linear Rec.709 luminance while suppressing unintended cool cast.
+// Caller must explicitly select light, air, neutral background or receiver-light stops; never albedo/actors/UI.
+export function neutralAtmosphereColor(hex,{amount=1,warmth=.35}={}){
+ if(!/^#[0-9a-fA-F]{6}$/.test(hex))throw Error('Atmosphere color must be #RRGGBB');
+ if(!Number.isFinite(amount)||!Number.isFinite(warmth))throw Error('Atmosphere controls must be finite');
+ amount=Math.max(0,Math.min(1,amount));warmth=Math.max(0,Math.min(1,warmth));
+ const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+ if(amount===0||(rgb[0]>=rgb[2]&&rgb[0]+.012>=rgb[1]))return hex;
+ const lin=x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4);
+ const enc=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;
+ const c=rgb.map(lin),y=.2126*c[0]+.7152*c[1]+.0722*c[2];
+ const d=Math.min(y/3,1-y)*.16*warmth;
+ const target=[y+d,y,y-d*.2126/.0722];
+ return '#'+c.map((x,i)=>Math.round(255*Math.max(0,Math.min(1,enc(x+(target[i]-x)*amount)))).toString(16).padStart(2,'0')).join('');
+}
+
+// Opt-in authoring control suggestions, not applied to any scene automatically.
+// Gain vectors are linear light multipliers for highlight/mid/shadow. No hue change.
+const PSYCHOLOGICAL_LIGHTING=Object.freeze({
+ natural:{air:[1,1,1],receiver:[1,1,1],key:1,fill:1,backgroundBlurDelta:0},
+ warmAffection:{air:[1.02,1,.94],receiver:[1.08,1.02,.92],key:1.08,fill:1.03,backgroundBlurDelta:0},
+ silentDisappointment:{air:[.94,.76,.61],receiver:[.95,.79,.66],key:.96,fill:.74,backgroundBlurDelta:1},
+ emotionalIsolation:{air:[.95,.78,.65],receiver:[.97,.85,.72],key:1,fill:.80,backgroundBlurDelta:2.2},
+ nostalgicMemory:{air:[1.02,.99,.92],receiver:[1.04,1,.94],key:1.03,fill:1.04,backgroundBlurDelta:1},
+ innerConflict:{air:[.94,.72,.56],receiver:[.94,.77,.62],key:.98,fill:.72,backgroundBlurDelta:1.4},
+ hope:{air:[1.03,1,.96],receiver:[1.10,1.025,.92],key:1.12,fill:1.06,backgroundBlurDelta:0},
+ bittersweet:{air:[.99,.80,.66],receiver:[.98,.82,.70],key:1.02,fill:.86,backgroundBlurDelta:.8}
+});
+/** Choose and interpolate a local authoring recipe with neutral identity at 0.
+ * backgroundBlurDelta is in 540-unit composition coordinates; caller must isolate context,
+ * never apply to actor, face, hair, text, factual UI or whole frame. */
+export function emotionalLightingPreset(intent,strength=1){
+ if(!Object.hasOwn(PSYCHOLOGICAL_LIGHTING,intent))throw Error('Unknown emotional lighting intent');
+ const p=PSYCHOLOGICAL_LIGHTING[intent],s=unit(strength,'emotional lighting strength'),gain=v=>1+(v-1)*s;
+ return {air:p.air.map(gain),receiver:p.receiver.map(gain),key:gain(p.key),fill:gain(p.fill),backgroundBlurDelta:p.backgroundBlurDelta*s,faceBlur:0};
+}

@@ -8,7 +8,7 @@
   "storyboardApproval": "pending",
   "referenceSceneId": "GueDisuruhMasukLewatPintuBelakangS01",
   "referenceSceneApproval": "pending",
-  "voiceOverStatus": "not-recorded",
+  "voiceOverStatus": "recorded",
   "fullVideoApproval": "pending",
   "scenes": [
     {
@@ -78,5 +78,5 @@
   ],
   "decisionLog": [],
   "soundApprovals": {},
-  "notes": "Dokumen dibuat otomatis saat sync. Status approval tidak boleh diubah menjadi approved tanpa persetujuan pengguna."
+  "notes": "Dokumen dibuat otomatis saat sync. Status approval tidak boleh diubah menjadi approved tanpa persetujuan pengguna. Voice recordings supplied by owner on 2026-12-21; timing candidate pending visual and listening ACC; original recordings preserved."
 }

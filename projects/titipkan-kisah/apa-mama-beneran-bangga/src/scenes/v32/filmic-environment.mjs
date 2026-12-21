@@ -2,7 +2,7 @@
 const clamp=x=>Math.min(1,Math.max(0,x));
 const ramp=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
 export const mixGrade=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-// Warm key / cool fill: deliberate color separation at equal or LOWER exposure.
+// Preserve authored luminance and material separation, with neutral air instead of forced blue fill.
 // [quiet palette, warm palette] sampled along existing authored gradients.
 const W={
  wall15:[['#d7d3bd','#a5b0ab','#768d94'],['#eed7ad','#c2bea7','#869b9b']],
@@ -49,12 +49,29 @@ export function matteMaterialWhites(svg){
  // mask/clip/phone glyph values intact and do not touch text elements.
  return out.replace(/<(?:polygon|ellipse|circle|path|rect|polyline)\b[^>]*>/g,m=>m.replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g,(_,attr,c)=>attr+'="'+(whitePaint.has(c.toLowerCase())?matteWhiteColor(c):c)+'"'));
 }
+
+// Atmosphere-only helper: preserve linear Rec.709 luminance while suppressing unintended cool cast.
+// Caller must explicitly select light, air, neutral background or receiver-light stops; never albedo/actors/UI.
+export function neutralAtmosphereColor(hex,{amount=1,warmth=.35}={}){
+ if(!/^#[0-9a-fA-F]{6}$/.test(hex))throw Error('Atmosphere color must be #RRGGBB');
+ if(!Number.isFinite(amount)||!Number.isFinite(warmth))throw Error('Atmosphere controls must be finite');
+ amount=Math.max(0,Math.min(1,amount));warmth=Math.max(0,Math.min(1,warmth));
+ const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+ if(amount===0||(rgb[0]>=rgb[2]&&rgb[0]+.012>=rgb[1]))return hex;
+ const lin=x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4);
+ const enc=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;
+ const c=rgb.map(lin),y=.2126*c[0]+.7152*c[1]+.0722*c[2];
+ const d=Math.min(y/3,1-y)*.16*warmth;
+ const target=[y+d,y,y-d*.2126/.0722];
+ return '#'+c.map((x,i)=>Math.round(255*Math.max(0,Math.min(1,enc(x+(target[i]-x)*amount)))).toString(16).padStart(2,'0')).join('');
+}
+
 export function filmicEnvironment(svg,time,scene){
  const w=storyWarmth(time,scene);
  const graded=svg.replace(/<(?:linearGradient|radialGradient)\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/(?:linearGradient|radialGradient)>/g,(m,id)=>{
- const p=W[id];if(!p)return m;
+ const p=W[id];const air=/^(?:wall|win|window)/.test(id)||id==="curtain18";const receiver=/^(?:floor|wood|table|cab|s03-wood|s04-table-matte|s03-edge|family-runner|s03-ceramic)/.test(id);if(!p){return air?m.replace(/stop-color="(#[0-9a-fA-F]{6})"/g,(_,c)=>'stop-color="'+neutralAtmosphereColor(c,{warmth:.25})+'"'):m;}
  const n=(m.match(/stop-color="#[0-9a-fA-F]{6}"/g)||[]).length;if(!n)return m;
- let i=0;return m.replace(/stop-color="(#[0-9a-fA-F]{6})"/g,(_,c)=>'stop-color="'+mixGrade(c,tone(p,w,i++,n),id.startsWith('wall')?.88:.84)+'"');
+ let i=0;return m.replace(/stop-color="(#[0-9a-fA-F]{6})"/g,(_,c)=>'stop-color="'+((x)=>air?neutralAtmosphereColor(x,{warmth:.22}):receiver?neutralAtmosphereColor(x,{warmth:.30}):x)(mixGrade(c,tone(p,w,i++,n),id.startsWith('wall')?.88:.84))+'"');
  });
  return matteMaterialWhites(graded);
 }

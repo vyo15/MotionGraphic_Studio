@@ -74,3 +74,33 @@ test('matte material shoulder does not alter low tones or bypassed colors; neutr
   assert.equal(matteMaterialHighlight(color),matteMaterialHighlight(color));
  }
 });
+
+
+import {neutralAtmosphereColor} from '../templates/production-toolkit/src/pov/shading.mjs';
+const atmosLum=h=>{const x=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2]};
+test('atmosphere grade preserves luminance and no forced cold fill',()=>{
+ const colors=['#768d94','#a5b0ab','#62767b','#405668','#5e7789','#a7c5d1','#334452','#d6ded1','#ffffff','#000000'];
+ for(const h of colors)for(const amount of [0,.25,.5,1]){
+  const n=neutralAtmosphereColor(h,{amount,warmth:.35});assert.match(n,hexPattern);assert.ok(Math.abs(atmosLum(n)-atmosLum(h))<.006, h+' -> '+n);
+  if(amount===0)assert.equal(n,h);
+  if(amount===1){const [r,g,b]=[1,3,5].map(i=>parseInt(n.slice(i,i+2),16));assert.ok(b<=r+1||h==='#ffffff');}
+ }
+ assert.equal(neutralAtmosphereColor('#c8a06f'),'#c8a06f');assert.equal(neutralAtmosphereColor('#e4b394'),'#e4b394');
+ assert.throws(()=>neutralAtmosphereColor('blue'));assert.throws(()=>neutralAtmosphereColor('#a7c5d1',{amount:NaN}));
+ const ramp=['#405668','#768d94','#a5b0ab','#a7c5d1'].map(h=>neutralAtmosphereColor(h));for(let i=1;i<ramp.length;i++)assert.ok(atmosLum(ramp[i])>atmosLum(ramp[i-1]));
+});
+
+import {emotionalLightingPreset} from '../templates/production-toolkit/src/pov/shading.mjs';
+test('emotional authoring recipes preserve neutral endpoints, valid gains and all face sharpness',()=>{
+ const keys=['natural','warmAffection','silentDisappointment','emotionalIsolation','nostalgicMemory','innerConflict','hope','bittersweet'];
+ for(const k of keys){
+  const zero=emotionalLightingPreset(k,0),full=emotionalLightingPreset(k),half=emotionalLightingPreset(k,.5);
+  assert.deepEqual(zero,emotionalLightingPreset('natural',1));assert.equal(full.faceBlur,0);assert.equal(half.faceBlur,0);
+  assert.ok(full.backgroundBlurDelta>=0&&full.backgroundBlurDelta<=2.2);
+  for(const field of ['air','receiver'])for(let i=0;i<3;i++){assert.ok(full[field][i]>=.5&&full[field][i]<=1.2);near(half[field][i],(1+full[field][i])/2);}
+  near(half.key,(1+full.key)/2);near(half.fill,(1+full.fill)/2);near(half.backgroundBlurDelta,full.backgroundBlurDelta/2);
+  assert.deepEqual(full,emotionalLightingPreset(k));
+ }
+ assert.throws(()=>emotionalLightingPreset('unknown'));assert.throws(()=>emotionalLightingPreset('hope',NaN));
+ assert.ok(emotionalLightingPreset('innerConflict').fill<emotionalLightingPreset('warmAffection').fill);
+});

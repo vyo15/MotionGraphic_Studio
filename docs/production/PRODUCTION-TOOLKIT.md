@@ -109,3 +109,10 @@ See POV Authoring §5. Copy \`OrganicFemaleCharacter.tsx\` (export OrganicDirect
 ### Matte diffuse-material highlight refinement (optional)
 
 `matteMaterialHighlight(color,{start=.78,amount=.18})` compresses only high OKLab lightness using a continuous monotonic shoulder, preserving low tones and reducing chroma only for gamut mapping. start and amount are bounded art-directed controls, not display calibration or a white target. Caller applies to selected authored diffuse world stops after grade (or omit); never map all pixels or subtitle/UI/semantic colors; identity at amount 0 and below shoulder, no new file or renderer. Verify shade hierarchy and contrast in composition. Existing chromatic material/receiver helpers remain unchanged; use one coherent source light and protect actor palette. Tests are numeric only. See Lighting Skill 5C and QA B.
+
+
+### Atmosphere-only helper
+neutralAtmosphereColor(hex,{amount=1,warmth=.35}) is optional for selected ambient/air/neutral receiver-light stops; it compresses unintended cool cast toward warm-neutral with linear Rec.709 luminance retained within 8-bit quantization tolerance. It leaves warm colors unchanged and amount 0 is identity. Never run it on actor albedo, colored objects, UI, captions, mask or entire screen. Preserve physical key/fill direction, chromatic materials and spatial luminance before considering grade. Tests are numeric; native color/grayscale depth and emotional feel still require evidence. Titipkan Kisah default avoids forced blue cold ambience.
+
+### Emotional lighting authoring presets
+Helper opt-in emotionalLightingPreset(intent,strength) dari shading.mjs memberi gain relatif dan batas defocus context untuk delapan intent; tidak memasang filter atau mengubah renderer/manifest. Caller memakai source lighting dan receiver terpilih; faceBlur selalu 0. Angka linear merupakan starting point, bukan look yang dijamin. Detail dan QA mengikuti Lighting Skill 5A.3. Jangan memigrasi video existing otomatis.

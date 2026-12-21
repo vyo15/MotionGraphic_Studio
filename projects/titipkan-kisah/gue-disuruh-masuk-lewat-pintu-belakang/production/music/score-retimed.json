@@ -1,0 +1,209 @@
+{
+  "slug": "gue-disuruh-masuk-lewat-pintu-belakang",
+  "name": "Di Ambang Pintu",
+  "endFrame": 1683,
+  "chords": [
+    {
+      "start": 8,
+      "end": 329,
+      "notes": [
+        47,
+        54,
+        62
+      ],
+      "gain": 0.15
+    },
+    {
+      "start": 355,
+      "end": 579,
+      "notes": [
+        45,
+        52,
+        64
+      ],
+      "gain": 0.17
+    },
+    {
+      "start": 579,
+      "end": 726,
+      "notes": [
+        43,
+        50,
+        59
+      ],
+      "gain": 0.11
+    },
+    {
+      "start": 753,
+      "end": 850,
+      "notes": [
+        47,
+        54,
+        57
+      ],
+      "gain": 0.1
+    },
+    {
+      "start": 1061,
+      "end": 1309,
+      "notes": [
+        45,
+        52,
+        60
+      ],
+      "gain": 0.16
+    },
+    {
+      "start": 1309,
+      "end": 1436,
+      "notes": [
+        43,
+        50,
+        57
+      ],
+      "gain": 0.13
+    },
+    {
+      "start": 1547,
+      "end": 1683,
+      "notes": [
+        47,
+        54,
+        61
+      ],
+      "gain": 0.09
+    }
+  ],
+  "notes": [
+    [
+      45,
+      62,
+      0.28
+    ],
+    [
+      122,
+      59,
+      0.24
+    ],
+    [
+      256,
+      64,
+      0.36
+    ],
+    [
+      370,
+      62,
+      0.3
+    ],
+    [
+      563,
+      57,
+      0.27
+    ],
+    [
+      650,
+      59,
+      0.21
+    ],
+    [
+      764,
+      54,
+      0.19
+    ],
+    [
+      1133,
+      57,
+      0.28
+    ],
+    [
+      1254,
+      60,
+      0.22
+    ],
+    [
+      1345,
+      55,
+      0.24
+    ],
+    [
+      1598,
+      61,
+      0.22
+    ]
+  ],
+  "envelope": [
+    [
+      0,
+      0
+    ],
+    [
+      32,
+      0.64
+    ],
+    [
+      334,
+      0.75
+    ],
+    [
+      529,
+      0.55
+    ],
+    [
+      687,
+      0.25
+    ],
+    [
+      726,
+      0
+    ],
+    [
+      754,
+      0.25
+    ],
+    [
+      833,
+      0.22
+    ],
+    [
+      867,
+      0
+    ],
+    [
+      1051,
+      0
+    ],
+    [
+      1089,
+      0.45
+    ],
+    [
+      1284,
+      0.65
+    ],
+    [
+      1420,
+      0.24
+    ],
+    [
+      1440,
+      0
+    ],
+    [
+      1531,
+      0
+    ],
+    [
+      1563,
+      0.27
+    ],
+    [
+      1657,
+      0.2
+    ],
+    [
+      1682,
+      0
+    ]
+  ],
+  "intent": "Martabat dan penantian; musik menghilang saat tamu bertanya, mertua merendahkan dan jawaban terakhir. Tidak membocorkan motif istri. VO-led: preserve rests during insult, silence after dia juga diam, final quote and cover. Same score, no borrowed music."
+}

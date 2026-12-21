@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "20f172243db88b142797305c7bcd192f4bb07a7b2accfd0b07364e8f9b7bc481",
+  "narrationHash": "9aa44edf9b607bd208b7db1407f66f534ee2f1c4d383a7002f1e588042f9d25e",
   "beats": [
     {
       "beatIndex": 0,
@@ -17,8 +17,8 @@
       },
       "phases": {
         "action": 1,
-        "reaction": 34,
-        "holdStart": 74
+        "reaction": 41,
+        "holdStart": 90
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -85,9 +85,9 @@
         "reason": "Satu kamera tetap di luar pintu."
       },
       "phases": {
-        "action": 4,
-        "reaction": 45,
-        "holdStart": 101
+        "action": 6,
+        "reaction": 67,
+        "holdStart": 150
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -109,8 +109,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 35,
-        "holdStart": 51
+        "reaction": 22,
+        "holdStart": 32
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -131,9 +131,9 @@
         "reason": "Arah telapak lalu hold; tidak menganggap ujaran atau gestur arsip autentik."
       },
       "phases": {
-        "action": 6,
-        "reaction": 39,
-        "holdStart": 79
+        "action": 4,
+        "reaction": 25,
+        "holdStart": 51
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -155,8 +155,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 68,
-        "holdStart": 121
+        "reaction": 55,
+        "holdStart": 99
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -224,8 +224,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 54,
-        "holdStart": 102
+        "reaction": 36,
+        "holdStart": 69
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -247,8 +247,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 25,
-        "holdStart": 120
+        "reaction": 23,
+        "holdStart": 112
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -292,9 +292,9 @@
         "reason": "Perpindahan perhatian ke istri setelah jeda."
       },
       "phases": {
-        "action": 18,
-        "reaction": 49,
-        "holdStart": 84
+        "action": 23,
+        "reaction": 61,
+        "holdStart": 105
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -316,8 +316,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 31,
-        "holdStart": 69
+        "reaction": 23,
+        "holdStart": 51
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -340,7 +340,7 @@
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 14
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -362,8 +362,8 @@
       },
       "phases": {
         "action": 0,
-        "reaction": 51,
-        "holdStart": 76
+        "reaction": 47,
+        "holdStart": 71
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
