@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "fcf062e7d759064ef4ec3a9962f566dcfddb118a434ead96f1daf80bdff4d5ae",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 - Motor satu-satunya",
+      "nativeName": "S01 - Motor satu-satunya",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 0,
+      "end": 287,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 141,
+            "y": 490,
+            "w": 775,
+            "h": 710
+          }
+        },
+        {
+          "frame": 286,
+          "value": {
+            "x": 141,
+            "y": 490,
+            "w": 775,
+            "h": 710
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Tugas di warnet",
+      "nativeName": "S02 - Tugas di warnet",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 287,
+      "end": 488,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 287,
+          "value": {
+            "x": 180,
+            "y": 400,
+            "w": 465,
+            "h": 646
+          }
+        },
+        {
+          "frame": 487,
+          "value": {
+            "x": 180,
+            "y": 400,
+            "w": 465,
+            "h": 646
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Rezeki dagang keliling",
+      "nativeName": "S03 - Rezeki dagang keliling",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 488,
+      "end": 692,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 488,
+          "value": {
+            "x": 280,
+            "y": 390,
+            "w": 430,
+            "h": 880
+          }
+        },
+        {
+          "frame": 691,
+          "value": {
+            "x": 280,
+            "y": 390,
+            "w": 430,
+            "h": 880
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Belajar memahami",
+      "nativeName": "S04 - Belajar memahami",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 692,
+      "end": 1061,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 692,
+          "value": {
+            "x": 175,
+            "y": 530,
+            "w": 720,
+            "h": 650
+          }
+        },
+        {
+          "frame": 1060,
+          "value": {
+            "x": 175,
+            "y": 530,
+            "w": 720,
+            "h": 650
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Memikirkan hari esok",
+      "nativeName": "S05 - Memikirkan hari esok",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1061,
+      "end": 1387,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1061,
+          "value": {
+            "x": 220,
+            "y": 350,
+            "w": 545,
+            "h": 710
+          }
+        },
+        {
+          "frame": 1386,
+          "value": {
+            "x": 220,
+            "y": 350,
+            "w": 545,
+            "h": 710
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Belajar yang benar",
+      "nativeName": "S06 - Belajar yang benar",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1387,
+      "end": 1631,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1387,
+          "value": {
+            "x": 270,
+            "y": 380,
+            "w": 465,
+            "h": 700
+          }
+        },
+        {
+          "frame": 1630,
+          "value": {
+            "x": 270,
+            "y": 380,
+            "w": 465,
+            "h": 700
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Judul cerita",
+      "nativeName": "Cover - Judul cerita",
+      "source": "src/scenes/StoryCover.tsx",
+      "start": 1631,
+      "end": 1721,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1631,
+          "value": {
+            "x": 160,
+            "y": 325,
+            "w": 760,
+            "h": 290
+          }
+        },
+        {
+          "frame": 1720,
+          "value": {
+            "x": 160,
+            "y": 325,
+            "w": 760,
+            "h": 290
+          }
+        }
+      ],
+      "fadeRanges": [
+        {
+          "start": 1631,
+          "end": 1645
+        },
+        {
+          "start": 1707,
+          "end": 1721
+        }
+      ]
+    },
+    {
+      "id": "Outro — Simbol percakapan",
+      "nativeName": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1721,
+      "end": 1796,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1721,
+          "value": {
+            "x": 265,
+            "y": 640,
+            "w": 550,
+            "h": 415
+          }
+        },
+        {
+          "frame": 1795,
+          "value": {
+            "x": 265,
+            "y": 640,
+            "w": 550,
+            "h": 415
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Titipkan",
+      "nativeName": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1721,
+      "end": 1796,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1721,
+          "value": {
+            "x": 148,
+            "y": 1060,
+            "w": 470,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1795,
+          "value": {
+            "x": 148,
+            "y": 1060,
+            "w": 470,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Kisah",
+      "nativeName": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1721,
+      "end": 1796,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1721,
+          "value": {
+            "x": 620,
+            "y": 1060,
+            "w": 290,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1795,
+          "value": {
+            "x": 620,
+            "y": 1060,
+            "w": 290,
+            "h": 140
+          }
+        }
+      ]
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro — Simbol percakapan",
+      "headlineIds": [
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah"
+      ],
+      "start": 1721,
+      "end": 1796,
+      "gap": 20,
+      "motion": "fixed"
+    }
+  ],
+  "relations": [],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "allowedOverlaps": [],
+  "subtitlePolicy": {
+    "preview": "optional",
+    "high": "required",
+    "capcut": "none"
+  }
+}

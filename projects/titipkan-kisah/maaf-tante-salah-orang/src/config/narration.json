@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "scene": "S01 - Pekerjaan Ibu",
+      "startFrame": 0,
+      "endFrame": 66,
+      "text": "Aku pernah pura-pura nggak kenal",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Pekerjaan Ibu",
+      "startFrame": 66,
+      "endFrame": 127,
+      "text": "sama ibu kandungku sendiri.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Pekerjaan Ibu",
+      "startFrame": 127,
+      "endFrame": 189,
+      "text": "Karena malu punya ibu tukang cuci.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Bekal di sekolah",
+      "startFrame": 189,
+      "endFrame": 266,
+      "text": "Waktu itu Ibu datang ke sekolah,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Bekal di sekolah",
+      "startFrame": 266,
+      "endFrame": 320,
+      "text": "mau bawain bekal kesukaanku.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Bekal di sekolah",
+      "startFrame": 320,
+      "endFrame": 409,
+      "text": "Tapi ketika Ibu manggil namaku di depan teman-teman,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Bekal di sekolah",
+      "startFrame": 409,
+      "endFrame": 456,
+      "text": "aku refleks bilang,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Tante salah orang",
+      "startFrame": 456,
+      "endFrame": 517,
+      "text": "“Maaf, Tante salah orang.”",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Tante salah orang",
+      "startFrame": 517,
+      "endFrame": 545,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold reaksi sebelum melanjutkan narasi"
+    },
+    {
+      "scene": "S03 - Tante salah orang",
+      "startFrame": 545,
+      "endFrame": 630,
+      "text": "Ibu sempat bingung, lalu mengerti.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Tante salah orang",
+      "startFrame": 630,
+      "endFrame": 706,
+      "text": "Aku malu dengan penampilannya yang sederhana",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Tante salah orang",
+      "startFrame": 706,
+      "endFrame": 759,
+      "text": "dan pekerjaannya sebagai tukang cuci.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Bekal dibawa pulang",
+      "startFrame": 759,
+      "endFrame": 849,
+      "text": "Ibu pulang membawa bekal yang sudah dimasaknya sejak pagi.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Minta maaf",
+      "startFrame": 849,
+      "endFrame": 927,
+      "text": "Malamnya aku minta maaf.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Minta maaf",
+      "startFrame": 927,
+      "endFrame": 1011,
+      "text": "Aku bilang aku takut diejek teman-teman",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Minta maaf",
+      "startFrame": 1011,
+      "endFrame": 1067,
+      "text": "karena ibuku cuma tukang cuci.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Minta maaf",
+      "startFrame": 1067,
+      "endFrame": 1142,
+      "text": "Ibu nggak marah. Ibu cuma bilang, “Nggak apa-apa.”",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Minta maaf",
+      "startFrame": 1142,
+      "endFrame": 1218,
+      "text": "Besok, Ibu nggak akan datang lagi ke sekolah.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Tahun berlalu",
+      "startFrame": 1218,
+      "endFrame": 1344,
+      "text": "Sejak kejadian itu, Ibu nggak lagi datang ke sekolahku.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Tahun berlalu",
+      "startFrame": 1344,
+      "endFrame": 1422,
+      "text": "Sekarang aku sudah kerja dan punya kehidupan sendiri.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1422,
+      "endFrame": 1472,
+      "text": "Ibu cuma titip pesan:",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1472,
+      "endFrame": 1536,
+      "text": "kalau nanti aku punya anak,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1536,
+      "endFrame": 1596,
+      "text": "nggak perlu malu lagi kalau anakku tahu",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1596,
+      "endFrame": 1683,
+      "text": "neneknya dulu bekerja mencuci baju orang lain",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1683,
+      "endFrame": 1759,
+      "text": "supaya mamanya bisa sekolah.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S07 - Pesan Ibu",
+      "startFrame": 1759,
+      "endFrame": 1839,
+      "text": "Maafin aku ya, Bu.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S08 - Cover Maafin Aku, Bu",
+      "startFrame": 1839,
+      "endFrame": 1929,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Cover judul tanpa VO dan subtitle"
+    },
+    {
+      "scene": "S09 - Titipkan Kisah - Logo",
+      "startFrame": 1929,
+      "endFrame": 2004,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Logo D2 tanpa VO dan subtitle"
+    }
+  ]
+}

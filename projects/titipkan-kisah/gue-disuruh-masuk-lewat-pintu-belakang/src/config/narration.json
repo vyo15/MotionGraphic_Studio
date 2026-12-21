@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "scene": "S01 Ambang pintu",
+      "startFrame": 0,
+      "endFrame": 74,
+      "text": "Gue disuruh masuk lewat pintu belakang.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S01 Ambang pintu",
+      "startFrame": 74,
+      "endFrame": 150,
+      "text": "Padahal, gue datang buat jemput istri gue.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S02 Rumah sedang ramai",
+      "startFrame": 150,
+      "endFrame": 318,
+      "text": "Waktu itu kami baru setahun nikah, dan gue masih kerja jadi ojol.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S02 Rumah sedang ramai",
+      "startFrame": 318,
+      "endFrame": 421,
+      "text": "Hari itu mertua gue ngadain acara di rumah, ngundang teman-teman kantornya.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S02 Rumah sedang ramai",
+      "startFrame": 421,
+      "endFrame": 483,
+      "text": "Gue baru selesai narik.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S03 Lewat belakang",
+      "startFrame": 483,
+      "endFrame": 597,
+      "text": "Pas mau masuk, gue malah disuruh lewat belakang.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S03 Lewat belakang",
+      "startFrame": 597,
+      "endFrame": 749,
+      "text": "Kata mertua gue, dia malu kalau teman-temannya tahu anaknya nikah sama ojol.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S03 Lewat belakang",
+      "startFrame": 749,
+      "endFrame": 771,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold/batas D2 tanpa ucapan atau subtitle."
+    },
+    {
+      "scene": "S04 Cuma pengantar",
+      "startFrame": 771,
+      "endFrame": 857,
+      "text": "Gue diam, terus nunggu di dapur.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S04 Cuma pengantar",
+      "startFrame": 857,
+      "endFrame": 964,
+      "text": "Salah satu tamu masuk dan nanya gue siapa.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S04 Cuma pengantar",
+      "startFrame": 964,
+      "endFrame": 1118,
+      "text": "Belum sempat gue jawab, mertua gue udah bilang kalau gue cuma tukang nganter makanan.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S04 Cuma pengantar",
+      "startFrame": 1118,
+      "endFrame": 1170,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold/batas D2 tanpa ucapan atau subtitle."
+    },
+    {
+      "scene": "S05 Dia juga diam",
+      "startFrame": 1170,
+      "endFrame": 1292,
+      "text": "Yang bikin gue sakit hati, istri gue ada di situ. Dia juga diam.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S05 Dia juga diam",
+      "startFrame": 1292,
+      "endFrame": 1410,
+      "text": "Dari hasil narik, gue selalu usahain buat nafkahin dia.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1410,
+      "endFrame": 1467,
+      "text": "Malamnya gue pulang sendiri.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1467,
+      "endFrame": 1554,
+      "text": "Istri gue nyusul sambil nangis dan minta maaf.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1554,
+      "endFrame": 1626,
+      "text": "Gue bilang, “Aku nggak malu jadi ojol.”",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1626,
+      "endFrame": 1644,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold/batas D2 tanpa ucapan atau subtitle."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1644,
+      "endFrame": 1764,
+      "text": "“Aku cuma malu, ternyata istriku juga malu punya suami kayak aku.”",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara mengikuti naskah, bukan subtitle dari rekaman."
+    },
+    {
+      "scene": "S06 Aku nggak malu",
+      "startFrame": 1764,
+      "endFrame": 1800,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold/batas D2 tanpa ucapan atau subtitle."
+    },
+    {
+      "scene": "S07 Cover - Aku Tak Malu Jadi Ojol",
+      "startFrame": 1800,
+      "endFrame": 1890,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Cover judul tanpa VO, musik, SFX atau subtitle."
+    },
+    {
+      "scene": "S08 Titipkan Kisah - Logo",
+      "startFrame": 1890,
+      "endFrame": 1965,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "D2 logo tanpa ucapan atau subtitle."
+    }
+  ]
+}

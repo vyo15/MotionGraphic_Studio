@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "20f172243db88b142797305c7bcd192f4bb07a7b2accfd0b07364e8f9b7bc481",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 - Ambang pintu",
+      "nativeName": "S01 - Ambang pintu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 0,
+      "end": 150,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 411,
+            "y": 365,
+            "w": 400,
+            "h": 969
+          }
+        },
+        {
+          "frame": 149,
+          "value": {
+            "x": 411,
+            "y": 365,
+            "w": 400,
+            "h": 969
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Rumah acara",
+      "nativeName": "S02 - Rumah acara",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 150,
+      "end": 483,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 150,
+          "value": {
+            "x": 332,
+            "y": 404,
+            "w": 488,
+            "h": 582
+          }
+        },
+        {
+          "frame": 482,
+          "value": {
+            "x": 332,
+            "y": 404,
+            "w": 488,
+            "h": 582
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Pintu belakang",
+      "nativeName": "S03 - Pintu belakang",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 483,
+      "end": 771,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 483,
+          "value": {
+            "x": 500,
+            "y": 364,
+            "w": 400,
+            "h": 855
+          }
+        },
+        {
+          "frame": 770,
+          "value": {
+            "x": 500,
+            "y": 364,
+            "w": 400,
+            "h": 855
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Percakapan dapur",
+      "nativeName": "S04 - Percakapan dapur",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 771,
+      "end": 1170,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 771,
+          "value": {
+            "x": 120,
+            "y": 545,
+            "w": 790,
+            "h": 701
+          }
+        },
+        {
+          "frame": 1169,
+          "value": {
+            "x": 120,
+            "y": 545,
+            "w": 790,
+            "h": 701
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Diam di dapur",
+      "nativeName": "S05 - Diam di dapur",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1170,
+      "end": 1410,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1170,
+          "value": {
+            "x": 419,
+            "y": 498,
+            "w": 378,
+            "h": 773
+          }
+        },
+        {
+          "frame": 1409,
+          "value": {
+            "x": 419,
+            "y": 498,
+            "w": 378,
+            "h": 773
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Istri berhenti",
+      "nativeName": "S06 - Istri berhenti",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1410,
+      "end": 1800,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1410,
+          "value": {
+            "x": 378,
+            "y": 553,
+            "w": 389,
+            "h": 775
+          }
+        },
+        {
+          "frame": 1799,
+          "value": {
+            "x": 378,
+            "y": 553,
+            "w": 389,
+            "h": 775
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro - Simbol percakapan",
+      "nativeName": "Outro - Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1890,
+      "end": 1965,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1890,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        },
+        {
+          "frame": 1964,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro - Teks brand Titipkan",
+      "nativeName": "Outro - Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1890,
+      "end": 1965,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1890,
+          "value": {
+            "x": 163,
+            "y": 1060,
+            "w": 436,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1964,
+          "value": {
+            "x": 163,
+            "y": 1060,
+            "w": 436,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro - Teks brand Kisah",
+      "nativeName": "Outro - Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1890,
+      "end": 1965,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1890,
+          "value": {
+            "x": 623,
+            "y": 1060,
+            "w": 294,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1964,
+          "value": {
+            "x": 623,
+            "y": 1060,
+            "w": 294,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Helm kerja",
+      "nativeName": "Cover - Helm kerja",
+      "source": "src/scenes/BackTitleCover.tsx",
+      "start": 1800,
+      "end": 1890,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1800,
+          "value": {
+            "x": 355,
+            "y": 947,
+            "w": 495,
+            "h": 365
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 355,
+            "y": 947,
+            "w": 495,
+            "h": 365
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Judul akhir",
+      "nativeName": "Cover - Judul akhir",
+      "source": "src/scenes/BackTitleCover.tsx",
+      "start": 1800,
+      "end": 1890,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1800,
+          "value": {
+            "x": 132,
+            "y": 553,
+            "w": 768,
+            "h": 253
+          }
+        },
+        {
+          "frame": 1889,
+          "value": {
+            "x": 132,
+            "y": 553,
+            "w": 768,
+            "h": 253
+          }
+        }
+      ]
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro - Simbol percakapan",
+      "headlineIds": [
+        "Outro - Teks brand Titipkan",
+        "Outro - Teks brand Kisah"
+      ],
+      "start": 1890,
+      "end": 1965,
+      "gap": 20,
+      "motion": "fixed"
+    }
+  ],
+  "relations": [],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "allowedOverlaps": [],
+  "subtitlePolicy": {
+    "preview": "optional",
+    "high": "required",
+    "capcut": "none"
+  }
+}

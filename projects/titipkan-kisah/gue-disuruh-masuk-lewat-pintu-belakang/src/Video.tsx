@@ -1,0 +1,14 @@
+import {MusicTrack} from './components/MusicTrack';
+import React from 'react';
+import {AbsoluteFill,Sequence,useCurrentFrame} from 'remotion';
+import manifest from '../motiongraphic-video.json';
+import {BackTitleCover,BackTitlePlate} from './scenes/BackTitleCover';
+import {StoryArt} from './scenes/StoryArt';
+import {TitipkanKisahOutro} from './scenes/TitipkanKisahOutro';
+import {LocalFonts} from './components/LocalFonts';
+import {ProvisionalPhrase} from './components/ProvisionalPhrase';
+import {SoundCueTrack} from './components/SoundCueTrack';
+import {SafeZoneGuide} from './components/SafeZoneGuide';
+import {SpatialProbe} from './qa/SpatialProbe';
+export type Props={showMusic?:boolean;musicGain?:number;showSubtitles?:boolean;showFinalCaptions?:boolean;showVoiceOver?:boolean;showSfx:boolean;sfxGain:number;voiceoverGain?:number;showSafeZone?:boolean;conceptPreview?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
+export const Video:React.FC<Props>=(p)=>{const f=useCurrentFrame(),i=manifest.segments.findIndex(s=>f>=s.startFrame&&f<s.startFrame+s.durationInFrames),s=manifest.segments[i];const local=f-(s?.startFrame??0),art=<StoryArt index={Math.min(i,5)} f={i>=6?389:local}/>;return <AbsoluteFill data-qa-root="composition" style={{backgroundColor:'#455752'}}><LocalFonts/>{i===6?<BackTitleCover frame={local} previous={art}/>:i===7?<Sequence from={s.startFrame} durationInFrames={s.durationInFrames} name="Titipkan Kisah"><TitipkanKisahOutro background={<BackTitlePlate/>}/></Sequence>:art}<ProvisionalPhrase {...p}/><MusicTrack enabled={p.showMusic??true} gain={p.musicGain??1} offset={0} frames={manifest.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain}/><SafeZoneGuide enabled={p.showSafeZone??false}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation}/></AbsoluteFill>};

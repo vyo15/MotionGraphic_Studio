@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "268892c4eeb664910da0e54f2303d58d3aea647106fe013478fa99f324bceabc",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 - Tes kehamilan",
+      "nativeName": "S01 - Tes kehamilan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 0,
+      "end": 277,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 260,
+            "y": 700,
+            "w": 650,
+            "h": 355
+          }
+        },
+        {
+          "frame": 276,
+          "value": {
+            "x": 260,
+            "y": 700,
+            "w": 650,
+            "h": 355
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Ruang kerja",
+      "nativeName": "S02 - Ruang kerja",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 365,
+      "end": 573,
+      "role": "pov-context",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 365,
+          "value": {
+            "x": 125,
+            "y": 253,
+            "w": 900,
+            "h": 908
+          }
+        },
+        {
+          "frame": 572,
+          "value": {
+            "x": 125,
+            "y": 253,
+            "w": 900,
+            "h": 908
+          }
+        }
+      ],
+      "povContextKind": "environment-surface",
+      "povContextReason": "Meja dan monitor adalah konteks kerja generik, bukan UI atau label penting."
+    },
+    {
+      "id": "S04 - Baju terakhir",
+      "nativeName": "S04 - Baju terakhir",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 738,
+      "end": 1215,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 738,
+          "value": {
+            "x": 162,
+            "y": 744,
+            "w": 757,
+            "h": 542
+          }
+        },
+        {
+          "frame": 1214,
+          "value": {
+            "x": 162,
+            "y": 744,
+            "w": 757,
+            "h": 542
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Tangan narator",
+      "nativeName": "S04 - Tangan narator",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 738,
+      "end": 1215,
+      "role": "pov-context",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 738,
+          "value": {
+            "x": 0,
+            "y": 1155,
+            "w": 495,
+            "h": 545
+          }
+        },
+        {
+          "frame": 1214,
+          "value": {
+            "x": 0,
+            "y": 1155,
+            "w": 495,
+            "h": 545
+          }
+        }
+      ],
+      "povContextKind": "peripheral-body",
+      "povContextReason": "Lengan perifer masuk dari bawah; informasi penting tetap kain dan caption."
+    },
+    {
+      "id": "Outro - Simbol percakapan",
+      "nativeName": "Outro - Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1305,
+      "end": 1380,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1305,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        },
+        {
+          "frame": 1379,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        }
+      ],
+      "fadeRanges": [
+        {
+          "start": 1305,
+          "end": 1337
+        }
+      ]
+    },
+    {
+      "id": "Outro - Teks brand Titipkan",
+      "nativeName": "Outro - Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1305,
+      "end": 1380,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 1305,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1379,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        }
+      ],
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 750,
+      "minFontSize": 109,
+      "maxLines": 1
+    },
+    {
+      "id": "Outro - Teks brand Kisah",
+      "nativeName": "Outro - Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1305,
+      "end": 1380,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 1305,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        },
+        {
+          "frame": 1379,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        }
+      ],
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 750,
+      "minFontSize": 109,
+      "maxLines": 1
+    },
+    {
+      "id": "S02 - Bidang tombol",
+      "nativeName": "S02 - Bidang tombol",
+      "role": "primary-object",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 365,
+      "end": 573,
+      "protected": true,
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "keys": [
+        {
+          "frame": 365,
+          "value": {
+            "x": 126,
+            "y": 950,
+            "w": 777,
+            "h": 190
+          }
+        },
+        {
+          "frame": 572,
+          "value": {
+            "x": 126,
+            "y": 950,
+            "w": 777,
+            "h": 190
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01 - Dua tempat",
+      "nativeName": "S01 - Dua tempat",
+      "source": "src/scenes/PromiseTable.tsx",
+      "space": "screen",
+      "role": "primary-object",
+      "start": 277,
+      "end": 365,
+      "native": true,
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 277,
+          "value": {
+            "x": 640,
+            "y": 952,
+            "w": 253,
+            "h": 145
+          }
+        },
+        {
+          "frame": 364,
+          "value": {
+            "x": 640,
+            "y": 952,
+            "w": 253,
+            "h": 145
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Tempat yang kosong",
+      "nativeName": "S03 - Tempat yang kosong",
+      "source": "src/scenes/PromiseTable.tsx",
+      "space": "screen",
+      "role": "primary-object",
+      "start": 573,
+      "end": 738,
+      "native": true,
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 573,
+          "value": {
+            "x": 646,
+            "y": 844,
+            "w": 253,
+            "h": 180
+          }
+        },
+        {
+          "frame": 737,
+          "value": {
+            "x": 646,
+            "y": 844,
+            "w": 253,
+            "h": 180
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01 - Tangan yang ragu",
+      "nativeName": "S01 - Tangan yang ragu",
+      "source": "src/scenes/StoryArt.tsx",
+      "role": "pov-context",
+      "povContextKind": "peripheral-body",
+      "povContextReason": "Lengan pribadi di perifer bawah kiri, kepala dan badan tidak terlihat; fokus informasi tetap dua garis.",
+      "start": 94,
+      "end": 277,
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": false,
+      "keys": [
+        {
+          "frame": 94,
+          "value": {
+            "x": 0,
+            "y": 1213,
+            "w": 106,
+            "h": 300
+          }
+        },
+        {
+          "frame": 147,
+          "value": {
+            "x": 0,
+            "y": 1080,
+            "w": 225,
+            "h": 368
+          }
+        },
+        {
+          "frame": 148,
+          "value": {
+            "x": 0,
+            "y": 1040,
+            "w": 202,
+            "h": 432
+          }
+        },
+        {
+          "frame": 276,
+          "value": {
+            "x": 0,
+            "y": 1040,
+            "w": 202,
+            "h": 432
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Judul sampul",
+      "nativeName": "S06 - Judul sampul",
+      "source": "src/scenes/StoryCover.tsx",
+      "start": 1215,
+      "end": 1305,
+      "role": "headline",
+      "space": "screen",
+      "native": true,
+      "visibility": "mounted",
+      "protected": true,
+      "textRequired": true,
+      "fontFamily": "MG Manrope",
+      "fontWeight": 750,
+      "minFontSize": 93,
+      "maxLines": 2,
+      "keys": [
+        {
+          "frame": 1215,
+          "value": {
+            "x": 160,
+            "y": 738,
+            "w": 740,
+            "h": 206
+          }
+        },
+        {
+          "frame": 1304,
+          "value": {
+            "x": 160,
+            "y": 738,
+            "w": 740,
+            "h": 206
+          }
+        }
+      ],
+      "fadeRanges": [
+        {
+          "start": 1215,
+          "end": 1242
+        },
+        {
+          "start": 1291,
+          "end": 1305
+        }
+      ]
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro - Simbol percakapan",
+      "headlineIds": [
+        "Outro - Teks brand Titipkan",
+        "Outro - Teks brand Kisah"
+      ],
+      "start": 1305,
+      "end": 1380,
+      "gap": 20,
+      "motion": "fixed"
+    }
+  ],
+  "relations": [],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "allowedOverlaps": [
+    {
+      "a": "S04 - Baju terakhir",
+      "b": "S04 - Tangan narator",
+      "type": "other",
+      "startFrame": 738,
+      "endFrame": 1215,
+      "reason": "Intentional tactile support: fingers contact the fabric rather than floating above the bed."
+    },
+    {
+      "a": "S02 - Ruang kerja",
+      "b": "S02 - Bidang tombol",
+      "type": "other",
+      "startFrame": 365,
+      "endFrame": 573,
+      "reason": "The keyboard is foreground on the same desk as the separate background monitor."
+    }
+  ],
+  "subtitlePolicy": {
+    "preview": "optional",
+    "high": "required",
+    "capcut": "none"
+  }
+}

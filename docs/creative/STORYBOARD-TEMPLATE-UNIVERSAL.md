@@ -194,6 +194,14 @@ Ikuti applicability Creative Intelligence §Cinematic POV Direction; tambahkan c
 
 Pilih pendekatan yang paling sederhana yang memenuhi intent: hold, reframe atau motivated cut jika lebih tepat daripada pan. Jangan polish sebelum blocking berisiko dapat ditinjau. Bila revisi, bandingkan plan dengan baseline aktual dan pertahankan detail yang tidak diminta; catat alasan perubahan dan kedua handoff yang terdampak. Rancangan boleh ringkas untuk shot sederhana, bukan kewajiban mengisi data fiktif.
 
+**Penguatan catatan director (21 Des 2026; conditional, tanpa heading mesin baru):** sebelum build scene POV baru/berubah, isi baris tabel yang sama dengan catatan singkat tentang:
+- Intent & evidence: situasi/aktivitas yang dapat disimpulkan tanpa subtitle, fakta yang hanya dapat disampaikan VO, subtext atau perubahan emosi yang diharapkan.
+- Attention/Visibility: urutan lihat pertama → bukti berikutnya → reaksi/hold → handoff; pilih framing atau diam yang termotivasi, bukan zoom atau slide otomatis. Untuk risk shot, bandingkan framing yang benar-benar berbeda secara makna sebelum mengerjakan polish.
+- World & camera: siapa menggunakan lokasi, fungsi, jejak aktivitas dan prop utama relevan; denah/sketsa atau deskripsi eye level, axis, support/contact, lapisan depth dan satu sumber cahaya saat lokasi baru/berubah atau geometri risk. Rujuk plan existing bila sudah ada.
+- Performance/Handoff: pemicu, jeda proses, aksi/reaksi/settle sesuai tokoh, state benda masuk/keluar termasuk prop emosional yang kembali dengan identitas sama; sound cue/omit berdasarkan sumber legal, bukan efek baru wajib.
+- Review plan: expected visual read, frame/window global sebelum–saat–sesudah risiko, bukti silent-view dan thumbnail/grayscale, continuity, dan emotional legibility. Catat apa yang memang perlu VO dan batas bukti. Shot sederhana cukup satu catatan; N/A beralasan, tidak memaksa dekorasi, denah gambar, aktor, aset atau approval tambahan.
+Gunakan catatan ini di Storyboard dan lima bullet Creative Preflight existing (Intent / Alternatif / Pilihan / Perhatian / Kritik). Tidak membuat field, format, timeline atau approval baru; pada revisi lokal cukup target + handoff yang terpengaruh. No invented evidence; gunakan bukti kandidat dengan QA existing.
+
 #### Director's shooting notes v1.1 — detail adaptif pada catatan yang sama
 Khusus applicability Creative Intelligence §Cinematic POV Direction. Lengkapi baris director di atas hanya untuk hero/functional prop, set dan shot yang berisiko; tidak ada field schema/board/approval tambahan. Untuk shot sederhana satu catatan ringkas cukup. Catat keputusan sebelum animasi, uji blocking/risk shot sebelum polish.
 

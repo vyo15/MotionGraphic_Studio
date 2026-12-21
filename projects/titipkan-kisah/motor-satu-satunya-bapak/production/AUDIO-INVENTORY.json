@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "generator": "audio-inventory-v1",
+  "slug": "motor-satu-satunya-bapak",
+  "fps": 30,
+  "durationInFrames": 1796,
+  "status": "REVIEW_REQUIRED",
+  "tracks": [],
+  "issues": [
+    "src/Video.tsx:14 Unresolved conditional return"
+  ],
+  "assets": [
+    {
+      "file": "public/audio/music/score-draft.wav",
+      "role": "music-path",
+      "bytes": 10438444,
+      "sha256": "448ee4584c4c876aae691910846aa2e253f4e6a7d8aa9d3eecd48808026764bd"
+    },
+    {
+      "file": "public/audio/sfx/titipkan-kisah-d2.wav",
+      "role": "sfx-path",
+      "bytes": 720044,
+      "sha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a"
+    }
+  ]
+}

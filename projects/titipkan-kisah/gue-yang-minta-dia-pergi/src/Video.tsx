@@ -1,0 +1,14 @@
+import {MusicTrack} from './components/MusicTrack';
+import React from 'react';
+import {AbsoluteFill,Sequence,useCurrentFrame} from 'remotion';
+import manifest from '../motiongraphic-video.json';
+import {StoryArt} from './scenes/StoryArt';
+import {CoverArtwork,TitleCover} from './scenes/TitleCover';
+import {TitipkanKisahOutro} from './scenes/TitipkanKisahOutro';
+import {LocalFonts} from './components/LocalFonts';
+import {ProvisionalPhrase} from './components/ProvisionalPhrase';
+import {SoundCueTrack} from './components/SoundCueTrack';
+import {SafeZoneGuide} from './components/SafeZoneGuide';
+import {SpatialProbe} from './qa/SpatialProbe';
+export type Props={showMusic?:boolean;musicGain?:number;showSubtitles?:boolean;showFinalCaptions?:boolean;showVoiceOver?:boolean;showSfx:boolean;sfxGain:number;voiceoverGain?:number;showSafeZone?:boolean;conceptPreview?:boolean;qaSpatialCapture?:boolean;qaSpatialIsolation?:string[]};
+export const Video:React.FC<Props>=(p)=>{const f=useCurrentFrame(),i=manifest.segments.findIndex(s=>f>=s.startFrame&&f<s.startFrame+s.durationInFrames),s=manifest.segments[i]; if(!s)return null;const cover=s.id.endsWith("Cover"),d2=s.id.endsWith("Outro"),local=f-s.startFrame;const art=cover?<TitleCover frame={local}/>:d2?<CoverArtwork/>:<StoryArt index={i} f={local}/>;return <AbsoluteFill data-qa-root="composition" style={{backgroundColor:'#3a332f'}}><LocalFonts/>{d2?<Sequence from={s.startFrame} durationInFrames={s.durationInFrames} name="Titipkan Kisah"><TitipkanKisahOutro background={art}/></Sequence>:art}<ProvisionalPhrase {...p}/><MusicTrack enabled={p.showMusic??true} gain={p.musicGain??1} offset={0} frames={manifest.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain}/><SafeZoneGuide enabled={p.showSafeZone??false}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation}/></AbsoluteFill>};

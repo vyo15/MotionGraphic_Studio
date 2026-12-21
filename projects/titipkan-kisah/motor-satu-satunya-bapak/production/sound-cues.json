@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "notes": "D2 lokal, tanpa VO dan musik/sumber video.",
+  "cues": [
+    {
+      "id": "omit-s01",
+      "scene": "S01",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 0,
+      "startFrame": 0,
+      "endFrame": 0,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S01 - Motor satu-satunya",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-s02",
+      "scene": "S02",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 287,
+      "startFrame": 287,
+      "endFrame": 287,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S02 - Tugas di warnet",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-s03",
+      "scene": "S03",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 488,
+      "startFrame": 488,
+      "endFrame": 488,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S03 - Rezeki dagang keliling",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-s04",
+      "scene": "S04",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 692,
+      "startFrame": 692,
+      "endFrame": 692,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S04 - Belajar memahami",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-s05",
+      "scene": "S05",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 1061,
+      "startFrame": 1061,
+      "endFrame": 1061,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S05 - Memikirkan hari esok",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-s06",
+      "scene": "S06",
+      "action": "Tahan atensi tanpa menambah bunyi",
+      "impactFrame": 1387,
+      "startFrame": 1387,
+      "endFrame": 1387,
+      "status": "omit",
+      "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening.",
+      "motionSound": {
+        "target": "S06 - Belajar yang benar",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak mengambil suara asli; sediakan ruang narasi belum direkam dan tidak menambah efek pada momen hening."
+      }
+    },
+    {
+      "id": "omit-cover",
+      "scene": "S07",
+      "action": "Hold judul tanpa bunyi baru",
+      "impactFrame": 1631,
+      "startFrame": 1631,
+      "endFrame": 1631,
+      "status": "omit",
+      "reason": "Jeda setelah musik cerita, tanpa bunyi tambahan pada cover.",
+      "motionSound": {
+        "target": "Cover - Judul cerita",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Jeda setelah musik cerita, tanpa bunyi tambahan pada cover."
+      }
+    },
+    {
+      "id": "titipkan-kisah-d2",
+      "scene": "S08",
+      "action": "Logo Titipkan Kisah D2",
+      "status": "ready",
+      "startFrame": 1721,
+      "impactFrame": 1729,
+      "endFrame": 1795,
+      "file": "audio/sfx/titipkan-kisah-d2.wav",
+      "gainDb": 0,
+      "assetId": "titipkan-kisah-d2",
+      "assetSha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a",
+      "motionSound": {
+        "target": "Outro — Simbol percakapan",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Gesekan kertas pada tanda kutip dan nada akhir saat nama tampil."
+      },
+      "auditionIntent": {
+        "role": "reveal",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "reveal"
+        ],
+        "maxDurationFrames": 75
+      },
+      "source": {
+        "kind": "own",
+        "title": "Titipkan Kisah — D2 Kertas",
+        "creator": "Titipkan Kisah",
+        "license": "Original brand cue for Titipkan Kisah with CC0-1.0 textures",
+        "rightsEvidence": "Original synthesized tones and two Wyzowl SFX Kit paper textures. CC0 applies to the source textures only.",
+        "originalSha256": "9e78226b705545d255bf1bb32ca07270ed836388fa97d17a6a1690ebb41f0584",
+        "pcmSha256": "b9f0279e85cce4851dca5b6f8cb949224a05399aaf9936b5e168983083cdbacc",
+        "previewSha256": "8a09c018883637b89beaa6898e702e9c01c00cfa761156680119cfebd83c47a7",
+        "revisionId": "c35b1b87556aa5bd880984a729b9ad2e7b1c79e3661c6bccd010a17ea418a3c5",
+        "components": [
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-touch",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-touch.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-touch.wav",
+            "originalSha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+          },
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-slide",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-slide.wav",
+            "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+          }
+        ],
+        "mix": "A paper +9 dB, crossfade 985–1055 ms to C. Approved D2 PCM, RIFF PCM24 stereo 48000 Hz. No extra gain."
+      }
+    }
+  ]
+}

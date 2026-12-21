@@ -1,0 +1,14 @@
+import {MusicTrack} from './components/MusicTrack';
+import React from 'react';
+import {AbsoluteFill,Sequence,useCurrentFrame} from 'remotion';
+import manifest from '../motiongraphic-video.json';
+import {StoryArt} from './scenes/StoryArt';
+import {CoverArtwork,TitleCover} from './scenes/TitleCover';
+import {TitipkanKisahOutro} from './scenes/TitipkanKisahOutro';
+import {LocalFonts} from './components/LocalFonts';
+import {ProvisionalPhrase} from './components/ProvisionalPhrase';
+import {SoundCueTrack} from './components/SoundCueTrack';
+import {SafeZoneGuide} from './components/SafeZoneGuide';
+import {SpatialProbe} from './qa/SpatialProbe';
+import type {Props} from './Video';
+export const SegmentVideo:React.FC<Props&{segmentIndex:number}>=(p)=>{const f=useCurrentFrame(),i=p.segmentIndex,s=manifest.segments[i];if(!s)return null;const segmentIndex=i,cover=s.id.endsWith("Cover"),d2=s.id.endsWith("Outro"),art=cover?<TitleCover frame={f}/>:d2?<CoverArtwork/>:<StoryArt index={i} f={f}/>;return <AbsoluteFill data-qa-root="composition" style={{backgroundColor:'#3a332f'}}><LocalFonts/>{d2?<TitipkanKisahOutro background={art}/>:art}<ProvisionalPhrase {...p} offset={s.startFrame}/><MusicTrack enabled={p.showMusic??true} gain={p.musicGain??1} offset={s.startFrame} frames={s.durationInFrames}/><SoundCueTrack enabled={p.showSfx} gain={p.sfxGain} segmentIndex={segmentIndex}/><SafeZoneGuide enabled={p.showSafeZone??false}/><SpatialProbe enabled={p.qaSpatialCapture} isolate={p.qaSpatialIsolation} offset={s.startFrame}/></AbsoluteFill>};

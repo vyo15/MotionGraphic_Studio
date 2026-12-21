@@ -1,0 +1,83 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "MotorSatuSatunyaBapak",
+  "slug": "motor-satu-satunya-bapak",
+  "title": "Motor Terakhir Bapak",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1796,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "conceptPreview": false,
+    "voiceoverGain": 1,
+    "showMusic": true,
+    "musicGain": 1
+  },
+  "channelProfile": "titipkan-kisah",
+  "creativeProfile": "immersive-pov-flat-vector",
+  "productionStage": "draft",
+  "designContract": "compact-balanced-v1",
+  "editableContract": "studio-direct-v4",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "characterProofContract": "actor-scoped-v1",
+  "performanceProofContract": "directed-performance-v1",
+  "segments": [
+    {
+      "id": "MotorSatuSatunyaBapakS01",
+      "title": "S01 - Motor satu-satunya",
+      "startFrame": 0,
+      "durationInFrames": 287
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS02",
+      "title": "S02 - Tugas di warnet",
+      "startFrame": 287,
+      "durationInFrames": 201
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS03",
+      "title": "S03 - Rezeki dagang keliling",
+      "startFrame": 488,
+      "durationInFrames": 204
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS04",
+      "title": "S04 - Belajar memahami",
+      "startFrame": 692,
+      "durationInFrames": 369
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS05",
+      "title": "S05 - Memikirkan hari esok",
+      "startFrame": 1061,
+      "durationInFrames": 326
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS06",
+      "title": "S06 - Belajar yang benar",
+      "startFrame": 1387,
+      "durationInFrames": 244
+    },
+    {
+      "id": "MotorSatuSatunyaBapakCover",
+      "title": "S07 - Cover judul",
+      "startFrame": 1631,
+      "durationInFrames": 90
+    },
+    {
+      "id": "MotorSatuSatunyaBapakOutro",
+      "title": "S08 - Titipkan Kisah - Logo",
+      "startFrame": 1721,
+      "durationInFrames": 75
+    }
+  ]
+}

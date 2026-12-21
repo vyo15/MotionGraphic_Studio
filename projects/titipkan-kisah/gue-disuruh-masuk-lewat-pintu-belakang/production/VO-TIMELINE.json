@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "generator": "vo-timeline-v1",
+  "status": "REVIEW_ONLY",
+  "fps": 30,
+  "durationInFrames": 1965,
+  "sources": [],
+  "words": [],
+  "issues": [
+    "src/components/MusicTrack.tsx:7 Unresolved conditional return"
+  ]
+}

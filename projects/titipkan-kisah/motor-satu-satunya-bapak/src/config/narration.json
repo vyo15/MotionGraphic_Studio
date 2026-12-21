@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "scene": "S01 - Motor satu-satunya",
+      "startFrame": 0,
+      "endFrame": 83,
+      "text": "Demi beliin anak laptop,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Motor satu-satunya",
+      "startFrame": 83,
+      "endFrame": 182,
+      "text": "saya rela jual motor satu-satunya.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Motor satu-satunya",
+      "startFrame": 182,
+      "endFrame": 287,
+      "text": "Motor yang selama ini saya pakai buat ngojek.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Tugas di warnet",
+      "startFrame": 287,
+      "endFrame": 398,
+      "text": "Dia selalu ngerjain tugas di warnet,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Tugas di warnet",
+      "startFrame": 398,
+      "endFrame": 488,
+      "text": "dan saya nggak tega ngelihatnya.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Rezeki dagang keliling",
+      "startFrame": 488,
+      "endFrame": 588,
+      "text": "Akhirnya, sekarang saya dagang keliling.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Rezeki dagang keliling",
+      "startFrame": 588,
+      "endFrame": 692,
+      "text": "Dan alhamdulillah, rezekinya ada aja.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Belajar memahami",
+      "startFrame": 692,
+      "endFrame": 767,
+      "text": "Dulu waktu kecil,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Belajar memahami",
+      "startFrame": 767,
+      "endFrame": 867,
+      "text": "saya cuma tahu orang tua selalu mendahulukan kebutuhan saya.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Belajar memahami",
+      "startFrame": 867,
+      "endFrame": 959,
+      "text": "Setelah dewasa dan punya anak sendiri,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Belajar memahami",
+      "startFrame": 959,
+      "endFrame": 1061,
+      "text": "baru saya paham betapa beratnya keputusan yang harus mereka ambil.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Memikirkan hari esok",
+      "startFrame": 1061,
+      "endFrame": 1156,
+      "text": "Sekarang saya ada di posisi itu.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Memikirkan hari esok",
+      "startFrame": 1156,
+      "endFrame": 1266,
+      "text": "Berusaha memenuhi kebutuhan anak,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Memikirkan hari esok",
+      "startFrame": 1266,
+      "endFrame": 1387,
+      "text": "sambil mikirin gimana besok kami bisa tetap makan.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Belajar yang benar",
+      "startFrame": 1387,
+      "endFrame": 1477,
+      "text": "Belajar yang benar ya, Nak.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Belajar yang benar",
+      "startFrame": 1477,
+      "endFrame": 1607,
+      "text": "Semoga masa depanmu jauh lebih baik dari Bapak.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Belajar yang benar",
+      "startFrame": 1607,
+      "endFrame": 1631,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold harapan tanpa kata"
+    },
+    {
+      "scene": "S07 - Cover judul",
+      "startFrame": 1631,
+      "endFrame": 1721,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Cover judul tanpa VO atau subtitle"
+    },
+    {
+      "scene": "S08 - Titipkan Kisah - Logo",
+      "startFrame": 1721,
+      "endFrame": 1796,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Brand D2 tanpa VO dan subtitle"
+    }
+  ]
+}

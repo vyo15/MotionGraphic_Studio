@@ -1,0 +1,89 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "MaafTanteSalahOrang",
+  "slug": "maaf-tante-salah-orang",
+  "title": "Maafin Aku, Bu",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 2004,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "conceptPreview": false,
+    "voiceoverGain": 1,
+    "showMusic": true,
+    "musicGain": 1
+  },
+  "channelProfile": "titipkan-kisah",
+  "creativeProfile": "immersive-pov-flat-vector",
+  "productionStage": "draft",
+  "designContract": "compact-balanced-v1",
+  "editableContract": "studio-direct-v4",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "characterProofContract": "actor-scoped-v1",
+  "performanceProofContract": "directed-performance-v1",
+  "segments": [
+    {
+      "id": "MaafTanteSalahOrangS01",
+      "title": "S01 - Pekerjaan Ibu",
+      "startFrame": 0,
+      "durationInFrames": 189
+    },
+    {
+      "id": "MaafTanteSalahOrangS02",
+      "title": "S02 - Bekal di sekolah",
+      "startFrame": 189,
+      "durationInFrames": 267
+    },
+    {
+      "id": "MaafTanteSalahOrangS03",
+      "title": "S03 - Tante salah orang",
+      "startFrame": 456,
+      "durationInFrames": 303
+    },
+    {
+      "id": "MaafTanteSalahOrangS04",
+      "title": "S04 - Bekal dibawa pulang",
+      "startFrame": 759,
+      "durationInFrames": 90
+    },
+    {
+      "id": "MaafTanteSalahOrangS05",
+      "title": "S05 - Minta maaf",
+      "startFrame": 849,
+      "durationInFrames": 369
+    },
+    {
+      "id": "MaafTanteSalahOrangS06",
+      "title": "S06 - Tahun berlalu",
+      "startFrame": 1218,
+      "durationInFrames": 204
+    },
+    {
+      "id": "MaafTanteSalahOrangS07",
+      "title": "S07 - Pesan Ibu",
+      "startFrame": 1422,
+      "durationInFrames": 417
+    },
+    {
+      "id": "MaafTanteSalahOrangCover",
+      "title": "S08 - Cover Maafin Aku, Bu",
+      "startFrame": 1839,
+      "durationInFrames": 90
+    },
+    {
+      "id": "MaafTanteSalahOrangOutro",
+      "title": "S09 - Titipkan Kisah - Logo",
+      "startFrame": 1929,
+      "durationInFrames": 75
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "projectId": "GueDisuruhMasukLewatPintuBelakang",
+  "slug": "gue-disuruh-masuk-lewat-pintu-belakang",
+  "workflow": "guided-approval-first-scene",
+  "phase": "script-review",
+  "scriptApproval": "pending",
+  "storyboardApproval": "pending",
+  "referenceSceneId": "GueDisuruhMasukLewatPintuBelakangS01",
+  "referenceSceneApproval": "pending",
+  "voiceOverStatus": "not-recorded",
+  "fullVideoApproval": "pending",
+  "scenes": [
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS01",
+      "title": "S01 Ambang pintu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS02",
+      "title": "S02 Rumah sedang ramai",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS03",
+      "title": "S03 Lewat belakang",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS04",
+      "title": "S04 Cuma pengantar",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS05",
+      "title": "S05 Dia juga diam",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangS06",
+      "title": "S06 Aku nggak malu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangCover",
+      "title": "S07 Cover - Aku Tak Malu Jadi Ojol",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "GueDisuruhMasukLewatPintuBelakangOutro",
+      "title": "S08 Titipkan Kisah - Logo",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    }
+  ],
+  "decisionLog": [],
+  "soundApprovals": {},
+  "notes": "Dokumen dibuat otomatis saat sync. Status approval tidak boleh diubah menjadi approved tanpa persetujuan pengguna."
+}

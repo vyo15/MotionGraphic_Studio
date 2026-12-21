@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 0,
+      "endFrame": 18,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda visual atau penutup tanpa narasi."
+    },
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 18,
+      "endFrame": 93,
+      "text": "Di hari suamiku kecelakaan,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 93,
+      "endFrame": 148,
+      "text": "aku baru tahu kalau aku hamil.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 148,
+      "endFrame": 217,
+      "text": "Kami baru tiga bulan menikah.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 217,
+      "endFrame": 277,
+      "text": "Pagi itu, hasil tes kehamilanku positif.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S01 Pagi itu",
+      "startFrame": 277,
+      "endFrame": 365,
+      "text": "Niatnya, sore nanti aku mau kasih kejutan ke suamiku.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S02 Kabar di tempat kerja",
+      "startFrame": 365,
+      "endFrame": 435,
+      "text": "Tapi saat masih di tempat kerja,",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S02 Kabar di tempat kerja",
+      "startFrame": 435,
+      "endFrame": 517,
+      "text": "aku malah dapat kabar",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S02 Kabar di tempat kerja",
+      "startFrame": 517,
+      "endFrame": 573,
+      "text": "dia kecelakaan parah.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S03 Ruang sesudah kabar",
+      "startFrame": 573,
+      "endFrame": 643,
+      "text": "Dia sempat koma lima hari.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S03 Ruang sesudah kabar",
+      "startFrame": 643,
+      "endFrame": 699,
+      "text": "Sampai akhirnya meninggal.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S03 Ruang sesudah kabar",
+      "startFrame": 699,
+      "endFrame": 738,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda visual atau penutup tanpa narasi."
+    },
+    {
+      "scene": "S04 Baju terakhir",
+      "startFrame": 738,
+      "endFrame": 818,
+      "text": "Sekarang kandunganku sudah tujuh bulan.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S04 Baju terakhir",
+      "startFrame": 818,
+      "endFrame": 876,
+      "text": "Aku masih suka mencium",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S04 Baju terakhir",
+      "startFrame": 876,
+      "endFrame": 954,
+      "text": "baju terakhir yang dia pakai.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S05 Tumbuh tanpa ayah",
+      "startFrame": 954,
+      "endFrame": 1009,
+      "text": "Tiap malam aku menangis.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S05 Tumbuh tanpa ayah",
+      "startFrame": 1009,
+      "endFrame": 1102,
+      "text": "Aku tahu rasanya tumbuh tanpa ayah.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S05 Tumbuh tanpa ayah",
+      "startFrame": 1102,
+      "endFrame": 1183,
+      "text": "Dan sekarang, anakku harus merasakan hal yang sama.",
+      "visualMode": "object",
+      "captionPolicy": "show",
+      "captionReason": "Frasa provisional melengkapi POV; teks tidak dibakar ke gambar."
+    },
+    {
+      "scene": "S05 Tumbuh tanpa ayah",
+      "startFrame": 1183,
+      "endFrame": 1215,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda visual atau penutup tanpa narasi."
+    },
+    {
+      "scene": "S06 Sampul cerita",
+      "startFrame": 1215,
+      "endFrame": 1305,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Judul editorial tanpa narasi, caption, atau foley."
+    },
+    {
+      "scene": "S07 Titipkan Kisah - Logo",
+      "startFrame": 1305,
+      "endFrame": 1380,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Jeda visual atau penutup tanpa narasi."
+    }
+  ]
+}

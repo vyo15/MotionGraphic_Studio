@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "622b0a187126981f3d12b09d01137860b137ffca77d4df539e4a03babbb264b1",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Pekerjaan Ibu",
+      "reason": "Hubungkan pekerjaan mencuci dan buku sekolah tanpa menstigma pekerjaan.",
+      "stateIn": "Perhatian pada Pekerjaan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "handoff": {
+        "type": "start",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S01 - Pekerjaan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Pekerjaan Ibu",
+      "reason": "Hubungkan pekerjaan mencuci dan buku sekolah tanpa menstigma pekerjaan.",
+      "stateIn": "Perhatian pada Pekerjaan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S01 - Pekerjaan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "introduce",
+      "motion": "state-transform",
+      "focusTarget": "S01 - Pekerjaan Ibu",
+      "reason": "Cut ke telapak menekan kain; wrist, kain dan receiver tetap terhubung.",
+      "stateIn": "Perhatian pada Pekerjaan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": 8,
+        "reaction": 33,
+        "holdStart": 62
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S01 - Pekerjaan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "introduce",
+      "motion": "path-motion",
+      "focusTarget": "S02 - Bekal di sekolah",
+      "reason": "Ibu menggeser box menuju sisi anak; grip mengikuti anchor sisi.",
+      "stateIn": "Perhatian pada Bekal di sekolah",
+      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "handoff": {
+        "type": "match",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": 22,
+        "reaction": 66,
+        "holdStart": 77
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S02 - Bekal di sekolah"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "introduce",
+      "motion": "path-motion",
+      "focusTarget": "S02 - Bekal di sekolah",
+      "reason": "Motion box selesai pada ledge, lalu hold tanpa lepas tangan.",
+      "stateIn": "Perhatian pada Bekal di sekolah",
+      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 40,
+        "holdStart": 40
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S02 - Bekal di sekolah"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Bekal di sekolah",
+      "reason": "Kesiapan ibu menyapa dan bekal di bangku, bukan tuduhan teman mengejek.",
+      "stateIn": "Perhatian pada Bekal di sekolah",
+      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S02 - Bekal di sekolah"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Bekal di sekolah",
+      "reason": "Kesiapan ibu menyapa dan bekal di bangku, bukan tuduhan teman mengejek.",
+      "stateIn": "Perhatian pada Bekal di sekolah",
+      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S02 - Bekal di sekolah"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "change",
+      "motion": "state-transform",
+      "focusTarget": "S03 - Tante salah orang",
+      "reason": "Penyangkalan merubah tatapan dan alis perlahan; bekal tetap di tempat.",
+      "stateIn": "Perhatian pada Tante salah orang",
+      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "handoff": {
+        "type": "match",
+        "reason": "Ruang, posisi kamera, kedua teman dan bekal tetap menyambung; perubahan emosi terjadi pada aktor."
+      },
+      "phases": {
+        "holdStart": 61,
+        "action": 8,
+        "reaction": 35
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S03 - Tante salah orang"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "change",
+      "motion": "hold",
+      "focusTarget": "S03 - Tante salah orang",
+      "reason": "Diam 28 frame sebelum Ibu menarik bekal; blink dan napas, tidak ada pergeseran box.",
+      "stateIn": "Perhatian pada Tante salah orang",
+      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "holdStart": 0,
+        "action": null,
+        "reaction": null
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S03 - Tante salah orang"
+      ],
+      "postVoHold": {
+        "maxFrames": 28,
+        "reason": "Jeda pemrosesan penolakan tanpa musik tambahan atau gerak paksa."
+      }
+    },
+    {
+      "beatIndex": 9,
+      "intent": "change",
+      "motion": "path-motion",
+      "focusTarget": "S03 - Tante salah orang",
+      "reason": "Setelah jeda, pergelangan dan box mundur bersama di atas permukaan meja; tatapan turun dan bahu melemah.",
+      "stateIn": "Perhatian pada Tante salah orang",
+      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "holdStart": 79,
+        "action": 0,
+        "reaction": 49
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S03 - Tante salah orang"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "change",
+      "motion": "hold",
+      "focusTarget": "S03 - Tante salah orang",
+      "reason": "Ucapan penolakan mengubah tatapan ibu; ruang kecil untuk menerima makna.",
+      "stateIn": "Perhatian pada Tante salah orang",
+      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S03 - Tante salah orang"
+      ]
+    },
+    {
+      "beatIndex": 11,
+      "intent": "change",
+      "motion": "hold",
+      "focusTarget": "S03 - Tante salah orang",
+      "reason": "Ucapan penolakan mengubah tatapan ibu; ruang kecil untuk menerima makna.",
+      "stateIn": "Perhatian pada Tante salah orang",
+      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S03 - Tante salah orang"
+      ]
+    },
+    {
+      "beatIndex": 12,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S04 - Bekal dibawa pulang",
+      "reason": "Bekal yang utuh di rumah sebagai akibat nyata; waktu berpindah termotivasi.",
+      "stateIn": "Perhatian pada Bekal dibawa pulang",
+      "stateOut": "Perubahan makna terbaca dari Bekal dibawa pulang",
+      "handoff": {
+        "type": "match",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S04 - Bekal dibawa pulang"
+      ]
+    },
+    {
+      "beatIndex": 13,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S05 - Minta maaf",
+      "reason": "Duduk berhadapan, ibu mendengar permintaan maaf, respons metronomis ditahan.",
+      "stateIn": "Perhatian pada Minta maaf",
+      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "handoff": {
+        "type": "match",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S05 - Minta maaf"
+      ]
+    },
+    {
+      "beatIndex": 14,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S05 - Minta maaf",
+      "reason": "Duduk berhadapan, ibu mendengar permintaan maaf, respons metronomis ditahan.",
+      "stateIn": "Perhatian pada Minta maaf",
+      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S05 - Minta maaf"
+      ]
+    },
+    {
+      "beatIndex": 15,
+      "intent": "introduce",
+      "motion": "state-transform",
+      "focusTarget": "S05 - Minta maaf",
+      "reason": "Ibu merespons tanpa marah; telapak terbuka kecil, support meja tetap.",
+      "stateIn": "Perhatian pada Minta maaf",
+      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": 1,
+        "reaction": 55,
+        "holdStart": 56
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S05 - Minta maaf"
+      ]
+    },
+    {
+      "beatIndex": 16,
+      "intent": "introduce",
+      "motion": "state-transform",
+      "focusTarget": "S05 - Minta maaf",
+      "reason": "Gesture settle dan kembali bertumpu; mata anak tetap.",
+      "stateIn": "Perhatian pada Minta maaf",
+      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 12,
+        "holdStart": 15
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S05 - Minta maaf"
+      ]
+    },
+    {
+      "beatIndex": 17,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S05 - Minta maaf",
+      "reason": "Duduk berhadapan, ibu mendengar permintaan maaf, respons metronomis ditahan.",
+      "stateIn": "Perhatian pada Minta maaf",
+      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S05 - Minta maaf"
+      ]
+    },
+    {
+      "beatIndex": 18,
+      "intent": "bridge",
+      "motion": "motivated-cut",
+      "focusTarget": "S06 - Tahun berlalu",
+      "reason": "Gerbang sekolah berulang tanpa ibu, kemudian meja kerja ilustratif dan waktu dewasa.",
+      "stateIn": "Perhatian pada Tahun berlalu",
+      "stateOut": "Perubahan makna terbaca dari Tahun berlalu",
+      "handoff": {
+        "type": "match",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S06 - Tahun berlalu"
+      ]
+    },
+    {
+      "beatIndex": 19,
+      "intent": "bridge",
+      "motion": "hold",
+      "focusTarget": "S06 - Tahun berlalu",
+      "reason": "Gerbang sekolah berulang tanpa ibu, kemudian meja kerja ilustratif dan waktu dewasa.",
+      "stateIn": "Perhatian pada Tahun berlalu",
+      "stateOut": "Perubahan makna terbaca dari Tahun berlalu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S06 - Tahun berlalu"
+      ]
+    },
+    {
+      "beatIndex": 20,
+      "intent": "recap",
+      "motion": "state-transform",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Telapak Ibu membuka ketika pesan bersyarat, tidak menirukan ucapan.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "match",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": 2,
+        "reaction": 49,
+        "holdStart": 50
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 21,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 22,
+      "intent": "recap",
+      "motion": "state-transform",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Cut ke detail cuci, tangan menyentuh kain dan bergerak bersama, tidak menambah fakta.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": 8,
+        "reaction": 59,
+        "holdStart": 60
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 23,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 24,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 25,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S07 - Pesan Ibu",
+      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
+      "stateIn": "Perhatian pada Pesan Ibu",
+      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan orientasi, prop dan konteks"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 10
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "S07 - Pesan Ibu"
+      ]
+    },
+    {
+      "beatIndex": 26,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "Cover - Judul",
+      "reason": "Callback kotak bekal yang dibawa pulang; judul merangkum penyesalan tanpa narasi baru.",
+      "stateIn": "Tatapan ibu selesai",
+      "stateOut": "Judul terbaca dan menetap",
+      "handoff": {
+        "type": "cut",
+        "reason": "Insert penutup bermakna"
+      },
+      "phases": {
+        "action": 0,
+        "reaction": 14,
+        "holdStart": 15
+      },
+      "camera": null,
+      "collisionPolicy": "Judul di atas bekal, tidak bertabrakan.",
+      "editableTargets": [
+        "Cover - Bekal",
+        "Cover - Judul"
+      ]
+    },
+    {
+      "beatIndex": 27,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "Outro — Simbol percakapan",
+      "reason": "Logo D2 di atas cover bersih tanpa judul, VO dan subtitle.",
+      "stateIn": "Perhatian pada Titipkan Kisah - Logo",
+      "stateOut": "Perubahan makna terbaca dari Titipkan Kisah - Logo",
+      "handoff": {
+        "type": "carry",
+        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+      },
+      "phases": {
+        "action": 7,
+        "reaction": 32,
+        "holdStart": 49
+      },
+      "camera": null,
+      "collisionPolicy": "Benda/aktor fokus tidak tumpang tindih band caption, foreground receiver terencana.",
+      "editableTargets": [
+        "Outro — Simbol percakapan"
+      ]
+    }
+  ]
+}

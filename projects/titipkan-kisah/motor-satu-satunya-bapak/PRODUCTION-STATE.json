@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "projectId": "MotorSatuSatunyaBapak",
+  "slug": "motor-satu-satunya-bapak",
+  "workflow": "guided-approval-first-scene",
+  "phase": "script-review",
+  "scriptApproval": "pending",
+  "storyboardApproval": "pending",
+  "referenceSceneId": "MotorSatuSatunyaBapakS01",
+  "referenceSceneApproval": "pending",
+  "voiceOverStatus": "not-recorded",
+  "fullVideoApproval": "pending",
+  "scenes": [
+    {
+      "id": "MotorSatuSatunyaBapakS01",
+      "title": "S01 - Motor satu-satunya",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS02",
+      "title": "S02 - Tugas di warnet",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS03",
+      "title": "S03 - Rezeki dagang keliling",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS04",
+      "title": "S04 - Belajar memahami",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS05",
+      "title": "S05 - Memikirkan hari esok",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakS06",
+      "title": "S06 - Belajar yang benar",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakCover",
+      "title": "S07 - Cover judul",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MotorSatuSatunyaBapakOutro",
+      "title": "S08 - Titipkan Kisah - Logo",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    }
+  ],
+  "decisionLog": []
+}

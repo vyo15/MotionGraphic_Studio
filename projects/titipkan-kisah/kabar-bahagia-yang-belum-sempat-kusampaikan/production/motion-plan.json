@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "268892c4eeb664910da0e54f2303d58d3aea647106fe013478fa99f324bceabc",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "S01 - Tes kehamilan",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Tes tersandar pada permukaan pagi",
+      "handoff": {
+        "type": "start",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Tes kehamilan"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S01 - Tes kehamilan",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Tes tersandar pada permukaan pagi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Tes kehamilan"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "shift-focus",
+      "motion": "path-motion",
+      "focusTarget": "S01 - Tes kehamilan",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Tangan berhenti sebelum menyentuh permukaan tes.",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": 9,
+        "reaction": 50,
+        "holdStart": 52
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Tes kehamilan",
+        "S01 - Tangan yang ragu"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "point",
+      "motion": "motivated-cut",
+      "focusTarget": "S01 - Tes kehamilan",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Tes tersandar pada permukaan pagi",
+      "handoff": {
+        "type": "cut",
+        "reason": "Setelah melihat tanda, perhatian bergerak ke detail yang sama tanpa sweep atau zoom bergerak."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Tes kehamilan",
+        "S01 - Tangan yang ragu"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S01 - Tes kehamilan",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Tes tersandar pada permukaan pagi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Tes kehamilan",
+        "S01 - Tangan yang ragu"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "point",
+      "motion": "motivated-cut",
+      "focusTarget": "S01 - Dua tempat",
+      "reason": "Tes tersandar pada permukaan pagi",
+      "stateIn": "Tes tersandar pada permukaan pagi",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "cut",
+        "reason": "Niat berbagi kabar divisualisasikan sebagai dua tempat di satu meja, bukan kejadian baru."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S01 - Dua tempat"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "bridge",
+      "motion": "motivated-cut",
+      "focusTarget": "S02 - Bidang tombol",
+      "reason": "Aktivitas meja kerja berhenti sesaat",
+      "stateIn": "World sebelumnya usai",
+      "stateOut": "Aktivitas meja kerja berhenti sesaat",
+      "handoff": {
+        "type": "cut",
+        "reason": "Lokasi baru mengikuti perubahan peristiwa, bukan sweep atau zoom."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S02 - Bidang tombol",
+        "S02 - Ruang kerja"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S02 - Bidang tombol",
+      "reason": "Aktivitas meja kerja berhenti sesaat",
+      "stateIn": "Aktivitas meja kerja berhenti sesaat",
+      "stateOut": "Aktivitas meja kerja berhenti sesaat",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S02 - Bidang tombol",
+        "S02 - Ruang kerja"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S02 - Bidang tombol",
+      "reason": "Aktivitas meja kerja berhenti sesaat",
+      "stateIn": "Aktivitas meja kerja berhenti sesaat",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S02 - Bidang tombol",
+        "S02 - Ruang kerja"
+      ]
+    },
+    {
+      "beatIndex": 9,
+      "intent": "point",
+      "motion": "motivated-cut",
+      "focusTarget": "S03 - Tempat yang kosong",
+      "reason": "Meja niat yang sama kini membawa makna absensi, tidak memperagakan fakta medis.",
+      "stateIn": "Dunia kerja disisakan sebagai ilustrasi, bukan lokasi kematian",
+      "stateOut": "Dunia kerja disisakan sebagai ilustrasi, bukan lokasi kematian",
+      "handoff": {
+        "type": "cut",
+        "reason": "Kembali ke tempat simbolik, dinamika berpindah dari kabar di kantor ke absensi di meja."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S03 - Tempat yang kosong"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S03 - Tempat yang kosong",
+      "reason": "Meja niat yang sama kini membawa makna absensi, tidak memperagakan fakta medis.",
+      "stateIn": "Dunia kerja disisakan sebagai ilustrasi, bukan lokasi kematian",
+      "stateOut": "Dunia kerja disisakan sebagai ilustrasi, bukan lokasi kematian",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S03 - Tempat yang kosong"
+      ]
+    },
+    {
+      "beatIndex": 11,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "S03 - Tempat yang kosong",
+      "reason": "Meja niat yang sama kini membawa makna absensi, tidak memperagakan fakta medis.",
+      "stateIn": "Dunia kerja disisakan sebagai ilustrasi, bukan lokasi kematian",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S03 - Tempat yang kosong"
+      ]
+    },
+    {
+      "beatIndex": 12,
+      "intent": "bridge",
+      "motion": "motivated-cut",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Lipatan kain menjadi cara ingatan kembali",
+      "stateIn": "World sebelumnya usai",
+      "stateOut": "Lipatan kain menjadi cara ingatan kembali",
+      "handoff": {
+        "type": "cut",
+        "reason": "Lokasi baru mengikuti perubahan peristiwa, bukan sweep atau zoom."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 13,
+      "intent": "detail",
+      "motion": "path-motion",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Ujung jari memindahkan berat sedikit pada lipatan; kain tetap di bidang ranjang.",
+      "stateIn": "Lipatan kain menjadi cara ingatan kembali",
+      "stateOut": "Lipatan kecil merespons telapak; kontak menetap tanpa menutup caption.",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": 8,
+        "reaction": 27,
+        "holdStart": 39
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 14,
+      "intent": "detail",
+      "motion": "hold",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Lipatan kain menjadi cara ingatan kembali",
+      "stateIn": "Lipatan kain menjadi cara ingatan kembali",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 15,
+      "intent": "point",
+      "motion": "motivated-cut",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Ruang malam yang sama menjadi tenang",
+      "stateIn": "Ruang malam yang sama menjadi tenang",
+      "stateOut": "Ruang malam yang sama menjadi tenang",
+      "handoff": {
+        "type": "cut",
+        "reason": "Bingkai lebih lebar pada kain dan ranjang yang sama, memberi ruang kosong untuk refleksi sebelum logo."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 16,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Ruang malam yang sama menjadi tenang",
+      "stateIn": "Ruang malam yang sama menjadi tenang",
+      "stateOut": "Ruang malam yang sama menjadi tenang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 17,
+      "intent": "point",
+      "motion": "hold",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Ruang malam yang sama menjadi tenang",
+      "stateIn": "Ruang malam yang sama menjadi tenang",
+      "stateOut": "Ruang malam yang sama menjadi tenang",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 18,
+      "intent": "pause",
+      "motion": "hold",
+      "focusTarget": "S04 - Baju terakhir",
+      "reason": "Ruang malam yang sama menjadi tenang",
+      "stateIn": "Ruang malam yang sama menjadi tenang",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "carry",
+        "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S04 - Baju terakhir",
+        "S04 - Tangan narator"
+      ]
+    },
+    {
+      "beatIndex": 19,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "S06 - Judul sampul",
+      "reason": "Kain terakhir membawa ingatan tanpa kamera bergerak",
+      "stateIn": "Ruang malam tanpa teks",
+      "stateOut": "Judul mereda sebelum D2",
+      "handoff": {
+        "type": "cut",
+        "reason": "Lokasi baru mengikuti perubahan peristiwa, bukan sweep atau zoom."
+      },
+      "phases": {
+        "action": 5,
+        "reaction": 26,
+        "holdStart": 32
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "S06 - Judul sampul"
+      ]
+    },
+    {
+      "beatIndex": 20,
+      "intent": "result",
+      "motion": "progressive-build",
+      "focusTarget": "Outro - Simbol percakapan",
+      "reason": "Logo resmi menggantikan narasi",
+      "stateIn": "World sebelumnya usai",
+      "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
+      "handoff": {
+        "type": "cut",
+        "reason": "Lokasi baru mengikuti perubahan peristiwa, bukan sweep atau zoom."
+      },
+      "phases": {
+        "action": 7,
+        "reaction": 32,
+        "holdStart": 49
+      },
+      "camera": null,
+      "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
+      "editableTargets": [
+        "Outro - Simbol percakapan",
+        "Outro - Teks brand Titipkan",
+        "Outro - Teks brand Kisah"
+      ]
+    }
+  ]
+}

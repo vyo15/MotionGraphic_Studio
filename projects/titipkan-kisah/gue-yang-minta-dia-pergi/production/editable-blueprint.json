@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "nativeVisualTargets": [
+    {
+      "name": "S01 - Orang yang diminta pergi",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S02 - Yang ditanggung",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S03 - Harapan menunggu",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Satu pertanyaan",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S05 - Foto pernikahan",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Senyum yang tertahan",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    },
+    {
+      "name": "Cover - Foto yang ditinggalkan",
+      "source": "src/scenes/TitleCover.tsx",
+      "foregroundSvg": true
+    }
+  ],
+  "nativeTextTargets": [
+    {
+      "name": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Cover - Judul awal",
+      "source": "src/scenes/TitleCover.tsx"
+    },
+    {
+      "name": "Cover - Judul akhir",
+      "source": "src/scenes/TitleCover.tsx"
+    }
+  ],
+  "propsTextTargets": [],
+  "guiVerification": "unverified"
+}

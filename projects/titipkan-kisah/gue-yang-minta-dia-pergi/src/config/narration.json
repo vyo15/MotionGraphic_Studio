@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "scene": "S01 - Orang yang diminta pergi",
+      "startFrame": 0,
+      "endFrame": 79,
+      "text": "Gue minta dia ninggalin gue.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Orang yang diminta pergi",
+      "startFrame": 79,
+      "endFrame": 131,
+      "text": "Dan cari cowok lain.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Orang yang diminta pergi",
+      "startFrame": 131,
+      "endFrame": 213,
+      "text": "Padahal dia udah nunggu gue hampir tujuh tahun.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S01 - Orang yang diminta pergi",
+      "startFrame": 213,
+      "endFrame": 289,
+      "text": "Bukan karena gue udah nggak sayang.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Yang ditanggung",
+      "startFrame": 289,
+      "endFrame": 362,
+      "text": "Gue belum sanggup nikahin dia.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Yang ditanggung",
+      "startFrame": 362,
+      "endFrame": 427,
+      "text": "Sejak Bapak meninggal,",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Yang ditanggung",
+      "startFrame": 427,
+      "endFrame": 526,
+      "text": "gue harus biayain Ibu sama dua adik gue yang masih sekolah.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Yang ditanggung",
+      "startFrame": 526,
+      "endFrame": 604,
+      "text": "Hampir semua gaji gue habis buat mereka.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S02 - Yang ditanggung",
+      "startFrame": 604,
+      "endFrame": 682,
+      "text": "Nabung buat nikah aja susah.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 682,
+      "endFrame": 767,
+      "text": "Pacar gue nggak pernah nuntut apa-apa.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 767,
+      "endFrame": 834,
+      "text": "Dia selalu bilang mau nunggu.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 834,
+      "endFrame": 902,
+      "text": "Sampai suatu hari, orang tuanya ngenalin dia",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 902,
+      "endFrame": 965,
+      "text": "sama cowok yang udah mapan.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 965,
+      "endFrame": 1015,
+      "text": "Dia sempat nolak.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S03 - Harapan menunggu",
+      "startFrame": 1015,
+      "endFrame": 1091,
+      "text": "Dia sampai nangis dan bilang masih mau nunggu gue.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Satu pertanyaan",
+      "startFrame": 1091,
+      "endFrame": 1180,
+      "text": "Tapi gue malah minta dia nerima cowok itu.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Satu pertanyaan",
+      "startFrame": 1180,
+      "endFrame": 1249,
+      "text": "Dia marah. Terus, dia nanya apa gue udah nggak sayang lagi.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Satu pertanyaan",
+      "startFrame": 1249,
+      "endFrame": 1294,
+      "text": "Gue bilang, “Gue sayang.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Satu pertanyaan",
+      "startFrame": 1294,
+      "endFrame": 1392,
+      "text": "Tapi gue nggak tahu sampai kapan harus bikin lu nunggu.”",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S04 - Satu pertanyaan",
+      "startFrame": 1392,
+      "endFrame": 1409,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold reflektif tanpa kata"
+    },
+    {
+      "scene": "S05 - Foto pernikahan",
+      "startFrame": 1409,
+      "endFrame": 1495,
+      "text": "Bulan lalu, gue lihat foto pernikahannya.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S05 - Foto pernikahan",
+      "startFrame": 1495,
+      "endFrame": 1560,
+      "text": "Gue cuma bisa senyum.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Senyum yang tertahan",
+      "startFrame": 1560,
+      "endFrame": 1665,
+      "text": "Akhirnya dia dapat kepastian yang selama ini nggak bisa gue kasih.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Senyum yang tertahan",
+      "startFrame": 1665,
+      "endFrame": 1730,
+      "text": "Tapi jujur, sampai sekarang…",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Senyum yang tertahan",
+      "startFrame": 1730,
+      "endFrame": 1814,
+      "text": "gue masih sayang banget sama dia.",
+      "visualMode": "mixed",
+      "captionPolicy": "show",
+      "captionReason": "Frasa sementara dari naskah, bukan transkripsi VO."
+    },
+    {
+      "scene": "S06 - Senyum yang tertahan",
+      "startFrame": 1814,
+      "endFrame": 1839,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Hold reflektif tanpa kata"
+    },
+    {
+      "scene": "S07 - Cover cerita",
+      "startFrame": 1839,
+      "endFrame": 1929,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Cover judul tanpa VO dan subtitle"
+    },
+    {
+      "scene": "S08 - Titipkan Kisah - Logo",
+      "startFrame": 1929,
+      "endFrame": 2004,
+      "text": "",
+      "visualMode": "silent",
+      "captionPolicy": "none",
+      "captionReason": "Brand D2 tanpa VO dan subtitle"
+    }
+  ],
+  "status": "draft"
+}

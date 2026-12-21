@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "nativeVisualTargets": [
+    {
+      "name": "S01 - Motor satu-satunya",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S02 - Tugas di warnet",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S03 - Rezeki dagang keliling",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Belajar memahami",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S05 - Memikirkan hari esok",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Belajar yang benar",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    }
+  ],
+  "nativeTextTargets": [
+    {
+      "name": "Cover - Judul cerita",
+      "source": "src/scenes/StoryCover.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    }
+  ],
+  "propsTextTargets": [],
+  "guiVerification": "unverified"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "nativeTextTargets": [
+    {
+      "name": "Outro - Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro - Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "S06 - Judul sampul",
+      "source": "src/scenes/StoryCover.tsx"
+    }
+  ],
+  "nativeVisualTargets": [
+    {
+      "name": "S01 - Tes kehamilan",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S02 - Ruang kerja",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Baju terakhir",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Tangan narator",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "Outro - Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    },
+    {
+      "name": "S02 - Bidang tombol",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S01 - Dua tempat",
+      "source": "src/scenes/PromiseTable.tsx"
+    },
+    {
+      "name": "S03 - Tempat yang kosong",
+      "source": "src/scenes/PromiseTable.tsx"
+    },
+    {
+      "name": "S01 - Tangan yang ragu",
+      "source": "src/scenes/StoryArt.tsx"
+    }
+  ],
+  "propsTextTargets": []
+}

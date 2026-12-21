@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "43038ce4134161174cca6f52844e17b86479d586c81250460455a1dfb145463a",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 - Orang yang diminta pergi",
+      "nativeName": "S01 - Orang yang diminta pergi",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 0,
+      "end": 289,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 263,
+            "y": 404,
+            "w": 357,
+            "h": 668
+          }
+        },
+        {
+          "frame": 288,
+          "value": {
+            "x": 263,
+            "y": 404,
+            "w": 357,
+            "h": 668
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Yang ditanggung",
+      "nativeName": "S02 - Yang ditanggung",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 289,
+      "end": 682,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 289,
+          "value": {
+            "x": 238,
+            "y": 475,
+            "w": 663,
+            "h": 704
+          }
+        },
+        {
+          "frame": 681,
+          "value": {
+            "x": 238,
+            "y": 475,
+            "w": 663,
+            "h": 704
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Harapan menunggu",
+      "nativeName": "S03 - Harapan menunggu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 682,
+      "end": 1091,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 682,
+          "value": {
+            "x": 353,
+            "y": 382,
+            "w": 518,
+            "h": 723
+          }
+        },
+        {
+          "frame": 1090,
+          "value": {
+            "x": 353,
+            "y": 382,
+            "w": 518,
+            "h": 723
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Satu pertanyaan",
+      "nativeName": "S04 - Satu pertanyaan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1091,
+      "end": 1409,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1091,
+          "value": {
+            "x": 253,
+            "y": 314,
+            "w": 525,
+            "h": 858
+          }
+        },
+        {
+          "frame": 1408,
+          "value": {
+            "x": 253,
+            "y": 314,
+            "w": 525,
+            "h": 858
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Foto pernikahan",
+      "nativeName": "S05 - Foto pernikahan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1409,
+      "end": 1560,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1409,
+          "value": {
+            "x": 236,
+            "y": 478,
+            "w": 572,
+            "h": 677
+          }
+        },
+        {
+          "frame": 1559,
+          "value": {
+            "x": 236,
+            "y": 478,
+            "w": 572,
+            "h": 677
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Senyum yang tertahan",
+      "nativeName": "S06 - Senyum yang tertahan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1560,
+      "end": 1839,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1560,
+          "value": {
+            "x": 425,
+            "y": 390,
+            "w": 439,
+            "h": 808
+          }
+        },
+        {
+          "frame": 1838,
+          "value": {
+            "x": 425,
+            "y": 390,
+            "w": 439,
+            "h": 808
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Simbol percakapan",
+      "nativeName": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 265,
+            "y": 640,
+            "w": 550,
+            "h": 415
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 265,
+            "y": 640,
+            "w": 550,
+            "h": 415
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Titipkan",
+      "nativeName": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 148,
+            "y": 1060,
+            "w": 470,
+            "h": 140
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 148,
+            "y": 1060,
+            "w": 470,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Kisah",
+      "nativeName": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 620,
+            "y": 1060,
+            "w": 290,
+            "h": 140
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 620,
+            "y": 1060,
+            "w": 290,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Foto yang ditinggalkan",
+      "nativeName": "Cover - Foto yang ditinggalkan",
+      "source": "src/scenes/TitleCover.tsx",
+      "start": 1839,
+      "end": 1929,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1839,
+          "value": {
+            "x": 276,
+            "y": 463,
+            "w": 497,
+            "h": 474
+          }
+        },
+        {
+          "frame": 1928,
+          "value": {
+            "x": 276,
+            "y": 463,
+            "w": 497,
+            "h": 474
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Judul awal",
+      "nativeName": "Cover - Judul awal",
+      "source": "src/scenes/TitleCover.tsx",
+      "start": 1839,
+      "end": 1929,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1839,
+          "value": {
+            "x": 123,
+            "y": 1023,
+            "w": 794,
+            "h": 100
+          }
+        },
+        {
+          "frame": 1928,
+          "value": {
+            "x": 123,
+            "y": 1023,
+            "w": 794,
+            "h": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Judul akhir",
+      "nativeName": "Cover - Judul akhir",
+      "source": "src/scenes/TitleCover.tsx",
+      "start": 1839,
+      "end": 1929,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1839,
+          "value": {
+            "x": 123,
+            "y": 1129,
+            "w": 794,
+            "h": 98
+          }
+        },
+        {
+          "frame": 1928,
+          "value": {
+            "x": 123,
+            "y": 1129,
+            "w": 794,
+            "h": 98
+          }
+        }
+      ]
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro — Simbol percakapan",
+      "headlineIds": [
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah"
+      ],
+      "start": 1929,
+      "end": 2004,
+      "gap": 20,
+      "motion": "fixed"
+    },
+    {
+      "id": "TitleCoverPhotoAnchor",
+      "anchorId": "Cover - Foto yang ditinggalkan",
+      "headlineIds": [
+        "Cover - Judul awal",
+        "Cover - Judul akhir"
+      ],
+      "start": 1839,
+      "end": 1929,
+      "gap": 45,
+      "motion": "fixed"
+    }
+  ],
+  "relations": [],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "allowedOverlaps": [],
+  "subtitlePolicy": {
+    "preview": "optional",
+    "high": "required",
+    "capcut": "none"
+  }
+}

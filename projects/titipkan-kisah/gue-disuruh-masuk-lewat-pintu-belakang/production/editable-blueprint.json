@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "nativeVisualTargets": [
+    {
+      "name": "S01 - Ambang pintu",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S02 - Rumah acara",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S03 - Pintu belakang",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Percakapan dapur",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S05 - Diam di dapur",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Istri berhenti",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "Outro - Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    },
+    {
+      "name": "Cover - Helm kerja",
+      "source": "src/scenes/BackTitleCover.tsx",
+      "foregroundSvg": true
+    }
+  ],
+  "nativeTextTargets": [
+    {
+      "name": "Outro - Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro - Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Cover - Judul akhir",
+      "source": "src/scenes/BackTitleCover.tsx"
+    }
+  ],
+  "propsTextTargets": [],
+  "guiVerification": "unverified"
+}

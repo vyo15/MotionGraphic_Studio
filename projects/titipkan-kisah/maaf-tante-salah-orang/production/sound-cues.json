@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "notes": "D2 Master lokal saja; belum ada VO, musik atau ambience baru.",
+  "cues": [
+    {
+      "id": "omit-s01",
+      "scene": "S01",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 0,
+      "startFrame": 0,
+      "endFrame": 0,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S01 - Pekerjaan Ibu",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s02",
+      "scene": "S02",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 189,
+      "startFrame": 189,
+      "endFrame": 189,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S02 - Bekal di sekolah",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s03",
+      "scene": "S03",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 456,
+      "startFrame": 456,
+      "endFrame": 456,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S03 - Tante salah orang",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s04",
+      "scene": "S04",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 759,
+      "startFrame": 759,
+      "endFrame": 759,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S04 - Bekal dibawa pulang",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s05",
+      "scene": "S05",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 849,
+      "startFrame": 849,
+      "endFrame": 849,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S05 - Minta maaf",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s06",
+      "scene": "S06",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 1218,
+      "startFrame": 1218,
+      "endFrame": 1218,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S06 - Tahun berlalu",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s07",
+      "scene": "S07",
+      "action": "Tahan perhatian tanpa menambah bunyi",
+      "impactFrame": 1422,
+      "startFrame": 1422,
+      "endFrame": 1422,
+      "status": "omit",
+      "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold.",
+      "motionSound": {
+        "target": "S07 - Pesan Ibu",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak meniru suara sumber; sisakan ruang narasi belum direkam dan jangan menambah efek pada hold."
+      }
+    },
+    {
+      "id": "omit-s08-cover",
+      "scene": "S08",
+      "action": "Judul penutup hening",
+      "impactFrame": 1839,
+      "startFrame": 1839,
+      "endFrame": 1839,
+      "status": "omit",
+      "reason": "Biarkan kata terakhir dan callback bekal mendapat jeda.",
+      "motionSound": {
+        "target": "Cover - Judul",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Cover sengaja hening, tanpa VO atau efek dekoratif."
+      }
+    },
+    {
+      "id": "titipkan-kisah-d2",
+      "scene": "S09",
+      "action": "Logo Titipkan Kisah D2",
+      "status": "ready",
+      "startFrame": 1929,
+      "impactFrame": 1937,
+      "endFrame": 2003,
+      "file": "audio/sfx/titipkan-kisah-d2.wav",
+      "gainDb": 0,
+      "assetId": "titipkan-kisah-d2",
+      "assetSha256": "baf94ff2b3ea0244470a9d4e8a300ecbe71f2c104a182d611fdc3b23b803262a",
+      "motionSound": {
+        "target": "Outro — Simbol percakapan",
+        "event": "reveal",
+        "scale": "small",
+        "required": true,
+        "reason": "Gesekan kertas pada tanda kutip dan nada akhir saat nama tampil."
+      },
+      "auditionIntent": {
+        "role": "reveal",
+        "character": "synthetic",
+        "tags": [
+          "motion",
+          "reveal"
+        ],
+        "maxDurationFrames": 75
+      },
+      "source": {
+        "kind": "own",
+        "title": "Titipkan Kisah — D2 Kertas",
+        "creator": "Titipkan Kisah",
+        "license": "Original brand cue for Titipkan Kisah with CC0-1.0 textures",
+        "rightsEvidence": "Original synthesized tones and two Wyzowl SFX Kit paper textures. CC0 applies to the source textures only.",
+        "originalSha256": "9e78226b705545d255bf1bb32ca07270ed836388fa97d17a6a1690ebb41f0584",
+        "pcmSha256": "b9f0279e85cce4851dca5b6f8cb949224a05399aaf9936b5e168983083cdbacc",
+        "previewSha256": "8a09c018883637b89beaa6898e702e9c01c00cfa761156680119cfebd83c47a7",
+        "revisionId": "c35b1b87556aa5bd880984a729b9ad2e7b1c79e3661c6bccd010a17ea418a3c5",
+        "components": [
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-touch",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-touch.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-touch.wav",
+            "originalSha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+          },
+          {
+            "kind": "licensed-other",
+            "title": "foley-paper-slide",
+            "creator": "Wyzowl / SFX Kit",
+            "license": "CC0-1.0",
+            "sourceUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+            "licenseUrl": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+            "originalFilename": "foley-paper-slide.wav",
+            "originalSha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+          }
+        ],
+        "mix": "A paper +9 dB, crossfade 985–1055 ms to C. Approved D2 PCM, RIFF PCM24 stereo 48000 Hz. No extra gain."
+      }
+    }
+  ]
+}

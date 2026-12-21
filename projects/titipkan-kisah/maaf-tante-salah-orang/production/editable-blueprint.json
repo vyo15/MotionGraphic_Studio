@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "nativeVisualTargets": [
+    {
+      "name": "S01 - Pekerjaan Ibu",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S02 - Bekal di sekolah",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S03 - Tante salah orang",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S04 - Bekal dibawa pulang",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S05 - Minta maaf",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Tahun berlalu",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S07 - Pesan Ibu",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "foregroundSvg": true
+    },
+    {
+      "name": "Cover - Bekal",
+      "source": "src/scenes/TitleCover.tsx"
+    }
+  ],
+  "nativeTextTargets": [
+    {
+      "name": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx"
+    },
+    {
+      "name": "Cover - Judul",
+      "source": "src/scenes/TitleCover.tsx"
+    }
+  ],
+  "propsTextTargets": [],
+  "guiVerification": "unverified"
+}

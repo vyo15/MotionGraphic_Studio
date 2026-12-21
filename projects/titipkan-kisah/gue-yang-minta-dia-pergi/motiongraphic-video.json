@@ -1,0 +1,84 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "GueYangMintaDiaPergi",
+  "slug": "gue-yang-minta-dia-pergi",
+  "title": "Aku Melepasmu Karena Sayang",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 2004,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "conceptPreview": false,
+    "voiceoverGain": 1,
+    "showMusic": true,
+    "musicGain": 1
+  },
+  "channelProfile": "titipkan-kisah",
+  "creativeProfile": "immersive-pov-flat-vector",
+  "productionStage": "draft",
+  "designContract": "compact-balanced-v1",
+  "editableContract": "studio-direct-v4",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "characterProofContract": "actor-scoped-v1",
+  "performanceProofContract": "directed-performance-v1",
+  "segments": [
+    {
+      "id": "GueYangMintaDiaPergiS01",
+      "title": "S01 - Orang yang diminta pergi",
+      "startFrame": 0,
+      "durationInFrames": 289
+    },
+    {
+      "id": "GueYangMintaDiaPergiS02",
+      "title": "S02 - Yang ditanggung",
+      "startFrame": 289,
+      "durationInFrames": 393
+    },
+    {
+      "id": "GueYangMintaDiaPergiS03",
+      "title": "S03 - Harapan menunggu",
+      "startFrame": 682,
+      "durationInFrames": 409
+    },
+    {
+      "id": "GueYangMintaDiaPergiS04",
+      "title": "S04 - Satu pertanyaan",
+      "startFrame": 1091,
+      "durationInFrames": 318
+    },
+    {
+      "id": "GueYangMintaDiaPergiS05",
+      "title": "S05 - Foto pernikahan",
+      "startFrame": 1409,
+      "durationInFrames": 151
+    },
+    {
+      "id": "GueYangMintaDiaPergiS06",
+      "title": "S06 - Senyum yang tertahan",
+      "startFrame": 1560,
+      "durationInFrames": 279
+    },
+    {
+      "id": "GueYangMintaDiaPergiCover",
+      "title": "S07 - Cover cerita",
+      "startFrame": 1839,
+      "durationInFrames": 90
+    },
+    {
+      "id": "GueYangMintaDiaPergiOutro",
+      "title": "S08 - Titipkan Kisah - Logo",
+      "startFrame": 1929,
+      "durationInFrames": 75
+    }
+  ],
+  "coverFrame": 1885
+}

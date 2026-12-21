@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "narrationHash": "622b0a187126981f3d12b09d01137860b137ffca77d4df539e4a03babbb264b1",
+  "safeRect": {
+    "x": 120,
+    "y": 280,
+    "w": 800,
+    "h": 1290
+  },
+  "worlds": [],
+  "tracks": [
+    {
+      "id": "S01 - Pekerjaan Ibu",
+      "nativeName": "S01 - Pekerjaan Ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 0,
+      "end": 189,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 145,
+            "y": 790,
+            "w": 206,
+            "h": 138
+          }
+        },
+        {
+          "frame": 188,
+          "value": {
+            "x": 145,
+            "y": 790,
+            "w": 206,
+            "h": 138
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Bekal di sekolah",
+      "nativeName": "S02 - Bekal di sekolah",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 189,
+      "end": 456,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 189,
+          "value": {
+            "x": 250,
+            "y": 530,
+            "w": 550,
+            "h": 645
+          }
+        },
+        {
+          "frame": 455,
+          "value": {
+            "x": 250,
+            "y": 530,
+            "w": 550,
+            "h": 645
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Tante salah orang",
+      "nativeName": "S03 - Tante salah orang",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 456,
+      "end": 759,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 456,
+          "value": {
+            "x": 245,
+            "y": 350,
+            "w": 574,
+            "h": 850
+          }
+        },
+        {
+          "frame": 758,
+          "value": {
+            "x": 245,
+            "y": 350,
+            "w": 574,
+            "h": 850
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Bekal dibawa pulang",
+      "nativeName": "S04 - Bekal dibawa pulang",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 759,
+      "end": 849,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 759,
+          "value": {
+            "x": 270,
+            "y": 875,
+            "w": 530,
+            "h": 260
+          }
+        },
+        {
+          "frame": 848,
+          "value": {
+            "x": 270,
+            "y": 875,
+            "w": 530,
+            "h": 260
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Minta maaf",
+      "nativeName": "S05 - Minta maaf",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 849,
+      "end": 1218,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 849,
+          "value": {
+            "x": 245,
+            "y": 380,
+            "w": 580,
+            "h": 820
+          }
+        },
+        {
+          "frame": 1217,
+          "value": {
+            "x": 245,
+            "y": 380,
+            "w": 580,
+            "h": 820
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Tahun berlalu",
+      "nativeName": "S06 - Tahun berlalu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1218,
+      "end": 1422,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1218,
+          "value": {
+            "x": 140,
+            "y": 972,
+            "w": 480,
+            "h": 350
+          }
+        },
+        {
+          "frame": 1421,
+          "value": {
+            "x": 140,
+            "y": 972,
+            "w": 480,
+            "h": 350
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07 - Pesan Ibu",
+      "nativeName": "S07 - Pesan Ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1422,
+      "end": 1839,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1422,
+          "value": {
+            "x": 230,
+            "y": 410,
+            "w": 568,
+            "h": 830
+          }
+        },
+        {
+          "frame": 1838,
+          "value": {
+            "x": 230,
+            "y": 410,
+            "w": 568,
+            "h": 830
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Simbol percakapan",
+      "nativeName": "Outro — Simbol percakapan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 274,
+            "y": 646,
+            "w": 532,
+            "h": 394
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Titipkan",
+      "nativeName": "Outro — Teks brand Titipkan",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 162.984375,
+            "y": 1060,
+            "w": 435.84375,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Outro — Teks brand Kisah",
+      "nativeName": "Outro — Teks brand Kisah",
+      "source": "src/scenes/TitipkanKisahOutro.tsx",
+      "start": 1929,
+      "end": 2004,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1929,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        },
+        {
+          "frame": 2003,
+          "value": {
+            "x": 622.828125,
+            "y": 1060,
+            "w": 294.1875,
+            "h": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Bekal",
+      "nativeName": "Cover - Bekal",
+      "source": "src/scenes/TitleCover.tsx",
+      "start": 1839,
+      "end": 1929,
+      "role": "primary-object",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1839,
+          "value": {
+            "x": 190,
+            "y": 915,
+            "w": 660,
+            "h": 340
+          }
+        },
+        {
+          "frame": 1928,
+          "value": {
+            "x": 190,
+            "y": 915,
+            "w": 660,
+            "h": 340
+          }
+        }
+      ]
+    },
+    {
+      "id": "Cover - Judul",
+      "nativeName": "Cover - Judul",
+      "source": "src/scenes/TitleCover.tsx",
+      "start": 1839,
+      "end": 1929,
+      "role": "headline",
+      "native": true,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1839,
+          "value": {
+            "x": 150,
+            "y": 445,
+            "w": 760,
+            "h": 260
+          }
+        },
+        {
+          "frame": 1928,
+          "value": {
+            "x": 150,
+            "y": 445,
+            "w": 760,
+            "h": 260
+          }
+        }
+      ]
+    }
+  ],
+  "objectAnchors": [
+    {
+      "id": "D2LogoAnchor",
+      "anchorId": "Outro — Simbol percakapan",
+      "headlineIds": [
+        "Outro — Teks brand Titipkan",
+        "Outro — Teks brand Kisah"
+      ],
+      "start": 1929,
+      "end": 2004,
+      "gap": 20,
+      "motion": "fixed"
+    }
+  ],
+  "relations": [],
+  "geometryContract": "screen-space-v1",
+  "intelligenceContract": "visual-intelligence-v1",
+  "allowedOverlaps": [],
+  "subtitlePolicy": {
+    "preview": "optional",
+    "high": "required",
+    "capcut": "none"
+  }
+}

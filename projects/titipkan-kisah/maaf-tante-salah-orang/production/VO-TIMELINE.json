@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "generator": "vo-timeline-v1",
+  "status": "REVIEW_ONLY",
+  "fps": 30,
+  "durationInFrames": 2004,
+  "sources": [],
+  "words": [],
+  "issues": [
+    "src/Video.tsx:14 Unresolved conditional return"
+  ]
+}

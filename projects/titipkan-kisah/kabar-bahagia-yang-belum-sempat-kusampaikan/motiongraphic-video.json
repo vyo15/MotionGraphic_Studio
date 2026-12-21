@@ -1,0 +1,78 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "KabarBahagiaYangBelumSempatKusampaikan",
+  "slug": "kabar-bahagia-yang-belum-sempat-kusampaikan",
+  "title": "Kabar Bahagia yang Tak Sampai",
+  "entry": "src/Video.tsx",
+  "exportName": "Video",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1380,
+  "defaultProps": {
+    "showSubtitles": false,
+    "showSfx": true,
+    "sfxGain": 1,
+    "showSafeZone": false,
+    "showFinalCaptions": false,
+    "showVoiceOver": false,
+    "conceptPreview": false,
+    "voiceoverGain": 1,
+    "showMusic": true,
+    "musicGain": 1
+  },
+  "channelProfile": "titipkan-kisah",
+  "creativeProfile": "immersive-pov-flat-vector",
+  "productionStage": "draft",
+  "designContract": "compact-balanced-v1",
+  "editableContract": "studio-direct-v4",
+  "captionContract": "cinematic-phrase-preview-v2",
+  "motionPlanContract": "focus-driven-v1",
+  "soundImplementationContract": "cue-track-v1",
+  "characterProofContract": "actor-scoped-v1",
+  "performanceProofContract": "directed-performance-v1",
+  "segments": [
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanS01",
+      "title": "S01 Pagi itu",
+      "startFrame": 0,
+      "durationInFrames": 365
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanS02",
+      "title": "S02 Kabar di tempat kerja",
+      "startFrame": 365,
+      "durationInFrames": 208
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanS03",
+      "title": "S03 Ruang sesudah kabar",
+      "startFrame": 573,
+      "durationInFrames": 165
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanS04",
+      "title": "S04 Baju terakhir",
+      "startFrame": 738,
+      "durationInFrames": 216
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanS05",
+      "title": "S05 Tumbuh tanpa ayah",
+      "startFrame": 954,
+      "durationInFrames": 261
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanCover",
+      "title": "S06 Sampul cerita",
+      "startFrame": 1215,
+      "durationInFrames": 90
+    },
+    {
+      "id": "KabarBahagiaYangBelumSempatKusampaikanOutro",
+      "title": "S07 Titipkan Kisah - Logo",
+      "startFrame": 1305,
+      "durationInFrames": 75
+    }
+  ]
+}

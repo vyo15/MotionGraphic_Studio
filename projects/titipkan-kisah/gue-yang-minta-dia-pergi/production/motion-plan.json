@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "narrationHash": "43038ce4134161174cca6f52844e17b86479d586c81250460455a1dfb145463a",
+  "beats": [
+    {
+      "beatIndex": 0,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Orang yang diminta pergi",
+      "reason": "Anchor sudut mata dekat bahu narator; tatapan pasangan menjawab arah kanan kamera.",
+      "stateIn": "Perhatian pada Orang yang diminta pergi",
+      "stateOut": "Perubahan makna terbaca dari Orang yang diminta pergi",
+      "handoff": {
+        "type": "start",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S01 - Orang yang diminta pergi"
+      ]
+    },
+    {
+      "beatIndex": 1,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Orang yang diminta pergi",
+      "reason": "Anchor sudut mata dekat bahu narator; tatapan pasangan menjawab arah kanan kamera.",
+      "stateIn": "Perhatian pada Orang yang diminta pergi",
+      "stateOut": "Perubahan makna terbaca dari Orang yang diminta pergi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S01 - Orang yang diminta pergi"
+      ]
+    },
+    {
+      "beatIndex": 2,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Orang yang diminta pergi",
+      "reason": "Anchor sudut mata dekat bahu narator; tatapan pasangan menjawab arah kanan kamera.",
+      "stateIn": "Perhatian pada Orang yang diminta pergi",
+      "stateOut": "Perubahan makna terbaca dari Orang yang diminta pergi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S01 - Orang yang diminta pergi"
+      ]
+    },
+    {
+      "beatIndex": 3,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S01 - Orang yang diminta pergi",
+      "reason": "Anchor sudut mata dekat bahu narator; tatapan pasangan menjawab arah kanan kamera.",
+      "stateIn": "Perhatian pada Orang yang diminta pergi",
+      "stateOut": "Perubahan makna terbaca dari Orang yang diminta pergi",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S01 - Orang yang diminta pergi"
+      ]
+    },
+    {
+      "beatIndex": 4,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Yang ditanggung",
+      "reason": "Buku dan label menampilkan penggunaan gaji tanpa data spesifik. Potongan dekat saat gaji disebut.",
+      "stateIn": "Perhatian pada Yang ditanggung",
+      "stateOut": "Perubahan makna terbaca dari Yang ditanggung",
+      "handoff": {
+        "type": "match",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S02 - Yang ditanggung"
+      ]
+    },
+    {
+      "beatIndex": 5,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Yang ditanggung",
+      "reason": "Buku dan label menampilkan penggunaan gaji tanpa data spesifik. Potongan dekat saat gaji disebut.",
+      "stateIn": "Perhatian pada Yang ditanggung",
+      "stateOut": "Perubahan makna terbaca dari Yang ditanggung",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S02 - Yang ditanggung"
+      ]
+    },
+    {
+      "beatIndex": 6,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Yang ditanggung",
+      "reason": "Buku dan label menampilkan penggunaan gaji tanpa data spesifik. Potongan dekat saat gaji disebut.",
+      "stateIn": "Perhatian pada Yang ditanggung",
+      "stateOut": "Perubahan makna terbaca dari Yang ditanggung",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S02 - Yang ditanggung"
+      ]
+    },
+    {
+      "beatIndex": 7,
+      "intent": "introduce",
+      "motion": "motivated-cut",
+      "focusTarget": "S02 - Yang ditanggung",
+      "reason": "Buku dan label menampilkan penggunaan gaji tanpa data spesifik. Potongan dekat saat gaji disebut.",
+      "stateIn": "Perhatian pada Yang ditanggung",
+      "stateOut": "Perubahan makna terbaca dari Yang ditanggung",
+      "handoff": {
+        "type": "cut",
+        "reason": "Pindah fokus dalam ruang yang sama setelah ucapan, bukan lensa bergerak."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S02 - Yang ditanggung"
+      ]
+    },
+    {
+      "beatIndex": 8,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S02 - Yang ditanggung",
+      "reason": "Buku dan label menampilkan penggunaan gaji tanpa data spesifik. Potongan dekat saat gaji disebut.",
+      "stateIn": "Perhatian pada Yang ditanggung",
+      "stateOut": "Perubahan makna terbaca dari Yang ditanggung",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S02 - Yang ditanggung"
+      ]
+    },
+    {
+      "beatIndex": 9,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "match",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 10,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 11,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 12,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 13,
+      "intent": "introduce",
+      "motion": "motivated-cut",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "cut",
+        "reason": "Pindah fokus dalam ruang yang sama setelah ucapan, bukan lensa bergerak."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 14,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S03 - Harapan menunggu",
+      "reason": "Saat narasi menunggu, mata menuju lawan; setelah menolak bahu mundur tanpa memaksa tangis.",
+      "stateIn": "Perhatian pada Harapan menunggu",
+      "stateOut": "Perubahan makna terbaca dari Harapan menunggu",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S03 - Harapan menunggu"
+      ]
+    },
+    {
+      "beatIndex": 15,
+      "intent": "shift-focus",
+      "motion": "hold",
+      "focusTarget": "S04 - Satu pertanyaan",
+      "reason": "Pertanyaan mengubah atensi dari ruang bersama ke kelopak dan reaksi; pertahankan sumbu.",
+      "stateIn": "Perhatian pada Satu pertanyaan",
+      "stateOut": "Perubahan makna terbaca dari Satu pertanyaan",
+      "handoff": {
+        "type": "match",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S04 - Satu pertanyaan"
+      ]
+    },
+    {
+      "beatIndex": 16,
+      "intent": "shift-focus",
+      "motion": "motivated-cut",
+      "focusTarget": "S04 - Satu pertanyaan",
+      "reason": "Pertanyaan mengubah atensi dari ruang bersama ke kelopak dan reaksi; pertahankan sumbu.",
+      "stateIn": "Perhatian pada Satu pertanyaan",
+      "stateOut": "Perubahan makna terbaca dari Satu pertanyaan",
+      "handoff": {
+        "type": "cut",
+        "reason": "Dari over-the-shoulder menuju tight reaction saat pertanyaan mengganti pusat perhatian, ruang/sumbu tetap."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S04 - Satu pertanyaan"
+      ]
+    },
+    {
+      "beatIndex": 17,
+      "intent": "shift-focus",
+      "motion": "hold",
+      "focusTarget": "S04 - Satu pertanyaan",
+      "reason": "Pertanyaan mengubah atensi dari ruang bersama ke kelopak dan reaksi; pertahankan sumbu.",
+      "stateIn": "Perhatian pada Satu pertanyaan",
+      "stateOut": "Perubahan makna terbaca dari Satu pertanyaan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S04 - Satu pertanyaan"
+      ]
+    },
+    {
+      "beatIndex": 18,
+      "intent": "shift-focus",
+      "motion": "hold",
+      "focusTarget": "S04 - Satu pertanyaan",
+      "reason": "Pertanyaan mengubah atensi dari ruang bersama ke kelopak dan reaksi; pertahankan sumbu.",
+      "stateIn": "Perhatian pada Satu pertanyaan",
+      "stateOut": "Perubahan makna terbaca dari Satu pertanyaan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S04 - Satu pertanyaan"
+      ]
+    },
+    {
+      "beatIndex": 19,
+      "intent": "shift-focus",
+      "motion": "hold",
+      "focusTarget": "S04 - Satu pertanyaan",
+      "reason": "Pertanyaan mengubah atensi dari ruang bersama ke kelopak dan reaksi; pertahankan sumbu.",
+      "stateIn": "Perhatian pada Satu pertanyaan",
+      "stateOut": "Perubahan makna terbaca dari Satu pertanyaan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S04 - Satu pertanyaan"
+      ]
+    },
+    {
+      "beatIndex": 20,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S05 - Foto pernikahan",
+      "reason": "foto ilustratif anonim mengubah harapan menjadi kenyataan; tidak mengasumsikan identitas pasangan nikah",
+      "stateIn": "Perhatian pada Foto pernikahan",
+      "stateOut": "Perubahan makna terbaca dari Foto pernikahan",
+      "handoff": {
+        "type": "match",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S05 - Foto pernikahan"
+      ]
+    },
+    {
+      "beatIndex": 21,
+      "intent": "introduce",
+      "motion": "hold",
+      "focusTarget": "S05 - Foto pernikahan",
+      "reason": "foto ilustratif anonim mengubah harapan menjadi kenyataan; tidak mengasumsikan identitas pasangan nikah",
+      "stateIn": "Perhatian pada Foto pernikahan",
+      "stateOut": "Perubahan makna terbaca dari Foto pernikahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S05 - Foto pernikahan"
+      ]
+    },
+    {
+      "beatIndex": 22,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S06 - Senyum yang tertahan",
+      "reason": "Senyum muncul setelah kepastian, lalu melembut ketika pengakuan sampai.",
+      "stateIn": "Perhatian pada Senyum yang tertahan",
+      "stateOut": "Perubahan makna terbaca dari Senyum yang tertahan",
+      "handoff": {
+        "type": "match",
+        "reason": "Pindah fokus karena informasi baru di narasi, bukan gerak kamera"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S06 - Senyum yang tertahan"
+      ]
+    },
+    {
+      "beatIndex": 23,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S06 - Senyum yang tertahan",
+      "reason": "Senyum muncul setelah kepastian, lalu melembut ketika pengakuan sampai.",
+      "stateIn": "Perhatian pada Senyum yang tertahan",
+      "stateOut": "Perubahan makna terbaca dari Senyum yang tertahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S06 - Senyum yang tertahan"
+      ]
+    },
+    {
+      "beatIndex": 24,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S06 - Senyum yang tertahan",
+      "reason": "Senyum muncul setelah kepastian, lalu melembut ketika pengakuan sampai.",
+      "stateIn": "Perhatian pada Senyum yang tertahan",
+      "stateOut": "Perubahan makna terbaca dari Senyum yang tertahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S06 - Senyum yang tertahan"
+      ]
+    },
+    {
+      "beatIndex": 25,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "S06 - Senyum yang tertahan",
+      "reason": "Senyum muncul setelah kepastian, lalu melembut ketika pengakuan sampai.",
+      "stateIn": "Perhatian pada Senyum yang tertahan",
+      "stateOut": "Perubahan makna terbaca dari Senyum yang tertahan",
+      "handoff": {
+        "type": "carry",
+        "reason": "Pertahankan komposisi dan orientasi sambil mendengar"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "S06 - Senyum yang tertahan"
+      ]
+    },
+    {
+      "beatIndex": 26,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "Cover - Foto yang ditinggalkan",
+      "reason": "Kembali pada satu bukti emosional dari kisah, lalu baca judul tanpa VO.",
+      "stateIn": "Senyum narator reda di ruang refleksi.",
+      "stateOut": "Foto kembali menjadi pusat fokus dan judul selesai terbaca.",
+      "handoff": {
+        "type": "cut",
+        "reason": "Cut termotivasi dari tatapan narator ke artefak yang baru dilihat, bukan zoom"
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 27
+      },
+      "camera": null,
+      "collisionPolicy": "Foto di atas judul; tidak ada caption, logo atau ketumpangtindihan konten.",
+      "editableTargets": [
+        "Cover - Foto yang ditinggalkan",
+        "Cover - Judul awal",
+        "Cover - Judul akhir"
+      ]
+    },
+    {
+      "beatIndex": 27,
+      "intent": "recap",
+      "motion": "hold",
+      "focusTarget": "Outro — Simbol percakapan",
+      "reason": "Latar cover settle berpindah ke fokus identitas dengan D2 yang sama, tanpa zoom.",
+      "stateIn": "Foto diam tersisa setelah judul selesai.",
+      "stateOut": "Simbol dan nama Titipkan Kisah menutup cerita.",
+      "handoff": {
+        "type": "carry",
+        "reason": "Foto identik, logo mengambil fokus setelah judul hilang."
+      },
+      "phases": {
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
+      },
+      "camera": null,
+      "collisionPolicy": "Satu pusat perhatian, jauh dari band caption; cek aktual pada preview.",
+      "editableTargets": [
+        "Outro — Simbol percakapan"
+      ]
+    }
+  ]
+}

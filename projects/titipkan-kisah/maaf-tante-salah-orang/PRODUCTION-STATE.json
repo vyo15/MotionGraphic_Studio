@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "projectId": "MaafTanteSalahOrang",
+  "slug": "maaf-tante-salah-orang",
+  "workflow": "guided-approval-first-scene",
+  "phase": "script-review",
+  "scriptApproval": "pending",
+  "storyboardApproval": "pending",
+  "referenceSceneId": "MaafTanteSalahOrangS01",
+  "referenceSceneApproval": "pending",
+  "voiceOverStatus": "not-recorded",
+  "fullVideoApproval": "pending",
+  "scenes": [
+    {
+      "id": "MaafTanteSalahOrangS01",
+      "title": "S01 - Pekerjaan Ibu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS02",
+      "title": "S02 - Bekal di sekolah",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS03",
+      "title": "S03 - Tante salah orang",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS04",
+      "title": "S04 - Bekal dibawa pulang",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS05",
+      "title": "S05 - Minta maaf",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS06",
+      "title": "S06 - Tahun berlalu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangS07",
+      "title": "S07 - Pesan Ibu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangCover",
+      "title": "S08 - Cover Maafin Aku, Bu",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    },
+    {
+      "id": "MaafTanteSalahOrangOutro",
+      "title": "S09 - Titipkan Kisah - Logo",
+      "status": "pending",
+      "scriptApproval": "pending",
+      "storyboardApproval": "pending",
+      "visualApproval": "pending"
+    }
+  ],
+  "decisionLog": []
+}
