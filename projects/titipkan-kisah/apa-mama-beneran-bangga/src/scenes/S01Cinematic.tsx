@@ -1,6 +1,8 @@
 import React from 'react';
 import {room} from './v32/worldA.mjs';
 import {grade,gradeDefs} from './v32/grade.mjs';
+import {materialCloth} from './v32/material-cloth.mjs';
+import {filmicEnvironment,matteWhiteColor} from './v32/filmic-environment.mjs';
 import {svgNodes} from './VectorPicture';
 import {OPENING_LEAD} from '../config/vo-visual-clock';
 
@@ -9,15 +11,15 @@ const Message:React.FC<{f:number}>=({f})=>{
  const wake=smooth(f,4,12),drop=smooth(f,8,18);
  return <g>
  <defs>
-  <linearGradient id="desk-grad" x1="0" y1="0" x2="1" y2=".85"><stop stopColor="#bca58a"/><stop offset=".44" stopColor="#8b755f"/><stop offset="1" stopColor="#514b48"/></linearGradient>
-  <radialGradient id="desk-lamp" cx=".13" cy=".08" r=".82" gradientTransform="translate(0 .035) scale(1 .85)"><stop stopColor="#f3d9ae" stopOpacity=".31"/><stop offset=".40" stopColor="#edcfa6" stopOpacity=".12"/><stop offset="1" stopColor="#d8bc97" stopOpacity="0"/></radialGradient>
+  <linearGradient id="desk-grad" x1="0" y1="0" x2="1" y2=".85"><stop stopColor="#b18c63"/><stop offset=".44" stopColor="#846f58"/><stop offset="1" stopColor="#405668"/></linearGradient>
+  <radialGradient id="desk-lamp" cx=".13" cy=".08" r=".82" gradientTransform="translate(0 .035) scale(1 .85)"><stop stopColor="#ffe3af" stopOpacity=".31"/><stop offset=".40" stopColor="#edcfa6" stopOpacity=".15"/><stop offset="1" stopColor="#d8bc97" stopOpacity="0"/></radialGradient>
   <linearGradient id="book-cover" x1="0" y1="0" x2="1" y2=".8"><stop stopColor="#82938b"/><stop offset=".5" stopColor="#5f7976"/><stop offset="1" stopColor="#44585c"/></linearGradient>
-  <radialGradient id="ceramic" cx=".24" cy=".25" r=".92"><stop stopColor="#e8ddc7"/><stop offset=".57" stopColor="#c5b59b"/><stop offset="1" stopColor="#887e72"/></radialGradient>
+  <radialGradient id="ceramic" cx=".24" cy=".25" r=".92"><stop stopColor={matteWhiteColor("#e8ddc7")}/><stop offset=".57" stopColor="#c5b59b"/><stop offset="1" stopColor="#887e72"/></radialGradient>
   <radialGradient id="coffee" cx=".35" cy=".27" r=".9"><stop stopColor="#a87a53"/><stop offset=".55" stopColor="#79533a"/><stop offset="1" stopColor="#553d32"/></radialGradient>
-  <radialGradient id="screen-bounce" cx=".5" cy=".35" r=".65"><stop stopColor="#91b7ce" stopOpacity=".19"/><stop offset="1" stopColor="#91b7ce" stopOpacity="0"/></radialGradient>
+  <radialGradient id="screen-bounce" cx=".5" cy=".35" r=".65"><stop stopColor="#a3c7df" stopOpacity=".22"/><stop offset="1" stopColor="#91b7ce" stopOpacity="0"/></radialGradient>
   <linearGradient id="lock-wall" x1=".05" y1=".03" x2=".82" y2="1"><stop stopColor="#53687d"/><stop offset=".48" stopColor="#394d66"/><stop offset="1" stopColor="#283745"/></linearGradient>
   <linearGradient id="phone-edge" x1="0" y1=".3" x2="1" y2=".75"><stop stopColor="#9e9b96"/><stop offset=".16" stopColor="#53565a"/><stop offset=".85" stopColor="#30363a"/><stop offset="1" stopColor="#828585"/></linearGradient>
-  <radialGradient id="desk-vig" cx=".46" cy=".37" r=".79"><stop offset=".38" stopColor="#242c35" stopOpacity="0"/><stop offset="1" stopColor="#2d3035" stopOpacity=".25"/></radialGradient>
+  <radialGradient id="desk-vig" cx=".46" cy=".37" r=".79"><stop offset=".38" stopColor="#242c35" stopOpacity="0"/><stop offset="1" stopColor="#344c62" stopOpacity=".25"/></radialGradient>
   <filter id="contact" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="ambient-glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="19"/></filter>
   <clipPath id="screen-clip"><rect x="8" y="8" width="236" height="474" rx="27"/></clipPath>
@@ -58,7 +60,7 @@ const Message:React.FC<{f:number}>=({f})=>{
    <rect x="224.5" y="32.5" width="8" height="4" rx="1" fill="#e1e8ec"/>
    <path d="M121 82v-5a5 5 0 1 1 10 0v5" stroke="#ebedf0" strokeWidth="2" fill="none"/><rect x="119" y="81" width="14" height="11" rx="2" fill="#ebedf0"/>
    <g opacity={drop} transform={`translate(0 ${-24*(1-drop)})`}>
-    <rect x="15" y="143" width="222" height="98" rx="18" fill="#e2e5e4" opacity=".97"/>
+    <rect x="15" y="143" width="222" height="98" rx="18" fill={matteWhiteColor("#e2e5e4")} opacity=".97"/>
     <rect x="27" y="157" width="21" height="21" rx="5" fill="#6b9d87"/>
     <path d="M31 163Q31 160 37 160Q44 160 44 165Q44 171 38 171L34 174V170Q31 170 31 163Z" fill="#fff"/>
     <text x="54" y="172" fontSize="12.5" fontWeight="600" fill="#50605c">Pesan</text>
@@ -92,8 +94,8 @@ function finishMemory(markup:string,weight:number){
  for(const id of ['shared18-mama','shared18-mama-torso']) field(id,['#ae9272','#8f785e','#635c53'],['#a58d72','#84745e','#575650']);
  const id=markup.match(/id="(m16[0-9]+)-skin"/)?.[1];
  if(id){
-   field(id+'-skin',['#e4bda0','#ca987d','#9b7264'],['#e0b99f','#c3947e','#906c64']);
-   field(id+'-neck',['#916b5e','#c09077','#b4826f'],['#87685e','#b88975','#ac7e70']);
+   field(id+'-skin',['#e8c2ac','#d9ae99','#b88f7c'],['#e4c0ac','#d4a996','#b58d7b']);
+   field(id+'-neck',['#b58c7a','#d2a591','#c39a87'],['#b28a79','#cda18e','#bf9685']);
    field(id+'-cloth',['#ae9272','#8f785e','#635c53'],['#a58d72','#84745e','#575650']);
    field(id+'-hair',['#826a58','#4b3d35','#302b29'],['#786456','#493c36','#2c2b2a']);
  }
@@ -114,6 +116,6 @@ export const S01Cinematic:React.FC<{globalFrame:number;vf:number}>=({globalFrame
  const shot={focal:1040,pitch:.118+.062*gaze,xcam:-.49,eye:1.29-.012*posture,yaw:0,finish:true};
  const raw=memory?room(14.9,'memory',t-5,10000+vf,null,shot):'';
  return <svg viewBox="0 0 540 960" width="1080" height="1920" style={{position:'absolute',inset:0,overflow:'hidden',fontFamily:'MG Inter, Inter, Arial, sans-serif'}}>
-  {memory?svgNodes(finishMemory('<defs>'+gradeDefs(0,Math.max(6,t))+'</defs>'+grade(raw,Math.max(6,t)),.18+.82*hold),'s01pesan-'):<Message f={globalFrame}/>}
+  {memory?svgNodes(filmicEnvironment(materialCloth(finishMemory('<defs>'+gradeDefs(0,Math.max(6,t))+'</defs>'+grade(raw,Math.max(6,t)),.18+.82*hold),'memory',.18+.82*hold),t,'memory'),'s01pesan-'):<Message f={globalFrame}/>}
  </svg>;
 };

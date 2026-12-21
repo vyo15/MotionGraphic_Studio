@@ -4,6 +4,7 @@ import {world} from './v32/sceneB.mjs';
 import {run_weight} from './v32/worldA.mjs';
 import {grade,gradeDefs} from './v32/grade.mjs';
 import {materialCloth} from './v32/material-cloth.mjs';
+import {filmicEnvironment} from './v32/filmic-environment.mjs';
 import {ramp} from '../animations/timing';
 // Authored vector geometry -> actual native SVG elements. No HTML injection, no raster frames.
 const attrMap:Record<string,string>={'class':'className','tabindex':'tabIndex','viewBox':'viewBox','preserveAspectRatio':'preserveAspectRatio','gradientUnits':'gradientUnits','gradientTransform':'gradientTransform','clipPathUnits':'clipPathUnits','maskUnits':'maskUnits','filterUnits':'filterUnits','stdDeviation':'stdDeviation','xlink:href':'href','xml:space':'xmlSpace'};
@@ -17,7 +18,7 @@ export function svgNodes(markup:string,prefix:string):React.ReactNode[]{
   const children=Array.from(el.childNodes).map((c,i)=>node(c,`${key}-${i}`));if(el.localName==='g'&&el.getAttribute('data-qa-semantic')==='S04 - HP transfer')return <g key={key} data-qa-track="S04 - HP transfer">{children}</g>;return React.createElement(el.localName,props,...children);
  };return Array.from(doc.documentElement.childNodes).map((n,i)=>node(n,`${prefix}${i}`));
 }
-const authored=(frame:number,time:number,prefix:string,era?:boolean|null)=>{const a=frame<1350;const raw=a?raw_scene(frame/30,era):world((frame-1350)/30,frame-1350);return svgNodes('<defs>'+gradeDefs(a?0:1,time)+'</defs>'+materialCloth(grade(raw,time),a?(frame>=780?'family':'memory'):'present'),prefix);};
+const authored=(frame:number,time:number,prefix:string,era?:boolean|null)=>{const a=frame<1350;const raw=a?raw_scene(frame/30,era):world((frame-1350)/30,frame-1350);const scene=a?(frame>=780?'family':'memory'):'present';return svgNodes(filmicEnvironment('<defs>'+gradeDefs(a?0:1,time)+'</defs>'+materialCloth(grade(raw,time),scene),time,scene),prefix);};
 export const VectorPicture:React.FC<{frame:number}> = ({frame})=>{
  const f=Math.min(frame,2189),t=f/30,closing=frame>=2100,ct=(frame-2100)/30;
  let transition:{u:number;k:number;before:number;after:number;era:boolean}|null=null;

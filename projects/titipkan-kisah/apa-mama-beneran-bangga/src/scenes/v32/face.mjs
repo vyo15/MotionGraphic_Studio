@@ -23,7 +23,7 @@ if(mom){
 (back="<path d=\"M-59 46Q-78-1-61-47Q-42-78 0-78Q55-78 65-31Q75 8 60 58L38 83H-40Z\" fill=\"url(#hair)\"/>");
 }else{
 if(aunt){
-(back="<path d=\"M-65 65Q-78 0-60-49Q-30-83 10-79Q57-78 68-33L78 76L0 96Z\" fill=\"url(#hijab)\"/>");
+(back="<path d=\"M-66 63Q-78 0-60-49Q-30-83 10-79Q57-78 68-33Q77 8 66 59Q70 89 89 118Q75 144 0 170Q-74 144-89 118Q-71 89-66 63Z\" fill=\"url(#hijab)\"/>");
 }else{
 if(hero){
 (back="<path d=\"M-62 47Q-76-6-54-48Q-25-77 12-73Q65-71 64-20L65 64L39 83H-44Z\" fill=\"url(#hair)\"/>");
@@ -34,7 +34,9 @@ if(hero){
 }
 (front=("<path d=\"M-20 55L-22 87Q0 103 23 87L20 54Z\" fill=\"url(#skin)\"/>"+fmt(back,"")+"\n <ellipse cx=\"-53\" cy=\"7\" rx=\"10\" ry=\"16\" fill=\"#c9987d\"/><ellipse cx=\"53\" cy=\"7\" rx=\"10\" ry=\"16\" fill=\"#bd8b73\"/>\n <path d=\"M-52-22Q-49-56 0-58Q50-58 53-22L51 20Q45 49 24 62Q0 76-24 62Q-47 47-52 20Z\" fill=\"url(#skin2)\"/>\n <path d=\"M43-23Q54 0 48 27Q36 60 7 67Q31 53 36 32Q44 12 43-23Z\" fill=\"#a87560\" opacity=\".18\"/>\n <path d=\"M-50 4Q-59-3-56 12Q-54 18-49 17M50 4Q59-3 56 12\" fill=\"none\" stroke=\"#ac7b65\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".6\"/>"));
 if(aunt){
-front=pyAdd(front,"<path d=\"M-60 27Q-70-20-51-48Q-27-71 0-70Q43-71 59-36L56 37Q48 56 34 63L60 79Q25 92 0 89L-47 83Q-62 70-60 27ZM-51-24Q-48-57 0-58Q48-58 52-21L49 20Q42 49 24 62Q0 76-24 62Q-48 49-51 20Z\" fill=\"url(#hijab)\" fill-rule=\"evenodd\"/><path d=\"M-58 30Q-52 68-34 76M58 42Q38 72 13 81\" fill=\"none\" stroke=\"#d0d3b9\" stroke-width=\"3\" opacity=\".4\"/>");
+// Syari drape follows head and shoulder, conceals ears and neck and covers chest.
+const drape='M-63 28Q-73-19-54-48Q-30-74 0-74Q43-74 61-37Q72-12 64 25Q62 66 73 87Q87 112 89 120Q68 143 45 148Q24 162 0 173Q-31 159-54 148Q-80 139-89 120Q-77 98-67 76Q-60 54-63 28ZM-51-24Q-48-57 0-58Q48-58 52-21L49 20Q42 49 24 62Q0 76-24 62Q-48 49-51 20Z';
+front+='<defs><clipPath id="syari-drape"><path d="'+drape+'" clip-rule="evenodd"/></clipPath><filter id="syari-soft-fold" x="-35%" y="-30%" width="170%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><path data-part="hijab-syari" d="'+drape+'" fill="url(#hijab)" fill-rule="evenodd"/><g clip-path="url(#syari-drape)" filter="url(#syari-soft-fold)"><path d="M-57 24Q-60 70-31 110Q-14 132 0 168M57 25Q58 76 30 119Q18 143 0 168" stroke="url(#hijab-fold)" stroke-width="10" stroke-linecap="round" fill="none" opacity=".42"/><path d="M-58 62Q-41 94-27 111Q-13 130-9 150M56 61Q44 93 28 109Q12 128 9 148" stroke="url(#hijab-light)" stroke-width="7" stroke-linecap="round" fill="none" opacity=".33"/></g>';
 }else{
 if(mom){
 front=pyAdd(front,"<path d=\"M-53 10Q-72-21-53-47Q-34-76 6-73Q56-69 64-30Q68-3 52 16L45-26Q15-23-7-43Q-23-17-48-18Z\" fill=\"url(#hair)\"/><path d=\"M-41-46Q-25-62-7-62M11-62Q39-57 47-39\" fill=\"none\" stroke=\"#a59883\" stroke-width=\"3\" opacity=\".4\" stroke-linecap=\"round\"/>");
@@ -88,6 +90,7 @@ const id='soft-face-'+kind.replace(/[^a-z0-9_-]/gi,'')+'-';
  .replaceAll('stroke="#9e7d64" stroke-width="4" opacity=".3"','stroke="#a88f78" stroke-width="2.8" opacity=".20"')
  .replaceAll('stroke="#d0d3b9" stroke-width="3" opacity=".4"','stroke="#d0d3b9" stroke-width="2.3" opacity=".23"')
  .replaceAll('stroke="#ac7b65" stroke-width="2" stroke-linecap="round" opacity=".6"','stroke="#ac7b65" stroke-width="1.4" stroke-linecap="round" opacity=".34"');
+ if(aunt){front=front.replace(/<ellipse cx="(?:-53|53)" cy="7"[^>]*\/>/g,'').replace(/<path d="M-20 55L-22 87Q0 103 23 87L20 54Z"[^>]*\/>/g,'').replace(/<path d="M-50 4Q-59-3-56 12Q-54 18-49 17M50 4Q59-3 56 12"[^>]*\/>/g,'');}
  return fields+front;
 }
 export {interp,ramp,blink,face};

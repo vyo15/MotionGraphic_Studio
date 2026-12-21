@@ -56,3 +56,21 @@ test('perceptual and grade outputs remain in sRGB gamut, deterministic across ri
   const g=gradeMaterialColor(c,{midtone:.12,contrast:.5,chroma:1.4,strength:t});assert.match(g,hexPattern);assert.equal(g,gradeMaterialColor(c,{midtone:.12,contrast:.5,chroma:1.4,strength:t}));
  }
 });
+
+import {matteMaterialHighlight} from '../templates/production-toolkit/src/pov/shading.mjs';
+test('matte material shoulder does not alter low tones or bypassed colors; neutral ramp monotonic',()=>{
+ assert.equal(matteMaterialHighlight('#ffffff',{amount:0}),'#ffffff');
+ assert.equal(matteMaterialHighlight('#526b71'),'#526b71');
+ assert.throws(()=>matteMaterialHighlight('#ffffff',{amount:NaN}));
+ assert.throws(()=>matteMaterialHighlight('white'));
+ let prev=0;
+ for(let i=0;i<=255;i++){
+  const h=matteMaterialHighlight(gray(i)),cs=[1,3,5].map(n=>parseInt(h.slice(n,n+2),16));
+  assert.equal(cs[0],cs[1]);assert.equal(cs[1],cs[2]);assert.ok(cs[0]>=prev);assert.ok(cs[0]<=i);prev=cs[0];
+ }
+ assert.ok(prev<255&&prev>225);
+ for(const color of ['#e5b975','#f8eee2','#aad6ed','#ffffff']){
+  assert.match(matteMaterialHighlight(color),hexPattern);
+  assert.equal(matteMaterialHighlight(color),matteMaterialHighlight(color));
+ }
+});

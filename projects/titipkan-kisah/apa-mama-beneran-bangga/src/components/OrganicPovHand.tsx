@@ -1,3 +1,4 @@
+import {freshCloth} from '../scenes/v32/material-cloth.mjs';
 import React from 'react';
 type Point={x:number;y:number};
 export type HandPose='press'|'pinch'|'paper'|'phone'|'tap'|'rest';
@@ -27,7 +28,7 @@ export const OrganicPovHand=({at,anchor,side=1,pose,angle,scale=1,relax=0,paintI
  const skin=pose==='phone'?`M-29 47 C-29 25 -36 18 -44 7 C${mix(-52,-47,t)} -5 ${mix(-63,-49,t)} -20 ${mix(-54,-42,t)} -28 C${mix(-47,-35,t)} -34 ${mix(-35,-27,t)} -28 ${mix(-22,-20,t)} -18 C-17 -14 -12 -16 -12 -22 C-12 ${mix(-42,-32,t)} -6 ${mix(-55,-42,t)} 7 ${mix(-56,-42,t)} C21 ${mix(-58,-43,t)} 36 -46 43 -33 C51 -20 53 -5 48 9 C43 27 31 37 29 47 Q0 54 -29 47Z`:contours[pose];
  return <g transform={`translate(${at.x} ${at.y}) rotate(${a}) scale(${side*scale} ${scale})`}><defs>
  <linearGradient id={`${uid}-skin`} x1=".13" y1=".1" x2=".88" y2=".9"><stop stopColor="#ebc1a2"/><stop offset=".57" stopColor="#dbac8f"/><stop offset="1" stopColor="#c7977e"/></linearGradient>
- <linearGradient id={`${uid}-cloth`} x1="0" y1=".28" x2="1" y2=".45"><stop stopColor="#405e6b"/><stop offset=".52" stopColor="#64838f"/><stop offset="1" stopColor="#496a78"/></linearGradient>
+ <linearGradient id={`${uid}-cloth`} x1="0" y1=".28" x2="1" y2=".45"><stop stopColor={freshCloth.tealSleeve[4]}/><stop offset=".52" stopColor={freshCloth.tealSleeve[1]}/><stop offset="1" stopColor={freshCloth.tealSleeve[3]}/></linearGradient>
  <radialGradient id={`${uid}-form`} cx=".22" cy=".52" r=".66"><stop stopColor="#a36e58" stopOpacity=".19"/><stop offset="1" stopColor="#a36e58" stopOpacity="0"/></radialGradient>
  </defs><path d={skin} fill={`url(#${uid}-skin)`}/><path d={skin} fill={`url(#${uid}-form)`}/>{pose==='pinch'&&<path d="M3.59 -48.24 C14.37 -40.97 17.62 -27.92 19.22 -15.98" fill="none" stroke="#b2836a" strokeWidth="1.8" strokeLinecap="round" opacity=".42"/>}<path d={sleeve} fill={`url(#${uid}-cloth)`}/></g>;
 };

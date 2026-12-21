@@ -1,8 +1,12 @@
 import {familyPhoto} from './v32/familyPhoto.mjs';
-import {sofaTones,fabricOffsets,fabricStops} from './v32/material-cloth.mjs';
+import {emotionalWindow,emotionalReceiver} from './v32/depth.mjs';
+import {matteWhiteColor} from './v32/filmic-environment.mjs';
+import {freshCloth,fabricOffsets,freshStops} from './v32/material-cloth.mjs';
+const sofaTones=[freshCloth.sage,freshCloth.rose,freshCloth.lilac];
 import React from 'react';
 import {OrganicPovHand} from '../components/OrganicPovHand';
 import {face} from './v32/face.mjs';
+import {skinPalette,handSkinDefs,hijabFields,assignHijab} from './v32/character-material.mjs';
 import {grade,gradeDefs} from './v32/grade.mjs';
 import {svgNodes,VectorPicture} from './VectorPicture';
 
@@ -11,10 +15,10 @@ const ink='#43312d',skin='#e4a780',shade='#ba7659',cream='#fff3da',teal='#416867
 const mixTone=(a:string,b:string,k:number)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 // Master §§3A/4/5A: world-lit broad material fields in local head coordinates; preserve expression.
 const portraitLook=(input:string,role:string,angle:number,mood:number)=>{
- const id='s02-'+role+'-',base=role==='kid'?'#d5a78c':role==='mom'?'#ca987d':role==='brother'?'#cea087':'#c99b83';
+ const id='s02-'+role+'-',base=role==='kid'?'#d5a78c':role==='mom'?skinPalette('mom')[1]:role==='brother'?'#cea087':'#c99b83';
  const shadow=mixTone('#8f6c60','#7b7270',mood*.22),key='#f2d5b7',hairBase=role==='mom'?'#504138':'#4c4038';
  const field=(name:string,cx:number,cy:number,r:number,colors:string[],os:number[])=>'<radialGradient id="'+id+name+'" gradientUnits="userSpaceOnUse" gradientTransform="rotate('+(-angle).toFixed(2)+' 0 0)" cx="'+cx+'" cy="'+cy+'" r="'+r+'">'+colors.map((c,i)=>'<stop offset="'+os[i]+'" stop-color="'+c+'"/>').join('')+'</radialGradient>';
- const defs=field('skin',-30,-24,112,[mixTone(base,key,.40),mixTone(base,key,.12),base,mixTone(base,shadow,.43)],[0,.40,.70,1])+field('neck',-19,58,58,[mixTone(base,key,.10),mixTone(base,shadow,.16),mixTone(base,shadow,.45)],[0,.50,1])+field('hair',-33,-53,113,[mixTone(hairBase,'#b49a80',.39),mixTone(hairBase,'#b49a80',.21),hairBase,mixTone(hairBase,'#2d2928',.55)],[0,.34,.66,1])+field('back',-43,-42,127,[mixTone(hairBase,'#947f6b',.08),hairBase,mixTone(hairBase,'#272524',.47)],[0,.50,1])+field('earL',-58,0,24,[mixTone(base,key,.12),base,mixTone(base,shadow,.36)],[0,.5,1])+field('earR',48,0,25,[base,mixTone(base,shadow,.18),mixTone(base,shadow,.40)],[0,.50,1])+field('hijab',-40,-47,137,['#b3bba1','#9ba58c','#7c8a77','#66776a'],[0,.32,.68,1]);
+ const defs=field('skin',-30,-24,112,[mixTone(base,key,.40),mixTone(base,key,.12),base,mixTone(base,shadow,.43)],[0,.40,.70,1])+field('neck',-19,58,58,[mixTone(base,key,.10),mixTone(base,shadow,.16),mixTone(base,shadow,.45)],[0,.50,1])+field('hair',-33,-53,113,[mixTone(hairBase,'#b49a80',.39),mixTone(hairBase,'#b49a80',.21),hairBase,mixTone(hairBase,'#2d2928',.55)],[0,.34,.66,1])+field('back',-43,-42,127,[mixTone(hairBase,'#947f6b',.08),hairBase,mixTone(hairBase,'#272524',.47)],[0,.50,1])+field('earL',-58,0,24,[mixTone(base,key,.12),base,mixTone(base,shadow,.36)],[0,.5,1])+field('earR',48,0,25,[base,mixTone(base,shadow,.18),mixTone(base,shadow,.40)],[0,.50,1])+hijabFields(id,'lilac',angle);
  input=input.replace(/<path[^>]*stroke="#(?:b0a08b|9e7d64|d0d3b9)"[^>]*\/>/g,'');
  if(role==='mom')input=input.replace('fill="url(#hair)"','fill="url(#'+id+'back)"');
  input=input.replaceAll('fill="url(#hair)"','fill="url(#'+id+'hair)"').replaceAll('fill="url(#hijab)"','fill="url(#'+id+'hijab)"').replaceAll('fill="url(#skin2)"','fill="url(#'+id+'skin)"').replaceAll('fill="url(#skin)"','fill="url(#'+id+'neck)"').replaceAll('fill="#c9987d"','fill="url(#'+id+'earL)"').replaceAll('fill="#bd8b73"','fill="url(#'+id+'earR)"');
@@ -24,7 +28,7 @@ const portraitLook=(input:string,role:string,angle:number,mood:number)=>{
  };
  reduce('skinlight',['.20','.065','0']);reduce('skinshade',['.17','.055','0']);reduce('cheek',['.085','.025','0']);reduce('softsocket',['.08','.025','0']);
  input=input.replace(/(<path[^>]*stroke="#ac7b65"[^>]*opacity=")[^"]+/g,'$1.14').replace(/(<path[^>]*stroke="#ac806a"[^>]*opacity=")[^"]+/g,'$1.14').replace(/stroke-opacity=".85"/g,'stroke-opacity=".69"').replace(/stroke-opacity=".61"/g,'stroke-opacity=".48"').replace(/opacity=".68"\/>/g,'opacity=".45"/>');
- return '<defs>'+defs+'</defs>'+input;
+ return '<defs>'+defs+'</defs>'+assignHijab(input,id);
 };
 export const ReportCardPOV:React.FC<{frame:number; visualFrame:number}>=({frame:f,visualFrame})=>{
 const time=visualFrame/30;
@@ -33,12 +37,7 @@ const fam=f>=184,phone=f>=138&&!fam,down=S(73,109),look=S(271,306),step=sin(f*.2
 // Seated actors are anchored to the same table plane; only the head/shoulders breathe.
 const tableBack=486;
 const patWrist:[number,number]=[243-41*pat+56*sin(Math.PI*pat),358-109*pat+sin(f*.34)*pat*1.6];
-const outfits=[
- ['#c0a481','#927a5e','#67605a'],
- fam?['#a0b6c4','#68889e','#405e72']:['#8aa5a0','#52766f','#344d4c'],
- ['#c4a2aa','#a37e8b','#705d68'],
- ['#a7a79a','#7c8174','#535b53']
-];
+const outfits=[freshCloth.schoolMama,freshCloth.schoolKid,freshCloth.rose,freshCloth.sage];
 const actorPositions=[{x:fam?111:344,y:298,z:1.1},{x:fam?267:165,y:fam?318:300,z:fam?.92:.88},{x:438,y:330,z:1.06}];
 const material=(kind:number)=>'url(#seated-cloth-'+kind+')';
 const person=(x:number,y:number,z:number,kind:number,gaze:number,smile:number,angle=0)=>{
@@ -54,14 +53,14 @@ const head=mom?portrait.replace('Q75 8 60 58L38 83H-40Z','Q75 8 54 30L40 18H-40Z
 const bottom=(tableBack+42-y)/z;
 const torsoPath=`M-89 ${bottom} Q-84 154 -81 103Q-78 61 -31 51Q0 67 31 51Q78 61 81 103Q84 154 89 ${bottom}Z`;
 return <g transform={`translate(${x} ${y}) scale(${z})`}>
-<defs><clipPath id={`torso-soft-${kind}`}><path d={torsoPath}/></clipPath></defs>
+<defs><clipPath id={`torso-soft-${kind}`}><path d={torsoPath}/></clipPath>{([["light",outfits[kind][0],.25],["shade",outfits[kind][4],.21],["fold",outfits[kind][5],.16]] as const).map(([name,color,a])=><radialGradient key={name} id={`school-fabric-${kind}-${name}`}><stop stopColor={color} stopOpacity={a}/><stop offset=".52" stopColor={color} stopOpacity={a*.34}/><stop offset="1" stopColor={color} stopOpacity={0}/></radialGradient>)}</defs>
 <path fill={material(kind)} d={torsoPath}/>
 <g clipPath={`url(#torso-soft-${kind})`}>
- <ellipse cx="-43" cy="104" rx="60" ry="78" fill="url(#fabricLight)"/>
- <ellipse cx="57" cy="152" rx="46" ry="93" fill="url(#fabricShade)"/>
- <ellipse cx="-52" cy="176" rx="15" ry="54" transform="rotate(-8 -52 176)" fill="url(#fabricFold)" opacity=".7"/>
- <ellipse cx="51" cy="174" rx="15" ry="55" transform="rotate(8 51 174)" fill="url(#fabricFold)" opacity=".75"/>
- <ellipse cx="0" cy="60" rx="38" ry="22" fill="url(#fabricFold)" opacity=".72"/>
+ <ellipse cx="-43" cy="104" rx="60" ry="78" fill={`url(#school-fabric-${kind}-light)`}/>
+ <ellipse cx="57" cy="152" rx="46" ry="93" fill={`url(#school-fabric-${kind}-shade)`}/>
+ <ellipse cx="-52" cy="176" rx="15" ry="54" transform="rotate(-8 -52 176)" fill={`url(#school-fabric-${kind}-fold)`} opacity=".7"/>
+ <ellipse cx="51" cy="174" rx="15" ry="55" transform="rotate(8 51 174)" fill={`url(#school-fabric-${kind}-fold)`} opacity=".75"/>
+ <ellipse cx="0" cy="60" rx="38" ry="22" fill={`url(#school-fabric-${kind}-fold)`} opacity=".72"/>
 </g>
 <g transform={`translate(0 ${sin(f*.085+kind)*.55}) rotate(${angle} 0 38) scale(.84)`}>
 {mom && <ellipse cx="16" cy="-74" rx="30" ry="26" fill="url(#s02-bun-soft)"/>}
@@ -106,7 +105,7 @@ const rgb=(r:number,g:number,b:number)=>`rgb(${Math.round(r)},${Math.round(g)},$
 const sleeveMaterial=(kind:number)=>'url(#sleeve-cloth-'+kind+')';
 const contact=(x:number,y:number,rx:number,ry:number,opacity=.5)=><><ellipse cx={x+rx*.16} cy={y+ry*.12} rx={rx*1.30} ry={ry*1.20} fill="url(#softCast)" opacity={opacity*.85}/><ellipse cx={x} cy={y} rx={rx*.76} ry={ry*.63} fill="url(#softContact)" opacity={opacity}/></>;
 const hand=(x:number,y:number,angle:number,size=1)=><g transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
- <path d="M11 2Q8 -9 -3 -11L-29 -12Q-44 -10 -43 -4Q-41 1 -28 2L-19 4Q-28 7 -24 11Q-20 14 -10 10L4 11Z" fill="url(#palmTone)"/>
+ <path d="M11 2Q8 -9 -3 -11L-29 -12Q-44 -10 -43 -4Q-41 1 -28 2L-19 4Q-28 7 -24 11Q-20 14 -10 10L4 11Z" fill="url(#school-hand-mom)"/>
  <path d="M-37 -5L-24 -5M-34 -1L-22 0" stroke="#ad7058" strokeWidth="1.1" opacity=".18" strokeLinecap="round"/>
 </g>;
 // One filled sleeve silhouette: tangent transitions at the elbow, one cuff plane.
@@ -118,14 +117,14 @@ const arm=(kind:number,shoulder:[number,number],elbow:[number,number],end:[numbe
  const edge=(p:V,n:V,r:number):V=>[p[0]+n[0]*r,p[1]+n[1]*r];
  const a=normal(shoulder,elbow),b=normal(elbow,end),blend:V=[(a[0]+b[0])*.5,(a[1]+b[1])*.5],mid=upper*.72;
  const rim=(sign:number)=>[edge(shoulder,a,upper*.87*sign),edge(lerp(shoulder,elbow,.36),a,upper*.79*sign),edge(lerp(shoulder,elbow,.80),blend,mid*sign),edge(elbow,blend,mid*sign),edge(lerp(elbow,end,.35),b,mid*.88*sign),edge(lerp(elbow,end,.78),b,lower*1.06*sign),edge(end,b,lower*.86*sign)].map(point);
- const l=rim(1),r=rim(-1),root=point(lerp(shoulder,elbow,-.30)),tip=point(lerp(end,elbow,-.055));
+ const l=rim(1),r=rim(-1),root=point(lerp(shoulder,elbow,-.43)),tip=point(lerp(end,elbow,-.055));
  return <path d={"M"+l[0]+" C"+l[1]+" "+l[2]+" "+l[3]+" C"+l[4]+" "+l[5]+" "+l[6]+" Q"+tip+" "+r[6]+" C"+r[5]+" "+r[4]+" "+r[3]+" C"+r[2]+" "+r[1]+" "+r[0]+" Q"+root+" "+l[0]+"Z"} fill={sleeveMaterial(kind)}/>;
 };
 const restArm=(kind:number,a:[number,number],b:[number,number],c:[number,number],upper:number,lower:number,scale:number,lift=0)=>{
  // Palm is flatter in the receiver plane when resting; rotate toward the forearm only as it lifts.
  const angle=(Math.atan2(c[1]-b[1],c[0]-b[0])*180/Math.PI-90)*lift;
  return <><g transform={`translate(${c[0]} ${c[1]}) rotate(${angle}) scale(${scale} ${scale*(.66+.34*lift)})`}>
- <path d="M-12 -7Q-15 2 -13 9L-19 17Q-21 22 -16 23Q-13 24 -10 20L-8 29Q-7 34 -3 33L0 30Q2 35 6 33L9 29Q13 31 15 25L16 12Q17 3 12 -7Z" fill="url(#palmTone)"/>
+ <path d="M-12 -10Q-15 2 -13 9L-19 17Q-21 22 -16 23Q-13 24 -10 20L-8 29Q-7 34 -3 33L0 30Q2 35 6 33L9 29Q13 31 15 25L16 12Q17 3 12 -10Z" fill={`url(#school-hand-${kind===0?"mom":kind===1?"kid":"aunt"})`}/>
  <path d="M-9 19L-7 27M0 20L1 29M8 19L9 25" stroke="#ad7058" strokeWidth="1.1" opacity=".18" fill="none" strokeLinecap="round"/>
  </g>{arm(kind,a,b,c,upper,lower)}</>;
 };
@@ -133,9 +132,9 @@ if(phone){
  const muted=S(145,168);
  return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:'MG Inter'}}>
  <defs>
-  <linearGradient id="admission-desk" x1=".14" y1="0" x2=".88" y2="1"><stop stopColor="#b69b7c"/><stop offset=".47" stopColor="#92785f"/><stop offset="1" stopColor="#615348"/></linearGradient>
-  <radialGradient id="admission-sun" cx=".10" cy=".12" r=".95"><stop stopColor="#f8dfb3" stopOpacity=".39"/><stop offset=".48" stopColor="#d9c29e" stopOpacity=".13"/><stop offset="1" stopColor="#d9c29e" stopOpacity="0"/></radialGradient>
-  <linearGradient id="admission-paper" x1=".15" y1="0" x2=".9" y2="1"><stop stopColor="#f6efde"/><stop offset=".66" stopColor="#e7dfcc"/><stop offset="1" stopColor="#cbbfa9"/></linearGradient>
+  <linearGradient id="admission-desk" x1=".14" y1="0" x2=".88" y2="1"><stop stopColor="#c39a6c"/><stop offset=".47" stopColor="#9a714d"/><stop offset="1" stopColor="#52616b"/></linearGradient>
+  <radialGradient id="admission-sun" cx=".10" cy=".12" r=".95"><stop stopColor="#ffe2ae" stopOpacity=".44"/><stop offset=".48" stopColor="#d9c29e" stopOpacity=".13"/><stop offset="1" stopColor="#d9c29e" stopOpacity="0"/></radialGradient>
+  <linearGradient id="admission-paper" x1=".15" y1="0" x2=".9" y2="1"><stop stopColor={matteWhiteColor("#f6efde")}/><stop offset=".66" stopColor={matteWhiteColor("#e7dfcc")}/><stop offset="1" stopColor="#cbbfa9"/></linearGradient>
   <linearGradient id="admission-folder" x1=".15" y1="0" x2=".9" y2="1"><stop stopColor="#9db0a1"/><stop offset=".6" stopColor="#829789"/><stop offset="1" stopColor="#657a6c"/></linearGradient>
   <linearGradient id="admission-edge" x2="1" y2=".9"><stop stopColor="#b6a68b"/><stop offset="1" stopColor="#82705b"/></linearGradient>
   <radialGradient id="admission-occlusion"><stop stopColor="#40352d" stopOpacity=".39"/><stop offset=".5" stopColor="#40352d" stopOpacity=".19"/><stop offset="1" stopColor="#40352d" stopOpacity="0"/></radialGradient>
@@ -149,7 +148,7 @@ if(phone){
  <path d="M0 32H540" stroke="#e8caa3" strokeWidth="5" opacity=".22"/>
  {/* Study desk details are context only; result remains the hero element. */}
  <g transform="translate(-38 33) rotate(-8 66 55)"><rect x="3" y="5" width="184" height="105" rx="4" fill="#453b34" opacity=".22" filter="url(#admission-soft)"/><rect x="0" y="0" width="180" height="100" rx="4" fill="#657d7b"/><rect x="5" y="7" width="171" height="88" rx="2" fill="url(#admission-paper)"/><path d="M20 24H149M20 37H149M20 50H119" stroke="#a79d87" opacity=".35" strokeWidth="1.3"/></g>
- <g transform="translate(469 77)"><ellipse cx="5" cy="21" rx="38" ry="18" fill="url(#admission-occlusion)"/><ellipse rx="29" ry="14" fill="#d8cbb5"/><ellipse rx="24" ry="10" fill="#bdb29d"/><path d="M-17 -10Q-16 12 0 16Q17 13 17 -10Z" fill="url(#admission-paper)"/><ellipse cy="-10" rx="17" ry="7" fill="#f4e8d2"/><ellipse cy="-10" rx="13" ry="5" fill="#8a6249"/></g>
+ <g transform="translate(469 77)"><ellipse cx="5" cy="21" rx="38" ry="18" fill="url(#admission-occlusion)"/><ellipse rx="29" ry="14" fill="#d8cbb5"/><ellipse rx="24" ry="10" fill="#bdb29d"/><path d="M-17 -10Q-16 12 0 16Q17 13 17 -10Z" fill="url(#admission-paper)"/><ellipse cy="-10" rx="17" ry="7" fill={matteWhiteColor("#f4e8d2")}/><ellipse cy="-10" rx="13" ry="5" fill="#8a6249"/></g>
 
  <ellipse cx="312" cy="547" rx="219" ry="272" fill="url(#admission-occlusion)" opacity=".65"/>
  {/* Folder remains behind the result sheet. The two labels are generic visual representations. */}
@@ -191,14 +190,13 @@ if(phone){
     const softField=(id:string,color:string,opacity:number)=><radialGradient id={id}><stop stopColor={color} stopOpacity={opacity}/><stop offset=".52" stopColor={color} stopOpacity={opacity*.34}/><stop offset="1" stopColor={color} stopOpacity="0"/></radialGradient>;
     const portrait=face(role,time+k*.33,mom?-smile:smile,mom?talk:0,gaze,{focus:.48+.25*engage,tension:mom?.34*engage:.12*withdraw,warmth:mom?.12:.23});
     const head=mom?portrait.replace('Q75 8 60 58L38 83H-40Z','Q75 8 54 30L40 18H-40Z'):portrait;
-    const palm=(side:number,xx:number,yy:number,a:number)=><g transform={`translate(${xx} ${yy}) rotate(${a}) scale(${side*.93} 1.06)`}><path d="M-8-9Q-12-4-10 4L-14 12Q-16 15-12 17L-8 13L-6 24Q-4 27-1 24L2 25Q6 27 7 23L10 22Q14 24 15 18L14 4Q13-5 8-9Z" fill="url(#living-skin)"/><path d="M-3 12L0 21M3 11L6 20M9 10L12 17" stroke="#956f5d" strokeOpacity=".20" strokeWidth="1" strokeLinecap="round"/></g>;
+    const palm=(side:number,xx:number,yy:number,a:number)=><g transform={`translate(${xx} ${yy}) rotate(${a}) scale(${side*.93} 1.06)`}><path d="M-8-9Q-12-4-10 4L-14 12Q-16 15-12 17L-8 13L-6 24Q-4 27-1 24L2 25Q6 27 7 23L10 22Q14 24 15 18L14 4Q13-5 8-9Z" fill={`url(#skin-${k}-living-hand-${k})`}/><path d="M-3 12L0 21M3 11L6 20M9 10L12 17" stroke="#956f5d" strokeOpacity=".20" strokeWidth="1" strokeLinecap="round"/></g>;
     return <g transform={`translate(${x} ${y}) scale(${z})`}>
       <ellipse cx="0" cy="173" rx="68" ry="16" fill="url(#lshadow)"/>
       <path d={k===2?"M-42 158Q-10 149 31 158L41 182Q19 200-9 203L-38 215Q-66 217-77 203Q-80 185-57 174Z":"M-47 158Q-32 150 0 160Q34 150 46 159L63 201Q41 222 8 211L-1 190L-11 211Q-37 221-60 201Z"} fill={k===0?'url(#living-lap-mama)':k===1?'url(#living-lap-brother)':'url(#living-lap-aunt)'}/>
       <path d={k===2?"M-72 201Q-59 213-37 205L-49 266Q-63 276-75 262Z M-28 203Q-13 202 6 195L-4 254Q-14 269-29 257Z":"M-48 200Q-35 211-12 208L-16 270Q-28 279-40 270Z M12 208Q34 213 49 202L42 270Q29 278 19 270Z"} fill={k===0?'#706f61':k===1?'#61686a':'#726775'}/><ellipse cx={k===2?-70:-28} cy={k===2?275:282} rx="22" ry="7" fill="url(#lshadow)"/><ellipse cx={k===2?-23:30} cy={k===2?269:282} rx="22" ry="7" fill="url(#lshadow)"/><path d={k===2?"M-76 254Q-62 259-50 258L-49 267Q-53 275-86 274Q-95 270-86 264Z M-29 250Q-16 254-4 249L-4 261Q-9 270-42 268Q-51 264-42 259Z":"M-40 262Q-28 266-16 262L-12 277Q-20 284-44 282Q-53 279-48 274Z M19 262Q31 267 42 262L49 275Q54 281 42 283H17Q10 280 14 276Z"} fill="#625b50"/>
-      <defs><clipPath id={id}><path d={body}/></clipPath><clipPath id={sleeves}><path d={left}/><path d={right}/></clipPath>{softField(light,tone[0],.28)}{softField(shade,tone[4],.21)}{softField(fold,tone[5],.18)}<filter id={'living-sleeve-feather-'+k} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.3"/></filter></defs>
+      <defs><clipPath id={id}><path d={body}/></clipPath><clipPath id={sleeves}><path d={body}/><path d={left}/><path d={right}/></clipPath>{svgNodes(handSkinDefs("living-hand-"+k,role),"skin-"+k+"-")}{softField(light,tone[0],.28)}{softField(shade,tone[4],.23)}{softField(fold,tone[5],.17)}<filter id={'living-sleeve-feather-'+k} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.3"/></filter></defs>
       <path d={body} fill={cloth}/>
-      <g clipPath={"url(#"+id+")"}><ellipse cx="25" cy="100" rx="45" ry="75" fill={"url(#"+light+")"}/><ellipse cx="-48" cy="130" rx="32" ry="67" fill={"url(#"+shade+")"}/><ellipse cx="-39" cy="123" rx="21" ry="67" transform="rotate(-6 -39 123)" fill={"url(#"+fold+")"} opacity=".65"/><ellipse cx="39" cy="123" rx="19" ry="61" transform="rotate(9 39 123)" fill={"url(#"+fold+")"} opacity=".62"/><ellipse cx="0" cy="61" rx="31" ry="16" fill={"url(#"+fold+")"}/></g>
       {/* Lap pose: two distinct cuff anchors, hands beneath the cloth; no forced stacked grip. */}
       <ellipse cx={k===2?-34:-30} cy="186" rx="14" ry="5" fill="url(#lshadow)"/><ellipse cx={k===2?9:27} cy={k===2?177:186} rx="14" ry="5" fill="url(#lshadow)"/>
       {palm(-1,k===2?-34:-30,174,k===2?-18:k===0?-14:-8)}
@@ -236,26 +234,26 @@ if(phone){
   const pose=(x:number,z:number,k:number,gaze:number,smile:number,angle:number)=>{const h=P(x,1.13,z),hip=P(x,.425,z),scale=(hip[1]-h[1])/173;return seated(h[0],h[1],scale,k,gaze,smile,angle)};
   return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:'MG Inter'}}>
    <defs>
-    <linearGradient id="lw" x1=".92" y1="0" x2="0" y2="1"><stop stopColor="#e5d7c0"/><stop offset=".56" stopColor="#c9beac"/><stop offset="1" stopColor="#a29a8b"/></linearGradient>
-    <linearGradient id="lf" x1=".25" y1="0" x2=".7" y2="1"><stop stopColor="#bcb095"/><stop offset="1" stopColor="#817469"/></linearGradient>
-    <linearGradient id="lwood" x1=".2" y1="0" x2=".85" y2="1"><stop stopColor="#bfa68c"/><stop offset=".53" stopColor="#998067"/><stop offset="1" stopColor="#6d594a"/></linearGradient>
-    <radialGradient id="lsofa" cx=".7" cy=".14" r=".96"><stop stopColor="#baac96"/><stop offset=".48" stopColor="#a39783"/><stop offset="1" stopColor="#70675b"/></radialGradient>
-    <linearGradient id="lcush" x1=".22" y1=".1" x2=".92" y2="1"><stop stopColor="#c2b8a3"/><stop offset=".55" stopColor="#a99f89"/><stop offset="1" stopColor="#81796b"/></linearGradient>
+    <linearGradient id="lw" x1=".92" y1="0" x2="0" y2="1"><stop stopColor={mixTone("#ecd6ae","#d4d1bf",withdraw*.62)}/><stop offset=".56" stopColor={mixTone("#bfc2ad","#a8b6af",withdraw*.62)}/><stop offset="1" stopColor="#83969c"/></linearGradient>
+    <linearGradient id="lf" x1=".25" y1="0" x2=".7" y2="1"><stop stopColor="#b99d78"/><stop offset="1" stopColor="#62767b"/></linearGradient>
+    <linearGradient id="lwood" x1=".2" y1="0" x2=".85" y2="1"><stop stopColor="#c8a06f"/><stop offset=".53" stopColor="#a3724b"/><stop offset="1" stopColor="#79543e"/></linearGradient>
+    <radialGradient id="lsofa" cx=".7" cy=".14" r=".96"><stop stopColor="#b4b3a2"/><stop offset=".48" stopColor="#969e92"/><stop offset="1" stopColor="#657977"/></radialGradient>
+    <linearGradient id="lcush" x1=".22" y1=".1" x2=".92" y2="1"><stop stopColor="#c6c2ae"/><stop offset=".55" stopColor="#a1ad9c"/><stop offset="1" stopColor="#788c86"/></linearGradient>
     <linearGradient id="lcurtain"><stop stopColor="#9f8d77"/><stop offset=".25" stopColor="#d9c4a8"/><stop offset=".5" stopColor="#ad9a84"/><stop offset=".77" stopColor="#d9c7ac"/><stop offset="1" stopColor="#a89a86"/></linearGradient>
     <linearGradient id="lglass" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#a2bfc1"/><stop offset="1" stopColor="#d2d0bc"/></linearGradient>
     <radialGradient id="lsun" cx=".76" cy=".24" r=".84"><stop stopColor="#f7d8b3" stopOpacity=".30"/><stop offset=".46" stopColor="#f1d1a9" stopOpacity=".11"/><stop offset="1" stopColor="#f1d1a9" stopOpacity="0"/></radialGradient>
     <radialGradient id="lshadow"><stop stopColor="#473f35" stopOpacity=".29"/><stop offset=".52" stopColor="#473f35" stopOpacity=".12"/><stop offset="1" stopColor="#473f35" stopOpacity="0"/></radialGradient>
     <radialGradient id="living-skin" cx=".3" cy=".18" r=".92"><stop stopColor="#e7b99b"/><stop offset=".51" stopColor="#cc987d"/><stop offset="1" stopColor="#a97661"/></radialGradient>
-    <linearGradient id="living-lap-mama" x1=".8" y1="0" x2=".1" y2="1"><stop stopColor="#8a8878"/><stop offset="1" stopColor="#605e54"/></linearGradient>
-    <linearGradient id="living-lap-brother" x1=".8" y1="0" x2=".1" y2="1"><stop stopColor="#858b85"/><stop offset="1" stopColor="#535c5d"/></linearGradient>
-    <linearGradient id="living-lap-aunt" x1=".8" y1="0" x2=".1" y2="1"><stop stopColor="#93879a"/><stop offset="1" stopColor="#685e71"/></linearGradient>
+    <linearGradient id="living-lap-mama" x1=".8" y1="0" x2=".1" y2="1">{freshStops(freshCloth.lapMama).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient>
+    <linearGradient id="living-lap-brother" x1=".8" y1="0" x2=".1" y2="1">{freshStops(freshCloth.lapBrother).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient>
+    <linearGradient id="living-lap-aunt" x1=".8" y1="0" x2=".1" y2="1">{freshStops(freshCloth.lapAunt).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient>
     <radialGradient id="seat-compress"><stop stopColor="#4e5a51" stopOpacity=".4"/><stop offset=".55" stopColor="#4e5a51" stopOpacity=".17"/><stop offset="1" stopColor="#4e5a51" stopOpacity="0"/></radialGradient>
-    <linearGradient id="lpap" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#e9dec8"/><stop offset=".6" stopColor="#d1c5ac"/><stop offset="1" stopColor="#b3a58d"/></linearGradient>
+    <linearGradient id="lpap" x1="0" y1="0" x2=".9" y2="1"><stop stopColor={matteWhiteColor("#e9dec8")}/><stop offset=".6" stopColor="#d1c5ac"/><stop offset="1" stopColor="#b3a58d"/></linearGradient>
     <radialGradient id="fabricLight"><stop stopColor="#edcfa9" stopOpacity=".23"/><stop offset=".55" stopColor="#edcfa9" stopOpacity=".08"/><stop offset="1" stopColor="#edcfa9" stopOpacity="0"/></radialGradient>
     <radialGradient id="fabricShade"><stop stopColor="#444739" stopOpacity=".30"/><stop offset=".52" stopColor="#444739" stopOpacity=".10"/><stop offset="1" stopColor="#444739" stopOpacity="0"/></radialGradient>
     <radialGradient id="fabricFold"><stop stopColor="#443d34" stopOpacity=".22"/><stop offset=".48" stopColor="#443d34" stopOpacity=".075"/><stop offset="1" stopColor="#443d34" stopOpacity="0"/></radialGradient>
     <radialGradient id="s02-bun-soft" cx=".25" cy=".22" r=".95"><stop stopColor="#756252"/><stop offset=".45" stopColor="#605045"/><stop offset="1" stopColor="#332c29"/></radialGradient>
-    {cast.map(({x,y,z,k,c})=><React.Fragment key={k}><linearGradient id={`seated-cloth-${k}`} gradientUnits="userSpaceOnUse" x1="86" y1="69" x2="-88" y2="230">{fabricStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient><linearGradient id={`sleeve-cloth-${k}`} gradientUnits="userSpaceOnUse" x1={x+86*z} y1={y+69*z} x2={x-88*z} y2={y+230*z}>{fabricStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient></React.Fragment>)}
+    {cast.map(({x,y,z,k,c})=><React.Fragment key={k}><linearGradient id={`seated-cloth-${k}`} gradientUnits="userSpaceOnUse" x1="86" y1="69" x2="-88" y2="230">{freshStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient><linearGradient id={`sleeve-cloth-${k}`} gradientUnits="userSpaceOnUse" x1={x+86*z} y1={y+69*z} x2={x-88*z} y2={y+230*z}>{freshStops(sofaTones[k]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={col}/>)}</linearGradient></React.Fragment>)}
     {svgNodes(gradeDefs(0,time),'living-grade')}
     <filter id="lfar" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.6"/></filter>
     <filter id="lnear" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.25"/></filter>
@@ -279,7 +277,7 @@ if(phone){
     {wall(1.49,1.8,1.15,1.84,4.14,'#a1b0a7')}
     {wall(1.26,1.30,1.14,2.28,4.13,'#e8d9bf')}{wall(.59,1.98,1.68,1.72,4.13,'#e6d9c0')}
     {wall(.37,.66,1.01,2.39,4.08,'url(#lcurtain)')}{wall(1.93,2.21,1.0,2.39,4.08,'url(#lcurtain)')}
-    {wall(.34,2.24,2.39,2.43,4.10,'#95856e')}
+    {wall(.34,2.24,2.39,2.43,4.10,'#95856e')}{svgNodes(emotionalWindow(P,{id:'sofa-key',window:[.59,1.98,1.14,2.28,4.145],target:[-.5,.49,1.45],energy:.57,warmth:.66-.22*withdraw,time,motes:0}),'sofa-light-')}
     {wall(-1.30,-.54,1.45,2.00,4.14,'#8f7961')}{wall(-1.25,-.59,1.5,1.95,4.13,'#e3d7bc')}
     {faceP([[-1.21,1.53,4.12],[-.65,1.53,4.12],[-.65,1.73,4.12],[-.90,1.85,4.12],[-1.08,1.68,4.12]],'#a0ae98')}
     {block(-2.03,-1.42,.04,.82,3.08,3.75,'url(#lwood)','#8b755e','#c2a78a',3)}
@@ -290,40 +288,40 @@ if(phone){
    {/* Salon U, rear 2-seat sofa. Seat .43m, back above 1m, physical contact feet to floor. */}
    {shadow(-.18,2.76,1.15,.58)}
    {block(-1.22,.82,.08,.33,2.19,3.17,'#86796a','#74695d','#aa9d86',8)}
-   {block(-1.18,.79,.42,1.18,2.88,3.14,'url(#lsofa)','#887d6e','url(#lcush)',16)}
-   {block(-1.10,-.18,.47,1.10,2.78,3.0,'url(#lsofa)','#a09784','url(#lcush)',16)}
-   {block(-.13,.71,.47,1.10,2.78,3.0,'url(#lsofa)','#a09784','url(#lcush)',16)}
-   {block(-1.09,-.17,.32,.45,2.19,2.82,'url(#lsofa)','#9b8e7b','url(#lcush)',11)}
-   {block(-.13,.71,.32,.45,2.19,2.82,'url(#lsofa)','#9b8e7b','url(#lcush)',11)}
-   {block(-1.31,-1.08,.28,.72,2.18,3.14,'url(#lsofa)','#8d7d69','url(#lcush)',10)}
-   {block(.69,.94,.28,.72,2.18,3.14,'url(#lsofa)','#8d7d69','url(#lcush)',10)}
+   {block(-1.18,.79,.42,1.18,2.88,3.14,'url(#lsofa)','#75827a','url(#lcush)',16)}
+   {block(-1.10,-.18,.47,1.10,2.78,3.0,'url(#lsofa)','#8c998a','url(#lcush)',16)}
+   {block(-.13,.71,.47,1.10,2.78,3.0,'url(#lsofa)','#8c998a','url(#lcush)',16)}
+   {block(-1.09,-.17,.32,.45,2.19,2.82,'url(#lsofa)','#839085','url(#lcush)',11)}
+   {block(-.13,.71,.32,.45,2.19,2.82,'url(#lsofa)','#839085','url(#lcush)',11)}
+   {block(-1.31,-1.08,.28,.72,2.18,3.14,'url(#lsofa)','#718178','url(#lcush)',10)}
+   {block(.69,.94,.28,.72,2.18,3.14,'url(#lsofa)','#718178','url(#lcush)',10)}
    {/* Side return along right-hand wall; two cushions, inward-facing. */}
    {shadow(1.45,1.9,.55,1.0)}
    {block(1.00,1.81,.08,.33,1.02,2.65,'#86796a','#74695d','#aa9d86',8)}
-   {block(1.62,1.84,.41,1.16,1.04,2.63,'url(#lsofa)','#8b806e','url(#lcush)',14)}
-   {block(1.53,1.73,.46,1.08,1.10,1.84,'url(#lsofa)','#a09683','url(#lcush)',12)}
-   {block(1.53,1.73,.46,1.08,1.89,2.55,'url(#lsofa)','#a09683','url(#lcush)',12)}
-   {block(1.00,1.56,.32,.45,1.10,1.84,'url(#lsofa)','#9c8d7b','url(#lcush)',11)}
-   {block(1.00,1.56,.32,.45,1.89,2.55,'url(#lsofa)','#9c8d7b','url(#lcush)',11)}
-   {block(.98,1.79,.28,.70,2.53,2.76,'url(#lsofa)','#857762','url(#lcush)',9)}
+   {block(1.62,1.84,.41,1.16,1.04,2.63,'url(#lsofa)','#76877e','url(#lcush)',14)}
+   {block(1.53,1.73,.46,1.08,1.10,1.84,'url(#lsofa)','#8c9a8c','url(#lcush)',12)}
+   {block(1.53,1.73,.46,1.08,1.89,2.55,'url(#lsofa)','#8c9a8c','url(#lcush)',12)}
+   {block(1.00,1.56,.32,.45,1.10,1.84,'url(#lsofa)','#819086','url(#lcush)',11)}
+   {block(1.00,1.56,.32,.45,1.89,2.55,'url(#lsofa)','#819086','url(#lcush)',11)}
+   {block(.98,1.79,.28,.70,2.53,2.76,'url(#lsofa)','#6d7d74','url(#lcush)',9)}
    {/* Hip and head project from the same seat points, the side relative's knees face the group. */}
    {pose(-.70,2.61,0,.68+.27*engage-.73*withdraw,.22+.46*engage,2+4*engage-5*withdraw)}
    {pose(.26,2.61,1,-.82+.50*withdraw,.48-.20*withdraw,-3+2*withdraw)}
    {pose(1.04,2.23,2,-.95+.18*withdraw,.12,-10)}
-   {block(.98,1.79,.29,.70,1.00,1.20,'url(#lsofa)','#857762','url(#lcush)',10)}
+   {block(.98,1.79,.29,.70,1.00,1.20,'url(#lsofa)','#6d7d74','url(#lcush)',10)}
    {/* Extended coffee table on the same physical plane. Occlusion of legs comes from its actual
        longer top/apron and the seated camera, not a screen-space mask. */}
    {shadow(-.48,1.43,.80,.53)}
    {[[-1.16,1.00],[.14,1.00],[-1.16,1.88],[.14,1.88]].map(([x,z],i)=><React.Fragment key={i}>{block(x,x+.055,.018,.402,z,z+.055,'#89725b','#6f5c4b','#ac9272',1)}</React.Fragment>)}
-   {block(-1.22,.24,.40,.49,.94,1.99,'#a3896e','#806954','url(#lwood)',4)}
+   {block(-1.22,.24,.40,.49,.94,1.99,'#a3896e','#806954','url(#lwood)',4)}{svgNodes(emotionalReceiver(P,{id:'sofa-table-key',window:[.59,1.98,1.14,2.28,4.145],rect:[-1.22,.24,.49,.94,1.99],energy:.70,warmth:.66-.22*withdraw,dx:-.81,dz:-1.7}),'sofa-receiver-')}
    {flat(-1.17,.19,.492,1.08,1.085,'#e3c19a',0,.34)}{flat(-1.17,.19,.492,1.36,1.365,'#a28060',0,.27)}{flat(-1.17,.19,.492,1.70,1.705,'#e4c69e',0,.22)}
    {flat(-.79,-.43,.494,1.31,1.58,'#6e8277',2)}
    {flat(-.778,-.44,.501,1.32,1.57,'url(#lpap)',2)}
    {flat(-.75,-.47,.502,1.37,1.375,'#b1a18c',0,.55)}
    {flat(-.75,-.47,.502,1.43,1.435,'#b1a18c',0,.55)}
-   {(()=>{const a=P(-.01,.494,1.76),b=P(-.01,.585,1.76),c=P(.045,.585,1.76),k=Math.hypot(c[0]-b[0],c[1]-b[1]);return <g transform={`translate(${a[0]} ${a[1]}) scale(${k/17})`}><ellipse cy="2" rx="27" ry="8" fill="url(#lshadow)"/><ellipse rx="22" ry="8" fill="#d1c0a4"/><path d="M16-21Q37-21 24-6L16-5" fill="none" stroke="#d5c6ac" strokeWidth="4" strokeLinecap="round"/><path d="M-16-22Q-17 5 0 8Q17 5 16-22Z" fill="#decfb6"/><ellipse cy="-22" rx="16" ry="5" fill="#e7dac2"/><ellipse cy="-22" rx="12" ry="3" fill="#8c6b51"/></g>})()}
+   {(()=>{const a=P(-.01,.494,1.76),b=P(-.01,.585,1.76),c=P(.045,.585,1.76),k=Math.hypot(c[0]-b[0],c[1]-b[1]);return <g transform={`translate(${a[0]} ${a[1]}) scale(${k/17})`}><ellipse cy="2" rx="27" ry="8" fill="url(#lshadow)"/><ellipse rx="22" ry="8" fill="#d1c0a4"/><path d="M16-21Q37-21 24-6L16-5" fill="none" stroke="#d5c6ac" strokeWidth="4" strokeLinecap="round"/><path d="M-16-22Q-17 5 0 8Q17 5 16-22Z" fill="#decfb6"/><ellipse cy="-22" rx="16" ry="5" fill={matteWhiteColor("#e7dac2")}/><ellipse cy="-22" rx="12" ry="3" fill="#8c6b51"/></g>})()}
    {/* Narrator sits on left return: cropped close armrest in foreground, not third-person overhead. */}
-   <g filter="url(#lnear)">{block(-2.08,-1.28,.14,.43,-.1,1.18,'url(#lsofa)','#837665','url(#lcush)',12)}{block(-2.03,-1.33,.29,.61,1.11,1.29,'url(#lsofa)','#837665','url(#lcush)',15)}</g>
+   <g filter="url(#lnear)">{block(-2.08,-1.28,.14,.43,-.1,1.18,'url(#lsofa)','#6c7d75','url(#lcush)',12)}{block(-2.03,-1.33,.29,.61,1.11,1.29,'url(#lsofa)','#6c7d75','url(#lcush)',15)}</g>
    <rect width="540" height="960" fill="#554d45" opacity={.025+.035*withdraw}/>
   </svg>;
  }
@@ -331,30 +329,30 @@ if(phone){
 // We explicitly hold the cup for the last part of the phrase rather than displaying a false body pose.
 if(f>=271)return <VectorPicture frame={780}/>;
 return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:'MG Inter'}}>
-<defs>
+<defs>{svgNodes(handSkinDefs("school-hand-mom","mom")+handSkinDefs("school-hand-kid","kid")+handSkinDefs("school-hand-aunt","aunt"),"")}
 <radialGradient id="s02-bun-soft" cx=".25" cy=".22" r=".95"><stop stopColor="#756252"/><stop offset=".40" stopColor="#605045"/><stop offset=".72" stopColor="#493c35"/><stop offset="1" stopColor="#332c29"/></radialGradient>
 <radialGradient id="trouserVolume" cx=".23" cy=".14" r=".91"><stop stopColor="#657779"/><stop offset=".39" stopColor="#526466"/><stop offset=".73" stopColor="#39494c"/><stop offset="1" stopColor="#2b3539"/></radialGradient><radialGradient id="trouserVolumeRight" cx=".33" cy=".18" r=".97"><stop stopColor="#607375"/><stop offset=".39" stopColor="#4e6062"/><stop offset=".73" stopColor="#36474a"/><stop offset="1" stopColor="#2a3438"/></radialGradient><linearGradient id="trouserFold"><stop stopColor="#303c40" stopOpacity="0"/><stop offset=".46" stopColor="#29383c" stopOpacity=".52"/><stop offset="1" stopColor="#303c40" stopOpacity="0"/></linearGradient><linearGradient id="windowGlass" x1=".12" y1="0" x2=".94" y2="1"><stop stopColor="#d4d9ca"/><stop offset=".51" stopColor="#b9c9be"/><stop offset="1" stopColor="#9eaead"/></linearGradient>
-<linearGradient id="photoMat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ede2cb"/><stop offset=".57" stopColor="#d9ceb8"/><stop offset="1" stopColor="#b9a891"/></linearGradient>
+<linearGradient id="photoMat" x1="0" y1="0" x2="1" y2="1"><stop stopColor={matteWhiteColor("#ede2cb")}/><stop offset=".57" stopColor="#d9ceb8"/><stop offset="1" stopColor="#b9a891"/></linearGradient>
 <radialGradient id="palmTone" cx=".27" cy=".20" r=".91"><stop stopColor="#f0c6a7"/><stop offset=".50" stopColor="#dca789"/><stop offset=".80" stopColor="#bd8b72"/><stop offset="1" stopColor="#a37666"/></radialGradient>
 <radialGradient id="thumbTone" cx=".25" cy=".22" r=".88"><stop stopColor="#edc4a4"/><stop offset=".56" stopColor="#d9aa8c"/><stop offset="1" stopColor="#ad7f6b"/></radialGradient>
 <radialGradient id="handBackTone" cx=".30" cy=".20" r=".95"><stop stopColor="#d6a385"/><stop offset=".55" stopColor="#be8b72"/><stop offset="1" stopColor="#976d60"/></radialGradient>
 <linearGradient id="cuffTone" x1="0" y1=".1" x2="1" y2=".85"><stop stopColor="#91a9a8"/><stop offset=".38" stopColor="#6a858b"/><stop offset=".72" stopColor="#4d6975"/><stop offset="1" stopColor="#3c525c"/></linearGradient>
 <linearGradient id="heldSleeveR" x1="0" y1=".1" x2="1" y2=".85"><stop stopColor="#94a9a7"/><stop offset=".4" stopColor="#68838a"/><stop offset=".75" stopColor="#4c6572"/><stop offset="1" stopColor="#3d525b"/></linearGradient>
 <linearGradient id="heldSleeveL" x1="1" y1=".1" x2="0" y2=".85"><stop stopColor="#94a9a7"/><stop offset=".4" stopColor="#68838a"/><stop offset=".75" stopColor="#4c6572"/><stop offset="1" stopColor="#3d525b"/></linearGradient>
-<radialGradient id="roomSun"><stop stopColor="#ffe7bd" stopOpacity=".39"/><stop offset=".44" stopColor="#f5d4a7" stopOpacity=".18"/><stop offset=".76" stopColor="#efc99b" stopOpacity=".045"/><stop offset="1" stopColor="#efc99b" stopOpacity="0"/></radialGradient>
+<radialGradient id="roomSun"><stop stopColor="#ffe5b0" stopOpacity={.45-.12*cool}/><stop offset=".44" stopColor="#f5d6ab" stopOpacity=".20"/><stop offset=".76" stopColor="#efc99b" stopOpacity=".035"/><stop offset="1" stopColor="#efc99b" stopOpacity="0"/></radialGradient>
 <radialGradient id="fabricLight"><stop stopColor="#f1cda6" stopOpacity=".28"/><stop offset=".55" stopColor="#f1cda6" stopOpacity=".08"/><stop offset="1" stopColor="#f1cda6" stopOpacity="0"/></radialGradient>
 <radialGradient id="fabricShade"><stop stopColor="#394149" stopOpacity=".34"/><stop offset=".5" stopColor="#394149" stopOpacity=".10"/><stop offset="1" stopColor="#394149" stopOpacity="0"/></radialGradient>
 <radialGradient id="fabricFold"><stop stopColor="#4a403b" stopOpacity=".23"/><stop offset=".48" stopColor="#4a403b" stopOpacity=".075"/><stop offset="1" stopColor="#4a403b" stopOpacity="0"/></radialGradient>
 <radialGradient id="softContact"><stop stopColor="#483b30" stopOpacity=".46"/><stop offset=".42" stopColor="#594738" stopOpacity=".23"/><stop offset=".78" stopColor="#594738" stopOpacity=".065"/><stop offset="1" stopColor="#594738" stopOpacity="0"/></radialGradient>
 <radialGradient id="softCast"><stop stopColor="#534840" stopOpacity=".23"/><stop offset=".48" stopColor="#534840" stopOpacity=".11"/><stop offset="1" stopColor="#534840" stopOpacity="0"/></radialGradient>
-<linearGradient id="reportTable" x1="0" y1="0" x2=".85" y2="1"><stop stopColor={mixTone("#d8b48a","#c8b29a",gradeWeight)}/><stop offset=".35" stopColor={mixTone("#bd9975","#b1a18b",gradeWeight)}/><stop offset=".67" stopColor={mixTone("#9e7f62","#958777",gradeWeight)}/><stop offset="1" stopColor={mixTone("#796655","#756c63",gradeWeight)}/></linearGradient>
+<linearGradient id="reportTable" x1="0" y1="0" x2=".85" y2="1"><stop stopColor={mixTone("#d6ab74","#b8a183",gradeWeight)}/><stop offset=".35" stopColor={mixTone("#b58557","#a08a70",gradeWeight)}/><stop offset=".67" stopColor={mixTone("#946c4b","#806f60",gradeWeight)}/><stop offset="1" stopColor={mixTone("#6d513e","#5f6567",gradeWeight)}/></linearGradient>
 <linearGradient id="reportApron" x1="0" y1="0" x2=".65" y2="1"><stop stopColor="#a38060"/><stop offset=".5" stopColor="#927457"/><stop offset="1" stopColor="#725a47"/></linearGradient>
 <linearGradient id="chairWood" x1="0" y1="0" x2=".85" y2="1"><stop stopColor="#d0af85"/><stop offset=".4" stopColor="#b38f6a"/><stop offset="1" stopColor="#80664e"/></linearGradient>
 <radialGradient id="chairSeat" cx=".27" cy=".22" r=".90"><stop stopColor="#c9a37c"/><stop offset=".58" stopColor="#ab896a"/><stop offset="1" stopColor="#806b56"/></radialGradient>
-<radialGradient id="reportCeramic" cx=".22" cy=".20" r=".95"><stop stopColor="#f5e9d2"/><stop offset=".5" stopColor="#d6c6ae"/><stop offset=".78" stopColor="#b6a58f"/><stop offset="1" stopColor="#897f73"/></radialGradient>
+<radialGradient id="reportCeramic" cx=".22" cy=".20" r=".95"><stop stopColor={matteWhiteColor("#f5e9d2")}/><stop offset=".5" stopColor="#d6c6ae"/><stop offset=".78" stopColor="#b6a58f"/><stop offset="1" stopColor="#897f73"/></radialGradient>
 <radialGradient id="coffeeTone" cx=".27" cy=".22" r=".9"><stop stopColor="#ad7b53"/><stop offset=".56" stopColor="#80593b"/><stop offset="1" stopColor="#573e32"/></radialGradient>
-<linearGradient id="ceramicGlint" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff1d9" stopOpacity="0"/><stop offset=".42" stopColor="#fff1d9" stopOpacity=".42"/><stop offset="1" stopColor="#fff1d9" stopOpacity="0"/></linearGradient>
-<linearGradient id="paperTone" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset=".58" stopColor="#f2e4ca"/><stop offset="1" stopColor="#dfccb0"/></linearGradient>
+<linearGradient id="ceramicGlint" x1="0" y1="0" x2="0" y2="1"><stop stopColor={matteWhiteColor("#fff1d9")} stopOpacity="0"/><stop offset=".42" stopColor={matteWhiteColor("#fff1d9")} stopOpacity=".28"/><stop offset="1" stopColor={matteWhiteColor("#fff1d9")} stopOpacity="0"/></linearGradient>
+<linearGradient id="paperTone" x1="0" y1="0" x2="1" y2="1"><stop stopColor={matteWhiteColor("#fff4df")}/><stop offset=".58" stopColor={matteWhiteColor("#f2e4ca")}/><stop offset="1" stopColor="#dfccb0"/></linearGradient>
 <linearGradient id="paperEdge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ab8060"/><stop offset=".56" stopColor="#976749"/><stop offset="1" stopColor="#715745"/></linearGradient>
 <linearGradient id="phoneFrame" x1="0" y1="0" x2="1" y2=".84"><stop stopColor="#7d8585"/><stop offset=".18" stopColor="#424b50"/><stop offset=".7" stopColor="#30373b"/><stop offset="1" stopColor="#63696a"/></linearGradient>
 <linearGradient id="phonePanel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f0f1e9"/><stop offset=".58" stopColor="#e5e9e5"/><stop offset="1" stopColor="#cdd3cf"/></linearGradient>
@@ -362,11 +360,11 @@ return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:
 <filter id="photoShadow" x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
 <filter id="paperShadow" x="-15%" y="-15%" width="135%" height="135%"><feGaussianBlur stdDeviation="2.2"/></filter>
 {actorPositions.map(({x,y,z},kind)=><React.Fragment key={kind}>
- <linearGradient id={`seated-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1="-82" y1="74" x2="102" y2="230">{outfits[kind].map((col,i)=><stop key={i} offset={[0,.55,1][i]} stopColor={mixTone(col,["#bfb0a0","#969387","#605e59"][i],gradeWeight*.22)}/>)}</linearGradient>
- <linearGradient id={`sleeve-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1={x-82*z} y1={y+74*z} x2={x+102*z} y2={y+230*z}>{outfits[kind].map((col,i)=><stop key={i} offset={[0,.55,1][i]} stopColor={mixTone(col,["#bfb0a0","#969387","#605e59"][i],gradeWeight*.22)}/>)}</linearGradient>
+ <linearGradient id={`seated-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1="-82" y1="74" x2="102" y2="230">{freshStops(outfits[kind]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={mixTone(col,outfits[kind][Math.min(4,i+1)],gradeWeight*.12)}/>)}</linearGradient>
+ <linearGradient id={`sleeve-cloth-${kind}`} gradientUnits="userSpaceOnUse" x1={x-82*z} y1={y+74*z} x2={x+102*z} y2={y+230*z}>{freshStops(outfits[kind]).map((col,i)=><stop key={i} offset={fabricOffsets[i]} stopColor={mixTone(col,outfits[kind][Math.min(4,i+1)],gradeWeight*.12)}/>)}</linearGradient>
 </React.Fragment>)}
 <filter id="roomSoft" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur stdDeviation={phone?3:1.15+down*1.55}/></filter>
-{svgNodes(gradeDefs(0,time),"reportDefs")}<linearGradient id="reportWall" x2="0.9" y2="1"><stop stopColor={rgb(239-16*cool,223-12*cool,192+5*cool)}/><stop offset=".48" stopColor={rgb(207-17*cool,195-11*cool,171+4*cool)}/><stop offset="1" stopColor={rgb(168-18*cool,169-10*cool,153+8*cool)}/></linearGradient><linearGradient id="reportFloor" x2="0" y2="1"><stop stopColor="#b78e6c"/><stop offset=".54" stopColor="#997657"/><stop offset="1" stopColor="#705744"/></linearGradient></defs>
+{svgNodes(gradeDefs(0,time),"reportDefs")}<linearGradient id="reportWall" x2="0.9" y2="1"><stop stopColor={mixTone("#ead4aa","#d3d0ba",cool)}/><stop offset=".48" stopColor={mixTone("#bdb9a6","#a9b6b0",cool)}/><stop offset="1" stopColor={mixTone("#8e9d9a","#758b95",cool)}/></linearGradient><linearGradient id="reportFloor" x2="0" y2="1"><stop stopColor="#b78e6c"/><stop offset=".54" stopColor="#997657"/><stop offset="1" stopColor="#705744"/></linearGradient></defs>
 <rect width="540" height="960" fill="#72503f"/>
 <g transform={`translate(${270+dx} ${dy+340}) scale(${zoom}) translate(-270 -340)`}>
 <g filter="url(#roomSoft)"><rect x="-70" y="-30" width="700" height="600" fill="url(#reportWall)"/>
@@ -386,7 +384,7 @@ return <svg viewBox="0 0 540 960" width="100%" height="100%" style={{fontFamily:
  {contact(0,158,86,23,.7)}
 </g>)}
 </g>
-<ellipse cx="118" cy="194" rx="280" ry="310" fill="url(#roomSun)" opacity={.60-.30*cool}/>
+<defs><linearGradient id="school-window-ray" gradientUnits="userSpaceOnUse" x1="90" y1="110" x2="280" y2="480"><stop stopColor="#fff0c6" stopOpacity=".26"/><stop offset=".48" stopColor="#ffe2aa" stopOpacity=".12"/><stop offset="1" stopColor="#ffe2aa" stopOpacity="0"/></linearGradient><filter id="school-ray-feather" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="118" cy="194" rx="280" ry="310" fill="url(#roomSun)" opacity={.60-.30*cool}/><path data-light="window-school" d="M22 59L172 110L354 477L109 473Z" fill="url(#school-window-ray)" opacity={.62-.34*cool} filter="url(#school-ray-feather)"/>
 {person(fam?111:344,298,1.1,0,fam?1-turn:-.95,1-turn*.92,(fam?8:-9)*(1-turn)+sin(f*.13)*2)}
 {/* One continuous sleeve bends through the elbow. The cuff shares the wrist anchor. */}
 

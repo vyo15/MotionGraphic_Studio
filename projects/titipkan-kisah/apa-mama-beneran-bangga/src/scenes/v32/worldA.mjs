@@ -1,5 +1,6 @@
 import {softArm,groundedArm} from './softArm.mjs';
-import {softenRoom,windowLight,tableMaterial,foldedNapkin,fabricVolume,tissueHolder} from './depth.mjs';
+import {skinPalette,handSkinDefs,hijabFields,assignHijab,splitHijabFront} from './character-material.mjs';
+import {softenRoom,emotionalWindow,emotionalReceiver,tableMaterial,foldedNapkin,fabricVolume,tissueHolder} from './depth.mjs';
 import {familyPhoto} from './familyPhoto.mjs';
 import {pyAdd,pyMod,pyRound,pyMax,pyMin,pyLen,pySum,pyIndex,pyAt,pySlice,pyIn,pyRange,pyZip,pyEnumerate,pyMap,pyReversed,pySet,pySorted,degrees,fmt,pyReplace,replaceTorso,ease} from "./math.mjs";
 import * as b from "./props.mjs"; import * as old from "./face.mjs"; import {mama} from "./mama.mjs"; const r=b.r;
@@ -27,12 +28,12 @@ if(i>=10000){
  const settle=r(t,10.1,10.65);
  const emph=r(t,7.6,7.94)*(1-r(t,8.2,8.58))+.42*r(t,9.16,9.52)*(1-r(t,9.76,10.03)); const social=r(t,34.4,35.45)*(1-r(t,40.92,42.05));
  return mama({id:'m16'+f,person:'mama',hair:'bun',mood:'neutral',
- skin:'#ca987d',hairColor:'#4b3d35',shirt:memory?'#a08868':'#8f806b',
+ skin:skinPalette('mom')[1],hairColor:'#4b3d35',shirt:memory?'#a08868':'#8f806b',
  tilt:memory?-1-1.7*stern-3*avertHead:-1+1.5*interject-2.4*compare,turn:memory?-8+7*engage-9*avertHead:5+5*interject+11*compare,
  gaze:memory?-.12+.12*engage-.71*avert:.30+.48*interject+.24*compare-.30*r(t,41.5,42.5),
  depth:.95,blink:memory?(1-old.blink(t,.2))*(1-.93*stern):1-old.blink(t,.2),nod:memory?1.1*emph-1.2*settle:2.2*r(t,35.45,36.35)*(1-r(t,37,37.6)),breath:.08,sway:0,performance:memory?{engage,stern,settle,quietClose:true}:{engage:.35+.45*social,stern:.78*social,warmth:.18*(1-social),quietClose:true}},speak,memory ? .14+.47*stern+.1*settle : .25*social)
 }
-const t=i/30,u=r(t,8.7,10.5),speak=[[9.4,.2,.45],[10,.18,.42],[10.6,.21,.55],[11.2,.2,.4],[11.9,.24,.48],[12.5,.2,.4],[13.3,.22,.52],[14,.19,.35]].reduce((s,[c,w,a])=>s+Math.max(0,1-Math.abs(t-c)/w)*a,0);return mama({id:`m14${i}`,person:'mama',hair:'bun',mood:'neutral',skin:'#ca987d',hairColor:'#4b3d35',shirt:'#a08868',tilt:-1+2*u,turn:16*u,gaze:-.15+1.05*u,depth:.95,blink:1-old.blink(t,.2),nod:0,breath:0,sway:0},Math.min(.85,speak),0)}})};
+const t=i/30,u=r(t,8.7,10.5),speak=[[9.4,.2,.45],[10,.18,.42],[10.6,.21,.55],[11.2,.2,.4],[11.9,.24,.48],[12.5,.2,.4],[13.3,.22,.52],[14,.19,.35]].reduce((s,[c,w,a])=>s+Math.max(0,1-Math.abs(t-c)/w)*a,0);return mama({id:`m14${i}`,person:'mama',hair:'bun',mood:'neutral',skin:skinPalette('mom')[1],hairColor:'#4b3d35',shirt:'#a08868',tilt:-1+2*u,turn:16*u,gaze:-.15+1.05*u,depth:.95,blink:1-old.blink(t,.2),nod:0,breath:0,sway:0},Math.min(.85,speak),0)}})};
 
 function sleeve18(S,E,W,side,fill,kind,gesture=0){
  const radius=kind==='mama'?31:23;
@@ -42,17 +43,17 @@ function sleeve18(S,E,W,side,fill,kind,gesture=0){
     Shadow remains on the table receiver in room(), never behind the caption. */
 function memoryArm(S,E,W,C,side,fill,local,finish=false){
  const tension=r(local,2.19,2.58)*(1-r(local,4.93,5.4));
- return groundedArm(S,E,W,C,finish?33:31,'url(#'+fill+')','url(#skin12)',side,tension,0);
+ return groundedArm(S,E,W,C,finish?33:31,'url(#'+fill+')','url(#hand-mama-a)',side,tension,0);
 }
 function familyArm(S,E,W,C,side,fill,r0,lift=0){
- return groundedArm(S,E,W,C,r0,'url(#'+fill+')','url(#skin12)',side,.08,lift);
+ return groundedArm(S,E,W,C,r0,'url(#'+fill+')','url(#hand-'+fill.replace('shared18-','')+'-a)',side,.08,lift);
 }
 function familyPortrait(raw,kind,angle=0){
  const id='s03-'+kind+'-',hair='#4c4038',base=kind==='aunt'?'#c9987f':'#d0a087';
  const field=(name,cx,cy,r,colors)=>'<radialGradient id="'+id+name+'" gradientUnits="userSpaceOnUse" cx="'+cx+'" cy="'+cy+'" r="'+r+'" gradientTransform="rotate('+(-angle).toFixed(2)+' 0 0)">'+colors.map((c,i)=>'<stop offset="'+[0,.36,.68,1][i]+'" stop-color="'+c+'"/>').join('')+'</radialGradient>';
- const defs=field('hair',-33,-53,113,['#776353','#625044',hair,'#342d2b'])+field('skin',-28,-22,112,['#e4bb9f','#dcb094',base,'#ad7d69'])+field('neck',-18,58,58,['#d9ae92',base,'#b98b74','#956d5e'])+field('hijab',-42,-47,137,['#b9bfa9','#a4ad96','#889781','#657567']);
+ const defs=field('hair',-33,-53,113,['#776353','#625044',hair,'#342d2b'])+field('skin',-28,-22,112,['#e4bb9f','#dcb094',base,'#ad7d69'])+field('neck',-18,58,58,['#d9ae92',base,'#b98b74','#956d5e'])+hijabFields(id,'pink',angle);
  raw=raw.replace(/<path[^>]*stroke="#(?:b0a08b|9e7d64|d0d3b9)"[^>]*\/>/g,'').replaceAll('fill="url(#hair)"','fill="url(#'+id+'hair)"').replaceAll('fill="url(#skin2)"','fill="url(#'+id+'skin)"').replaceAll('fill="url(#skin)"','fill="url(#'+id+'neck)"').replaceAll('fill="url(#hijab)"','fill="url(#'+id+'hijab)"').replace(/stroke-opacity=".85"/g,'stroke-opacity=".70"').replace(/stroke-opacity=".61"/g,'stroke-opacity=".48"');
- return '<defs>'+defs+'</defs>'+raw;
+ return '<defs>'+defs+'</defs>'+assignHijab(raw,id);
 }
 function person(x,y,kind,t,mode,local){
 let cloth,look,sp,talk;
@@ -211,7 +212,8 @@ q=pyAdd(q,pyAdd(poly(rim,mode==="family"?"url(#s03-ceramic)":"#fff4df"),poly(rin
 return q;
 }
 (s="<rect width=\"540\" height=\"960\" fill=\"#e9dfcf\"/>");
-if(mode==="family")s+='<defs><radialGradient id="s03-fabriclight"><stop stop-color="#e7c5a2" stop-opacity=".24"/><stop offset=".52" stop-color="#e7c5a2" stop-opacity=".08"/><stop offset="1" stop-color="#e7c5a2" stop-opacity="0"/></radialGradient><radialGradient id="s03-fabricshade"><stop stop-color="#3e4246" stop-opacity=".24"/><stop offset=".5" stop-color="#3e4246" stop-opacity=".07"/><stop offset="1" stop-color="#3e4246" stop-opacity="0"/></radialGradient><linearGradient id="s03-wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b09a7e"/><stop offset=".48" stop-color="#a18a6b"/><stop offset="1" stop-color="#806c54"/></linearGradient><linearGradient id="s03-table-falloff" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55463d" stop-opacity=".02"/><stop offset=".35" stop-color="#55463d" stop-opacity=".22"/><stop offset=".72" stop-color="#55463d" stop-opacity=".38"/><stop offset="1" stop-color="#55463d" stop-opacity=".46"/></linearGradient><linearGradient id="s03-lap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#687a89"/><stop offset=".55" stop-color="#526475"/><stop offset="1" stop-color="#3b4c59"/></linearGradient><radialGradient id="s03-table-light"><stop stop-color="#f1dbb7" stop-opacity=".14"/><stop offset=".5" stop-color="#f1dbb7" stop-opacity=".09"/><stop offset="1" stop-color="#f1dbb7" stop-opacity="0"/></radialGradient><radialGradient id="s03-table-shade"><stop stop-color="#594c3b" stop-opacity=".23"/><stop offset=".52" stop-color="#594c3b" stop-opacity=".08"/><stop offset="1" stop-color="#594c3b" stop-opacity="0"/></radialGradient><linearGradient id="s03-edge"><stop stop-color="#9d7956"/><stop offset=".48" stop-color="#86674d"/><stop offset="1" stop-color="#6f5846"/></linearGradient><radialGradient id="s03-ceramic" cx=".23" cy=".18" r=".96"><stop stop-color="#f6ead5"/><stop offset=".48" stop-color="#d8c8ad"/><stop offset=".79" stop-color="#bcab95"/><stop offset="1" stop-color="#988b7b"/></radialGradient><radialGradient id="s03-coffee" cx=".24" cy=".26" r=".9"><stop stop-color="#b17f56"/><stop offset=".46" stop-color="#885d41"/><stop offset="1" stop-color="#5d4134"/></radialGradient><linearGradient id="s03-jar-glass"><stop stop-color="#e8e5d5" stop-opacity=".64"/><stop offset=".23" stop-color="#f2ead5" stop-opacity=".18"/><stop offset=".68" stop-color="#b7c1b6" stop-opacity=".12"/><stop offset="1" stop-color="#d6d9ca" stop-opacity=".62"/></linearGradient><radialGradient id="s03-jar-lid" cx=".26" cy=".2" r=".94"><stop stop-color="#be9b72"/><stop offset=".55" stop-color="#9a795b"/><stop offset="1" stop-color="#735741"/></radialGradient><radialGradient id="s03-cookie" cx=".25" cy=".2" r=".95"><stop stop-color="#dcb886"/><stop offset=".5" stop-color="#c59b66"/><stop offset="1" stop-color="#93704c"/></radialGradient><linearGradient id="s03-shoe"><stop stop-color="#766e61"/><stop offset=".6" stop-color="#524c45"/><stop offset="1" stop-color="#393635"/></linearGradient></defs>';
+s+='<defs>'+handSkinDefs('hand-mama-a','mom')+handSkinDefs('hand-sibling-a','brother')+handSkinDefs('hand-aunt-a','aunt')+'</defs>';
+if(mode==="family")s+='<defs><radialGradient id="s03-fabriclight"><stop stop-color="#e7c5a2" stop-opacity=".24"/><stop offset=".52" stop-color="#e7c5a2" stop-opacity=".08"/><stop offset="1" stop-color="#e7c5a2" stop-opacity="0"/></radialGradient><radialGradient id="s03-fabricshade"><stop stop-color="#3e4246" stop-opacity=".24"/><stop offset=".5" stop-color="#3e4246" stop-opacity=".07"/><stop offset="1" stop-color="#3e4246" stop-opacity="0"/></radialGradient><linearGradient id="s03-wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bca182"/><stop offset=".48" stop-color="#a98a69"/><stop offset="1" stop-color="#856a50"/></linearGradient><linearGradient id="s03-table-falloff" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55463d" stop-opacity=".02"/><stop offset=".35" stop-color="#55463d" stop-opacity=".22"/><stop offset=".72" stop-color="#55463d" stop-opacity=".38"/><stop offset="1" stop-color="#55463d" stop-opacity=".46"/></linearGradient><linearGradient id="s03-lap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#687a89"/><stop offset=".55" stop-color="#526475"/><stop offset="1" stop-color="#3b4c59"/></linearGradient><radialGradient id="s03-table-light"><stop stop-color="#f1dbb7" stop-opacity=".14"/><stop offset=".5" stop-color="#f1dbb7" stop-opacity=".09"/><stop offset="1" stop-color="#f1dbb7" stop-opacity="0"/></radialGradient><radialGradient id="s03-table-shade"><stop stop-color="#594c3b" stop-opacity=".23"/><stop offset=".52" stop-color="#594c3b" stop-opacity=".08"/><stop offset="1" stop-color="#594c3b" stop-opacity="0"/></radialGradient><linearGradient id="s03-edge"><stop stop-color="#9d7956"/><stop offset=".48" stop-color="#86674d"/><stop offset="1" stop-color="#6f5846"/></linearGradient><radialGradient id="s03-ceramic" cx=".23" cy=".18" r=".96"><stop stop-color="#f6ead5"/><stop offset=".48" stop-color="#d8c8ad"/><stop offset=".79" stop-color="#bcab95"/><stop offset="1" stop-color="#988b7b"/></radialGradient><radialGradient id="s03-coffee" cx=".24" cy=".26" r=".9"><stop stop-color="#b17f56"/><stop offset=".46" stop-color="#885d41"/><stop offset="1" stop-color="#5d4134"/></radialGradient><linearGradient id="s03-jar-glass"><stop stop-color="#e8e5d5" stop-opacity=".64"/><stop offset=".23" stop-color="#f2ead5" stop-opacity=".18"/><stop offset=".68" stop-color="#b7c1b6" stop-opacity=".12"/><stop offset="1" stop-color="#d6d9ca" stop-opacity=".62"/></linearGradient><radialGradient id="s03-jar-lid" cx=".26" cy=".2" r=".94"><stop stop-color="#be9b72"/><stop offset=".55" stop-color="#9a795b"/><stop offset="1" stop-color="#735741"/></radialGradient><radialGradient id="s03-cookie" cx=".25" cy=".2" r=".95"><stop stop-color="#dcb886"/><stop offset=".5" stop-color="#c59b66"/><stop offset="1" stop-color="#93704c"/></radialGradient><linearGradient id="s03-shoe"><stop stop-color="#766e61"/><stop offset=".6" stop-color="#524c45"/><stop offset="1" stop-color="#393635"/></linearGradient></defs>';
 s=pyAdd(s,poly([[(-2.4),0,8],[2.4,0,8],[2.4,2.8,8],[(-2.4),2.8,8]],"url(#wall15)"));
 s=pyAdd(s,poly([[(-2.4),0,pyAdd(zcam,0.06)],[2.4,0,pyAdd(zcam,0.06)],[2.4,0,8],[(-2.4),0,8]],"url(#floor15)"));
 for(z of pyRange(1,9)){
@@ -298,11 +300,11 @@ else s=pyAdd(s,poly([[pyAdd(a,0.09),1.94,7.865],[((c)-(0.09)),1.94,7.865],[((c)-
 }
 if(mode==="family"||mode==="memory"){
  const close=mode==="memory"?1:r(local,16.8,18.5);
- s=softenRoom(s,finish?2.3:mode==="family"?2.8:1.45+close*.7);
- const follow=mode==="memory"?1:r(local,6.68,9.39);
- const subject=mode==="memory"?-.51:.97-1.48*follow;
- s+=windowLight(mode==="family"?p(-1.30,1.90,7.92):p(subject,HEAD_Y,HEAD_Z),mode==="family"?.065:finish?.045:.105-.034*close);
+ const emotionalWarmth=mode==="family"?.72-.30*r(local,5.75,8):.32-.14*r(local,2.1,4.4);
+ s=softenRoom(s,finish?2.3:mode==="family"?2.8:1.45+close*.7,emotionalWarmth);
+ s+=emotionalWindow(p,{id:"room-key",window:[-2.04,-.56,1.31,2.49,7.935],target:[-.31,.76,6.43],energy:mode==="family"?.65:.42,warmth:emotionalWarmth,time:t,motes:0});
 }
+const hijabOverlays=[];
 for([x,kind] of (((mode==="memory"))?[pyAt(ACTORS,0)]:ACTORS)){
 ([X,Y]=p(x,HEAD_Y,HEAD_Z));
 (k=scale_at(x,HEAD_Y,HEAD_Z,pyAt(UNITS,kind)));
@@ -320,6 +322,7 @@ if(((kind==="mama"))){
 (body=("<g transform=\"translate(-180 -145)\">"+fmt(asset,"")+"</g>"));
 }else{
 (body=person(0,0,kind,t,mode,local));
+if(kind==="aunt"){const scarfLayer=splitHijabFront(body);const angle=mode==="family"?2.2*r(local,.7,2.4)-4.5*r(local,5.48,6.48):0;if(scarfLayer.front)hijabOverlays.push(`<g data-layer="hijab-front-occlusion" transform="translate(${fmt(X,"")} ${fmt(Y,"")}) scale(${fmt(k,"")}) rotate(${angle.toFixed(2)} 0 48)">${scarfLayer.front}</g>`);body=scarfLayer.base;}
 }
 for(lx of [((x)-(0.2)),pyAdd(x,0.16)]){
 for(lz of [7.02,7.43]){
@@ -361,7 +364,7 @@ s=pyAdd(s,pyAdd(ground(pyAdd(lx,0.025),0,pyAdd(lz,0.025),0.048,0.048),box(lx,pyA
 s=pyAdd(s,box(pyAdd(x0,0.065),((x1)-(0.065)),((ty)-(0.125)),((ty)-(0.04)),pyAdd(z0,0.06),pyAdd(z0,0.09),"#8b603e"));
 s=pyAdd(s,box(x0,x1,((ty)-(0.04)),ty,z0,z1,mode==="family"?"url(#s03-edge)":"#986942","#805435",mode==="family"?"url(#s03-wood)":"url(#wood14)"));
 if(mode==="family"){const plane=poly([[x0,ty,z0],[x1,ty,z0],[x1,ty,z1],[x0,ty,z1]],"white"),q=p(-.54,ty,6.42),size=scale_at(-.54,ty,6.42,1);s+='<defs><clipPath id="s03-table-clip">'+plane+'</clipPath></defs><g clip-path="url(#s03-table-clip)">'+poly([[x0,ty,z0],[x1,ty,z0],[x1,ty,z1],[x0,ty,z1]],"url(#s03-table-falloff)")+'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+size*.55+'" ry="'+size*.25+'" fill="url(#s03-table-light)"/><ellipse cx="'+p(.30,ty,6.87)[0]+'" cy="'+p(.30,ty,6.87)[1]+'" rx="'+size*.95+'" ry="'+size*.12+'" fill="url(#s03-table-shade)"/></g>';}
-if(mode==="family"||mode==="memory")s+=tableMaterial(poly,p,{id:"room-wood-detail",x0,x1,z0,z1,y:ty,weight:mode==="memory"?.84:1});
+if(mode==="family"||mode==="memory"){s+=tableMaterial(poly,p,{id:"room-wood-detail",x0,x1,z0,z1,y:ty,weight:mode==="memory"?.84:1});s+=emotionalReceiver(p,{id:"room-table-light",window:[-2.04,-.56,1.31,2.49,7.935],rect:[x0,x1,ty,z0,z1],projectPolygon:poly,energy:mode==="family"?.70:.48,warmth:mode==="family"?.72-.30*r(local,5.75,8):.32,dx:.75,dz:-.90});}
 if(mode==="family"){
  const ya=ty+.002,xa=x0+.10,xb=x1-.10,za=6.40,zb=6.63;
  const rect=(a,b,c,d,f)=>poly([[a,ya,c],[b,ya,c],[b,ya,d],[a,ya,d]],f);
@@ -388,10 +391,11 @@ if(mode==="family"&&side===1){ E=[E[0]+25*g,E[1]+68*g]; }
 if(mode==="family"){ s+='<g opacity="'+Math.pow(1-(side===1?g:0),2).toFixed(3)+'">'+poly(ring(ax+side*.145,.762,6.745,.056,.041),"url(#contact12)")+'</g>'; }else if((!(((g>0.1))&&((side===1))))){
 s=pyAdd(s,finish?poly(ring(ax+side*.130,.761,6.78,.049,.033),"url(#contact12)"):ground(ax+side*.17,.76,6.79,.056,.028));
 }
-s=pyAdd(s,pyAdd(pyAdd(("<g transform=\"translate("+fmt(X,(".3f"))+" "+fmt(Y,(".3f"))+") scale("+fmt(k,(".5f"))+")\">"),(mode==="memory"?memoryArm(S,E,W,p(ax+side*(finish?.116:.17),.76,finish?6.748:6.79).map((q,j)=>(q-(j===0?X:Y))/k),side,pyAdd("shared18-",kind),local,finish):mode==="family"?familyArm(S,E,W,p(ax+side*.14,.761,6.727).map((q,j)=>(q-(j===0?X:Y))/k),side,"shared18-"+kind,kind==="mama"?34:29,side===1?g:0):groundedArm(S,E,W,p(ax+side*.17,.76,6.79).map((q,j)=>(q-(j===0?X:Y))/k),kind==="mama"?31:23,"url(#shared18-"+kind+")","url(#skin12)",side,.12,side===1?g:0))),"</g>"));
+s=pyAdd(s,pyAdd(pyAdd(("<g transform=\"translate("+fmt(X,(".3f"))+" "+fmt(Y,(".3f"))+") scale("+fmt(k,(".5f"))+")\">"),(mode==="memory"?memoryArm(S,E,W,p(ax+side*(finish?.116:.17),.76,finish?6.748:6.79).map((q,j)=>(q-(j===0?X:Y))/k),side,pyAdd("shared18-",kind),local,finish):mode==="family"?familyArm(S,E,W,p(ax+side*.14,.761,6.727).map((q,j)=>(q-(j===0?X:Y))/k),side,"shared18-"+kind,kind==="mama"?34:29,side===1?g:0):groundedArm(S,E,W,p(ax+side*.17,.76,6.79).map((q,j)=>(q-(j===0?X:Y))/k),kind==="mama"?31:23,"url(#shared18-"+kind+")","url(#hand-"+kind+"-a)",side,.12,side===1?g:0))),"</g>"));
 }
 }
 }
+s+=hijabOverlays.join("");
 for([x,kind] of (((mode==="memory"))?[pyAt(ACTORS,0)]:ACTORS)){
 s=pyAdd(s,cup_at(pyAdd(x,finish?.255:0.075),mode==="memory"?(finish?6.91:6.83):6.64));
 }

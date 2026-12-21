@@ -99,3 +99,12 @@ export function chromaticMaterialTones(base,material,world,{saturation=1}={}){
 export function chromaticMaterialStops(p){
  return [{offset:0,color:p.highlight},{offset:.26,color:p.light},{offset:.54,color:p.base},{offset:.80,color:p.midShadow},{offset:1,color:p.form}];
 }
+
+/** Optional matte shoulder on selected authored diffuse world colors, after material/grade.
+ * Not a global grade, white-point calibration, caption/UI filter or emissive control.
+ * Smooth monotonic L shoulder; exact low-tone and zero-amount identity. */
+export function matteMaterialHighlight(color,{start=.78,amount=.18}={}){
+ const [L,a,b]=toLab(color),edge=clamp(finite(start,'matte shoulder start'),.5,.98),strength=clamp(finite(amount,'matte shoulder amount'),0,.5);
+ if(strength===0||L<=edge)return color;
+ return labHex([L-strength*(L-edge)**2/(1-edge),a,b]);
+}

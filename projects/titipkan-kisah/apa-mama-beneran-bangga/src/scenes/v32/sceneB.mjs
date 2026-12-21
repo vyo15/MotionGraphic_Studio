@@ -1,11 +1,12 @@
 import {softArm,groundedArm} from './softArm.mjs';
-import {softenRoom,windowLight,tableMaterial,foldedNapkin,fabricVolume,tissueHolder} from './depth.mjs';
+import {skinPalette,handSkinDefs,hijabFields,assignHijab,splitHijabFront} from './character-material.mjs';
+import {softenRoom,emotionalWindow,emotionalReceiver,warmSteam,tableMaterial,foldedNapkin,fabricVolume,tissueHolder} from './depth.mjs';
 import {familyPhoto} from './familyPhoto.mjs';
 import {pyAdd,pyMod,pyRound,pyMax,pyMin,pyLen,pySum,pyIndex,pyAt,pySlice,pyIn,pyRange,pyZip,pyEnumerate,pyMap,pyReversed,pySet,pySorted,degrees,fmt,pyReplace,replaceTorso,ease} from "./math.mjs";
 import * as b from "./props.mjs"; import {mama} from "./mama.mjs"; const r=b.r;const v={b};
 const PAL={"world": {"direction": {"x": 0.8619342151577696, "y": -0.5070201265633939}, "key": "#f8e4ca", "shade": "#604638", "bounce": "#c7a785", "strength": 0.9, "fill": 0.24, "spread": 0.5}, "wood": {"base": "#bd8959", "highlight": "#ca9d71", "form": "#a97b53", "occlusion": "#956c4b", "contactOpacity": 0.20872800000000002}, "cabinet": {"base": "#aa7850", "highlight": "#bb8f6a", "form": "#9a6f4d", "occlusion": "#8a6246", "contactOpacity": 0.20872800000000002}, "fabric": {"base": "#d6bda0", "highlight": "#dcc4a8", "form": "#b79c84", "occlusion": "#a38a73", "contactOpacity": 0.20872800000000002}, "ceramic": {"base": "#eadac4", "highlight": "#efdec6", "form": "#c1ae9a", "occlusion": "#ae9a88", "contactOpacity": 0.20872800000000002}, "shadow": {"dx": 0.025858026454733087, "dy": -0.015210603796901818, "blur": 0.006437499999999999, "contactOpacity": 0.084375, "castOpacity": 0.092637, "color": "#604638"}};
 // Acting: social praise warms briefly; after the narrator asks, the smile settles into ambiguity.
-const AS=new Proxy({}, {get:(_,id)=>{const i=Number(id),t=i/30,side=r(t,9.98,11.09)*(1-r(t,13.37,14.54)),warm=r(t,5.82,7.58),warmth=warm*(.72+.25*r(t,10.05,11.8)*(1-r(t,14.15,16.1))-.30*r(t,16.3,18.6)-.16*r(t,20.1,23.6)),eyeSide=r(t,9.48,10.45)*(1-r(t,12.95,14.0)),nod=2.5*r(t,12.2,12.52)*(1-r(t,12.52,13.1)),blink=Math.min(1,pulses(t,[[3.8,.12,1],[7.5,.11,1],[11.8,.11,1],[16.4,.12,1],[21.6,.11,1],[25.92,.15,1]])),speak=pulses(t,[[5.7,.20,.32],[6.1,.23,.40],[6.65,.18,.28],[7.02,.20,.35],[11,.22,.50],[11.48,.20,.32],[12,.23,.46],[12.55,.22,.35],[13.02,.23,.46],[13.55,.20,.30],[14.1,.20,.25]]);return mama({id:`m23${i}`,person:'mama',hair:'bun',mood:warm>.5?'smile':'neutral',skin:'#d5a183',hairColor:'#4b3d35',shirt:'#a88c70',tilt:-3+7*side,turn:2+20*side-4*r(t,13.32,14.4)+5*r(t,18.1,19.2)*(1-r(t,22.5,24.3)),gaze:.06+.83*eyeSide-.13*r(t,16.3,17.3)*(1-r(t,18.8,19.9))-.36*r(t,19.7,23.2),depth:1,blink,nod,breath:.10+.04*Math.sin(t*1.85),sway:0,performance:{engage:.28+.48*eyeSide,stern:.04+.14*r(t,16.7,19.1),warmth}},speak,-.94*warmth)}});
+const AS=new Proxy({}, {get:(_,id)=>{const i=Number(id),t=i/30,side=r(t,9.98,11.09)*(1-r(t,13.37,14.54)),warm=r(t,5.82,7.58),warmth=warm*(.72+.25*r(t,10.05,11.8)*(1-r(t,14.15,16.1))-.30*r(t,16.3,18.6)-.16*r(t,20.1,23.6)),eyeSide=r(t,9.48,10.45)*(1-r(t,12.95,14.0)),nod=2.5*r(t,12.2,12.52)*(1-r(t,12.52,13.1)),blink=Math.min(1,pulses(t,[[3.8,.12,1],[7.5,.11,1],[11.8,.11,1],[16.4,.12,1],[21.6,.11,1],[25.92,.15,1]])),speak=pulses(t,[[5.7,.20,.32],[6.1,.23,.40],[6.65,.18,.28],[7.02,.20,.35],[11,.22,.50],[11.48,.20,.32],[12,.23,.46],[12.55,.22,.35],[13.02,.23,.46],[13.55,.20,.30],[14.1,.20,.25]]);return mama({id:`m23${i}`,person:'mama',hair:'bun',mood:warm>.5?'smile':'neutral',skin:skinPalette('mom')[1],hairColor:'#4b3d35',shirt:'#a88c70',tilt:-3+7*side,turn:2+20*side-4*r(t,13.32,14.4)+5*r(t,18.1,19.2)*(1-r(t,22.5,24.3)),gaze:.06+.83*eyeSide-.13*r(t,16.3,17.3)*(1-r(t,18.8,19.9))-.36*r(t,19.7,23.2),depth:1,blink,nod,breath:.10+.04*Math.sin(t*1.85),sway:0,performance:{engage:.28+.48*eyeSide,stern:.04+.14*r(t,16.7,19.1),warmth}},speak,-.94*warmth)}});
 
 function pulses(t,keys){
 return pySum((()=>{const __out=[];for(const [c,w,a] of keys){__out.push(((pyMax(0,((1)-(((Math.abs(((t)-(c))))/(w))))))*(a)));}return __out;})());
@@ -129,6 +130,7 @@ out+='<polyline points="'+rim+'" fill="none" stroke="#fff9e9" opacity=".69" stro
 return out;
 }
 (s="<rect width=\"540\" height=\"960\" fill=\"#e4d3bc\"/>");
+s+='<defs>'+handSkinDefs('hand-present-mama','mom')+handSkinDefs('hand-present-aunt','aunt')+hijabFields('syari-present-','lilac')+'</defs>';
 function field(id,a,b,stops){
 let A,B;
 (A=p(...a));
@@ -182,6 +184,7 @@ s=pyAdd(s,box(pyAdd(((x)-(0.15)),((j)*(0.13))),pyAdd(((x)-(0.108)),((j)*(0.13)))
 }
 (layers=[]);
 (hands=[]);
+const hijabOverlays=[];
 slide=.87*r(t,4.54,5.49)+.13*r(t,5.87,6.22);
 (withdraw=r(t,6.27,7.12));
 (cupx=-.16-.04*slide);
@@ -193,7 +196,7 @@ for([x,z,kind] of actors){
 (oy=((ay)-(((35)*(k)))));
 if(((kind==="mama"))){
 (fill=("url(#m23-armcloth)"));
-(skin=("url(#m23"+fmt(i,"")+"-skin)"));
+(skin="url(#hand-present-mama)");
 (asset=pyAt(AS,i));
 (stops="<stop stop-color=\"#c2a587\"/><stop offset=\".54\" stop-color=\"#ad8c6c\"/><stop offset=\"1\" stop-color=\"#8c7058\"/>");
 (asset=pyReplace(asset,("fill=\"url(#m23"+fmt(i,"")+"-cloth)\""),"fill=\"url(#m23-localcloth)\""));
@@ -213,7 +216,7 @@ E2=[S2[0]+(19+32*g)*k,S2[1]+.57*(W2[1]-S2[1])+82*k*g];
 ([a2,h2]=softArm(S2,E2,W2,((30)*(k)),fill,skin,1,g));
 asset=fabricVolume(asset,"present-fabric-mama",true);
 layers.push(`<g transform="translate(${ox} ${oy}) scale(${k})">${asset}</g>`);
-hands.push([withdraw>.94?groundedArm(S1,E1,W1,p(x-.19,.761,1.047),31*k,fill,skin,-1,.12):a1+h1,groundedArm(S2,E2,W2,p(x+.19,.761,1.047),30*k,fill,skin,1,.10,g)]);
+hands.push([withdraw>.94?groundedArm(S1,E1,W1,p(x-.19,.761,1.047),31*k,fill,skin,-1,.12):h1+a1,groundedArm(S2,E2,W2,p(x+.19,.761,1.047),30*k,fill,skin,1,.10,g)]);
 }else{
 (kk=((k)*(1.3)));
 (center=[ax,pyAdd(ay,((102)*(k)))]);
@@ -223,34 +226,39 @@ hands.push([withdraw>.94?groundedArm(S1,E1,W1,p(x-.19,.761,1.047),31*k,fill,skin
 const auntStops='<stop stop-color="#b2a3bd"/><stop offset=".52" stop-color="#887391"/><stop offset="1" stop-color="#62516e"/>';
 s+='<defs><linearGradient id="present-aunt-torso" gradientUnits="userSpaceOnUse" x1="-82" y1="75" x2="80" y2="263">'+auntStops+'</linearGradient><linearGradient id="present-aunt-arm" gradientUnits="userSpaceOnUse" x1="'+(center[0]-82*kk)+'" y1="'+(center[1]+nod+75*kk)+'" x2="'+(center[0]+80*kk)+'" y2="'+(center[1]+nod+263*kk)+'">'+auntStops+'</linearGradient></defs>';
 
-(face=pyReplace(pyReplace(v.b.old.face("aunt",t,.28+.25*respond,pulses(t,[[8.5,0.2,0.35],[8.94,0.22,0.4],[9.38,0.18,0.35]]),look,{focus:.28+.50*respond,tension:.03,warmth:.28+.48*respond}),"url(#hijab)","url(#aunt23)"),"#d0d3b9","#c8b4cf"));
+(face=assignHijab(v.b.old.face("aunt",t,.28+.25*respond,pulses(t,[[8.5,0.2,0.35],[8.94,0.22,0.4],[9.38,0.18,0.35]]),look,{focus:.28+.50*respond,tension:.03,warmth:.28+.48*respond}),"syari-present-"));
+const scarfLayer=splitHijabFront(face);
+if(scarfLayer.front)hijabOverlays.push(`<g data-layer="hijab-front-occlusion" transform="translate(${fmt(pyAt(center,0),".2f")} ${fmt(pyAdd(pyAt(center,1),nod),".2f")}) scale(${fmt(kk,".4f")})">${scarfLayer.front}</g>`);
+face=scarfLayer.base;
 layers.push(("<g transform=\"translate("+fmt(pyAt(center,0),(".2f"))+" "+fmt(pyAdd(pyAt(center,1),nod),(".2f"))+") scale("+fmt(kk,(".4f"))+")\"><path d=\"M-27 83Q-65 86-78 112Q-91 155-78 263H80Q91 154 78 112Q65 86 27 83Z\" fill=\"url(#present-aunt-torso)\"/>"+fmt(face,"")+"</g>"));
 (S1=[((ax)-(((52)*(kk)))),pyAdd(pyAdd(pyAt(center,1),nod),((120)*(kk)))]);
 (S2=[pyAdd(ax,((52)*(kk))),pyAdd(pyAdd(pyAt(center,1),nod),((120)*(kk)))]);
 (W1=p(x-.12,.79,1.10));
 (W2=p(x+.14,.79,1.10));
 (W1=[((pyAt(W1,0))-(((((30)*(kk)))*(respond)))),((pyAt(W1,1))-(((((42)*(kk)))*(respond))))]);
-([a1,h1]=softArm(S1,[((pyAt(S1,0))-(((10)*(kk)))),pyAdd(pyAt(S1,1),((58)*(kk)))],W1,((21)*(kk)),"url(#present-aunt-arm)","url(#skin23)",-1));
-([a2,h2]=softArm(S2,[pyAdd(pyAt(S2,0),((12)*(kk))),pyAdd(pyAt(S2,1),((62)*(kk)))],W2,((21)*(kk)),"url(#present-aunt-arm)","url(#skin23)",1));
+([a1,h1]=softArm(S1,[((pyAt(S1,0))-(((10)*(kk)))),pyAdd(pyAt(S1,1),((58)*(kk)))],W1,((21)*(kk)),"url(#present-aunt-arm)","url(#hand-present-aunt)",-1));
+([a2,h2]=softArm(S2,[pyAdd(pyAt(S2,0),((12)*(kk))),pyAdd(pyAt(S2,1),((62)*(kk)))],W2,((21)*(kk)),"url(#present-aunt-arm)","url(#hand-present-aunt)",1));
 // Each sleeve is emitted only in the hands pass, connected at the shoulder.
-hands.push([groundedArm(S1,[S1[0]-10*kk,S1[1]+58*kk],W1,p(x-.12,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#skin23)",-1,.08,respond),groundedArm(S2,[S2[0]+12*kk,S2[1]+62*kk],W2,p(x+.14,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#skin23)",1,.06)]);
+hands.push([groundedArm(S1,[S1[0]-10*kk,S1[1]+58*kk],W1,p(x-.12,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#hand-present-aunt)",-1,.08,respond),groundedArm(S2,[S2[0]+12*kk,S2[1]+62*kk],W2,p(x+.14,.76,1.095),21*kk,"url(#present-aunt-arm)","url(#hand-present-aunt)",1,.06)]);
 }
 }
 const closeFocus=1-r(t,2.02,3.65)+r(t,19.88,21.1)*(1-r(t,21.8,23.85));
-s=softenRoom(s,1.38+closeFocus*1.14);
-const auntFocus=r(t,8.78,10.52)*(1-r(t,11.07,13.24));
-s+=windowLight(p(-.12+.81*auntFocus,1.43,1.32+.11*auntFocus),(.055+.05*r(t,5.65,7.4))*(1-.65*closeFocus));
+const care=r(t,4.54,7.51)*(1-r(t,12.5,19.4));
+const warmth=.43+.31*care-.20*r(t,17.8,21.2);
+s=softenRoom(s,1.38+closeFocus*1.14,warmth);
+s+=emotionalWindow(p,{id:"present-key",window:[-1.56,-.49,1.30,2.33,2.63],target:[-.24,.76,.91],energy:.50+.20*care,warmth,time:t,motes:.16*care});
 s+=layers.join("");
 s=pyAdd(s,pyAdd(box((-0.79),(-0.72),0,0.72,0.33,0.41,"#795138","#68432e","#a2714b"),box(1.0,1.07,0,0.72,0.33,0.41,"#795138","#68432e","#a2714b")));
 s=pyAdd(s,box((-0.85),1.13,0.715,0.76,0.26,1.13,"#895b3d","#714a34","url(#table24)"));
 const matteWeight=.43*(1-r(t,23.3,25.0));
 if(matteWeight>0){
  const surface=poly([[-.85,.762,.26],[1.13,.762,.26],[1.13,.762,1.13],[-.85,.762,1.13]],"url(#s04-table-matte)");
- s+='<defs><linearGradient id="s04-table-matte" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bea88b"/><stop offset=".46" stop-color="#9c8166"/><stop offset="1" stop-color="#72614f"/></linearGradient></defs><g opacity="'+matteWeight.toFixed(3)+'">'+surface+'</g>';
+ s+='<defs><linearGradient id="s04-table-matte" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8aa85"/><stop offset=".46" stop-color="#a78664"/><stop offset="1" stop-color="#78634c"/></linearGradient></defs><g opacity="'+matteWeight.toFixed(3)+'">'+surface+'</g>';
 }
 
 const detailWeight=1-r(t,23.3,25.0);
 if(detailWeight>.001)s+=tableMaterial(poly,p,{id:"present-wood-detail",x0:-.85,x1:1.13,z0:.26,z1:1.13,y:.76,weight:detailWeight});
+s+=emotionalReceiver(p,{id:"present-table-light",window:[-1.56,-.49,1.30,2.33,2.63],rect:[-.85,1.13,.76,.26,1.13],projectPolygon:poly,energy:.54+.17*care,warmth,dx:.68,dz:-1.15});
 s=pyAdd(s,wallrect((-0.85),1.13,0.752,0.76,0.259,"#dfb68a"));
 for(j of pyRange(16)){
 (x0=pyAdd((-0.81),((pyMod(j,4))*(0.15))));
@@ -265,7 +273,9 @@ s+=ground(-.31,.76,1.06,.052,.042,.24*withdraw)+ground(.07,.76,1.06,.052,.042,.2
 for(pair of hands){
 s=pyAdd(s,(pair).join(""));
 }
+s+=hijabOverlays.join("");
 s+=cup(cupx,cupz)+cup(.68,1.01,-1);
+s+=warmSteam(p,{id:"present-tea-steam",center:[cupx,.844,cupz],time:t,energy:.45*r(t,4.54,7.51)*(1-r(t,9,12))});
 if(detailWeight>.001)s+='<g opacity="'+detailWeight+'">'+tissueHolder(poly,p,{id:"present-tissue",x:.32,z:.78,y:.76,w:.20,d:.115,h:.061})+'</g>';
 if(detailWeight>.001)s+='<g opacity="'+detailWeight+'">'+foldedNapkin(poly,p,{id:"present-napkin",x:-.48,z:.79,y:.76,w:.19,d:.13,color:"#b9aa93"})+'</g>';
 s=pyAdd(s,pyAdd(pyAdd(pyAdd(pyAdd(ground(0.45,0.76,1.007,0.105,0.095,0.36),poly(ring(0.44,0.761,1.012,0.088,0.088),"#bda78d")),poly(ring(0.44,0.768,1.012,0.087,0.087),"#e9ddc6")),poly(ring(0.44,0.77,1.012,0.075,0.075),"#f6ebd7")),poly(ring(0.44,0.771,1.012,0.059,0.059),"#e5d4b9")));

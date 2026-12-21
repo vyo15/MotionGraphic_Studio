@@ -18,3 +18,6 @@ export function gradeMaterialColor(base:string,options?:MaterialGrade):string;
 export type ChromaticTones={highlight:string;light:string;base:string;midShadow:string;form:string;occlusion:string;bounce:string;contactOpacity:number};
 export function chromaticMaterialTones(base:string,material:Material,world:Partial<WorldLight>,options?:{saturation?:number}):ChromaticTones;
 export function chromaticMaterialStops(p:ChromaticTones):{offset:number;color:string}[];
+
+/** Optional soft lightness shoulder for selected diffuse solid stops, not captions/UI/pixels. */
+export function matteMaterialHighlight(color:string,options?:{start?:number;amount?:number}):string;
