@@ -146,3 +146,14 @@ Temuan frame lama: F244/F512 mother head terlalu dominan dan bekal statis, F929/
 
 ## POV audit v3
 S01/S07: laundry work traces, soap container and cloth contact at basin; schoolbook safely on shelf, not near wet insert. S02/03: school sign/classroom recess/desk notebook, uniform collars and peripheral peers continuous; denial processing held until end of silent beat before retract, subtle gaze and shoulder. S04: quiet return insert with tight box shadow and small plate, no invented dialogue. S05: lived-in home laundry trace and child notebook on near edge. S06: same school doorway and empty gate, then grounded monitor depth and keyboard at work. S07: adult context, laundry memory and return to held face. S08/09 unchanged.
+
+
+## Connected story revision DRAFT
+- S01: REVEAL motivasi sebelum eksposisi: close statis wajah ibu sesudah penyangkalan (F0–126), cut ke kain dalam air F127. Gaze, bekal, bangku sekolah sama dengan S03, bukan kejadian tambahan.
+- S02: kembali ke awal kejadian, medium eye-line tetap, Ibu sedikit settle menuju posisi bersama bekal. Figuran di pinggir, tidak menyatakan mereka mengejek. Ledge dan tas tetap.
+- S03: pertahankan medium sampai kutipannya selesai (F516), cut perhatian ke close F517 selama jeda. Grip/ledge/box sama, tidak ada zoom. Fokus wajah, lalu tatapan turun dan box ditarik, tanpa tear rekaan.
+- S04: insert bekal di meja rumah dari exact set S05, posisi box tetap (370,606) dan same wood surface. F849 cut lebar ke ibu duduk, bukan prop pindah tempat.
+- S05: torso dan kursi tertopang, tangan tidak dipaksakan ke foreground. Cut statis mendekat saat jawaban Ibu F1067. Pencahayaan malam sama.
+- S06: bench sekolah yang sama kosong, pintu kelas dan notebook tetap; cut masa dewasa F1344 ke workstation.
+- S07: Ibu versi tua di lokasi rumah yang sama pada hari berbeda; insert tangan/kain F1596, establishing ruang cuci dan buku F1683, kembali close tatapan Ibu F1759. Tidak mengarang cucu ataupun ejekan. S08/S09 memakai Lunch geometry yang sama, cover/brand fade tetap.
+- Risk frames candidate: 0,65,126,127,150,188,189,233,266,319,409,455,456,517,545,630,758,759,848,849,1066,1067,1142,1217,1218,1343,1344,1421,1422,1595,1596,1682,1683,1758,1759,1838,1839,1892,1928,1929,2003.

@@ -1,108 +1,636 @@
 {
   "schemaVersion": 1,
   "status": "review",
-  "notes": "D2 lokal dan room-tone yang sah bila tersedia; tidak ada VO atau musik sumber.",
+  "notes": "POV audio DRAFT; environmental asset gaps explicit. D2 unchanged; no VO or reference audio.",
   "cues": [
     {
-      "id": "omit-s01",
+      "id": "front-gathering-bed",
       "scene": "S01",
-      "action": "ambang tanpa bunyi pintu",
+      "action": "Suasana acara jauh dari jalur samping dan kaca",
       "impactFrame": 0,
       "startFrame": 0,
-      "endFrame": 0,
-      "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "endFrame": 149,
+      "status": "ready",
       "motionSound": {
         "target": "S01 - Ambang pintu",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Walla CC0 difilter ketat, sumber ruangan jauh dari posisi narator; turunkan lagi 8 dB. Belum ada listening/VO aktual."
+      },
+      "file": "audio/sfx/ojol-walla-front.wav",
+      "gainDb": -8,
+      "assetId": "ojol-walla-front",
+      "assetSha256": "42c08f481b106e252dc981132c9b9fb9a43ddbe174faddae41e6cc5dee24d20b",
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "ambience"
+        ],
+        "intensity": "subtle"
       }
     },
     {
-      "id": "omit-s02",
+      "id": "front-helmet-contact",
+      "scene": "S01",
+      "action": "Helm ditopang sambil melangkah",
+      "impactFrame": 30,
+      "startFrame": 30,
+      "endFrame": 30,
+      "status": "omit",
+      "reason": "Helm tidak berbenturan, tidak menambah efek ketuk dekoratif; langkah memakai cue footfall tersendiri.",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Helm tidak berbenturan, tidak menambah efek ketuk dekoratif; langkah memakai cue footfall tersendiri."
+      }
+    },
+    {
+      "id": "ojol-s01-footfall-1",
+      "scene": "S01",
+      "action": "Kontak telapak kaki kiri F6",
+      "impactFrame": 6,
+      "startFrame": 5,
+      "endFrame": 14,
+      "status": "ready",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Kontak sinkron dengan data S01_FOOTFALLS; rekaman sepatu ubin, transien terukur, audition pendengaran pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-1.wav",
+      "gainDb": -9,
+      "assetId": "ojol-s01-footfall-1",
+      "assetSha256": "cb527708dfeabe701bd31bdf261f1cf4bb60aa336fb2c664228518a73efb5c54",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "ojol-s01-footfall-2",
+      "scene": "S01",
+      "action": "Kontak telapak kaki kanan F22",
+      "impactFrame": 22,
+      "startFrame": 21,
+      "endFrame": 30,
+      "status": "ready",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Kontak sinkron dengan data S01_FOOTFALLS; rekaman sepatu ubin, transien terukur, audition pendengaran pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-2.wav",
+      "gainDb": -9,
+      "assetId": "ojol-s01-footfall-2",
+      "assetSha256": "919535715eddb49d3480c1dd6eaf9f9f1a4c3bd359d8652879f4fdf857884f7d",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "ojol-s01-footfall-3",
+      "scene": "S01",
+      "action": "Kontak telapak kaki kiri F38",
+      "impactFrame": 38,
+      "startFrame": 37,
+      "endFrame": 46,
+      "status": "ready",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Kontak sinkron dengan data S01_FOOTFALLS; rekaman sepatu ubin, transien terukur, audition pendengaran pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-3.wav",
+      "gainDb": -9,
+      "assetId": "ojol-s01-footfall-3",
+      "assetSha256": "2a673c9431e8ab623682dea76040efeaa28dd982412f8af1dbba908fe18ed9d9",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "ojol-s01-footfall-4",
+      "scene": "S01",
+      "action": "Kontak telapak kaki kanan F54",
+      "impactFrame": 54,
+      "startFrame": 53,
+      "endFrame": 62,
+      "status": "ready",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Kontak sinkron dengan data S01_FOOTFALLS; rekaman sepatu ubin, transien terukur, audition pendengaran pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-4.wav",
+      "gainDb": -9,
+      "assetId": "ojol-s01-footfall-4",
+      "assetSha256": "3a327d44f1eaec9ebbcebd75a68ca0b9e437d8d06064cdd8c8193a4331a15924",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "ojol-s01-footfall-5",
+      "scene": "S01",
+      "action": "Tumpuan terakhir dan mulai pivot F69",
+      "impactFrame": 69,
+      "startFrame": 68,
+      "endFrame": 77,
+      "status": "ready",
+      "motionSound": {
+        "target": "S01 - Ambang pintu",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Kontak sinkron dengan data S01_FOOTFALLS; rekaman sepatu ubin, transien terukur, audition pendengaran pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-5.wav",
+      "gainDb": -10,
+      "assetId": "ojol-s01-footfall-5",
+      "assetSha256": "097641eed6b6be9127daaac904bac16b7b123520641ee1ab2b332172381e0ea0",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "inside-gathering-bed",
       "scene": "S02",
-      "action": "kedatangan tanpa audio sumber",
+      "action": "Suasana acara teredam - inside",
       "impactFrame": 150,
       "startFrame": 150,
-      "endFrame": 150,
-      "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "endFrame": 482,
+      "status": "ready",
       "motionSound": {
         "target": "S02 - Rumah acara",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Penilaian listening belum dilakukan."
+      },
+      "file": "audio/sfx/ojol-walla-inside.wav",
+      "gainDb": 0,
+      "assetId": "ojol-walla-inside",
+      "assetSha256": "353fb7baa8d6e2e2850f47bd95edcfd946516326a5ed8f24899f9a131e028c5b",
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "ambience"
+        ],
+        "intensity": "subtle"
       }
     },
     {
-      "id": "omit-s03",
+      "id": "cup-return-contact",
+      "scene": "S02",
+      "action": "Cangkir kembali ke permukaan setelah gerak tamu",
+      "impactFrame": 280,
+      "startFrame": 280,
+      "endFrame": 280,
+      "status": "omit",
+      "reason": "Frame kontak dan material meja harus dibuktikan. Jangan pakai suara cangkir pecah atau pop.",
+      "assetGap": true,
+      "motionSound": {
+        "target": "S02 - Rumah acara",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Frame kontak dan material meja harus dibuktikan. Jangan pakai suara cangkir pecah atau pop."
+      }
+    },
+    {
+      "id": "side-occlusion",
       "scene": "S03",
-      "action": "pintu belakang sebagai orientasi",
+      "action": "Suasana acara teredam - threshold",
       "impactFrame": 483,
       "startFrame": 483,
-      "endFrame": 483,
-      "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "endFrame": 549,
+      "status": "ready",
       "motionSound": {
         "target": "S03 - Pintu belakang",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Penilaian listening belum dilakukan."
+      },
+      "file": "audio/sfx/ojol-walla-threshold.wav",
+      "gainDb": 0,
+      "assetId": "ojol-walla-threshold",
+      "assetSha256": "1cbefea8dba064a28f56bace3f4543a76e9e7007b86e76671e1c5cf53fbd5098",
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "ambience"
+        ],
+        "intensity": "subtle"
       }
     },
     {
-      "id": "omit-s04",
+      "id": "side-walla-extra",
+      "scene": "S03",
+      "action": "Suasana acara teredam - side",
+      "impactFrame": 550,
+      "startFrame": 550,
+      "endFrame": 654,
+      "status": "ready",
+      "motionSound": {
+        "target": "S03 - Pintu belakang",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Penilaian listening belum dilakukan."
+      },
+      "file": "audio/sfx/ojol-walla-side.wav",
+      "gainDb": 0,
+      "assetId": "ojol-walla-side",
+      "assetSha256": "cc659fc22d99d3a6cf721686ef6c9b689999743c156811806de620aac594a917",
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "ambience"
+        ],
+        "intensity": "subtle"
+      }
+    },
+    {
+      "id": "route-footsteps",
+      "scene": "S03",
+      "action": "Lintasan samping: satu atau dua tumpuan sepatu bila terbaca",
+      "impactFrame": 579,
+      "startFrame": 579,
+      "endFrame": 579,
+      "status": "omit",
+      "reason": "Potongan POV tidak otomatis membuktikan tumpuan atau material; jangan gunakan langkah berulang sembarang.",
+      "assetGap": true,
+      "motionSound": {
+        "target": "S03 - Pintu belakang",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Potongan POV tidak otomatis membuktikan tumpuan atau material; jangan gunakan langkah berulang sembarang."
+      }
+    },
+    {
+      "id": "rear-occlusion",
+      "scene": "S03",
+      "action": "Suasana acara teredam - rear",
+      "impactFrame": 655,
+      "startFrame": 655,
+      "endFrame": 770,
+      "status": "ready",
+      "motionSound": {
+        "target": "S03 - Pintu belakang",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Penilaian listening belum dilakukan."
+      },
+      "file": "audio/sfx/ojol-walla-rear.wav",
+      "gainDb": 0,
+      "assetId": "ojol-walla-rear",
+      "assetSha256": "d7fcbab53e867c4d554ad87d5d62a4875be64ca548d98706c1fd4e8e11ec2fb1",
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "ambience"
+        ],
+        "intensity": "subtle"
+      }
+    },
+    {
+      "id": "kitchen-empty-room",
       "scene": "S04",
-      "action": "jeda setelah interupsi",
+      "action": "Dapur belakang hening menunggu",
       "impactFrame": 771,
       "startFrame": 771,
-      "endFrame": 771,
-      "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "endFrame": 1169,
+      "status": "ready",
       "motionSound": {
         "target": "S04 - Percakapan dapur",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Rekaman room tone dipotong per scene dengan tail dan gain yang tercatat; pasang sangat rendah, bukan suara aktivitas, dialog, atau bukti kejadian."
+      },
+      "file": "audio/sfx/ojol-kitchen-housetone.wav",
+      "gainDb": -8,
+      "assetId": "ojol-kitchen-housetone",
+      "assetSha256": "a40794164a2764f636979c5d7ae9c021fd2aa2a0f43277efefdeb0ca899519ae",
+      "source": {
+        "kind": "real-recording",
+        "title": "Sound Atmosphere in a House",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/sound-atmosphere-in-a-house-s2458.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "2458.wav",
+        "originalFile": "production/sfx-originals/2458.wav",
+        "originalSha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843",
+        "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "room-tone"
+        ],
+        "intensity": "subtle"
       }
     },
     {
-      "id": "omit-s05",
+      "id": "kitchen-entry-steps",
+      "scene": "S04",
+      "action": "Tamu memasuki ruang belakang",
+      "impactFrame": 857,
+      "startFrame": 857,
+      "endFrame": 857,
+      "status": "omit",
+      "reason": "Hanya satu langkah ringan bila tumpuan jelas dan cue rekaman cocok; posisi masuk saja tidak membuktikan kontak.",
+      "assetGap": true,
+      "motionSound": {
+        "target": "S04 - Percakapan dapur",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Hanya satu langkah ringan bila tumpuan jelas dan cue rekaman cocok; posisi masuk saja tidak membuktikan kontak."
+      }
+    },
+    {
+      "id": "kitchen-interrupt-space",
+      "scene": "S04",
+      "action": "Jaga pertanyaan dan interupsi tetap depan",
+      "impactFrame": 964,
+      "startFrame": 964,
+      "endFrame": 964,
+      "status": "omit",
+      "reason": "Tanpa aksen, voice proxy atau efek tekan; ucapan harus tetap menjadi informasi primer.",
+      "motionSound": {
+        "target": "S04 - Percakapan dapur",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tanpa aksen, voice proxy atau efek tekan; ucapan harus tetap menjadi informasi primer."
+      }
+    },
+    {
+      "id": "after-hold-silence",
       "scene": "S05",
-      "action": "diam tanpa dramatisasi suara",
+      "action": "Menahan hening sesudah ucapan",
       "impactFrame": 1170,
       "startFrame": 1170,
       "endFrame": 1170,
       "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "reason": "Tidak menambah suara helm atau riser; posisi helm bukan aksi sentuh baru.",
       "motionSound": {
         "target": "S05 - Diam di dapur",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Tidak menambah suara helm atau riser; posisi helm bukan aksi sentuh baru."
       }
     },
     {
-      "id": "omit-s06",
+      "id": "night-room-tone",
       "scene": "S06",
-      "action": "permintaan maaf hanya di naskah",
+      "action": "Suasana malam tertahan lalu istri masuk",
       "impactFrame": 1410,
       "startFrame": 1410,
-      "endFrame": 1410,
-      "status": "omit",
-      "reason": "Tidak mereplikasi musik, dialog, lingkungan atau suara sumber; ruang hening untuk VO yang akan direkam.",
+      "endFrame": 1799,
+      "status": "ready",
       "motionSound": {
         "target": "S06 - Istri berhenti",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Tidak ada aksi baru yang harus dibunyikan pada beat ini."
+        "reason": "Rekaman room tone dipotong per scene dengan tail dan gain yang tercatat; pasang sangat rendah, bukan suara aktivitas, dialog, atau bukti kejadian."
+      },
+      "file": "audio/sfx/ojol-night-housetone.wav",
+      "gainDb": -12,
+      "assetId": "ojol-night-housetone",
+      "assetSha256": "2d3295b1b744bf3331e8bf036d7b206e90fc4144e36c173ff1f9282b081f3dda",
+      "source": {
+        "kind": "real-recording",
+        "title": "Sound Atmosphere in a House",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/sound-atmosphere-in-a-house-s2458.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "2458.wav",
+        "originalFile": "production/sfx-originals/2458.wav",
+        "originalSha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843",
+        "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "room-tone"
+        ],
+        "intensity": "subtle"
+      }
+    },
+    {
+      "id": "night-entry-steps",
+      "scene": "S06",
+      "action": "Istri masuk tanpa mendahului makna narasi",
+      "impactFrame": 1467,
+      "startFrame": 1467,
+      "endFrame": 1467,
+      "status": "omit",
+      "reason": "Tidak membunyikan tiap pergeseran; cue hanya jika tampak kontak kaki dan jenis lantai terverifikasi.",
+      "assetGap": true,
+      "motionSound": {
+        "target": "S06 - Istri berhenti",
+        "event": "hold",
+        "scale": "small",
+        "required": false,
+        "reason": "Tidak membunyikan tiap pergeseran; cue hanya jika tampak kontak kaki dan jenis lantai terverifikasi."
       }
     },
     {

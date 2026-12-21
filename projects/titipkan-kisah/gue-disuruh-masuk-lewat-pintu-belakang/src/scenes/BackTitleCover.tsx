@@ -1,9 +1,11 @@
 import React from 'react';
+import {GrabHelmetShell} from './StoryArt';
 import {AbsoluteFill,Interactive} from 'remotion';
 const ease=(f:number,a:number,b:number)=>{const x=Math.max(0,Math.min(1,(f-a)/(b-a)));return x*x*(3-2*x);};
-const Hero:React.FC=()=><g transform="translate(346 893) scale(2.68)">
- <ellipse cx="84" cy="137" rx="80" ry="15" fill="url(#backContact)"/><path d="M18 126Q12 86 34 54Q64 19 103 26Q148 36 157 95L149 117Q120 148 45 139Z" fill="url(#backShell)"/><path d="M64 41Q115 24 146 77Q124 107 88 114L64 105Q82 77 64 41Z" fill="#31474a"/><path d="M80 48Q115 45 133 77Q122 91 101 95" fill="none" stroke="#afc1ae" strokeWidth="2.8" opacity=".44"/><path d="M28 126Q61 143 107 133" fill="none" stroke="#bac8b6" strokeWidth="2" opacity=".27"/>
- <ellipse cx="164" cy="127" rx="8" ry="4" fill="none" stroke="#c2aa77" strokeWidth="2"/><path d="M170 127L183 130L180 135L169 131Z" fill="#ab936a"/>
+const Hero:React.FC=()=><g>
+ <ellipse cx="569" cy="1298" rx="172" ry="29" fill="url(#backContact)"/>
+ <g transform="translate(470 1118) scale(2.05)"><GrabHelmetShell dark prefix="coverGrab" showBrand={false}/></g>
+ <ellipse cx="781" cy="1291" rx="15" ry="7" fill="none" stroke="#c2aa77" strokeWidth="3"/><path d="M792 1291L819 1298L814 1305L791 1299Z" fill="#ab936a"/>
  </g>;
 export const BackTitlePlate:React.FC<{includeHero?:boolean}>=({includeHero=true})=> <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position:'absolute',inset:0,zIndex:1}}>
  <defs><linearGradient id="backWall" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#253b36"/><stop offset=".63" stopColor="#4b5441"/><stop offset="1" stopColor="#777052"/></linearGradient><linearGradient id="backDoor" x1="0" y1="0" x2=".75" y2="1"><stop stopColor="#bd9a69"/><stop offset=".62" stopColor="#7e7754"/><stop offset="1" stopColor="#4e5747"/></linearGradient><linearGradient id="backShell" x1="0" y1="0" x2=".85" y2="1"><stop stopColor="#9aa99c"/><stop offset=".51" stopColor="#576b63"/><stop offset="1" stopColor="#283f3e"/></linearGradient><linearGradient id="backBench" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#93755a"/><stop offset="1" stopColor="#514b3c"/></linearGradient><linearGradient id="backFall" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#253733" stopOpacity=".68"/><stop offset=".51" stopColor="#263933" stopOpacity="0"/><stop offset="1" stopColor="#192e29" stopOpacity=".73"/></linearGradient><radialGradient id="backContact"><stop stopColor="#25322d" stopOpacity=".58"/><stop offset="1" stopColor="#25322d" stopOpacity="0"/></radialGradient></defs>

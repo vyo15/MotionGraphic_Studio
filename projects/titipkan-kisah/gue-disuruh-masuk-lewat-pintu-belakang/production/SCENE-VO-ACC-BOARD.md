@@ -13,7 +13,7 @@
 
 - Stage manifest: draft; visual ACC/LOCKED: 0/11 baris review (termasuk bridge bila ada).
 - Baris VO: 8; silent: 3; beat tidak tersedia: 0.
-- Caption contract: LEGACY; Sound ACC: 0/8 cue. Mix dan QA aktual terpisah.
+- Caption contract: LEGACY; Sound ACC: 0/21 cue. Mix dan QA aktual terpisah.
 - Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
 - Next action: Review visual/motion yang belum ACC (tahap 04).
 - Next action: Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).
@@ -139,12 +139,25 @@
 
 | Scene | Cue | Aksi | Sound ACC |
 |---|---|---|---|
-| S01 | omit-s01 | ambang tanpa bunyi pintu | BELUM ACC SOUND |
-| S02 | omit-s02 | kedatangan tanpa audio sumber | BELUM ACC SOUND |
-| S03 | omit-s03 | pintu belakang sebagai orientasi | BELUM ACC SOUND |
-| S04 | omit-s04 | jeda setelah interupsi | BELUM ACC SOUND |
-| S05 | omit-s05 | diam tanpa dramatisasi suara | BELUM ACC SOUND |
-| S06 | omit-s06 | permintaan maaf hanya di naskah | BELUM ACC SOUND |
+| S01 | front-gathering-bed | Suasana acara jauh dari jalur samping dan kaca | BELUM ACC SOUND |
+| S01 | front-helmet-contact | Helm ditopang sambil melangkah | BELUM ACC SOUND |
+| S01 | ojol-s01-footfall-1 | Kontak telapak kaki kiri F6 | BELUM ACC SOUND |
+| S01 | ojol-s01-footfall-2 | Kontak telapak kaki kanan F22 | BELUM ACC SOUND |
+| S01 | ojol-s01-footfall-3 | Kontak telapak kaki kiri F38 | BELUM ACC SOUND |
+| S01 | ojol-s01-footfall-4 | Kontak telapak kaki kanan F54 | BELUM ACC SOUND |
+| S01 | ojol-s01-footfall-5 | Tumpuan terakhir dan mulai pivot F69 | BELUM ACC SOUND |
+| S02 | inside-gathering-bed | Suasana acara teredam - inside | BELUM ACC SOUND |
+| S02 | cup-return-contact | Cangkir kembali ke permukaan setelah gerak tamu | BELUM ACC SOUND |
+| S03 | side-occlusion | Suasana acara teredam - threshold | BELUM ACC SOUND |
+| S03 | side-walla-extra | Suasana acara teredam - side | BELUM ACC SOUND |
+| S03 | route-footsteps | Lintasan samping: satu atau dua tumpuan sepatu bila terbaca | BELUM ACC SOUND |
+| S03 | rear-occlusion | Suasana acara teredam - rear | BELUM ACC SOUND |
+| S04 | kitchen-empty-room | Dapur belakang hening menunggu | BELUM ACC SOUND |
+| S04 | kitchen-entry-steps | Tamu memasuki ruang belakang | BELUM ACC SOUND |
+| S04 | kitchen-interrupt-space | Jaga pertanyaan dan interupsi tetap depan | BELUM ACC SOUND |
+| S05 | after-hold-silence | Menahan hening sesudah ucapan | BELUM ACC SOUND |
+| S06 | night-room-tone | Suasana malam tertahan lalu istri masuk | BELUM ACC SOUND |
+| S06 | night-entry-steps | Istri masuk tanpa mendahului makna narasi | BELUM ACC SOUND |
 | S07 | omit-cover | cover judul ditahan dalam hening | BELUM ACC SOUND |
 | S08 | titipkan-kisah-d2 | Logo Titipkan Kisah D2 | BELUM ACC SOUND |
 

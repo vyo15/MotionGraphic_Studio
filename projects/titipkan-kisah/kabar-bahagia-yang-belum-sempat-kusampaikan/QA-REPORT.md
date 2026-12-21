@@ -1,3 +1,17 @@
+# Connected Story batch review — DRAFT, 21 Dec 2026
+
+Master local checkout 2.0.0/Remotion 4.0.549; scope Titipkan Kisah existing project, master preflight/POV/Lighting/Depth/Creative Intelligence/QA/caption and sound contract applied to relevant scope. Narrative/manifest/state/audio preserved; no final VO recorded or visual ACC claimed. 
+
+**Current native evidence:** 1380 frames @30fps 540x960; actual decoded PCM hash c78b91d87e99fad85e9675b1693ef54325e3d9e1b4108540c923263287ebb89f matches baseline; native full/segment PNG parity PASS; master QA render 0 FAIL / 11 WARN; actual sampled 43 frames, 47 visible protected visits within specified safe rectangle. Video SHA256 4268f0f665c8588e44c6837eb78c98cf5334c47d8219722de86b1d3293bb13fc. Selected actual color, silent/no-overlay frames and contact sheet reviewed. No promise of full all-frame creative assessment, physical audio listening, VO sync, GUI save/reload or final acceptance. Remaining draft warnings include reduced resolution, yuvj420p, hold/cut and decorative edge candidates, low loudness with unchanged soundtrack. 
+
+## Director review (expected → observed → corrected)
+S01 pregnancy test grounded on sink with two visible lines, ring and sleeve/props; no forced decorative hand. S02 keyboard monitor mouse and paper share desk perspective and contact. S03 empty seat/two cups match home from hopeful beat with cooler register for loss. S04/05 one garment model, updated cloth folds and chromatic arm/cuff, fingertips rest along hem; no invented hospital scene or mechanism of news. S06 same garment backing under stable title; S07 same defocused memory plate and original logo. Reviewed native F0/148/277/365/573/738/837/900/954/1183/1260/1379 and contact sheet; corrected 13 protected geometry bounds (test shadow, keyboard), rechecked 47/47 actual safe. Audio unchanged; holds intended for eventual recorded VO.
+
+Prior QA notes below are historical, not latest validation.
+
+# Continuity pass — candidate DRAFT 21 Des 2026
+Source existing Master 2.0.0. Review source project/manifest, state, scope, story/narration, native pre-existing F144/F306/F452/F680/F874/F1120/F1260, POV direction v1.2 and material/lighting/QA scope. Prior visuals: hand decorative S01, oversized test read crop, flat keyboard, abrupt uniform dark, rigid shirt fold/hand anatomy, cover backing changed detail before D2. Corrected hero grounding, countertop and basin volume, keyboard individual key geometry, paper and mouse plane, same table chair/cups with light/state continuity, single shirt/bed/cuff and soft material-specific folds, local contact shape, one same background for cover/D2. Script, audio, durations, ACC and title brand protected. Native current proof and reviewer pending root render; no audiovisual quality claims until reviewed.
+
 # QA kandidat — DRAFT / REVIEW_PENDING
 
 ## Master Read Receipt

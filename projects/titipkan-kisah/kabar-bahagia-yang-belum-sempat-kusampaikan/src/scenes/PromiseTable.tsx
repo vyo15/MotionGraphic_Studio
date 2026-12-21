@@ -11,13 +11,13 @@ const Porcelain:React.FC<{x:number;y:number;z:number;side:'left'|'right';sage:bo
  <path d="M-50-67Q-47-22-35-7Q0 5 35-7Q47-23 50-67Z" fill={sage?'url(#promise-glaze-green)':'url(#promise-glaze-ivory)'}/>
  <ellipse cy="-67" rx="50" ry="14" fill={sage?'#ccd2b4':'#eddbbc'}/>
  <ellipse cy="-66" rx="42" ry="10" fill={sage?'#6b7f70':'#ad8a71'}/>
- <ellipse cy="-65" rx="34" ry="7" fill={sage?'#8ea494':'#c2a083'} opacity=".72"/>
+ <ellipse cy="-65" rx="34" ry="7" fill={sage?'#7d8a70':'#c2a083'} opacity=".72"/>
  <path d="M-39-50Q-37-26-32-19" stroke={sage?'#b8cbb2':'#f2d6bb'} strokeWidth="4.4" strokeLinecap="round" opacity=".32" fill="none"/>
  </g>;
 
 export const PromiseTable:React.FC<{loss:boolean;f:number}>=({loss,f})=>{
  const p=Math.max(0,Math.min(1,(f-38)/113)),fade=p*p*(3-2*p);
- return <svg viewBox={loss?'105 258 906 1611':'0 0 1080 1920'} width={1080} height={1920} style={{position:'absolute',inset:0,display:'block'}}>
+ return <svg viewBox={loss?'94 206 920 1636':'0 0 1080 1920'} width={1080} height={1920} style={{position:'absolute',inset:0,display:'block'}}>
  <defs>
  <linearGradient id="promise-wall" x2=".88" y2="1"><stop stopColor={loss?'#a0a89c':'#cfbb9c'}/><stop offset=".52" stopColor={loss?'#7d9287':'#ab9b80'}/><stop offset="1" stopColor={loss?'#656e68':'#777661'}/></linearGradient>
  <linearGradient id="promise-wood" x2=".8" y2="1"><stop stopColor={loss?'#a48d77':'#bb9574'}/><stop offset=".51" stopColor={loss?'#8a7662':'#a37758'}/><stop offset="1" stopColor={loss?'#675951':'#775646'}/></linearGradient>
@@ -34,12 +34,13 @@ export const PromiseTable:React.FC<{loss:boolean;f:number}>=({loss,f})=>{
  <path d="M0 0L369 21L354 543L0 580Z" fill={loss?'#c3ccc0':'#e9d2ab'}/>
  <path d="M0 160L371 143M0 369L364 345M134 3L127 570" stroke={loss?'#8b9f90':'#b5ac8e'} strokeWidth="10" opacity=".67"/>
  <path d="M-10 595L385 544L428 573L0 640Z" fill="#888a72" opacity=".74"/>
+ <path d="M4 -16Q64 8 97 0Q74 131 101 256Q111 382 88 569L22 595L0 583Z" fill={loss?'#a6b4a6':'#cab699'} opacity=".77"/><path d="M19 30Q33 167 43 299Q50 443 34 570M65 11Q52 155 70 269Q84 405 64 572" stroke={loss?'#7e958a':'#ab987e'} strokeWidth="8" opacity=".35" fill="none"/>
  <path d="M699 67L1038 115V601L689 604Z" fill="#786d5b" opacity=".27" filter="url(#promise-contact)"/>
  <path d="M706 69L1027 106V610L700 616Z" fill="#918c70"/>
  <path d="M719 88L1010 120V405L718 415Z" fill="#ada685"/>
  <path d="M719 431L1010 423V593L715 604Z" fill="#aaa082"/>
  <path d="M841 114L839 591" stroke="#79745b" strokeWidth="8" opacity=".57"/>
- <path d="M832 279L823 279M854 280L864 281" stroke="#dbc2a3" strokeWidth="4" strokeLinecap="round"/>
+ <path d="M832 279L823 279M854 280L864 281" stroke="#dbc2a3" strokeWidth="4" strokeLinecap="round"/><path d="M708 616L1027 610L1051 635L682 649Z" fill="#776e5c"/><path d="M732 111L1002 136M731 446L1000 438" stroke="#d4c4a0" strokeWidth="4" opacity=".21"/>
  <path d="M0 734L1080 698V927H0Z" fill="#8c8271" opacity=".42"/>
  <path d="M-50 653L399 544L702 644L385 717L-45 797Z" fill={loss?'#acb8a4':'#e6c49a'} opacity={loss?.096-.039*fade:.20} filter="url(#promise-contact)"/>
  <path d="M713 437Q769 466 824 446L851 466L1009 441L1011 596L715 606Z" fill={loss?'#79866f':'#b4a683'} opacity=".24"/>
@@ -50,12 +51,13 @@ export const PromiseTable:React.FC<{loss:boolean;f:number}>=({loss,f})=>{
  <path d="M681 704Q675 644 725 637L921 642Q959 656 951 710L929 1009L684 1023Z" fill="url(#promise-chair)"/>
  <path d="M706 711Q704 678 724 672L913 679Q931 681 928 712L911 895L710 900Z" fill="#727769"/>
  <path d="M725 708L737 892M772 709L784 892M820 712L831 891M868 714L878 889" stroke={loss?'#a69780':'#b89677'} strokeWidth="9" strokeLinecap="round"/>
- <path d="M705 887L916 879L934 936L685 973Z" fill="#a59076"/>
+ <path d="M705 887L916 879L934 936L685 973Z" fill="#a59076"/><path d="M685 973L934 936V962L690 1000Z" fill="#806b56"/><path d="M699 988L723 983L712 1108L694 1115ZM905 962L923 957L937 1058L919 1065Z" fill="url(#promise-chair)"/>
  {/* Table edge/runner keep depth; no duplicate focal object unrelated to the story. */}
  <path d="M-91 1126L965 919L1153 1199L1098 1925H-15Z" fill="#725348"/>
  <path d="M-80 1104L965 898L1145 1180L1078 1920H0Z" fill="url(#promise-wood)"/>
  <path d="M-5 1119Q405 1034 657 982L820 937L860 968Q460 1096 0 1175Z" fill={loss?'#b3a082':'#dfbb8d'} opacity={loss?.16:.25} filter="url(#promise-contact)"/>
  <path d="M-24 1175L1012 968M-15 1272L1055 1028M0 1467L1091 1164" stroke="#664e46" strokeWidth="3.4" strokeLinecap="round" opacity=".20"/>
+ {[0,1,2,3,4,5].map(i=><path key={i} d={'M'+(-10)+' '+(1220+112*i)+' Q420 '+(1112+110*i)+' 1066 '+(993+101*i)} fill="none" stroke={loss?'#b9a589':'#dbbf9a'} strokeWidth="2.2" opacity=".10"/>)} 
  <path d="M51 1083L309 1038L734 1804L399 1884Z" fill="#695a4c" opacity=".27" filter="url(#promise-contact)"/>
  <path d="M45 1067L291 1027L741 1790L402 1873Z" fill="url(#promise-runner)"/>
  <path d="M67 1078L419 1842M274 1043L712 1787" stroke="#b4b294" strokeWidth="3" fill="none" strokeDasharray="8 13" opacity=".5"/>
@@ -74,7 +76,7 @@ export const PromiseTable:React.FC<{loss:boolean;f:number}>=({loss,f})=>{
  <path d="M895 1196L1036 1158L1090 1217L962 1253Z" fill="#674d42" opacity=".22" filter="url(#promise-contact)"/>
  <path d="M899 1185L1042 1151L1091 1206L953 1240Z" fill={loss?'#9ba18a':'#d4b295'}/>
  <path d="M921 1185L953 1208L1061 1181" fill="none" stroke="#e6c4a3" strokeWidth="2.8" opacity=".51"/>
- <rect width="1080" height="1920" fill="url(#promise-silence)" opacity={loss?.61+.30*fade:.35}/>
- {loss?<rect width="1080" height="1920" fill="#57746d" opacity={.026+.055*fade}/>:null}
+ <rect width="1080" height="1920" fill="url(#promise-silence)" opacity={loss?.46+.18*fade:.28}/>
+ {loss?<rect width="1080" height="1920" fill="#57746d" opacity={.012+.025*fade}/>:null}
  </svg>;
 };

@@ -22,21 +22,21 @@ function Plant({x,y,z=1,light=honey}:{x:number;y:number;z?:number;light?:typeof 
  <path d="M-42-14H70L59 63Q15 79-28 64Z" fill="url(#plantPot)"/><ellipse cx="14" cy="-14" rx="56" ry="12" fill="#6d4c3e"/><path d="M-34-17Q14-32 62-15" stroke="#aa7860" fill="none" strokeWidth="3" opacity=".6"/></g>;
 }
 function Room({view='front',light=honey}:{view?:'front'|'reply'|'alone'|'wait';light?:typeof honey}){
- const x=view==='reply'?-234:view==='alone'?125:view==='wait'?-83:-10, shelf=view==='reply'?528:view==='wait'?619:696;
+ const x=-10,shelf=696; // independent world locations must not drift when a shot changes
  return <g><defs><Paint id="plaster" base={view==='alone'?'#666e67':'#9d806a'} mat="paper" light={light}/><Paint id="furniture" base="#685044" mat="wood" light={light}/><Paint id="windowWood" base="#6c5944" mat="wood" light={light}/><Paint id="curtain" base="#c9a386" mat="fabric" light={light}/><Paint id="cushion" base="#576960" mat="fabric" light={light}/><linearGradient id="sky" x2=".25" y2="1"><stop stopColor="#6a999d"/><stop offset="1" stopColor="#bac3a4"/></linearGradient><linearGradient id="roomHaze" x2="1" y2=".35"><stop stopColor="#efc99b" stopOpacity=".22"/><stop offset="1" stopColor="#b58a76" stopOpacity="0"/></linearGradient></defs>
  <rect width="1080" height="1920" fill="url(#plaster)"/><defs><radialGradient id="sunwall"><stop stopColor="#f5cd96" stopOpacity=".28"/><stop offset=".61" stopColor="#d9ad82" stopOpacity=".07"/><stop offset="1" stopColor="#b98e74" stopOpacity="0"/></radialGradient></defs><ellipse cx={x+340} cy="465" rx="573" ry="552" fill="url(#sunwall)"/>
  <g transform={'translate('+x+' 0)'}><rect x="106" y="244" width="426" height="504" rx="14" fill="#594638" opacity=".38"/><rect x="114" y="229" width="432" height="510" rx="10" fill="url(#windowWood)"/><rect x="142" y="256" width="378" height="445" fill="url(#sky)"/>
  <path d="M142 571Q206 521 253 581Q308 515 352 579Q428 509 520 547V701H142Z" fill="#698278" opacity=".6"/><path d="M142 646L212 568 253 600 308 557 352 626 412 542 486 604 520 578V701H142Z" fill="#53685d" opacity=".62"/><path d="M311 256h11v445h-11zM142 463h378v11H142z" fill="#dec19a" opacity=".86"/><path d="M120 718H558L573 741H108Z" fill="#60483b"/><path d="M385 222Q473 232 562 213L549 750Q506 727 448 761Q429 737 396 754Q425 489 385 222Z" fill="url(#curtain)" opacity=".79"/><path d="M417 231Q444 482 415 740M452 226Q477 537 451 746M503 222Q520 513 490 744" fill="none" stroke="#7d5f50" strokeWidth="8" opacity=".15"/></g>
- <path d="M0 1068Q523 1139 1080 1007V1420H0Z" fill="#645046" opacity=".36"/><path d="M0 1103L1080 1030V1059L0 1141Z" fill="#685448" opacity=".55"/>
- <g transform={'translate('+shelf+' 0)'} opacity={view==='alone'?.70:.88}><path d="M0 721H404L435 748L1 766Z" fill="url(#furniture)"/><path d="M1 766L435 748V935L5 969Z" fill="#614a40"/><path d="M18 784L405 767V904L18 927Z" fill="#75564c"/><circle cx="280" cy="843" r="8" fill="#b58762"/><path d="M102 724L124 590H204L200 716Z" fill="#775653"/><path d="M116 720L137 608H189L186 718Z" fill="#9d695d"/><path d="M210 714L222 628H252L247 716Z" fill="#9a775a"/><path d="M252 716L258 611H285L289 712Z" fill="#607d75"/><path d="M292 714L306 653H328L320 712Z" fill="#9f855c"/></g>
- <path d="M-40 62H1090V218Q428 185-40 271Z" fill="#473e3a" opacity=".15"/><path d="M-40 221H1110" stroke="#e2bb91" strokeWidth="4" opacity=".23"/><rect x="0" y="215" width="1080" height="955" fill="url(#roomHaze)" opacity=".45"/>
+ <path d="M0 1068Q523 1139 1080 1007V1420H0Z" fill="#645046" opacity=".36"/><path d="M0 1010L1080 944V974L0 1040Z" fill="#5d5247" opacity=".35"/><path d="M0 1014L1080 950" stroke="#d1b18b" opacity=".19" strokeWidth="3"/><path d="M0 1103L1080 1030V1059L0 1141Z" fill="#685448" opacity=".55"/>
+ <g transform={'translate('+shelf+' 0)'} opacity={view==='alone'?.70:.88}><path d="M0 721H404L435 748L1 766Z" fill="url(#furniture)"/><path d="M1 766L435 748V935L5 969Z" fill="#614a40"/><path d="M18 784L405 767V904L18 927Z" fill="#75564c"/><circle cx="280" cy="843" r="8" fill="#b58762"/><path d="M102 724L124 590H204L200 716Z" fill="#775653"/><path d="M116 720L137 608H189L186 718Z" fill="#b3997d"/><path d="M132 696Q155 658 179 675V698Z" fill="#837f68" opacity=".65"/><path d="M210 714L222 628H252L247 716Z" fill="#9a775a"/><path d="M252 716L258 611H285L289 712Z" fill="#607d75"/><path d="M292 714L306 653H328L320 712Z" fill="#9f855c"/></g>
+ <path d="M-40 62H1090V218Q428 185-40 271Z" fill="#473e3a" opacity=".15"/><path d="M135 748L550 748L877 1082L415 1117Z" fill="#efce97" opacity=".10"/><path d="M-40 221H1110" stroke="#e2bb91" strokeWidth="4" opacity=".23"/><rect x="0" y="215" width="1080" height="955" fill="url(#roomHaze)" opacity=".45"/>
  </g>;
 }
 function Seat({x,y,z=1,light=honey}:{x:number;y:number;z?:number;light?:typeof honey}){
  return <g transform={'translate('+x+' '+y+') scale('+z+')'}>
  <defs><Paint id="seatMat" base="#576960" mat="fabric" light={light}/></defs><path d="M-144 316L-132 82Q-111 12-35 0H119Q153 14 158 64L160 322Z" fill="#564b45"/>
  <path d="M-128 314L-116 78Q-97 26-32 18H109Q137 31 140 70L140 314Z" fill="url(#seatMat)"/>
- <path d="M-115 277Q-12 250 138 274M-103 79Q-71 43-31 43H108" fill="none" stroke="#b9b59a" strokeOpacity=".22" strokeWidth="2"/></g>;
+ <path d="M-115 277Q-12 250 138 274M-103 79Q-71 43-31 43H108" fill="none" stroke="#b9b59a" strokeOpacity=".22" strokeWidth="2"/><path d="M-140 312Q-93 296 5 297L145 300Q161 308 159 338L150 351L-143 353Z" fill="url(#seatMat)"/><path d="M-137 331Q3 319 151 330" stroke="#343f3b" opacity=".28" strokeWidth="4" fill="none"/></g>;
 }
 function Ceramic({x,y,z=1,night=false}:{x:number;y:number;z?:number;night?:boolean}){
  const light=night?cloud:honey;
@@ -51,7 +51,7 @@ function Table({y=1048,night=false,overhead=false}:{y?:number;night?:boolean;ove
  return <g><defs><Paint id="walnut" base={night?'#5a4a40':'#775444'} mat="wood" vertical light={light}/><Paint id="walnutSide" base="#5d4336" mat="wood" vertical light={light}/><linearGradient id="captionReceiver" x2=".05" y2="1"><stop stopColor={night?'#27333d':'#382820'} stopOpacity="0"/><stop offset=".60" stopColor={night?'#29343b':'#392e29'} stopOpacity=".50"/><stop offset="1" stopColor={night?'#1d2b31':'#352a26'} stopOpacity=".77"/></linearGradient></defs>
  <path d={overhead?'M0 0H1080V1920H0Z':'M0 '+(y+40)+'L1080 '+(y-33)+'V1920H0Z'} fill="url(#walnut)"/>
  {Array.from({length:15},(_,i)=><path key={i} d={overhead?'M-30 '+(i*147-40)+'Q530 '+(i*147+105)+' 1140 '+(i*147+1):'M-120 '+(y+73+i*53)+'Q520 '+(y+40+i*61)+' 1180 '+(y-5+i*67)} fill="none" stroke={i%3===0?'#e6ba8a':'#3b2927'} opacity={i%3===0?.22:.14} strokeWidth={i%3===0?2.2:1.8}/>)}
- <path d={overhead?'M0 1700L1080 1610V1920H0Z':'M0 1647L1080 1583V1920H0Z'} fill="url(#walnutSide)" opacity=".88"/>
+ <path d={overhead?'M0 1700L1080 1610V1920H0Z':'M0 1647L1080 1583V1920H0Z'} fill="url(#walnutSide)" opacity=".88"/><path d={overhead?'M0 1693L1080 1604':'M0 1641L1080 1577'} stroke="#a37c57" strokeWidth="3" opacity=".38"/>
  <path d="M0 1320H1080V1920H0Z" fill="url(#captionReceiver)"/></g>;
 }
 function Journal({x,y,z=1,angle=0}:{x:number;y:number;z?:number;angle?:number}){
@@ -61,7 +61,7 @@ function Journal({x,y,z=1,angle=0}:{x:number;y:number;z?:number;angle?:number}){
  <path d="M26 30L474 29L468 305Q447 324 427 318L38 306Z" fill="url(#pages)"/>
  <path d="M23 14Q142-2 242 18Q353 3 471 12L459 299Q343 286 246 307Q133 287 30 294Z" fill="url(#pages)" stroke="#c6b88e" strokeWidth="3"/>
  <path d="M238 20Q245 91 245 305" stroke="#846855" strokeWidth="3" fill="none" opacity=".42"/>
- {Array.from({length:8},(_,i)=><path key={i} d={'M61 '+(69+i*24)+'Q145 '+(62+i*24)+' 219 '+(73+i*24)+' M269 '+(73+i*24)+'Q353 '+(62+i*24)+' 433 '+(68+i*24)} stroke="#8f7862" opacity={i<3?.42:.23} strokeWidth={i%2?2:3} fill="none"/>)}
+ <g data-qa-track="S02 - Isi pembukuan">{Array.from({length:8},(_,i)=><path key={i} d={'M61 '+(69+i*24)+'Q145 '+(62+i*24)+' 219 '+(73+i*24)+' M269 '+(73+i*24)+'Q353 '+(62+i*24)+' 433 '+(68+i*24)} stroke="#8f7862" opacity={i<3?.42:.23} strokeWidth={i%2?2:3} fill="none"/>)}</g>
  <path d="M37 299Q149 289 246 307Q352 291 457 300L449 313Q373 311 246 321Q114 313 47 313Z" fill="url(#journal)"/>
  </g>;
 }
@@ -77,16 +77,17 @@ function FoldedTextile({x,y,z=1,angle=0}:{x:number;y:number;z?:number;angle?:num
  return <g transform={'translate('+x+' '+y+') scale('+z+') rotate('+angle+')'}><defs><Paint id="textile" base="#757c62" mat="fabric"/></defs>
  <Contact id="textileAO" x={114} y={65} rx={150} ry={45}/><path d="M-6 15Q109-3 214 4L237 52Q165 85 16 70Z" fill="#515c50"/><path d="M-8 9Q93-13 207 0L228 45Q129 69 10 62Z" fill="url(#textile)"/><path d="M22 15Q96 17 151 13M31 43Q85 28 99 34M188 5Q147 33 193 47" fill="none" stroke="#e1ccaa" strokeWidth="2.4" opacity=".30"/></g>;
 }
-function Photo({near=false}:{near?:boolean}){
- return <g transform={near?"translate(478 1200) skewX(-12) scale(.61 .34)":"translate(288 524) rotate(-9 236 264) scale(1.05)"}>
+function PhotoPrintProof({active,children}:{active:boolean;children:React.ReactNode}){return active?<g data-qa-track="S05 - Figur dalam foto">{children}</g>:<g>{children}</g>}
+export function Photo({near=false,cover=false}:{near?:boolean;cover?:boolean}){
+ return <g transform={cover?"translate(314 468) rotate(-9 236 264) scale(.88)":near?"translate(477 1094) skewX(-12) rotate(-9 236 264) scale(.61 .40)":"translate(288 524) rotate(-9 236 264) scale(1.05)"}>
  <defs><Paint id="photoPaper" base="#d6c8a5" mat="paper" light={cloud}/><linearGradient id="photoGarden" x2=".25" y2="1"><stop stopColor="#a5af8b"/><stop offset=".52" stopColor="#67796f"/><stop offset="1" stopColor="#425956"/></linearGradient><clipPath id="photoCrop"><rect x="34" y="37" width="405" height="402" rx="7"/></clipPath></defs>
  {near&&<Contact id="photoEdgeAO" x={234} y={523} rx={284} ry={34} h={1} light={cloud}/>} <Contact id="photoAO" x={249} y={433} rx={322} ry={147} h={9} light={cloud}/>
  <path d="M5 8H473V527L12 539Z" fill="#313837" opacity=".52"/><rect width="468" height="528" rx="12" fill="url(#photoPaper)"/>
  <g clipPath="url(#photoCrop)"><rect x="34" y="37" width="405" height="402" fill="url(#photoGarden)"/><path d="M43 439V208Q42 67 240 84Q432 86 429 251V452" stroke="#e6d0a1" strokeWidth="24" fill="none" opacity=".63"/>
  {[[55,111],[86,138],[115,102],[385,126],[414,158],[365,162],[67,302],[401,304]].map(([x,y],i)=><g key={i} opacity=".78"><path d={'M'+x+' '+y+'q-34-23-21-42q35-4 32 24q16-41 34-26q4 30-21 44z'} fill={i%2?'#71835e':'#9a9970'}/><circle cx={x+6} cy={y-8} r={i%2?8:12} fill={i%2?'#d8a886':'#e4c9a5'}/></g>)}
- <path d="M139 444Q160 358 180 312Q186 281 201 269H246Q267 289 273 318L305 444" fill="#cfc1a4"/><path d="M199 240Q207 213 230 214Q259 215 261 249Q258 275 227 290Q206 276 199 240Z" fill="#887777"/><path d="M204 246Q207 209 236 211Q261 216 268 249L290 333Q253 329 236 347Q208 327 185 333Z" fill="#ddd4b9" opacity=".92"/>
+ <PhotoPrintProof active={!near&&!cover}><path d="M139 444Q160 358 180 312Q186 281 201 269H246Q267 289 273 318L305 444" fill="#cfc1a4"/><path d="M199 240Q207 213 230 214Q259 215 261 249Q258 275 227 290Q206 276 199 240Z" fill="#887777"/><path d="M204 246Q207 209 236 211Q261 216 268 249L290 333Q253 329 236 347Q208 327 185 333Z" fill="#ddd4b9" opacity=".92"/><path d="M229 220Q222 272 205 323Q224 326 236 347Q260 282 244 222Z" fill="#f1e4bf" opacity=".42"/><path d="M192 345Q236 354 278 340" stroke="#b7ab8c" fill="none" opacity=".43" strokeWidth="2"/>
  {/* A second person is compositionally cropped and faceless, with no implication about their identity. */}
- <path d="M305 443Q297 374 321 313Q339 290 370 294L411 309Q443 328 458 437Z" fill="#475552"/><path d="M348 261Q343 231 367 225Q393 222 406 247Q410 277 382 297Q357 290 348 261Z" fill="#7c635c"/><path d="M344 251Q343 225 374 222Q410 223 411 254L404 263Q395 237 386 243Q362 244 349 264Z" fill="#383c3e"/>
+ <path d="M305 443Q297 374 321 313Q339 290 370 294L411 309Q443 328 458 437Z" fill="#475552"/><path d="M370 295L350 317L381 345L401 308Z" fill="#b6b9a4" opacity=".66"/><path d="M379 329L390 342L381 389L369 355Z" fill="#3a4d4a"/><path d="M348 261Q343 231 367 225Q393 222 406 247Q410 277 382 297Q357 290 348 261Z" fill="#7c635c"/><path d="M344 251Q343 225 374 222Q410 223 411 254L404 263Q395 237 386 243Q362 244 349 264Z" fill="#383c3e"/></PhotoPrintProof>
  <path d="M35 38L120 38L440 375V438H419Z" fill="#f2e5b9" opacity=".08"/></g>
  <path d="M29 34H443V443H29Z" stroke="#b1a68d" strokeWidth="3" fill="none"/>
  </g>;
@@ -114,6 +115,7 @@ function NarratorNear(){
  <path d="M1080 833Q1007 790 945 794Q874 815 846 875Q826 939 833 1004L867 1226L1080 1293Z" fill="url(#nearCloth)"/>
  <path d="M1048 838Q997 822 943 822Q886 861 872 920" stroke="#72908b" strokeWidth="11" opacity=".15" fill="none" strokeLinecap="round"/></g>;
 }
+function TagProof({n,children}:{n:number;children:React.ReactNode}){return n===0?<g data-qa-track="S02 - Catatan ibu">{children}</g>:n===1?<g data-qa-track="S02 - Catatan sekolah">{children}</g>:<g data-qa-track="S02 - Catatan tabungan">{children}</g>;}
 function WorkTags({close}:{close:boolean}){
  const tags=[[['Ibu'],'#856757'],[['Sekolah','adik'],'#647969'],[['Tabungan','nikah'],'#9d765c']] as const;
  return <g transform={close?'translate(166 944) rotate(-8)':'translate(201 987) rotate(-8) scale(.85)'}>
@@ -123,7 +125,7 @@ function WorkTags({close}:{close:boolean}){
  <path d="M1 3H201L204 106H0Z" fill="#473b31" opacity=".50"/><path d="M0 0H199L202 101H1Z" fill="url(#tag-paper)"/>
  <path d="M1 14H199" stroke="#efcb9d" opacity=".58" strokeWidth="3"/>
  <path d="M13 88H186" stroke={mark} opacity=".62" strokeWidth={i===2?3:5} strokeDasharray={i===2?'4 9':undefined}/>
- <text x="13" y="43" fill="#4d3a32" fontFamily="MG Inter" fontSize="36" fontWeight="720">{title.map((line,j)=><tspan key={line} x="13" dy={j===0?0:37}>{line}</tspan>)}</text>
+ <TagProof n={i}><text x="13" y="43" fill="#4d3a32" fontFamily="MG Inter" fontSize="36" fontWeight="720">{title.map((line,j)=><tspan key={line} x="13" dy={j===0?0:37}>{line}</tspan>)}</text></TagProof>
  </g>)}
  </g>;
 }
@@ -145,13 +147,15 @@ const FocusActor:React.FC<React.PropsWithChildren<{index:number}>>=({index,child
 export const StoryArt:React.FC<{index:number;f:number}>=({index,f})=>{
  const responsibilityClose=index===1&&f>=237;
  if(index===1)return <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-label="Meja kerja">
-  <Table overhead/><path d="M0 0H229L0 911Z" fill="#ecc99a" opacity=".14"/><path d="M0 21L544 0L13 1103L0 970Z" fill="#f4ddae" opacity=".085"/>
-  <Bag x={responsibilityClose?-228:-121} y={responsibilityClose?239:255} z={responsibilityClose?1.29:1.17} angle={-13}/><FoldedTextile x={responsibilityClose?901:795} y={1051} z={1.48} angle={-13}/><Ceramic x={responsibilityClose?976:890} y={responsibilityClose?414:493} z={.91}/>
+  <g transform={responsibilityClose?'translate(-95 -110) scale(1.16)':undefined}><Table overhead/><path d="M0 0H229L0 911Z" fill="#ecc99a" opacity=".14"/><path d="M0 21L544 0L13 1103L0 970Z" fill="#f4ddae" opacity=".085"/>
+  <Bag x={-121} y={255} z={1.17} angle={-13}/><FoldedTextile x={795} y={1051} z={1.48} angle={-13}/><Ceramic x={890} y={493} z={.91}/>
   <Interactive.G name="S02 - Yang ditanggung" data-qa-track="S02 - Yang ditanggung" style={{translate:'0px 0px',scale:1,rotate:'0deg'}}>
-   <Journal x={responsibilityClose?285:350} y={responsibilityClose?518:575} z={responsibilityClose?1.20:1.03} angle={-11}/>
+   <Journal x={350} y={575} z={1.03} angle={-11}/>
    <g transform="translate(560 1055) rotate(-11)"><Contact id="penAO" x={144} y={13} rx={153} ry={14} h={3}/><path d="M3 3H267L286 8L267 13H3Q-3 9 3 3Z" fill="#3a615c"/><path d="M17 4H244" stroke="#909d80" strokeWidth="3" opacity=".72"/><path d="M265 4L287 8L264 13Z" fill="#af886d"/></g>
   </Interactive.G>
-  <HouseholdPapers close={responsibilityClose}/><WorkTags close={responsibilityClose}/>
+  <HouseholdPapers close={false}/><WorkTags close={false}/>
+  <g transform="translate(174 492) rotate(-14)"><Contact id="eraserCast" x={36} y={16} rx={43} ry={17}/><rect width="72" height="19" rx="5" fill="#9d715b"/><rect width="25" height="19" rx="4" fill="#dad0ab"/></g>
+  </g>
  </svg>;
  if(index===4)return <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-label="Foto ilustrasi tanpa identitas">
   <Table night overhead/><path d="M0 406L1080 55V208L0 568Z" fill="#879e9a" opacity=".12"/><path d="M0 50L319 0L0 1054" fill="#9faaa0" opacity=".09"/><FoldedTextile x={941} y={801} angle={-24} z={1.05}/><Ceramic x={102} y={434} z={.77} night/>
@@ -161,28 +165,33 @@ export const StoryArt:React.FC<{index:number;f:number}>=({index,f})=>{
  const close=index===3,alone=index===5,intro=index===0,wait=index===2,refusal=wait&&f>=283,question=close&&f>=89;
  const light=alone?cloud:honey;
  const recoil=E(f,13,75),refuse=E(f,288,354),lookBack=E(f,169,211),easeRelease=E(f,58,120),settle=E(f,close?110:142,close?205:211),lastThought=E(f,174,244);
- const main=alone?{x:323,y:360,z:1.84}:question?{x:140,y:275,z:2.20}:close?{x:151,y:395,z:1.52}:intro?{x:170,y:373,z:1.66}:refusal?{x:307,y:328,z:1.73}:{x:397,y:408,z:1.42};
- const confidence=E(f,83,122)-E(f,152,243); const pose=alone?'forced':question?'hesitant':refusal?'disappointed':close?'worry':intro?'hesitant':'neutral';
+ const main=alone?{x:264,y:300,z:1.92}:{x:209,y:333,z:1.66};
+ const cut=alone?undefined:question?'translate(-132 -106) scale(1.24)':(refusal||close)?'translate(-68 -52) scale(1.12)':intro?'translate(-36 -30) scale(1.06)':undefined;
+ const confidence=E(f,44,98)-E(f,142,235); const pose=alone?'forced':question?'hesitant':refusal?'disappointed':close?'worry':intro?'hesitant':'neutral';
  return <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-label={alone?'Narator menatap foto lalu menahan senyum':'Sudut mata duduk'}>
- {alone?<NightWindow/>:<g style={question?{filter:'blur(1.5px)'}:undefined}><Room view={close?'reply':wait?'wait':'front'} light={light}/></g>}
+ <g transform={cut}>{alone?<NightWindow/>:<g><Room view="front" light={light}/></g>}
  <Seat x={main.x+main.z*173} y={main.y+main.z*226} z={main.z*.87} light={light}/>
- {!alone&&!question&&<g opacity=".88"><Plant x={close?923:1030} y={871} z={close?.73:.96} light={light}/></g>}
+ {!alone&&<g opacity=".88"><Plant x={1030} y={871} z={.96} light={light}/></g>}
  <FocusActor index={index}>
  <g transform={'translate('+main.x+' '+main.y+') scale('+main.z+')'}>
- {alone?<OrganicDirectedCharacter id="narator" person="brother" hair="short" shirt="#46656a" hairColor="#3b3735" skin="#bd907b" pants="#434d4d" shape={{faceWidth:1.04,faceLength:1.09}} world={light} depth={.96} mood={pose} turn={-16+8*easeRelease-4*lastThought} tilt={4-4*easeRelease+2*lastThought} nod={7-8*easeRelease+6*lastThought} gaze={-.72+.64*easeRelease-.28*lastThought} blink={Math.max(Blink(f,44),Blink(f,180))} posture={{mode:'seated',bodyLean:-7+9*easeRelease-5*lastThought,shoulderRotation:-5+3*easeRelease,weightShift:-3,breath:.8*E(f,78,102)-1.8*E(f,121,152)}} acting={{intensity:.11+.67*easeRelease-.50*lastThought,asymmetry:-.42+.24*lastThought,gazeY:.88-.53*easeRelease+.42*lastThought,upperLid:.12+.64*lastThought,lipLeft:.7*easeRelease,lipRight:-.62*lastThought}}/>:
- <OrganicDirectedCharacter id="pasangan" person="young" hair="shoulder" shirt="#9b625d" hairColor="#463731" skin="#c9977e" depth={1} shape={{faceLength:1.04,eyeSpacing:31,faceWidth:.94}} world={light} mood={pose}
+ {alone?<OrganicDirectedCharacter id="narator" person="brother" hair="short" shirt="#46656a" hairColor="#3b3735" skin="#bd907b" pants="#434d4d" shape={{faceWidth:1.04,faceLength:1.09}} world={light} depth={.96} mood={pose} faceQA="s06" turn={-16+8*easeRelease-4*lastThought} tilt={4-4*easeRelease+2*lastThought} nod={7-8*easeRelease+6*lastThought} gaze={-.72+.64*easeRelease-.28*lastThought} blink={Math.max(Blink(f,44),Blink(f,180))} posture={{mode:'seated',bodyLean:-7+9*easeRelease-5*lastThought,shoulderRotation:-5+3*easeRelease,weightShift:-3,breath:.8*E(f,78,102)-1.8*E(f,121,152)}} acting={{intensity:.11+.67*easeRelease-.50*lastThought,asymmetry:-.42+.24*lastThought,gazeY:.88-.53*easeRelease+.42*lastThought,upperLid:.12+.64*lastThought,lipLeft:.7*easeRelease,lipRight:-.62*lastThought}}/>:
+ <OrganicDirectedCharacter id="pasangan" person="young" hair="shoulder" shirt="#9b625d" hairColor="#463731" skin="#c9977e" depth={1} shape={{faceLength:1.04,eyeSpacing:31,faceWidth:.94}} world={light} mood={pose} faceQA={intro?"s01":wait?"s03":"s04"}
  turn={question?-17+10*lookBack-6*settle:close?-13+4*settle:intro?11+6*recoil-7*lookBack:refusal?-9-7*refuse:12-3*settle}
  tilt={question?-5+6*lookBack+2*settle:intro?1+4*recoil-3*lookBack:refusal?3+5*refuse:2}
- nod={question?-3+8*settle:intro?1+5*recoil-6*lookBack:refusal?6+2*refuse:1-2*settle}
- gaze={question?.70-.22*lookBack-.44*settle:close?.64-.29*settle:intro?-.38-.43*recoil+.62*lookBack:refusal?-.35-.33*refuse:-.57+.27*confidence+.13*settle}
+ nod={question?-3+8*settle:intro?1+5*recoil-6*lookBack:refusal?3+3*refuse:1-2*settle}
+ gaze={question?-.40+.39*lookBack-.44*settle:close?-.64+.29*settle:intro?-.38-.43*recoil+.62*lookBack:refusal?-.35-.33*refuse:-.57+.27*confidence+.13*settle}
  blink={question?Math.max(Blink(f,108),Blink(f,212)):intro?Math.max(Blink(f,85),Blink(f,173)):wait?Math.max(Blink(f,76),Blink(f,311)):Blink(f,68)}
  posture={{mode:'seated',bodyLean:question?9-13*settle:intro?-5-8*recoil+6*lookBack:refusal?-4-5*refuse:close?4-2*settle:-2,shoulderRotation:question?-5+8*settle:intro?2+4*recoil:refusal?4+3*refuse:4,weightShift:question?2-5*settle:-2,breath:question?1.9*E(f,94,127)-2.2*E(f,145,173):intro?.70-1.15*E(f,88,125):.7*E(f,295,323)}}
  acting={{intensity:question?.76-.39*settle:intro?.28+.41*recoil-.19*lookBack:refusal?.55+.28*refuse:.27+.13*settle,asymmetry:question?-.42+.30*settle:intro?.20+.12*recoil:refusal?-.37:.18,gazeY:question?-.33+.76*settle:intro?.24+.39*recoil-.38*lookBack:refusal?.44+.32*refuse:.18-.20*confidence,upperLid:question?-.48+1.10*settle:refusal?.75:.10,lipLeft:question?-.7+.4*settle:0,lipRight:question?1.2*settle:refusal?-.55*refuse:.37*confidence}}/>}
  </g></FocusActor>
- <Table y={question?1195:close?1075:alone?1137:1092} night={alone}/>
- {!question&&<FoldedTextile x={close?670:alone?-106:-35} y={close?1156:1172} z={close?.99:alone?.98:1.32} angle={close?7:-5}/>}
- {!question&&<Ceramic x={close?269:alone?206:wait?780:746} y={close?1119:alone?1212:1140} z={close?.92:alone?.86:1.01} night={alone}/>}
- {wait&&!refusal&&<TeaTrace x={183} y={1269} scale={1.12}/>} {intro&&<TeaTrace x={309} y={1276}/>} {close&&!question&&<TeaTrace x={798} y={1264} scale={.92}/>} {(intro||(close&&!question))&&<NarratorNear/>}
- {alone&&<Photo near/>}
+ <Table y={alone?1085:1010} night={alone}/>
+ <FoldedTextile x={alone?-106:-35} y={alone?1132:1102} z={alone?.98:1.32} angle={-5}/>
+ <Ceramic x={alone?206:710} y={alone?1190:1090} z={alone?.86:1.01} night={alone}/>
+ {!alone&&<TeaTrace x={263} y={1220} scale={1.12}/>}
+ {alone&&<Photo near/>}</g>
+ {!alone&&!question&&(intro||close)&&<g transform="translate(110 74) scale(.94)" opacity=".94"><NarratorNear/></g>}
+ {/* Screen-space bottom caption receiving plane remains stable across static crops. */}
+ <defs><linearGradient id="storyCaption"><stop stopColor="#2e2a27" stopOpacity="0"/><stop offset="1" stopColor="#292b2d" stopOpacity=".42"/></linearGradient></defs>
+ <rect x="0" y="1380" width="1080" height="540" fill="url(#storyCaption)" pointerEvents="none"/>
  </svg>;
 };

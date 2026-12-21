@@ -1,0 +1,14 @@
+import type {Point,Point3,Limb} from './geometry.mjs';
+export type EyeCamera={eye:Point3;yaw:number;pitch:number;focal:number;cx:number;cy:number;near?:number};
+export function projectEye(p:Point3,c:EyeCamera):Point&{depth:number;scale:number};
+export function worldAnchor(local:Point3,root:Point3,yaw?:number):Point3;
+export function laptopGeometry(p:{width:number;depth:number;thickness:number;screenHeight:number;bezel:number;tilt?:number}):{hinge:Point3[];base:Point3[];lid:Point3[];display:Point3[];support:Point3};
+export function screenHomography(width:number,height:number,quad:Point[]):number[];
+export function mapScreen(m:number[],p:Point):Point;
+export function screenMatrix3d(m:number[]):string;
+export type ScreenFit={planeWidth:number;planeHeight:number;scale:number;offsetX:number;offsetY:number};
+export function fitScreenContent(uiWidth:number,uiHeight:number,displayAspect:number):ScreenFit;
+export function mapUIHotspot(m:number[],fit:ScreenFit,p:Point):Point;
+export const cartoonRatios:Readonly<Record<'shoulderWidth'|'torsoHeight'|'neckHeight'|'upperArm'|'forearm'|'upperRadius'|'elbowRadius'|'wristRadius'|'handLength'|'handWidth',number>>;
+export function cartoonSize(headHeight:number,ratios?:typeof cartoonRatios):{headHeight:number}&Record<keyof typeof cartoonRatios,number>;
+export function solveContact(p:{shoulder:Point;target:Point;handOffset:Point;handAngle?:number;handScale?:number;upper:number;lower:number;bend?:1|-1}):{limb:Limb;actual:Point;error:number};

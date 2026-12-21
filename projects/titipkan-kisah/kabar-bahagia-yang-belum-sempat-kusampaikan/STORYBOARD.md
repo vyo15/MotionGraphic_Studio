@@ -4,7 +4,7 @@
 
 | Beat | Fungsi gambar/arah | Batas fakta |
 |---|---|---|
-| F0–364 | Counter pagi punya bibir keramik, kain lipat dan kemasan kosong; dua garis tes menjadi informasi pertama; F277 pindah ke meja dua cangkir generik. | Tes positif dan kejutan direncanakan sore; dua tempat adalah representasi niat, bukan klaim adegan yang terjadi. |
+| F0–364 | Counter pagi punya bibir keramik berketebalan, kain lipat, kemasan kosong serta cincin generik sebagai konteks pernikahan; dua garis tes menjadi informasi pertama; F277 pindah ke meja dua cangkir generik. | Tes positif dan kejutan direncanakan sore; dua tempat adalah representasi niat, bukan klaim adegan yang terjadi. |
 | F365–572 | Cut nyata ke bidang kerja teal, monitor dan kertas generik; irama mata berhenti pada meja. | Tidak memperlihatkan ponsel, pengirim kabar, isi pesan, pekerjaan, perusahaan atau kendaraan. |
 | F573–737 | Kembali ke meja dua tempat yang sama, framing sedikit lebih dekat ke kursi kosong, key lebih redup; hold sesudah meninggal. | Kursi sebagai metafora kehilangan, bukan waktu atau lokasi peristiwa medis. |
 | F738–953 | Cut termotivasi ke baju terakhir di lipatan ranjang malam; lengan POV masuk pelan hingga satu kontak ringan. | Kain, posisi ranjang dan gestur merupakan dramatisasi generik, bukan warna baju asli atau tubuh pengirim. |
@@ -14,14 +14,16 @@
 ### Creative Preflight: S01
 - Intent: Kabar bahagia sudah terlihat sebelum kalimat mengungkap hari yang mengubah segalanya.
 - Alternatif: Jangan buat tangan memegang tes atau foto keluarga yang mengarang pose pengirim.
-- Pilihan: Fokus satu tes tertambat, tangan ragu masuk lalu berhenti; satu cut untuk perhatian ke dua garis, bukan zoom bergerak.
-- Perhatian: Baca dua tanda; lihat tangan berhenti; pindah bingkai untuk membaca hasil; jangan jadikan tangan focal setelah settle.
+- Pilihan: Fokus satu tes tertambat, tes dan cincin diam; satu cut untuk perhatian ke dua garis, bukan zoom bergerak.
+- Perhatian: Baca dua tanda; pindah bingkai untuk membaca hasil; cincin generik memberi konteks tanpa menjadi focal.
 - Kritik: Cahaya pagi hanya staging generik; tidak menunjuk alamat, merek atau bentuk tes yang benar-benar dipakai.
 - Benchmark: TK-INSERT | benda kecil menyampaikan informasi pertama | cek bahwa dua tanda dan caption tidak berebut fokus pada HP
-- Proof pose: CUT f107/f135/f148/f221/f276/f277/f318 | periksa tangan berhenti sebelum tes, cut baca lebih dekat, dan transisi dua tempat
-- Animatic: f72/f347 | proof/s01-animatic.mp4 | cek actor reach dan hold, cut baca tanda, lalu dua tempat tanpa mengarang aksi baru
-- Character proof: narator-pov | src/scenes/StoryArt.tsx | f107/f135/f148/f221/f276 | moving | Proporsi telapak dan cuff generik satu orang dengan scene kain | Lengan mengarah ke tes dan berhenti berjarak; tidak ada contact yang dibuat-buat | Warna kulit dan cuff hangat di counter dengan shadow warna bidang | Reach lebih singkat dari hold, respons tampak dari berhenti dan lepas tegangan | Kepala, rambut dan identitas tidak ditampilkan pada POV ini
-- Performance beat: reaction | narator-pov | f107/f135/f148/f221/f276 | provisional | Kabar baik berisi harapan, bukan loncatan kegembiraan yang direka | Tangan masuk pelan, berhenti sebelum benda, tahan dan rileks sedikit saat makna mulai terbaca | Tidak ada lawan bicara; ruang kecil di depan telapak berfungsi sebagai jeda reaksi | Perubahan framing satu cut untuk baca tanda, sumbu meja tidak berubah | Tes positif fakta cerita; gestur dan ruang generik hanya interpretasi visual
+- Proof pose: CUT f107/f135/f148/f221/f276/f277/f318 | periksa ketebalan tes, kontak counter, cut baca lebih dekat, dan transisi dua tempat
+- Animatic: f72/f347 | proof/s01-animatic.mp4 | cek hold dan cut baca tanda, lalu dua tempat tanpa mengarang aksi baru
+
+
+- Character absent: Tidak ada tangan, tubuh atau wajah pada insert tes; narator direpresentasikan oleh benda dan eye line dari sudut POV.
+- Performance absent: Keheningan dan perubahan fokus satu cut untuk baca hasil merupakan reaksi editorial, tidak mengarang pose tubuh.
 
 ### Creative Preflight: S02
 - Intent: Kabar menginterupsi niat pribadi saat masih berada di tempat kerja.
@@ -91,5 +93,13 @@
 - Kritik: Wajah, suara orang lain dan emosi yang tidak diberikan tidak dipakai untuk menjual penutup.
 - Benchmark: TK-TRANSITION | simbol brand mulai tanpa flash atau layout tiba-tiba | lihat sambungan dari posisi kain tetap ke logo yang settle
 - Proof pose: POSE f1305/f1338/f1379 | latar tidak pindah posisi dan teks brand masuk dengan jeda yang tetap
+- Animatic: f1305/f1380 | proof/s07-animatic.mp4 | verifikasi logo dan world akhir stabil; D2 sekali.
 - Character proof: narator-pov | src/scenes/StoryArt.tsx | f1305/f1338/f1379 | still | Bentuk lengan terakhir tetap di blur latar, tidak ada pemeran baru | Telapak beku pada kain dengan posisi persis seperti ujung refleksi | Latar diburamkan lembut tanpa merender kulit sebagai gambar baru | Keadaan aktor ditahan sehingga tidak mengalihkan fokus dari logo | Kepala, rambut dan pantulan sama-sama tetap di luar framing
 - Performance beat: hold | narator-pov | f1305/f1338/f1379 | silent | Keadaan tokoh diakhiri sebelum identitas kanal mengambil perhatian | Lengan latar berhenti penuh dan hanya simbol brand yang bergerak | Tanpa suara pengirim, holder memberi batas jelas antara cerita dan brand | Mata tidak menggeser dunia; latar akhir hanya menjadi soft backing | D2 adalah suara kanal, bukan reaksi atau aktivitas narator
+
+## Revisi continuity
+- S01: eye height tetap; tes tunggal di counter dengan bibir sink dan kilau lokal. Ring generic adalah simbol pernikahan (bukan benda faktual); tanpa adegan tangan dekoratif.
+- S02: keyboard, kertas dan mouse terkoneksi bidang meja; tidak mengarang pemberitahu, jenis jabatan ataupun teks kabar.
+- S03: potongan kembali ke chair/cup identik dari S01; detail kursi dan curtain dipertahankan, perubahan cahaya termotivasi.
+- S04/S05: satu bed dan satu shirt, cuff/hand asal sama; kontak ringan pada lipatan lalu hold berkelanjutan; close dan wide berupa cut, bukan zoom. Tidak mengarang tubuh/pregnancy atau aksi mencium.
+- S06/S07: latar frame akhir tepat sama (tidak menghilangkan detail di cut ke cover); hanya judul dan D2 resmi sesuai timing.

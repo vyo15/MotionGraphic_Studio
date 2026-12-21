@@ -24,19 +24,37 @@
         {
           "frame": 0,
           "value": {
-            "x": 260,
-            "y": 700,
-            "w": 650,
-            "h": 355
+            "x": 261,
+            "y": 703,
+            "w": 574,
+            "h": 311
+          }
+        },
+        {
+          "frame": 147,
+          "value": {
+            "x": 261,
+            "y": 703,
+            "w": 574,
+            "h": 311
+          }
+        },
+        {
+          "frame": 148,
+          "value": {
+            "x": 205,
+            "y": 544,
+            "w": 695,
+            "h": 379
           }
         },
         {
           "frame": 276,
           "value": {
-            "x": 260,
-            "y": 700,
-            "w": 650,
-            "h": 355
+            "x": 205,
+            "y": 544,
+            "w": 695,
+            "h": 379
           }
         }
       ]
@@ -90,19 +108,37 @@
         {
           "frame": 738,
           "value": {
-            "x": 162,
-            "y": 744,
-            "w": 757,
-            "h": 542
+            "x": 142,
+            "y": 542,
+            "w": 768,
+            "h": 582
+          }
+        },
+        {
+          "frame": 953,
+          "value": {
+            "x": 142,
+            "y": 542,
+            "w": 768,
+            "h": 582
+          }
+        },
+        {
+          "frame": 954,
+          "value": {
+            "x": 200,
+            "y": 765,
+            "w": 675,
+            "h": 490
           }
         },
         {
           "frame": 1214,
           "value": {
-            "x": 162,
-            "y": 744,
-            "w": 757,
-            "h": 542
+            "x": 200,
+            "y": 765,
+            "w": 675,
+            "h": 490
           }
         }
       ]
@@ -332,71 +368,19 @@
         {
           "frame": 573,
           "value": {
-            "x": 646,
-            "y": 844,
-            "w": 253,
-            "h": 180
+            "x": 655,
+            "y": 880,
+            "w": 245,
+            "h": 154
           }
         },
         {
           "frame": 737,
           "value": {
-            "x": 646,
-            "y": 844,
-            "w": 253,
-            "h": 180
-          }
-        }
-      ]
-    },
-    {
-      "id": "S01 - Tangan yang ragu",
-      "nativeName": "S01 - Tangan yang ragu",
-      "source": "src/scenes/StoryArt.tsx",
-      "role": "pov-context",
-      "povContextKind": "peripheral-body",
-      "povContextReason": "Lengan pribadi di perifer bawah kiri, kepala dan badan tidak terlihat; fokus informasi tetap dua garis.",
-      "start": 94,
-      "end": 277,
-      "native": true,
-      "space": "screen",
-      "visibility": "mounted",
-      "protected": false,
-      "keys": [
-        {
-          "frame": 94,
-          "value": {
-            "x": 0,
-            "y": 1213,
-            "w": 106,
-            "h": 300
-          }
-        },
-        {
-          "frame": 147,
-          "value": {
-            "x": 0,
-            "y": 1080,
-            "w": 225,
-            "h": 368
-          }
-        },
-        {
-          "frame": 148,
-          "value": {
-            "x": 0,
-            "y": 1040,
-            "w": 202,
-            "h": 432
-          }
-        },
-        {
-          "frame": 276,
-          "value": {
-            "x": 0,
-            "y": 1040,
-            "w": 202,
-            "h": 432
+            "x": 655,
+            "y": 880,
+            "w": 245,
+            "h": 154
           }
         }
       ]
@@ -422,7 +406,7 @@
           "frame": 1215,
           "value": {
             "x": 160,
-            "y": 738,
+            "y": 420,
             "w": 740,
             "h": 206
           }
@@ -431,7 +415,7 @@
           "frame": 1304,
           "value": {
             "x": 160,
-            "y": 738,
+            "y": 420,
             "w": 740,
             "h": 206
           }

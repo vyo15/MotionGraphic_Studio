@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "projectLocalAssets": [
+    {
+      "id": "ojol-kitchen-housetone",
+      "sha256": "a40794164a2764f636979c5d7ae9c021fd2aa2a0f43277efefdeb0ca899519ae",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "room-tone"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Sound Atmosphere in a House",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/sound-atmosphere-in-a-house-s2458.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "2458.wav",
+        "originalFile": "production/sfx-originals/2458.wav",
+        "originalSha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843",
+        "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending."
+      },
+      "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim source after 10s, resample 48000 Hz; high-pass 100 Hz, low-pass 420 Hz, edge fades, PCM16 stereo; playback gain -8 dB, no normalization. WAV duration exact decoded frames."
+    },
+    {
+      "id": "ojol-night-housetone",
+      "sha256": "2d3295b1b744bf3331e8bf036d7b206e90fc4144e36c173ff1f9282b081f3dda",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "room-tone"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Sound Atmosphere in a House",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/sound-atmosphere-in-a-house-s2458.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "2458.wav",
+        "originalFile": "production/sfx-originals/2458.wav",
+        "originalSha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843",
+        "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending."
+      },
+      "rightsEvidence": "BigSoundBank official CC0 download listing by Joseph Sardin, sound 2458; source page documents free commercial use, no account required; JSON-LD official BWF download. Measured only, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim source after 43s, resample 48000 Hz; high-pass 100 Hz, low-pass 300 Hz, edge fades, PCM16 stereo; playback gain -12 dB, no normalization. WAV duration exact decoded frames."
+    },
+    {
+      "id": "ojol-walla-front",
+      "sha256": "42c08f481b106e252dc981132c9b9fb9a43ddbe174faddae41e6cc5dee24d20b",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim 18s, HP82, LP 250 Hz twice, baked -8 dB, edge fades, PCM16 stereo 48kHz. Additional baked S01 amplitude envelope: smooth -36% F12–42, restore F91–140; unchanged duration, PCM16."
+    },
+    {
+      "id": "ojol-walla-inside",
+      "sha256": "353fb7baa8d6e2e2850f47bd95edcfd946516326a5ed8f24899f9a131e028c5b",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim 23s, HP82, LP 250 Hz twice, baked -5 dB, edge fades, PCM16 stereo 48kHz."
+    },
+    {
+      "id": "ojol-walla-threshold",
+      "sha256": "1cbefea8dba064a28f56bace3f4543a76e9e7007b86e76671e1c5cf53fbd5098",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim 34.1s, HP82, LP 250 Hz twice, baked -10 dB, edge fades, PCM16 stereo 48kHz."
+    },
+    {
+      "id": "ojol-walla-side",
+      "sha256": "cc659fc22d99d3a6cf721686ef6c9b689999743c156811806de620aac594a917",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim 36.333333s, HP82, LP 230 Hz twice, baked -15 dB, edge fades, PCM16 stereo 48kHz."
+    },
+    {
+      "id": "ojol-walla-rear",
+      "sha256": "d7fcbab53e867c4d554ad87d5d62a4875be64ca548d98706c1fd4e8e11ec2fb1",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Trim 39.833333s, HP82, LP 210 Hz twice, baked -21 dB, edge fades, PCM16 stereo 48kHz."
+    },
+    {
+      "id": "ojol-s01-footfall-1",
+      "sha256": "cb527708dfeabe701bd31bdf261f1cf4bb60aa336fb2c664228518a73efb5c54",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "footstep",
+        "shoe",
+        "tile"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Decode official mono HQ MP3; HP 60 Hz LP 3500 Hz; cut 10 frames around RMS transient 0.22s (peak at +1 frame); 5ms fade in, 75ms fade out; PCM16 48k mono; bounded peak adjustment; no time stretch."
+    },
+    {
+      "id": "ojol-s01-footfall-2",
+      "sha256": "919535715eddb49d3480c1dd6eaf9f9f1a4c3bd359d8652879f4fdf857884f7d",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "footstep",
+        "shoe",
+        "tile"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Decode official mono HQ MP3; HP 60 Hz LP 3500 Hz; cut 10 frames around RMS transient 0.94s (peak at +1 frame); 5ms fade in, 75ms fade out; PCM16 48k mono; bounded peak adjustment; no time stretch."
+    },
+    {
+      "id": "ojol-s01-footfall-3",
+      "sha256": "2a673c9431e8ab623682dea76040efeaa28dd982412f8af1dbba908fe18ed9d9",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "footstep",
+        "shoe",
+        "tile"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Decode official mono HQ MP3; HP 60 Hz LP 3500 Hz; cut 10 frames around RMS transient 1.73s (peak at +1 frame); 5ms fade in, 75ms fade out; PCM16 48k mono; bounded peak adjustment; no time stretch."
+    },
+    {
+      "id": "ojol-s01-footfall-4",
+      "sha256": "3a327d44f1eaec9ebbcebd75a68ca0b9e437d8d06064cdd8c8193a4331a15924",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "footstep",
+        "shoe",
+        "tile"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Decode official mono HQ MP3; HP 60 Hz LP 3500 Hz; cut 10 frames around RMS transient 2.44s (peak at +1 frame); 5ms fade in, 75ms fade out; PCM16 48k mono; bounded peak adjustment; no time stretch."
+    },
+    {
+      "id": "ojol-s01-footfall-5",
+      "sha256": "097641eed6b6be9127daaac904bac16b7b123520641ee1ab2b332172381e0ea0",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "footstep",
+        "shoe",
+        "tile"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending.",
+      "checkedDate": "2026-12-21",
+      "transform": "Decode official mono HQ MP3; HP 60 Hz LP 3500 Hz; cut 10 frames around RMS transient 2.88s (peak at +1 frame); 5ms fade in, 75ms fade out; PCM16 48k mono; bounded peak adjustment; no time stretch."
+    }
+  ]
+}

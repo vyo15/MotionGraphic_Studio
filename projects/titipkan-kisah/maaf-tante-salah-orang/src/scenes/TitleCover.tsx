@@ -1,21 +1,12 @@
 import React from 'react';
 import {AbsoluteFill,Interactive,useCurrentFrame} from 'remotion';
+import {Lunch,lunchDusk} from './StoryArt';
 const ease=(f:number,a:number,b:number)=>{const t=Math.max(0,Math.min(1,(f-a)/(b-a)));return t*t*(3-2*t);};
 
 // Same turquoise lunchbox motif as S04 and S05, in a settled new close insert.
 // No camera motion; the room and shadows remain still.
 export const CoverArt:React.FC<{editable?:boolean}>=({editable=false})=>{
- const hero=<>
- <g transform="translate(145 493) rotate(-6) scale(1.57)">
-  <ellipse cx="78" cy="72" rx="100" ry="25" fill="url(#coverAO)"/><ellipse cx="77" cy="70" rx="74" ry="9" fill="url(#coverContact)"/>
-  <path d="M4 28Q5 17 17 15H139Q152 16 152 30L146 64Q143 70 134 71H19Q7 69 6 59Z" fill="url(#coverCase)"/>
-  <path d="M0 17Q0 6 19 5H139Q157 7 157 18L153 28Q152 33 137 33H16Q2 31 1 26Z" fill="#42685c"/>
-  <path d="M5 16Q6 8 22 8H138Q151 9 152 17Q152 25 138 26H20Q6 24 5 16Z" fill="url(#coverLid)"/>
-  <path d="M20 16H137" stroke="#d5e5ce" strokeWidth="1.4" opacity=".42" strokeLinecap="round"/>
-  <path d="M68 28H91V49Q80 54 68 49Z" fill="url(#coverLatch)"/>
-  <path d="M20 59Q73 61 140 58" stroke="#b1caba" opacity=".22" fill="none"/>
- </g>
- </>;
+ const hero=<Lunch id="coverLunchShared" x={145} y={493} z={1.57} r={-6} light={lunchDusk}/>;
  return <svg width="1080" height="1920" viewBox="0 0 540 960" aria-label="Kotak bekal Ibu di meja rumah, diam" style={{position:'absolute',inset:0}}>
  <defs>
   <linearGradient id="coverWall" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#493e36"/><stop offset=".68" stopColor="#6b5445"/><stop offset="1" stopColor="#8c7259"/></linearGradient>

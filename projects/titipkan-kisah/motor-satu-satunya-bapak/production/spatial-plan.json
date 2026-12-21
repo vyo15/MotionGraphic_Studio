@@ -15,28 +15,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 0,
       "end": 287,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 0,
           "value": {
-            "x": 141,
-            "y": 490,
-            "w": 775,
-            "h": 710
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 286,
           "value": {
-            "x": 141,
-            "y": 490,
-            "w": 775,
-            "h": 710
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -47,28 +47,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 287,
       "end": 488,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 287,
           "value": {
-            "x": 180,
-            "y": 400,
-            "w": 465,
-            "h": 646
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 487,
           "value": {
-            "x": 180,
-            "y": 400,
-            "w": 465,
-            "h": 646
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -79,28 +79,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 488,
       "end": 692,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 488,
           "value": {
-            "x": 280,
-            "y": 390,
-            "w": 430,
-            "h": 880
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 691,
           "value": {
-            "x": 280,
-            "y": 390,
-            "w": 430,
-            "h": 880
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -111,28 +111,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 692,
       "end": 1061,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 692,
           "value": {
-            "x": 175,
-            "y": 530,
-            "w": 720,
-            "h": 650
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1060,
           "value": {
-            "x": 175,
-            "y": 530,
-            "w": 720,
-            "h": 650
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -143,28 +143,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1061,
       "end": 1387,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1061,
           "value": {
-            "x": 220,
-            "y": 350,
-            "w": 545,
-            "h": 710
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1386,
           "value": {
-            "x": 220,
-            "y": 350,
-            "w": 545,
-            "h": 710
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -175,28 +175,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1387,
       "end": 1631,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1387,
           "value": {
-            "x": 270,
-            "y": 380,
-            "w": 465,
-            "h": 700
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1630,
           "value": {
-            "x": 270,
-            "y": 380,
-            "w": 465,
-            "h": 700
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -338,6 +338,326 @@
           }
         }
       ]
+    },
+    {
+      "id": "S01 laptop",
+      "native": false,
+      "source": "src/scenes/StoryArt.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 0,
+      "end": 83,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 193,
+            "y": 550,
+            "w": 680,
+            "h": 350
+          }
+        },
+        {
+          "frame": 82,
+          "value": {
+            "x": 193,
+            "y": 550,
+            "w": 680,
+            "h": 350
+          }
+        }
+      ],
+      "parentId": "S01 - Motor satu-satunya"
+    },
+    {
+      "id": "S01 motor",
+      "native": false,
+      "source": "src/scenes/StoryArt.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 83,
+      "end": 287,
+      "keys": [
+        {
+          "frame": 83,
+          "value": {
+            "x": 190,
+            "y": 710,
+            "w": 710,
+            "h": 480
+          }
+        },
+        {
+          "frame": 286,
+          "value": {
+            "x": 190,
+            "y": 710,
+            "w": 710,
+            "h": 480
+          }
+        }
+      ],
+      "parentId": "S01 - Motor satu-satunya"
+    },
+    {
+      "id": "S02 child",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 287,
+      "end": 398,
+      "keys": [
+        {
+          "frame": 287,
+          "value": {
+            "x": 260,
+            "y": 455,
+            "w": 260,
+            "h": 345
+          }
+        },
+        {
+          "frame": 397,
+          "value": {
+            "x": 260,
+            "y": 455,
+            "w": 260,
+            "h": 345
+          }
+        }
+      ],
+      "parentId": "S02 - Tugas di warnet"
+    },
+    {
+      "id": "S02 assignment",
+      "native": false,
+      "source": "src/scenes/StoryArt.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 398,
+      "end": 488,
+      "keys": [
+        {
+          "frame": 398,
+          "value": {
+            "x": 195,
+            "y": 360,
+            "w": 700,
+            "h": 780
+          }
+        },
+        {
+          "frame": 487,
+          "value": {
+            "x": 195,
+            "y": 360,
+            "w": 700,
+            "h": 780
+          }
+        }
+      ],
+      "parentId": "S02 - Tugas di warnet"
+    },
+    {
+      "id": "S03 father",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 488,
+      "end": 588,
+      "keys": [
+        {
+          "frame": 488,
+          "value": {
+            "x": 350,
+            "y": 455,
+            "w": 280,
+            "h": 325
+          }
+        },
+        {
+          "frame": 587,
+          "value": {
+            "x": 350,
+            "y": 455,
+            "w": 280,
+            "h": 325
+          }
+        }
+      ],
+      "parentId": "S03 - Rezeki dagang keliling"
+    },
+    {
+      "id": "S03 lane attention",
+      "native": false,
+      "source": "src/scenes/StoryArt.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 588,
+      "end": 692,
+      "keys": [
+        {
+          "frame": 588,
+          "value": {
+            "x": 310,
+            "y": 920,
+            "w": 460,
+            "h": 280
+          }
+        },
+        {
+          "frame": 691,
+          "value": {
+            "x": 310,
+            "y": 920,
+            "w": 460,
+            "h": 280
+          }
+        }
+      ],
+      "parentId": "S03 - Rezeki dagang keliling"
+    },
+    {
+      "id": "S04 memory",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 692,
+      "end": 867,
+      "keys": [
+        {
+          "frame": 692,
+          "value": {
+            "x": 535,
+            "y": 425,
+            "w": 245,
+            "h": 315
+          }
+        },
+        {
+          "frame": 866,
+          "value": {
+            "x": 535,
+            "y": 425,
+            "w": 245,
+            "h": 315
+          }
+        }
+      ],
+      "parentId": "S04 - Belajar memahami"
+    },
+    {
+      "id": "S04 father",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 867,
+      "end": 1061,
+      "keys": [
+        {
+          "frame": 867,
+          "value": {
+            "x": 310,
+            "y": 410,
+            "w": 300,
+            "h": 380
+          }
+        },
+        {
+          "frame": 1060,
+          "value": {
+            "x": 310,
+            "y": 410,
+            "w": 300,
+            "h": 380
+          }
+        }
+      ],
+      "parentId": "S04 - Belajar memahami"
+    },
+    {
+      "id": "S05 father",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 1061,
+      "end": 1387,
+      "keys": [
+        {
+          "frame": 1061,
+          "value": {
+            "x": 310,
+            "y": 410,
+            "w": 300,
+            "h": 380
+          }
+        },
+        {
+          "frame": 1386,
+          "value": {
+            "x": 310,
+            "y": 410,
+            "w": 300,
+            "h": 380
+          }
+        }
+      ],
+      "parentId": "S05 - Memikirkan hari esok"
+    },
+    {
+      "id": "S06 child",
+      "native": false,
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "role": "primary-object",
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "start": 1387,
+      "end": 1631,
+      "keys": [
+        {
+          "frame": 1387,
+          "value": {
+            "x": 260,
+            "y": 455,
+            "w": 260,
+            "h": 345
+          }
+        },
+        {
+          "frame": 1630,
+          "value": {
+            "x": 260,
+            "y": 455,
+            "w": 260,
+            "h": 345
+          }
+        }
+      ],
+      "parentId": "S06 - Belajar yang benar"
     }
   ],
   "objectAnchors": [

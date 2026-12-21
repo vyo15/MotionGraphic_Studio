@@ -52,25 +52,24 @@
     {
       "beatIndex": 2,
       "intent": "shift-focus",
-      "motion": "path-motion",
+      "motion": "hold",
       "focusTarget": "S01 - Tes kehamilan",
-      "reason": "Tes tersandar pada permukaan pagi",
+      "reason": "Dua garis tes dibaca tanpa gesture tangan yang tidak perlu; cincin generik di permukaan memberi konteks pernikahan",
       "stateIn": "Tes tersandar pada permukaan pagi",
-      "stateOut": "Tangan berhenti sebelum menyentuh permukaan tes.",
+      "stateOut": "Tes tetap diam sampai perhatian ke tanda",
       "handoff": {
         "type": "carry",
         "reason": "Fokus dan posisi benda ditahan untuk membaca informasi."
       },
       "phases": {
-        "action": 9,
-        "reaction": 50,
-        "holdStart": 52
+        "action": null,
+        "reaction": null,
+        "holdStart": 12
       },
       "camera": null,
       "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
       "editableTargets": [
-        "S01 - Tes kehamilan",
-        "S01 - Tangan yang ragu"
+        "S01 - Tes kehamilan"
       ]
     },
     {
@@ -83,7 +82,7 @@
       "stateOut": "Tes tersandar pada permukaan pagi",
       "handoff": {
         "type": "cut",
-        "reason": "Setelah melihat tanda, perhatian bergerak ke detail yang sama tanpa sweep atau zoom bergerak."
+        "reason": "Potong lebih dekat ke hasil pada world/posisi tes yang sama, bukan zoom atau gerak tangan palsu."
       },
       "phases": {
         "action": null,
@@ -93,8 +92,7 @@
       "camera": null,
       "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
       "editableTargets": [
-        "S01 - Tes kehamilan",
-        "S01 - Tangan yang ragu"
+        "S01 - Tes kehamilan"
       ]
     },
     {
@@ -117,8 +115,7 @@
       "camera": null,
       "collisionPolicy": "Prop informasi di atas caption; tak ada overlap panel teks, bayangan atau teks lain.",
       "editableTargets": [
-        "S01 - Tes kehamilan",
-        "S01 - Tangan yang ragu"
+        "S01 - Tes kehamilan"
       ]
     },
     {
@@ -173,7 +170,7 @@
       "intent": "point",
       "motion": "hold",
       "focusTarget": "S02 - Bidang tombol",
-      "reason": "Aktivitas meja kerja berhenti sesaat",
+      "reason": "Pekerjaan tersirat dari keyboard, catatan, pena dan mouse yang diam; perubahan rasa melalui hold dan cahaya, bukan layar pesan.",
       "stateIn": "Aktivitas meja kerja berhenti sesaat",
       "stateOut": "Aktivitas meja kerja berhenti sesaat",
       "handoff": {
@@ -197,7 +194,7 @@
       "intent": "point",
       "motion": "hold",
       "focusTarget": "S02 - Bidang tombol",
-      "reason": "Aktivitas meja kerja berhenti sesaat",
+      "reason": "Pekerjaan tersirat dari keyboard, catatan, pena dan mouse yang diam; perubahan rasa melalui hold dan cahaya, bukan layar pesan.",
       "stateIn": "Aktivitas meja kerja berhenti sesaat",
       "stateOut": "Fokus siap dilanjutkan tanpa mereset posisi prop",
       "handoff": {

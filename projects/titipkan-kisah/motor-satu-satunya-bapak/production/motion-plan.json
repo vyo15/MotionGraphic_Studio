@@ -7,13 +7,13 @@
       "beatIndex": 0,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S01 - Motor satu-satunya",
-      "reason": "Laptop untuk anak dan motor untuk mata pencaharian.",
-      "stateIn": "Atensi awal pada Motor satu-satunya",
-      "stateOut": "Informasi dan emosi Motor satu-satunya terbaca",
+      "focusTarget": "S01 laptop",
+      "reason": "Laptop tertutup adalah harapan anak; miring dan berat terlihat melalui kontak meja.",
+      "stateIn": "Benda baru tanpa menampilkan tangan",
+      "stateOut": "Keinginan jelas sebelum keputusan",
       "handoff": {
         "type": "start",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "reason": "Laptop tertutup adalah harapan anak; miring dan berat terlihat melalui kontak meja."
       },
       "phases": {
         "action": null,
@@ -21,22 +21,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S01 - Motor satu-satunya"
       ]
     },
     {
       "beatIndex": 1,
-      "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S01 - Motor satu-satunya",
-      "reason": "Laptop untuk anak dan motor untuk mata pencaharian.",
-      "stateIn": "Atensi awal pada Motor satu-satunya",
-      "stateOut": "Informasi dan emosi Motor satu-satunya terbaca",
+      "intent": "compare",
+      "motion": "motivated-cut",
+      "focusTarget": "S01 motor",
+      "reason": "Potong langsung ke motor satu-satunya; kontras biaya vs alat nafkah.",
+      "stateIn": "Laptop",
+      "stateOut": "Motor dan helm terbaca dalam satu komposisi",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "type": "cut",
+        "reason": "Potong langsung ke motor satu-satunya; kontras biaya vs alat nafkah."
       },
       "phases": {
         "action": null,
@@ -44,22 +44,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S01 - Motor satu-satunya"
       ]
     },
     {
       "beatIndex": 2,
-      "intent": "introduce",
+      "intent": "detail",
       "motion": "hold",
-      "focusTarget": "S01 - Motor satu-satunya",
-      "reason": "Laptop untuk anak dan motor untuk mata pencaharian.",
-      "stateIn": "Atensi awal pada Motor satu-satunya",
-      "stateOut": "Informasi dan emosi Motor satu-satunya terbaca",
+      "focusTarget": "S01 motor",
+      "reason": "Motor dan helm tetap di koordinat fisik yang sama; detail aus menyiratkan pemakaian tanpa zoom.",
+      "stateIn": "Motor terparkir",
+      "stateOut": "Riwayat kerja dan konsekuensi",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Motor dan helm tetap di koordinat fisik yang sama; detail aus menyiratkan pemakaian tanpa zoom."
       },
       "phases": {
         "action": null,
@@ -67,7 +67,7 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S01 - Motor satu-satunya"
       ]
@@ -76,13 +76,13 @@
       "beatIndex": 3,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S02 - Tugas di warnet",
-      "reason": "Tatapan ke anak pada kursi warnet dan layar generik tanpa informasi identitas.",
-      "stateIn": "Atensi awal pada Tugas di warnet",
-      "stateOut": "Informasi dan emosi Tugas di warnet terbaca",
+      "focusTarget": "S02 child",
+      "reason": "Identitas anak di bilik warnet; mata ke monitor, kursi/stand menahan objek.",
+      "stateIn": "Kehilangan alat nafkah",
+      "stateOut": "Anak tekun di ruang publik",
       "handoff": {
         "type": "cut",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "reason": "Identitas anak di bilik warnet; mata ke monitor, kursi/stand menahan objek."
       },
       "phases": {
         "action": null,
@@ -90,22 +90,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S02 - Tugas di warnet"
       ]
     },
     {
       "beatIndex": 4,
-      "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S02 - Tugas di warnet",
-      "reason": "Tatapan ke anak pada kursi warnet dan layar generik tanpa informasi identitas.",
-      "stateIn": "Atensi awal pada Tugas di warnet",
-      "stateOut": "Informasi dan emosi Tugas di warnet terbaca",
+      "intent": "detail",
+      "motion": "motivated-cut",
+      "focusTarget": "S02 assignment",
+      "reason": "Insert monitor dan keyboard menggantikan tangan yang tidak diperlukan.",
+      "stateIn": "Tatapan ke monitor",
+      "stateOut": "Isi tugas generik dengan caret",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "type": "match",
+        "reason": "Insert monitor dan keyboard menggantikan tangan yang tidak diperlukan."
       },
       "phases": {
         "action": null,
@@ -113,22 +113,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S02 - Tugas di warnet"
       ]
     },
     {
       "beatIndex": 5,
-      "intent": "introduce",
+      "intent": "result",
       "motion": "hold",
-      "focusTarget": "S03 - Rezeki dagang keliling",
-      "reason": "Perjalanan dan sikap ayah tanpa bentuk usaha atau pemasukan spesifik.",
-      "stateIn": "Atensi awal pada Rezeki dagang keliling",
-      "stateOut": "Informasi dan emosi Rezeki dagang keliling terbaca",
+      "focusTarget": "S03 father",
+      "reason": "Ayah membawa tas dagangan; tangan, handle dan pijakan diperiksa bersama.",
+      "stateIn": "Warnet",
+      "stateOut": "Usaha baru tanpa pelanggan/nominal rekaan",
       "handoff": {
         "type": "cut",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "reason": "Ayah membawa tas dagangan; tangan, handle dan pijakan diperiksa bersama."
       },
       "phases": {
         "action": null,
@@ -136,22 +136,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S03 - Rezeki dagang keliling"
       ]
     },
     {
       "beatIndex": 6,
-      "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S03 - Rezeki dagang keliling",
-      "reason": "Perjalanan dan sikap ayah tanpa bentuk usaha atau pemasukan spesifik.",
-      "stateIn": "Atensi awal pada Rezeki dagang keliling",
-      "stateOut": "Informasi dan emosi Rezeki dagang keliling terbaca",
+      "intent": "flow",
+      "motion": "path-motion",
+      "focusTarget": "S03 lane attention",
+      "reason": "Cut POV menyusuri gang dengan satu proyeksi perspektif; langkah kecil, objek tetap posisi dalam dunia.",
+      "stateIn": "Ayah berangkat",
+      "stateOut": "Arah perjalanan dan rasa syukur",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "type": "cut",
+        "reason": "Cut POV menyusuri gang dengan satu proyeksi perspektif; langkah kecil, objek tetap posisi dalam dunia."
       },
       "phases": {
         "action": null,
@@ -159,22 +159,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S03 - Rezeki dagang keliling"
       ]
     },
     {
       "beatIndex": 7,
-      "intent": "compare",
+      "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S04 - Belajar memahami",
-      "reason": "Buku sekolah masa lalu dan laptop masa kini, tidak menyatakan pengorbanan identik orang tua.",
-      "stateIn": "Atensi awal pada Belajar memahami",
-      "stateOut": "Informasi dan emosi Belajar memahami terbaca",
+      "focusTarget": "S04 memory",
+      "reason": "Waktu lampau hangat dengan buku sekolah dan lingkungan berbeda.",
+      "stateIn": "Gang masa kini",
+      "stateOut": "Masa kecil",
       "handoff": {
         "type": "cut",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "reason": "Waktu lampau hangat dengan buku sekolah dan lingkungan berbeda."
       },
       "phases": {
         "action": null,
@@ -182,22 +182,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S04 - Belajar memahami"
       ]
     },
     {
       "beatIndex": 8,
-      "intent": "compare",
+      "intent": "detail",
       "motion": "hold",
-      "focusTarget": "S04 - Belajar memahami",
-      "reason": "Buku sekolah masa lalu dan laptop masa kini, tidak menyatakan pengorbanan identik orang tua.",
-      "stateIn": "Atensi awal pada Belajar memahami",
-      "stateOut": "Informasi dan emosi Belajar memahami terbaca",
+      "focusTarget": "S04 memory",
+      "reason": "Anak dan buku mengajak penonton memahami ketergantungan anak.",
+      "stateIn": "Masa kecil",
+      "stateOut": "Beban orang tua tersirat",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Anak dan buku mengajak penonton memahami ketergantungan anak."
       },
       "phases": {
         "action": null,
@@ -205,7 +205,7 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S04 - Belajar memahami"
       ]
@@ -213,14 +213,14 @@
     {
       "beatIndex": 9,
       "intent": "compare",
-      "motion": "hold",
-      "focusTarget": "S04 - Belajar memahami",
-      "reason": "Buku sekolah masa lalu dan laptop masa kini, tidak menyatakan pengorbanan identik orang tua.",
-      "stateIn": "Atensi awal pada Belajar memahami",
-      "stateOut": "Informasi dan emosi Belajar memahami terbaca",
+      "motion": "motivated-cut",
+      "focusTarget": "S04 father",
+      "reason": "Match tema belajar: buku dahulu, laptop kini; dewasa terlihat dari aktor yang konsisten.",
+      "stateIn": "Buku masa kecil",
+      "stateOut": "Ayah dewasa di meja",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "type": "match",
+        "reason": "Match tema belajar: buku dahulu, laptop kini; dewasa terlihat dari aktor yang konsisten."
       },
       "phases": {
         "action": null,
@@ -228,22 +228,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S04 - Belajar memahami"
       ]
     },
     {
       "beatIndex": 10,
-      "intent": "compare",
-      "motion": "hold",
-      "focusTarget": "S04 - Belajar memahami",
-      "reason": "Buku sekolah masa lalu dan laptop masa kini, tidak menyatakan pengorbanan identik orang tua.",
-      "stateIn": "Atensi awal pada Belajar memahami",
-      "stateOut": "Informasi dan emosi Belajar memahami terbaca",
+      "intent": "pause",
+      "motion": "result-hold",
+      "focusTarget": "S04 father",
+      "reason": "Tatapan menurun, tidak memaksa ekspresi atau kamera bergerak.",
+      "stateIn": "Ayah dewasa",
+      "stateOut": "Menyadari berat keputusan",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Tatapan menurun, tidak memaksa ekspresi atau kamera bergerak."
       },
       "phases": {
         "action": null,
@@ -251,22 +251,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S04 - Belajar memahami"
       ]
     },
     {
       "beatIndex": 11,
-      "intent": "introduce",
+      "intent": "bridge",
       "motion": "hold",
-      "focusTarget": "S05 - Memikirkan hari esok",
-      "reason": "Arah pandang ayah, buku dan makanan; bukan klaim kelaparan aktual.",
-      "stateIn": "Atensi awal pada Memikirkan hari esok",
-      "stateOut": "Informasi dan emosi Memikirkan hari esok terbaca",
+      "focusTarget": "S05 father",
+      "reason": "Pertahankan eye origin dan posisi meja/cangkir dari ruang dewasa; beda waktu melalui peralatan makan.",
+      "stateIn": "Meja keputusan",
+      "stateOut": "Meja kebutuhan sehari-hari",
       "handoff": {
         "type": "cut",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "reason": "Pertahankan eye origin dan posisi meja/cangkir dari ruang dewasa; beda waktu melalui peralatan makan."
       },
       "phases": {
         "action": null,
@@ -274,22 +274,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S05 - Memikirkan hari esok"
       ]
     },
     {
       "beatIndex": 12,
-      "intent": "introduce",
+      "intent": "point",
       "motion": "hold",
-      "focusTarget": "S05 - Memikirkan hari esok",
-      "reason": "Arah pandang ayah, buku dan makanan; bukan klaim kelaparan aktual.",
-      "stateIn": "Atensi awal pada Memikirkan hari esok",
-      "stateOut": "Informasi dan emosi Memikirkan hari esok terbaca",
+      "focusTarget": "S05 father",
+      "reason": "Arah pandang ayah dan makanan bertumpu nyata.",
+      "stateIn": "Meja makan",
+      "stateOut": "Anak tetap prioritas",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Arah pandang ayah dan makanan bertumpu nyata."
       },
       "phases": {
         "action": null,
@@ -297,22 +297,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S05 - Memikirkan hari esok"
       ]
     },
     {
       "beatIndex": 13,
-      "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S05 - Memikirkan hari esok",
-      "reason": "Arah pandang ayah, buku dan makanan; bukan klaim kelaparan aktual.",
-      "stateIn": "Atensi awal pada Memikirkan hari esok",
-      "stateOut": "Informasi dan emosi Memikirkan hari esok terbaca",
+      "intent": "pause",
+      "motion": "result-hold",
+      "focusTarget": "S05 father",
+      "reason": "Hold reflektif, tidak menggeser prop atau membesarkan aktor mendadak.",
+      "stateIn": "Ayah berpikir",
+      "stateOut": "Kekhawatiran hari esok",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Hold reflektif, tidak menggeser prop atau membesarkan aktor mendadak."
       },
       "phases": {
         "action": null,
@@ -320,22 +320,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S05 - Memikirkan hari esok"
       ]
     },
     {
       "beatIndex": 14,
-      "intent": "recap",
+      "intent": "result",
       "motion": "hold",
-      "focusTarget": "S06 - Belajar yang benar",
-      "reason": "Anak belajar; harapan ayah tanpa menyatakan hasil masa depan.",
-      "stateIn": "Atensi awal pada Belajar yang benar",
-      "stateOut": "Informasi dan emosi Belajar yang benar terbaca",
+      "focusTarget": "S06 child",
+      "reason": "Kembali pada pembingkaian anak belajar; laptop lebih proporsional sehingga wajah terbaca.",
+      "stateIn": "Ayah reflektif",
+      "stateOut": "Anak belajar di rumah",
       "handoff": {
-        "type": "cut",
-        "reason": "Pindah fokus untuk informasi baru di narasi"
+        "type": "match",
+        "reason": "Kembali pada pembingkaian anak belajar; laptop lebih proporsional sehingga wajah terbaca."
       },
       "phases": {
         "action": null,
@@ -343,22 +343,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S06 - Belajar yang benar"
       ]
     },
     {
       "beatIndex": 15,
-      "intent": "recap",
+      "intent": "pause",
       "motion": "hold",
-      "focusTarget": "S06 - Belajar yang benar",
-      "reason": "Anak belajar; harapan ayah tanpa menyatakan hasil masa depan.",
-      "stateIn": "Atensi awal pada Belajar yang benar",
-      "stateOut": "Informasi dan emosi Belajar yang benar terbaca",
+      "focusTarget": "S06 child",
+      "reason": "Perubahan mata dan napas lembut; cahaya hangat menguatkan harapan tanpa menjanjikan hasil.",
+      "stateIn": "Belajar",
+      "stateOut": "Harapan ayah",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Perubahan mata dan napas lembut; cahaya hangat menguatkan harapan tanpa menjanjikan hasil."
       },
       "phases": {
         "action": null,
@@ -366,22 +366,22 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S06 - Belajar yang benar"
       ]
     },
     {
       "beatIndex": 16,
-      "intent": "recap",
+      "intent": "pause",
       "motion": "hold",
-      "focusTarget": "S06 - Belajar yang benar",
-      "reason": "Anak belajar; harapan ayah tanpa menyatakan hasil masa depan.",
-      "stateIn": "Atensi awal pada Belajar yang benar",
-      "stateOut": "Informasi dan emosi Belajar yang benar terbaca",
+      "focusTarget": "S06 child",
+      "reason": "Berikan ruang hening sebelum cover.",
+      "stateIn": "Harapan",
+      "stateOut": "Hold tanpa teks",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan eye origin dan komposisi satu shot"
+        "reason": "Berikan ruang hening sebelum cover."
       },
       "phases": {
         "action": null,
@@ -389,7 +389,7 @@
         "holdStart": 12
       },
       "camera": null,
-      "collisionPolicy": "Objek fokus jauh dari band caption; cek aktual pada preview.",
+      "collisionPolicy": "Hero object dan wajah di zona visual; periksa geometri dan band subtitle pada native render.",
       "editableTargets": [
         "S06 - Belajar yang benar"
       ]

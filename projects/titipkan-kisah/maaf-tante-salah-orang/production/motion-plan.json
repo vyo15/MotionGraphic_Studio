@@ -7,13 +7,13 @@
       "beatIndex": 0,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S01 - Pekerjaan Ibu",
-      "reason": "Hubungkan pekerjaan mencuci dan buku sekolah tanpa menstigma pekerjaan.",
-      "stateIn": "Perhatian pada Pekerjaan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "focusTarget": "S01 - Wajah Ibu",
+      "reason": "Cold open: dari mata anak, wajah Ibu di sekolah sudah menahan kaget. Tidak menambah dialog, hanya memperkenalkan akibat.",
+      "stateIn": "Ingatan penyangkalan",
+      "stateOut": "Wajah di tengah, bekal tertahan",
       "handoff": {
         "type": "start",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "reason": "Cold open: dari mata anak, wajah Ibu di sekolah sudah menahan kaget. Tidak menambah dialog, hanya memperkenalkan akibat."
       },
       "phases": {
         "action": null,
@@ -30,13 +30,13 @@
       "beatIndex": 1,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S01 - Pekerjaan Ibu",
-      "reason": "Hubungkan pekerjaan mencuci dan buku sekolah tanpa menstigma pekerjaan.",
-      "stateIn": "Perhatian pada Pekerjaan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "focusTarget": "S01 - Wajah Ibu",
+      "reason": "Hold reaksi, bekal dan bangku fisik yang sama dengan adegan sekolah.",
+      "stateIn": "Tatapan Ibu",
+      "stateOut": "Ragu turun sedikit",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "reason": "Hold reaksi, bekal dan bangku fisik yang sama dengan adegan sekolah."
       },
       "phases": {
         "action": null,
@@ -53,13 +53,13 @@
       "beatIndex": 2,
       "intent": "introduce",
       "motion": "state-transform",
-      "focusTarget": "S01 - Pekerjaan Ibu",
-      "reason": "Cut ke telapak menekan kain; wrist, kain dan receiver tetap terhubung.",
-      "stateIn": "Perhatian pada Pekerjaan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pekerjaan Ibu",
+      "focusTarget": "S01 - Kain dalam air",
+      "reason": "Cut detail kain pada baskom; materi dan tangan bersentuhan dengan air.",
+      "stateIn": "Ingatan wajah",
+      "stateOut": "Bukti kerja mencuci",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Cut detail kain pada baskom; materi dan tangan bersentuhan dengan air."
       },
       "phases": {
         "action": 8,
@@ -76,13 +76,13 @@
       "beatIndex": 3,
       "intent": "introduce",
       "motion": "path-motion",
-      "focusTarget": "S02 - Bekal di sekolah",
-      "reason": "Ibu menggeser box menuju sisi anak; grip mengikuti anchor sisi.",
-      "stateIn": "Perhatian pada Bekal di sekolah",
-      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "focusTarget": "S02 - Wajah Ibu",
+      "reason": "Flashback awal, medium sekolah sama, Ibu settle lateral kecil tanpa camera push.",
+      "stateIn": "Detail profesi",
+      "stateOut": "Ibu menyapa dengan bekal",
       "handoff": {
-        "type": "match",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "type": "cut",
+        "reason": "Flashback awal, medium sekolah sama, Ibu settle lateral kecil tanpa camera push."
       },
       "phases": {
         "action": 22,
@@ -99,13 +99,13 @@
       "beatIndex": 4,
       "intent": "introduce",
       "motion": "path-motion",
-      "focusTarget": "S02 - Bekal di sekolah",
-      "reason": "Motion box selesai pada ledge, lalu hold tanpa lepas tangan.",
-      "stateIn": "Perhatian pada Bekal di sekolah",
-      "stateOut": "Perubahan makna terbaca dari Bekal di sekolah",
+      "focusTarget": "S02 - Wajah Ibu",
+      "reason": "Bekal bergeser di bench dengan grip yang ikut state fisik.",
+      "stateIn": "Bekal di dekat Ibu",
+      "stateOut": "Bekal menawarkan makanan",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "reason": "Bekal bergeser di bench dengan grip yang ikut state fisik."
       },
       "phases": {
         "action": 0,
@@ -168,13 +168,13 @@
       "beatIndex": 7,
       "intent": "change",
       "motion": "state-transform",
-      "focusTarget": "S03 - Tante salah orang",
-      "reason": "Penyangkalan merubah tatapan dan alis perlahan; bekal tetap di tempat.",
-      "stateIn": "Perhatian pada Tante salah orang",
-      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "focusTarget": "S03 - Wajah Ibu",
+      "reason": "Kutipan penolakan masih medium yang sama; tatapan mendengar.",
+      "stateIn": "Ibu menyapa",
+      "stateOut": "Ekspresi berubah kecil",
       "handoff": {
-        "type": "match",
-        "reason": "Ruang, posisi kamera, kedua teman dan bekal tetap menyambung; perubahan emosi terjadi pada aktor."
+        "type": "carry",
+        "reason": "Kutipan penolakan masih medium yang sama; tatapan mendengar."
       },
       "phases": {
         "holdStart": 61,
@@ -191,13 +191,13 @@
       "beatIndex": 8,
       "intent": "change",
       "motion": "hold",
-      "focusTarget": "S03 - Tante salah orang",
-      "reason": "Diam 28 frame sebelum Ibu menarik bekal; blink dan napas, tidak ada pergeseran box.",
-      "stateIn": "Perhatian pada Tante salah orang",
-      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "focusTarget": "S03 - Wajah Ibu",
+      "reason": "Cut perhatian statis ke wajah saat jeda tanpa zoom, satu world dan bench yang sama.",
+      "stateIn": "Penolakan medium",
+      "stateOut": "Close hold reaksi",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Cut perhatian statis ke wajah saat jeda tanpa zoom, satu world dan bench yang sama."
       },
       "phases": {
         "holdStart": 0,
@@ -218,13 +218,13 @@
       "beatIndex": 9,
       "intent": "change",
       "motion": "path-motion",
-      "focusTarget": "S03 - Tante salah orang",
-      "reason": "Setelah jeda, pergelangan dan box mundur bersama di atas permukaan meja; tatapan turun dan bahu melemah.",
-      "stateIn": "Perhatian pada Tante salah orang",
-      "stateOut": "Perubahan makna terbaca dari Tante salah orang",
+      "focusTarget": "S03 - Wajah Ibu",
+      "reason": "Wajah turun dan bekal ditarik mengikuti wrist yang sama; teman netral perifer.",
+      "stateIn": "Jeda",
+      "stateOut": "Ibu memahami penolakan",
       "handoff": {
         "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "reason": "Wajah turun dan bekal ditarik mengikuti wrist yang sama; teman netral perifer."
       },
       "phases": {
         "holdStart": 79,
@@ -287,13 +287,13 @@
       "beatIndex": 12,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S04 - Bekal dibawa pulang",
-      "reason": "Bekal yang utuh di rumah sebagai akibat nyata; waktu berpindah termotivasi.",
-      "stateIn": "Perhatian pada Bekal dibawa pulang",
-      "stateOut": "Perubahan makna terbaca dari Bekal dibawa pulang",
+      "focusTarget": "S04 - Kotak bekal",
+      "reason": "Insert box pada meja rumah, model dan posisi identik dengan shot malam setelahnya; crop statis, tidak ada travel rekaan.",
+      "stateIn": "Bekal ditarik di sekolah",
+      "stateOut": "Bekal tertutup pada meja malam",
       "handoff": {
-        "type": "match",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "type": "cut",
+        "reason": "Insert box pada meja rumah, model dan posisi identik dengan shot malam setelahnya; crop statis, tidak ada travel rekaan."
       },
       "phases": {
         "action": null,
@@ -310,13 +310,13 @@
       "beatIndex": 13,
       "intent": "introduce",
       "motion": "hold",
-      "focusTarget": "S05 - Minta maaf",
-      "reason": "Duduk berhadapan, ibu mendengar permintaan maaf, respons metronomis ditahan.",
-      "stateIn": "Perhatian pada Minta maaf",
-      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "focusTarget": "S05 - Wajah Ibu",
+      "reason": "Cut kembali ke POV anak pada meja rumah yang sama; box tetap di sudut yang sama.",
+      "stateIn": "Box di meja malam",
+      "stateOut": "Ibu duduk mendengar",
       "handoff": {
-        "type": "match",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "type": "cut",
+        "reason": "Cut kembali ke POV anak pada meja rumah yang sama; box tetap di sudut yang sama."
       },
       "phases": {
         "action": null,
@@ -379,13 +379,13 @@
       "beatIndex": 16,
       "intent": "introduce",
       "motion": "state-transform",
-      "focusTarget": "S05 - Minta maaf",
-      "reason": "Gesture settle dan kembali bertumpu; mata anak tetap.",
-      "stateIn": "Perhatian pada Minta maaf",
-      "stateOut": "Perubahan makna terbaca dari Minta maaf",
+      "focusTarget": "S05 - Wajah Ibu",
+      "reason": "Cut perhatian statis lebih dekat saat Ibu menanggapi, bukan gerak zoom. Hands tidak dipaksa ke atas meja.",
+      "stateIn": "Anak bicara",
+      "stateOut": "Mata Ibu melembut dan mengangguk",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Cut perhatian statis lebih dekat saat Ibu menanggapi, bukan gerak zoom. Hands tidak dipaksa ke atas meja."
       },
       "phases": {
         "action": 0,
@@ -425,13 +425,13 @@
       "beatIndex": 18,
       "intent": "bridge",
       "motion": "motivated-cut",
-      "focusTarget": "S06 - Tahun berlalu",
-      "reason": "Gerbang sekolah berulang tanpa ibu, kemudian meja kerja ilustratif dan waktu dewasa.",
-      "stateIn": "Perhatian pada Tahun berlalu",
-      "stateOut": "Perubahan makna terbaca dari Tahun berlalu",
+      "focusTarget": "S06 - Pintu kelas kosong",
+      "reason": "Kembali ke bench sekolah yang sama, kosong tanpa tokoh atau gate baru.",
+      "stateIn": "Di rumah",
+      "stateOut": "Tempat yang kini kosong",
       "handoff": {
-        "type": "match",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "type": "cut",
+        "reason": "Kembali ke bench sekolah yang sama, kosong tanpa tokoh atau gate baru."
       },
       "phases": {
         "action": null,
@@ -448,13 +448,13 @@
       "beatIndex": 19,
       "intent": "bridge",
       "motion": "hold",
-      "focusTarget": "S06 - Tahun berlalu",
-      "reason": "Gerbang sekolah berulang tanpa ibu, kemudian meja kerja ilustratif dan waktu dewasa.",
-      "stateIn": "Perhatian pada Tahun berlalu",
-      "stateOut": "Perubahan makna terbaca dari Tahun berlalu",
+      "focusTarget": "S06 - Buku kerja",
+      "reason": "Potong waktu dewasa ke meja kerja dan buku, frame tetap.",
+      "stateIn": "Sekolah sepi",
+      "stateOut": "Masa kerja",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Potong waktu dewasa ke meja kerja dan buku, frame tetap."
       },
       "phases": {
         "action": null,
@@ -471,13 +471,13 @@
       "beatIndex": 20,
       "intent": "recap",
       "motion": "state-transform",
-      "focusTarget": "S07 - Pesan Ibu",
-      "reason": "Telapak Ibu membuka ketika pesan bersyarat, tidak menirukan ucapan.",
-      "stateIn": "Perhatian pada Pesan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "focusTarget": "S07 - Wajah Ibu dewasa",
+      "reason": "Ibu tua di rumah yang sama, siang berbeda, key light dan prop yang sama secara fisik.",
+      "stateIn": "Meja kerja",
+      "stateOut": "Ibu menitipkan pesan",
       "handoff": {
-        "type": "match",
-        "reason": "Perubahan informasi dan waktu, bukan gerak kamera otomatis"
+        "type": "cut",
+        "reason": "Ibu tua di rumah yang sama, siang berbeda, key light dan prop yang sama secara fisik."
       },
       "phases": {
         "action": 2,
@@ -540,13 +540,13 @@
       "beatIndex": 23,
       "intent": "recap",
       "motion": "hold",
-      "focusTarget": "S07 - Pesan Ibu",
-      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
-      "stateIn": "Perhatian pada Pesan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "focusTarget": "S07 - Kain dalam air",
+      "reason": "Cut detail kain basah pada baskom; pengorbanan nyata, bukan kilas balik wajah tambahan.",
+      "stateIn": "Pesan Ibu",
+      "stateOut": "Kain cuci",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Cut detail kain basah pada baskom; pengorbanan nyata, bukan kilas balik wajah tambahan."
       },
       "phases": {
         "action": null,
@@ -563,13 +563,13 @@
       "beatIndex": 24,
       "intent": "recap",
       "motion": "hold",
-      "focusTarget": "S07 - Pesan Ibu",
-      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
-      "stateIn": "Perhatian pada Pesan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "focusTarget": "S07 - Buku sekolah",
+      "reason": "Cut lebih luas ke ruang cuci, buku sekolah terlihat sebagai fungsi kerja.",
+      "stateIn": "Kain basah",
+      "stateOut": "Buku di ruang cuci",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Cut lebih luas ke ruang cuci, buku sekolah terlihat sebagai fungsi kerja."
       },
       "phases": {
         "action": null,
@@ -586,13 +586,13 @@
       "beatIndex": 25,
       "intent": "recap",
       "motion": "hold",
-      "focusTarget": "S07 - Pesan Ibu",
-      "reason": "Ucapan ibu melembutkan rasa malu; sisipkan kerja cuci dan buku, kembali pada tatapan akhir.",
-      "stateIn": "Perhatian pada Pesan Ibu",
-      "stateOut": "Perubahan makna terbaca dari Pesan Ibu",
+      "focusTarget": "S07 - Wajah Ibu penutup",
+      "reason": "Kembali lebih dekat pada mata Ibu tua; tidak menambah gerakan, akhir hold.",
+      "stateIn": "Ruang cuci dan buku",
+      "stateOut": "Tatapan memaafkan",
       "handoff": {
-        "type": "carry",
-        "reason": "Pertahankan orientasi, prop dan konteks"
+        "type": "cut",
+        "reason": "Kembali lebih dekat pada mata Ibu tua; tidak menambah gerakan, akhir hold."
       },
       "phases": {
         "action": null,

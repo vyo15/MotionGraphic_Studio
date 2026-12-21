@@ -3,85 +3,88 @@
 Hak adaptasi dikonfirmasi. Tidak memakai wajah, suara, lokasi atau gambar sumber. Frame provisional mengikuti narasi, bukan naskah timing final. Pergantian tone: neutral di ambang depan; sedikit hangat di ruang tamu; lebih cool di lorong; dialog dapur kaya warna kayu dan pantulan jendela; akhir malam tanpa hitam netral ke seluruh material. Satu keheningan setelah interupsi dan sesudah kalimat akhir. Tidak ada pelabelan emosi istri di luar fakta cerita.
 
 ### Creative Preflight: S01
-- Intent: ambang memberi konteks ditolak masuk dari depan
-- Alternatif: wide intro tidak segera menjelaskan ambang; pilih fokus tepi pintu
-- Pilihan: ambang terang terbaca dengan helm dan kunci anonim yang ditumpu bangku; atribut pekerjaan bukan kejadian baru
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-SPACE | ambang pintu membagi ruang terang dan sisi yang sepi | baca rute dari kedalaman, bukan menyalin rumah arsip
-- Proof pose: N/A | shot ruang tanpa tubuh; cek ruang dan prop melalui bukti render
-- Animatic: f0/f150 | proof/S01-A.mp4 | baca rute dari kedalaman, bukan menyalin rumah arsip
-- Character absent: Tidak terlihat karakter, hanya pintu dan lantai tanpa pantulan orang.
-- Performance absent: Establish ruang statis; tidak ada aksi tubuh atau respons POV yang diperagakan.
+- Intent: jalan ke pintu belakang, kemudian melihat diri dalam kaca; konteks ruang terungkap sebelum atribut profesi.
+- Alternatif: jump cut ke kaca dan foreground tangan/helm terasa dipaksakan. Pilih satu world dengan gerak mata nyata.
+- Pilihan: F0–74 langkah forward dengan 5 footfall F6/22/38/54/69, jalur melengkung ke kaca. F49–101 yaw kiri kontinu, pitch settle F119, kepala dan mata terpisah dari root tubuh. Pantulan mengikuti root dan orientasi tubuh pada bidang kaca; tahan ekspresi F138–149. Tidak ada tangan atau helm foreground; hanya helm di pantulan.
+- Perhatian: satu worldId service-corridor pada source, focal tetap, gerak eye relatif badan, track target fisik berurutan; near clipping, z-order, reflective virtual actor, homography empat corner, grip, logo terbalik, safe zone dan axis.
+- Kritik: dapur terlihat dari pintu, wastafel/rak piring, ember/keran/sapu sebagai functional prop dan pot sebagai context. Tidak mengklaim benda tersebut fakta arsip. Semua desain menggambarkan jalur servis yang berbeda dari ruang tamu, tanpa melodrama atau kemiskinan fiktif.
+- Benchmark: TK-SPACE | fungsi visual sesuai beat | parallax dan target kaca terungkap dari arah nyata, bukan teleport.
+- Proof pose: POSE f0/f30/f53/f74/f88/f105/f121/f137/f149 | cek horizon, proyeksi lantai, footfall, proporsi siluet kepala-bahu-pelvis, sambungan leher, grip helm, tumpuan kaki, ekspresi dan jarak dari subtitle.
+- Animatic: f0/f150 | proof/S01-A.mp4 | satu kamera jalan kemudian menoleh; silau kaca mereda, fokus wajah sebadan, hold identitas.
+- Character proof: narator | src/scenes/StoryArt.tsx | f88/f105/f121/f137/f149 | moving | pengemudi anonim beratribut Grab yang sama | tangan memegang helm hanya di refleksi; model badan utuh tetap berpijak di floor plane; batas nyata cermin menutup bagian bawah badan | jaket hijau-hitam bergradasi lembut, logo cermin mengikuti kaca | pandangan turun dan ditahan setelah head turn | rambut pendek dengan kepala tidak tertutup helm, detail wajah anonim.
+- Performance beat: reaction | narator | f88/f105/f121/f137/f149 | provisional | memakai seragam kerja menjadi petunjuk identitas yang tidak diterima | menoleh dari arah jalan, kepala settle, mata turun sedikit | tahan ruang untuk perasaan tanpa menambah dialog | eye origin kontinu, satu arah putar, tidak memindah properti | refleksi ialah dramatisasi visual yang user minta, bukan bukti kejadian asli.
 
 ### Creative Preflight: S02
-- Intent: berikan konteks rumah tanpa menghabiskan perhatian
-- Alternatif: tunjukkan restoran akan mengubah tempat; pilih detail rumah
-- Pilihan: ruang tamu hangat dengan kursi, sofa dan cangkir memberi konteks acara sebelum arah belakang terbaca
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-WORKTABLE | kedalaman lewat benda sehari-hari yang dipasang pada bidangnya | baca jendela, dinding, pot dan jalur masuk tanpa menyalin properti
-- Proof pose: N/A | shot ruang tanpa tubuh; cek ruang dan prop melalui bukti render
-- Animatic: f150/f400 | proof/S02-A.mp4 | baca jendela, dinding, pot dan jalur masuk tanpa menyalin properti
-- Character absent: Fasad rumah generik tanpa karakter atau pantulan tubuh.
-- Performance absent: Konteks kedatangan tidak memperagakan aksi tubuh, hanya orientasi lokasi.
+- Intent: POV masih di luar ruang berkumpul.
+- Alternatif: Jangan pindahkan penonton ke dalam sofa, pertahankan daun pintu kiri.
+- Pilihan: Guest teal seated, guest kedua merespons, istri bob ungu, cangkir tetap di meja dengan tatakan, piring kue dan tisu; bahu mertua masuk akhir.
+- Perhatian: pakai komposisi portrait; pantau konteks tangan dan subtitle bawah secara terpisah.
+- Kritik: bantuan gambar bersifat adaptasi, tidak mengklaim akurasi lokasi, wajah atau perasaan seseorang.
+- Benchmark: TK-WORKTABLE | fungsi visual sesuai beat | Tumpuan bersama dalam ruang yang terasa dihuni; bukan benda per adegan yang sama.
+- Proof pose: CONTACT f180/f324/f352/f387/f420/f447/f482 | cek arah pandang, tumpuan permukaan dan urutan visibilitas
+- Animatic: f150/f390 | proof/S02-A.mp4 | Tumpuan bersama dalam ruang yang terasa dihuni; bukan benda per adegan yang sama.
+- Animatic 2: f300/f483 | proof/S02-B.mp4 | party props remain grounded; same doorway interrupted by approaching father.
+- Character proof: tamu | src/scenes/StoryArt.tsx | f324/f352/f387/f420 | moving | identitas dan bahan konsisten dengan set relevan | cek leher, bahu dan occlusion anggota tubuh | corak lokal chromatic dari jendela atau warna pantul | tatapan tidak serempak antar karakter | bentuk wajah dibedakan tanpa mengklaim foto sumber
+- Character proof 2: istri | src/scenes/StoryArt.tsx | f180/f352/f420 | moving | potongan bob tetap ungu di sisi kanan sofa | badan bawah tersembunyi oleh meja depan yang opak | cahaya jendela menjadi pantul pada dress warna lokal | arah mata tidak bergerak bersama tangan pemilik cangkir | batas rambut mengikuti siluet leher tanpa garis keras
+- Performance beat: reaction | tamu | f324/f352/f387/f420 | provisional | POV masih di luar ruang berkumpul. | Tatapan berpindah lebih dulu; kamera tetap di luar, cangkir menetap pada tatakan. | reaksi dibiarkan sesuai fakta narasi | POV tidak menambah kamera meluncur atau sudut baru tanpa alasan | tidak menyimpulkan niat karakter
 
 ### Creative Preflight: S03
-- Intent: arahkan penonton ke sisi rumah, bukan memberi penjelasan berlebih
-- Alternatif: zoom masuk tak memperjelas rute; pilih foreground jamb
-- Pilihan: blocking memakai Lewat belakang sebagai petunjuk perhatian utama
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-SPACE | orientasi rute sempit beda dari area depan | periksa pintu dan perspektif lantai tertahan saat arah berubah
-- Proof pose: POSE f497/f550/f611/f716 | periksa perubahan perhatian, dukungan pose, serta objek tetap di world
-- Animatic: f483/f771 | proof/S03-A.mp4 | periksa pintu dan perspektif lantai tertahan saat arah berubah
-- Character absent: Tampak pintu dan koridor kosong tanpa bagian tubuh terlihat.
-- Performance beat: hold | pov | f497/f550/f611/f716 | provisional | narator menahan diri sebelum menerima arah yang diberikan | arah perhatian beralih sedikit pada ambang tanpa zoom | tidak ada tokoh terlihat atau respons tambahan | titik mata tetap pada denah, gerak tipis menuju ambang | arah pintu menjelaskan kejadian, bukan motif di luar ucapan
+- Intent: Satu arah tangan mengubah rute, bukan seluruh rumah yang bergerak.
+- Alternatif: Pan SVG membuat lokasi berenang, gunakan tiga posisi camera.
+- Pilihan: Mertua tetap dari arah kanan dan mengisyaratkan sisi kiri; cut ke world lorong S01 yang sama, maju ke pintu servis dengan pipa, ember, pot dan ubin konsisten.
+- Perhatian: pakai komposisi portrait; pantau konteks tangan dan subtitle bawah secara terpisah.
+- Kritik: bantuan gambar bersifat adaptasi, tidak mengklaim akurasi lokasi, wajah atau perasaan seseorang.
+- Benchmark: TK-SPACE | fungsi visual sesuai beat | Dua pintu harus dapat dibedakan dari denah, cahaya dan material; bukan lewat warna saja.
+- Proof pose: POSE f491/f513/f555/f596/f597/f635/f664/f665/f716/f755 | cek arah pandang, tumpuan permukaan dan urutan visibilitas
+- Animatic: f483/f771 | proof/S03-A.mp4 | Dua pintu harus dapat dibedakan dari denah, cahaya dan material; bukan lewat warna saja.
+- Character proof: mertua | src/scenes/StoryArt.tsx | f491/f513/f555 | moving | identitas dan bahan konsisten dengan set relevan | cek leher, bahu dan occlusion anggota tubuh | corak lokal chromatic dari jendela atau warna pantul | tatapan tidak serempak antar karakter | bentuk wajah dibedakan tanpa mengklaim foto sumber
+- Performance beat: reaction | mertua | f491/f513/f555/f596 | provisional | Satu arah tangan mengubah rute, bukan seluruh rumah yang bergerak. | Jari dari rig lengan membangun eyeline; cut ke world S01, maju pada eye height dan focal tetap. | reaksi dibiarkan sesuai fakta narasi | POV tidak menambah kamera meluncur atau sudut baru tanpa alasan | tidak menyimpulkan niat karakter
 
 ### Creative Preflight: S04
-- Intent: pengantar disebut sebelum narator sempat menjawab
-- Alternatif: montase semua orang bereaksi akan mengarang; pakai tiga posisi tetap
-- Pilihan: guest di sisi dekat ambang, istri lebih jauh, lalu cut medium mertua tepat ketika giliran direbut
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-REACTION | reaksi wajah kecil terbaca di dapur dalam shot bersama | cek guest gaze, lawan bicara dan diam istri, bukan bentuk tangan
-- Proof pose: GAZE f850/f889/f918/f958/f962/f964/f996/f1088 | periksa perubahan perhatian, dukungan pose, serta objek tetap di world
-- Animatic: f820/f1120 | proof/S04-A.mp4 | cek guest gaze, lawan bicara dan diam istri, bukan bentuk tangan
-- Character proof: tamu | src/scenes/StoryArt.tsx | f850/f889/f918/f958 | moving | tamu dibedakan oleh potongan wajah dan warna kain | leher terhubung bahu dan tubuh bawah tertutup meja atau framing | pantulan lembut mengikuti cahaya dunia pada bidang kain | arah mata berubah sesuai giliran, bukan gerak generik | siluet rambut menjaga batas pelipis tanpa garis keras
-- Character proof 2: mertua | src/scenes/StoryArt.tsx | f918/f962/f964/f996/f1088 | moving | mertua dibedakan oleh potongan wajah dan warna kain | leher terhubung bahu dan tubuh bawah tertutup meja atau framing | pantulan lembut mengikuti cahaya dunia pada bidang kain | arah mata berubah sesuai giliran, bukan gerak generik | siluet rambut menjaga batas pelipis tanpa garis keras
-- Character proof 3: istri | src/scenes/StoryArt.tsx | f850/f889/f918/f958 | moving | istri dibedakan oleh potongan wajah dan warna kain | leher terhubung bahu dan tubuh bawah tertutup meja atau framing | pantulan lembut mengikuti cahaya dunia pada bidang kain | arah mata berubah sesuai giliran, bukan gerak generik | siluet rambut menjaga batas pelipis tanpa garis keras
-- Performance beat: dialogue | mertua | f850/f918/f962/f964/f996/f1088 | provisional | narator tidak mendapat giliran menjawab | tamu mengubah gaze lalu perhatian berpindah ke pembicara | istri mempertahankan pose, tidak membela atau menghakimi | satu titik mata dengan meja sebagai receding plane | diam adalah fakta cerita, arti diam tidak dipastikan
+- Intent: Diusik sebelum sempat jawab, bukan semua orang sudah berjajar.
+- Alternatif: Jangan cut close pada F964: gunakan perubahan respons dalam group shot yang sama.
+- Pilihan: Meja dengan ruang kosong hingga 856; tamu melintas F857+, mata nanya, arah mata dan jeda, tanpa memaksakan tangan narator.
+- Perhatian: pakai komposisi portrait; pantau konteks tangan dan subtitle bawah secara terpisah.
+- Kritik: bantuan gambar bersifat adaptasi, tidak mengklaim akurasi lokasi, wajah atau perasaan seseorang.
+- Benchmark: TK-REACTION | fungsi visual sesuai beat | Gaze dan support anggota tubuh terbaca pada staging nyata, bukan menyalin karakter benchmark.
+- Proof pose: POSE f790/f850/f857/f871/f891/f910/f926/f952/f963/f964/f987/f1035/f1080 | cek arah pandang, tumpuan permukaan dan urutan visibilitas
+- Animatic: f771/f991 | proof/S04-A.mp4 | Gaze dan support anggota tubuh terbaca pada staging nyata, bukan menyalin karakter benchmark.
+- Animatic 2: f950/f1170 | proof/S04-B.mp4 | interrupted gaze settles while wife remains right.
+- Character proof: tamu | src/scenes/StoryArt.tsx | f871/f891/f910/f952/f964/f1035 | moving | identitas dan bahan konsisten dengan set relevan | cek leher, bahu dan occlusion anggota tubuh | corak lokal chromatic dari jendela atau warna pantul | tatapan tidak serempak antar karakter | bentuk wajah dibedakan tanpa mengklaim foto sumber
+- Character proof 2: mertua | src/scenes/StoryArt.tsx | f952/f963/f964/f987/f1035 | moving | rambut pendek dan baju zaitun memiliki profil berbeda | torso tetap tersambung dan teroklusi di sisi belakang counter | cahaya pantul ubin tidak menggelapkan semua bahan jadi hitam | perubahan kepala dimulai setelah frame interupsi tanpa potongan kamera | kepala pendek konsisten dengan posisi di kusen depan
+- Character proof 3: istri | src/scenes/StoryArt.tsx | f891/f952/f964/f987/f1035 | moving | bob ungu yang sama terlihat di belakang kanan | counter tetap menyembunyikan tubuh bawah tanpa perubahan posisi | cahaya lembut pada lengan atas tidak saling menumpuk | tidak melakukan gerakan yang menyimpulkan maksud pribadi | helai bob tidak keluar dari kontur pelipis yang stabil
+- Performance beat: dialogue | tamu | f871/f891/f910/f952/f964/f1035 | provisional | Diusik sebelum sempat jawab, bukan semua orang sudah berjajar. | Pertanyaan, interupsi, hold, lalu cut perhatian ke istri benar-benar berurutan. | reaksi dibiarkan sesuai fakta narasi | POV tidak menambah kamera meluncur atau sudut baru tanpa alasan | tidak menyimpulkan niat karakter
 
 ### Creative Preflight: S05
-- Intent: diam istri terasa sebagai pengalaman narator
-- Alternatif: senyum sinis mengarang niat; arah mata kecil cukup
-- Pilihan: potret tiga-perempat dari dapur, bob dan rahang istri tetap konsisten; meja menutup badan secara alami
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-REACTION | tatapan tertahan terbaca dalam komposisi portrait | bandingkan perubahan tatapan dan jeda, bukan ekspresi jahat
-- Proof pose: GAZE f1185/f1230/f1300/f1386 | periksa perubahan perhatian, dukungan pose, serta objek tetap di world
-- Animatic: f1170/f1410 | proof/S05-A.mp4 | bandingkan perubahan tatapan dan jeda, bukan ekspresi jahat
-- Character proof: istri | src/scenes/StoryArt.tsx | f1185/f1230/f1300/f1386 | moving | istri dibedakan oleh potongan wajah dan warna kain | leher terhubung bahu dan tubuh bawah tertutup meja atau framing | pantulan lembut mengikuti cahaya dunia pada bidang kain | arah mata berubah sesuai giliran, bukan gerak generik | siluet rambut menjaga batas pelipis tanpa garis keras
-- Performance beat: reaction | istri | f1185/f1230/f1300/f1386 | provisional | narator merasa tidak dibela oleh orang terdekat | mata bergeser kecil lalu bahu menetap | respons narator diberi ruang tanpa dialog baru | cut termotivasi ke detail wajah dari sisi meja yang sama | tidak menyatakan istri merasa malu
+- Intent: Tunggu jawaban yang tidak keluar.
+- Alternatif: Menatap lama dengan gerak wajah berlebih menyimpulkan motif; gunakan hampir bertemu lalu turun.
+- Pilihan: Istri tetap sisi kanan; Cut perhatian ke istri dari set yang sama lalu F1292 helm sudah menumpu di meja; tidak menampilkan tangan palsu.
+- Perhatian: pakai komposisi portrait; pantau konteks tangan dan subtitle bawah secara terpisah.
+- Kritik: bantuan gambar bersifat adaptasi, tidak mengklaim akurasi lokasi, wajah atau perasaan seseorang.
+- Benchmark: TK-REACTION | fungsi visual sesuai beat | Carry arah mata dan jeda, kemudian reveal objek yang mengikat perasaan ke pengalaman narator.
+- Proof pose: POSE f1185/f1225/f1268/f1291/f1292/f1316/f1350/f1409 | cek arah pandang, tumpuan permukaan dan urutan visibilitas
+- Animatic: f1170/f1410 | proof/S05-A.mp4 | Carry arah mata dan jeda, kemudian reveal objek yang mengikat perasaan ke pengalaman narator.
+- Character proof: istri | src/scenes/StoryArt.tsx | f1185/f1225/f1268/f1291 | moving | identitas dan bahan konsisten dengan set relevan | cek leher, bahu dan occlusion anggota tubuh | corak lokal chromatic dari jendela atau warna pantul | tatapan tidak serempak antar karakter | bentuk wajah dibedakan tanpa mengklaim foto sumber
+- Performance beat: reaction | istri | f1185/f1225/f1268/f1291 | provisional | Tunggu jawaban yang tidak keluar. | Perubahan eye-line dulu, tidak membuat istri bertindak menuduh atau setuju. | reaksi dibiarkan sesuai fakta narasi | POV tidak menambah kamera meluncur atau sudut baru tanpa alasan | tidak menyimpulkan niat karakter
 
 ### Creative Preflight: S06
-- Intent: jeda respons menjaga harga diri narator
-- Alternatif: close-up tangis berlebihan menggeser pusat emosi; tahan jarak
-- Pilihan: blocking memakai Aku nggak malu sebagai petunjuk perhatian utama
-- Perhatian: satu fokus utama di area tengah atas, caption terpisah di lantai atau area gelap bawah
-- Kritik: tidak mengklaim tempat, wajah, motif atau suara sebagai rekaman asli; audit posisi objek dan jeda
-- Benchmark: TK-REACTION | hold muka dan nada visual sebelum penutup | cek ekspresi minta maaf dan respons tidak diciptakan lebih jauh
-- Proof pose: POSE f1482/f1540/f1636/f1702/f1765 | periksa perubahan perhatian, dukungan pose, serta objek tetap di world
-- Animatic: f1470/f1710 | proof/S06-A.mp4 | cek ekspresi minta maaf dan respons tidak diciptakan lebih jauh
-- Animatic 2: f1710/f1800 | proof/S06-B.mp4 | cek ekspresi minta maaf dan respons tidak diciptakan lebih jauh
-- Character proof: istri | src/scenes/StoryArt.tsx | f1482/f1540/f1636/f1702/f1765 | moving | istri dibedakan oleh potongan wajah dan warna kain | leher terhubung bahu dan tubuh bawah tertutup meja atau framing | pantulan lembut mengikuti cahaya dunia pada bidang kain | arah mata berubah sesuai giliran, bukan gerak generik | siluet rambut menjaga batas pelipis tanpa garis keras
-- Performance beat: reaction | pov | f1482/f1540/f1636/f1702/f1765 | provisional | narator ingin menjaga martabat saat menjawab permintaan maaf | postur istri mereda dan pandangan kembali sebelum respons | reaksi penonton mendapat ruang setelah kata terakhir | tahan lensa, malam lebih tenang tanpa pan tambahan | ucapan tentang malu adalah sudut pandang narator
+- Intent: Di rumah sendiri dahulu, lalu menghadapi permintaan maaf.
+- Alternatif: Bila istri sudah di depan saat awal, penonton kehilangan perubahan set dan waktu.
+- Pilihan: Helm diam di bangku dengan kunci; cut waktu F1467, istri bergerak masuk, napas/kilau mata tipis, tahan 18f lalu jawab tanpa zoom; F1764 kembali visor.
+- Perhatian: pakai komposisi portrait; pantau konteks tangan dan subtitle bawah secara terpisah.
+- Kritik: bantuan gambar bersifat adaptasi, tidak mengklaim akurasi lokasi, wajah atau perasaan seseorang.
+- Benchmark: TK-REACTION | fungsi visual sesuai beat | Hold eye-level serta gerak kecil menunda respons, tidak mengklaim penonton pasti merasa tertentu.
+- Proof pose: POSE f1410/f1432/f1466/f1467/f1485/f1502/f1518/f1542/f1614/f1636/f1702/f1763/f1764/f1799 | cek arah pandang, tumpuan permukaan dan urutan visibilitas
+- Animatic: f1410/f1630 | proof/S06-A.mp4 | Hold eye-level serta gerak kecil menunda respons, tidak mengklaim penonton pasti merasa tertentu.
+- Animatic 2: f1630/f1800 | proof/S06-B.mp4 | cek 18f diam, kalimat berat dan kembali ke visor
+- Character proof: istri | src/scenes/StoryArt.tsx | f1485/f1502/f1518/f1542/f1614 | moving | identitas dan bahan konsisten dengan set relevan | cek leher, bahu dan occlusion anggota tubuh | corak lokal chromatic dari jendela atau warna pantul | tatapan tidak serempak antar karakter | bentuk wajah dibedakan tanpa mengklaim foto sumber
+- Performance beat: reaction | istri | f1485/f1502/f1518/f1542/f1614 | provisional | Di rumah sendiri dahulu, lalu menghadapi permintaan maaf. | Masuk, settle, jeda dan artinya tidak dilebihkan; tanpa lip-sync asli. | reaksi dibiarkan sesuai fakta narasi | POV tidak menambah kamera meluncur atau sudut baru tanpa alasan | tidak menyimpulkan niat karakter
 
 ### Creative Preflight: S07
 - Intent: martabat dari kalimat terakhir dirangkum oleh judul, bukan drama baru.
 - Alternatif: freeze wajah akan mengulang konflik; pilih callback helm anonim dan ambang cahaya.
 - Pilihan: transisi terarah dari plate malam; judul stabil pada canvas portrait tanpa zoom.
-- Perhatian: judul krem di tengah, helm di bangku; uji crop tengah 3:4 dan pemisahan dari caption.
+- Perhatian: judul krem di tengah, geometri helm dari scene sebelumnya tanpa wordmark di bangku; uji crop tengah 3:4 dan pemisahan dari caption.
 - Kritik: tidak ada brand, lokasi, gestur, atau ucapan tambahan; matikan musik dan subtitle.
 - Benchmark: TK-MEMORY | objek awal kembali dengan fungsi emosional baru | bandingkan fungsi callback, bukan layout atau grading
 - Proof pose: N/A | cover editorial tanpa karakter; cek grounding helm dan jarak judul terhadap hero
@@ -101,34 +104,10 @@ Hak adaptasi dikonfirmasi. Tidak memakai wajah, suara, lokasi atau gambar sumber
 - Character absent: Plate ambang dan logo tidak memuat tubuh atau pantulan orang.
 - Performance absent: Outro berupa transisi grafis; tidak ada performa tubuh atau VO.
 
-## Audit kedua: rencana verifikasi visual revisi (belum render / bukan ACC)
 
-- S01 F16/F54/F122 | TK-SPACE: batas ruang rumah dan ambang lebih jelas, bevel pintu dan panel menahan garis perspektif. Helm dan kunci ditumpu permukaan dengan bayangan kontak lokal. Cek prop tidak bergeser secara independen dari meja.
-- S02 F223/F360/F447 | TK-WORKTABLE: ruang tamu hangat, arah jendela dan highlight bahan, jahitan sofa dan keramik berongga di atas baki; aperture belakang masuk sebagai tepi dinding opak, bukan dissolve. Cek legibility konteks kumpul tanpa mengarang siapa yang hadir di ruang.
-- S03 F497/F611/F716 | TK-SPACE: rear utility route hijau lebih sempit dengan bidang relung, alas bertepi dan shadow; bandingkan orientasi dan bahasa bahan terhadap pintu depan.
-- S04 F850/F889/F918/F962 → F964/F996/F1088 | TK-REACTION: depth staggers tiga kepala, tamu menoleh bertahap ke POV, istri menahan pandangan, hard cut eksisting tetap saat mertua menyela. Uji counter menutup semua ujung torso wide, dan cut medium tidak merusak arah tatapan.
-- S05 F1170/F1216/F1300/F1410 | TK-REACTION: istri dalam close framing, tatapan berubah sebelum turun, karakter tetap orang yang sama, tanpa mengasumsikan isi perasaan.
-- S06 F1482/F1540/F1702/F1799 | TK-REACTION: bedakan waktu dengan jendela biru dari fill kulit lebih hangat; tumpuan kaki tidak diklaim karena furnitur depan sengaja mengoklusi, mata dan bahu menyisakan jeda respons. Cek tangan yang terlihat tidak tersangkut tepi.
-- S07 F1799/F1890/F1900/F1940/F1964 | TK-MEMORY: ambang dari cover menjadi plate logo, tipografi dan D2 tetap, tanpa penambahan dialog, cut atau replay aksi. Review stretch ini sebelum sign-off.
+## Rombak penyutradaraan DRAFT
 
-## POV direction pass 2026-12-21 (DRAFT, native proof pending)
+Lokasi dibuat koheren untuk adaptasi, bukan klaim rekonstruksi: teras → ruang duduk dari luar → sudut samping → belakang dengan dapur pada sisi dalam → counter; pulang malam adalah rumah terpisah. Helm yang sama ditopang tangan/permukaan, bukan paket makanan. Seluruh subtitle/narasi, durasi, cover, D2 dan status pending dipertahankan. Daftar di atas adalah rencana proof asli. Review native sebelum ACC.
 
-Research:
-- [Disney Layout & Final Layout](https://www.disneyanimation.com/process/layout/): stage characters, props, set and camera for a legible shot. In this pass, only authored elements that distinguish the invited area, alternative route, work and domestic call-back.
-- [Disney Lighting](https://www.disneyanimation.com/process/lighting/): guide attention and tonal transitions through light/color. In this pass, warm sociable interior can be seen through a cooler front threshold, while the rear utility recess is cooler and dimmer; at night the actor reads under existing window light.
-- [Yilmaz et al., PMC10352452](https://pmc.ncbi.nlm.nih.gov/articles/PMC10352452/): experimental results were mixed for arousal/valence, more useful as a reason to test involvement, not a reason to move the camera by default. Removed blanket SVG pan in S01/S03; different eye positions come from cut/geometry. Local reflected-light changes are intentionally secondary and no action is inferred from them.
-- [Oliva & Torralba, PMID17027377](https://pubmed.ncbi.nlm.nih.gov/17027377/): coarse image statistics support broad scene recognition. Door threshold, sofa/table general shapes, rear mat/utility recess, and isolated night window remain legible without token prop clutter. This does not establish what every viewer feels.
-
-Read-only comparison against the earlier actual native risk stills (story F16/F223/F611/F918/F964/F1216/F1540; unchanged-cover proof F1855 and F1964). “After” is a source change and a target, not a claim before rendering:
-
-| Shot and baseline issue | Targeted revision | Same-frame native proof and expected read |
-| --- | --- | --- |
-| S01 F16: helmet/bench read, but doorway looks empty and all planes slid together. | True framed opening: far warm pane, sofa fragment, cup silhouettes, cloth at threshold; existing helmet/key on bench with local AO at feet/keys; deliberate lit path from pupil zone into foreground. Fixed viewport. | F16/54/122: first glance visitor's gear + inviting room visible but physically separate; props sustain contact; contrast below caption. |
-| S02 F223: matching space implied, sparse floor and furniture contact. | Extend hospitality context with restrained rug texture/furniture shadows and original cup/sofa scheme matching S01. No extra characters, noise or invented household behavior. | F223/360/447: clear room for gathering vs utility exit. Check edge reveal does not pull away from beat. |
-| S03 F611: different colors but still feels like slide of prior scene. | Fixed viewport, cooler recessed lane, narrow vent, mat and restrained tonal change on far plane. Reused base threshold logic with separate outlook. | F497/611/716: choose back route from architecture; feet/plane lines never drift, no new entrance action. |
-| S04 F918/F964: prior counter support works; missing lived-in cue and layer of acting. | Preserve opaque countertop and matching cut. Add small grounded material cue behind counter; staggered single blinks near each role's beat, keep exact internal cut and existing eyes/pose. | F855/858/861, F913/916/919, then F962/964/996: eye direction persists, no detached body or new dialogue, preview question then interjection. |
-| S05 F1216: composed but very static for withheld reaction. | Brief asymmetric-to-other-shots natural blink during the existing held downward glance, no dramatic gesture. | F1216/1260/1263/1266/1300: read restraint, not assumed shame or villainy. |
-| S06 F1540: window and cool palette identify time, foreground furniture mostly flat. | One local seam/shadow pass and isolated non-looping blinks; no forced tears or lip sync, no newly invented gesture. | F1474/1477/1480 and F1604/1607/1610, F1799: not robotic, hand/framing remain intact and supports hold. |
-| S07/S08 F1855/F1964: established callback cover and brand handoff already works. | Preserve original cover art, text, and D2 bytes, no effects added. Crossfade from held S06 uses latest illustration by design, color edit only at first frames while old plate fades. | F1799↔1800, F1855, F1889↔1890, F1964, confirm continuity, readable 3:4, quiet cover, D2 unchanged. |
-
-Review tests still to perform on rendered output: hide captions and mute audio to test gist (S01 vs S03, S04→S05); review 135×240 thumbnail and grayscale (front/rear separation, face and title rank); inspect closed/open blink risk against nearby actual frames, support and crop (S04/06); motion watch at the above cuts and holds; judge only observable emotion cues, not viewer reaction or motive guarantee. Compare baseline/current side by side with actual changed frames, preserve showMusic/showSfx switches and source hashes. No new ACC.
+## Continuity pass: kandidat Connected Story
+S01 persis candidate reflected-plant. S02 cut flashback ke pintu depan yang hangat dan acara keluarga; bukan memindahkan kaca. S03 isyarat rig kiri lalu rute servis yang sama, posisi pot/pipa/pintu permanen. S04 cut masuk dapur, awal kosong sebelum ketiga tokoh masuk; counter mengoklusi bagian bawah tubuh. S05 cut statis ke perhatian pada istri dari set/posisi yang sama lalu helm bertumpu di meja. S06 match prop di rumah malam dan istri datang dari kanan, tear terikat pose wajah. S07 menggunakan model helm yang sama tanpa logo dari S01/S05/S06; S08 mempertahankan D2 logo. Isi narasi, timing, VO provisional, sound asli, dan status ACC tetap pending.

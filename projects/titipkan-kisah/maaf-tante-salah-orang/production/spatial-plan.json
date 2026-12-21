@@ -15,28 +15,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 0,
       "end": 189,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 0,
           "value": {
-            "x": 145,
-            "y": 790,
-            "w": 206,
-            "h": 138
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 188,
           "value": {
-            "x": 145,
-            "y": 790,
-            "w": 206,
-            "h": 138
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -47,28 +47,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 189,
       "end": 456,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 189,
           "value": {
-            "x": 250,
-            "y": 530,
-            "w": 550,
-            "h": 645
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 455,
           "value": {
-            "x": 250,
-            "y": 530,
-            "w": 550,
-            "h": 645
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -79,28 +79,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 456,
       "end": 759,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 456,
           "value": {
-            "x": 245,
-            "y": 350,
-            "w": 574,
-            "h": 850
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 758,
           "value": {
-            "x": 245,
-            "y": 350,
-            "w": 574,
-            "h": 850
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -111,28 +111,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 759,
       "end": 849,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 759,
           "value": {
-            "x": 270,
-            "y": 875,
-            "w": 530,
-            "h": 260
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 848,
           "value": {
-            "x": 270,
-            "y": 875,
-            "w": 530,
-            "h": 260
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -143,28 +143,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 849,
       "end": 1218,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 849,
           "value": {
-            "x": 245,
-            "y": 380,
-            "w": 580,
-            "h": 820
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1217,
           "value": {
-            "x": 245,
-            "y": 380,
-            "w": 580,
-            "h": 820
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -175,28 +175,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1218,
       "end": 1422,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1218,
           "value": {
-            "x": 140,
-            "y": 972,
-            "w": 480,
-            "h": 350
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1421,
           "value": {
-            "x": 140,
-            "y": 972,
-            "w": 480,
-            "h": 350
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -207,28 +207,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1422,
       "end": 1839,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1422,
           "value": {
-            "x": 230,
-            "y": 410,
-            "w": 568,
-            "h": 830
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1838,
           "value": {
-            "x": 230,
-            "y": 410,
-            "w": 568,
-            "h": 830
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -389,6 +389,426 @@
             "y": 445,
             "w": 760,
             "h": 260
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01 - Wajah Ibu",
+      "parentId": "S01 - Pekerjaan Ibu",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 0,
+      "end": 127,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 267,
+            "y": 286,
+            "w": 510,
+            "h": 565
+          }
+        },
+        {
+          "frame": 126,
+          "value": {
+            "x": 267,
+            "y": 286,
+            "w": 510,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01 - Kain dalam air",
+      "parentId": "S01 - Pekerjaan Ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 127,
+      "end": 189,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 127,
+          "value": {
+            "x": 345,
+            "y": 850,
+            "w": 360,
+            "h": 236
+          }
+        },
+        {
+          "frame": 188,
+          "value": {
+            "x": 345,
+            "y": 850,
+            "w": 360,
+            "h": 236
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Wajah Ibu",
+      "parentId": "S02 - Bekal di sekolah",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 189,
+      "end": 456,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 189,
+          "value": {
+            "x": 377,
+            "y": 472,
+            "w": 355,
+            "h": 385
+          }
+        },
+        {
+          "frame": 455,
+          "value": {
+            "x": 377,
+            "y": 472,
+            "w": 355,
+            "h": 385
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Wajah Ibu",
+      "parentId": "S03 - Tante salah orang",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 456,
+      "end": 759,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 456,
+          "value": {
+            "x": 350,
+            "y": 472,
+            "w": 355,
+            "h": 385
+          }
+        },
+        {
+          "frame": 516,
+          "value": {
+            "x": 350,
+            "y": 472,
+            "w": 355,
+            "h": 385
+          }
+        },
+        {
+          "frame": 517,
+          "value": {
+            "x": 267,
+            "y": 286,
+            "w": 510,
+            "h": 565
+          }
+        },
+        {
+          "frame": 758,
+          "value": {
+            "x": 267,
+            "y": 286,
+            "w": 510,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Wajah Ibu",
+      "parentId": "S05 - Minta maaf",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 849,
+      "end": 1218,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 849,
+          "value": {
+            "x": 340,
+            "y": 480,
+            "w": 330,
+            "h": 390
+          }
+        },
+        {
+          "frame": 1066,
+          "value": {
+            "x": 340,
+            "y": 480,
+            "w": 330,
+            "h": 390
+          }
+        },
+        {
+          "frame": 1067,
+          "value": {
+            "x": 300,
+            "y": 440,
+            "w": 395,
+            "h": 440
+          }
+        },
+        {
+          "frame": 1217,
+          "value": {
+            "x": 300,
+            "y": 440,
+            "w": 395,
+            "h": 440
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Pintu kelas kosong",
+      "parentId": "S06 - Tahun berlalu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1218,
+      "end": 1344,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1218,
+          "value": {
+            "x": 474,
+            "y": 376,
+            "w": 268,
+            "h": 740
+          }
+        },
+        {
+          "frame": 1343,
+          "value": {
+            "x": 474,
+            "y": 376,
+            "w": 268,
+            "h": 740
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Buku kerja",
+      "parentId": "S06 - Tahun berlalu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1344,
+      "end": 1422,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1344,
+          "value": {
+            "x": 147,
+            "y": 1120,
+            "w": 245,
+            "h": 181
+          }
+        },
+        {
+          "frame": 1421,
+          "value": {
+            "x": 147,
+            "y": 1120,
+            "w": 245,
+            "h": 181
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07 - Wajah Ibu dewasa",
+      "parentId": "S07 - Pesan Ibu",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 1422,
+      "end": 1596,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1422,
+          "value": {
+            "x": 320,
+            "y": 450,
+            "w": 335,
+            "h": 408
+          }
+        },
+        {
+          "frame": 1595,
+          "value": {
+            "x": 320,
+            "y": 450,
+            "w": 335,
+            "h": 408
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07 - Kain dalam air",
+      "parentId": "S07 - Pesan Ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1596,
+      "end": 1683,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1596,
+          "value": {
+            "x": 345,
+            "y": 850,
+            "w": 360,
+            "h": 236
+          }
+        },
+        {
+          "frame": 1682,
+          "value": {
+            "x": 345,
+            "y": 850,
+            "w": 360,
+            "h": 236
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07 - Buku sekolah",
+      "parentId": "S07 - Pesan Ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1683,
+      "end": 1759,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1683,
+          "value": {
+            "x": 145,
+            "y": 664,
+            "w": 206,
+            "h": 138
+          }
+        },
+        {
+          "frame": 1758,
+          "value": {
+            "x": 145,
+            "y": 664,
+            "w": 206,
+            "h": 138
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07 - Wajah Ibu penutup",
+      "parentId": "S07 - Pesan Ibu",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 1759,
+      "end": 1839,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 1759,
+          "value": {
+            "x": 280,
+            "y": 420,
+            "w": 390,
+            "h": 460
+          }
+        },
+        {
+          "frame": 1838,
+          "value": {
+            "x": 280,
+            "y": 420,
+            "w": 390,
+            "h": 460
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Kotak bekal",
+      "parentId": "S04 - Bekal dibawa pulang",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 759,
+      "end": 849,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 759,
+          "value": {
+            "x": 380,
+            "y": 890,
+            "w": 500,
+            "h": 285
+          }
+        },
+        {
+          "frame": 848,
+          "value": {
+            "x": 380,
+            "y": 890,
+            "w": 500,
+            "h": 285
           }
         }
       ]

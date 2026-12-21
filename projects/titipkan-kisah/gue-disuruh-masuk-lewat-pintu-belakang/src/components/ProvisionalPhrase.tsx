@@ -37,10 +37,10 @@ export const ProvisionalPhrase:React.FC<Props> = p => {
       !beat || captionMode(beat)!=='show' || beat.captionPolicy==='none' ||
       beat.visualMode==='silent') return null;
   return <MeasuredPhrase text={beat.text} elapsed={frame-beat.startFrame}
-    duration={beat.endFrame-beat.startFrame}/>;
+    duration={beat.endFrame-beat.startFrame} opening={beat.startFrame===0}/>;
 };
 
-const MeasuredPhrase:React.FC<{text:string;elapsed:number;duration:number}> = props => {
+const MeasuredPhrase:React.FC<{text:string;elapsed:number;duration:number;opening?:boolean}> = props => {
   // LocalFonts registers the face asynchronously. Never wrap against fallback glyphs.
   const [ready,setReady]=React.useState(false);
   const [handle]=React.useState(()=>delayRender('Wait for MG Inter'));
@@ -68,5 +68,5 @@ const MeasuredPhrase:React.FC<{text:string;elapsed:number;duration:number}> = pr
     pointerEvents:'none',left:120,top:1505,transform:'translateY(-50%)',width:800,
     fontFamily:'MG Inter, sans-serif',fontWeight:700,fontSize:48,lineHeight:'52px',
     textAlign:'center',whiteSpace:'pre',color:'#F8F4EA',textShadow:'none',
-    opacity:cue.opacity}}>{cue.text}</div>;
+    opacity:props.opening&&props.elapsed<3?1:cue.opacity}}>{cue.text}</div>;
 };

@@ -11,7 +11,7 @@
     },
     {
       "name": "S03 - Pintu belakang",
-      "source": "src/scenes/StoryArt.tsx"
+      "source": "src/scenes/HookConnectedWorld.tsx"
     },
     {
       "name": "S04 - Percakapan dapur",
@@ -34,6 +34,26 @@
       "name": "Cover - Helm kerja",
       "source": "src/scenes/BackTitleCover.tsx",
       "foregroundSvg": true
+    },
+    {
+      "name": "S03 - Arahan mertua",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S03 - Sudut samping",
+      "source": "src/scenes/HookConnectedWorld.tsx"
+    },
+    {
+      "name": "S05 - Visor pangkuan",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Helm saat sendiri",
+      "source": "src/scenes/StoryArt.tsx"
+    },
+    {
+      "name": "S06 - Helm penutup",
+      "source": "src/scenes/StoryArt.tsx"
     }
   ],
   "nativeTextTargets": [

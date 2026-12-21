@@ -6,7 +6,7 @@ Kunci rasa: pilihan berat untuk pendidikan anak, motor satu-satunya sebagai titi
 |---|---|---|
 | S01 - Motor satu-satunya | 0-287 | Laptop untuk anak dan motor untuk mata pencaharian. |
 | S02 - Tugas di warnet | 287-488 | Tatapan anak di bilik warnet publik, layar generik tanpa identitas, lalu insert POV layar. |
-| S03 - Rezeki dagang keliling | 488-692 | Ayah membawa tas generik lalu POV jalan, tanpa bentuk usaha, pelanggan atau pemasukan spesifik. |
+| S03 - Rezeki dagang keliling | 488-692 | Ayah membawa tas barang generik, lalu POV jalan diproyeksikan dari satu kamera pada dunia tetap; tanpa pelanggan atau pemasukan spesifik. |
 | S04 - Belajar memahami | 692-1061 | Buku sekolah masa lalu dan laptop masa kini, tidak menyatakan pengorbanan identik orang tua. |
 | S05 - Memikirkan hari esok | 1061-1387 | Arah pandang ayah dan makanan sehari-hari; bukan klaim kelaparan aktual. |
 | S06 - Belajar yang benar | 1387-1631 | Anak belajar; harapan ayah tanpa menyatakan hasil masa depan. |

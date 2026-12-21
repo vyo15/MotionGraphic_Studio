@@ -47,10 +47,6 @@
     {
       "name": "S03 - Tempat yang kosong",
       "source": "src/scenes/PromiseTable.tsx"
-    },
-    {
-      "name": "S01 - Tangan yang ragu",
-      "source": "src/scenes/StoryArt.tsx"
     }
   ],
   "propsTextTargets": []

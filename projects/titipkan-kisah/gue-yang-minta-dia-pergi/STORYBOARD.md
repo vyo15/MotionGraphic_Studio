@@ -126,3 +126,6 @@ Koreksi risk-first: gunakan pose toolkit seated agar bahu-lengan/pergelangan ter
 - Proof pose: CUT f1929/f1940/f1979/f2003 | periksa first frame, transisi defocus, hold wordmark dan timing D2
 - Character absent: Foto kecil yang sudah settle menjadi latar; tidak ada tokoh hidup atau momen akting di F1929–2003.
 - Performance absent: Logo D2 meneruskan foto tetap tanpa membangun akting atau menambahkan teks cerita.
+
+## Connected Story pass — 21 Desember 2026
+S01/S03/S04 memakai satu layout fisik yang sama. S01 reaksi pembuka, S03 kenangan dan F965 cut penolakan, S04 pertanyaan F1180 menjadi editorial crop statis, bukan perubahan posisi tokoh, meja dan prop. Lipatan kain, cup dan jejak permukaan selalu berada di world yang sama. Meja menutup lap/ujung tangan yang tidak diperlukan. S02 dua framing melalui satu parent transform yang mempertahankan posisi buku, amplop, label simbolik, tas, cup dan pen. S05 foto anonim satu aset SVG, S06 pose narator di ruang malam dengan cetakan yang sama di meja, S07–S08 memakai cetakan sama di plate cover dan brand. D2, subtitle/narasi, durasi serta ACC dipertahankan. Periksa proof native F79/131/288, 289/525/526/681, 682/964/965/1090/1091/1179/1180/1408, 1409/1559/1560/1665/1730/1838/1839/1885/1928/1929/2003. Belum native-rendered pada kandidat sampai root melakukan QA.

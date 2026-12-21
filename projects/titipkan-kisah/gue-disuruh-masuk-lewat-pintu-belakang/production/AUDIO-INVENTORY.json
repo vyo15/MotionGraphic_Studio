@@ -11,10 +11,64 @@
   ],
   "assets": [
     {
+      "file": "production/sfx-originals/0684.wav",
+      "role": "unknown",
+      "bytes": 23106768,
+      "sha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba"
+    },
+    {
+      "file": "production/sfx-originals/2458.wav",
+      "role": "unknown",
+      "bytes": 30541420,
+      "sha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843"
+    },
+    {
       "file": "public/audio/music/score-draft.wav",
       "role": "music-path",
       "bytes": 11520044,
       "sha256": "36b4b5c14639c5da1f3f98e67f551a17679ef363098e3e1aa319a67b3ee5044c"
+    },
+    {
+      "file": "public/audio/sfx/ojol-kitchen-housetone.wav",
+      "role": "sfx-path",
+      "bytes": 2553888,
+      "sha256": "a40794164a2764f636979c5d7ae9c021fd2aa2a0f43277efefdeb0ca899519ae"
+    },
+    {
+      "file": "public/audio/sfx/ojol-night-housetone.wav",
+      "role": "sfx-path",
+      "bytes": 2496288,
+      "sha256": "2d3295b1b744bf3331e8bf036d7b206e90fc4144e36c173ff1f9282b081f3dda"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-front.wav",
+      "role": "sfx-path",
+      "bytes": 960474,
+      "sha256": "7d585e44eec9fddc99e27c72fe603822316bb6f9432596af10be815b04a84d67"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-inside.wav",
+      "role": "sfx-path",
+      "bytes": 2131674,
+      "sha256": "353fb7baa8d6e2e2850f47bd95edcfd946516326a5ed8f24899f9a131e028c5b"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-rear.wav",
+      "role": "sfx-path",
+      "bytes": 742874,
+      "sha256": "d7fcbab53e867c4d554ad87d5d62a4875be64ca548d98706c1fd4e8e11ec2fb1"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-side.wav",
+      "role": "sfx-path",
+      "bytes": 672474,
+      "sha256": "cc659fc22d99d3a6cf721686ef6c9b689999743c156811806de620aac594a917"
+    },
+    {
+      "file": "public/audio/sfx/ojol-walla-threshold.wav",
+      "role": "sfx-path",
+      "bytes": 429274,
+      "sha256": "1cbefea8dba064a28f56bace3f4543a76e9e7007b86e76671e1c5cf53fbd5098"
     },
     {
       "file": "public/audio/sfx/titipkan-kisah-d2.wav",

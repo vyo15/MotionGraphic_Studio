@@ -6,19 +6,19 @@
     {
       "beatIndex": 0,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S01 - Ambang pintu",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Ambang pintu",
-      "stateOut": "Makna kejadian terbaca di Ambang pintu",
+      "motion": "path-motion",
+      "focusTarget": "S01 - Pintu servis",
+      "reason": "POV maju dengan gaze awal ke pintu servis. Cermin persegi terpasang pada dinding; pantulan silau lokal F57-75. Gaze yaw F34-92 mendahului torso F41-94; root berhenti F74. Pitch natural F58-88.",
+      "stateIn": "Jalur belakang dan dapur terlihat, kaca masih perifer",
+      "stateOut": "Narator mendekati kaca dan mulai menoleh",
       "handoff": {
         "type": "start",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Rute servis membangun konflik secara lingkungan."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 1,
+        "reaction": 34,
+        "holdStart": 74
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -29,19 +29,19 @@
     {
       "beatIndex": 1,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S01 - Ambang pintu",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Ambang pintu",
-      "stateOut": "Makna kejadian terbaca di Ambang pintu",
+      "motion": "focus-handoff",
+      "focusTarget": "S01 - Wajah pantulan",
+      "reason": "Cermin frameless 60x61 cm dengan tepi kaca 7 mm membatasi pantulan kepala-pinggang; kaki tidak terlihat secara optik. Silau + soft focus reda F75-90, wajah dan atribut jelas, tatapan turun F105-129, hold F130-149. Pot x=.92,z=4.22 memakai model dan vertex mirror yang sama di belakang aktor. No full-screen flash or zoom.",
+      "stateIn": "Gerak yaw menuju kaca berlanjut dari beat sebelumnya",
+      "stateOut": "Pantulan identitas Grab terbaca, hold emosional",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Satu eye pose dan lokasi kaca; tidak ada hard cut."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 1,
+        "reaction": 16,
+        "holdStart": 57
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -52,19 +52,19 @@
     {
       "beatIndex": 2,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "result-hold",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Rumah sedang ramai",
-      "stateOut": "Makna kejadian terbaca di Rumah sedang ramai",
+      "reason": "Cut temporal dari pantulan seragam ke ruang acara dari luar; jendela, sofa, tatakan, kue dan tisu memperjelas fungsi rumah. Tidak menampilkan tangan narator lagi.",
+      "stateIn": "Pantulan identitas Grab di cermin; beralih waktu ke awal kejadian",
+      "stateOut": "Tamu dan istri terbaca melalui pintu depan",
       "handoff": {
         "type": "cut",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Flashback termotivasi oleh 'Waktu itu' dan perbedaan identitas ruang."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 15
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -75,19 +75,19 @@
     {
       "beatIndex": 3,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "focus-handoff",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Rumah sedang ramai",
-      "stateOut": "Makna kejadian terbaca di Rumah sedang ramai",
+      "reason": "Tatapan tamu berpindah, gelas tetap menumpu pada meja, hindari angkat cangkir dekoratif. Cangkir/kue/tisu menunjukkan acara yang sedang berjalan.",
+      "stateIn": "Ruang dan posisi tamu telah terbaca",
+      "stateOut": "Tamu saling menyadari tanpa menambah gesture",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Satu kamera tetap di luar pintu."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 4,
+        "reaction": 45,
+        "holdStart": 101
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -98,19 +98,19 @@
     {
       "beatIndex": 4,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "progressive-build",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Rumah sedang ramai",
-      "stateOut": "Makna kejadian terbaca di Rumah sedang ramai",
+      "reason": "Mertua muncul dari kanan, kaki berpijak dan tubuh di depan sofa, menjadi pengantar ke arah servis.",
+      "stateIn": "Sumber perhatian sebelum beat: cangkir kembali ke tatakan",
+      "stateOut": "Baca bahu mertua dekat kusen",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Bahu muncul kanan di luar sumbu pintu, menyiapkan sumber arah berikutnya."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 35,
+        "holdStart": 51
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -121,47 +121,47 @@
     {
       "beatIndex": 5,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S03 - Pintu belakang",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Lewat belakang",
-      "stateOut": "Makna kejadian terbaca di Lewat belakang",
+      "motion": "focus-handoff",
+      "focusTarget": "S03 - Arahan mertua",
+      "reason": "Lengan menunjuk dari rig karakter dengan siku-pergelangan-jari mengikuti pose. Setelah visual arah terbaca, cut ke lorong.",
+      "stateIn": "Sumber perhatian sebelum beat: bahu mertua dekat kusen",
+      "stateOut": "Baca telapak mertua menuju sisi rumah",
       "handoff": {
-        "type": "cut",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "type": "carry",
+        "reason": "Arah telapak lalu hold; tidak menganggap ujaran atau gestur arsip autentik."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 6,
+        "reaction": 39,
+        "holdStart": 79
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
       "editableTargets": [
-        "S03 - Pintu belakang"
+        "S03 - Arahan mertua"
       ]
     },
     {
       "beatIndex": 6,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S03 - Pintu belakang",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Lewat belakang",
-      "stateOut": "Makna kejadian terbaca di Lewat belakang",
+      "motion": "path-motion",
+      "focusTarget": "S03 - Sudut samping",
+      "reason": "Lorong S01 dipakai ulang secara fisik; pot, pipa, ember dan pintu sama. Kamera eye-level bergerak maju, tidak zoom, tanpa mengulang mirror reveal.",
+      "stateIn": "Diarahkan pergi dari pintu depan",
+      "stateOut": "Pintu servis membesar sesuai jarak",
       "handoff": {
-        "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "type": "cut",
+        "reason": "Cut dari arah telunjuk ke jalur fisik yang dituju."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 68,
+        "holdStart": 121
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
       "editableTargets": [
-        "S03 - Pintu belakang"
+        "S03 - Sudut samping"
       ]
     },
     {
@@ -169,17 +169,17 @@
       "intent": "pause",
       "motion": "hold",
       "focusTarget": "S03 - Pintu belakang",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Lewat belakang",
-      "stateOut": "Makna kejadian terbaca di Lewat belakang",
+      "reason": "Hold pintu servis dari world S01; warna ubin, cahaya dapur, tinggi kamera dan sudut pintu tetap.",
+      "stateIn": "Sumber perhatian sebelum beat: sudut samping dan bukaan belakang",
+      "stateOut": "Baca counter dapur di balik pintu",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Konfirmasi warna ubin dan bukaan dari sisi luar."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -192,17 +192,17 @@
       "intent": "introduce",
       "motion": "hold",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Cuma pengantar",
-      "stateOut": "Makna kejadian terbaca di Cuma pengantar",
+      "reason": "Cut masuk dapur, meja dan counter, bowl/sink, mug dan handuk mengidentifikasi fungsi. Awal ruang kosong, orang masuk setelahnya.",
+      "stateIn": "Sumber perhatian sebelum beat: counter dapur di balik pintu",
+      "stateOut": "Baca menunggu di dapur",
       "handoff": {
         "type": "cut",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Pintu servis mengarah ke ruang tunggu di dapur; cut masuk setelah perjalanan."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -213,19 +213,19 @@
     {
       "beatIndex": 9,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "progressive-build",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Cuma pengantar",
-      "stateOut": "Makna kejadian terbaca di Cuma pengantar",
+      "reason": "Tamu masuk dari kiri, istri dari sisi kanan. Tahan obrolan saat tamu melihat POV; tanpa tangan narator yang dipaksa.",
+      "stateIn": "Sumber perhatian sebelum beat: menunggu di dapur",
+      "stateOut": "Baca tamu masuk dan melihat ke POV",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Tamu lewat ambang hijau kemudian tanya dan telapak narator mencoba naik."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 54,
+        "holdStart": 102
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -236,19 +236,19 @@
     {
       "beatIndex": 10,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "state-transform",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Cuma pengantar",
-      "stateOut": "Makna kejadian terbaca di Cuma pengantar",
+      "reason": "Mertua masuk dari kanan dan berhenti, memotong jawaban; alihkan arah mata tamu, pose dingin tanpa gerak besar.",
+      "stateIn": "Sumber perhatian sebelum beat: tamu masuk dan melihat ke POV",
+      "stateOut": "Baca jawaban dipotong dari posisi yang sama",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Tangan narator berhenti; mata tamu pindah ke pembicara; tangan kembali dekat helm setelah jeda."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 25,
+        "holdStart": 120
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -259,19 +259,19 @@
     {
       "beatIndex": 11,
       "intent": "pause",
-      "motion": "hold",
+      "motion": "result-hold",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Cuma pengantar",
-      "stateOut": "Makna kejadian terbaca di Cuma pengantar",
+      "reason": "Hold setelah interupsi, tanpa tangan dekoratif; ruang dan posisi karakter tetap.",
+      "stateIn": "Sumber perhatian sebelum beat: jawaban dipotong dari posisi yang sama",
+      "stateOut": "Baca sisa reaksi sesudah tangan turun",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Sumbu dan meja tidak berpindah; pandangan ke kanan untuk giliran berikutnya."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -282,19 +282,19 @@
     {
       "beatIndex": 12,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "focus-handoff",
       "focusTarget": "S05 - Diam di dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Dia juga diam",
-      "stateOut": "Makna kejadian terbaca di Dia juga diam",
+      "reason": "Cut statis ke arah istri dari set dapur sama, ayah tetap di depan kiri. Tatapan hampir bertemu lalu turun. Satu fokus emosional, bukan animated zoom.",
+      "stateIn": "Sumber perhatian sebelum beat: sisa reaksi sesudah tangan turun",
+      "stateOut": "Baca tunggu tatapan istri",
       "handoff": {
         "type": "cut",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Perpindahan perhatian ke istri setelah jeda."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 18,
+        "reaction": 49,
+        "holdStart": 84
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -305,37 +305,37 @@
     {
       "beatIndex": 13,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S05 - Diam di dapur",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Dia juga diam",
-      "stateOut": "Makna kejadian terbaca di Dia juga diam",
+      "motion": "motivated-cut",
+      "focusTarget": "S05 - Visor pangkuan",
+      "reason": "Cut pandangan ke helm yang sudah ditumpukan pada meja, bayangan kontak dan prop hero sama dari S01, tanpa tangan tambahan.",
+      "stateIn": "Sumber perhatian sebelum beat: tunggu tatapan istri",
+      "stateOut": "Helm terdiam pada meja, identitas kerja terbaca",
       "handoff": {
-        "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "type": "cut",
+        "reason": "Potong turun ke visor; jari melepas tekanan tanpa meninggalkan pegangan."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 31,
+        "holdStart": 69
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
       "editableTargets": [
-        "S05 - Diam di dapur"
+        "S05 - Visor pangkuan"
       ]
     },
     {
       "beatIndex": 14,
       "intent": "introduce",
-      "motion": "hold",
-      "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "motion": "result-hold",
+      "focusTarget": "S06 - Helm saat sendiri",
+      "reason": "Match cut helm di bangku rumah malam; kunci, kayu dan cahaya biru memberi konteks pulang sendiri. Tidak memperagakan grip palsu.",
+      "stateIn": "Sumber perhatian sebelum beat: helm di bawah pandangan",
+      "stateOut": "Helm diam di bangku",
       "handoff": {
         "type": "cut",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Helm diam di bidang tumpu, tangan keluar turun kiri, bukaan masih kosong."
       },
       "phases": {
         "action": null,
@@ -345,25 +345,25 @@
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
       "editableTargets": [
-        "S06 - Istri berhenti"
+        "S06 - Helm saat sendiri"
       ]
     },
     {
       "beatIndex": 15,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "progressive-build",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "reason": "Istri muncul dari kanan dan settle di balik bagian sofa depan; gerak tubuh kecil, air mata terikat ke rig wajah dan tidak melayang.",
+      "stateIn": "Sumber perhatian sebelum beat: helm turun pada bangku rumah",
+      "stateOut": "Baca istri masuk dan mendekat",
       "handoff": {
-        "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "type": "cut",
+        "reason": "Istri baru melintas di atas cut waktu, berhenti sebelum membuka dialog. Batas occlusion menahan paha."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 12
+        "action": 0,
+        "reaction": 51,
+        "holdStart": 76
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -374,19 +374,19 @@
     {
       "beatIndex": 16,
       "intent": "introduce",
-      "motion": "hold",
+      "motion": "result-hold",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "reason": "pandang pada jarak mata: Pandang dan kelembutan bahu yang terbaca pada shot stabil.",
+      "stateIn": "Sumber perhatian sebelum beat: istri masuk dan mendekat",
+      "stateOut": "Baca pandang pada jarak mata",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Pandang dan kelembutan bahu yang terbaca pada shot stabil."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -399,17 +399,17 @@
       "intent": "pause",
       "motion": "hold",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "reason": "18 frame tanpa suara baru: Jangan lakukan zoom atau reaksi tandingan di sela 18 frame ini.",
+      "stateIn": "Sumber perhatian sebelum beat: pandang pada jarak mata",
+      "stateOut": "Baca 18 frame tanpa suara baru",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Jangan lakukan zoom atau reaksi tandingan di sela 18 frame ini."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -422,17 +422,17 @@
       "intent": "introduce",
       "motion": "hold",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "reason": "kalimat terberat tetap pada posisi sama: Kamera berhenti; tidak ada bunyi palsu atau gesture tanda berdamai.",
+      "stateIn": "Sumber perhatian sebelum beat: 18 frame tanpa suara baru",
+      "stateOut": "Baca kalimat terberat tetap pada posisi sama",
       "handoff": {
         "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "reason": "Kamera berhenti; tidak ada bunyi palsu atau gesture tanda berdamai."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
@@ -444,23 +444,23 @@
       "beatIndex": 19,
       "intent": "pause",
       "motion": "hold",
-      "focusTarget": "S06 - Istri berhenti",
-      "reason": "Tahan orientasi POV agar kejadian dan jeda terbaca; satu arah perhatian.",
-      "stateIn": "Perhatian pada Aku nggak malu",
-      "stateOut": "Makna kejadian terbaca di Aku nggak malu",
+      "focusTarget": "S06 - Helm penutup",
+      "reason": "Helm kembali ke tumpuan yang sama, bangku dan kunci tetap; jembatan visual ke cover.",
+      "stateIn": "Sumber perhatian sebelum beat: kalimat terberat tetap pada posisi sama",
+      "stateOut": "Baca match visor di bawah",
       "handoff": {
-        "type": "carry",
-        "reason": "Handoff termotivasi oleh perubahan fokus atau lokasi cerita."
+        "type": "cut",
+        "reason": "Titik perhatian kembali ke helm diam, kesimpulan bukan rekonsiliasi."
       },
       "phases": {
         "action": null,
         "reaction": null,
-        "holdStart": 12
+        "holdStart": 0
       },
       "camera": null,
       "collisionPolicy": "Wajah dan prop terpisah dari frasa di band bawah.",
       "editableTargets": [
-        "S06 - Istri berhenti"
+        "S06 - Helm penutup"
       ]
     },
     {
@@ -468,7 +468,7 @@
       "intent": "recap",
       "motion": "result-hold",
       "focusTarget": "Cover - Judul akhir",
-      "reason": "Judul tenang setelah kalimat terakhir, helm kerja mengikat tema martabat.",
+      "reason": "Cover memakai geometri helm Grab yang sama tanpa wordmark, palet malam dan judul stabil; D2 tetap.",
       "stateIn": "Plate malam selesai dan kembali ke ambang awal.",
       "stateOut": "Judul berhenti sebelum transisi ke logo D2.",
       "handoff": {

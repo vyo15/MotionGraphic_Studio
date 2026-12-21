@@ -15,28 +15,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 0,
       "end": 289,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 0,
           "value": {
-            "x": 263,
-            "y": 404,
-            "w": 357,
-            "h": 668
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 288,
           "value": {
-            "x": 263,
-            "y": 404,
-            "w": 357,
-            "h": 668
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -47,28 +47,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 289,
       "end": 682,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 289,
           "value": {
-            "x": 238,
-            "y": 475,
-            "w": 663,
-            "h": 704
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 681,
           "value": {
-            "x": 238,
-            "y": 475,
-            "w": 663,
-            "h": 704
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -79,28 +79,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 682,
       "end": 1091,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 682,
           "value": {
-            "x": 353,
-            "y": 382,
-            "w": 518,
-            "h": 723
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1090,
           "value": {
-            "x": 353,
-            "y": 382,
-            "w": 518,
-            "h": 723
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -111,28 +111,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1091,
       "end": 1409,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1091,
           "value": {
-            "x": 253,
-            "y": 314,
-            "w": 525,
-            "h": 858
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1408,
           "value": {
-            "x": 253,
-            "y": 314,
-            "w": 525,
-            "h": 858
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -143,28 +143,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1409,
       "end": 1560,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1409,
           "value": {
-            "x": 236,
-            "y": 478,
-            "w": 572,
-            "h": 677
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1559,
           "value": {
-            "x": 236,
-            "y": 478,
-            "w": 572,
-            "h": 677
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -175,28 +175,28 @@
       "source": "src/scenes/StoryArt.tsx",
       "start": 1560,
       "end": 1839,
-      "role": "primary-object",
+      "role": "background",
       "native": true,
       "space": "screen",
       "visibility": "mounted",
-      "protected": true,
+      "protected": false,
       "keys": [
         {
           "frame": 1560,
           "value": {
-            "x": 425,
-            "y": 390,
-            "w": 439,
-            "h": 808
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         },
         {
           "frame": 1838,
           "value": {
-            "x": 425,
-            "y": 390,
-            "w": 439,
-            "h": 808
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1920
           }
         }
       ]
@@ -389,6 +389,363 @@
             "y": 1129,
             "w": 794,
             "h": 98
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01 - Wajah pasangan",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 0,
+      "end": 289,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S01 - Orang yang diminta pergi",
+      "keys": [
+        {
+          "frame": 0,
+          "value": {
+            "x": 332,
+            "y": 403,
+            "w": 356,
+            "h": 426
+          }
+        },
+        {
+          "frame": 288,
+          "value": {
+            "x": 332,
+            "y": 403,
+            "w": 356,
+            "h": 426
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03 - Wajah pasangan",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 682,
+      "end": 1091,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S03 - Harapan menunggu",
+      "keys": [
+        {
+          "frame": 682,
+          "value": {
+            "x": 324,
+            "y": 411,
+            "w": 348,
+            "h": 421
+          }
+        },
+        {
+          "frame": 1090,
+          "value": {
+            "x": 324,
+            "y": 411,
+            "w": 348,
+            "h": 421
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04 - Wajah pasangan",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 1091,
+      "end": 1409,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S04 - Satu pertanyaan",
+      "keys": [
+        {
+          "frame": 1091,
+          "value": {
+            "x": 315,
+            "y": 385,
+            "w": 385,
+            "h": 459
+          }
+        },
+        {
+          "frame": 1408,
+          "value": {
+            "x": 315,
+            "y": 385,
+            "w": 385,
+            "h": 459
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06 - Wajah narator",
+      "source": "src/scenes/pov/OrganicFemaleCharacter.tsx",
+      "start": 1560,
+      "end": 1839,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S06 - Senyum yang tertahan",
+      "keys": [
+        {
+          "frame": 1560,
+          "value": {
+            "x": 405,
+            "y": 355,
+            "w": 387,
+            "h": 463
+          }
+        },
+        {
+          "frame": 1838,
+          "value": {
+            "x": 405,
+            "y": 355,
+            "w": 387,
+            "h": 463
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Isi pembukuan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 289,
+      "end": 682,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S02 - Yang ditanggung",
+      "keys": [
+        {
+          "frame": 289,
+          "value": {
+            "x": 412,
+            "y": 560,
+            "w": 444,
+            "h": 270
+          }
+        },
+        {
+          "frame": 525,
+          "value": {
+            "x": 412,
+            "y": 560,
+            "w": 444,
+            "h": 270
+          }
+        },
+        {
+          "frame": 526,
+          "value": {
+            "x": 382,
+            "y": 539,
+            "w": 514,
+            "h": 312
+          }
+        },
+        {
+          "frame": 681,
+          "value": {
+            "x": 382,
+            "y": 539,
+            "w": 514,
+            "h": 312
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Catatan ibu",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 289,
+      "end": 682,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 289,
+          "value": {
+            "x": 206,
+            "y": 1008,
+            "w": 93,
+            "h": 53
+          }
+        },
+        {
+          "frame": 525,
+          "value": {
+            "x": 206,
+            "y": 1008,
+            "w": 93,
+            "h": 53
+          }
+        },
+        {
+          "frame": 526,
+          "value": {
+            "x": 145,
+            "y": 1050,
+            "w": 111,
+            "h": 60
+          }
+        },
+        {
+          "frame": 681,
+          "value": {
+            "x": 145,
+            "y": 1050,
+            "w": 111,
+            "h": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Catatan sekolah",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 289,
+      "end": 682,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 289,
+          "value": {
+            "x": 412,
+            "y": 1008,
+            "w": 139,
+            "h": 84
+          }
+        },
+        {
+          "frame": 525,
+          "value": {
+            "x": 412,
+            "y": 1008,
+            "w": 139,
+            "h": 84
+          }
+        },
+        {
+          "frame": 526,
+          "value": {
+            "x": 383,
+            "y": 1034,
+            "w": 162,
+            "h": 96
+          }
+        },
+        {
+          "frame": 681,
+          "value": {
+            "x": 383,
+            "y": 1034,
+            "w": 162,
+            "h": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02 - Catatan tabungan",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 289,
+      "end": 682,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "keys": [
+        {
+          "frame": 289,
+          "value": {
+            "x": 619,
+            "y": 971,
+            "w": 151,
+            "h": 84
+          }
+        },
+        {
+          "frame": 525,
+          "value": {
+            "x": 619,
+            "y": 971,
+            "w": 151,
+            "h": 84
+          }
+        },
+        {
+          "frame": 526,
+          "value": {
+            "x": 607,
+            "y": 1016,
+            "w": 177,
+            "h": 98
+          }
+        },
+        {
+          "frame": 681,
+          "value": {
+            "x": 607,
+            "y": 1016,
+            "w": 177,
+            "h": 98
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05 - Figur dalam foto",
+      "source": "src/scenes/StoryArt.tsx",
+      "start": 1409,
+      "end": 1560,
+      "role": "primary-object",
+      "native": false,
+      "space": "screen",
+      "visibility": "mounted",
+      "protected": true,
+      "parentId": "S05 - Foto pernikahan",
+      "keys": [
+        {
+          "frame": 1409,
+          "value": {
+            "x": 453,
+            "y": 733,
+            "w": 379,
+            "h": 295
+          }
+        },
+        {
+          "frame": 1559,
+          "value": {
+            "x": 453,
+            "y": 733,
+            "w": 379,
+            "h": 295
           }
         }
       ]
