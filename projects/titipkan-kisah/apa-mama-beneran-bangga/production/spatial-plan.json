@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "narrationHash": "74543440446fd0854dcd535a2a4861f9f5977abb8705d7b1917f600f40c70ad6",
+  "narrationHash": "20ec29de8e85670157cf427b5f28fbe8081e8928fefa1a827f3ededa58864e84",
   "safeRect": {
     "x": 120,
     "y": 280,
@@ -18,7 +18,7 @@
       "visibility": "visible",
       "source": "src/components/ProjectContent.tsx",
       "start": 0,
-      "end": 1540,
+      "end": 1570,
       "keys": [
         {
           "frame": 0,
@@ -39,7 +39,7 @@
           }
         },
         {
-          "frame": 1539,
+          "frame": 1569,
           "value": {
             "x": 0,
             "y": 0,
@@ -58,23 +58,23 @@
       "nativeName": "S06 — Judul baris 1",
       "visibility": "mounted",
       "source": "src/scenes/Closing.tsx",
-      "start": 1454,
-      "end": 1532,
+      "start": 1489,
+      "end": 1570,
       "keys": [
         {
-          "frame": 1454,
+          "frame": 1489,
           "value": {
             "x": 160,
-            "y": 1034,
+            "y": 936,
             "w": 760,
             "h": 84
           }
         },
         {
-          "frame": 1531,
+          "frame": 1569,
           "value": {
             "x": 160,
-            "y": 1034,
+            "y": 936,
             "w": 760,
             "h": 84
           }
@@ -90,25 +90,25 @@
       "nativeName": "S06 — Judul baris 2",
       "visibility": "mounted",
       "source": "src/scenes/Closing.tsx",
-      "start": 1454,
-      "end": 1532,
+      "start": 1489,
+      "end": 1570,
       "keys": [
         {
-          "frame": 1454,
+          "frame": 1489,
           "value": {
             "x": 160,
-            "y": 1140,
+            "y": 1026,
             "w": 760,
-            "h": 84
+            "h": 98
           }
         },
         {
-          "frame": 1531,
+          "frame": 1569,
           "value": {
             "x": 160,
-            "y": 1140,
+            "y": 1026,
             "w": 760,
-            "h": 84
+            "h": 98
           }
         }
       ]
@@ -155,13 +155,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1540,
-      "end": 1615,
+      "start": 1570,
+      "end": 1645,
       "visibility": "mounted",
       "protected": true,
       "keys": [
         {
-          "frame": 1540,
+          "frame": 1570,
           "value": {
             "x": 274,
             "y": 646,
@@ -170,7 +170,7 @@
           }
         },
         {
-          "frame": 1614,
+          "frame": 1644,
           "value": {
             "x": 274,
             "y": 646,
@@ -182,7 +182,7 @@
       "role": "primary-object",
       "fadeRanges": [
         {
-          "start": 1540,
+          "start": 1570,
           "end": 1572
         }
       ]
@@ -193,13 +193,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1540,
-      "end": 1615,
+      "start": 1570,
+      "end": 1645,
       "visibility": "mounted",
       "protected": false,
       "keys": [
         {
-          "frame": 1540,
+          "frame": 1570,
           "value": {
             "x": 162.984375,
             "y": 1060,
@@ -208,7 +208,7 @@
           }
         },
         {
-          "frame": 1614,
+          "frame": 1644,
           "value": {
             "x": 162.984375,
             "y": 1060,
@@ -230,13 +230,13 @@
       "space": "screen",
       "native": true,
       "source": "src/scenes/TitipkanKisahOutro.tsx",
-      "start": 1540,
-      "end": 1615,
+      "start": 1570,
+      "end": 1645,
       "visibility": "mounted",
       "protected": false,
       "keys": [
         {
-          "frame": 1540,
+          "frame": 1570,
           "value": {
             "x": 622.828125,
             "y": 1060,
@@ -245,7 +245,7 @@
           }
         },
         {
-          "frame": 1614,
+          "frame": 1644,
           "value": {
             "x": 622.828125,
             "y": 1060,
@@ -588,17 +588,17 @@
       "a": "V32 — Bidang POV",
       "b": "S06 — Judul baris 1",
       "type": "other",
-      "reason": "Title composited over approved emotional cover.",
-      "startFrame": 1454,
-      "endFrame": 1532
+      "reason": "Title on the selected portrait composition between face and cup, without a dark backing.",
+      "startFrame": 1489,
+      "endFrame": 1570
     },
     {
       "a": "V32 — Bidang POV",
       "b": "S06 — Judul baris 2",
       "type": "other",
-      "reason": "Title composited over approved emotional cover.",
-      "startFrame": 1454,
-      "endFrame": 1532
+      "reason": "Title on the selected portrait composition between face and cup, without a dark backing.",
+      "startFrame": 1489,
+      "endFrame": 1570
     }
   ],
   "geometryContract": "screen-space-v1",
@@ -631,7 +631,7 @@
     },
     {
       "start": 1440,
-      "end": 1615,
+      "end": 1645,
       "step": 3,
       "reason": "Handoff cover dan logo"
     },
@@ -656,8 +656,8 @@
         "Outro — Teks brand Titipkan",
         "Outro — Teks brand Kisah"
       ],
-      "start": 1540,
-      "end": 1615,
+      "start": 1570,
+      "end": 1645,
       "gap": 20,
       "motion": "fixed"
     }

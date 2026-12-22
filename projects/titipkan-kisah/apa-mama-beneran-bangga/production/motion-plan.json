@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft",
-  "narrationHash": "74543440446fd0854dcd535a2a4861f9f5977abb8705d7b1917f600f40c70ad6",
+  "narrationHash": "20ec29de8e85670157cf427b5f28fbe8081e8928fefa1a827f3ededa58864e84",
   "beats": [
     {
       "beatIndex": 0,
@@ -560,8 +560,8 @@
       "beatIndex": 24,
       "intent": "recap",
       "motion": "progressive-build",
-      "focusTarget": "Judul tenang dalam satu baris di ruang meja kosong",
-      "reason": "Judul tidak lagi beririsan dengan baju, wajah atau cangkir; kamera dan durasi cover dipertahankan.",
+      "focusTarget": "Tatapan Mama tetap pusat, lalu judul dua baris di antara wajah dan cangkir",
+      "reason": "Penutup 4 detik. Tatapan dibiarkan menetap sebelum judul gading dua baris muncul dengan fade lembut. Tahan hero hampir 2 detik tanpa bayangan, lalu lanjut D2. VO dan komposisi pilihan tetap.",
       "stateIn": "Tatapan kembali kepada Mama",
       "stateOut": "Kedipan Mama di balik judul",
       "handoff": {
@@ -569,9 +569,9 @@
         "reason": "Sesuai urutan visual dan transisi konsep V32."
       },
       "phases": {
-        "action": null,
-        "reaction": null,
-        "holdStart": 90
+        "action": 39,
+        "reaction": 53,
+        "holdStart": 53
       },
       "camera": null,
       "collisionPolicy": "World POV full bleed; proyeksi dan kontak dihitung di source, audit posisi aktual belum lengkap.",

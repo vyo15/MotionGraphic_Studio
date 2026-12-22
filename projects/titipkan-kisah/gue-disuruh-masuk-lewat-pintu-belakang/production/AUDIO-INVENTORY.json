@@ -91,6 +91,12 @@
       "sha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de"
     },
     {
+      "file": "production/vo-asr/2ee4c34d8aec360b0a1f8530f0d9783ca35cde1815b9d0f9bfc8b2ccf00ce3ae-8a7d8f9e3818/final-vo.wav",
+      "role": "asr-derived",
+      "bytes": 5385678,
+      "sha256": "02e512b507fc60aa11ef11c8a58fa9971318f78f6c7361a15eab6b22cf1e5c8c"
+    },
+    {
       "file": "production/vo-original/S01.mp3",
       "role": "original",
       "bytes": 127296,

@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 1615,
+  "durationInFrames": 1645,
   "defaultProps": {
     "showSubtitles": false,
     "showCinematicSubtitles": true,
@@ -62,12 +62,12 @@
       "id": "ApaMamaBeneranBanggaS06",
       "title": "S06 — Penutup",
       "startFrame": 1450,
-      "durationInFrames": 90
+      "durationInFrames": 120
     },
     {
       "id": "ApaMamaBeneranBanggaOutro",
       "title": "S07 Titipkan Kisah — Logo",
-      "startFrame": 1540,
+      "startFrame": 1570,
       "durationInFrames": 75
     }
   ],

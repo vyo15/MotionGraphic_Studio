@@ -3,7 +3,7 @@
   "generator": "vo-timeline-v1",
   "status": "REVIEW_ONLY",
   "fps": 30,
-  "durationInFrames": 1615,
+  "durationInFrames": 1645,
   "sources": [
     {
       "file": "public/audio/voiceover/final-vo.wav",

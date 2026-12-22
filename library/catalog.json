@@ -9,7 +9,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 1615,
+      "durationInFrames": 1645,
       "assetPrefix": "videos/apa-mama-beneran-bangga",
       "source": "projects/titipkan-kisah/apa-mama-beneran-bangga/src/Video.tsx",
       "projectDir": "projects/titipkan-kisah/apa-mama-beneran-bangga",
@@ -63,12 +63,12 @@
           "id": "ApaMamaBeneranBanggaS06",
           "title": "S06 — Penutup",
           "startFrame": 1450,
-          "durationInFrames": 90
+          "durationInFrames": 120
         },
         {
           "id": "ApaMamaBeneranBanggaOutro",
           "title": "S07 Titipkan Kisah — Logo",
-          "startFrame": 1540,
+          "startFrame": 1570,
           "durationInFrames": 75
         }
       ],
@@ -271,7 +271,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 1965,
+      "durationInFrames": 1848,
       "assetPrefix": "videos/gue-disuruh-masuk-lewat-pintu-belakang",
       "source": "projects/titipkan-kisah/gue-disuruh-masuk-lewat-pintu-belakang/src/Video.tsx",
       "projectDir": "projects/titipkan-kisah/gue-disuruh-masuk-lewat-pintu-belakang",
@@ -282,7 +282,7 @@
         "sfxGain": 1,
         "showSafeZone": false,
         "showFinalCaptions": false,
-        "showVoiceOver": false,
+        "showVoiceOver": true,
         "conceptPreview": false,
         "voiceoverGain": 1,
         "showMusic": true,
@@ -293,48 +293,48 @@
           "id": "GueDisuruhMasukLewatPintuBelakangS01",
           "title": "S01 Ambang pintu",
           "startFrame": 0,
-          "durationInFrames": 150
+          "durationInFrames": 166
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangS02",
           "title": "S02 Rumah sedang ramai",
-          "startFrame": 150,
-          "durationInFrames": 333
+          "startFrame": 166,
+          "durationInFrames": 363
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangS03",
           "title": "S03 Lewat belakang",
-          "startFrame": 483,
-          "durationInFrames": 288
+          "startFrame": 529,
+          "durationInFrames": 218
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangS04",
           "title": "S04 Cuma pengantar",
-          "startFrame": 771,
-          "durationInFrames": 399
+          "startFrame": 747,
+          "durationInFrames": 304
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangS05",
           "title": "S05 Dia juga diam",
-          "startFrame": 1170,
+          "startFrame": 1051,
           "durationInFrames": 240
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangS06",
           "title": "S06 Aku nggak malu",
-          "startFrame": 1410,
-          "durationInFrames": 390
+          "startFrame": 1291,
+          "durationInFrames": 392
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangCover",
           "title": "S07 Cover - Aku Tak Malu Jadi Ojol",
-          "startFrame": 1800,
+          "startFrame": 1683,
           "durationInFrames": 90
         },
         {
           "id": "GueDisuruhMasukLewatPintuBelakangOutro",
           "title": "S08 Titipkan Kisah - Logo",
-          "startFrame": 1890,
+          "startFrame": 1773,
           "durationInFrames": 75
         }
       ],

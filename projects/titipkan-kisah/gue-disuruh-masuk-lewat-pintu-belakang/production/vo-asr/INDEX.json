@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "generator": "auto-vo-asr-v1",
+  "status": "REVIEW_ONLY",
+  "model": "small",
+  "language": "id",
+  "note": "Current active playback sources and optional drop-folder inputs. Audio-local timestamps; see VO-TIMELINE.json for mapped candidate. No ACC or applied caption. Compare source SHA and listen before use.",
+  "entries": [
+    {
+      "file": "public/audio/voiceover/final-vo.wav",
+      "sourceSha256": "2ee4c34d8aec360b0a1f8530f0d9783ca35cde1815b9d0f9bfc8b2ccf00ce3ae",
+      "status": "TRANSCRIBED_UNVERIFIED",
+      "durationMs": 56100,
+      "transcript": "gue disuruh masuk lewat pintu belakang padahal gue datang buat jemput istri gue waktu itu kami baru setahu nikah dan gue masih kerja jadi ojol hari itu mertua gue ngadain acara di rumah ngundang temen-temen kantornya gue baru selesai narik pas mau masuk, gue malah disuruh lewat belakang kata mertua gue, dia malu kalau temen-temennya tahu anaknya nikah sama ojol gue diam, terus nunggu di dapur salah satu tamu masuk dan nanya gue siapa belum sempat gue jawab, mertua gue udah bilang dia cuma tukang ngantar makanan yang bikin gue sakit hati, istri gue ada disitu dia juga diam dari hasil narik, gue selalu usahain buat nafkahin dia malamnya gue pulang sendiri istri gue nyusul sambil nangis dan minta maaf gue bilang, aku gak malu jadi ojol aku cuman malu ternyata istriku juga malu punya suami kayak aku",
+      "candidate": "production/vo-asr/2ee4c34d8aec360b0a1f8530f0d9783ca35cde1815b9d0f9bfc8b2ccf00ce3ae-8a7d8f9e3818",
+      "asrConfig": {
+        "engine": "whisper.cpp-1.5.5",
+        "adapter": "remotion-4.0.538",
+        "model": "small",
+        "language": "id",
+        "tokenLevelTimestamps": true,
+        "translateToEnglish": false,
+        "additionalArgs": [
+          "--split-on-word"
+        ],
+        "playbackRateHz": 48000,
+        "analysisRateHz": 16000,
+        "format": "pcm_s16le-mono",
+        "revision": 1
+      },
+      "asrSha256": "72d57ad3158171dfb6f9394c56dd49257d2fef4b89ba550f97839af3c9cf6cda",
+      "playbackSha256": "02e512b507fc60aa11ef11c8a58fa9971318f78f6c7361a15eab6b22cf1e5c8c",
+      "timingReview": {
+        "status": "TIMING_REVIEW_REQUIRED",
+        "issues": [
+          "Invalid/overlapping/subframe word 13"
+        ]
+      }
+    }
+  ]
+}

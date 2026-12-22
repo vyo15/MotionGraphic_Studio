@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
-- **Project:** `apa-mama-beneran-bangga` · 30 FPS · 1615 frame (53.83s)
+- **Project:** `apa-mama-beneran-bangga` · 30 FPS · 1645 frame (54.83s)
 - **Visual:** 0/7 LOCKED · 0/7 ACC/LOCKED · 5 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** pending
 - **Storyboard approval (state):** pending
@@ -31,8 +31,8 @@
 | ApaMamaBeneranBanggaS03 | 19.27s–29.57s | DRAFT / REVIEW | DIPILIH / BELUM LOCKED | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
 | ApaMamaBeneranBanggaS04 | 29.57s–36.53s | DRAFT / REVIEW | DIPILIH / BELUM LOCKED | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
 | ApaMamaBeneranBanggaS05 | 36.53s–48.33s | DRAFT / REVIEW | DIPILIH / BELUM LOCKED | REKAMAN ADA (state); SYNC BELUM TERVERIFIKASI | BELUM FINAL ACC |
-| ApaMamaBeneranBanggaS06 | 48.33s–51.33s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
-| ApaMamaBeneranBanggaOutro | 51.33s–53.83s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| ApaMamaBeneranBanggaS06 | 48.33s–52.33s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| ApaMamaBeneranBanggaOutro | 52.33s–54.83s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
 
 ## VO LENGKAP PER SCENE DAN CATATAN ACC
 
@@ -78,7 +78,7 @@
 
 ### ApaMamaBeneranBanggaS06 — S06 — Penutup
 
-- **Waktu:** 48.33s–51.33s (90 frame)
+- **Waktu:** 48.33s–52.33s (120 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 
@@ -86,7 +86,7 @@
 
 ### ApaMamaBeneranBanggaOutro — S07 Titipkan Kisah — Logo
 
-- **Waktu:** 51.33s–53.83s (75 frame)
+- **Waktu:** 52.33s–54.83s (75 frame)
 - **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
 

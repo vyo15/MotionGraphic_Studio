@@ -221,7 +221,7 @@
     {
       "scene": "S06 — Penutup",
       "startFrame": 1450,
-      "endFrame": 1540,
+      "endFrame": 1570,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",
@@ -229,8 +229,8 @@
     },
     {
       "scene": "S07 Titipkan Kisah — Logo",
-      "startFrame": 1540,
-      "endFrame": 1615,
+      "startFrame": 1570,
+      "endFrame": 1645,
       "text": "",
       "visualMode": "silent",
       "captionPolicy": "none",

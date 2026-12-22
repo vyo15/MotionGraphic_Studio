@@ -26,7 +26,11 @@ if(isReceipt){
 }else if(isPraise){
  [ex,ey,ez]=[0,1.22,0];pitch=.008;yaw=.15;focal=565;CX=250;CY=342;
 }else{
- [ex,ey,ez]=[0,1.22,0];pitch=.012;yaw=-.057;focal=790;CX=270;CY=342;
+ // Hold the same world anchor. Recompose gently during the post-VO silence,
+ // preserving the original face and cup composition with no tilt or slide.
+ const q=Math.max(0,Math.min(1,(i-712)/50));
+ const push=q*q*q*(q*(q*6-15)+10);
+ [ex,ey,ez]=[0,1.22,0];pitch=.012;yaw=-.057;focal=790*(1+.025*push);CX=270;CY=342;
 }
 (near=0.065);
 function cam(x,y,z){
