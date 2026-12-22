@@ -15,7 +15,7 @@
 - Baris VO: 5; silent: 2; beat tidak tersedia: 0.
 - Caption contract: DRAFT; Sound ACC: 0/15 cue. Mix dan QA aktual terpisah.
 - Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
-- Next action: Rekonsiliasi konflik source/timing terlebih dahulu.
+- Next action: Pertahankan visual DIPILIH; minta ACC eksplisit sebelum mengunci.
 - Next action: Review visual/motion yang belum ACC (tahap 04).
 - Next action: Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).
 - Next action: Periksa jalur dan receipt caption sesuai scope; legacy bukan izin migrasi otomatis (tahap 05–06).
@@ -120,7 +120,7 @@ Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktu
 
 ## PEMERIKSAAN DAN KONFLIK SUMBER
 
-- PERIKSA: Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.
+- PERIKSA [APPROVAL_PENDING]: Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.
 
 ## ATURAN SAAT DISKUSI DI CHATGPT
 

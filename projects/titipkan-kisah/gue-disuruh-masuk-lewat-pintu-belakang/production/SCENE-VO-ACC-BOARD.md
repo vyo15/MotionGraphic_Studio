@@ -3,7 +3,7 @@
 > **AUTO-GENERATED / READ-ONLY VIEW.** Jangan edit file ini sebagai sumber keputusan. Edit sumber yang benar melalui patch terbatas setelah pengguna memberi ACC, kemudian jalankan `npm run sync`. Dokumen ini tidak membuktikan MP4 telah dirender atau edit GUI Save/reload telah diuji.
 
 - **Project:** `gue-disuruh-masuk-lewat-pintu-belakang` · 30 FPS · 1848 frame (61.60s)
-- **Visual:** 0/11 LOCKED · 0/11 ACC/LOCKED · 0 hanya DIPILIH
+- **Visual:** 0/8 LOCKED · 0/8 ACC/LOCKED · 0 hanya DIPILIH
 - **VO narration status:** draft; **Script approval (state):** pending
 - **Storyboard approval (state):** pending
 - **Rekaman (status sumber):** recorded · **Final (status sumber):** pending
@@ -11,8 +11,8 @@
 
 ## PRODUCTION PROGRESS — VIEW TURUNAN, BUKAN QA/ACC BARU
 
-- Stage manifest: draft; visual ACC/LOCKED: 0/11 baris review (termasuk bridge bila ada).
-- Baris VO: 8; silent: 3; beat tidak tersedia: 0.
+- Stage manifest: draft; visual ACC/LOCKED: 0/8 baris review (termasuk bridge bila ada).
+- Baris VO: 6; silent: 2; beat tidak tersedia: 0.
 - Caption contract: LEGACY; Sound ACC: 0/21 cue. Mix dan QA aktual terpisah.
 - Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
 - Next action: Review visual/motion yang belum ACC (tahap 04).
@@ -28,10 +28,7 @@
 | GueDisuruhMasukLewatPintuBelakangS01 | 0.00s–5.53s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 | GueDisuruhMasukLewatPintuBelakangS02 | 5.53s–17.63s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 | GueDisuruhMasukLewatPintuBelakangS03 | 17.63s–24.90s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
-| S04 Cuma pengantar (BRIDGE) | 24.90s–26.80s | DRAFT / BELUM TERBUKTI ACC | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
-| S04 Cuma pengantar (BRIDGE) | 26.80s–29.20s | DRAFT / BELUM TERBUKTI ACC | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
-| S04 Cuma pengantar (BRIDGE) | 29.20s–34.00s | DRAFT / BELUM TERBUKTI ACC | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
-| S04 Cuma pengantar (BRIDGE) | 34.00s–35.03s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
+| GueDisuruhMasukLewatPintuBelakangS04 | 24.90s–35.03s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 | GueDisuruhMasukLewatPintuBelakangS05 | 35.03s–43.03s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 | GueDisuruhMasukLewatPintuBelakangS06 | 43.03s–56.10s | DRAFT / REVIEW | BELUM ACC | REKAMAN ADA; SYNC BELUM TERBUKTI | BELUM FINAL ACC |
 | GueDisuruhMasukLewatPintuBelakangCover | 56.10s–59.10s | TANPA VO (visual saja) | BELUM ACC | N/A — TANPA VO | BELUM FINAL ACC |
@@ -63,45 +60,13 @@
 
 **VO asli:** “Pas mau masuk, gue malah disuruh lewat belakang. Kata mertua gue, dia malu kalau teman-temannya tahu anaknya nikah sama ojol.”
 
-### S04 Cuma pengantar — Pengantar / Bridge antar-scene
+### GueDisuruhMasukLewatPintuBelakangS04 — S04 Cuma pengantar
 
-- **Waktu:** 24.90s–26.80s (57 frame)
-- **VO teks:** DRAFT / BELUM TERBUKTI ACC · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
+- **Waktu:** 24.90s–35.03s (304 frame)
+- **VO teks:** DRAFT / REVIEW · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
 - **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
 
-**VO asli:** “Gue diam, terus nunggu di dapur.”
-
-**Perhatian:** beat BRIDGE berada di dalam segmen manifest `GueDisuruhMasukLewatPintuBelakangS04`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.
-
-### S04 Cuma pengantar — Pengantar / Bridge antar-scene
-
-- **Waktu:** 26.80s–29.20s (72 frame)
-- **VO teks:** DRAFT / BELUM TERBUKTI ACC · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
-
-**VO asli:** “Salah satu tamu masuk dan nanya gue siapa.”
-
-**Perhatian:** beat BRIDGE berada di dalam segmen manifest `GueDisuruhMasukLewatPintuBelakangS04`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.
-
-### S04 Cuma pengantar — Pengantar / Bridge antar-scene
-
-- **Waktu:** 29.20s–34.00s (144 frame)
-- **VO teks:** DRAFT / BELUM TERBUKTI ACC · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** REKAMAN ADA; SYNC BELUM TERBUKTI · **Final:** BELUM FINAL ACC
-
-**VO asli:** “Belum sempat gue jawab, mertua gue udah bilang, "Dia cuma tukang nganter makanan."”
-
-**Perhatian:** beat BRIDGE berada di dalam segmen manifest `GueDisuruhMasukLewatPintuBelakangS04`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.
-
-### S04 Cuma pengantar — Pengantar / Bridge antar-scene
-
-- **Waktu:** 34.00s–35.03s (31 frame)
-- **VO teks:** TANPA VO (visual saja) · **Visual:** BELUM ACC (sumber: PRODUCTION-STATE.json)
-- **Rekaman/sync:** N/A — TANPA VO · **Final:** BELUM FINAL ACC
-
-**VO:** *(TANPA VO / COVER / VISUAL HOLD)*
-
-**Perhatian:** beat BRIDGE berada di dalam segmen manifest `GueDisuruhMasukLewatPintuBelakangS04`. Ini hanya baris review; tidak mengubah registrasi dan source scene ACC.
+**VO asli:** “Gue diam, terus nunggu di dapur. Salah satu tamu masuk dan nanya gue siapa. Belum sempat gue jawab, mertua gue udah bilang, "Dia cuma tukang nganter makanan."”
 
 ### GueDisuruhMasukLewatPintuBelakangS05 — S05 Dia juga diam
 

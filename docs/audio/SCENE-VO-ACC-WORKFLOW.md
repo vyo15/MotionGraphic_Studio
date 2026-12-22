@@ -46,6 +46,8 @@ Saat pengguna mengatakan `Scene N ACC`: **jangan mengubah isi naskah dan scene l
 ## 4. Perlindungan ACC dan konflik sumber
 
 - Jika manifest menampung satu scene dengan beat Bridge, board boleh **memecah tampilan review** tanpa mengubah manifest atau timeline source. Contoh: Easy2Boot S02 memuat `BRIDGE02TO03`.
+- Klasifikasi slot: beat baru boleh memberi `type: "bridge"` dengan `parentSceneId` ID manifest yang sah dan rentang frame di dalam induknya; `type: "scene"` menegaskan beat biasa. Label teknis legacy utuh seperti `BRIDGE02TO03` tetap didukung. Isi judul cerita seperti “Cuma pengantar” bukan penanda bridge. Metadata induk/rentang yang konflik atau overlap tidak dipecah dan tetap dilaporkan; review tidak mengubah manifest/narasi/ACC.
+- Warning board tetap menyimpan pesan aslinya dan kode `warningDetails`: `APPROVAL_PENDING` menjaga pilihan visual tanpa mengubahnya menjadi ACC; `TIMING_CONFLICT` memicu review timing; `SOURCE_MISSING`/`SOURCE_CONFLICT`, `VO_UNVERIFIED`, dan `SOUND_UNVERIFIED` mengarahkan diagnosis masing-masing. Warning tidak dikenal tetap ditampilkan dan didiagnosis, bukan ditebak sebagai konflik timing.
 - Jika narration/status/scene source tidak sinkron, tandai `PERIKSA`, jangan melakukan koreksi kreatif otomatis.
 - ACC visual yang tersimpan untuk keseluruhan scene tidak menyatakan VO per beat sudah ACC.
 - Jika file `PRODUCTION-STATE.json` tidak ada, beri status `BELUM TERBUKTI`, jangan buat ACC fiktif.

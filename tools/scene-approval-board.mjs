@@ -10,7 +10,7 @@ import { projectFolders, projectDirectory } from './project-paths.mjs';
 import fs from 'node:fs';
 import {inspectCaptionProject} from './caption-contract.mjs';
 import {soundApprovalRows} from './sfx-audition-policy.mjs';
-import {resolveStateRows} from './approval-identity.mjs';
+import {resolveStateRows,resolveSceneId} from './approval-identity.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -21,7 +21,44 @@ const readJSON = file => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 
 const label = v => String(v ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
 const fmtTime = (frame, fps) => `${(frame / fps).toFixed(2)}s`;
 const normalized = v => String(v ?? '').toLowerCase();
-const isBridge = s => /bridge|pengantar/i.test(String(s ?? ''));
+// Legacy review labels are whole technical identifiers, never substrings of story titles.
+const legacyBridge = s => /^(?:bridge|pengantar)(?:\s*(?:s?\d{1,2})\s*(?:to|ke|->|→|[-_])\s*(?:s?\d{1,2})|\s+antar[- ]scene)?$/iu.test(String(s??'').trim()) ||
+  /^(?:pengantar\s*\/\s*bridge)\s+antar[- ]scene$/iu.test(String(s??'').trim());
+const bridgeKey=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,'').replace(/(?:→|->|ke)/g,'to');
+export function warningNextActions(details){
+ const codes=new Set(details.map(w=>w?.code));
+ const actions=[];
+ if(codes.has('TIMING_CONFLICT'))actions.push('Rekonsiliasi konflik source/timing terlebih dahulu.');
+ if(codes.has('SOURCE_MISSING')||codes.has('SOURCE_CONFLICT'))actions.push('Periksa kelengkapan dan identitas sumber; jangan mengubah approval otomatis.');
+ if(codes.has('APPROVAL_PENDING'))actions.push('Pertahankan visual DIPILIH; minta ACC eksplisit sebelum mengunci.');
+ if(codes.has('VO_UNVERIFIED'))actions.push('Periksa cakupan beat VO dan bukti rekaman; jangan rekam ulang VO ACC.');
+ if(codes.has('SOUND_UNVERIFIED'))actions.push('Diagnosis data sound cue/approval sebelum mengandalkan hasilnya.');
+ const known=new Set(['TIMING_CONFLICT','SOURCE_MISSING','SOURCE_CONFLICT','APPROVAL_PENDING','VO_UNVERIFIED','SOUND_UNVERIFIED']);
+ if([...codes].some(code=>!known.has(code)))actions.push('Diagnosis warning yang belum dikenali; jangan menebak penyebab timing.');
+ return actions;
+}
+function bridgeAssignments(m,segments,beats,warn){
+ const grouped=new Map(segments.map(s=>[s.id,[]]));
+ for(const beat of beats){
+  const explicit=beat?.type==='bridge';
+  if(beat?.type==='scene')continue;
+  // A matching story title or scene ID is a normal scene even if spelled like a technical label.
+  const matchesScene=segments.some(s=>normalized(s.id)===normalized(beat?.scene)||normalized(s.title)===normalized(beat?.scene));
+  if(!explicit&&(matchesScene||!legacyBridge(beat?.scene)))continue;
+  const fits=segments.filter(s=>Number.isInteger(beat.startFrame)&&Number.isInteger(beat.endFrame)&&beat.startFrame>=s.start&&beat.endFrame<=s.end&&beat.endFrame>beat.startFrame);
+  const parent=explicit?(resolveSceneId(m,beat.parentSceneId)??segments.find(s=>s.id===beat.parentSceneId)?.id):fits[0]?.id;
+  if(explicit&&!parent){warn('SOURCE_CONFLICT','Bridge eksplisit tanpa parentSceneId manifest yang valid; review slot tidak dipecah.');continue;}
+  if(fits.length!==1||fits[0].id!==parent){warn('TIMING_CONFLICT','Bridge tidak berada dalam rentang scene induk yang tunggal; review slot tidak dipecah.');continue;}
+  grouped.get(parent).push({beat,explicit});
+ }
+ for(const [id,group] of grouped){
+  group.sort((a,b)=>a.beat.startFrame-b.beat.startFrame);
+  if(group.some((x,i)=>i>0&&x.beat.startFrame<group[i-1].beat.endFrame)){
+   warn('TIMING_CONFLICT','Bridge overlap pada '+id+'; review slot tidak dipecah.');grouped.set(id,[]);
+  }
+ }
+ return grouped;
+}
 import {isSilentNarration as isSilent} from './narration-silence.mjs';
 const safeMarkdown = text => String(text).replace(/\\/g,'\\\\').replace(/\*/g,'\\*').replace(/`/g,'\\`').replace(/\[/g,'\\[').replace(/\]/g,'\\]').replace(/\r?\n/g,' ').trim();
 
@@ -65,11 +102,17 @@ function finalStatus(state) {
   if (/^(?:final-approved|final-acc|published)$/.test(s)) return 'FINAL ACC (klaim status sumber)';
   return 'BELUM FINAL ACC';
 }
-function readBridgeLock(projectDir) {
-  const file = path.join(projectDir,'production','ALL-SCENES-ACC-20261121.json');
-  const obj = readJSON(file);
-  const entry = Object.entries(obj?.scenes ?? {}).find(([name]) => isBridge(name));
-  return entry ? {status:entry[1]?.status, source:'production/ALL-SCENES-ACC-20261121.json'} : null;
+function readBridgeLocks(projectDir) {
+  const file=path.join(projectDir,'production','ALL-SCENES-ACC-20261121.json');
+  const obj=readJSON(file);
+  return Object.entries(obj?.scenes??{}).filter(([name])=>legacyBridge(name)).map(([name,row])=>({name,status:row?.status,source:'production/ALL-SCENES-ACC-20261121.json'}));
+}
+function bridgeLockFor(slot,locks,bridgeCount){
+  if(!slot.bridge)return null;
+  const matched=locks.filter(l=>bridgeKey(l.name)===bridgeKey(slot.id));
+  if(matched.length===1)return matched[0];
+  // Legacy generic lock is usable only where there is exactly one legacy bridge.
+  return !slot.explicitBridge && bridgeCount===1 && locks.length===1 && /^(?:bridge|pengantar)(?:\s+antar[- ]scene)?$/i.test(locks[0].name)?locks[0]:null;
 }
 function analyze(projectDir) {
   const m = readJSON(path.join(projectDir, 'motiongraphic-video.json'));
@@ -77,37 +120,39 @@ function analyze(projectDir) {
   if (!Number.isInteger(m.durationInFrames) || !Number.isInteger(m.fps) || m.fps<=0) throw Error('Manifest timing tidak valid: '+m.slug);
   const narration = readJSON(path.join(projectDir,'src/config/narration.json'));
   const state = readJSON(path.join(projectDir,'PRODUCTION-STATE.json'));
-  const warnings = [];
-  if (!narration || !Array.isArray(narration.beats)) warnings.push('narration.json tidak tersedia/invalid; teks VO tidak dapat dipastikan.');
-  if (!state || !Array.isArray(state.scenes)) warnings.push('PRODUCTION-STATE.json tidak tersedia/invalid; status ACC tidak bisa dipastikan.');
+  const warnings = [],warningDetails=[];
+  const warn=(code,message)=>{warnings.push(message);warningDetails.push({code,message});};
+  if (!narration || !Array.isArray(narration.beats)) warn('SOURCE_MISSING','narration.json tidak tersedia/invalid; teks VO tidak dapat dipastikan.');
+  if (!state || !Array.isArray(state.scenes)) warn('SOURCE_MISSING','PRODUCTION-STATE.json tidak tersedia/invalid; status ACC tidak bisa dipastikan.');
   const segments = (m.segments?.length ? m.segments.map((s,i)=>({id:s.id,title:s.title,start:s.startFrame,end:s.startFrame+s.durationInFrames,number:i+1})) : [{id:m.id,title:m.title,start:0,end:m.durationInFrames,number:1}]);
   const beats = Array.isArray(narration?.beats) ? narration.beats : [];
-  const slots = [];
+  const slots = [],bridgeByParent=bridgeAssignments(m,segments,beats,warn);
   for (const segment of segments) {
     // Only a specifically labeled transition beat creates an extra review row.
     // S02 in Easy2Boot includes Bridge 02→03 in its manifest; never edit manifest to split it.
-    const bridgeBeats = beats.filter(b=>isBridge(b.scene) && b.startFrame>=segment.start && b.endFrame<=segment.end);
+    const bridgeBeats=bridgeByParent.get(segment.id)??[];
     let cursor=segment.start;
-    for (const b of bridgeBeats) {
+    for (const {beat:b,explicit} of bridgeBeats) {
       if (b.startFrame>cursor) slots.push({...segment,start:cursor,end:b.startFrame});
-      slots.push({id:String(b.scene),title:'Pengantar / Bridge antar-scene',start:b.startFrame,end:b.endFrame,number:null,parentId:segment.id,bridge:true});
+      slots.push({id:String(b.scene),title:'Pengantar / Bridge antar-scene',start:b.startFrame,end:b.endFrame,number:null,parentId:segment.id,bridge:true,...(explicit?{explicitBridge:true}:{})});
       cursor=b.endFrame;
     }
     if(cursor<segment.end)slots.push({...segment,start:cursor,end:segment.end});
   }
   const resolved=resolveStateRows(m,state?.scenes ?? []);
-  warnings.push(...resolved.warnings);
+  resolved.warnings.forEach((message,i)=>warn(resolved.warningDetails?.[i]?.code??'UNKNOWN_WARNING',message));
   const stateRows=resolved.map;
-  const bridgeLock=readBridgeLock(projectDir);
+  const bridgeLocks=readBridgeLocks(projectDir),bridgeCount=slots.filter(s=>s.bridge).length;
   const rows=slots.map((slot,index)=>{
     const overlap = beats.filter(b=>b.startFrame<slot.end && b.endFrame>slot.start);
     const matched = stateRows.get(slot.id);
     const parent = slot.bridge ? stateRows.get(slot.parentId) : null;
+    const bridgeLock=bridgeLockFor(slot,bridgeLocks,bridgeCount);
     const rawVisual = slot.bridge ? (bridgeLock?.status ?? parent?.status ?? '') : (matched?.visualApproval ?? matched?.status ?? '');
     const exactVo = overlap.filter(b=>!isSilent(b.text)).map(b=>String(b.text).trim()).join(' ');
     const silent = overlap.length>0 && !exactVo;
-    if(!overlap.length) warnings.push(`Scene ${slot.id}: tidak ada beat VO pada frame ${slot.start}–${slot.end}.`);
-    if(overlap.some(b=>b.startFrame<slot.start || b.endFrame>slot.end)) warnings.push(`Scene ${slot.id}: ada beat VO lintas batas slot; audit timing diperlukan.`);
+    if(!overlap.length) warn('VO_UNVERIFIED',`Scene ${slot.id}: tidak ada beat VO pada frame ${slot.start}–${slot.end}.`);
+    if(overlap.some(b=>b.startFrame<slot.start || b.endFrame>slot.end)) warn('TIMING_CONFLICT',`Scene ${slot.id}: ada beat VO lintas batas slot; audit timing diperlukan.`);
     return {
       ...slot,index:index+1,vo:exactVo,silent,beats:overlap.length,
       voText: !overlap.length?'BELUM TERBUKTI (beat tidak tersedia)':silent?'TANPA VO (visual saja)':voTextStatus(state,slot.number,matched),
@@ -118,13 +163,13 @@ function analyze(projectDir) {
     };
   });
   const coverage=beats.length ? beats.at(-1).endFrame : 0;
-  if(coverage!==m.durationInFrames)warnings.push(`VO beats menutup ${coverage} frame; manifest ${m.durationInFrames} frame.`);
-  if (rows.some(s=>s.visual.includes('DIPILIH'))) warnings.push('Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.');
+  if(coverage!==m.durationInFrames)warn('TIMING_CONFLICT',`VO beats menutup ${coverage} frame; manifest ${m.durationInFrames} frame.`);
+  if (rows.some(s=>s.visual.includes('DIPILIH'))) warn('APPROVAL_PENDING','Status "visual-selected" tidak setara ACC/LOCKED; butuh keputusan eksplisit sebelum dikunci.');
   // An absent approval map is not approval. Show canonical cues as unapproved without mutating state.
   const cueFile=path.join(projectDir,'production','sound-cues.json');
   let soundRows=null;
   try { soundRows=soundApprovalRows(projectDir,state)??(fs.existsSync(cueFile)?soundApprovalRows(projectDir,{soundApprovals:{}}):null); }
-  catch(e) { warnings.push('Sound cue/approval data tidak dapat dibaca; review sumber: '+e.message); }
+  catch(e) { warn('SOUND_UNVERIFIED','Sound cue/approval data tidak dapat dibaca; review sumber: '+e.message); }
   const captionStatus=inspectCaptionProject(projectDir).status;
   const progress={
     reviewRows:rows.length, visualApproved:rows.filter(r=>r.visual.startsWith('ACC ')).length,
@@ -134,14 +179,13 @@ function analyze(projectDir) {
     captionStatus, stage:m.productionStage??'LEGACY',
   };
   // These are review suggestions, not a second state machine or a final QA result.
-  const nextActions=[];
-  if(warnings.length)nextActions.push('Rekonsiliasi konflik source/timing terlebih dahulu.');
+  const nextActions=warningNextActions(warningDetails);
   if(progress.visualApproved<progress.reviewRows)nextActions.push('Review visual/motion yang belum ACC (tahap 04).');
   if(progress.voiced)nextActions.push('Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).');
   if(captionStatus!=='ACC')nextActions.push('Periksa jalur dan receipt caption sesuai scope; legacy bukan izin migrasi otomatis (tahap 05–06).');
   if(progress.soundTotal===null||progress.soundApproved<progress.soundTotal)nextActions.push('Periksa cue/omit, Sound ACC dan mix sesuai scope (tahap 04–06).');
   nextActions.push('Baca QA-REPORT current dan jalankan gate yang relevan; native, listening, GUI dan FINAL ACC tidak disimpulkan oleh board (tahap 06–07).');
-  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,captionStatus,progress,nextActions,stateNotes:String(state?.notes??''),...(soundRows!==null?{soundRows}:{}),narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
+  return {slug:m.slug,id:m.id,title:m.title,fps:m.fps,durationInFrames:m.durationInFrames,rows,warnings,warningDetails,captionStatus,progress,nextActions,stateNotes:String(state?.notes??''),...(soundRows!==null?{soundRows}:{}),narrationStatus:narration?.status ?? 'tidak tersedia',scriptApproval:state?.scriptApproval??'tidak tersedia',storyboardApproval:state?.storyboardApproval??'tidak tersedia',fullVideoApproval:state?.fullVideoApproval??'tidak tersedia',voiceOverStatus:state?.voiceOverStatus??'tidak tersedia'};
 }
 
 function markdown(board) {
@@ -184,7 +228,7 @@ function markdown(board) {
   }
   if(board.soundRows){out.push('','## SOUND ACC (terpisah dari visual, VO dan final)','','| Scene | Cue | Aksi | Sound ACC |','|---|---|---|---|',...board.soundRows.map(c=>`| ${label(c.scene)} | ${label(c.id)} | ${label(c.action)} | ${label(c.status)} |`),'','Status dihitung dari PRODUCTION-STATE soundApprovals + fingerprint cue/aset aktual; perubahan cue membuat ACC stale.');}
   if(board.captionStatus)out.push('','## FINAL CAPTION / TRANSCRIPT ACC','',`- Status: ${label(board.captionStatus)} (terpisah dari FINAL ACC; receipt terikat checksum source dan rekaman).`);
-  out.push('','## PEMERIKSAAN DAN KONFLIK SUMBER','',...(board.warnings.length?board.warnings.map(w=>`- PERIKSA: ${safeMarkdown(w)}`):['- Tidak ditemukan konflik dasar timing atau ketersediaan data.']),
+  out.push('','## PEMERIKSAAN DAN KONFLIK SUMBER','',...(board.warnings.length?board.warnings.map((w,i)=>`- PERIKSA [${board.warningDetails?.[i]?.code??'UNKNOWN_WARNING'}]: ${safeMarkdown(w)}`):['- Tidak ditemukan konflik dasar timing atau ketersediaan data.']),
     '', '## ATURAN SAAT DISKUSI DI CHATGPT', '',
     '1. Tampilkan **seluruh VO asli + status** semua scene dahulu, lalu detail scene yang sedang dibahas. Jangan ringkas VO menjadi parafrasa.',
     '2. Status **VO TEKS**, **VISUAL**, **REKAMAN/SYNC**, dan **FINAL** harus terpisah. Visual ACC tidak berarti VO final.',
