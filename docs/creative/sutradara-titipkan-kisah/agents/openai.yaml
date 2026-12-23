@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sutradara Titipkan Kisah"
+  short_description: "Rancang adegan emosional dari narasi penonton"
+  default_prompt: "Gunakan $sutradara-titipkan-kisah untuk merancang satu adegan dari VO."
