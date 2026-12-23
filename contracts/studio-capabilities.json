@@ -287,9 +287,9 @@
     "mode": "master-documents-only; no local agent or account skill installation",
     "routing": "CHATGPT-READ-FIRST.md",
     "modules": {
-      "CHATGPT-READ-FIRST.md": "872e455f8ca06dcce5acd4d6f6930f754345e4e40529bfc6c4e77af57c685ac5",
+      "CHATGPT-READ-FIRST.md": "edb4b5522f8dfe16bb6cc1a5a11657255bc66fee69393665bce015705ad7b18e",
       "AGENTS.md": "2f41b102c19883d7b7254893134c685df033054dcf4406dc46ebd261e6025358",
-      "PRODUCTION-RULES.md": "8b78fb3ad17447f7c62a4743628b1599e3281e38810d7b8ab85979ff1a83b77a",
+      "PRODUCTION-RULES.md": "bf7b75bc5278907ed55a3f39392573273b20c92ec285c6c45d3e29a7086b3954",
       "docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md": "4931cec824926be0c7398b4c9dae432ad6aea6226fa7007fa2be6fa4ab95758d",
       "docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md": "4647f3a89169225b12a87d569eb5935b34755bbfb342fc0f535be7d3b1fb1d72",
       "docs/creative/CHATGPT-SOCIAL-MEDIA-SEO-GROWTH-SKILL.md": "8f29dcb8f91487f9e0ef5934ace096b7ff0f98abf04f8e5ac6ff01837b348519",
@@ -379,7 +379,7 @@
     "receiver": "receiverBase/receiverMaterial optional"
   },
   "masterBrain": {
-    "version": "7.1-consolidated-candidate",
+    "version": "7.1-operational-candidate",
     "command": "npm run brain -- --project <slug> --request \"<request>\"",
     "audit": "npm run brain -- --audit",
     "observer": "tools/master-brain-observe.mjs",
@@ -389,7 +389,7 @@
     "authority": "existing Master flow, project state and actual QA evidence",
     "localOnly": true,
     "intent": "tools/master-brain-intent.mjs",
-    "speechActPolicy": "Clause grammar with scene-specific scopes, negated approval status, distinct explanation/diagnosis/experiment/revision proposal; explicit abstention; unverified partial ACC and candidate references",
+    "speechActPolicy": "Clause grammar with component-scene pairs, protected cross-scene scope, opaque candidate labels only, negated approval, distinct explanation/diagnosis/recommendation/revision/experiment; explicit abstention",
     "creative": "tools/master-brain-creative.mjs",
     "creativePolicy": "Source-bound beat references; relevant creative/expression diagnostic or explicit experiment with scoped synthetic brief only; no auto experiment for explanation/revision/other components; unsupported emotions abstain; no auto apply/render/approval or quality claim",
     "rigProof": "tools/rig-geometry-proof.mjs",
@@ -402,6 +402,14 @@
     "actingDirection": "tools/master-brain-acting-direction.mjs",
     "actingTrackSampler": "templates/production-toolkit/src/pov/directed-acting-track.mjs",
     "actingDirectionPolicy": "Source-bound motivated per-beat acting proposals and deterministic separate tracks, explicit synthetic brief, no automatic production effects or emotional/quality claim",
-    "reviewLanesPolicy": "Evidence-linked technical, geometry, artistic and listening statuses; artistic rejection remains blocker despite geometry PASS; no ACC or integration from benchmark"
+    "reviewLanesPolicy": "Evidence-linked technical, geometry, artistic and listening statuses; artistic rejection remains blocker despite geometry PASS; no ACC or integration from benchmark",
+    "workflow": "tools/master-brain-workflow.mjs",
+    "workflowEntry": "npm run flow -- --project <slug> --request \"<request>\"",
+    "briefEntry": "npm run flow -- --new \"<brief>\" --channel <profile>",
+    "workflowPolicy": "Observe once at normal brief/existing request entry; no manifest invented for new brief; scoped local retrieval and protected journal; manual diagnosis fallback and no automatic production effects",
+    "decisionPolicy": "Separate diagnosis and recommendation from edit proposal; REVIEW_BLOCKED prohibits edit and experiment proposals; no automatic execution; artistic/listening and ACC remain independent",
+    "candidateCorrection": "tools/master-brain-candidate-correction.mjs",
+    "candidateCorrectionPolicy": "Separate explicitly authorized isolated candidate correction experiment; max three bounded rounds, verify scope and freshness, preserve best and rollback, no production source or approval mutation; not automatically executed",
+    "productionMemoryPolicy": "Operator journal outside Master, scoped indexing and retrieval; no cross-project promotion or automatic approval; local typed evidence only."
   }
 }

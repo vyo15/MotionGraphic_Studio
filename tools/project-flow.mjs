@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {ROOT} from './menu-helper.mjs';
+import {observeWorkflow,formatWorkflow} from './master-brain-workflow.mjs';
 
 const slugify=(v)=>v.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48).replace(/-+$/,'')||'video-baru';
 // Read the single authoritative flow instead of hardcoding a second copy.
@@ -17,7 +18,9 @@ const stages=()=>{
 const usage=`Pakai:
   npm run flow                        # panduan opsional, bukan prasyarat
   npm run flow -- --new "Judul video" [--audience "..."] [--cta "..."]
-  npm run flow -- --new "Judul" --stdout   # tampilkan prompt tanpa menulis file
+  npm run flow -- --new "Judul" [--channel titipkan-kisah|teknologi] --stdout   # brief + observasi, tanpa menulis file
+  npm run flow -- --project SLUG --request "Instruksi natural" [--json] [--journal FILE_LUAR_MASTER | --no-journal]
+  # --include-narration | --memory-query "..." | --assessment FILE (journal wajib) | --output FILE --report FILE --receipt FILE
   npm run flow -- --status            # lihat jumlah project aktif (read-only)
   npm run flow -- --steps             # lihat seluruh alur
 `;
@@ -33,6 +36,10 @@ CTA: ${cta.trim()}
 Buat motion graphic sesuai Master aktual. Buka CHATGPT-READ-FIRST.md dan CHATGPT-HISTORY.md, ikuti mode sesuai permintaan dalam PRODUCTION-RULES.md (judul/ide = konsep; langsung build bila diminta). Tentukan channel dan style sesuai PRODUCTION-RULES §1A. Jika diminta delivery source, satu ZIP FILE CHANGE ONLY dengan path projects/<channel>/<slug>/, tidak mengubah Master. VO GUIDE mengikuti flow resmi. Jika runtime belum tersedia, laporkan batas uji.
 `;
 };
+async function briefObservation(title,audience,cta,channel){
+ const receipt=await observeWorkflow(ROOT,{request:title,audience:audience??null,cta:cta??null,channel:channel??null});
+ return {receipt,prompt:guide(title,audience,cta)+'\n'+formatWorkflow(receipt)+'\n'};
+}
 const renderSteps=()=>console.log('\n=== USER FLOW MOTIONGRAPHIC STUDIO ===\n'+stages().map(([n,t])=>`${n}. ${t}`).join('\n')+'\n');
 function status(){
  const f=path.join(ROOT,'library','catalog.json');
@@ -52,13 +59,20 @@ function savePrompt(prompt,title){
 function parse(args){
  const options={};
  for(let i=0;i<args.length;i++){
-  const a=args[i];if(['--steps','--status','--stdout','--help'].includes(a)){options[a.slice(2)]=true;continue}
-  if(['--new','--audience','--cta'].includes(a)){
+  const a=args[i];if(['--steps','--status','--stdout','--help','--json','--include-narration','--no-journal'].includes(a)){if(options[a.slice(2)]!==undefined)throw Error('Argumen ganda: '+a);options[a.slice(2)]=true;continue}
+  if(['--new','--audience','--cta','--channel','--project','--request','--journal','--memory-query','--assessment','--output','--report','--receipt'].includes(a)){
    const val=args[++i];if(!val||val.startsWith('--'))throw Error('Nilai untuk '+a+' wajib diisi');
-   options[a.slice(2)]=val;continue;
+   if(options[a.slice(2)]!==undefined)throw Error('Argumen ganda: '+a);options[a.slice(2)]=val;continue;
   }
   throw Error('Argumen tidak dikenal: '+a);
  }
+ const mode=['steps','status','help','new','project'].filter(k=>options[k]!==undefined);
+ if(mode.length>1||options.request&&!options.project||options.project&&!options.request)throw Error('Pilih satu alur dan --project harus bersama --request');
+ const existingOnly=['journal','memory-query','assessment','output','report','receipt','include-narration','no-journal'];
+ if(!options.project&&existingOnly.some(k=>options[k]!==undefined))throw Error('Argumen evaluasi membutuhkan --project');
+ if(options['no-journal']&&(options.journal||options.assessment))throw Error('--no-journal bertentangan dengan --journal/--assessment');
+ if(options['channel']&&!options.new)throw Error('Profil existing mengikuti manifest; --channel hanya brief baru');
+ if((options.audience||options.cta)&&!options.new)throw Error('Audiens/CTA hanya untuk --new');
  return options;
 }
 async function interactive(){
@@ -73,12 +87,15 @@ async function interactive(){
    const title=await ask('Judul video: ');if(!title)return console.log('[FLOW] Tidak ada judul; batal.');
    const audience=await ask('Audiens (Enter = default): ');
    const cta=await ask('CTA (Enter = default): ');
-   savePrompt(guide(title,audience||undefined,cta||undefined),title);
+   const channel=await ask('Profil titipkan-kisah / teknologi (Enter = belum dipilih): ');
+   const {prompt}=await briefObservation(title,audience||undefined,cta||undefined,channel||undefined);savePrompt(prompt,title);
   }else if(select==='2'){
    console.log('\n[VALIDASI] Periksa bukti QA delivery; startup memeriksa source sesuai profil editing.');
    console.log('[PASANG] Tutup Studio, backup, cek base hash dan ekstrak di luar Master; copy–paste–Replace ke root Master.');
    console.log('[STUDIO] npm run dev jika Studio belum berjalan; setelah copy selesai.');
   }else if(select==='3'){
+   const slug=await ask('Slug project (Enter = panduan manual): ');
+   if(slug){const request=await ask('Instruksi natural revisi / diagnosis: ');if(request)console.log(formatWorkflow(await observeWorkflow(ROOT,{project:slug,request})));}
    console.log('\n[REVISI] Kirim slug, file/scene yang diubah, dan bukti preview ke ChatGPT.');
    console.log('[PATCH] Periksa hash base dan backup sebelum Replace (FILE CHANGE ONLY).');
    console.log('[APPLY] Tutup Studio, copy file sesuai path relatif root, lalu npm run dev. Ikuti prosedur FILE CHANGE ONLY di OPERASIONAL-STUDIO.md.');
@@ -97,6 +114,7 @@ try{
  if(options.help)console.log(usage);
  else if(options.steps)renderSteps();
  else if(options.status)status();
- else if(options.new){const p=guide(options.new,options.audience,options.cta);if(options.stdout)console.log(p);else savePrompt(p,options.new)}
+ else if(options.new){const {prompt,receipt}=await briefObservation(options.new,options.audience,options.cta,options.channel);if(options.json)console.log(JSON.stringify(receipt,null,2));else if(options.stdout)console.log(prompt);else savePrompt(prompt,options.new)}
+ else if(options.project){const result=await observeWorkflow(ROOT,{project:options.project,request:options.request,includeNarration:options['include-narration'],journal:options.journal,noJournal:options['no-journal'],memoryQuery:options['memory-query'],assessment:options.assessment,output:options.output,report:options.report,receipt:options.receipt});console.log(options.json?JSON.stringify(result,null,2):formatWorkflow(result))}
  else await interactive();
 }catch(e){console.error('[FLOW ERROR] '+(e?.message||e));process.exitCode=2}

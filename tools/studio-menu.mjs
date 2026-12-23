@@ -18,6 +18,7 @@ import {chooseInteractiveRenderProfile,RENDER_PROFILES,renderProfileChoices} fro
 import {classifyRenderProject} from './spatial-render-gate.mjs';
 import {completionStatus,approveCompletion} from './project-completion.mjs';
 import {exportPaths} from './export-paths.mjs';
+import {observeWorkflow,formatWorkflow,observeHandoff} from './master-brain-workflow.mjs';
 import {inspectRuntime} from './chatgpt-preview-runtime.mjs';
 import {preservePreviewCandidate,recoverStoredPreviewCandidate} from './preview-candidate.mjs';
 import {printStartupProfile} from './studio-preflight.mjs';
@@ -101,7 +102,7 @@ async function projectDashboard(){
   if(snapshot){ui.line(`Snapshot board (${snapshot.modifiedAt}); bisa stale`,{tone:'muted'});for(const line of snapshot.lines)ui.line(line);}
   else ui.line('Snapshot board tidak tersedia; pilih Detail Progres untuk membaca source.',{tone:'muted'});
   ui.line('Ringkasan ringan; receipt, native dan listening belum diverifikasi.',{tone:'muted'});
-  const a=await menu(['Detail Progres Produksi (board read-only)','Export ZIP ChatGPT','Render Video','Sound Review','Quality Control Master','Rename Project','Status Project','Arsipkan Project','Review FINAL ACC']);
+  const a=await menu(['Detail Progres Produksi (board read-only)','Export ZIP ChatGPT','Render Video','Sound Review','Quality Control Master','Rename Project','Status Project','Arsipkan Project','Review FINAL ACC','Brief / diagnosis / revisi (Brain read-only)']);
   if(!a)return;
   if(a==='1'){
    const {analyze}=await import('./scene-approval-board.mjs');const b=analyze(path.join(ROOT,v.projectDir)),p=b.progress;
@@ -117,7 +118,7 @@ async function projectDashboard(){
    for(const action of b.nextActions)ui.line('Next: '+action,{indent:2});
    ui.line('Baca QA-REPORT CURRENT; detail ini tidak membuktikan native/listening/final QA.',{tone:'muted'});
    await ask('Enter untuk kembali ke dashboard: ');
-  }else if(a==='2')runScript('zip-video.mjs',['--context',v.slug]);
+  }else if(a==='2')await runContextHandoff(['--context',v.slug]);
   else if(a==='3')await doRender(v);
   else if(a==='4')await doSound(v);
   else if(a==='5')await chooseQaScope();
@@ -125,6 +126,7 @@ async function projectDashboard(){
   else if(a==='7'){if(await doProjectStatus(v))return;}
   else if(a==='8'){await doProjectStatus(v,'archive');return;}
   else if(a==='9'){await doProjectStatus(v,'final');return;}
+  else if(a==='10'){const request=await ask('Instruksi natural produksi / diagnosis / revisi (Enter = kembali): ');if(request){console.log(formatWorkflow(await observeWorkflow(ROOT,{project:v.slug,request})));await ask('Enter untuk kembali ke dashboard: ');}}
  }
 }
 function currentProjects(){
@@ -135,8 +137,12 @@ function currentProjects(){
       return [{...m,folder:d.name,projectDir:d.relative,...(d.style?{creativeProfile:d.style}:{})}];
     });
 }
+async function runContextHandoff(args){
+ try{await observeHandoff(ROOT,args,{ask});}catch(e){console.warn('[BRAIN WORKFLOW] MANUAL_FALLBACK: '+redactSecrets(e?.message||String(e)));console.warn('Export tetap manual; tidak memberi izin koreksi otomatis.');}
+ runScript('zip-video.mjs',args);
+}
 async function doZip(){
- const args=await chooseZipArgs({ask});if(args)runScript('zip-video.mjs',args);
+ const args=await chooseZipArgs({ask});if(args)await runContextHandoff(args);
 }
 async function masterBackup(){
  heading('BACKUP & RESTORE');const a=await menu(['Full Backup Master + project aktif (ChatGPT)','Snapshot perbaikan (Master)','Backup Video Editable','Pulihkan Project','ZIP handoff','Pulihkan snapshot editing (salinan eksternal)','Cek kesiapan pindah komputer (read-only)','Buat salinan pindah komputer (privat, drive eksternal)','Verifikasi salinan pindah komputer','Simpan kandidat preview + base + MP4','Pulihkan kandidat preview tersimpan']);

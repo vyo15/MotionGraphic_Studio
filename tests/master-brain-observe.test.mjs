@@ -92,6 +92,8 @@ test('phase 1.1: a structurally valid receipt is not actual file verification or
  put(temp,'report.json',report);put(temp,'receipt.json',receipt);
  const req={slug:'synthetic-story',request:'lanjutkan project',output,report:reportPath,receipt:receiptPath};
  let r=observeProject(root,req);assert.equal(r.evidence.receiptStructureValid,true);assert.equal(r.evidence.evidenceFilesVerified,false);assert.equal(r.evidence.verified,false);assert.equal(r.evidence.status,'REVIEW_BLOCKED');
+ const blockedEdit=observeProject(root,{...req,request:'revisi tangan S01'});
+ assert.equal(blockedEdit.evidence.status,'REVIEW_BLOCKED');assert.match(blockedEdit.scope.permittedProposal,/no edit scope authorized/);assert.match(blockedEdit.nextAction,/Review receipt structure/);assert.equal(blockedEdit.execution.autoApply,false);
  put(temp,'color.fixture','color bytes');put(temp,'gray.fixture','gray bytes');r=observeProject(root,{...req,previous:r.checkpoint});
  assert.equal(r.evidence.receiptStructureValid,true);assert.equal(r.evidence.evidenceFilesVerified,true);assert.equal(r.evidence.verified,false);assert.equal(r.recovery.status,'STALE_EVIDENCE');
  const previous=r.checkpoint;put(temp,'gray.fixture','altered fixture');r=observeProject(root,{...req,previous});assert.equal(r.evidence.evidenceFilesVerified,false);assert.equal(r.recovery.status,'STALE_EVIDENCE');

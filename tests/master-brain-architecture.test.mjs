@@ -48,7 +48,7 @@ test('assessment is explicit, current-plan bound and verified by actual evidence
 }));
 test('gate selection is intent scoped; failures and unknown targets fail closed without mutation',async()=>{
  const calls=[];const f=n=>async()=>{calls.push(n);return {ok:n!=='spatial'}};const validators={addon:f('addon'),motion:f('motion'),spatial:f('spatial'),sound:f('sound'),caption:f('caption'),sync:f('sync')};
- const o={intent:'hand',target:{ambiguous:false,scenes:['S03']},scope:{constraints:[]},evidence:{status:'NOT_TESTED'}};
+ const o={intent:'hand',requestMode:'PROPOSAL_ONLY',requestPurpose:'REVISION',target:{ambiguous:false,scenes:['S03']},scope:{constraints:[]},evidence:{status:'NOT_TESTED'}};
  const g=await evaluateGateSet(o,validators);assert.deepEqual(calls,['addon','motion','spatial']);assert.equal(g.find(x=>x.id==='spatial').status,'FAIL');assert.equal(buildDecisionState(o,g,[]).status,'BLOCKED_STATIC');
  calls.length=0;const blocked={...o,target:{ambiguous:true,scenes:['S03','S04']}};const q=await evaluateGateSet(blocked,validators);assert.equal(calls.length,0);assert.equal(buildDecisionState(blocked,q,[]).status,'BLOCKED_SCOPE');
  const pass=await evaluateGateSet({...o,intent:'color'},{...validators,spatial:async()=>({ok:true})});assert.equal(buildDecisionState({...o,intent:'color'},pass,[]).status,'PROPOSAL_READY_NOT_EDITED');
