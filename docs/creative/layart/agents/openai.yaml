@@ -1,0 +1,4 @@
+interface:
+  display_name: "layart"
+  short_description: "Atur ruang, arah pandang dan jalur kamera"
+  default_prompt: "Gunakan $layart untuk scene aktif sesuai arahan sutradara."

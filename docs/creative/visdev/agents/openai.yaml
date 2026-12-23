@@ -1,0 +1,4 @@
+interface:
+  display_name: "visdev"
+  short_description: "Kembangkan tampilan adegan dari maksud sutradara"
+  default_prompt: "Gunakan $visdev untuk scene aktif sesuai arahan sutradara."
