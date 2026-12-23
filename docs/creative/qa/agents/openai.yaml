@@ -1,4 +1,4 @@
 interface:
   display_name: "qa"
   short_description: "Diagnosis visual dan pembagian tugas per adegan"
-  default_prompt: "Gunakan $qa untuk scene aktif sesuai arahan sutradara."
+  default_prompt: "Gunakan $qa untuk audit dan rundown A–F terperinci per scene sesuai cakupan permintaan."

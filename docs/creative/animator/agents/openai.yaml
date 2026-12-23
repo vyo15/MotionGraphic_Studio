@@ -1,0 +1,4 @@
+interface:
+  display_name: "animator"
+  short_description: "Arahkan acting, interaksi fisik dan gerak latar"
+  default_prompt: "Gunakan $animator untuk menghidupkan gerakan pada scene aktif sesuai arahan sutradara."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "sound"
+  short_description: "Rancang dan periksa suara, musik, Foley dan mix VO"
+  default_prompt: "Gunakan $sound untuk merancang suara scene aktif sesuai POV dan VO."
