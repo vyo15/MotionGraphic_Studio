@@ -32,6 +32,7 @@
     "qa:smoke": "node tools/smoke-remotion.mjs",
     "check:sync": "node tools/check-sync-state.mjs",
     "flow": "node tools/project-flow.mjs",
+    "brain": "node tools/master-brain.mjs",
     "clean": "node tools/clean-master.mjs",
     "backup:editing": "node tools/studio-session-backup.mjs",
     "retire:unregistered": "node tools/retire-unregistered.mjs",

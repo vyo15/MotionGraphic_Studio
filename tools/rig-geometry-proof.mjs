@@ -1,0 +1,36 @@
+/** Source-bound authored rig samples in screen coordinates. Not a DOM/pixel or aesthetic certification. */
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
+import {distance,projectViewAnchor} from '../templates/production-toolkit/src/pov/geometry.mjs';
+import {candidateInventory} from './preview-candidate.mjs';
+const finite=Number.isFinite,pt=p=>p&&finite(p.x)&&finite(p.y),pos=v=>finite(v)&&v>0,integer=Number.isSafeInteger;
+const apply=(m,p)=>({x:m[0]*p.x+m[2]*p.y+m[4],y:m[1]*p.x+m[3]*p.y+m[5]});
+const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+const angle=(a,b,c)=>Math.acos(Math.max(-1,Math.min(1,((a.x-b.x)*(c.x-b.x)+(a.y-b.y)*(c.y-b.y))/(distance(a,b)*distance(b,c)))))*180/Math.PI;
+const digest=b=>createHash('sha256').update(b).digest('hex');
+function boundSource(dir,s){if(!s||typeof s.path!=='string'||!s.path.startsWith('src/')||s.path.includes('\\')||s.path.split('/').some(x=>!x||x==='.'||x==='..')||!(/^[a-f0-9]{64}$/).test(s.sha256))return false;const base=fs.realpathSync(dir),p=path.resolve(base,s.path);try{return fs.realpathSync(p).startsWith(base+path.sep)&&!fs.lstatSync(p).isSymbolicLink()&&fs.statSync(p).isFile()&&digest(fs.readFileSync(p))===s.sha256;}catch{return false;}}
+export function inspectRigTrace(manifest,trace,{sourceVerified=false}={}){
+ const findings=[],errors=[];const fail=(code,frame,actor,detail)=>findings.push({code,frame,actor,detail});const reject=message=>({ok:false,status:'INCOMPLETE',errors:[message],findings:[],checkedFrames:0,verification:'NO_CURRENT_SOURCE_BOUND_RIG_EVIDENCE'});
+ if(trace?.schemaVersion!==1||!sourceVerified)return reject('Missing or stale source binding');
+ const seg=manifest.segments?.find(s=>s.id===trace.sceneId);if(!seg||trace.start!==seg.startFrame||trace.end!==seg.startFrame+seg.durationInFrames||trace.fps!==manifest.fps||!integer(trace.start)||!integer(trace.end)||!Array.isArray(trace.frames)||trace.frames.length!==trace.end-trace.start)return reject('Scene identity, range, FPS or all-frame coverage mismatch');
+ const rigs=trace.rigs;if(!Array.isArray(rigs)||!rigs.length||new Set(rigs.map(x=>x.id)).size!==rigs.length||rigs.some(r=>typeof r.id!=='string'||!r.id||![r.upper,r.lower,r.lengthTolerance,r.contactTolerancePx,r.transformTolerancePx,r.maxWristSpeedPx,r.maxAccelerationPx].every(pos)||r.lengthTolerance>Math.min(r.upper,r.lower)*.15||![1,-1].includes(r.bend)||!pos(r.minAngle)||!pos(r.maxAngle)||r.minAngle>=r.maxAngle||r.maxAngle>=180||!Array.isArray(r.contactRanges)||r.contactRanges.some(q=>!integer(q.start)||!integer(q.end)||q.start<trace.start||q.end>trace.end||q.start>=q.end||typeof q.anchor!=='string')||r.contactRanges.some((q,i)=>r.contactRanges.some((z,j)=>i!==j&&q.start<z.end&&z.start<q.end))||typeof r.calibrationReason!=='string'||r.calibrationReason.trim().length<12))return reject('Explicit rig-specific measurements, contact phases and calibration required');
+ const layerRules=trace.layerRules??[];if(!Array.isArray(layerRules)||layerRules.some(r=>!integer(r.start)||!integer(r.end)||r.start<trace.start||r.end>trace.end||r.end<=r.start||typeof r.front!=='string'||typeof r.behind!=='string'||r.front===r.behind))return reject('Invalid layer rules');
+ const last=new Map();
+ for(const [i,s] of trace.frames.entries()){
+  const f=trace.start+i;if(s?.frame!==f||!Array.isArray(s.actors)||s.actors.length!==rigs.length||new Set(s.actors.map(a=>a.id)).size!==rigs.length||!Array.isArray(s.layers)||new Set(s.layers).size!==s.layers.length||!Array.isArray(s.masks)||new Set(s.masks).size!==s.masks.length||!s.anchors||typeof s.anchors!=='object'){fail('FRAME_COVERAGE',f,null,'Missing or invalid frame/actor/layer coverage');continue;}
+  for(const r of rigs){const a=s.actors.find(x=>x.id===r.id);if(!a||![a.local?.root,a.local?.joint,a.local?.wrist,a.world?.root,a.world?.joint,a.world?.wrist,a.local?.grip,a.world?.grip].every(pt)||!Array.isArray(a.transform)||a.transform.length!==6||!a.transform.every(finite)||Math.abs(a.transform[0]*a.transform[3]-a.transform[1]*a.transform[2])<1e-8){fail('NONFINITE_OR_TRANSFORM',f,r.id,'Missing local/world points or singular transform');continue;}
+   const l=a.local,w=a.world;for(const key of ['root','joint','wrist','grip'])if(distance(apply(a.transform,l[key]),w[key])>r.transformTolerancePx)fail('WORLD_TRANSFORM',f,r.id,key);
+   const upper=distance(l.root,l.joint),lower=distance(l.joint,l.wrist);
+   if(Math.abs(upper-r.upper)>r.lengthTolerance||Math.abs(lower-r.lower)>r.lengthTolerance)fail('SEGMENT_LENGTH',f,r.id,{upper,lower});
+   if(upper<1e-8||lower<1e-8||Math.sign(cross(l.root,l.wrist,l.joint))!==r.bend)fail('ELBOW_SIDE',f,r.id,'Authored bend sign changed');
+   else {const v=angle(l.root,l.joint,l.wrist);if(v<r.minAngle||v>r.maxAngle)fail('JOINT_LIMIT',f,r.id,v);}
+   const expected=r.contactRanges.find(q=>f>=q.start&&f<q.end);if(expected){const anchor=s.anchors[expected.anchor];if(!pt(anchor)||a.contact!==expected.anchor||distance(w.grip,anchor)>r.contactTolerancePx)fail('CONTACT_GAP',f,r.id,{anchor:expected.anchor,gap:pt(anchor)?distance(w.grip,anchor):null});}else if(a.contact!==null)fail('CONTACT_PHASE',f,r.id,'Undeclared contact outside range');
+   if(r.requiredMask&&!s.masks.includes(r.requiredMask))fail('MISSING_MASK',f,r.id,r.requiredMask);
+   const prev=last.get(r.id);if(prev&&prev.frame===f-1){const dx=w.wrist.x-prev.w.x,dy=w.wrist.y-prev.w.y,speed=Math.hypot(dx,dy);if(speed>r.maxWristSpeedPx)fail('WRIST_JUMP',f,r.id,speed);if(prev.v&&Math.hypot(dx-prev.v.x,dy-prev.v.y)>r.maxAccelerationPx)fail('WRIST_ACCELERATION',f,r.id,Math.hypot(dx-prev.v.x,dy-prev.v.y));last.set(r.id,{frame:f,w:w.wrist,v:{x:dx,y:dy}});}else last.set(r.id,{frame:f,w:w.wrist,v:null});
+  }
+  for(const r of layerRules.filter(r=>f>=r.start&&f<r.end)){const front=s.layers.indexOf(r.front),back=s.layers.indexOf(r.behind);if(front<0||back<0||front<=back)fail('OCCLUSION_ORDER',f,null,r);}
+  for(const p of s.projections??[]){try{const a=projectViewAnchor(p.anchor,p.camera);if(!pt(p.screen)||!pos(p.scale)||!pos(p.tolerancePx)||distance(a,p.screen)>p.tolerancePx||!pos(p.scaleTolerance)||Math.abs(a.scale-p.scale)>p.scaleTolerance)fail('PERSPECTIVE_MISMATCH',f,null,p.id);}catch{fail('INVALID_PROJECTION',f,null,p.id);}}
+ }
+ return {ok:!findings.length,status:findings.length?'FAIL':'PASS',errors,findings,checkedFrames:trace.frames.length,verification:'AUTHORED_RIG_TRACE_SOURCE_BOUND_NOT_RENDERED_PIXEL_PROOF',limitations:['Contact anchor math is not proof skin/fingers look natural','Requires actual risk frames, occlusion and playback review; no ACC']};
+}
+export const rigSourceTreeSha256=dir=>digest(JSON.stringify(candidateInventory(dir).filter(x=>x.path.startsWith('src/'))));
+export function verifyRigTrace(dir,manifest,file){try{const s=fs.lstatSync(file);if(!s.isFile()||s.isSymbolicLink()||s.size>50*1024*1024)throw Error('Invalid trace file');const t=JSON.parse(fs.readFileSync(file,'utf8'));return inspectRigTrace(manifest,t,{sourceVerified:t.sourceTreeSha256===rigSourceTreeSha256(dir)&&boundSource(dir,t.source)&&Array.isArray(t.sources)&&t.sources.length>=2&&t.sources.every(s=>boundSource(dir,s))});}catch(e){return {ok:false,status:'INCOMPLETE',errors:[e.message],findings:[],checkedFrames:0,verification:'NO_CURRENT_SOURCE_BOUND_RIG_EVIDENCE'};}}

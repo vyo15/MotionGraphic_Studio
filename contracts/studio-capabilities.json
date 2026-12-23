@@ -287,7 +287,7 @@
     "mode": "master-documents-only; no local agent or account skill installation",
     "routing": "CHATGPT-READ-FIRST.md",
     "modules": {
-      "CHATGPT-READ-FIRST.md": "d7573a237ad664a397fa54d8f4d780b04b5216e0c9d8caecc1b68214bea82368",
+      "CHATGPT-READ-FIRST.md": "872e455f8ca06dcce5acd4d6f6930f754345e4e40529bfc6c4e77af57c685ac5",
       "AGENTS.md": "2f41b102c19883d7b7254893134c685df033054dcf4406dc46ebd261e6025358",
       "PRODUCTION-RULES.md": "8b78fb3ad17447f7c62a4743628b1599e3281e38810d7b8ab85979ff1a83b77a",
       "docs/chatgpt/CHATGPT-PROJECT-INSTRUCTIONS.md": "4931cec824926be0c7398b4c9dae432ad6aea6226fa7007fa2be6fa4ab95758d",
@@ -377,5 +377,31 @@
     "component": "templates/production-toolkit/src/pov/MaterialField.tsx",
     "mode": "new local copy default chromatic; legacy explicit; no automatic migration",
     "receiver": "receiverBase/receiverMaterial optional"
+  },
+  "masterBrain": {
+    "version": "7.1-consolidated-candidate",
+    "command": "npm run brain -- --project <slug> --request \"<request>\"",
+    "audit": "npm run brain -- --audit",
+    "observer": "tools/master-brain-observe.mjs",
+    "context": "tools/master-brain-context.mjs",
+    "journal": "tools/master-brain-ledger.mjs",
+    "mode": "proposal-only, no auto-apply/render/ACC",
+    "authority": "existing Master flow, project state and actual QA evidence",
+    "localOnly": true,
+    "intent": "tools/master-brain-intent.mjs",
+    "speechActPolicy": "Clause grammar with scene-specific scopes, negated approval status, distinct explanation/diagnosis/experiment/revision proposal; explicit abstention; unverified partial ACC and candidate references",
+    "creative": "tools/master-brain-creative.mjs",
+    "creativePolicy": "Source-bound beat references; relevant creative/expression diagnostic or explicit experiment with scoped synthetic brief only; no auto experiment for explanation/revision/other components; unsupported emotions abstain; no auto apply/render/approval or quality claim",
+    "rigProof": "tools/rig-geometry-proof.mjs",
+    "fixtureController": "tools/master-brain-fixture-run.mjs",
+    "fixturePolicy": "Observation by default; explicit synthetic fixture only; allowlisted grip F83 and elbow-side F120 recipes, verified exact scope, bounded checkpoint/recovery; no production execution",
+    "productionMemory": "tools/master-brain-memory-index.mjs",
+    "productionBenchmark": "tools/master-brain-production-benchmark.mjs",
+    "freshness": "tools/master-brain-freshness.mjs",
+    "freshnessPolicy": "Conservative local source/runtime/input binding; stale scope or output receipt blocks reuse; unchanged inputs required; no creative approval inferred",
+    "actingDirection": "tools/master-brain-acting-direction.mjs",
+    "actingTrackSampler": "templates/production-toolkit/src/pov/directed-acting-track.mjs",
+    "actingDirectionPolicy": "Source-bound motivated per-beat acting proposals and deterministic separate tracks, explicit synthetic brief, no automatic production effects or emotional/quality claim",
+    "reviewLanesPolicy": "Evidence-linked technical, geometry, artistic and listening statuses; artistic rejection remains blocker despite geometry PASS; no ACC or integration from benchmark"
   }
 }

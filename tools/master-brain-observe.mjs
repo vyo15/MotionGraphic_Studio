@@ -8,6 +8,7 @@ import {projectFolders} from './project-paths.mjs';
 import {analyze} from './scene-approval-board.mjs';
 import {checkSkillIntegrity} from './check-skill-integrity.mjs';
 import {candidateInventory} from './preview-candidate.mjs';
+import {collectRuntimeBinding} from './master-brain-freshness.mjs';
 import {reviewBinding,validateDeliveryReview,verifyEvidenceFiles} from './director-delivery-review.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -20,88 +21,17 @@ const routes={
  hand:{because:'Intent refers to human hand/contact; use anatomy and physical-contact guidance.',modules:['docs/visual/POV-AUTHORING-STANDARD.md','docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md','docs/motion/MOTION-DIRECTION-RULES.md','docs/production/PRODUCTION-TOOLKIT.md'],scope:'Affected actor hand/arm/contact plus motivated adjacent handoff.',checks:['qa:spatial (declared geometry, not limb proof)','qa:motion','native risk frames and actual contact/pose playback']},
  color:{because:'Intent refers to color/lighting/material; preserve geometry, timing and identities.',modules:['docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/visual/CHATGPT-CINEMATIC-ORGANIC-VECTOR-LIGHTING-DEPTH-SKILL.md','docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md'],scope:'Target material/light/grade only; preserve frame geometry and motion.',checks:['source-diff for non-color changes','native color/grayscale comparison and protected regression']},
  caption:{because:'Intent refers to caption/subtitle, not social posting metadata.',modules:['docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md','docs/caption/WORKFLOW-FINAL-CAPTION.md','docs/audio/SCENE-VO-ACC-WORKFLOW.md'],scope:'Target caption layout/timing using selected VO; preserve narrative and camera.',checks:['qa:captions (applicable contract only)','qa:spatial','actual subtitle read/timing review at phone size']},
+ expression:{because:'Acting/expression is a scoped emotional proposal; actual facial and body reaction review still required.',modules:['docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md','docs/visual/POV-AUTHORING-STANDARD.md','docs/motion/MOTION-DIRECTION-RULES.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md'],scope:'Explicit target expression/acting only; retain story ambiguity, narration, color and locked timing.',checks:['qa:motion','qa:spatial metadata only','silent/audio/combined actual reaction review']},
+ sound:{because:'Sound design uses the existing local-first SFX and sound rules; VO is protected.',modules:['docs/audio/SOUND-DIRECTION-RULES.md','docs/audio/SFX-LOCAL-FIRST.md','docs/audio/WORKFLOW-VO-UNIVERSAL.md'],scope:'Target cue or BGM mix only; preserve selected narration and motion timing.',checks:['qa:sound','actual listening and gain/cue review, not inferred from metadata']},
+ geometry:{because:'Spatial composition and geometry need existing POV, camera and spatial proof.',modules:['docs/visual/POV-AUTHORING-STANDARD.md','docs/visual/PORTRAIT-CAMERA-STANDARD.md','docs/motion/MOTION-DIRECTION-RULES.md','docs/production/PRODUCTION-TOOLKIT.md'],scope:'Explicit target geometric/staging proposal; protect story, VO, ACC and adjoining handoff.',checks:['qa:motion','qa:spatial','actual frames, occlusion and normal speed playback']},
+ motion:{because:'Motion rhythm and expressive movement are diagnostic proposals; use the current motion plan and performance evidence.',modules:['docs/motion/MOTION-DIRECTION-RULES.md','docs/visual/POV-AUTHORING-STANDARD.md','docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md','docs/visual/PORTRAIT-CAMERA-STANDARD.md'],scope:'Explicit target motion only; preserve existing VO, locked timing, geometry and approval.',checks:['qa:motion','qa:spatial metadata only','normal-speed playback, hold and continuity']},
+ creative:{because:'Explicit emotional intent and viewer interpretation route to Creative Intelligence and existing storyboard; no motive invented.',modules:['docs/creative/CHATGPT-AUDIENCE-RETENTION-CREATIVE-INTELLIGENCE-SKILL.md','docs/creative/STORYBOARD-TEMPLATE-UNIVERSAL.md','docs/visual/POV-AUTHORING-STANDARD.md','docs/motion/MOTION-DIRECTION-RULES.md','docs/visual/PORTRAIT-CAMERA-STANDARD.md','docs/audio/SOUND-DIRECTION-RULES.md','docs/visual/MOTIONGRAPHIC-DESIGN-SYSTEM.md'],scope:'Target emotional beat proposal only; preserve story facts, ambiguity, selected VO, and ACC.',checks:['qa:motion','qa:spatial metadata only','actual audio-only, silent visual, combined and audience interpretation review']},
+ voice:{because:'VO audit routes to existing naturalization/pacing and recording workflow; do not regenerate selected recording.',modules:['docs/audio/CHATGPT-VO-NATURALIZATION-PACING-RETENTION-SKILL.md','docs/audio/WORKFLOW-VO-UNIVERSAL.md','docs/audio/SCENE-VO-ACC-WORKFLOW.md','docs/caption/WORKFLOW-FINAL-CAPTION.md'],scope:'Review target VO timing/prosody and recording evidence; preserve selected VO bytes and approved narration.',checks:['qa:sound','qa:captions (non-final contract)','actual listening and recording/ACC review']},
  continue:{because:'Resume existing project state and evidence; no implicit rewrite.',modules:['docs/audio/SCENE-VO-ACC-WORKFLOW.md','docs/production/PREVIEW-VIDEO-OUTPUT-CONTRACT.md'],scope:'Read state, decisionLog, relevant existing QA and board; no edits.',checks:['scene-approval-board','check:sync','current evidence freshness']},
  unknown:{because:'No unique supported intent. Do not infer a production task from ambiguous words.',modules:[],scope:'Diagnosis only; confirm target before changes.',checks:['Resolve intent and scope']}
 };
-// A deliberately conservative local grammar. Negative clauses never contribute positive intent.
-// Coordinated scene labels are collected, but multi-target edits stay diagnosis-only in Phase 1.1.
-const ASPECTS={
- hand:/\b(tangan|jari|pergelangan|lengan|grip|hand|kontak fisik)\b/u,
- color:/\b(warna|grading|lighting|highlight|shadow|material|color|pencahayaan|bayangan)\b/u,
- caption:/\b(caption|subtitle|subtitel)\b/u,
- expression:/\b(ekspresi(?:nya)?|acting|mimik|tatapan|facial|expression)\b/u,
- other:/\b(komposisi|kamera|camera|pose|audio|musik|suara|vo|durasi|timing|naskah|cerita|karakter|motion|animasi|transisi|background|latar|objek)\b/u
-};
-const POSITIVE=new Set(['hand','color','caption']);
-const NEGATIVE=/^(?:jangan|jgn|tidak\s+boleh|(?:tidak|nggak|gak|enggak|ga)\s+(?:usah|perlu|boleh)|dilarang|hindari|kecuali|tanpa(?:\s+mengubah|\s+merubah)?|pertahankan|tetap(?:kan)?|do\s+not|don't|never|without(?:\s+changing)?|preserve|keep)\b/u;
-const NEGATIVE_SPLIT=/\s+(?=(?:jangan|jgn|tidak\s+boleh|(?:tidak|nggak|gak|enggak|ga)\s+(?:usah|perlu|boleh)|dilarang|hindari|kecuali|tanpa(?:\s+mengubah|\s+merubah)?|pertahankan|tetap(?:kan)?|do\s+not|don't|never|without(?:\s+changing)?|preserve|keep)\b)/gu;
-const REFERENCE=/\b(?:scene|scane|adegan|s)\s*0*(\d{1,3})\b/gu;
-const nextNumber=/^\s*(?:(?:scene|scane|adegan|s)\s*)?0*(\d{1,3})\b/u;
-const listJoin=/^\s*(,|dan\b|and\b|&|\/|atau\b|or\b|sampai\b|hingga\b|to\b|-)\s*/u;
-const isRange=j=>['sampai','hingga','to','-'].includes(j);
-function collectSceneNumbers(text){
- const numbers=new Set(),issues=[];const add=n=>{if(n<1||n>999)issues.push('INVALID_SCENE_NUMBER');else numbers.add(n);};
- for(const match of text.matchAll(REFERENCE)){
-  let previous=Number(match[1]);add(previous);
-  let rest=text.slice(match.index+match[0].length);
-  while(true){
-   const join=listJoin.exec(rest);if(!join)break;
-   const tail=rest.slice(join[0].length),next=nextNumber.exec(tail);
-   if(!next){if(isRange(join[1])||/^(?:berikutnya|selanjutnya|sebelumnya|next|previous|semua|all|lainnya)\b/u.test(tail))issues.push('UNRESOLVED_SCENE_COORDINATION');break;}
-   const n=Number(next[1]);
-   if(isRange(join[1])){
-    if(n<previous||n-previous>100){issues.push('INVALID_OR_OVERSIZED_RANGE');}
-    else for(let i=previous+1;i<=n;i++)add(i);
-   }
-   add(n);previous=n;rest=tail.slice(next[0].length);
-   if(['atau','or','/'].includes(join[1]))issues.push('ALTERNATIVE_SCENE_TARGETS');
-  }
- }
- // Expressions such as "scene berikutnya" or "scene 3 dan berikutnya" are never ordinal guesses.
- if(/\b(?:scene|scane|adegan)\s+(?:berikutnya|selanjutnya|sebelumnya|next|previous|semua|all|lainnya)\b/u.test(text))issues.push('UNRESOLVED_SCENE_REFERENCE');
- return {numbers:[...numbers],issues:[...new Set(issues)]};
-}
-function clauses(text){
- return text.split(/[\n;.!?]+|,\s*(?=[\p{L}])(?!\s*(?:s\s*\d|scene\s*\d|scane\s*\d|adegan\s*\d))|\s+(?:tapi|tetapi|namun|melainkan|but)\s+/gu)
-  .flatMap(part=>{
-   const pieces=part.trim().split(NEGATIVE_SPLIT);
-   // "warna S03 jangan diubah": a leading noun/scene phrase is the protected object.
-   if(pieces.length>1&&!NEGATIVE.test(pieces[0])&&NEGATIVE.test(pieces[1])&&!/\b(perbaiki|revisi|ubah|ganti|edit|fix|revise|change|lanjut(?:kan)?)\b/u.test(pieces[0])&&(aspects(pieces[0]).length||collectSceneNumbers(pieces[0]).numbers.length))return [pieces[1]+' '+pieces[0],...pieces.slice(2)];
-   return pieces;
-  }).map(s=>s.trim()).filter(Boolean);
-}
-function aspects(text){
- const found=Object.entries(ASPECTS).filter(([,r])=>r.test(text)).map(([key])=>key);
- if(found.includes('caption')&&/\b(posting|instagram|tiktok|hashtag)\b/u.test(text))return [...found.filter(x=>x!=='caption'),'other'];
- return found;
-}
-export function recognize(request){
- if(typeof request!=='string'||!request.trim())throw Error('Request is required');
- const s=request.normalize('NFKC').toLowerCase().trim().replace(/[–—−]/gu,'-');
- const positive=new Set(),sceneNumbers=new Set(),constraints=[],issues=[];
- let resume=false;
- for(const part of clauses(s)){
-  const neg=NEGATIVE.test(part),ref=collectSceneNumbers(part),found=aspects(part);
-  issues.push(...ref.issues);
-  if(neg){
-   // Unrecognized negation (including "don't forget") is not a positive instruction.
-   const any=/\b(?:apa pun|apapun|semua|seluruh|anything|everything)\b/u.test(part);
-   const onlyScene=ref.numbers.length>0&&/^(?:jangan|tidak boleh|dilarang|tanpa|do not|don't|never|preserve|pertahankan|keep)\s+(?:(?:ubah|mengubah|merubah|change|edit|revisi)\s+)?(?:scene|scane|adegan|s)\s*\d/u.test(part);
-   const protectedAspects=any||onlyScene?['all']:found.length?found:['unresolved'];
-   for(const aspect of protectedAspects)constraints.push({aspect,sceneNumbers:ref.numbers,global:ref.numbers.length===0});
-   if(protectedAspects.some(x=>!POSITIVE.has(x)&&x!=='all')||/\b(?:jangan lupa|don't forget|kecuali)\b/u.test(part))issues.push('UNSUPPORTED_PROTECTION');
-   continue;
-  }
-  for(const aspect of found)positive.add(aspect);
-  for(const n of ref.numbers)sceneNumbers.add(n);
-  if(/\b(lanjut|lanjutkan|continue|resume)\b/u.test(part))resume=true;
- }
- const matches=[...positive],unsupported=matches.filter(x=>!POSITIVE.has(x));
- if(unsupported.length)issues.push('UNSUPPORTED_POSITIVE_INTENT');
- if(matches.length>1||resume&&matches.length)issues.push('MULTIPLE_POSITIVE_INTENTS');
- const kind=matches.length===1&&!unsupported.length&&!resume?matches[0]:matches.length===0&&resume?'continue':'unknown';
- return {kind,sceneNumbers:[...sceneNumbers],constraints,issues:[...new Set(issues)],unsupportedIntents:unsupported,requestSha256:sha(s)};
-}
+import {recognize,POSITIVE} from './master-brain-intent.mjs';
+export {recognize} from './master-brain-intent.mjs';
 function resolveSceneNumbers(segments,numbers){
  const resolved=[],unresolved=[];
  const mapped=segments.map(s=>{
@@ -120,9 +50,12 @@ export function planObservation(manifest,request,board,caps){
  const parsed=recognize(request),route=routes[parsed.kind];
  const scenes=manifest.segments??[],selection=resolveSceneNumbers(scenes,parsed.sceneNumbers),targets=selection.resolved;
  const constraints=parsed.constraints.map(c=>{const r=resolveSceneNumbers(scenes,c.sceneNumbers);return {...c,sceneIds:r.resolved,unresolvedSceneNumbers:r.unresolved};});
+ const approvalClaims=parsed.approvalClaims.map(c=>{const r=resolveSceneNumbers(scenes,c.sceneNumbers);return {...c,sceneIds:r.resolved,unresolvedSceneNumbers:r.unresolved};});
+ const permitsProposal=['PROPOSAL_ONLY','AUDIT_PROPOSAL'].includes(parsed.requestMode);
  const overlaps=c=>(c.global||c.sceneIds.some(id=>targets.includes(id)))&&(c.aspect==='all'||c.aspect===parsed.kind);
  const reasonCodes=[...parsed.issues];
  if(parsed.kind==='unknown')reasonCodes.push('NO_UNIQUE_SUPPORTED_INTENT');
+ if(approvalClaims.some(c=>c.unresolvedSceneNumbers.length))reasonCodes.push('APPROVAL_TARGET_UNRESOLVED');
  if(parsed.sceneNumbers.length>1)reasonCodes.push('MULTI_TARGET_DIAGNOSIS_ONLY');
  if(selection.unresolved.length||constraints.some(c=>c.unresolvedSceneNumbers.length))reasonCodes.push('UNRESOLVED_OR_CONFLICTING_SCENE_IDENTITY');
  if(POSITIVE.has(parsed.kind)&&targets.length===0)reasonCodes.push('TARGET_REQUIRED');
@@ -131,23 +64,25 @@ export function planObservation(manifest,request,board,caps){
  const profile=manifest.channelProfile??null;
  const channelRule=caps.channelRouting?.rulesByProfile?.[profile];
  const registry=caps.creativeModuleIntegrity?.modules??{};
- const requested=[...new Set([...CORE,...(channelRule?[channelRule]:[]),...route.modules])];
- const modules=requested.map(p=>({path:p,required:true,status:Object.hasOwn(registry,p)?'REGISTERED_SELECTED':'UNREGISTERED',digest:registry[p]??null,loadedForCreativeWork:false,applied:false,verified:false}));
+ const contractOwners=['hand','expression','geometry','creative','motion'].includes(parsed.kind)?['docs/motion/MOTION-PLAN-CONTRACT.md','docs/production/EDITABLE-CONTRACT.md']:parsed.kind==='caption'?['docs/production/EDITABLE-CONTRACT.md']:[];
+ const channelOwners=profile==='titipkan-kisah'?['creative','expression'].includes(parsed.kind)?['docs/rules/titipkan-kisah/brief-emosi.md']:parsed.kind==='sound'?['docs/rules/titipkan-kisah/rencana-musik-sfx.md']:[]:[];
+ const requested=[...new Set([...CORE,...(channelRule?[channelRule]:[]),...route.modules,...contractOwners,...channelOwners])];
+ const modules=requested.map(p=>({path:p,required:true,status:Object.hasOwn(registry,p)?'REGISTERED_SELECTED':'UNREGISTERED',available:Object.hasOwn(registry,p),selected:true,digest:registry[p]??null,loadedForCreativeWork:false,executed:false,applied:false,verified:false}));
  const approvalRows=board.rows.map(r=>({id:r.id,parentId:r.parentId??null,visualStatus:r.visual,recordingStatus:r.recording,finalStatus:r.final,approvalSource:r.approvalSource,appliedStatus:'NOT_INFERRED_FROM_APPROVAL',verifiedStatus:'NOT_INFERRED_FROM_APPROVAL'}));
  const codes=(board.warningDetails??board.warnings.map(message=>({code:'UNKNOWN_WARNING',message}))).map(w=>w.code);
  if(modules.some(m=>m.status==='UNREGISTERED'))reasonCodes.push('REQUIRED_MODULE_UNREGISTERED');
  if(!channelRule)reasonCodes.push('CHANNEL_RULE_UNRESOLVED');
  const blocked=reasonCodes.length>0;
- return {intent:parsed.kind,requestSha256:parsed.requestSha256,target:{project:manifest.slug,channel:profile,scene:blocked?null:target,scenes:targets,requestedSceneNumbers:parsed.sceneNumbers,unresolvedSceneNumbers:selection.unresolved,ambiguous:blocked,reasonCodes:[...new Set(reasonCodes)]},selectionReason:route.because,decisionSources:['motiongraphic-video.json','PRODUCTION-STATE.json (decisionLog and explicit approval)','src/config/narration.json','generated board as view only','existing QA-REPORT and bound evidence'],scope:{permittedProposal:blocked?'Diagnosis only; no edit scope authorized.':route.scope,constraints,unsupportedIntents:parsed.unsupportedIntents,protected:['Narration and selected/original VO','Unrelated scene source, assets and timing','State/decisionLog and ACC/LOCK (no auto-promotion)','Master dependencies and renderer']},modules,checks:[...route.checks,...commonChecks],approval:{rows:approvalRows,finalStatus:board.fullVideoApproval,selectedCount:approvalRows.filter(r=>r.visualStatus.startsWith('DIPILIH')).length,stage:board.progress.stage},warningCodes:[...new Set(codes)],openFindings:board.nextActions,proposedAction:blocked?'Diagnose or clarify target before any edit.':codes.includes('TIMING_CONFLICT')?'Review actual timing conflict before relying on approval.':codes.some(c=>['SOURCE_CONFLICT','SOURCE_MISSING','UNKNOWN_WARNING'].includes(c))?'Diagnose unresolved source or warning.':parsed.kind==='continue'?board.nextActions[0]:'Inspect target and relevant actual evidence before proposing a patch.'};
+ return {intent:parsed.kind,requestMode:parsed.requestMode,requestPurpose:parsed.requestPurpose,speechActs:parsed.speechActs,approvalClaims,candidateReferences:parsed.candidateReferences,candidateEvidenceStatus:(parsed.candidateReferences.length||parsed.requestMode==='CANDIDATE_REVIEW_ONLY')?'REFERENCE_ONLY_NOT_BOUND':'NOT_REQUESTED',interpretation:parsed.interpretation,requestSha256:parsed.requestSha256,target:{project:manifest.slug,channel:profile,scene:blocked?null:target,scenes:targets,requestedSceneNumbers:parsed.sceneNumbers,unresolvedSceneNumbers:selection.unresolved,ambiguous:blocked,reasonCodes:[...new Set(reasonCodes)]},selectionReason:route.because,decisionSources:['motiongraphic-video.json','PRODUCTION-STATE.json (decisionLog and explicit approval)','src/config/narration.json','generated board as view only','existing QA-REPORT and bound evidence'],scope:{permittedProposal:blocked?'Diagnosis only; no edit scope authorized.':parsed.requestPurpose==='EXPERIMENT'?'Experiment proposal only; no edit scope authorized.':!permitsProposal?'Diagnosis only; no edit scope authorized.':route.scope,constraints,unsupportedIntents:parsed.unsupportedIntents,protected:['Narration and selected/original VO','Unrelated scene source, assets and timing','State/decisionLog and ACC/LOCK (no auto-promotion)','Master dependencies and renderer']},modules,checks:[...route.checks,...commonChecks],approval:{rows:approvalRows,finalStatus:board.fullVideoApproval,selectedCount:approvalRows.filter(r=>r.visualStatus.startsWith('DIPILIH')).length,stage:board.progress.stage},warningCodes:[...new Set(codes)],openFindings:board.nextActions,proposedAction:parsed.requestMode==='APPROVAL_REVIEW_ONLY'?'User statement recorded as unverified; verify actual scoped artifact and decision before any ACC.':parsed.requestMode==='CANDIDATE_REVIEW_ONLY'?'Resolve actual candidate identity and bound evidence; no apply or ACC.':parsed.requestMode==='PREVIEW_REVIEW_ONLY'?'Clarify preview target and scope; do not change source.':blocked?'Diagnose or clarify target before any edit.':parsed.requestPurpose==='EXPLANATION'?'Explain using scoped evidence; no edit or experiment authorized.':parsed.requestMode==='DIAGNOSIS_ONLY'?'Review scoped evidence and feedback; no edit scope authorized.':parsed.requestPurpose==='EXPERIMENT'?'Prepare a bounded experiment proposal; no production edit or render authorized.':codes.includes('TIMING_CONFLICT')?'Review actual timing conflict before relying on approval.':codes.some(c=>['SOURCE_CONFLICT','SOURCE_MISSING','UNKNOWN_WARNING'].includes(c))?'Diagnose unresolved source or warning.':parsed.kind==='continue'?board.nextActions[0]:'Inspect target and relevant actual evidence before proposing a patch.'};
 }
 const exempt=new Set(['QA-REPORT.md','production/SCENE-VO-ACC-BOARD.md','production/AUDIO-INVENTORY.json','production/VO-TIMELINE.json']);
-export function observationBinding(root,project,output=null){
- const rows=candidateInventory(project).filter(r=>!exempt.has(r.path));
+export function observationBinding(root,project,output=null,onInventory=null){
+ const rows=candidateInventory(project).filter(r=>!exempt.has(r.path));if(typeof onInventory==='function')onInventory(rows.map(r=>Object.freeze({...r})));
  const caps=readJSON(path.join(root,'contracts/studio-capabilities.json'));
  const ruleFiles=Object.keys(caps.creativeModuleIntegrity.modules).sort().map(rel=>[rel,hashFile(path.join(root,rel))]);
  // Record source/assets/VO together; classify no permission from their presence. Also bind current rules, policy code and video bytes.
- const runtimeFiles=['package.json','package-lock.json','contracts/studio-capabilities.json','tools/approval-identity.mjs','tools/scene-approval-board.mjs','tools/master-brain-observe.mjs','tools/director-delivery-review.mjs','tools/preview-candidate.mjs','tools/check-skill-integrity.mjs','tools/project-paths.mjs'].map(rel=>[rel,hashFile(path.join(root,rel))]);
- return {projectSha256:hashJSON(rows),rulesSha256:hashJSON(ruleFiles),runtimeSha256:hashJSON(runtimeFiles),outputSha256:output?hashFile(output):null,qaReportSha256:fs.existsSync(path.join(project,'QA-REPORT.md'))?hashFile(path.join(project,'QA-REPORT.md')):null,files:rows.length};
+ const runtime=collectRuntimeBinding(root,{fixtureProjectDir:project});
+ return {projectSha256:hashJSON(rows),rulesSha256:hashJSON(ruleFiles),runtimeSha256:runtime.sha256,runtimeBinding:runtime,outputSha256:output?hashFile(output):null,qaReportSha256:fs.existsSync(path.join(project,'QA-REPORT.md'))?hashFile(path.join(project,'QA-REPORT.md')):null,files:rows.length};
 }
 export function resumeObservation(previous,current){
  if(!previous)return {status:'NEW_OBSERVATION',mayExecute:false};
@@ -163,7 +98,7 @@ export function observeProject(root,req){
  checkSkillIntegrity(root); // Integrity check only, not proof rules were applied by the producer.
  const p=projectFolders(root).find(x=>x.slug===req.slug);if(!p)throw Error('Project slug is not registered');
  const m=readJSON(p.manifest),caps=readJSON(path.join(root,'contracts/studio-capabilities.json')),board=analyze(p.dir);
- const plan=planObservation(m,req.request,board,caps),binding=observationBinding(root,p.dir,req.output);
+ const plan=planObservation(m,req.request,board,caps),binding=observationBinding(root,p.dir,req.output,req.onInventory);
  const stateFile=path.join(p.dir,'PRODUCTION-STATE.json'),state=fs.existsSync(stateFile)?readJSON(stateFile):null;
  plan.approval.statePhase=state?.phase??null;plan.approval.decisionLogCount=Array.isArray(state?.decisionLog)?state.decisionLog.length:null;
  let evidence={status:req.output?'OUTPUT_BOUND_NOT_REVIEWED':'NOT_TESTED',outputPresent:!!req.output,receiptStructureValid:false,evidenceFilesVerified:false,verified:false};
@@ -177,7 +112,7 @@ export function observeProject(root,req){
   // Only verify referenced file bytes and receipt structure; never infer actual review/ACC from these.
   evidence={status:result.ok&&filesVerified?'RECEIPT_STRUCTURE_VALID_EVIDENCE_FILES_VERIFIED':'REVIEW_BLOCKED',outputPresent:true,receiptStructureValid:result.ok,evidenceFilesVerified:filesVerified,verified:false,errorCount:(result.errors?.length??0)+(result.ok&&!filesVerified?1:0)};
  }
- const base={project:m.slug,requestSha256:plan.requestSha256,binding,evidenceStatus:evidence.status,decisionSha256:hashJSON({target:plan.target,scope:plan.scope,approval:plan.approval,findings:plan.openFindings,next:plan.proposedAction,evidence})};
+ const base={project:m.slug,requestSha256:plan.requestSha256,binding,evidenceStatus:evidence.status,decisionSha256:hashJSON({target:plan.target,requestMode:plan.requestMode,speechActs:plan.speechActs,approvalClaims:plan.approvalClaims,candidateReferences:plan.candidateReferences,scope:plan.scope,approval:plan.approval,findings:plan.openFindings,next:plan.proposedAction,evidence})};
  const payload={...base,observationId:hashJSON(base)},checkpoint=makeCheckpoint(payload);
  const recovery=resumeObservation(req.previous,payload);
  const currentNext=evidence.status==='REVIEW_BLOCKED'?'Review receipt structure and actual evidence files before relying on QA; no edit or ACC inferred.':plan.proposedAction;
