@@ -294,12 +294,12 @@
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Envelope dibakar ke WAV turunan lokal (F0 .65, F171 1, F294 1, F340 .5, F362 .5), tidak melebihi level asli; WAV asal, VO/BGM tetap identik. Penilaian listening belum dilakukan."
+        "reason": "R5c: walla CC0 existing sudah teredam. Turunan PCM16 48kHz baru dari WAV S02 sebelumnya tanpa retime: smoothstep gain lokal F0 .45, F53 .50, F98 .60, F171-282 1, F304 .72, F340 .82, F362 1. Jarak carport ke jendela terdengar lebih dekat; saat pintu terbuka tertahan dan endpoint gain WAV sebelumnya dipertahankan untuk S03. VO/BGM/WAV asal tetap identik; listening belum diperiksa."
       },
-      "file": "audio/sfx/ojol-walla-inside-s02-envelope.wav",
+      "file": "audio/sfx/ojol-walla-inside-s02-envelope-r5c.wav",
       "gainDb": 0,
-      "assetId": "ojol-walla-inside-s02-envelope",
-      "assetSha256": "d3a784a89fcc63e49b0da8a9cc8c763c9751057918ace19f51988aed544e96e3",
+      "assetId": "ojol-walla-inside-s02-envelope-r5c",
+      "assetSha256": "ee88f8937cf0c1e91dc6ef069aa7df96be9e50ea7372fc210e88a1911a223224",
       "source": {
         "kind": "real-recording",
         "title": "Walla Group: Averages Discussions",

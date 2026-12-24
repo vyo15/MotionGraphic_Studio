@@ -11,3 +11,7 @@ Baca [aturan channel](../../rules/titipkan-kisah/aturan.md), arahan sutradara da
 - Pertimbangkan dua pendekatan secara internal. Pilih yang paling membantu pesan melalui siluet, bentuk, proporsi, material, warna, arah cahaya dan kontras. Cari satu detail kehidupan yang khusus untuk kisah ini. Hindari menumpuk dekorasi atau filter untuk menutupi konstruksi yang lemah.
 - Jelaskan apa yang terlihat pada ukuran HP, apa yang sengaja diredupkan dan mengapa. Untuk kerumunan anonim, uji apakah bentuk kepala, bahu dan tangan sudah menyampaikan aktivitas tanpa detail mata. Pertahankan petunjuk identitas tokoh penting yang disetujui. Jangan memburamkan seluruh bidang.
 - Berikan keputusan tampilan dan syarat keterbacaan ke [layart](../layart/SKILL.md). Posisi, jalur kamera dan kapan tokoh terlihat milik layart. Cek hasil dengan [qa](../qa/SKILL.md) saat tersedia. Pertahankan bagian yang sudah bekerja.
+
+## Aset visual Titipkan Kisah
+
+Khusus Titipkan Kisah. Untuk desain benda, ikuti [Asset Designer](../sutradara-titipkan-kisah/references/asset-designer.md). Serahkan anatomi dan acuan skala ke Technical Artist sebelum merinci material.

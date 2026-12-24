@@ -13,3 +13,7 @@ Untuk pencarian fakta di projects/titipkan-kisah, batasi ke slug dan berkas rele
 ## Satu panggilan Sutradara
 
 Contoh dari root Master, `node tools/tk-router.mjs --dry-run "Sutradara, VO scene 3 kurang menyentuh"`. Hasil menampilkan arahan awal untuk Acting Coach dan Sound. Tanpa --dry-run, launcher meneruskan instruksi ke satu sesi Codex baca-saja. Sebut proyek, scene dan kebutuhan jika belum jelas. Panduan Sutradara menyesuaikan peran berdasarkan konteks, bukti dan permintaan. Di chat proyek, panggil Sutradara langsung. Tidak perlu launcher atau subagent untuk koordinasi editorial.
+
+## Arah spasial
+
+Adegan dengan benda bervolume, kamera POV atau keluhan gepeng menambah enam spesialisasi spasial pada petunjuk awal. Pilihan 2D atau 3D dijelaskan di docs/creative/sutradara-titipkan-kisah/references/spatial/pilih-representasi.md. Cek terhitung: `node tools/tk-spatial.mjs shot.json`. Tes: `node --test tools/tk-spatial.test.mjs`.

@@ -1,4 +1,4 @@
-import {directorHints} from './tk-director.mjs';
+import {coordinatedHints} from './tk-director.mjs';
 import {readdirSync,readFileSync,lstatSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -54,17 +54,19 @@ async function main(){
   }
   const [model,effort]=tiers[classify(q)];
   console.log('Codex | '+model+' | '+effort+' | read-only');
-  const roles=directorHints(q);
+  const roles=coordinatedHints(q);
   const directive=roles.length
     ? 'Baca docs/creative/sutradara-titipkan-kisah/SKILL.md setelah routing Master. Koordinasikan sesuai bukti dan fokus pengguna. Petunjuk awal yang bisa disesuaikan — '+roles.join(', ')+'. '
     : '';
+  const art=roles.includes('Art Director') ? 'Baca docs/creative/sutradara-titipkan-kisah/references/art/art-director.md untuk koordinasi visual. ' : '';
+  const space=roles.includes('Spatial QA') ? 'Baca docs/creative/sutradara-titipkan-kisah/references/spatial/pilih-representasi.md untuk pilihan 2D atau 3D. ' : '';
   if(dry){
-    if(directive) console.log(directive);
+    if(directive) console.log(directive+art+space);
     return;
   }
   const result=spawnSync('codex',['exec','--cd',root,'--sandbox','read-only','--model',model,'--effort',effort,'-'],{
     cwd:root,stdio:['pipe','inherit','inherit'],
-    input:directive+'Konsultasi baca-saja Titipkan Kisah di projects/titipkan-kisah. Untuk pencarian sederhana pilih file relevan saja. Ikuti aturan Master untuk pekerjaan produksi. Jika diminta perubahan, berikan usulan saja. Pertanyaan pengguna:\n'+q
+    input:directive+art+space+'Konsultasi baca-saja Titipkan Kisah di projects/titipkan-kisah. Untuk pencarian sederhana pilih file relevan saja. Ikuti aturan Master untuk pekerjaan produksi. Jika diminta perubahan, berikan usulan saja. Pertanyaan pengguna:\n'+q
   });
   if(result.error) throw result.error;
   process.exitCode=result.status??1;

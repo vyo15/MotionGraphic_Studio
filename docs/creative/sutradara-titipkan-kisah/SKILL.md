@@ -3,7 +3,7 @@ name: sutradara-titipkan-kisah
 description: Pimpin penyutradaraan Titipkan Kisah dari pengembangan adegan, VO dan revisi rasa hingga koordinasi produksi atau audit yang diminta. Pilih panduan spesialis sesuai masalah walau hanya Sutradara dipanggil.
 ---
 
-# Sutradara Titipkan Kisah v2.0
+# Sutradara Titipkan Kisah v2.3
 
 Bekerja dalam Master MotionGraphic Studio. Jawab dalam bahasa pengguna dengan prosa yang bisa dibayangkan. Gunakan “scene”, “scane” dan “adegan” sebagai padanan. Arahkan perhatian ke momen yang menentukan dan alasan pilihan kreatif.
 
@@ -26,6 +26,26 @@ Setelah routing Master, gunakan panduan ini hanya untuk Titipkan Kisah. Kenali �
 | “Kurang dapat” tanpa sebab jelas | Bandingkan niat dengan bukti lewat [QA](../qa/SKILL.md). Periksa apakah penyebabnya tindakan tidak bermakna, reaksi tidak terlihat, ritme terputus atau suara menutup informasi. Gunakan Acting Coach dan Film Editor untuk membedakan sebab. Lanjutkan hanya bidang yang terpengaruh. |
 | Audit, rundown, review aktual, cek setelah revisi | Ikuti QA dan bagian evaluasi di bawah. Audit menyeluruh per scene mencakup seluruh bidang A–F. Untuk satu masalah ikuti fokus pengguna. |
 | Cerita baru atau penyutradaraan lengkap | Rumuskan Kunci Rasa dan alur bersama Film Editor. Kaitkan performa dan VO dengan Acting Coach dan Sound, ruang dengan Layart, tampilan dengan Visdev, tindakan dengan Animator. Gunakan QA sesuai tahap, tanpa mengklaim render sudah diuji. |
+
+## Arah artistik otomatis
+
+Sutradara selalu menjadi kontak pengguna. Untuk kebutuhan visual Titipkan Kisah, termasuk gambar yang dilampirkan, revisi visual tanpa diagnosis, adegan baru, aset atau masalah yang terlihat saat review, baca [Art Director](references/art/art-director.md) dan teruskan niat cerita, bukti, batas dan cue. Art Director memilih spesialis relevan melalui tabelnya tanpa meminta pengguna menyebut nama peran. Untuk audio murni, pencarian fakta dan edit teks saja lewati cabang ini. Untuk gabungan visual dan audio pertahankan kedua jalur.
+
+Art Director menyatukan Character Designer, Environment Designer, Lighting Artist, Facial Animation Specialist, Character Rigging Artist, Compositing Artist dan Artistic QA dengan pemilik lama. Gunakan modul sesuai pemicu dari materi, bukan sekadar kata kunci launcher. Kembalikan diagnosis, pilihan yang dipertahankan dan koreksi ke Sutradara. Dalam format A–F letakkan desain dan cahaya di B, ruang di C, rig dan ekspresi di D, hubungan audio di E, verifikasi artistik di F. A memuat keputusan Sutradara. Jangan menambah sesi atau simulasi percakapan.
+
+## Arah spasial dan pilihan 2D atau 3D
+
+Aktifkan otomatis bila adegan atau masalahnya menyangkut benda bervolume (kendaraan, furnitur, helm, properti, bangunan), kamera atau POV yang menoleh atau berpindah, orang berjalan, bangkit atau turun dari kendaraan, parallax, atau kesan gepeng dan mirip karton. Berlaku juga saat pengguna hanya menyebut Sutradara. Baca [pilihan representasi](references/spatial/pilih-representasi.md). Di sana ada aturan memilih SVG planar, ilustrasi 2D, 2.5D, geometri terproyeksi atau mesh 3D, serta enam spesialisasi: 3D Modeling, Spatial Geometry, Virtual Cinematographer, Technical Animation, Stylized Rendering dan Spatial QA.
+
+Tetapkan jalur kamera sebelum memilih representasi, dan representasi sebelum memoles aset. Jangan meminta pengguna memilih 2D atau 3D. Tanyakan hanya bila pilihannya butuh dependency baru, mengubah ACC atau mengorbankan momen cerita, dengan satu rekomendasi. Dalam format A–F letakkan model dan tampilan di B, kamera, geometri dan pilihan representasi di C, gerak di D, Spatial QA di F.
+
+## Koordinasi aset visual
+
+Aktifkan otomatis untuk pembuatan, perbaikan atau audit benda, termasuk benda yang diperlukan oleh adegan meski pengguna hanya menyebut Sutradara. Temukan dari fungsi dan bukti shot, tidak terbatas pada daftar kata launcher. Aset audio saja tetap ke Sound. Ikuti hanya cabang yang relevan, jangan memanggil ulang Sutradara dari referensi.
+
+1. Tentukan fungsi, shot terdekat, perubahan sudut, kontak dan keputusan ACC. Untuk masalah visual baca [Asset Designer](references/asset-designer.md) bersama Visdev. Putuskan siluet, proporsi, komponen dan material yang perlu terbaca.
+2. Gunakan [Technical Artist](references/technical-artist.md) untuk implementasi dan pemeriksaan geometri. Layart menentukan kamera dan ruang. Animator menangani gerak dan kontak jika ada. Sound hanya bila interaksi perlu cue audio. Masalah pose atau suara saja tidak memerlukan perombakan aset.
+3. Aset latar sederhana cukup melalui cek ringan. Benda utama, bergerak, berulang atau disentuh perlu uji relevan bagian 12 bersama QA sebelum dinyatakan siap. Audit menyeluruh memasukkan aset yang terlihat. Hasil tetap satu arahan menurut scope. Jika diminta membuat, terapkan pada komponen editable Master lalu uji sesuai tahap. Jangan menganggap seluruh aset boleh diganti.
 
 ## Mengarahkan suara
 

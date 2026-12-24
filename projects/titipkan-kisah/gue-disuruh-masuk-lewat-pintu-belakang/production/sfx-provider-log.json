@@ -322,6 +322,30 @@
       "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
       "checkedDate": "2026-12-21",
       "transform": "Existing exact filtered VO-walla derivative SHA256 8006dfb6cf9d9d77ecd3d2df1bda10e7ea364f7f5ed33f9dc9f5552396b490dc; apply sample-local smoothstep gain at 30fps equivalents F0 .65, F171 1, F294 1, F340 .5, F362 .5; clamp to <=1; PCM16 stereo 48kHz and 580800 sample frames, no timing change; original 0684.wav preserved."
+    },
+    {
+      "id": "ojol-walla-inside-s02-envelope-r5c",
+      "sha256": "ee88f8937cf0c1e91dc6ef069aa7df96be9e50ea7372fc210e88a1911a223224",
+      "character": "recorded",
+      "tags": [
+        "foley",
+        "ambience"
+      ],
+      "source": {
+        "kind": "real-recording",
+        "title": "Walla Group: Averages Discussions",
+        "creator": "Joseph Sardin / BigSoundBank",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html",
+        "licenseUrl": "https://bigsoundbank.com/licenses.html",
+        "originalFilename": "0684.wav",
+        "originalFile": "production/sfx-originals/0684.wav",
+        "originalSha256": "e9e8aef68275e44eef8803d37fb10bcab90eda9e15d640727378e38c19d776ba",
+        "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words."
+      },
+      "rightsEvidence": "BigSoundBank official 0684 CC0 download source; source notes French group discussion. Heavy band-limiting and low level; listening pending and no claim of fully unintelligible words.",
+      "checkedDate": "2026-12-21",
+      "transform": "Existing exact S02 filtered walla envelope derivative SHA256 d3a784a89fcc63e49b0da8a9cc8c763c9751057918ace19f51988aed544e96e3; sample-local smoothstep bounded multiplier at 30fps equivalents F0 .45, F53 .50, F98 .60, F171 1, F268 1, F282 1, F304 .72, F340 .82, F362 1; PCM16 stereo 48000Hz, 580800 samples, no retiming; original local files and provenance preserved."
     }
   ]
 }

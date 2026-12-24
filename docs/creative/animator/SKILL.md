@@ -31,3 +31,9 @@ Contoh khusus S02. Jika arahan menetapkan hanya ibu mertua menyadari narator, pe
 Jika dipanggil bersama qa, sajikan satu jawaban. [qa](../qa/SKILL.md) menerangkan bukti, penyebab dan pemilik masalah. Animator memberi koreksi gerak mengikuti cue, detail yang dijaga dan cara mengujinya. Jika pose diam sudah salah, tunjukkan masalah desain ke visdev atau posisi ke layart. Tangani kerusakan rig, kontak atau timing yang timbul sepanjang aksi.
 
 Bila aksi memiliki cue audio, teruskan frame kontak, bahan dan tenaga ke [sound](../sound/SKILL.md). Saat timing gerak berubah, tandai cue yang perlu dicek ulang tanpa mengubah audio terkunci. Untuk implementasi, periksa render awal, kontak, perubahan arah, akhir dan batas shot, lalu playback kecepatan normal tanpa suara dan bersama VO. Gunakan gerak lambat untuk mencari sumber cacat. Bandingkan dengan versi awal dan periksa regresi menurut [QA master](../../production/QA-VISUAL-MOTION-CHECKLIST.md). Perbaiki dan uji ulang dalam scope. Laporkan bukti aktual dan bagian belum diuji. Jangan menyatakan lolos dari source atau sampel diam saja.
+
+## Aset visual Titipkan Kisah
+
+Khusus Titipkan Kisah. Untuk aset yang berinteraksi, gunakan [Technical Artist](../sutradara-titipkan-kisah/references/technical-artist.md) bagian 8–11. Periksa pivot, grip dan pergantian kendali ketika kontak.
+
+Untuk kesinambungan kamera, langkah dan benda di ruang, gunakan [Technical Animation](../sutradara-titipkan-kisah/references/spatial/technical-animation.md).

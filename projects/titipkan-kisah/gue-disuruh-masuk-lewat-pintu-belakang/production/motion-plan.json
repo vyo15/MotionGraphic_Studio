@@ -54,7 +54,7 @@
       "intent": "introduce",
       "motion": "result-hold",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "F166-225 motor terparkir dan helm Grab, pitch naik ketika berjalan; F226-336 mendekati rumah dalam satu world proyeksi, jendela dan pintu ajar terpisah.",
+      "reason": "F166-218 motor rigid 3D lokal dengan ketebalan komponen yang diproyeksikan eye camera Master, roda/helm bertumpu, NPR lembut; F219-263 motor tetap diam dan kepala menoleh, F264-336 berjalan dengan pilar, prop/paving parallax. R8: F246-336 tamu pink, hijau, istri ungu bertukar respons kepala/bahu sebelum kamera berhenti. Kamera, timeline dan audio R5e3 identik; studi putar bukan shot cerita.",
       "stateIn": "Pantulan identitas Grab di cermin; beralih waktu ke awal kejadian",
       "stateOut": "Tamu dan istri terbaca melalui pintu depan",
       "handoff": {
@@ -77,7 +77,7 @@
       "intent": "introduce",
       "motion": "focus-handoff",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "F337-459 medium dari luar, tamu merah muda membelakangi kaca, tamu teal profil dan istri kerudung ungu berinteraksi ke dalam. Cup dan meja menumpu. F460-469 ibu mertua membuka daun pintu.",
+      "reason": "F337-445 perhatian jendela: cangkir diangkat dan kembali ke tatakan, pink memberi respons dan istri ungu menanggapi bergantian. R7: kusen, bibir kaca, sill, vent dan daun pintu memiliki tebal nyata; meja, sofa, tamu dan dinding berada pada kedalaman yang berbeda, diproyeksikan dari satu kamera. R9: kaca memantulkan senja lembut sesuai posisi mata dan gorden krem terbuka di balik kaca; aktivitas tamu terlihat samar. F446-490 daun mengungkap ibu dari balik pintu secara natural; kepala dan bahu dahulu, perpindahan berat kecil ke ambang dan stance asimetris tanpa IK lutut yang berisiko.",
       "stateIn": "Ruang dan posisi tamu telah terbaca",
       "stateOut": "Tamu saling menyadari tanpa menambah gesture",
       "handoff": {
@@ -100,12 +100,12 @@
       "intent": "introduce",
       "motion": "progressive-build",
       "focusTarget": "S02 - Rumah acara",
-      "reason": "F470 ibu mertua dewasa menghalangi akses di ambang, kedua sol dan bayangan kontak bertumpu, stance sama F528/F529.",
-      "stateIn": "Sumber perhatian sebelum beat: cangkir kembali ke tatakan",
+      "reason": "R7: engsel tetap dan daun pintu mengoklusi karakter saat membuka. F490-528 ibu menahan di ambang, tatapan settle sebelum ucapan S03; R8: pose tamu/cangkir kontinu pada F528/F529, aktivitas latar kecil lanjut hingga F602.",
+      "stateIn": "Daun pintu berputar dan ibu muncul dari balik daun",
       "stateOut": "Baca bahu mertua dekat kusen",
       "handoff": {
         "type": "carry",
-        "reason": "Bahu muncul kanan di luar sumbu pintu, menyiapkan sumber arah berikutnya."
+        "reason": "Ibu telah berada di ambang; gesture arah kanan baru terjadi pada S03."
       },
       "phases": {
         "action": 0,
@@ -123,12 +123,12 @@
       "intent": "introduce",
       "motion": "focus-handoff",
       "focusTarget": "S03 - Arahan mertua",
-      "reason": "F529 gaze dan kepala lebih dahulu ke sisi kiri, gesture telapak pendek dan rendah, tahan F580-602; F603 cut ke lorong yang sama.",
+      "reason": "F529 gaze dan kepala lebih dahulu ke kanan layar, gesture telapak tangan kiri; F584-602 narrator berpaling menuju jalur kanan pada world sama, sebelum cut time-compression F603 ke lorong servis.",
       "stateIn": "Sumber perhatian sebelum beat: bahu mertua dekat kusen",
-      "stateOut": "Baca telapak mertua menuju sisi rumah",
+      "stateOut": "Baca jalur kanan dengan dinding rumah kiri dan batas kanan, lalu tinggalkan fokus wajah",
       "handoff": {
         "type": "carry",
-        "reason": "Arah telapak lalu hold; tidak menganggap ujaran atau gestur arsip autentik."
+        "reason": "Arah telapak lalu berpaling untuk mengungkap jalur, tanpa menganggap gesture arsip autentik."
       },
       "phases": {
         "action": 4,
@@ -146,12 +146,12 @@
       "intent": "introduce",
       "motion": "path-motion",
       "focusTarget": "S03 - Sudut samping",
-      "reason": "F603-727 lanjut berjalan ke pintu bagian servis, hold F727-746.",
+      "reason": "F603-727 lorong servis tetap sama dengan S01, benda dan material sudah terlihat saat F584-602. Senja lembut dan cahaya dapur, langkah menahan sebentar setelah ucapan mertua.",
       "stateIn": "Diarahkan pergi dari pintu depan",
       "stateOut": "Pintu servis membesar sesuai jarak",
       "handoff": {
         "type": "cut",
-        "reason": "Cut dari arah telunjuk ke jalur fisik yang dituju."
+        "reason": "Cut waktu termotivasi dari jalur kanan rumah ke lorong servis dengan orientasi rumah kiri, batas kanan dan pintu hangat sama seperti S01."
       },
       "phases": {
         "action": 0,
@@ -169,7 +169,7 @@
       "intent": "pause",
       "motion": "hold",
       "focusTarget": "S03 - Pintu belakang",
-      "reason": "Hold pintu servis dari world S01; warna ubin, cahaya dapur, tinggi kamera dan sudut pintu tetap.",
+      "reason": "Hold pintu servis, kabinet dan backsplash teaser mengikuti set dapur S04.",
       "stateIn": "Sumber perhatian sebelum beat: sudut samping dan bukaan belakang",
       "stateOut": "Baca counter dapur di balik pintu",
       "handoff": {
@@ -215,7 +215,7 @@
       "intent": "introduce",
       "motion": "progressive-build",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "F804-825 tamu mulai dari luar batas kiri dan berjalan bergantian; F825-849 menyadari narator, alihkan pandang dan berhenti F849-875. Jamb tetap, cabinet solid receiver.",
+      "reason": "F804-849 tamu muncul dari jamb dan melihat narator, bertanya, berhenti untuk mendengar. Sink dan kabinet menutupi bagian tubuh secara alami.",
       "stateIn": "Sumber perhatian sebelum beat: menunggu di dapur",
       "stateOut": "Baca tamu masuk dan melihat ke POV",
       "handoff": {
@@ -238,7 +238,7 @@
       "intent": "introduce",
       "motion": "state-transform",
       "focusTarget": "S04 - Percakapan dapur",
-      "reason": "F876-914 tamu menunggu respons; F915-945 ibu muncul dari balik jamb tetap, istri dari luar kanan. F945-971 tamu mengalihkan gaze ke ibu; F972-1019 ibu gesture kecil, hold F1020-1050 satu seated POV.",
+      "reason": "F876-914 tamu menunggu; ibu masuk dari kiri F915-945, diikuti istri dari doorway yang sama. F945-971 tamu menoleh ke ibu; F972-1019 ibu memotong dengan gestur dan tatapan; F1020-1050 tamu mengembalikan perhatian.",
       "stateIn": "Sumber perhatian sebelum beat: tamu masuk dan melihat ke POV",
       "stateOut": "Baca jawaban dipotong dari posisi yang sama",
       "handoff": {
@@ -284,7 +284,7 @@
       "intent": "introduce",
       "motion": "focus-handoff",
       "focusTarget": "S05 - Diam di dapur",
-      "reason": "F1051-1136 menahan konteks dapur, F1137 cut ke istri sendiri, pada F1161 gaze baru turun dan hold sampai F1203.",
+      "reason": "F1051-1136 konteks dapur sama, F1137 cut ke istri dengan tatapan masih mencari narator; mata menjauh lalu kepala dan bahu mengikuti hingga F1203.",
       "stateIn": "Sumber perhatian sebelum beat: sisa reaksi sesudah tangan turun",
       "stateOut": "Baca tunggu tatapan istri",
       "handoff": {
@@ -307,7 +307,7 @@
       "intent": "introduce",
       "motion": "motivated-cut",
       "focusTarget": "S05 - Visor pangkuan",
-      "reason": "F1204 insert helm dan dompet terbuka di meja sama, tidak mengarang angka transaksi.",
+      "reason": "F1204 insert helm dan dompet terbuka dengan uang yang lebih terbaca; tidak mengarang transaksi atau angka.",
       "stateIn": "Sumber perhatian sebelum beat: tunggu tatapan istri",
       "stateOut": "Helm terdiam pada meja, identitas kerja terbaca",
       "handoff": {
@@ -353,7 +353,7 @@
       "intent": "introduce",
       "motion": "progressive-build",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "F1359 terlihat istri di bukaan pintu, cut ke posisi berdiri stabil; air mata saat meminta maaf.",
+      "reason": "F1359 istri hadir di pintu, bergerak pendek dan berhenti; cut termotivasi sekitar F1386 mengarahkan perhatian ke wajah, tubuh bawah tetap teroklusi sofa.",
       "stateIn": "Sumber perhatian sebelum beat: helm turun pada bangku rumah",
       "stateOut": "Baca istri masuk dan mendekat",
       "handoff": {
@@ -422,7 +422,7 @@
       "intent": "introduce",
       "motion": "hold",
       "focusTarget": "S06 - Istri berhenti",
-      "reason": "F1531-1574 pembuka dan jeda, F1575-1651 gaze turun dan reaksi halus; F1652 kembali ke helm.",
+      "reason": "F1531-1595 pembuka dan jeda; setelah kalimat terakhir mulai F1596 mata turun terlebih dahulu, kepala dan postur menyusul; F1652 kembali ke helm.",
       "stateIn": "Sumber perhatian sebelum beat: 18 frame tanpa suara baru",
       "stateOut": "Baca kalimat terberat tetap pada posisi sama",
       "handoff": {

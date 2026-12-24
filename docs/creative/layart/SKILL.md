@@ -12,3 +12,9 @@ Ikuti [POV](../../visual/POV-AUTHORING-STANDARD.md), [Motion Direction](../../mo
 - Runut awal, momen pengungkapan dan akhir mengikuti cue VO. Jelaskan arah bahu, sasaran tatapan, jalur gerak, perubahan tumpang tindih dan parallax. Periksa kontak tangan, kaki, kusen, ruang buka pintu dan kontinuitas antar-shot. Pastikan aksi penting terlihat sebelum selesai. Sisakan ruang caption sesuai master.
 - Untuk POV melewati jendela, uji garis pandang dari luar menuju tamu, kapan istri terbaca dan kapan perhatian berpindah ke pintu. Pastikan kamera tetap di sisi narator sesuai cerita. Jangan mengubah identitas atau pencahayaan untuk menutupi kesalahan posisi.
 - Serahkan urutan posisi dan titik perhatian ke [animator](../animator/SKILL.md). Beri [qa](../qa/SKILL.md) momen rawan untuk diperiksa saat playback. Jangan menyebut simulasi tertulis sebagai bukti render.
+
+## Aset visual Titipkan Kisah
+
+Khusus Titipkan Kisah. Untuk aset, gunakan [Technical Artist](../sutradara-titipkan-kisah/references/technical-artist.md) bagian 7–9. Cocokkan proyeksi, bidang tumpu dan ruang sapuan dengan kamera aktif.
+
+Untuk kamera yang menoleh atau berpindah, ikuti [Virtual Cinematographer](../sutradara-titipkan-kisah/references/spatial/virtual-cinematography.md) dan serahkan pose kamera ke [pilihan representasi](../sutradara-titipkan-kisah/references/spatial/pilih-representasi.md) sebelum aset dibuat.

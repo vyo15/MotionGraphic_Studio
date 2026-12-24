@@ -34,6 +34,10 @@ Buka dengan **ID dan judul, rentang beserta sumber waktu, tujuan emosional, prio
 
 Jika peran tidak membutuhkan perubahan, sebutkan detail yang dijaga dan cara memeriksanya atau alasan tidak berlaku. Jangan membuat pekerjaan fiktif. Gunakan istilah status dan severity checklist Master saat mencatat laporan.
 
+## Volume dan perspektif
+
+Untuk Titipkan Kisah, benda bervolume atau kamera yang menoleh dan berpindah diperiksa dengan [Spatial QA](../sutradara-titipkan-kisah/references/spatial/spatial-qa.md).
+
 ## Saat dipanggil bersama sutradara
 
 Baca [sutradara](../sutradara-titipkan-kisah/SKILL.md) dan satukan hasil dalam satu jawaban kepada pengguna, tanpa simulasi percakapan antar-agent. Kenali juga nama di akhir keluhan, urutan terbalik dan “scane”. Jangan meminta pengguna menjelaskan teknik atau memilih pelaksana.
@@ -53,3 +57,7 @@ Baca [sutradara](../sutradara-titipkan-kisah/SKILL.md) dan satukan hasil dalam s
 Contoh S02 bila tamu tampak berpose. layart memutar bahu dan pandangan ke lawan bicara serta mengatur celah gorden. visdev mengurangi detail wajah sambil menjaga ciri istri. animator menjaga interaksi tamu dan mengatur agar hanya ibu mertua merespons kedatangan narator. qa memeriksa apakah percakapan terbaca tanpa suara, istri dikenali sebelum perhatian berpindah ke pintu, dan narator tetap di luar. Gunakan contoh hanya untuk konteks yang sesuai.
 
 Untuk review aktual cek frame relevan, batas shot, playback tanpa suara lalu dengan audio, ukuran HP dan regresi setelah revisi. Catat bukti sebelum/sesudah di laporan existing sesuai scope. Jangan nyatakan lolos tanpa bukti.
+
+## Aset visual Titipkan Kisah
+
+Khusus Titipkan Kisah. Untuk benda yang relevan, gunakan [QA geometri](../sutradara-titipkan-kisah/references/technical-artist.md) bagian 12 dalam A–F existing. Visdev dan Asset Designer memeriksa bentuk, Technical Artist memeriksa konstruksi, Layart menguji proyeksi dan Animator menguji kontak.

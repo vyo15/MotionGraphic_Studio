@@ -16,6 +16,7 @@ export const SFX_FILES:Record<string,string>={
  'audio/sfx/ojol-walla-front-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-front-vo.wav'),
  'audio/sfx/ojol-walla-inside-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-inside-vo.wav'),
  'audio/sfx/ojol-walla-inside-s02-envelope.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-inside-s02-envelope.wav'),
+ 'audio/sfx/ojol-walla-inside-s02-envelope-r5c.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-inside-s02-envelope-r5c.wav'),
  'audio/sfx/ojol-night-housetone-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-night-housetone-vo.wav'),
  'audio/sfx/ojol-walla-threshold-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-threshold-vo.wav'),
  'audio/sfx/ojol-walla-side-vo.wav': staticFile('videos/gue-disuruh-masuk-lewat-pintu-belakang/audio/sfx/ojol-walla-side-vo.wav'),
