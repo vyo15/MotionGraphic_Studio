@@ -1,3 +1,4 @@
+import {directorHints} from './tk-director.mjs';
 import {readdirSync,readFileSync,lstatSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -53,10 +54,17 @@ async function main(){
   }
   const [model,effort]=tiers[classify(q)];
   console.log('Codex | '+model+' | '+effort+' | read-only');
-  if(dry) return;
+  const roles=directorHints(q);
+  const directive=roles.length
+    ? 'Baca docs/creative/sutradara-titipkan-kisah/SKILL.md setelah routing Master. Koordinasikan sesuai bukti dan fokus pengguna. Petunjuk awal yang bisa disesuaikan — '+roles.join(', ')+'. '
+    : '';
+  if(dry){
+    if(directive) console.log(directive);
+    return;
+  }
   const result=spawnSync('codex',['exec','--cd',root,'--sandbox','read-only','--model',model,'--effort',effort,'-'],{
     cwd:root,stdio:['pipe','inherit','inherit'],
-    input:'Konsultasi baca-saja Titipkan Kisah di projects/titipkan-kisah. Untuk pencarian sederhana pilih file relevan saja. Ikuti aturan Master untuk pekerjaan produksi. Jika diminta perubahan, berikan usulan saja. Pertanyaan pengguna:\n'+q
+    input:directive+'Konsultasi baca-saja Titipkan Kisah di projects/titipkan-kisah. Untuk pencarian sederhana pilih file relevan saja. Ikuti aturan Master untuk pekerjaan produksi. Jika diminta perubahan, berikan usulan saja. Pertanyaan pengguna:\n'+q
   });
   if(result.error) throw result.error;
   process.exitCode=result.status??1;

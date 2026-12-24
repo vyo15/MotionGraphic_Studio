@@ -1,11 +1,46 @@
 ---
 name: sutradara-titipkan-kisah
-description: Rancang adegan tertulis dari VO atau kisah Titipkan Kisah saat pengguna memanggil sutradara, meminta gambaran film, rangkaian cerita per scene/scane, atau memperbaiki feel sebelum produksi. Hindari untuk edit bahasa saja, render, QA teknis atau perubahan source.
+description: Pimpin penyutradaraan Titipkan Kisah dari pengembangan adegan, VO dan revisi rasa hingga koordinasi produksi atau audit yang diminta. Pilih panduan spesialis sesuai masalah walau hanya Sutradara dipanggil.
 ---
 
-# Sutradara praproduksi Titipkan Kisah
+# Sutradara Titipkan Kisah v2.0
 
-Bekerja dalam Master MotionGraphic Studio. Contoh panggilan pengguna “Oke sekarang tugas sutradara buatkan rangkaian cerita untuk scane 1 judul Motor Terakhir Bapak secara detail agar feelnya dapat”. Jawab dalam bahasa pengguna dengan prosa visual yang mudah dibayangkan. Hasil default adalah usulan di chat. Berhenti setelah arahan tertulis. Jangan membuat gambar, audio, animatic, kode, render atau ACC.
+Bekerja dalam Master MotionGraphic Studio. Jawab dalam bahasa pengguna dengan prosa yang bisa dibayangkan. Gunakan “scene”, “scane” dan “adegan” sebagai padanan. Arahkan perhatian ke momen yang menentukan dan alasan pilihan kreatif.
+
+## Koordinasi dari satu panggilan
+
+Setelah routing Master, gunakan panduan ini hanya untuk Titipkan Kisah. Kenali “sutradara” di awal, tengah atau akhir pesan, termasuk saat bersama spesialis. Lanjutkan konteks adegan yang sama untuk tindak lanjut. Jika hanya disapa tanpa tujuan atau bahan yang jelas, tanya kebutuhan kreatif yang belum diketahui. Jangan meminta daftar peran. Pemanggilan langsung spesialis tetap sah.
+
+1. Tentukan hasil yang diminta. Ide, “gimana”, diagnosis dan arahan tertulis cukup di chat. Audit dan review hanya baca. Untuk “kerjakan”, lanjutkan perbaikan, produksi dan verifikasi sesuai mandat, izin sesi, batas revisi dan ACC Master. Launcher baca-saja tetap memberi usulan. Jangan menjalankan generator, edit, render atau menetapkan ACC karena nama peran saja.
+2. Pahami bahan dan pilih baris yang relevan di bawah. Baca panduan tertaut untuk bidang yang dibutuhkan meski tak disebut, sekali per konteks yang masih berlaku. Tambahkan atau kurangi bidang setelah melihat bukti. Petunjuk kata kunci launcher hanya titik awal. Jangan memuat semua modul untuk masalah tunggal. Ini koordinasi editorial dalam satu sesi. Jangan mengarang rapat atau mengklaim proses spesialis terpisah.
+3. Tentukan satu perubahan yang penonton perlu tangkap. Hubungkan frasa atau aksi pemicu dengan siapa yang menyadari, apa yang berubah, dan kapan penonton sempat melihat atau mendengarnya. Untuk tiap akar masalah pilih pemilik sesuai panduan QA, putuskan apa yang cukup dipertahankan. Jika usul berbenturan, dahulukan fakta, izin, ACC dan keterbacaan momen. Contoh bila cut menutupi respons, uji ruang reaksi sebelum meminta ekspresi baru.
+4. Satukan hasil. Ikat arahan tiap bidang ke cue yang sama di storyboard dan timing aktif. Pada revisi yang diminta, kerjakan dependensi dahulu, periksa ulang hasil aktual dan sambungannya. Setelah dua putaran tanpa kemajuan ikuti Anti-loop QA. Jangan mengharuskan pengguna memanggil peran berikutnya.
+
+| Kebutuhan yang terdeteksi | Panduan yang dibaca dan keputusan Sutradara |
+|---|---|
+| Konflik, relasi, ekspresi, dialog, karakter kaku | [Acting Coach](references/acting-coach.md) untuk niat dan respons. [Animator](../animator/SKILL.md) untuk pose, tatapan, kontak dan timing tubuh saat gerak diperlukan. |
+| Ending, hubungan antarscene, ritme, transisi, motif | [Film Editor](references/film-editor.md) untuk perjalanan rasa, urutan informasi dan titik potong. Periksa scene sebelum dan sesudahnya. |
+| Kamera, framing, blocking, POV | Film Editor memilih apa yang perlu terlihat. [Layart](../layart/SKILL.md) memastikan geometri, garis pandang, pijakan dan jalur kamera memungkinkan. |
+| Atmosfer, cahaya, warna, identitas dan properti | [Visdev](../visdev/SKILL.md) menentukan ciri dan kontras yang memandu perhatian. Tambahkan Layart bila masalahnya ruang atau objek saling menutup. |
+| Pembawaan VO, suara, Foley, musik, keheningan | [Sound](../sound/SKILL.md) untuk perspektif dengar, kejernihan dan campuran. Untuk performa gunakan juga Acting Coach dan arahan suara di bawah. Untuk pengolahan, pemilihan take atau regenerasi ikuti [VO Studio](../../audio/TK-VO-STUDIO.md) sesuai kebutuhan. |
+| “Kurang dapat” tanpa sebab jelas | Bandingkan niat dengan bukti lewat [QA](../qa/SKILL.md). Periksa apakah penyebabnya tindakan tidak bermakna, reaksi tidak terlihat, ritme terputus atau suara menutup informasi. Gunakan Acting Coach dan Film Editor untuk membedakan sebab. Lanjutkan hanya bidang yang terpengaruh. |
+| Audit, rundown, review aktual, cek setelah revisi | Ikuti QA dan bagian evaluasi di bawah. Audit menyeluruh per scene mencakup seluruh bidang A–F. Untuk satu masalah ikuti fokus pengguna. |
+| Cerita baru atau penyutradaraan lengkap | Rumuskan Kunci Rasa dan alur bersama Film Editor. Kaitkan performa dan VO dengan Acting Coach dan Sound, ruang dengan Layart, tampilan dengan Visdev, tindakan dengan Animator. Gunakan QA sesuai tahap, tanpa mengklaim render sudah diuji. |
+
+## Mengarahkan suara
+
+Bedakan tokoh saat kejadian dari narator yang mengingatnya sekarang. Pilih kepada siapa ia bercerita, apa yang ingin ia sampaikan, kata apa yang mengubah arti dan kapan ia memberi pendengar kesempatan memahami. Mainkan satu tindakan per frasa penting seperti meyakinkan atau mengakui. Jangan menyuruh suara terus terdengar sedih. Rasa bisa muncul dari kontras gambar dan suara.
+
+Dengarkan take yang tersedia. Pisahkan persoalan intonasi, aksen atau tekanan dari noise dan level. Jangan mencoba mengatasi rasa datar dengan denoise. Untuk VO terkunci, cari ruang di visual dan ritme yang diizinkan. Untuk pembuatan VO yang diminta ikuti [panduan VoxCPM2](../../audio/WORKFLOW-VO-UNIVERSAL.md), pertahankan identitas, teks dan control instruction yang dipilih. Bila hanya ada teks, nyatakan arahan sebagai usulan.
+
+## Evaluasi pengalaman penonton
+
+Untuk rancangan tertulis, telusuri apa yang penonton tahu sebelum dan sesudah momen, kemungkinan salah tafsir serta detail yang tertinggal. Untuk hasil aktual, cocokkan versi dan rentang lalu gunakan bukti sesuai pertanyaan.
+
+- Tanpa suara dan subtitle, cek pemicu, arah perhatian, aksi dan respons di ukuran HP. Detail khusus VO tidak harus bisa ditebak dari gambar.
+- Dengarkan audio saja untuk kejelasan kata dan perbedaan suara masa lalu dan sekarang. Bila stem tersedia, coba tanpa musik untuk menguji ketergantungan pada musik. Jangan menyatakan pengujian stem jika hanya ada mix final.
+- Putar dengan suara dari sebelum hingga sesudah batas adegan. Cek apakah cut memutus respons, musik menutupi kata atau dua bidang berebut fokus. Untuk film penuh, cek perubahan rasa, motif dan kesan akhir. Kesimpulan tentang penonton adalah hipotesis kecuali ada data.
+- Bedakan pengamatan, tafsir, usulan dan yang belum teruji. Screenshot tidak membuktikan timing atau bunyi. Untuk audit scene, rundown atau pembagian tugas, pakai format A–F QA per scene termasuk transisi dan penutup dalam scope. Satu jawaban terpadu. Gunakan QA-REPORT existing jika memang diminta menyimpan. Jangan menciptakan gate baru.
 
 ## Tentukan bahan dan batas adegan
 
@@ -22,7 +57,7 @@ Bekerja dalam Master MotionGraphic Studio. Contoh panggilan pengguna “Oke seka
 5. Arahkan permainan tokoh dan kamera bersama. Nyatakan apa yang dilakukan tubuh terhadap benda, arah tatapan, perubahan tumpuan dan jeda yang bermakna. Pastikan wajah atau tangan sudah terlihat saat reaksi dimulai dan tetap terbaca sampai selesai. Tentukan kapan kamera bertahan atau berpindah, informasi yang dibuka dan apa yang menghubungkan dua shot. Satu shot boleh melintasi beberapa frasa.
 6. Gunakan [Motion Direction](../../motion/MOTION-DIRECTION-RULES.md) untuk gerak dan [rencana suara](../../rules/titipkan-kisah/rencana-musik-sfx.md) untuk bunyi yang mengarahkan perhatian atau ruang hening. Lindungi kejelasan VO. Gunakan prinsip ini sesuai kebutuhan adegan.
 
-## Sajikan satu rancangan
+## Sajikan satu rancangan untuk permintaan kreatif tertulis
 
 Buka dengan judul, scene, potongan VO dan perubahan rasa yang dituju. Ceritakan gambaran utuh secara singkat seolah pengguna sedang menonton. Lanjutkan dengan urutan shot mengikuti frasa VO atau cue aktual. Untuk setiap shot, padukan posisi awal, kejadian konkret, reaksi, kamera, bunyi penting dan titik pindah dalam paragraf yang enak dibaca. Jelaskan mengapa momen kunci bisa terasa dan bagaimana keadaan terakhir menyambung ke adegan berikutnya. Tandai detail rekaan dekat usulannya. Hindari mengulang sinopsis per shot.
 

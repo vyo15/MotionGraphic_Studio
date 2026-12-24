@@ -217,6 +217,12 @@
       "sha256": "42c08f481b106e252dc981132c9b9fb9a43ddbe174faddae41e6cc5dee24d20b"
     },
     {
+      "file": "public/audio/sfx/ojol-walla-inside-s02-envelope.wav",
+      "role": "sfx-path",
+      "bytes": 2323674,
+      "sha256": "d3a784a89fcc63e49b0da8a9cc8c763c9751057918ace19f51988aed544e96e3"
+    },
+    {
       "file": "public/audio/sfx/ojol-walla-inside-vo.wav",
       "role": "sfx-path",
       "bytes": 2323674,

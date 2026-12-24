@@ -9,3 +9,7 @@ Klik dua kali Titipkan-Kisah.cmd di root Master. Satu pesan per sesi. Tidak memb
 
 ## Pencarian Titipkan Kisah
 Untuk pencarian fakta di projects/titipkan-kisah, batasi ke slug dan berkas relevan. Gunakan pencarian teks lokal dahulu. Contoh dari root Master: `node tools/tk-router.mjs "cari naskah: Sejak Bapak meninggal"`. Gunakan format eksplisit "cari jenis: istilah" dengan jenis naskah, scene, layer, aset, vo, status atau qa. Jangan jalankan prompt bebas melalui CLI dari dalam chat. Jika hasil kosong, coba kata inti atau file terkait. Verifikasi status dan ACC dari state aktif. Aturan preflight produksi tetap berlaku. Model sesi Desktop tidak berubah.
+
+## Satu panggilan Sutradara
+
+Contoh dari root Master, `node tools/tk-router.mjs --dry-run "Sutradara, VO scene 3 kurang menyentuh"`. Hasil menampilkan arahan awal untuk Acting Coach dan Sound. Tanpa --dry-run, launcher meneruskan instruksi ke satu sesi Codex baca-saja. Sebut proyek, scene dan kebutuhan jika belum jelas. Panduan Sutradara menyesuaikan peran berdasarkan konteks, bukti dan permintaan. Di chat proyek, panggil Sutradara langsung. Tidak perlu launcher atau subagent untuk koordinasi editorial.
