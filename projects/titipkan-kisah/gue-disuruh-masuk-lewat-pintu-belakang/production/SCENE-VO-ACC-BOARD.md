@@ -13,7 +13,7 @@
 
 - Stage manifest: draft; visual ACC/LOCKED: 0/8 baris review (termasuk bridge bila ada).
 - Baris VO: 6; silent: 2; beat tidak tersedia: 0.
-- Caption contract: LEGACY; Sound ACC: 0/21 cue. Mix dan QA aktual terpisah.
+- Caption contract: LEGACY; Sound ACC: 0/23 cue. Mix dan QA aktual terpisah.
 - Klaim status rekaman legacy dan keputusan bebas di state/decisionLog harus direkonsiliasi dengan bukti aktual; jangan otomatis mengubah ACC.
 - Next action: Review visual/motion yang belum ACC (tahap 04).
 - Next action: Periksa bukti recording ACC dan sync aktual terpisah; jangan rekam ulang VO ACC (tahap 04–05).
@@ -118,8 +118,10 @@
 | S03 | route-footsteps | Lintasan samping: satu atau dua tumpuan sepatu bila terbaca | BELUM ACC SOUND |
 | S03 | rear-occlusion | Suasana acara teredam - rear | BELUM ACC SOUND |
 | S04 | kitchen-empty-room | Dapur belakang hening menunggu | BELUM ACC SOUND |
-| S04 | kitchen-entry-steps | Tamu memasuki ruang belakang | BELUM ACC SOUND |
+| S04 | kitchen-entry-steps | Tumpuan tamu pertama yang terbaca saat masuk | BELUM ACC SOUND |
+| S04 | kitchen-entry-step-2 | Tumpuan akhir tamu saat berhenti | BELUM ACC SOUND |
 | S04 | kitchen-interrupt-space | Jaga pertanyaan dan interupsi tetap depan | BELUM ACC SOUND |
+| S04 | kitchen-mertua-settle | Tumpuan terakhir mertua sebelum menyela | BELUM ACC SOUND |
 | S05 | after-hold-silence | Menahan hening sesudah ucapan | BELUM ACC SOUND |
 | S06 | night-room-tone | Suasana malam tertahan lalu istri masuk | BELUM ACC SOUND |
 | S06 | night-entry-steps | Istri masuk tanpa mendahului makna narasi | BELUM ACC SOUND |

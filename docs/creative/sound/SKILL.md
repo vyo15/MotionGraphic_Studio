@@ -41,3 +41,6 @@ Jika bersama qa, berikan satu jawaban. QA menyebut bukti dan akar masalah. Sound
 ## Contoh bersyarat S02 ke S03
 
 Saat narator di luar, percakapan di balik jendela terdengar samar dan kata-katanya tidak terbaca. Ketika mendekati celah pintu, bunyi dari dalam sedikit lebih jelas. Saat ibu mertua membuka pintu secukupnya, cocokkan perubahan akustik dengan bukaan aktual. Hindari derit jika tidak didukung bahan. Percakapan berlanjut di belakang ibu mertua saat narator tertahan. Sisakan ruang bagi ucapannya. Uji dahulu tanpa musik agar jarak sosial terasa dari keberlanjutan aktivitas di dalam. Jangan memindahkan perspektif pendengar ke ruang tamu.
+
+## VO Studio khusus Titipkan Kisah
+Untuk permintaan bersihkan VO, mastering, artikulasi, feel, pilih take, comp atau generate ulang selektif VoxCPM, gunakan [VO Studio](../../audio/TK-VO-STUDIO.md) dan tools/tk-vo.mjs sesuai scope. Lindungi original dan ACC. Jangan terapkan pada channel lain.

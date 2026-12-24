@@ -294,12 +294,12 @@
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Penilaian listening belum dilakukan."
+        "reason": "Walla CC0 difilter ketat, bukan dialog; level rendah. Envelope dibakar ke WAV turunan lokal (F0 .65, F171 1, F294 1, F340 .5, F362 .5), tidak melebihi level asli; WAV asal, VO/BGM tetap identik. Penilaian listening belum dilakukan."
       },
-      "file": "audio/sfx/ojol-walla-inside-vo.wav",
+      "file": "audio/sfx/ojol-walla-inside-s02-envelope.wav",
       "gainDb": 0,
-      "assetId": "ojol-walla-inside",
-      "assetSha256": "8006dfb6cf9d9d77ecd3d2df1bda10e7ea364f7f5ed33f9dc9f5552396b490dc",
+      "assetId": "ojol-walla-inside-s02-envelope",
+      "assetSha256": "d3a784a89fcc63e49b0da8a9cc8c763c9751057918ace19f51988aed544e96e3",
       "source": {
         "kind": "real-recording",
         "title": "Walla Group: Averages Discussions",
@@ -326,18 +326,18 @@
       "id": "cup-return-contact",
       "scene": "S02",
       "action": "Cangkir kembali ke permukaan setelah gerak tamu",
-      "impactFrame": 298,
-      "startFrame": 298,
-      "endFrame": 298,
+      "impactFrame": 374,
+      "startFrame": 374,
+      "endFrame": 374,
       "status": "omit",
-      "reason": "Frame kontak dan material meja harus dibuktikan. Jangan pakai suara cangkir pecah atau pop.",
+      "reason": "OMIT: F374 adalah penanda kontak versi C yang sudah diganti. Pada K2, cangkir diam di saucer tanpa aksi kontak baru. Rekaman keramik lokal yang cocok juga belum terverifikasi; tidak memakai kaca pecah/pop.",
       "assetGap": true,
       "motionSound": {
         "target": "S02 - Rumah acara",
         "event": "hold",
         "scale": "small",
         "required": false,
-        "reason": "Frame kontak dan material meja harus dibuktikan. Jangan pakai suara cangkir pecah atau pop."
+        "reason": "OMIT: F374 adalah penanda kontak versi C yang sudah diganti. Pada K2, cangkir diam di saucer tanpa aksi kontak baru. Rekaman keramik lokal yang cocok juga belum terverifikasi; tidak memakai kaca pecah/pop."
       }
     },
     {
@@ -525,19 +525,89 @@
     {
       "id": "kitchen-entry-steps",
       "scene": "S04",
-      "action": "Tamu memasuki ruang belakang",
-      "impactFrame": 804,
-      "startFrame": 804,
-      "endFrame": 804,
-      "status": "omit",
-      "reason": "Hanya satu langkah ringan bila tumpuan jelas dan cue rekaman cocok; posisi masuk saja tidak membuktikan kontak.",
-      "assetGap": true,
+      "action": "Tumpuan tamu pertama yang terbaca saat masuk",
+      "impactFrame": 827,
+      "startFrame": 826,
+      "endFrame": 835,
+      "status": "ready",
       "motionSound": {
         "target": "S04 - Percakapan dapur",
-        "event": "hold",
+        "event": "contact",
         "scale": "small",
         "required": false,
-        "reason": "Hanya satu langkah ringan bila tumpuan jelas dan cue rekaman cocok; posisi masuk saja tidak membuktikan kontak."
+        "reason": "Tumpuan tile source-authored F120 (global F827); rekaman sepatu ubin CC0 lokal dengan peak +1f; level halus. Native contact dan listening review pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-1.wav",
+      "gainDb": -15,
+      "assetId": "ojol-s01-footfall-1",
+      "assetSha256": "cb527708dfeabe701bd31bdf261f1cf4bb60aa336fb2c664228518a73efb5c54",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
+      }
+    },
+    {
+      "id": "kitchen-entry-step-2",
+      "scene": "S04",
+      "action": "Tumpuan akhir tamu saat berhenti",
+      "impactFrame": 849,
+      "startFrame": 848,
+      "endFrame": 857,
+      "status": "ready",
+      "motionSound": {
+        "target": "S04 - Percakapan dapur",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Tumpuan tile source-authored F153 (global F849); rekaman sepatu ubin CC0 lokal dengan peak +1f; level halus. Native contact dan listening review pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-2.wav",
+      "gainDb": -15,
+      "assetId": "ojol-s01-footfall-2",
+      "assetSha256": "919535715eddb49d3480c1dd6eaf9f9f1a4c3bd359d8652879f4fdf857884f7d",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
       }
     },
     {
@@ -555,6 +625,50 @@
         "scale": "small",
         "required": false,
         "reason": "Tanpa aksen, voice proxy atau efek tekan; ucapan harus tetap menjadi informasi primer."
+      }
+    },
+    {
+      "id": "kitchen-mertua-settle",
+      "scene": "S04",
+      "action": "Tumpuan terakhir mertua sebelum menyela",
+      "impactFrame": 945,
+      "startFrame": 944,
+      "endFrame": 953,
+      "status": "ready",
+      "motionSound": {
+        "target": "S04 - Percakapan dapur",
+        "event": "contact",
+        "scale": "small",
+        "required": false,
+        "reason": "Tumpuan tile source-authored F267 (global F945); rekaman sepatu ubin CC0 lokal dengan peak +1f; level halus. Native contact dan listening review pending."
+      },
+      "file": "audio/sfx/ojol-s01-footfall-3.wav",
+      "gainDb": -18,
+      "assetId": "ojol-s01-footfall-3",
+      "assetSha256": "2a673c9431e8ab623682dea76040efeaa28dd982412f8af1dbba908fe18ed9d9",
+      "source": {
+        "kind": "real-recording",
+        "title": "Rubbery shoes MKE600 (official HQ preview)",
+        "creator": "Sadiquecat / Freesound",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://freesound.org/people/Sadiquecat/sounds/814365/",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalFilename": "814365_5287430-hq.mp3",
+        "originalFile": "production/sfx-originals/814365-hq.mp3",
+        "originalSha256": "b49757fc40e67238429e7c1df89ac9ebc1b1a9d9e6644630df0eef1dbfe683de",
+        "rightsEvidence": "Official Freesound listing identifies CC0, indoor shoes on tiles. Official HQ MP3 preview URL extracted from the listing, not the original downloadable WAV; no account needed. Transients measured, listening pending."
+      },
+      "auditionIntent": {
+        "role": "foley",
+        "character": "recorded",
+        "tags": [
+          "foley",
+          "footstep",
+          "shoe",
+          "tile"
+        ],
+        "intensity": "subtle",
+        "maxDurationFrames": 10
       }
     },
     {

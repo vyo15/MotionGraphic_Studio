@@ -36,3 +36,20 @@ Risk proof pending untuk cover [1800,1890), frame hold 1855 dan transisi D2 fram
 
 ## VO sync 2026-12-21
 Native video 1848 frames 30fps 540x960 review + corrected Native WAV mix stereo 48k; same picture and corrected room tone tails, muxed without reencoding picture. Audio mix sample peak -5.7 dBFS; source recordings unchanged (gain only, 3ms file-edge fades). All 7 files decoded; local ASR source + mix; phrase timings cross-checked with silence. Motion plan static PASS, spatial declared 1848 frames PASS, 21 cues static PASS, add-on static valid, TypeScript pass. Representative native stills inspected; actual listening and visual ACC pending. Four preexisting missing SFX assets remain explicit, not fabricated.
+
+## 2026-12-24 - R1 office source recreation (DRAFT)
+Request: recreate previous K2 from history while laptop offline. Native editable source from office baseline; prior K2 byte identity not claimed. Project state, VO, original assets, narration and frame clock protected. Master Brain project-flow OBSERVED / PROPOSAL_READY_NOT_EDITED; no automatic execution, no ACC.
+
+| Scene | R1 actual evidence / correction | Owner | Retest |
+|---|---|---|---|
+| S01 | Original hook stroll and Grab mirror retained, F121 reflection + pot and hidden legs. | Director/Animator | Native sample; reflection still stylized |
+| S02 | F166/337 projected facade, window guests oriented inward, purple wife hijab/pink guest, coherent doorway; F470 female mother on threshold. | LayArt/Animator | Native samples; no direct gaze from crowd |
+| S03 | F529/565 direction gesture, F603/746 consistent side passage and service entrance. | LayArt/Animator | Contact at sill readable, shadow subtle |
+| S04 | F803/811/825/849 entry, F876-914 waits, F915/922/945 mother/wife enter, F972 quote, F1050 hold, solid cabinet masks lower body, F1051 continuation. | Animator/QA | No detached legs in sampled frames; group acting remains stylized |
+| S05 | F1137 wife-focused shot, F1247 helmet/wallet clear. | Director/Animator | Actual stills, no inferred motive |
+| S06 | F1359 doorway, F1399/1422 tear/reaction, F1510 pause, F1591 hurt, F1652 helmet. | Director/Animator | Apology hold still somewhat static; draft |
+| S07/08 | F1738 title based on clip, F1790 D2 stable blurred hero. | VisDev/Animator | Native sampled cover/logo |
+| Sound | S02 derived walla exact prior SHA d3a784a89fcc63e49b0da8a9cc8c763c9751057918ace19f51988aed544e96e3; existing CC0 tile steps F827/849/945, -15/-15/-18dB; 34 original audio files unchanged including VO/BGM. | Sound | Strict QA 23 cues, 23 inventory entries, no listening claim |
+
+Native full 1848f @30 fps 540x960 61.611s H264/AAC decode PASS. SHA256 be29e7919f43e4eb60c8bb5f2e7c09e01b7cbdd8ae8be43a8322afc4bf63510a. TypeScript, motion/spatial1848, native-editable16, sound strict23 pass. Official sync isolated 9 videos/71 segments/168 refs, no source errors; only derived Ojol board changes, no approval change. Full render QA --require-benchmark 0 FAIL, 10 WARN, 7 INFO, 8 OK. 270 native director proof frames in 15 pages generated, not all manually inspected; 112 motion sample frames separately generated and independent QA/root inspected key subset. 11 actual source-bound proof clips extracted from full native, no retime; storyboard corrected to global manifest ranges and identity. Warning categories: draft resolution/pixel format, static holds and pacing, two dissolves (hook/D2), safe-zone ink and non-production guide font. Audio loudness -17.7 LUFS / true peak -5.7 dBFS. Normal-speed playback/listening not verified; review-ready/creative ACC not claimed. Exact K2 laptop source unavailable; reference based on historical decisions and observed frames. Retain R1 as editable draft, no active Replace, no push.
+
